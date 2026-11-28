@@ -168,7 +168,7 @@ function bindBoard(){
  $('#path').onchange=e=>{const path=e.target.value,k=LESSON.routes[path].includes(state.key)?state.key:LESSON.routes[path][0];startingCycle(k,path);returning=true;location.hash='teach/'+path};
  $('#cycle').onchange=e=>{startingCycle(e.target.value);refresh('cycle')};$('#bookmark').onclick=bookmark;
  if(state.practice){$('#sheet').onchange=e=>{state.sheet=e.target.value;refresh('sheet')};$('#back').onclick=()=>{state.practice=false;refresh('practice')};return}
- main.querySelectorAll('.drawing.wide .graph').forEach(svg=>{
+ main.querySelectorAll('.drawing.wide:not(.tall) .graph').forEach(svg=>{
    const xAxis=svg.querySelector('.axis-line');
    const xLabel=svg.querySelector('.axis-name');
    if(xAxis && xLabel?.textContent==='x') xLabel.setAttribute('x',xAxis.x2.baseVal.value-12);
