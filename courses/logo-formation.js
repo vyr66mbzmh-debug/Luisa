@@ -1,11 +1,5 @@
 'use strict';
 
-const logoDesigns = {
-  formation: {label:'Gold pulse'},
-  lettering: {label:'Ink sweep'},
-  compass: {label:'Compass point'}
-};
-
 // Coordinates are in half-size pixels of the original banner. The mask reveals
 // its photographed ink, including the serifs, letter spacing and gold separators.
 const crestStrokes = [
@@ -31,13 +25,12 @@ const sideReveals = [
     path:'M795 172.5 L807 185.8 820 202.8 835 220.8 850 237.5 865 252.5 880 262.8 895 267 910 266.5 925 259.5 940 245.2 955 227.5 970 201.8 985 177.8 1000 153.5 1015 132.2 1030 118 1045 107 1060 102.8 1075 104 1085 108'}
 ];
 
-function mountLogo(frame,design,button,alreadyComplete,onComplete) {
+function mountLogo(frame,alreadyComplete,onComplete,drawWaves) {
   frame.append(document.getElementById('formation-template').content.cloneNode(true));
   const svg=frame.querySelector('.formation-art');
   const mask=svg.querySelector('#unprinted');
   const clip=svg.querySelector('#current-letter rect');
   const gold=svg.querySelector('.letter-ink');
-  const replay=document.getElementById('replay-logo');
   const clamp=n=>Math.min(1,Math.max(0,n));
   const ease=n=>{const t=clamp(n);return t*t*(3-2*t)};
   function add(parent,tag,attrs){
@@ -84,20 +77,21 @@ function mountLogo(frame,design,button,alreadyComplete,onComplete) {
   let elapsed=alreadyComplete||preference.matches?duration:0;
   let running=!preference.matches, previous=null,request=0, completed=elapsed>=duration;
   function render() {
+    drawWaves(elapsed, preference.matches && !running);
     const opening=clamp(elapsed/duration);
     for(const c of crest)draw(c.stroke,ease((opening-c.start)/(c.end-c.start)));
     const beat=opening*5;
     words.forEach((word,i)=>{word.style.opacity=1-ease((beat-i)/.82)});
     const i=Math.min(4,Math.floor(beat)),p=clamp(beat-i);
     const [x,end]=logoBeats[i].letter;
-    const width=end-x, sweep=design==='lettering';
+    const width=end-x;
     clip.setAttribute('x',x);clip.setAttribute('y',180);clip.setAttribute('height',89);
-    clip.setAttribute('width',sweep?width*ease(p/.65):width);
+    clip.setAttribute('width',width);
     const pulse=Math.sin(Math.PI*p)**2;
     gold.style.opacity=opening===1?0:Math.min(1,pulse*1.55);
     const [startWord,endWord]=logoBeats[i].word;
     move(accent,{x:startWord+6+(endWord-startWord-10)*ease(p),y:303},
-      design==='compass'&&opening<1?pulse:0);
+      opening<1?pulse:0);
     sides.forEach(({paper,opening:aperture,ink,radius},index)=>{
       let fraction,alpha=1;
       if(!completed) {
@@ -118,35 +112,30 @@ function mountLogo(frame,design,button,alreadyComplete,onComplete) {
       draw(ink,reveal);
     });
   }
-  function controls(){
-    button.textContent=running?'Pause':'Play';
-    replay.hidden=!completed;
-  }
   function tick(now){
+    if (preference.matches) { reduce(); return; }
     if(previous!==null)elapsed+=now-previous;
     previous=now;
     if(!completed&&elapsed>=duration){
       completed=true;onComplete();
-      if(preference.matches)running=false;
-      controls();
     }
     render();
     if(running)request=requestAnimationFrame(tick);
   }
   function sync(){
-    cancelAnimationFrame(request);previous=null;controls();
+    cancelAnimationFrame(request);previous=null;
     if(running&&!document.hidden)request=requestAnimationFrame(tick);
   }
   function reduce(){
-    if(preference.matches){elapsed=duration;completed=true;running=false;onComplete();render();sync()}
+    running = !preference.matches;
+    if (!running) { elapsed=duration; completed=true; onComplete(); }
+    render(); sync();
   }
-  button.hidden=false;button.onclick=()=>{running=!running;sync()};
-  replay.onclick=()=>{elapsed=0;completed=false;running=true;render();sync()};
   preference.addEventListener('change',reduce);document.addEventListener('visibilitychange',sync);
   render();sync();
   return ()=>{
     cancelAnimationFrame(request);preference.removeEventListener('change',reduce);
-    document.removeEventListener('visibilitychange',sync);button.onclick=null;replay.onclick=null;
-    replay.hidden=true;svg.remove();
+    document.removeEventListener('visibilitychange',sync);
+    svg.remove();
   };
 }

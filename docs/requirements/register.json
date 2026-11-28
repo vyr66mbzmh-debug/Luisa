@@ -6936,6 +6936,24 @@
       "evidence": [
         "GitHub issue #174"
       ]
+    },
+    {
+      "id": "NAV-094",
+      "requirement": "The Cloudflare course home opens with Compass Point and displays one automatic mathematical construction at a time below the course links.",
+      "scope": "Cloudflare owner edition",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instruction, 28 November 2026, GitHub issue #176",
+      "acceptance": [
+        "Unit circle opens a sequence of ten unlabelled drawings. Each finishes and fades before the next begins. The footer has no playback controls and honours reduced motion.",
+        "Shell Graphs displays larger coordinate grids. Each plotting-table entry reveals the substitution first and the answer on the next press.",
+        "Retain all four course routes and keep Ada at its existing revision."
+      ],
+      "evidence": [
+        "GitHub issue #176",
+        "scripts/release/qa_live.py"
+      ]
     }
   ]
 }

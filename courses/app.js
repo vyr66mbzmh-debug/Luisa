@@ -67,7 +67,39 @@ function bindYear(n){
 }
 function toolbar(){const page=BOOKS[state.path];return `<div class="board-tools"><span>${esc(group(9).name)}</span><select id="path" aria-label="Pathway">${options(Object.fromEntries(Object.keys(LESSON.routes).map(p=>[p,p])),state.path)}</select><select id="cycle" aria-label="Teaching cycle">${options(Object.fromEntries(route().map((k,i)=>[k,(i+1)+'. '+LESSON.cycles[k].title])),state.key)}</select><a class="push" target="_blank" rel="noopener" href="${booklet(page.notes[state.key])}">Notes</a><a target="_blank" rel="noopener" href="${booklet(page.sections.homework)}">Homework</a><button id="bookmark">Bookmark</button></div>`}
 function rail(){const i=route().indexOf(state.key);return `<aside class="rail" aria-label="Topic progress">${i+1}/${route().length}<ol aria-hidden="true">${route().map((_,j)=>`<li class="${j===i?'now':j<i?'past':''}"></li>`).join('')}</ol></aside>`}
-function table(c){if(!c.table)return '';return `<table class="model-table"><tr><th>x</th>${c.table.xs.map(x=>'<td>'+x+'</td>').join('')}</tr><tr><th>y</th>${c.table.ys.map(y=>'<td>'+(state.left>=c.table.reveal?y:'&nbsp;')+'</td>').join('')}</tr></table>`}
+function tableProgress(c) {
+ if (!state.cells) {
+   // Bookmarks saved before individual cells existed used the whole-table reveal.
+   state.cells=c.table.xs.map(()=>state.left>=c.table.reveal?2:0);
+ }
+ return state.cells;
+}
+function table(c) {
+ if (!c.table) return '';
+ const {xs,ys}=c.table, cells=tableProgress(c), active=state.activeCell;
+ const signed=n=>String(n).replace('-', '−');
+ const row=xs.map((x,i)=>{
+   if(cells[i]===2) return '<td>'+signed(ys[i])+'</td>';
+   const label=(cells[i]?'Reveal answer':'Show calculation')+' for x = '+signed(x);
+   return '<td><button id="cell-'+i+'" data-cell="'+i+'" aria-label="'+label+'" aria-current="'+(active===i)+'">?</button></td>';
+ }).join('');
+ let working='';
+ if(Number.isInteger(active) && cells[active]>0){
+   const x=xs[active], m=state.key==='plotting'?2:3, constant=state.key==='plotting'?'+ 4':'− 1';
+   const value=x<0?'('+signed(x)+')':signed(x);
+   working='<i>x</i> = '+signed(x)+', &nbsp; <i>y</i> = '+m+' × '+value+' '+constant;
+   if(cells[active]===2) working+=' = '+signed(ys[active]);
+ }
+ return '<table class="model-table"><tr><th scope="row">x</th>'+xs.map(x=>'<td>'+signed(x)+'</td>').join('')+'</tr><tr><th scope="row">y</th>'+row+'</tr></table><p class="table-working" aria-live="polite">'+working+'</p>';
+}
+function revealCell(i) {
+ const cells=tableProgress(cycle());
+ if(cells[i]===0 || state.activeCell===i) cells[i]=Math.min(2,cells[i]+1);
+ state.activeCell=i;
+ if(cells.every(value=>value===2)) state.left=cycle().table.reveal;
+ const next=cells.findIndex(value=>value<2);
+ refresh(cells[i]<2?'cell-'+i:next>=0?'cell-'+next:'left');
+}
 function graph({xmin=-4,xmax=5,ymin=-4,ymax=6,points=[],segments=[],line=null,vertical=null,xName='x',yName='y',description='Coordinate diagram'}){
  const unit=25, x=v=>35+(v-xmin)*unit,y=v=>22+(ymax-v)*unit,w=x(xmax)+25,h=y(ymin)+23;
  const stroke=(a,b,c,d,cls)=>`<line class="${cls}" x1="${x(a)}" y1="${y(b)}" x2="${x(c)}" y2="${y(d)}"/>`;
@@ -104,7 +136,7 @@ function plottingModel(){
  const first=state.key==='plotting',m=first?2:3,b=first?4:-1,complete=state.left===cycle().steps.length;
  return graph({xmin:first?-9:-11,xmax:first?9:11,ymin:first?-3:-11,ymax:first?11:9,line:complete?[m,b]:null,points:complete?[-3,-2,-1,0,1,2,3].map(x=>[x,m*x+b]):[],description:'Model coordinate grid for '+cycle().title}).replaceAll('we-plot','model-plot');
 }
-function drawing(fig,id,tall){return fig?`<div class="drawing ${tall?'tall':''}">${fig}<button class="enlarge" data-enlarge="${id}" aria-label="Enlarge ${id==='left'?'I DO':'WE DO'} graph" title="Enlarge graph">⛶</button></div>`:''}
+function drawing(fig,id,tall){return fig?`<div class="drawing ${['coordinates','midpoint'].includes(state.key)||tall?'wide':''} ${tall?'tall':''}">${fig}<button class="enlarge" data-enlarge="${id}" aria-label="Enlarge ${id==='left'?'I DO':'WE DO'} graph" title="Enlarge graph">⛶</button></div>`:''}
 function enlarge(id){
  const article=main.querySelector(id==='left'?'article:first-child':'article:last-child');
  const svg=article.querySelector('svg').outerHTML.replaceAll('plotclip-','zoom-plotclip-').replaceAll('model-plot','zoom-model-plot').replaceAll('we-plot','zoom-we-plot');
@@ -112,7 +144,7 @@ function enlarge(id){
 }
 function board(){
  const c=cycle(),p=pair(),left=state.key.startsWith('plotting')?plottingModel():c.frames[state.left-1]||c.initial,right=rightGraph();
- const side=(id,label,question,steps,n,fig,tall=false)=>`<article class="side"><div class="side-top"><h2>${label}</h2><button class="reveal" id="${id}" aria-label="Reveal ${label}" ${n===steps.length?'disabled':''}>Reveal</button></div><p class="question">${question}</p>${id==='left'?table(c):''}${list(steps,n)}${drawing(fig,id,tall)}</article>`;
+ const side=(id,label,question,steps,n,fig,tall=false)=>`<article class="side"><div class="side-top"><h2>${label}</h2><button class="reveal" id="${id}" aria-label="Reveal ${label}" ${n===steps.length?'disabled':''}>Reveal</button></div><p class="question">${question}</p>${id==='left'?table(c):''}${id==='left'&&c.table?list(steps.slice(c.table.reveal),Math.max(0,n-c.table.reveal)):list(steps,n)}${drawing(fig,id,tall)}</article>`;
  return toolbar()+`<section class="lesson"><h1>${esc(c.title)}</h1><div class="layout">${rail()}<div><div class="panes">${side('left','I DO',c.model,c.steps,state.left,left,state.key.startsWith('plotting'))}${side('right','WE DO',p.question,p.steps,state.right,right)}</div><div class="rail-foot"><button id="reset">Reset</button><button id="practice">YOU DO</button><button class="primary" id="next" ${state.key===route().at(-1)?'disabled':''}>Next</button></div></div></div></section>`
 }
 function practice(){const page=BOOKS[state.path];return toolbar()+`<section class="page"><div class="layout">${rail()}<div><h1>YOU DO</h1><p class="assignment">${sheetNames[assignments[state.key][0]]} · ${assignments[state.key][1]}</p><select aria-label="Worksheet" id="sheet">${options(sheetNames,state.sheet)}</select> <a class="button primary" href="${booklet(page.sections[state.sheet])}" target="_blank" rel="noopener">Open worksheet</a><p>${state.sheet==='homework'?'Shell assignment · Q1, Q2 and Q5':''}</p><div class="actions"><button id="back">Board</button><a href="courses/booklets/Teacher-answer-key.pdf" target="_blank" rel="noopener">Answers</a></div></div></div></section>`}
@@ -121,6 +153,11 @@ function bookmark(){modal('Bookmark',`<p>${esc(group(9).name)} · ${esc(cycle().
 })}
 function refresh(focus){render();if(focus)document.getElementById(focus)?.focus({preventScroll:true})}
 function reveal(side){
+ if(side==='left' && cycle().table){
+   const cells=tableProgress(cycle());
+   const i=cells[state.activeCell]===1?state.activeCell:cells.findIndex(value=>value<2);
+   if(i>=0){revealCell(i);return}
+ }
  const max=side==='left'?cycle().steps.length:pair().steps.length;
  if(state[side]>=max)return;
  state[side]++;refresh(state[side]<max?side:(side==='left'?'right':'practice'));
@@ -131,6 +168,15 @@ function bindBoard(){
  $('#path').onchange=e=>{const path=e.target.value,k=LESSON.routes[path].includes(state.key)?state.key:LESSON.routes[path][0];startingCycle(k,path);returning=true;location.hash='teach/'+path};
  $('#cycle').onchange=e=>{startingCycle(e.target.value);refresh('cycle')};$('#bookmark').onclick=bookmark;
  if(state.practice){$('#sheet').onchange=e=>{state.sheet=e.target.value;refresh('sheet')};$('#back').onclick=()=>{state.practice=false;refresh('practice')};return}
+ main.querySelectorAll('.drawing.wide .graph').forEach(svg=>{
+   const xAxis=svg.querySelector('.axis-line');
+   const xLabel=svg.querySelector('.axis-name');
+   if(xAxis && xLabel?.textContent==='x') xLabel.setAttribute('x',xAxis.x2.baseVal.value-12);
+   const bounds=svg.getBBox();
+   const pad=4;
+   svg.setAttribute('viewBox',[bounds.x-pad,bounds.y-pad,bounds.width+2*pad,bounds.height+2*pad].join(' '));
+ });
+ main.querySelectorAll('[data-cell]').forEach(button=>button.onclick=()=>revealCell(Number(button.dataset.cell)));
  main.querySelectorAll('[data-enlarge]').forEach(btn=>btn.onclick=()=>enlarge(btn.dataset.enlarge));
  $('#left').onclick=()=>reveal('left');$('#right').onclick=()=>reveal('right');$('#reset').onclick=()=>{startingCycle(state.key);refresh('left')};
  $('#practice').onclick=()=>{state.practice=true;state.sheet=assignments[state.key][0];refresh('sheet')};

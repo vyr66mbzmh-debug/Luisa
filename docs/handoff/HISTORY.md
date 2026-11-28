@@ -2,6 +2,17 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v0.92 -->
+**Release 0.92 · GitHub #174.**
+
+The Cloudflare home page offers Shell, Remove, Hundred and A Level. Its three logo animations run at 1.5 times the previous preview speed.
+
+Each year shows its scheme of work. Shell Graphs includes Core, Higher and Advanced teaching boards, printable booklets and homework.
+
+The A Level logo returns from lessons and resource booklets to Teaching Resources, then home. The catalogue keeps its saved position and shading. Ada continues to serve v0.91.
+
+See issue #174 for production verification.
+
 <!-- LUISA-REPORT-HANDOFF v0.91 -->
 **Release 0.91 · GitHub #172.**
 

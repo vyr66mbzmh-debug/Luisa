@@ -1,15 +1,15 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v0.92 -->
-**Release 0.92 · GitHub #174.**
+<!-- LUISA-REPORT-HANDOFF v0.93 -->
+**Release 0.93 · GitHub #176.**
 
-The Cloudflare home page offers Shell, Remove, Hundred and A Level. Its three logo animations run at 1.5 times the previous preview speed.
+The Cloudflare course home opens with Compass Point and displays one automatic mathematical construction at a time below the course links.
 
-Each year shows its scheme of work. Shell Graphs includes Core, Higher and Advanced teaching boards, printable booklets and homework.
+Unit circle opens a sequence of ten unlabelled drawings. Each finishes and fades before the next begins. The footer has no playback controls and honours reduced motion.
 
-The A Level logo returns from lessons and resource booklets to Teaching Resources, then home. The catalogue keeps its saved position and shading. Ada continues to serve v0.91.
+Shell Graphs displays larger coordinate grids. Each plotting-table entry reveals the substitution first and the answer on the next press.
 
-See issue #174 for production verification.
+Ada retains v0.91. See issue #176 for production verification.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

@@ -22,13 +22,18 @@ body[data-view="entrance"]>header{display:none}
 .quadrants a strong{font:400 clamp(40px,4.1vw,72px)/1.08 Lesson,Georgia,serif}
 .quadrants a span{color:#43596b;font:400 clamp(15px,1.22vw,20px)/1.4 Lesson,Georgia,serif}
 .quadrants a:hover strong,.quadrants a:focus-visible strong{color:#795d2d;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
-.design-review{display:flex;justify-content:center;align-items:center;gap:.65rem;margin:clamp(12px,2vh,28px) 0 0;font-size:14px;color:#435565}
-.design-review select,.design-review button{font:inherit;border:1px solid #c8c6bb;border-radius:4px;background:#fffaf1aa;color:#1f3a50;min-height:35px;padding:5px 8px}.design-review [hidden]{display:none}
 @media(max-width:640px){.banner-frame{width:100%;mask-image:linear-gradient(#000 85%,transparent)}.entrance{padding-top:max(18px,6vh)}#course-plane{height:clamp(340px,59vh,540px)}.quadrants{padding:0 2%}.quadrants a strong{font-size:clamp(32px,8vw,47px)}.quadrants a span{font-size:16px}}
 @media(min-width:641px){#course-plane{height:clamp(310px,49vh,650px)}}
-.design-review{flex-wrap:wrap;padding-inline:10px}
 
 .quadrants a strong{position:relative;text-decoration:underline;text-decoration-color:#bba375;text-decoration-thickness:1px;text-underline-offset:.16em}
 .quadrants a{gap:.53em;cursor:pointer}
 .quadrants a:hover strong,.quadrants a:focus-visible strong{color:#74501f;text-decoration-color:currentColor}
 
+
+.tracer-footer{margin:clamp(32px,5vh,68px) auto 0;padding:0 clamp(12px,3vw,48px) 15px;position:relative}
+.tracer-footer::before{content:"";display:block;height:1px;background:linear-gradient(90deg,transparent,#8295a37a 23%,#bea87599 72%,transparent);margin-bottom:12px}
+.footer-trace{display:block;margin:0 auto;width:clamp(280px,33.333%,560px);max-width:100%;height:clamp(74px,7vw,105px);pointer-events:none}
+.drawing.wide .graph{display:block;width:100%;height:auto}
+.model-table button{min-width:32px;min-height:32px;padding:1px 8px;font:600 18px/1.1 Lesson,Georgia,serif;background:#e4f0fa;color:#173b58;border:1px solid #a8c6dc;border-radius:4px;box-shadow:0 1px 1px #16364b22}
+.model-table button[aria-current=true]{border-color:#39617b}
+.table-working{min-height:1.55em;margin:.4em 0;font:clamp(20px,1.5vw,28px)/1.4 Lesson,Georgia,serif}
