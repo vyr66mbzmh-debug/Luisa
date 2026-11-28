@@ -93,7 +93,7 @@ function table(c) {
  return '<table class="model-table"><tr><th scope="row">x</th>'+xs.map(x=>'<td>'+signed(x)+'</td>').join('')+'</tr><tr><th scope="row">y</th>'+row+'</tr></table><p class="table-working" aria-live="polite">'+working+'</p>';
 }
 function revealCell(i) {
- const cells=tableProgress(cycle());
+ const cells=state.cells=[...tableProgress(cycle())];
  if(cells[i]===0 || state.activeCell===i) cells[i]=Math.min(2,cells[i]+1);
  state.activeCell=i;
  if(cells.every(value=>value===2)) state.left=cycle().table.reveal;
