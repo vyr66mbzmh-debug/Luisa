@@ -1,3 +1,9 @@
+## Luisa v0.93
+
+- The Cloudflare course home opens with Compass Point and displays one automatic mathematical construction at a time below the course links.
+- Unit circle opens a sequence of ten unlabelled drawings. Each finishes and fades before the next begins. The footer has no playback controls and honours reduced motion.
+- Shell Graphs displays larger coordinate grids. Each plotting-table entry reveals the substitution first and the answer on the next press.
+
 ## Luisa v0.92
 
 - The Cloudflare home page offers Shell, Remove, Hundred and A Level. Its three logo animations run at 1.5 times the previous preview speed.

@@ -173,6 +173,8 @@ def course_entrance(page, url):
     page.goto(url)
     courses = page.get_by_role('navigation', name='Choose a course')
     expect(courses.get_by_role('link')).to_have_count(4)
+    expect(page.locator('footer canvas.footer-trace')).to_have_count(1)
+    expect(page.locator('footer button, footer select, footer figcaption')).to_have_count(0)
     for year in (9, 10, 11):
         courses.locator(f'[href="#year{year}"]').click()
         expect(page.locator('.off').first).to_be_visible()

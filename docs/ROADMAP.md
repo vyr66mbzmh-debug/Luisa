@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Cloudflare course footer v0.93
+
+The Cloudflare course home opens with Compass Point and displays one automatic mathematical construction at a time below the course links. [Issue #176](https://github.com/vyr66mbzmh-debug/Luisa/issues/176).
+
 ## Cloudflare course entrance v0.92
 
 Each year shows its scheme of work. Shell Graphs includes Core, Higher and Advanced teaching boards, printable booklets and homework. [Issue #174](https://github.com/vyr66mbzmh-debug/Luisa/issues/174).
