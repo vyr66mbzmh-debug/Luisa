@@ -12,8 +12,8 @@
     "question": "<p>(a) The diagrams below show how four rectangles can be used to find an underestimate and an overestimate for the value of <span data-math=\"\\int_0^2\\sqrt{1+x^3}\\,dx\"></span>.</p><img src=\"resources/im/y2-numerical-integration-l1-q2.svg\" alt=\"Numerical integration diagram for question 2\"><p>Find the underestimate and the overestimate from these rectangles.<br>(b) Find underestimates and overestimates for the value of <span data-math=\"\\int_0^2\\sqrt{1+x^3}\\,dx\"></span> using 8 rectangles.</p>",
     "steps": [
       "<p>Let <span data-math=\"f(x)=\\sqrt{1+x^3}\"></span>. Since it increases on the interval, left endpoints give an underestimate and right endpoints an overestimate.</p>",
-      "<p>(a) With <span data-math=\"h=0.5\"></span>, the underestimate is <span data-math=\"0.5[f(0)+f(0.5)+f(1)+f(1.5)]\\approx2.783\"></span>.</p>",
-      "<p>The overestimate is <span data-math=\"0.5[f(0.5)+f(1)+f(1.5)+f(2)]\\approx3.783\"></span>.</p>",
+      "<p>(a) With <span data-math=\"h=0.5\"></span>, the underestimate is <span data-math=\"0.5[f(0)+f(0.5)+f(1)+f(1.5)]=0.5(1+\\sqrt{1.125}+\\sqrt2+\\sqrt{4.375})\\approx2.783\"></span>.</p>",
+      "<p>The overestimate is <span data-math=\"0.5[f(0.5)+f(1)+f(1.5)+f(2)]=0.5(\\sqrt{1.125}+\\sqrt2+\\sqrt{4.375}+3)\\approx3.783\"></span>.</p>",
       "<p>(b) With <span data-math=\"h=0.25\"></span>, the left sum <span data-math=\"0.25[f(0)+f(0.25)+\\cdots+f(1.75)]\\approx3.002\"></span> and the right sum <span data-math=\"0.25[f(0.25)+f(0.5)+\\cdots+f(2)]\\approx3.502\"></span>.</p>"
     ]
   },
