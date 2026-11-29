@@ -1,0 +1,21 @@
+[
+  {
+    "id": "im/year-2-pure/functions/modulus/level-3/q1",
+    "question": "<p>Sketch the following on separate graphs. Do not use a graphical calculator or graphing software.<br>(a) <span data-math=\"y=\\big||x|-4\\big|\"></span><br>(b) <span data-math=\"y=(x+1)|x-1|\"></span><br>(c) <span data-math=\"y=|x|+|x+1|\"></span>.</p>",
+    "steps": [
+      "<p>(a) First sketch <span data-math=\"y=|x|-4\"></span>.</p><img src=\"resources/im/y2-modulus-l3-q1a-intermediate.svg\" alt=\"Absolute x minus four before reflection\">",
+      "<p>Reflect the negative portion in the x-axis to obtain <span data-math=\"y=\\big||x|-4\\big|\"></span>.</p><img src=\"resources/im/y2-modulus-l3-q1a.svg\" alt=\"Nested modulus graph\">",
+      "<p>(b) For <span data-math=\"x&gt;1\"></span>, <span data-math=\"y=(x+1)(x-1)\"></span>; for <span data-math=\"x&lt;1\"></span>, <span data-math=\"y=-(x+1)(x-1)\"></span>.</p><img src=\"resources/im/y2-modulus-l3-q1b.svg\" alt=\"Graph of x plus one times absolute x minus one\">",
+      "<p>(c) For <span data-math=\"x&gt;0\"></span>, <span data-math=\"y=2x+1\"></span>; for <span data-math=\"-1&lt;x&lt;0\"></span>, <span data-math=\"y=1\"></span>; for <span data-math=\"x&lt;-1\"></span>, <span data-math=\"y=-2x-1\"></span>.</p><img src=\"resources/im/y2-modulus-l3-q1c.svg\" alt=\"Sum of two modulus functions\">"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/modulus/level-3/q2",
+    "question": "<p>Solve the inequality <span data-math=\"x^2-4|x|+3&lt;0\"></span>.</p>",
+    "steps": [
+      "<p>For <span data-math=\"x&gt;0\"></span>, <span data-math=\"x^2-4x+3=(x-1)(x-3)&lt;0\"></span>, giving <span data-math=\"1&lt;x&lt;3\"></span>.</p>",
+      "<p>For <span data-math=\"x&lt;0\"></span>, <span data-math=\"x^2+4x+3=(x+1)(x+3)&lt;0\"></span>, giving <span data-math=\"-3&lt;x&lt;-1\"></span>. At <span data-math=\"x=0\"></span> the inequality is false.</p>",
+      "<p>The solution is <span data-math=\"-3&lt;x&lt;-1\"></span> or <span data-math=\"1&lt;x&lt;3\"></span>. The graph compares <span data-math=\"x^2+3\"></span> with <span data-math=\"4|x|\"></span>.</p><img src=\"resources/im/y2-modulus-l3-q2.svg\" alt=\"Comparison of x squared plus three and four absolute x\">"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.65cm,y=.65cm]
+\draw[->] (-2,0)--(5,0) node[right] {$x$}; \draw[->] (0,-1)--(0,5) node[above] {$y$};
+\draw[very thick,blue,domain=-2:5,samples=100] plot (\x,{abs(\x-2)});
+\end{tikzpicture}
+\end{document}

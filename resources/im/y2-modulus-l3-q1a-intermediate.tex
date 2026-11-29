@@ -1,0 +1,8 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.6cm,y=.6cm]
+\draw[->] (-6,0)--(6.3,0) node[right] {$x$}; \draw[->] (0,-5)--(0,4.3) node[above] {$y$};
+\begin{scope}\clip (-6,-5) rectangle (6,4);
+\draw[very thick,blue,domain=-6:6,samples=200] plot (\x,{abs(\x)-4});
+\end{scope}\end{tikzpicture}
+\end{document}

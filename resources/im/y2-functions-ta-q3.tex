@@ -1,0 +1,5 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[>=stealth,scale=.8]\draw[->] (-.5,0)--(6,0) node[right] {$x$};\draw[->] (0,-4)--(0,2) node[above] {$y$};\draw[dashed] (0,1)--(6,1) node[right] {$1$};\draw[very thick,red,domain=.21:6,samples=150] plot (\x,{1-1/\x});\fill (1,0) circle (1.5pt) node[below] {$1$};\end{tikzpicture}
+\end{document}
