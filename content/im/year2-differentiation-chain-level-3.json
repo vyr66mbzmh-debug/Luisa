@@ -1,0 +1,29 @@
+[
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-3/q1",
+    "question": "<p>The curve <span data-math=\"y=(ax+b)^3\"></span> passes through the point (0, 8) and has gradient 60 there. Find the values of a and b.</p>",
+    "steps": [
+      "<p>At <span data-math=\"(0,8)\"></span>, <span data-math=\"b^3=8\"></span>, hence <span data-math=\"b=2\"></span>.</p>",
+      "<p>Differentiate: <span data-math=\"dy/dx=3a(ax+b)^2=3a(ax+2)^2\"></span>. At <span data-math=\"x=0\"></span>, <span data-math=\"12a=60\"></span>, so <span data-math=\"a=5\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-3/q2",
+    "question": "<p>(a) Use the chain rule to find the coordinates of the stationary point of the curve <span data-math=\"y=((x+1)/x)^4\"></span>. Hint: rewrite the expression in the bracket in a suitable form.<br>(b) Repeat (a) for the curve <span data-math=\"y=x\\sqrt{x+1}\"></span>. Hint: use <span data-math=\"x=\\sqrt{x^2}\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=(1+1/x)^4\"></span> and <span data-math=\"dy/dx=4(1+1/x)^3(-1/x^2)=-4(1+1/x)^3/x^2\"></span>. For <span data-math=\"x\\ne0\"></span> this vanishes at <span data-math=\"x=-1\"></span>, where <span data-math=\"y=0\"></span>. The stationary point is (−1,0).</p>",
+      "<p>(b) The hint <span data-math=\"x=\\sqrt{x^2}\"></span> holds only for <span data-math=\"x\\ge0\"></span>; <span data-math=\"\\sqrt{x^2}=|x|\"></span>. For the negative stationary point use <span data-math=\"y=-\\sqrt{x^3+x^2}\"></span> when <span data-math=\"-1&lt;x&lt;0\"></span>. Differentiating gives <span data-math=\"dy/dx=-(3x^2+2x)/(2\\sqrt{x^3+x^2})=(3x+2)/(2\\sqrt{x+1})\"></span>.</p>",
+      "<p>Setting this to zero gives <span data-math=\"x=-2/3\"></span> and <span data-math=\"y=(-2/3)\\sqrt{1/3}=-2/(3\\sqrt3)\"></span>. The stationary point is <span data-math=\"(-2/3,-2/(3\\sqrt3))\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-3/q3",
+    "question": "<p>(a) Describe the transformations mapping <span data-math=\"y=x^4\"></span> to <span data-math=\"y=2(x-1)^4\"></span>.<br>(b) The point P is transformed to point P′ (3, 32). Find the coordinates of P.<br>(c) Hence find the gradient of the transformed curve at point P′.<br>(d) Verify this by directly differentiating the transformed curve using the chain rule.</p>",
+    "steps": [
+      "<p>(a) Stretch by factor 2 parallel to the y-axis and translate one unit to the right.</p>",
+      "<p>(b) Reversing the transformations gives <span data-math=\"P=(2,16)\"></span>.</p>",
+      "<p>(c) On <span data-math=\"y=x^4\"></span>, <span data-math=\"dy/dx=4x^3\"></span>. At <span data-math=\"x=2\"></span> the gradient is 32; the vertical stretch doubles it to 64.</p>",
+      "<p>(d) <span data-math=\"d[2(x-1)^4]/dx=8(x-1)^3\"></span>. At <span data-math=\"x=3\"></span> the gradient is <span data-math=\"8(2)^3=64\"></span>.</p>"
+    ]
+  }
+]

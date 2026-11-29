@@ -1,0 +1,8 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.8cm,y=0.12cm]
+\draw[->] (-1.5,0)--(4.2,0) node[right] {$x$}; \draw[->] (0,-30)--(0,12) node[above] {$y$};
+\begin{scope}\clip (-1.5,-30) rectangle (4,12);
+\draw[very thick,blue,domain=-1.5:4,samples=200] plot (\x,{(\x+1)*(\x-3)^3});
+\end{scope}\end{tikzpicture}
+\end{document}

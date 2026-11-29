@@ -1,0 +1,8 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.8cm,y=0.3cm]
+\draw[->] (-0.3,0)--(3.2,0) node[right] {$x$}; \draw[->] (0,-1)--(0,14) node[above] {$y$};
+\begin{scope}\clip (-0.3,-1) rectangle (3,14);
+\draw[very thick,blue,domain=-0.3:3,samples=200] plot (\x,{3*(\x)^4-16*(\x)^3+30*(\x)^2-24*\x+12});
+\end{scope}\end{tikzpicture}
+\end{document}

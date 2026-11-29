@@ -1,0 +1,8 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.8cm,y=0.65cm]
+\draw[->] (-1.5,0)--(2.7,0) node[right] {$x$}; \draw[->] (0,-3)--(0,5) node[above] {$y$};
+\begin{scope}\clip (-1.5,-3) rectangle (2.5,5);
+\draw[very thick,blue,domain=-1.5:2.5,samples=200] plot (\x,{(\x)^4-2*(\x)^3});
+\end{scope}\end{tikzpicture}
+\end{document}
