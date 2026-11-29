@@ -41,8 +41,8 @@
     "question": "<p>Two circles with centres A and B intersect at points P and Q such that <span data-math=\"\\angle APB\"></span> is a right angle and <span data-math=\"\\angle PAQ=\\pi/3\"></span>. If AB = 10 cm, find the length of the perimeter of the region common to the two circles.</p>",
     "steps": [
       "<img src=\"resources/im/y2-circular-l2-q5.svg\" alt=\"Intersecting circles and the right triangle APB, showing radii r A and r B and AB equals 10\">",
-      "<p>The right triangle has <span data-math=\"AB=10\"></span> and <span data-math=\"\\angle PAB=\\pi/6\"></span>. Thus <span data-math=\"r_A=10\\cos(\\pi/6)=5\\sqrt3\"></span>, and arc PQ centred at A has length <span data-math=\"r_A\\pi/3=5\\sqrt3\\pi/3\"></span>.</p>",
-      "<p>Also <span data-math=\"r_B=10\\sin(\\pi/6)=5\"></span>, and its arc PQ has length <span data-math=\"r_B(2\\pi/3)=10\\pi/3\"></span>. The common-region perimeter is <span data-math=\"5\\sqrt3\\pi/3+10\\pi/3=19.5\"></span> cm (3 s.f.).</p>"
+      "<p>The right triangle has <span data-math=\"AB=10\"></span> and <span data-math=\"\\angle PAB=\\pi/6\"></span>. Thus <span data-math=\"r_A=10\\cos(\\pi/6)=10\\times\\sqrt3/2=5\\sqrt3\"></span>, and arc PQ centred at A has length <span data-math=\"r_A\\pi/3=5\\sqrt3\\pi/3\"></span>.</p>",
+      "<p>Also <span data-math=\"r_B=10\\sin(\\pi/6)=10\\times1/2=5\"></span>, and its arc PQ has length <span data-math=\"r_B(2\\pi/3)=10\\pi/3\"></span>. The common-region perimeter is <span data-math=\"5\\sqrt3\\pi/3+10\\pi/3=19.5\"></span> cm (3 s.f.).</p>"
     ]
   },
   {
@@ -51,7 +51,7 @@
     "steps": [
       "<img src=\"resources/im/y2-circular-l2-q6.svg\" alt=\"Circle of radius 6 with parallel chords AD of length 11 and BC of length 8\">",
       "<p>Let <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span> be the central angles subtended by the 11 cm and 8 cm chords. <span data-math=\"2(6)\\sin(\\alpha/2)=11\"></span>, so <span data-math=\"\\alpha=2.319\"></span>; and <span data-math=\"2(6)\\sin(\\beta/2)=8\"></span>, so <span data-math=\"\\beta=1.459\"></span>.</p>",
-      "<p>The intervening arcs together have length <span data-math=\"6(\\alpha-\\beta)=5.16\"></span> cm. The perimeter is <span data-math=\"11+8+5.16=24.2\"></span> cm (3 s.f.).</p>",
+      "<p>The larger chord subtends an arc of length <span data-math=\"6\\alpha\"></span> and the smaller an arc of length <span data-math=\"6\\beta\"></span>. The intervening arcs together have length <span data-math=\"6(\\alpha-\\beta)=5.16\"></span> cm. The perimeter is <span data-math=\"11+8+5.16=24.2\"></span> cm (3 s.f.).</p>",
       "<p>Sector OAD has area <span data-math=\"18\\alpha\"></span> and triangle OAD has area <span data-math=\"18\\sin\\alpha\"></span>, so the larger minor segment has area <span data-math=\"18(\\alpha-\\sin\\alpha)\"></span>. Similarly the smaller has area <span data-math=\"18(\\beta-\\sin\\beta)\"></span>. Their difference is <span data-math=\"18(\\alpha-\\sin\\alpha)-18(\\beta-\\sin\\beta)=20.2\"></span> cm² (3 s.f.).</p>"
     ]
   },
