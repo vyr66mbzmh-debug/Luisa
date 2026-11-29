@@ -26,8 +26,8 @@
     "steps": [
       "<p>(a) Factor the difference of squares: <span data-math=\"(\\cos^2x+\\sin^2x)(\\cos^2x-\\sin^2x)=1\\cdot\\cos2x\"></span>.</p>",
       "<p>(b) Multiply numerator and denominator by <span data-math=\"\\cos x+\\sin x\"></span>: <span data-math=\"(\\cos^2x-\\sin^2x)/(\\cos^2x+2\\sin x\\cos x+\\sin^2x)=\\cos2x/(1+\\sin2x)\"></span>.</p>",
-      "<p>(c) Multiply numerator and denominator by <span data-math=\"\\sin^2x\"></span>: <span data-math=\"(\\cos^2x-\\sin^2x)/(\\cos^2x+\\sin^2x)=\\cos2x\"></span>.</p>",
-      "<p>(d) A common denominator gives <span data-math=\"[\\sin^2x+(1-\\cos x)(1+\\cos x)]/[(1+\\cos x)\\sin x]=2\\sin x/(1+\\cos x)\"></span>. Using <span data-math=\"\\sin x=2\\sin(x/2)\\cos(x/2)\"></span> and <span data-math=\"1+\\cos x=2\\cos^2(x/2)\"></span> gives <span data-math=\"2\\tan(x/2)\"></span>.</p>"
+      "<p>(c) Substitute <span data-math=\"(\\cot^2x-1)/(\\cot^2x+1)=(\\cos^2x/\\sin^2x-1)/(\\cos^2x/\\sin^2x+1)\"></span>. Multiply numerator and denominator by <span data-math=\"\\sin^2x\"></span>: <span data-math=\"(\\cos^2x-\\sin^2x)/(\\cos^2x+\\sin^2x)=\\cos2x\"></span>.</p>",
+      "<p>(d) A common denominator gives <span data-math=\"[\\sin^2x+(1-\\cos x)(1+\\cos x)]/[(1+\\cos x)\\sin x]=(\\sin^2x+1-\\cos^2x)/[(1+\\cos x)\\sin x]=2\\sin^2x/[(1+\\cos x)\\sin x]=2\\sin x/(1+\\cos x)\"></span>. Using <span data-math=\"\\sin x=2\\sin(x/2)\\cos(x/2)\"></span> and <span data-math=\"1+\\cos x=2\\cos^2(x/2)\"></span> gives <span data-math=\"[4\\sin(x/2)\\cos(x/2)]/[2\\cos^2(x/2)]=2\\sin(x/2)/\\cos(x/2)=2\\tan(x/2)\"></span>.</p>"
     ]
   },
   {
