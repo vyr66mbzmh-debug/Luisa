@@ -1,0 +1,7 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=3cm,y=3cm,>=stealth]
+\draw[->] (-.25,0)--(1.45,0) node[right] {$x$};\draw[->] (0,-.25)--(0,1.45) node[above] {$y$};
+\draw[dashed] (1,0)--(1,1);\node[below] at (1,0) {$1$};
+\draw[black,thick,domain=-.2:1.35] plot (\x,\x);\draw[green!50!black,thick,domain=0:1.35,samples=90] plot (\x,{sqrt(\x)});\draw[red!75,thick,domain=-.2:1.25,samples=90] plot (\x,{2^\x-1});
+\node[green!50!black] at (.38,.8) {$y=\sqrt{x}$};\node[red!75] at (1.03,.55) {$y=2^x-1$};\node[black] at (1.27,1.12) {$y=x$};
+\end{tikzpicture}\end{document}
