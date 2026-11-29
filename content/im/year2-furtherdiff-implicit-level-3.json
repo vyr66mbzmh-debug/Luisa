@@ -1,0 +1,29 @@
+[
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-3/q1",
+    "question": "<p>The normal to the curve <span data-math=\"x^2+xy+2y^2=8\"></span> at the point <span data-math=\"(a,b)\"></span> has gradient <span data-math=\"4\"></span>. Find the possible values of <span data-math=\"a\"></span> and <span data-math=\"b\"></span>.</p>",
+    "steps": [
+      "<p>Differentiate: <span data-math=\"2x+x\\frac{dy}{dx}+y+4y\\frac{dy}{dx}=0\"></span>.</p>",
+      "<p>The tangent gradient is <span data-math=\"-\\frac14\"></span>. Substitute <span data-math=\"x=a\"></span>, <span data-math=\"y=b\"></span> and <span data-math=\"\\frac{dy}{dx}=-\\frac14\"></span>: <span data-math=\"2a-\\frac14a+b-b=0\"></span>. Hence <span data-math=\"a=0\"></span>.</p>",
+      "<p>Substitute into the curve: <span data-math=\"2b^2=8\"></span>, giving <span data-math=\"b=\\pm2\"></span>. Thus <span data-math=\"(a,b)=(0,2)\"></span> or <span data-math=\"(0,-2)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-3/q2",
+    "question": "<p>(a) Use the product rule to find the gradient of the curve <span data-math=\"y=xe^x\"></span> at the point <span data-math=\"x=-1\"></span>.<br>(b) By considering <span data-math=\"\\ln y\"></span>, obtain the same result using implicit differentiation.</p>",
+    "steps": [
+      "<p>(a) The product rule gives <span data-math=\"\\frac{dy}{dx}=xe^x+e^x\"></span>. At <span data-math=\"x=-1\"></span> this is <span data-math=\"-e^{-1}+e^{-1}=0\"></span>.</p>",
+      "<p>(b) At <span data-math=\"x=-1\"></span> the value of <span data-math=\"y\"></span> is negative, so the real logarithm <span data-math=\"\\ln y\"></span> in the question is undefined. Use <span data-math=\"\\ln|y|\"></span> instead: <span data-math=\"\\ln|y|=\\ln|x|+x\"></span>.</p>",
+      "<p>Implicit differentiation gives <span data-math=\"\\frac1y\\frac{dy}{dx}=\\frac1x+1\"></span>. At <span data-math=\"x=-1\"></span> the right-hand side is zero; since <span data-math=\"y=-e^{-1}\\ne0\"></span>, the gradient is <span data-math=\"0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-3/q3",
+    "question": "<p>(a) Given <span data-math=\"y=\\tan x\"></span>, use the quotient rule to show that <span data-math=\"\\frac{dy}{dx}=1+\\tan^2 x\"></span>.<br>(b) Given instead that <span data-math=\"\\tan x+\\tan y=4\"></span>, find the value of <span data-math=\"\\frac{dy}{dx}\"></span> when <span data-math=\"x=\\frac\\pi4\"></span>.</p>",
+    "steps": [
+      "<p>(a) Write <span data-math=\"y=\\frac{\\sin x}{\\cos x}\"></span>. By the quotient rule, <span data-math=\"\\frac{dy}{dx}=\\frac{\\cos^2x+\\sin^2x}{\\cos^2x}=1+\\tan^2x\"></span>.</p>",
+      "<p>(b) Differentiating gives <span data-math=\"(1+\\tan^2x)+(1+\\tan^2y)\\frac{dy}{dx}=0\"></span>.</p>",
+      "<p>At <span data-math=\"x=\\pi/4\"></span>, <span data-math=\"\\tan x=1\"></span> and <span data-math=\"\\tan y=3\"></span>. Hence <span data-math=\"2+10\\frac{dy}{dx}=0\"></span>, giving <span data-math=\"\\frac{dy}{dx}=-\\frac15\"></span>.</p>"
+    ]
+  }
+]
