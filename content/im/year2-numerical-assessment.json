@@ -1,0 +1,189 @@
+[
+  {
+    "id": "im/year-2-pure/numerical-methods/assessment/q1",
+    "question": "<p>(a) By considering turning points, show that <span data-math=\"x^3-3x^2+5=0\"></span> has only one real root and that this root lies between −2 and −1. [4]<br>(b) Show that this root is −1.104, correct to 3 d.p. [2]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"f\\prime(x)=3x^2-6x=3x(x-2)\"></span>, giving stationary points at <span data-math=\"x=0,2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Their values are <span data-math=\"f(0)=5,\\ f(2)=1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Both extrema lie above the axis; with cubic end behaviour there is exactly one real root. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"f(-2)=-15,\\ f(-1)=1\"></span> gives a sign change, placing it in <span data-math=\"(-2,-1)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"f(-1.1045)\\approx-0.00716\"></span> and <span data-math=\"f(-1.1035)\\approx0.00312\"></span>. <strong>[M1]</strong></p>",
+      "<p>Continuity and the sign change verify −1.104 to 3 d.p. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"f\\prime(x)=3x^2-6x=3x(x-2)\"></span>, giving stationary points at <span data-math=\"x=0,2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Their values are <span data-math=\"f(0)=5,\\ f(2)=1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Both extrema lie above the axis; with cubic end behaviour there is exactly one real root. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"f(-2)=-15,\\ f(-1)=1\"></span> gives a sign change, placing it in <span data-math=\"(-2,-1)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"f(-1.1045)\\approx-0.00716\"></span> and <span data-math=\"f(-1.1035)\\approx0.00312\"></span>. <strong>[M1]</strong></p>",
+      "<p>Continuity and the sign change verify −1.104 to 3 d.p. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"f\\prime(x)=3x^2-6x=3x(x-2)\"></span>, giving stationary points at <span data-math=\"x=0,2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Their values are <span data-math=\"f(0)=5,\\ f(2)=1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Both extrema lie above the axis; with cubic end behaviour there is exactly one real root. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"f(-2)=-15,\\ f(-1)=1\"></span> gives a sign change, placing it in <span data-math=\"(-2,-1)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"f(-1.1045)\\approx-0.00716\"></span> and <span data-math=\"f(-1.1035)\\approx0.00312\"></span>. <strong>[M1]</strong></p>",
+      "<p>Continuity and the sign change verify −1.104 to 3 d.p. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/assessment/q2",
+    "question": "<p>(a) Show that the equation <span data-math=\"e^x=x^3-1\"></span> has a real root between <span data-math=\"x=2\"></span> and <span data-math=\"x=3\"></span>. [2]<br>(b) Use the iterative formula <span data-math=\"x_{n+1}=(e^{x_n}+1)/x_n^2\"></span>, starting from <span data-math=\"x_0=2\"></span>, to find two further approximations to the root. [4]<br>(c) Show that the root is 2.081 correct to 3 decimal places. [2]</p>",
+    "steps": [
+      "<p>(a) For <span data-math=\"f(x)=e^x-x^3+1\"></span>, <span data-math=\"f(2)\\approx0.389\"></span> and <span data-math=\"f(3)\\approx-5.914\"></span>. <strong>[M1]</strong></p>",
+      "<p>Continuity and the sign change establish a root in <span data-math=\"(2,3)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) Substitute <span data-math=\"x_0=2\"></span> into the iteration. <strong>[M1]</strong></p>",
+      "<p>Obtain <span data-math=\"x_1=(e^2+1)/4\\approx2.09726\"></span>. <strong>[A1]</strong></p>",
+      "<p>Substitute <span data-math=\"x_1\"></span> into the iteration. <strong>[M1]</strong></p>",
+      "<p>Obtain <span data-math=\"x_2\\approx2.07885\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) <span data-math=\"f(2.0805)\\approx0.00307\"></span> and <span data-math=\"f(2.0815)\\approx-0.00191\"></span>. <strong>[M1]</strong></p>",
+      "<p>The sign change verifies 2.081 to 3 d.p. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) For <span data-math=\"f(x)=e^x-x^3+1\"></span>, <span data-math=\"f(2)\\approx0.389\"></span> and <span data-math=\"f(3)\\approx-5.914\"></span>. <strong>[M1]</strong></p>",
+      "<p>Continuity and the sign change establish a root in <span data-math=\"(2,3)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) Substitute <span data-math=\"x_0=2\"></span> into the iteration. <strong>[M1]</strong></p>",
+      "<p>Obtain <span data-math=\"x_1=(e^2+1)/4\\approx2.09726\"></span>. <strong>[A1]</strong></p>",
+      "<p>Substitute <span data-math=\"x_1\"></span> into the iteration. <strong>[M1]</strong></p>",
+      "<p>Obtain <span data-math=\"x_2\\approx2.07885\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) <span data-math=\"f(2.0805)\\approx0.00307\"></span> and <span data-math=\"f(2.0815)\\approx-0.00191\"></span>. <strong>[M1]</strong></p>",
+      "<p>The sign change verifies 2.081 to 3 d.p. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) For <span data-math=\"f(x)=e^x-x^3+1\"></span>, <span data-math=\"f(2)\\approx0.389\"></span> and <span data-math=\"f(3)\\approx-5.914\"></span>. <strong>[M1]</strong></p>",
+      "<p>Continuity and the sign change establish a root in <span data-math=\"(2,3)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) Substitute <span data-math=\"x_0=2\"></span> into the iteration. <strong>[M1]</strong></p>",
+      "<p>Obtain <span data-math=\"x_1=(e^2+1)/4\\approx2.09726\"></span>. <strong>[A1]</strong></p>",
+      "<p>Substitute <span data-math=\"x_1\"></span> into the iteration. <strong>[M1]</strong></p>",
+      "<p>Obtain <span data-math=\"x_2\\approx2.07885\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) <span data-math=\"f(2.0805)\\approx0.00307\"></span> and <span data-math=\"f(2.0815)\\approx-0.00191\"></span>. <strong>[M1]</strong></p>",
+      "<p>The sign change verifies 2.081 to 3 d.p. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/assessment/q3",
+    "question": "<p>(a) Show that the gradient of <span data-math=\"y=2x^3+4x-5\"></span> is always positive and deduce that the equation <span data-math=\"2x^3+4x-5=0\"></span> has one real root only. [2]<br>(b) Show that this root lies between <span data-math=\"x=0\"></span> and <span data-math=\"x=1\"></span>. [2]<br>(c) Show that the equation can be rearranged into the form <span data-math=\"x=5/(2x^2+4)\"></span>. [2]<br>(d) Using the iterative formula <span data-math=\"x_{n+1}=5/(2x_n^2+4)\"></span> and starting from <span data-math=\"x_0=1\"></span>, find the next two approximations <span data-math=\"x_1\"></span> and <span data-math=\"x_2\"></span> to the root. [4]<br>(e) The diagram below shows part of the graphs of <span data-math=\"y=x\"></span> and <span data-math=\"y=5/(2x^2+4)\"></span>, and the position of <span data-math=\"x_0\"></span>.</p><img src=\"resources/im/y2-numerical-ta-q3.svg\" alt=\"Line y equals x and iteration function\"><p>Copy the diagram and draw on it a staircase or cobweb diagram to illustrate how the iterations converge to the root. Indicate the positions of <span data-math=\"x_1\"></span> and <span data-math=\"x_2\"></span> on the <span data-math=\"x\"></span>-axis. [2]<br>(f) Show that the root is 0.893 correct to 3 decimal places. [2]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"dy/dx=6x^2+4&gt;0\"></span> for all real <span data-math=\"x\"></span>. <strong>[B1]</strong></p>",
+      "<p>The cubic is strictly increasing and has opposite end behaviour, so it has one real root. <strong>[A1]</strong></p>",
+      "<p>(b) For <span data-math=\"f(x)=2x^3+4x-5\"></span>, <span data-math=\"f(0)=-5,\\ f(1)=1\"></span>. <strong>[M1]</strong></p>",
+      "<p>The sign change gives a root in <span data-math=\"(0,1)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) Rearrange to <span data-math=\"x(2x^2+4)=5\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"x=5/(2x^2+4)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(d) Substitute <span data-math=\"x_0=1\"></span> to get <span data-math=\"x_1=5/(2+4)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"x_1\\approx0.8333\"></span>. <strong>[A1]</strong></p>",
+      "<p>Substitute <span data-math=\"x_1\"></span> into the iteration. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"x_2\\approx0.9278\"></span>. <strong>[A1]</strong></p>",
+      "<p>(e) Draw successive vertical steps to the iteration curve and horizontal steps to <span data-math=\"y=x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Show and label <span data-math=\"x_1\"></span> and <span data-math=\"x_2\"></span> in the correct order. <strong>[A1]</strong></p>",
+      "<p>(f) <span data-math=\"f(0.8925)\\approx-0.00815\"></span> and <span data-math=\"f(0.8935)\\approx0.000638\"></span>. <strong>[M1]</strong></p>",
+      "<p>The sign change verifies 0.893 to 3 d.p. <strong>[A1]</strong></p>",
+      "<p>A cobweb sketch:</p><img src=\"resources/im/y2-numerical-ta-q3-sol.svg\" alt=\"Cobweb iteration converging with x zero, x one and x two marked\">"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"dy/dx=6x^2+4&gt;0\"></span> for all real <span data-math=\"x\"></span>. <strong>[B1]</strong></p>",
+      "<p>The cubic is strictly increasing and has opposite end behaviour, so it has one real root. <strong>[A1]</strong></p>",
+      "<p>(b) For <span data-math=\"f(x)=2x^3+4x-5\"></span>, <span data-math=\"f(0)=-5,\\ f(1)=1\"></span>. <strong>[M1]</strong></p>",
+      "<p>The sign change gives a root in <span data-math=\"(0,1)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) Rearrange to <span data-math=\"x(2x^2+4)=5\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"x=5/(2x^2+4)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(d) Substitute <span data-math=\"x_0=1\"></span> to get <span data-math=\"x_1=5/(2+4)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"x_1\\approx0.8333\"></span>. <strong>[A1]</strong></p>",
+      "<p>Substitute <span data-math=\"x_1\"></span> into the iteration. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"x_2\\approx0.9278\"></span>. <strong>[A1]</strong></p>",
+      "<p>(e) Draw successive vertical steps to the iteration curve and horizontal steps to <span data-math=\"y=x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Show and label <span data-math=\"x_1\"></span> and <span data-math=\"x_2\"></span> in the correct order. <strong>[A1]</strong></p>",
+      "<p>(f) <span data-math=\"f(0.8925)\\approx-0.00815\"></span> and <span data-math=\"f(0.8935)\\approx0.000638\"></span>. <strong>[M1]</strong></p>",
+      "<p>The sign change verifies 0.893 to 3 d.p. <strong>[A1]</strong></p>",
+      "<p>A cobweb sketch:</p><img src=\"resources/im/y2-numerical-ta-q3-sol.svg\" alt=\"Cobweb iteration converging with x zero, x one and x two marked\">"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"dy/dx=6x^2+4&gt;0\"></span> for all real <span data-math=\"x\"></span>. <strong>[B1]</strong></p>",
+      "<p>The cubic is strictly increasing and has opposite end behaviour, so it has one real root. <strong>[A1]</strong></p>",
+      "<p>(b) For <span data-math=\"f(x)=2x^3+4x-5\"></span>, <span data-math=\"f(0)=-5,\\ f(1)=1\"></span>. <strong>[M1]</strong></p>",
+      "<p>The sign change gives a root in <span data-math=\"(0,1)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) Rearrange to <span data-math=\"x(2x^2+4)=5\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"x=5/(2x^2+4)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(d) Substitute <span data-math=\"x_0=1\"></span> to get <span data-math=\"x_1=5/(2+4)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"x_1\\approx0.8333\"></span>. <strong>[A1]</strong></p>",
+      "<p>Substitute <span data-math=\"x_1\"></span> into the iteration. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"x_2\\approx0.9278\"></span>. <strong>[A1]</strong></p>",
+      "<p>(e) Draw successive vertical steps to the iteration curve and horizontal steps to <span data-math=\"y=x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Show and label <span data-math=\"x_1\"></span> and <span data-math=\"x_2\"></span> in the correct order. <strong>[A1]</strong></p>",
+      "<p>(f) <span data-math=\"f(0.8925)\\approx-0.00815\"></span> and <span data-math=\"f(0.8935)\\approx0.000638\"></span>. <strong>[M1]</strong></p>",
+      "<p>The sign change verifies 0.893 to 3 d.p. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/assessment/q4",
+    "question": "<p>A sector AOB of a circle with radius 10 cm and centre O has an angle AOB of <span data-math=\"\\theta\"></span> radians. The chord AB divides the sector into two regions of equal area.</p><img src=\"resources/im/y2-numerical-ta-q4.svg\" alt=\"Circular sector AOB with chord AB\"><p>(a) Show that <span data-math=\"\\theta\"></span> satisfies the equation <span data-math=\"2\\sin\\theta-\\theta=0\"></span>. [2]<br>(b) Use 3 iterations of the Newton-Raphson method, starting from <span data-math=\"\\theta=2\"></span>, to find the value of <span data-math=\"\\theta\"></span> correct to 4 decimal places. [4]</p>",
+    "steps": [
+      "<p>(a) Sector area is <span data-math=\"50\\theta\"></span> and triangle area is <span data-math=\"50\\sin\\theta\"></span>. <strong>[M1]</strong></p>",
+      "<p>Equal regions imply <span data-math=\"50\\sin\\theta=25\\theta\"></span>, hence <span data-math=\"2\\sin\\theta-\\theta=0\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) Use <span data-math=\"f(\\theta)=2\\sin\\theta-\\theta,\\ f\\prime(\\theta)=2\\cos\\theta-1\"></span> in Newton-Raphson. <strong>[M1]</strong></p>",
+      "<p>Starting at 2 gives <span data-math=\"\\theta_1\\approx1.900995594,\\ \\theta_2\\approx1.895511645\"></span>. <strong>[A1]</strong></p>",
+      "<p>The third iterate is <span data-math=\"\\theta_3\\approx1.895494267\"></span>. <strong>[M1]</strong></p>",
+      "<p>The solution is <span data-math=\"1.8955\"></span> to 4 d.p.; the sign change at 1.89545 and 1.89555 verifies it. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Sector area is <span data-math=\"50\\theta\"></span> and triangle area is <span data-math=\"50\\sin\\theta\"></span>. <strong>[M1]</strong></p>",
+      "<p>Equal regions imply <span data-math=\"50\\sin\\theta=25\\theta\"></span>, hence <span data-math=\"2\\sin\\theta-\\theta=0\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) Use <span data-math=\"f(\\theta)=2\\sin\\theta-\\theta,\\ f\\prime(\\theta)=2\\cos\\theta-1\"></span> in Newton-Raphson. <strong>[M1]</strong></p>",
+      "<p>Starting at 2 gives <span data-math=\"\\theta_1\\approx1.900995594,\\ \\theta_2\\approx1.895511645\"></span>. <strong>[A1]</strong></p>",
+      "<p>The third iterate is <span data-math=\"\\theta_3\\approx1.895494267\"></span>. <strong>[M1]</strong></p>",
+      "<p>The solution is <span data-math=\"1.8955\"></span> to 4 d.p.; the sign change at 1.89545 and 1.89555 verifies it. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) Sector area is <span data-math=\"50\\theta\"></span> and triangle area is <span data-math=\"50\\sin\\theta\"></span>. <strong>[M1]</strong></p>",
+      "<p>Equal regions imply <span data-math=\"50\\sin\\theta=25\\theta\"></span>, hence <span data-math=\"2\\sin\\theta-\\theta=0\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) Use <span data-math=\"f(\\theta)=2\\sin\\theta-\\theta,\\ f\\prime(\\theta)=2\\cos\\theta-1\"></span> in Newton-Raphson. <strong>[M1]</strong></p>",
+      "<p>Starting at 2 gives <span data-math=\"\\theta_1\\approx1.900995594,\\ \\theta_2\\approx1.895511645\"></span>. <strong>[A1]</strong></p>",
+      "<p>The third iterate is <span data-math=\"\\theta_3\\approx1.895494267\"></span>. <strong>[M1]</strong></p>",
+      "<p>The solution is <span data-math=\"1.8955\"></span> to 4 d.p.; the sign change at 1.89545 and 1.89555 verifies it. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/assessment/q5",
+    "question": "<p>The diagram shows a cross-section of a tunnel. The height is measured in metres every 0.5 metres along the cross section.</p><img src=\"resources/im/y2-numerical-ta-q5.svg\" alt=\"Tunnel profile with five labelled height measurements\"><p>(a) Use the trapezium rule to estimate the area of the cross-section. [4]<br>(b) Is it an under-estimate or over-estimate? [1]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{0.5}{2}[0+0+2(1.35+1.84+1.85+2.12+1.86)]=4.51\"></span> square metres.</p>",
+      "<p>(b) The source describes this as an underestimate because most drawn trapezia lie below the profile. The measured ordinates alone do not determine the error: without the exact curve, portions between measurements could alter the true area. The conclusion depends on treating the drawn profile as accurate.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/assessment/q6",
+    "question": "<p>An estimate is required for the integral <span data-math=\"\\int_0^1x\\sqrt{x^3+1}\\,dx\"></span>. Using 5 rectangles, find overestimates and underestimates for the value of the integral. [6]</p>",
+    "steps": [
+      "<p>Each rectangle has width <span data-math=\"0.2\"></span>. The integrand is increasing on <span data-math=\"[0,1]\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use right endpoints for an overestimate. <strong>[M1]</strong></p>",
+      "<p>The upper sum is <span data-math=\"0.2\\sum_{i=1}^{5}(0.2i)\\sqrt{1+(0.2i)^3}\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives approximately <span data-math=\"0.735\"></span>. <strong>[A1]</strong></p>",
+      "<p>Use left endpoints <span data-math=\"0,0.2,0.4,0.6,0.8\"></span> for the lower sum. <strong>[M1]</strong></p>",
+      "<p>This gives approximately <span data-math=\"0.452\"></span>. <strong>[A1]</strong></p>",
+      "<p>The right- and left-endpoint rectangles are shown:</p><img src=\"resources/im/y2-numerical-ta-q6-sol.svg\" alt=\"Overestimating and underestimating rectangles\">"
+    ],
+    "workedSolutionSteps": [
+      "<p>Each rectangle has width <span data-math=\"0.2\"></span>. The integrand is increasing on <span data-math=\"[0,1]\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use right endpoints for an overestimate. <strong>[M1]</strong></p>",
+      "<p>The upper sum is <span data-math=\"0.2\\sum_{i=1}^{5}(0.2i)\\sqrt{1+(0.2i)^3}\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives approximately <span data-math=\"0.735\"></span>. <strong>[A1]</strong></p>",
+      "<p>Use left endpoints <span data-math=\"0,0.2,0.4,0.6,0.8\"></span> for the lower sum. <strong>[M1]</strong></p>",
+      "<p>This gives approximately <span data-math=\"0.452\"></span>. <strong>[A1]</strong></p>",
+      "<p>The right- and left-endpoint rectangles are shown:</p><img src=\"resources/im/y2-numerical-ta-q6-sol.svg\" alt=\"Overestimating and underestimating rectangles\">"
+    ],
+    "markSchemeSteps": [
+      "<p>Each rectangle has width <span data-math=\"0.2\"></span>. The integrand is increasing on <span data-math=\"[0,1]\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use right endpoints for an overestimate. <strong>[M1]</strong></p>",
+      "<p>The upper sum is <span data-math=\"0.2\\sum_{i=1}^{5}(0.2i)\\sqrt{1+(0.2i)^3}\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives approximately <span data-math=\"0.735\"></span>. <strong>[A1]</strong></p>",
+      "<p>Use left endpoints <span data-math=\"0,0.2,0.4,0.6,0.8\"></span> for the lower sum. <strong>[M1]</strong></p>",
+      "<p>This gives approximately <span data-math=\"0.452\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]
