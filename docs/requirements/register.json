@@ -6997,6 +6997,27 @@
         "tests/test_student_auth.py",
         "tests/papers_print_browser.py"
       ]
+    },
+    {
+      "id": "PAP-095-IM",
+      "requirement": "Import Integral Maths Year 2 Pure and make IM difficulty and teacher-paper controls accurate.",
+      "scope": "Papers, owner and ADA editions",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 29 November 2026, GitHub issue #178",
+      "acceptance": [
+        "Keep all 200 eligible PDFs represented once, preserving exercise and assessment hierarchy, worked mathematics and diagrams.",
+        "Classify exercise Levels 1, 2 and 3 as Easy, Medium and Difficult; classify assessment first two questions Easy, last Difficult and the rest Medium.",
+        "Keep unreliable assessment items out of teacher exam papers while retaining source questions and explanations.",
+        "Disable the practice generator while teacher Exam paper mode is open and display IM assessment workings and marking material once."
+      ],
+      "evidence": [
+        "GitHub issue #178",
+        "tests/test_im_catalogue.py",
+        "tests/test_papers_selection.py",
+        "tests/papers_print_browser.py"
+      ]
     }
   ]
 }

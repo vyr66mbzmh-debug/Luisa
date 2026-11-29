@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Integral Year 2 Pure v0.95
+
+Year 2 Pure exercises and assessments join IM, with difficulty filters and safer teacher-paper selection. Four source items are withheld from teacher exam papers. [Issue #178](https://github.com/vyr66mbzmh-debug/Luisa/issues/178).
+
 ## Integral Year 1 Pure and ADA navigation v0.94
 
 Integral Maths exercises and marked assessments join the paper builder, with a compact course entrance and pupil resume on ADA. [Issue #178](https://github.com/vyr66mbzmh-debug/Luisa/issues/178).
