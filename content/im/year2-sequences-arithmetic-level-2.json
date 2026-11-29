@@ -12,7 +12,7 @@
     "question": "<p>The <span data-math=\"k\"></span>th term of an arithmetic sequence is given by <span data-math=\"5k-3\"></span>.<br>(a) Write down the first three terms of the sequence, and find the common difference.<br>(b) Find the sum of the first 20 terms of the sequence.</p>",
     "steps": [
       "<p>(a) <span data-math=\"5(1)-3=2,\\ 5(2)-3=7,\\ 5(3)-3=12\"></span>; common difference 5.</p>",
-      "<p>(b) <span data-math=\"S_{20}=\\frac{20}{2}[2(2)+19(5)]=10(4+95)=990\"></span>.</p>"
+      "<p>(b) <span data-math=\"S_{20}=\\frac{20}{2}[2(2)+19(5)]=10(4+95)=10\\times99=990\"></span>.</p>"
     ]
   },
   {
@@ -20,23 +20,23 @@
     "question": "<p>The sum of the first <span data-math=\"n\"></span> terms of an arithmetic sequence is given by <span data-math=\"S_n=4n+2n^2\"></span>.<br>(a) Write down the first term.<br>(b) Find the second term and hence the common difference.<br>(c) Find an expression for the <span data-math=\"k\"></span>th term of the sequence.</p>",
     "steps": [
       "<p>(a) First term <span data-math=\"=S_1=4+2=6\"></span>.</p>",
-      "<p>(b) <span data-math=\"S_2=4(2)+2(2)^2=16\"></span>; second term <span data-math=\"=16-6=10\"></span>, so <span data-math=\"d=4\"></span>.</p>",
-      "<p>(c) The <span data-math=\"k\"></span>th term is <span data-math=\"a+(k-1)d=6+4(k-1)=4k+2\"></span>.</p>"
+      "<p>(b) <span data-math=\"S_2=4(2)+2(2)^2=8+8=16\"></span>; second term <span data-math=\"=16-6=10\"></span>, so <span data-math=\"d=4\"></span>.</p>",
+      "<p>(c) The <span data-math=\"k\"></span>th term is <span data-math=\"a+(k-1)d=6+4(k-1)=6+4k-4=4k+2\"></span>.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/sequences/arithmetic/level-2/q4",
     "question": "<p>The first term of an arithmetic sequence is 120 and the common difference is −7.<br>(a) For what value of <span data-math=\"k\"></span> is the <span data-math=\"k\"></span>th term first negative?<br>(b) For what value of <span data-math=\"n\"></span> is the sum of the first <span data-math=\"n\"></span> terms first negative?</p>",
     "steps": [
-      "<p>(a) <span data-math=\"120-7(k-1)&lt;0\\Rightarrow127&lt;7k\\Rightarrow k&gt;127/7=18\\tfrac17\"></span>. Thus the 19th term is the first negative term.</p>",
-      "<p>(b) <span data-math=\"S_n=\\tfrac n2[240-7(n-1)]=\\tfrac n2(247-7n)\"></span>. Since <span data-math=\"n&gt;0\"></span>, <span data-math=\"S_n&lt;0\\Rightarrow n&gt;247/7=35\\tfrac27\"></span>; the first negative sum is <span data-math=\"S_{36}\"></span>.</p>"
+      "<p>(a) <span data-math=\"120-7(k-1)&lt;0\\Rightarrow120-7k+7&lt;0\\Rightarrow7k&gt;127\\Rightarrow k&gt;127/7=18\\tfrac17\"></span>. Thus the 19th term is the first negative term.</p>",
+      "<p>(b) <span data-math=\"S_n=\\tfrac n2[240-7(n-1)]=\\tfrac n2(247-7n)\"></span>. Since <span data-math=\"n&gt;0\"></span>, <span data-math=\"S_n&lt;0\\Rightarrow247-7n&lt;0\\Rightarrow n&gt;247/7=35\\tfrac27\"></span>; the first negative sum is <span data-math=\"S_{36}\"></span>.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/sequences/arithmetic/level-2/q5",
     "question": "<p>Salim uses an exercise bike each time he goes to the gym. The first time he goes he uses the bike for 10 minutes. Each time he uses the bike he increases his time by 2 minutes. He aims to eventually use the bike for 30 minutes.<br>(a) After how many sessions does Salim use the bike for 30 minutes?<br>(b) How many minutes in total has Salim used the bike by this time?</p>",
     "steps": [
-      "<p>(a) <span data-math=\"10+2(n-1)=30\\Rightarrow n-1=10\\Rightarrow n=11\"></span>.</p>",
+      "<p>(a) <span data-math=\"10+2(n-1)=30\\Rightarrow2(n-1)=20\\Rightarrow n-1=10\\Rightarrow n=11\"></span>.</p>",
       "<p>(b) <span data-math=\"S_{11}=\\tfrac{11}{2}(10+30)=220\"></span> minutes.</p>"
     ]
   },
@@ -53,7 +53,7 @@
     "question": "<p>Series A is <span data-math=\"6+10+14+18+\\cdots\"></span>.<br>Series B is <span data-math=\"25+27+29+31+\\cdots\"></span>.<br>After how many terms is the sum of series A greater than the sum of series B?</p>",
     "steps": [
       "<p>For A, <span data-math=\"S_n=\\tfrac n2(12+4(n-1))=2n^2+4n\"></span>. For B, <span data-math=\"S_n=\\tfrac n2(50+2(n-1))=n^2+24n\"></span>.</p>",
-      "<p>Equality gives <span data-math=\"2n^2+4n=n^2+24n\\Rightarrow n(n-20)=0\"></span>. The totals are equal after 20 terms, and A is greater after 21 terms.</p>"
+      "<p>Equality gives <span data-math=\"2n^2+4n=n^2+24n\\Rightarrow n(n-20)=0\"></span>. The roots are <span data-math=\"n=0\"></span> and <span data-math=\"n=20\"></span>; zero is not a positive term count. The totals are equal after 20 terms, and A is greater after 21 terms.</p>"
     ]
   }
 ]
