@@ -1,0 +1,6 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}
+\begin{tikzpicture}[x=.065cm,y=.004cm]
+\clip (0,-260) rectangle (80,500);\draw[->,gray] (0,0)--(80,0);\draw[->,gray] (0,-260)--(0,500);
+\draw[blue,thick,domain=20:72,samples=100] plot(\x,{(\x-32)*(\x-60)});
+\node[above] at (32,0) {$32$};\node[above] at (60,0) {$60$};
+\end{tikzpicture}\end{document}

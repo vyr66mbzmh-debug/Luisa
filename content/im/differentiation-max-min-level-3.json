@@ -1,0 +1,28 @@
+[
+  {
+    "id": "im/differentiation/max-min-level-3/q1",
+    "question": "<p>Part of a leisure park ride is modelled by <span data-math=\"y=\\frac13(-\\frac14x^4+3x^3-\\frac{23}2x^2+15x+k\"></span>) between <span data-math=\"x=0\"></span> and <span data-math=\"x=6\"></span>, where each unit represents 10 metres on the full-sized ride. [After <span data-math=\"x=6\"></span>, the ride disappears into a tunnel, and we shall not consider this part!]</p><img src=\"resources/im/diff23-1.svg\" alt=\"Ride profile with approach ramp\"><p>(a) The part modelled above starts 30 metres above the horizontal ground through the origin. Find the value of <span data-math=\"k\"></span>.</p><p>(b) The ride is approached when <span data-math=\"x&lt;0\"></span> by a straight ramp of constant gradient up which the ride ‘cars’ are hauled. The ramp meets the curve at <span data-math=\"x=0\"></span> smoothly, with the same gradient. Find the equation of the ramp in the model.</p><p>(c) The ride is designed so that the first ‘peak’ occurs 10 metres horizontally after the start of the curve. Find the positions of the ‘peaks’ and ‘dips’ on the real ride.</p><p>(d) Find the places on the ride where the track is steepest.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y(0)=3=\\frac{k}3\\Rightarrow k=9\"></span>.</p>",
+      "<p>(b) <span data-math=\"y\\prime=\\frac13(-x^3+9x^2-23x+15)\"></span> gives gradient 5 at the start, hence <span data-math=\"y=5x+3\"></span>.</p>",
+      "<p>(c) <span data-math=\"x^3-9x^2+23x-15=(x-1)(x^2-8x+15)=(x-1)(x-3)(x-5)=0\\Rightarrow x=1,3,5\"></span>. The corresponding model heights are <span data-math=\"y\\approx5.083,3.75,5.083\"></span>. The peaks are approximately <span data-math=\"(10,50.8)\"></span> and <span data-math=\"(50,50.8)\"></span>, and the dip <span data-math=\"(30,37.5)\"></span>, in metres.</p>",
+      "<p>(d) <span data-math=\"y\\prime\\prime=\\frac13(-3x^2+18x-23)=0\"></span> gives <span data-math=\"x\\approx1.845,4.155\"></span>, with gradients approximately −1.026 and 1.026. At the endpoints, <span data-math=\"y\\prime(0)=5,\\ y\\prime(6)=-5\"></span>; the greatest absolute gradient occurs at the ramp/start and at the tunnel entrance 60 m horizontally from the start. The source solution prints 5 and 50 m for the endpoint, but the stated interval ends at 6.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/max-min-level-3/q2",
+    "question": "<p>A ski jump ramp is modelled by the equation <span data-math=\"y=0.03x^3-0.07x^2-1.2x+6\"></span> between <span data-math=\"x=0\"></span> and <span data-math=\"x=5\"></span>, where each unit of <span data-math=\"x\"></span> and <span data-math=\"y\"></span> represents 10 metres, measured horizontally or vertically from an origin located at the base of the ski jump ramp.</p><p>A ski jumper skis down the ramp, and takes off from the end of the ramp. His subsequent jump is modelled by the equation <span data-math=\"y=-0.2x^2+2.5x-5.5\"></span> when <span data-math=\"x&gt;5\"></span>.</p><p>(a) What is the height of the start of the ramp above the ground?</p><p>(b) How far below the top of the ramp is the jumper at the point where he leaves the ski jump ramp?</p><p>(c) What is the gradient of the ramp at the take-off point?</p><p>(d) What is the initial gradient at the take-off point of the equation which models the subsequent jump?</p><p>(e) Suggest a reason why the answers to parts (c) and (d) are close, but not quite equal.</p><p>(f) The jumper lands on sloping ground, where the ground at his landing point is modelled by the straight line <span data-math=\"y=-x+9.8\"></span>. By finding and solving a quadratic equation, find the possible <span data-math=\"x\"></span>-coordinates of the landing point. Explain why only one of these is valid.</p><p>(g) Find the coordinates of the jumper’s landing point, and the gradients of the ‘flightpath’ and the landing zone.</p><p>(h) Write down the horizontal distance travelled in the jump from the take-off point to the landing point.</p><p>(i) How far below the top of the ramp is the landing point?</p><p>(j) Why must the hill be constructed so that the two gradients you found in part (g) are nearly equal?</p>",
+    "steps": [
+      "<p>(a) At <span data-math=\"x=0\"></span>, <span data-math=\"y=6\"></span>, so the height is 60 m.</p>",
+      "<p>(b) At <span data-math=\"x=5\"></span>, <span data-math=\"y=2\"></span>, so the descent is 40 m.</p>",
+      "<p>(c) <span data-math=\"y\\prime=0.09x^2-0.14x-1.2\"></span> gives 0.35 at take-off.</p>",
+      "<p>(d) The flight gradient <span data-math=\"y\\prime=-0.4x+2.5\"></span> is 0.5 at take-off.</p>",
+      "<p>(e) The jumper may make an upward leap at the end of the ramp.</p>",
+      "<p>(f) <span data-math=\"-x+9.8=-0.2x^2+2.5x-5.5\\Rightarrow2x^2-35x+153=(x-9)(2x-17)=0\\Rightarrow x=8.5\\text{ or }9\"></span>. The flight gradients at 8.5 and 9 are −0.9 and −1.1 respectively; the latter is steeper than the slope −1 and is the landing point.</p>",
+      "<p>(g) The landing point is <span data-math=\"(9,0.8)\"></span>; flight gradient −1.1, slope gradient −1.</p>",
+      "<p>(h) <span data-math=\"(9-5)\\times10=40\"></span> m horizontally.</p>",
+      "<p>(i) <span data-math=\"(6-0.8)\\times10=52\"></span> m vertically.</p>",
+      "<p>(j) Similar gradients make the direction of flight and slope similar for a softer landing.</p><img src=\"resources/im/diff23-2.svg\" alt=\"Ski ramp, flight path and landing slope\">"
+    ]
+  }
+]

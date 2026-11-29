@@ -1,0 +1,35 @@
+[
+  {
+    "id": "im/quadratics/formula-level-3/q1",
+    "question": "<p>When a stone is thrown upwards over the edge of a cliff, its height <span data-math=\"h\"></span> metres above the point where it was thrown after <span data-math=\"t\"></span> seconds is given by the formula <span data-math=\"h=20t-5t^2\"></span></p><ol type=\"a\"><li>How many seconds after it is thrown does the stone pass the cliff edge on the way downwards?</li><li>How long after it is thrown will the stone hit the sea which is 50 metres below the clifftop? (Give your answer to 3 significant figures.)</li><li>How could you interpret the other solution of your quadratic equation?</li></ol>",
+    "steps": [
+      "<p>(a) The stone passes the clifftop when <span data-math=\"h=0\"></span>, <span data-math=\"0=20t-5t^2\\implies5t(t-4)=0\\implies t=0\\text{ or }t=4\"></span>. So the stone passes the clifftop on the way downwards after 4 seconds.</p>",
+      "<p>(b) The stone reaches the sea when <span data-math=\"h=-50\"></span>, <span data-math=\"5t^2-20t-50=0\\implies t^2-4t-10=0\\implies t=\\frac{4\\pm\\sqrt{16+40}}2=5.74\\text{ or }-1.74\"></span>. The stone hits the sea after 5.74 seconds (to 3 significant figures).</p>",
+      "<p>(c) The negative root can be interpreted as the time before the stone was thrown when it should have been thrown from sea level to follow the same path.</p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/formula-level-3/q2",
+    "question": "<ol type=\"a\"><li>Write the expression <span data-math=\"x^2+8x+c\"></span> in completed square form.</li><li>The equation <span data-math=\"x^2+8x+c=0\"></span> has real roots. Using the completed square format, find a condition in the form of an inequality for <span data-math=\"c\"></span>.</li><li>How must this condition on <span data-math=\"c\"></span> be amended so that the equation above in part (b) has real unequal roots?</li><li>Sketch two graphs showing an example of two real equal roots in (ii) and two real unequal roots in (c) above.</li><li>By considering your sketch graphs, explain why there is no value of <span data-math=\"c\"></span> which gives two real positive roots.</li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2+8x+c=(x+4)^2+(c-16)\"></span></p>",
+      "<p>(b) If the equation has real roots, then the vertex of the graph must be on or below the <span data-math=\"x\"></span>-axis, so <span data-math=\"c-16\\le0\\implies c\\le16\"></span>.</p>",
+      "<p>(c) If the equation has unequal real roots, then the vertex must be strictly below the <span data-math=\"x\"></span>-axis, so <span data-math=\"c-16&lt;0\\implies c&lt;16\"></span>.</p>",
+      "<p>(d) Two real equal roots: <span data-math=\"c=16\"></span>.</p><figure><img src=\"resources/im/formula-level3-equal.svg\" alt=\"Upward parabola touching the x-axis at (−4, 0).\"></figure>",
+      "<p>Two real unequal roots: e.g. <span data-math=\"c=14\"></span>.</p><figure><img src=\"resources/im/formula-level3-unequal.svg\" alt=\"Upward parabola with minimum at (−4, −2), crossing the x-axis twice.\"></figure>",
+      "<p>(e) In the two graphs, the vertex in each case lies on the line <span data-math=\"x=-4\"></span> and this will be the case for all values of <span data-math=\"c\"></span>. So there will never be a graph with two intercepts with the <span data-math=\"x\"></span>-axis which are both positive.</p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/formula-level-3/q3",
+    "question": "<p>A rectangular car park has a perimeter of 184 metres, and the diagonal of the car park measures 68 metres.</p><ol type=\"a\"><li>By labelling the length of the car park as <span data-math=\"x\"></span> metres, formulate an equation and verify that <span data-math=\"x=32\"></span> satisfies the equation. Hence find the dimensions of the car park.</li><li>Sketch the graph of the quadratic expression in part (a), and interpret each intersection with the <span data-math=\"x\"></span>-axis in terms of the car park.</li></ol>",
+    "steps": [
+      "<p>(a)</p><figure><img src=\"resources/im/carpark.svg\" alt=\"Rectangle of sides x and y with a diagonal of 68 metres.\"></figure>",
+      "<p><span data-math=\"2x+2y=184\\implies y=92-x\"></span></p>",
+      "<p>Using Pythagoras’ theorem, <span data-math=\"x^2+y^2=68^2\\implies x^2+(92-x)^2=68^2\\implies2x^2-184x+3840=0\\implies x^2-92x+1920=0\"></span>.</p>",
+      "<p>Putting <span data-math=\"x=32\"></span>, <span data-math=\"x^2-92x+1920=32^2-92(32)+1920=0\"></span>. Using this result, <span data-math=\"(x-32)(x-60)=0\"></span>. So the car park measures 32 metres by 60 metres.</p>",
+      "<p>(b)</p><figure><img src=\"resources/im/formula-level3-carpark-graph.svg\" alt=\"Upward quadratic crossing the x-axis at 32 and 60.\"></figure>",
+      "<p>The intersections with the <span data-math=\"x\"></span>-axis give both dimensions of the car park.</p>"
+    ]
+  }
+]

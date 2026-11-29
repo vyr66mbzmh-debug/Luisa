@@ -1,0 +1,33 @@
+[
+  {
+    "id": "im/trigonometry/functions-identities-level-2/q1",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Write the following as fractions or using square roots.</p><p>(a) <span data-math=\"\\sin120^\\circ\"></span></p><p>(b) <span data-math=\"\\cos(-120^\\circ)\"></span></p><p>(c) <span data-math=\"\\tan135^\\circ\"></span></p><p>(d) <span data-math=\"\\sin300^\\circ\"></span></p><p>(e) <span data-math=\"\\cos270^\\circ\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\sin120^\\circ=\\sin60^\\circ=\\frac{\\sqrt3}2\"></span>. (b) <span data-math=\"\\cos(-120^\\circ)=\\cos120^\\circ=-\\cos60^\\circ=-\\frac12\"></span>. (c) <span data-math=\"\\tan135^\\circ=-\\tan45^\\circ=-1\"></span>. (d) <span data-math=\"\\sin300^\\circ=-\\sin60^\\circ=-\\frac{\\sqrt3}2\"></span>. (e) <span data-math=\"\\cos270^\\circ=-\\cos90^\\circ=0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/functions-identities-level-2/q2",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>In the following give your answers as fractions</p><p>(a) <span data-math=\"\\theta\"></span> is acute and <span data-math=\"\\sin\\theta=\\frac{12}{13}\"></span>. Write down the value of <span data-math=\"\\cos\\theta\"></span>.</p><p>(b) <span data-math=\"\\theta\"></span> is obtuse and <span data-math=\"\\sin\\theta=\\frac7{25}\"></span>. Write down the values of <span data-math=\"\\cos\\theta\"></span> and <span data-math=\"\\tan\\theta\"></span>.</p><p>(c) <span data-math=\"\\theta\"></span> is obtuse and <span data-math=\"\\tan\\theta=-\\frac8{15}\"></span>. Write down the values of <span data-math=\"\\sin\\theta\"></span> and <span data-math=\"\\cos\\theta\"></span>.</p>",
+    "steps": [
+      "<img src=\"resources/im/trig12-1.svg\" alt=\"Reference triangles\"><p>(a) <span data-math=\"\\cos\\theta=\\frac5{13}\"></span>. (b) <span data-math=\"\\cos\\theta=-\\frac{24}{25},\\ \\tan\\theta=-\\frac7{24}\"></span>. (c) <span data-math=\"\\sin\\theta=\\frac8{17},\\ \\cos\\theta=-\\frac{15}{17}\"></span>. The reference triangles give magnitudes; the signs follow from the quadrant.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/functions-identities-level-2/q3",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Using the identities <span data-math=\"\\sin^2x+\\cos^2x\\equiv1\"></span> and/or <span data-math=\"\\tan x\\equiv\\frac{\\sin x}{\\cos x}\"></span>, simplify</p><p>(a) <span data-math=\"\\frac{\\sqrt{1-\\cos^2x}}{\\tan x}\"></span></p><p>(b) <span data-math=\"\\frac{\\sin x}{\\sqrt{1-\\sin^2x}}\"></span></p><p>(c) <span data-math=\"\\frac{\\cos^2x}{1+\\sin x}\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{\\sqrt{\\sin^2x}}{\\tan x}=\\frac{|\\sin x|}{\\tan x}\"></span>. This equals <span data-math=\"\\cos x\"></span> only where <span data-math=\"\\sin x&gt;0\"></span>, when the source method gives <span data-math=\"\\sin x\\times\\frac{\\cos x}{\\sin x}=\\cos x\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac{\\sin x}{\\sqrt{\\cos^2x}}=\\frac{\\sin x}{|\\cos x|}\"></span>. This equals <span data-math=\"\\tan x\"></span> only where <span data-math=\"\\cos x&gt;0\"></span>, when the source method gives <span data-math=\"\\frac{\\sin x}{\\cos x}=\\tan x\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\frac{1-\\sin^2x}{1+\\sin x}=\\frac{(1+\\sin x)(1-\\sin x)}{1+\\sin x}=1-\\sin x\"></span> where the original expression is defined.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/functions-identities-level-2/q4",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Find the exact values of</p><p>(a) <span data-math=\"\\sin120^\\circ-\\sin150^\\circ\"></span></p><p>(b) <span data-math=\"\\tan225^\\circ+\\cos(-30^\\circ)\"></span></p><p>(c) <span data-math=\"\\frac{\\cos45^\\circ}{\\sin135^\\circ}\"></span></p><p>(d) <span data-math=\"2\\tan60^\\circ-2\\tan(-60^\\circ)\"></span></p><p>(e) <span data-math=\"\\frac{\\sin50^\\circ}{\\sqrt{1-\\cos^250^\\circ}}\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{\\sqrt3}2-\\frac12=\\frac12(\\sqrt3-1)\"></span>. (b) <span data-math=\"1+\\frac{\\sqrt3}2=\\frac12(2+\\sqrt3)\"></span>. (c) <span data-math=\"\\frac{1/\\sqrt2}{1/\\sqrt2}=1\"></span>.</p>",
+      "<p>(d) <span data-math=\"2\\sqrt3-2(-\\sqrt3)=4\\sqrt3\"></span>. (e) <span data-math=\"\\frac{\\sin50^\\circ}{\\sin50^\\circ}=1\"></span>.</p>"
+    ]
+  }
+]

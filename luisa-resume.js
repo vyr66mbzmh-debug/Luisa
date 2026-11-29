@@ -8,7 +8,7 @@
   const script = document.currentScript;
   const module = script?.dataset.module || '';
   const base = new URL('./', script?.src || location.href);
-  const PAGES = Object.freeze({skill: './', textbook: 'textbook-view.html', resources: 'teaching-chapters.html', papers: 'papers.html'});
+  const PAGES = Object.freeze({courses: './', skill: 'by-skill.html', textbook: 'textbook-view.html', resources: 'teaching-chapters.html', papers: 'papers.html'});
   const meta = document.querySelector('meta[name="luisa-preferences"]');
   const ada = meta?.content === 'ada';
   const MAX_STATE = 12000;
@@ -95,7 +95,7 @@
   if (queue.length) flush();
 
   function save(name, value) {
-    if (!/^(skill|textbook|resources|papers|exam)$/.test(name) || !value || typeof value !== 'object') return false;
+    if (!/^(courses|skill|textbook|resources|papers|exam)$/.test(name) || !value || typeof value !== 'object') return false;
     const text = JSON.stringify(value);
     if (text.length > MAX_STATE || written.get(name) === text) return false;
     written.set(name, text); modules[name] = JSON.parse(text);
@@ -118,7 +118,7 @@
   const fromLuisa = referrer && referrer.origin === base.origin && referrer.pathname.startsWith(base.pathname) &&
     !/\/(?:login|change-password|logout)$/.test(referrer.pathname);
   const params = new URLSearchParams(location.search);
-  const explicitSkill = !ada && /\/by-skill(?:\.html)?\/?$/.test(location.pathname);
+  const explicitSkill = /\/by-skill(?:\.html)?\/?$/.test(location.pathname);
   const explicit = explicitSkill || Boolean(location.hash.length > 1 || [...params.keys()].some(key => key !== 'entry'));
   const entry = explicit ? 'explicit' : (intent === location.pathname || navigation === 'reload' || navigation === 'back_forward' || fromLuisa) ? 'internal' : 'ordinary';
   if (params.get('entry') === 'signin') { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch { /* Keep the URL. */ } }

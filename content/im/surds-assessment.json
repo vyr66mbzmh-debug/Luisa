@@ -1,0 +1,106 @@
+[
+  {
+    "id": "im/surds-indices/assessment/q1",
+    "question": "<p>Simplify</p><ol type=\"a\"><li><span data-math=\"3a^2b\\times(2ab^2)^2\"></span></li><li><span data-math=\"10^{-1/3}\\times25^{2/3}\\div2^{5/3}\"></span></li><li><span data-math=\"\\frac{(a^3)^5}{(a^2)^{5/2}}\"></span></li><li><span data-math=\"32^{3/2}\\times8^5\\times2^{-5/2}\"></span></li></ol><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<p><span data-math=\"(a)\\;3a^2b\\times4a^2b^4=12a^4b^5\"></span></p>",
+      "<p><span data-math=\"(b)\\;2^{-1/3}5^{-1/3}5^{4/3}2^{-5/3}=5/4\"></span></p>",
+      "<p><span data-math=\"(c)\\;a^{15}/a^5=a^{10}\"></span></p>",
+      "<p><span data-math=\"(d)\\;2^{15/2}\\times2^{15}\\times2^{-5/2}=2^{20}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"3a^2b\\times(2ab^2)^2=3a^2b\\times4a^2b^4=12a^4b^5\"></span>.</p>",
+      "<p>(b) <span data-math=\"10^{-1/3}\\times25^{2/3}\\div2^{5/3}=2^{-1/3}\\times5^{-1/3}\\times5^{4/3}\\times2^{-5/3}=2^{-2}\\times5^1=\\frac5{2^2}=\\frac54\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\frac{(a^3)^5}{(a^2)^{5/2}}=\\frac{a^{15}}{a^5}=a^{10}\"></span>.</p>",
+      "<p>(d) <span data-math=\"32^{3/2}\\times8^5\\times2^{-5/2}=(2^5)^{3/2}\\times(2^3)^5\\times2^{-5/2}=2^{15/2}\\times2^{15}\\times2^{-5/2}=2^{20}\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"(2ab^2)^2=4a^2b^4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"12a^4b^5\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"10^{-1/3}=2^{-1/3}5^{-1/3}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"25^{2/3}=5^{4/3}\\;\\text{and}\\;\\div2^{5/3}=\\times2^{-5/3}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"5/4\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"(a^3)^5=a^{15},\\quad(a^2)^{5/2}=a^5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a^{10}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"32^{3/2}=2^{15/2},\\quad8^5=2^{15}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"15/2+15-5/2=20\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2^{20}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/surds-indices/assessment/q2",
+    "question": "<p>Place the following numbers in ascending order: <span data-math=\"7,\\;4\\sqrt2,\\;2\\sqrt7,\\;3\\sqrt5\"></span></p><p>Fully justify your answer. <span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"7=\\sqrt{49},\\;4\\sqrt2=\\sqrt{32},\\;2\\sqrt7=\\sqrt{28},\\;3\\sqrt5=\\sqrt{45}\"></span></p>",
+      "<p><span data-math=\"2\\sqrt7&lt;4\\sqrt2&lt;3\\sqrt5&lt;7\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"7=\\sqrt{49},\\quad4\\sqrt2=\\sqrt{16}\\sqrt2=\\sqrt{32},\\quad2\\sqrt7=\\sqrt4\\sqrt7=\\sqrt{28},\\quad3\\sqrt5=\\sqrt9\\sqrt5=\\sqrt{45}\"></span>.</p>",
+      "<p>In ascending order: <span data-math=\"2\\sqrt7&lt;4\\sqrt2&lt;3\\sqrt5&lt;7\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"7^2=49\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"(4\\sqrt2)^2=32\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"(2\\sqrt7)^2=28,\\quad(3\\sqrt5)^2=45\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"2\\sqrt7&lt;4\\sqrt2&lt;3\\sqrt5&lt;7\"></span> <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/surds-indices/assessment/q3",
+    "question": "<p>Simplify as far as possible:</p><ol type=\"a\"><li><span data-math=\"\\sqrt{96}\"></span></li><li><span data-math=\"\\frac{2-\\sqrt3}{\\sqrt3}\"></span></li><li><span data-math=\"\\frac{1+\\sqrt2}{3-\\sqrt2}\"></span></li><li><span data-math=\"\\sqrt{98}-\\sqrt{32}\"></span></li></ol><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<p><span data-math=\"(a)\\;\\sqrt{96}=\\sqrt{16\\times6}=4\\sqrt6\"></span></p>",
+      "<p><span data-math=\"(b)\\;\\frac{2-\\sqrt3}{\\sqrt3}=\\frac{2\\sqrt3-3}{3}\"></span></p>",
+      "<p><span data-math=\"(c)\\;\\frac{(1+\\sqrt2)(3+\\sqrt2)}{(3-\\sqrt2)(3+\\sqrt2)}=\\frac{5+4\\sqrt2}{7}\"></span></p>",
+      "<p><span data-math=\"(d)\\;\\sqrt{49\\times2}-\\sqrt{16\\times2}=3\\sqrt2\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\sqrt{96}=\\sqrt{16\\times6}=4\\sqrt6\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac{2-\\sqrt3}{\\sqrt3}\\times\\frac{\\sqrt3}{\\sqrt3}=\\frac{(2-\\sqrt3)\\sqrt3}3=\\frac{2\\sqrt3-3}3\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\frac{1+\\sqrt2}{3-\\sqrt2}\\times\\frac{3+\\sqrt2}{3+\\sqrt2}=\\frac{(1+\\sqrt2)(3+\\sqrt2)}{(3-\\sqrt2)(3+\\sqrt2)}=\\frac{3+\\sqrt2+3\\sqrt2+2}{9-2}=\\frac{5+4\\sqrt2}7\"></span>.</p>",
+      "<p>(d) <span data-math=\"\\sqrt{98}-\\sqrt{32}=\\sqrt{49\\times2}-\\sqrt{16\\times2}=7\\sqrt2-4\\sqrt2=3\\sqrt2\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"96=16\\times6\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"4\\sqrt6\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{2-\\sqrt3}{\\sqrt3}\\times\\frac{\\sqrt3}{\\sqrt3}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac{2\\sqrt3-3}{3}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{1+\\sqrt2}{3-\\sqrt2}\\times\\frac{3+\\sqrt2}{3+\\sqrt2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(3-\\sqrt2)(3+\\sqrt2)=7\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{5+4\\sqrt2}{7}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\sqrt{98}=7\\sqrt2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\sqrt{32}=4\\sqrt2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3\\sqrt2\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/surds-indices/assessment/q4",
+    "question": "<p>Find the area and the perimeter of the quadrilateral ABCD. Simplify your answers as far as possible.</p><figure><img src=\"resources/im/surds-quadrilateral.svg\" alt=\"Quadrilateral ABCD with right angles at A and D. The perpendicular from C meets AB, splitting it into lengths 6 minus square root 2 and square root 2. AD has length 4 square root 3.\"></figure><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p><span data-math=\"DC=6-\\sqrt2,\\quad CE=4\\sqrt3\"></span></p>",
+      "<p><span data-math=\"BC=\\sqrt{(4\\sqrt3)^2+(\\sqrt2)^2}=5\\sqrt2\"></span></p>",
+      "<p><span data-math=\"P=6+5\\sqrt2+(6-\\sqrt2)+4\\sqrt3=12+4\\sqrt2+4\\sqrt3\"></span></p>",
+      "<p><span data-math=\"A=(6-\\sqrt2)(4\\sqrt3)+\\frac12(\\sqrt2)(4\\sqrt3)=24\\sqrt3-2\\sqrt6\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<img src=\"resources/im/surds-quadrilateral-solution.svg\" alt=\"Quadrilateral ABCD with E the foot of the perpendicular from C\">",
+      "<p><span data-math=\"DC=AE=6-\\sqrt2,\\qquad CE=AD=4\\sqrt3\"></span>.</p>",
+      "<p><span data-math=\"BC=\\sqrt{(\\sqrt2)^2+(4\\sqrt3)^2}=\\sqrt{2+48}=\\sqrt{50}=5\\sqrt2\"></span>.</p>",
+      "<p>Perimeter <span data-math=\"=AB+BC+CD+DA=6+5\\sqrt2+6-\\sqrt2+4\\sqrt3=12+4\\sqrt2+4\\sqrt3\"></span>.</p>",
+      "<p>Area <span data-math=\"=(6-\\sqrt2)(4\\sqrt3)+\\frac12(\\sqrt2)(4\\sqrt3)=24\\sqrt3-4\\sqrt6+2\\sqrt6=24\\sqrt3-2\\sqrt6\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<img src=\"resources/im/surds-quadrilateral-solution.svg\" alt=\"Quadrilateral ABCD with E the foot of the perpendicular from C\">",
+      "<p><span data-math=\"BC=\\sqrt{(4\\sqrt3)^2+(\\sqrt2)^2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"BC=5\\sqrt2\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"P=6+5\\sqrt2+(6-\\sqrt2)+4\\sqrt3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"P=12+4\\sqrt2+4\\sqrt3\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"A=(6-\\sqrt2)(4\\sqrt3)+\\frac12(\\sqrt2)(4\\sqrt3)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"A=24\\sqrt3-2\\sqrt6\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

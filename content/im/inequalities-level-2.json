@@ -1,0 +1,59 @@
+[
+  {
+    "id": "im/inequalities/level-2/q1",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Solve the following linear inequalities.</p><p>(a) <span data-math=\"5(x-3)\\leq2(2x+3)\"></span></p><p>(b) <span data-math=\"2(1-x)&gt;3x+4\"></span></p><p>(c) <span data-math=\"4(2x+5)\\geq3(3x-1)\"></span></p><p>(d) <span data-math=\"-\\frac12(4+3x)\\geq2x-1\"></span></p><p>(e) <span data-math=\"\\frac{2x+1}3&gt;\\frac{x-4}2\"></span></p><p>(f) <span data-math=\"\\frac{x-1}3&gt;-\\frac{3-x}2\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"5(x-3)\\leq2(2x+3)\\Rightarrow5x-15\\leq4x+6\\Rightarrow x-15\\leq6\\Rightarrow x\\leq21\"></span></p>",
+      "<p>(b) <span data-math=\"2(1-x)&gt;3x+4\\Rightarrow2-2x&gt;3x+4\\Rightarrow2&gt;5x+4\\Rightarrow-2&gt;5x\\Rightarrow-\\frac25&gt;x\\Rightarrow x&lt;-\\frac25\"></span></p>",
+      "<p>(c) <span data-math=\"4(2x+5)\\geq3(3x-1)\\Rightarrow8x+20\\geq9x-3\\Rightarrow20\\geq x-3\\Rightarrow23\\geq x\\Rightarrow x\\leq23\"></span></p>",
+      "<p>(d) <span data-math=\"-\\frac12(4+3x)\\geq2x-1\\Rightarrow4+3x\\leq-4x+2\\Rightarrow7x\\leq-2\\Rightarrow x\\leq-\\frac27\"></span></p>",
+      "<p>(e) <span data-math=\"\\frac{2x+1}3&gt;\\frac{x-4}2\\Rightarrow2(2x+1)&gt;3(x-4)\\Rightarrow4x+2&gt;3x-12\\Rightarrow x+2&gt;-12\\Rightarrow x&gt;-14\"></span></p>",
+      "<p>(f) <span data-math=\"\\frac{x-1}3&gt;-\\frac{3-x}2\\Rightarrow2x-2&gt;-9+3x\\Rightarrow-x&gt;-7\\Rightarrow x&lt;7\"></span></p><p>Reverse the inequality sign when multiplying or dividing by a negative number.</p>"
+    ]
+  },
+  {
+    "id": "im/inequalities/level-2/q2",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>In each of the following parts, use a sketch of an appropriate quadratic graph to help you solve the quadratic inequalities, and indicate on the sketch the values of <span data-math=\"x\"></span> which represent the solution.</p><p>(a) <span data-math=\"x^2-5x+6&lt;0\"></span></p><p>(b) <span data-math=\"1-x-2x^2\\leq0\"></span></p><p>(c) <span data-math=\"-2x^2+x+3\\geq0\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2-5x+6=0\\Rightarrow(x-2)(x-3)=0\\Rightarrow x=2\\text{ or }x=3\\Rightarrow(x-2)(x-3)&lt;0\\Rightarrow2&lt;x&lt;3\"></span>.</p><img src=\"resources/im/ineq2-quad-1.svg\" alt=\"Quadratic inequality sketch\">",
+      "<p>(b) <span data-math=\"1-x-2x^2=0\\Rightarrow-(2x^2+x-1)=0\\Rightarrow-(2x-1)(x+1)=0\\Rightarrow x=-1\\text{ or }x=\\frac12\\Rightarrow-(2x-1)(x+1)\\leq0\\Rightarrow x\\leq-1\\text{ or }x\\geq\\frac12\"></span>.</p><img src=\"resources/im/ineq2-quad-2.svg\" alt=\"Quadratic inequality sketch\">",
+      "<p>(c) <span data-math=\"-2x^2+x+3=0\\Rightarrow-(2x^2-x-3)=0\\Rightarrow-(2x-3)(x+1)=0\\Rightarrow x=-1\\text{ or }x=\\frac32\\Rightarrow-(2x-3)(x+1)\\geq0\\Rightarrow-1\\leq x\\leq\\frac32\"></span>.</p><img src=\"resources/im/ineq2-quad-3.svg\" alt=\"Quadratic inequality sketch\">"
+    ]
+  },
+  {
+    "id": "im/inequalities/level-2/q3",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Find the set of values of <span data-math=\"x\"></span> for which:</p><p>(a) <span data-math=\"x^2+2x-1&lt;0\"></span></p><p>(b) <span data-math=\"x^2\\geq3x+10\"></span></p><p>(c) <span data-math=\"x(x+3)&gt;x+8\"></span></p><p>(d) <span data-math=\"x^2+8&lt;2x^2+x+6\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2+2x-1=0\\Rightarrow x=\\frac{-2\\pm\\sqrt{2^2-4(1)(-1)}}2=\\frac{-2\\pm\\sqrt8}{2}=\\frac{-2\\pm2\\sqrt2}{2}=-1\\pm\\sqrt2\\Rightarrow-1-\\sqrt2&lt;x&lt;-1+\\sqrt2\"></span>. In set notation: <span data-math=\"\\{x:x&gt;-1-\\sqrt2\\}\\cap\\{x:x&lt;-1+\\sqrt2\\}\"></span>.</p><img src=\"resources/im/ineq2-quad-4.svg\" alt=\"Quadratic inequality sketch\">",
+      "<p>(b) <span data-math=\"x^2-3x-10=(x-5)(x+2)\\geq0\\Rightarrow x\\leq-2\\text{ or }x\\geq5\"></span>. In set notation: <span data-math=\"\\{x:x\\leq-2\\}\\cup\\{x:x\\geq5\\}\"></span>.</p><img src=\"resources/im/ineq2-quad-5.svg\" alt=\"Quadratic inequality sketch\">",
+      "<p>(c) <span data-math=\"x(x+3)&gt;x+8\\Rightarrow x^2+3x&gt;x+8\\Rightarrow x^2+2x-8&gt;0\\Rightarrow(x+4)(x-2)&gt;0\\Rightarrow x&lt;-4\\text{ or }x&gt;2\"></span>. In set notation: <span data-math=\"\\{x:x&lt;-4\\}\\cup\\{x:x&gt;2\\}\"></span>.</p><img src=\"resources/im/ineq2-quad-6.svg\" alt=\"Quadratic inequality sketch\">",
+      "<p>(d) <span data-math=\"x^2+x-2=(x-1)(x+2)&gt;0\\Rightarrow x&lt;-2\\text{ or }x&gt;1\"></span>. In set notation: <span data-math=\"\\{x:x&lt;-2\\}\\cup\\{x:x&gt;1\\}\"></span>.</p><img src=\"resources/im/ineq2-quad-7.svg\" alt=\"Quadratic inequality sketch\"><p>Alternatively, solve <span data-math=\"x^2+8=2x^2+x+6\\Rightarrow x^2+x-2=0\\Rightarrow(x-1)(x+2)=0\"></span>. The graphs intersect at <span data-math=\"(-2,12)\"></span> and <span data-math=\"(1,9)\"></span>; the left-hand curve is below the right-hand curve outside those values.</p><img src=\"resources/im/ineq2-comparison.svg\" alt=\"Two intersecting parabolas\">"
+    ]
+  },
+  {
+    "id": "im/inequalities/level-2/q4",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Solve the following inequalities.</p><p>(a) <span data-math=\"\\frac2x\\geq3\"></span></p><p>(b) <span data-math=\"\\frac{x-2}{x+1}&lt;1\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac2x\\geq3\"></span>. Multiplying by <span data-math=\"x^2&gt;0\"></span> for <span data-math=\"x\ne0\"></span> gives <span data-math=\"2x\\geq3x^2\\Rightarrow3x^2-2x\\leq0\\Rightarrow x(3x-2)\\leq0\"></span>. Excluding zero yields <span data-math=\"0&lt;x\\leq\\frac23\"></span>.</p><img src=\"resources/im/ineq2-quad-8.svg\" alt=\"Quadratic inequality graph\">",
+      "<p>(b) Multiply through by <span data-math=\"(x+1)^2\"></span> with <span data-math=\"x\ne-1\"></span>: <span data-math=\"(x+1)(x-2)&lt;(x+1)^2\\Rightarrow x^2-x-2&lt;x^2+2x+1\\Rightarrow3x&gt;-3\\Rightarrow x&gt;-1\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/inequalities/level-2/q5",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Show the regions represented by the following inequalities on graphs.</p><p>(a) <span data-math=\"y&gt;x-2\"></span></p><p>(b) <span data-math=\"y\\leq2x-3\"></span></p><p>(c) <span data-math=\"y\\geq x^2+1\"></span></p><p>(d) <span data-math=\"y&lt;x^2+2x-3\"></span></p>",
+    "steps": [
+      "<p>(a) The boundary <span data-math=\"y=x-2\"></span> meets the axes at (2, 0) and (0, −2). It is dashed and the region above is shaded.</p><img src=\"resources/im/ineq2-regions.svg\" alt=\"Four shaded inequality regions\">",
+      "<p>(b) <span data-math=\"y=2x-3\"></span> meets the axes at <span data-math=\"(\\frac32,0)\"></span> and (0, −3). The boundary is solid and the region below it is shaded.</p>",
+      "<p>(c) <span data-math=\"y=x^2+1\"></span> is a U-shaped parabola through (0, 1); the boundary is solid and the region above is shaded.</p>",
+      "<p>(d) <span data-math=\"y=x^2+2x-3=(x+3)(x-1)\"></span> passes through (0, −3), (−3, 0), (1, 0); the boundary is dashed and the region below is shaded.</p>"
+    ]
+  },
+  {
+    "id": "im/inequalities/level-2/q6",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Find the set of values of <span data-math=\"k\"></span> for which each of the quadratic equations below have no real roots.</p><p>(a) <span data-math=\"x^2-5x+k=0\"></span></p><p>(b) <span data-math=\"x^2+kx+k+3=0\"></span></p>",
+    "steps": [
+      "<p>(a) No real roots require <span data-math=\"a=1,\\ b=-5,\\ c=k,\\quad\\Delta=(-5)^2-4(1)k=25-4k&lt;0\\Rightarrow4k&gt;25\\Rightarrow k&gt;\\frac{25}4\"></span>.</p>",
+      "<p>(b) <span data-math=\"a=1,\\ b=k,\\ c=k+3,\\quad\\Delta=k^2-4(k+3)&lt;0\\Rightarrow k^2-4k-12&lt;0\\Rightarrow(k-6)(k+2)&lt;0\"></span>. Hence <span data-math=\"-2&lt;k&lt;6\"></span>, or <span data-math=\"\\{k:k&gt;-2\\}\\cap\\{k:k&lt;6\\}\"></span>.</p><img src=\"resources/im/ineq2-quad-9.svg\" alt=\"Discriminant quadratic graph\">"
+    ]
+  }
+]

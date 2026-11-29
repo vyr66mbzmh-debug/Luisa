@@ -1,0 +1,48 @@
+[
+  {
+    "id": "im/differentiation/max-min-level-2/q1",
+    "question": "<p>Find the range of values of <span data-math=\"x\"></span> for which <span data-math=\"f(x)=x^3+x^2-x+3\"></span> is an increasing function.</p>",
+    "steps": [
+      "<p><span data-math=\"f\\prime(x)=3x^2+2x-1=(3x-1)(x+1)&gt;0\"></span>, hence <span data-math=\"x&lt;-1\\text{ or }x&gt;\\frac13\"></span>.</p><img src=\"resources/im/diff22-derivative-1.svg\" alt=\"Graph of the derivative\">"
+    ]
+  },
+  {
+    "id": "im/differentiation/max-min-level-2/q2",
+    "question": "<p>Find the range of values of <span data-math=\"x\"></span> for which <span data-math=\"f(x)=x^3-6x^2+9x+5\"></span> is a decreasing function.</p>",
+    "steps": [
+      "<p><span data-math=\"f\\prime(x)=3x^2-12x+9=3(x-1)(x-3)&lt;0\"></span>, hence <span data-math=\"1&lt;x&lt;3\"></span>.</p><img src=\"resources/im/diff22-derivative-2.svg\" alt=\"Graph of the derivative\">"
+    ]
+  },
+  {
+    "id": "im/differentiation/max-min-level-2/q3",
+    "question": "<p>Copy the curve shown below, and sketch the shape of the derivative on the same axes.</p><img src=\"resources/im/diff22-1.svg\" alt=\"Curve with maxima at x = −1 and 1 and minimum at the origin\">",
+    "steps": [
+      "<p>The gradient is zero at <span data-math=\"x=-1,0,1\"></span>. It changes from positive to negative at −1, negative to positive at 0, and positive to negative at 1.</p><img src=\"resources/im/diff22-2.svg\" alt=\"Original curve in red and derivative in blue\">"
+    ]
+  },
+  {
+    "id": "im/differentiation/max-min-level-2/q4",
+    "question": "<p>The equation of a curve is given by <span data-math=\"y=2x+x^2-4x^3\"></span>.</p><p>(a) Find the coordinates of the turning points on the curve, and distinguish between them by considering the gradient on either side of the turning points.</p><p>(b) Sketch the curve marking the turning points and points of intersection with the axes clearly.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y\\prime=2+2x-12x^2=0\\Rightarrow1+x-6x^2=0\\Rightarrow6x^2-x-1=0\\Rightarrow(3x+1)(2x-1)=0\\Rightarrow x=-\\frac13\\text{ or }\\frac12\"></span>. At <span data-math=\"x=-\\frac13,\\ y=-\\frac23+\\frac19+\\frac4{27}=-\\frac{11}{27}\"></span>; at <span data-math=\"x=\\frac12,\\ y=1+\\frac14-\\frac12=\\frac34\"></span>. The turning points are <span data-math=\"(-\\frac13,-\\frac{11}{27})\"></span> and <span data-math=\"(\\frac12,\\frac34)\"></span>. The gradient changes − to + at the first (minimum) and + to − at the second (maximum).</p>",
+      "<p>(b) <span data-math=\"y=-x(4x^2-x-2)\"></span> gives <span data-math=\"x=0,\\ \\frac{1\\pm\\sqrt{33}}8\"></span> at the axis.</p><img src=\"resources/im/diff22-3.svg\" alt=\"Cubic with minimum and maximum\">"
+    ]
+  },
+  {
+    "id": "im/differentiation/max-min-level-2/q5",
+    "question": "<p>The curve <span data-math=\"y=x^3+px^2+q\"></span> has a minimum point at (4, -11). Find the coordinates of the maximum point on the curve.</p>",
+    "steps": [
+      "<p><span data-math=\"y\\prime=x(3x+2p)=0\\Rightarrow x=0\\text{ or }-\\frac{2p}3\"></span>. The minimum has <span data-math=\"x=4\"></span>, so <span data-math=\"p=-6\"></span>.</p>",
+      "<p><span data-math=\"-11=4^3-6(4^2)+q=64-96+q\\Rightarrow q=21\"></span>. The other turning point is the maximum <span data-math=\"(0,21)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/max-min-level-2/q6",
+    "question": "<p>The curve <span data-math=\"y=x^3+ax^2+bx+c\"></span> passes through the point (1, 1).</p><p>(a) Write down and simplify an equation connecting <span data-math=\"a,b\"></span> and <span data-math=\"c\"></span>.</p><p>The curve also has turning points when <span data-math=\"x=-1\"></span> and when <span data-math=\"x=3\"></span>.</p><p>(b) Find two further equations connecting <span data-math=\"a,b\"></span> and <span data-math=\"c\"></span>.</p><p>(c) Solve the three equations simultaneously to obtain values for <span data-math=\"a,b\"></span> and <span data-math=\"c\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"1=1+a+b+c\\Rightarrow a+b+c=0\"></span>.</p>",
+      "<p>(b) <span data-math=\"y\\prime=3x^2+2ax+b\"></span>. At −1: <span data-math=\"3-2a+b=0\"></span>; at 3: <span data-math=\"27+6a+b=0\"></span>.</p>",
+      "<p>(c) Subtraction gives <span data-math=\"8a=-24\\Rightarrow a=-3\"></span>, then <span data-math=\"b=-9\"></span> and <span data-math=\"c=12\"></span>.</p>"
+    ]
+  }
+]

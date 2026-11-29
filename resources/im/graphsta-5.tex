@@ -1,0 +1,1 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}\begin{tikzpicture}[x=.7cm,y=.35cm]\clip(-5,-4)rectangle(5,8);\draw[gray,->](-5,0)--(5,0);\draw[gray,->](0,-4)--(0,8);\draw[red,thick,domain=-3:1,samples=100]plot(\x,{(\x+1)*(\x+1)*(\x+1)});\node[below]at(-1,0){$-a$};\node[right]at(0,1){$a^3$};\end{tikzpicture}\end{document}

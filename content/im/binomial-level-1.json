@@ -1,0 +1,62 @@
+[
+  {
+    "id": "im/binomial/level-1/q1",
+    "question": "<p>Write out the following binomial expansions.\n<br>(a) <span data-math=\"(x+1)^5\"></span><br>(b) <span data-math=\"(x-1)^5\"></span><br>(c) <span data-math=\"(2x+1)^5\"></span><br>(d) <span data-math=\"(2x-1)^5\"></span><br>(e) <span data-math=\"(2x+y)^5\"></span><br>(f) <span data-math=\"(2x-y)^5\"></span></p>",
+    "steps": [
+      "<p>Pascal’s triangle: <span data-math=\"\\begin{gathered}1\\\\1\\quad1\\\\1\\quad2\\quad1\\\\1\\quad3\\quad3\\quad1\\\\1\\quad4\\quad6\\quad4\\quad1\\\\1\\quad5\\quad10\\quad10\\quad5\\quad1\\\\1\\quad6\\quad15\\quad20\\quad15\\quad6\\quad1\\end{gathered}\"></span>.</p><p>(a) <span data-math=\"\\begin{aligned}\n(x+1)^5 &amp;= x^5 + 5x^4(1)^1 + 10x^3(1)^2 + 10x^2(1)^3 + 5x(1)^4 + (1)^5\\\\\n&amp;= x^5 + 5x^4 + 10x^3 + 10x^2 + 5x + 1\n\\end{aligned}\"></span>\n\n\nRemember each term has a binomial coefficient from Pascal's triangle. You don't need to write down the `<span data-math=\"\\times 1\"></span>' for the first and last terms.</p>",
+      "<p>(b) <span data-math=\"\\begin{aligned}\n(x-1)^5 &amp;= x^5 + 5x^4(-1)^1 + 10x^3(-1)^2 + 10x^2(-1)^3 + 5x(-1)^4 + (-1)^5\\\\\n&amp;= x^5 - 5x^4 + 10x^3 - 10x^2 + 5x - 1\n\\end{aligned}\"></span>\n\n\nWatch your signs! Notice they alternate between `<span data-math=\"+\"></span>' and `<span data-math=\"-\"></span>' as there is a `<span data-math=\"-\"></span>' in the binomial.</p>",
+      "<p>(c) <span data-math=\"\\begin{aligned}\n(2x+1)^5 &amp;= (2x)^5 + 5(2x)^4(1) + 10(2x)^3(1)^2 + 10(2x)^2(1)^3 + 5(2x)(1)^4 + 1^5\\\\\n&amp;= 32x^5 + 5\\times 16x^4 + 10\\times 8x^3 + 10\\times 4x^2 + 10x + 1\\\\\n&amp;= 32x^5 + 80x^4 + 80x^3 + 40x^2 + 10x + 1\n\\end{aligned}\"></span></p>",
+      "<p>(d) <span data-math=\"\\begin{aligned}\n(2x-1)^5 &amp;= (2x)^5 + 5(2x)^4(-1) + 10(2x)^3(-1)^2 + 10(2x)^2(-1)^3 + 5(2x)(-1)^4 + (-1)^5\\\\\n&amp;= 32x^5 - 5\\times 16x^4 + 10\\times 8x^3 - 10\\times 4x^2 + 10x - 1\\\\\n&amp;= 32x^5 - 80x^4 + 80x^3 - 40x^2 + 10x - 1\n\\end{aligned}\"></span></p>",
+      "<p>(e) <span data-math=\"\\begin{aligned}\n(2x+y)^5 &amp;= (2x)^5 + 5(2x)^4y + 10(2x)^3y^2 + 10(2x)^2y^3 + 5(2x)y^4 + y^5\\\\\n&amp;= 32x^5 + 5\\times 16x^4y + 10\\times 8x^3y^2 + 10\\times 4x^2y^3 + 10xy^4 + y^5\\\\\n&amp;= 32x^5 + 80x^4y + 80x^3y^2 + 40x^2y^3 + 10xy^4 + y^5\n\\end{aligned}\"></span>\n\n\nNotice the powers of <span data-math=\"x\"></span> decrease by 1 and the powers of <span data-math=\"y\"></span> increase by 1 with each term in the expansion. The sum of the powers is 5 as the exponent is 5.</p>",
+      "<p>(f) <span data-math=\"\\begin{aligned}\n(2x-y)^5 &amp;= (2x)^5 + 5(2x)^4(-y) + 10(2x)^3(-y)^2 + 10(2x)^2(-y)^3 + 5(2x)(-y)^4 + (-y)^5\\\\\n&amp;= 32x^5 - 5\\times 16x^4y + 10\\times 8x^3y^2 - 10\\times 4x^2y^3 + 10xy^4 - y^5\\\\\n&amp;= 32x^5 - 80x^4y + 80x^3y^2 - 40x^2y^3 + 10xy^4 - y^5\n\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/binomial/level-1/q2",
+    "question": "<p>Write out the following binomial expansions.\n<br>(a) <span data-math=\"(3x-2y)^3\"></span><br>(b) <span data-math=\"(3x-2y)^4\"></span><br>(c) <span data-math=\"(3x-2y)^5\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\begin{aligned}\n(3x-2y)^3 &amp;= (3x)^3 + 3(3x)^2(-2y) + 3(3x)(-2y)^2 + (-2y)^3\\\\\n&amp;= 27x^3 + 3\\times 9x^2\\times -2y + 3\\times 3x\\times 4y^2 - 8y^3\\\\\n&amp;= 27x^3 - 54x^2y + 36xy^2 - 8y^3\n\\end{aligned}\"></span></p>",
+      "<p>(b) <span data-math=\"\\begin{aligned}\n(3x-2y)^4 &amp;= (3x)^4 + 4(3x)^3(-2y) + 6(3x)^2(-2y)^2 + 4(3x)(-2y)^3 + (-2y)^4\\\\\n&amp;= 81x^4 + 4\\times 27x^3\\times(-2)y + 6\\times 9x^2\\times 4y^2 + 4\\times 3x\\times(-8)y^3 + 16y^4\\\\\n&amp;= 81x^4 - 216x^3y + 216x^2y^2 - 96xy^3 + 16y^4\n\\end{aligned}\"></span></p>",
+      "<p>(c) <span data-math=\"\\begin{aligned}\n&amp;(3x-2y)^5\\\\\n&amp;= (3x)^5 + 5(3x)^4(-2y) + 10(3x)^3(-2y)^2 + 10(3x)^2(-2y)^3 + 5(3x)(-2y)^4 + (-2y)^5\\\\\n&amp;= 243x^5 + 5\\times 81x^4\\times(-2)y + 10\\times 27x^3\\times 4y^2 + 10\\times 9x^2\\times(-8)y^3 + 5\\times 3x\\times 16y^4 - 32y^5\\\\\n&amp;= 243x^5 - 810x^4y + 1080x^3y^2 - 720x^2y^3 + 240xy^4 - 32y^5\n\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/binomial/level-1/q3",
+    "question": "<p>Write out the following binomial expansions.\n<br>(a) <span data-math=\"(x+1)^6\"></span><br>(b) <span data-math=\"(x-2)^5\"></span><br>(c) <span data-math=\"(2x+1)^4\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"(x+1)^6 = x^6 + 6x^5 + 15x^4 + 20x^3 + 15x^2 + 6x + 1\"></span></p>",
+      "<p>(b) <span data-math=\"\\begin{aligned}\n(x-2)^5 &amp;= x^5 + 5x^4(-2)^1 + 10x^3(-2)^2 + 10x^2(-2)^3 + 5x(-2)^4 + (-2)^5\\\\\n&amp;= x^5 + 5x^4\\times -2 + 10x^3\\times 4 + 10x^2\\times -8 + 5x\\times 16 - 32\\\\\n&amp;= x^5 - 10x^4 + 40x^3 - 80x^2 + 80x - 32\n\\end{aligned}\"></span></p>",
+      "<p>(c) <span data-math=\"\\begin{aligned}\n(2x+1)^4 &amp;= (2x)^4 + 4(2x)^3 + 6(2x)^2 + 4(2x) + 1\\\\\n&amp;= 16x^4 + 4\\times 8x^3 + 6\\times 4x^2 + 8x + 1\\\\\n&amp;= 16x^4 + 32x^3 + 24x^2 + 8x + 1\n\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/binomial/level-1/q4",
+    "question": "<p>Without using a calculator, evaluate the following binomial coefficients.\n<br>(a) <span data-math=\"{}_{9}\\mathrm{C}_{0}\"></span><br>(b) <span data-math=\"{}_{9}\\mathrm{C}_{9}\"></span><br>(c) <span data-math=\"{}_{9}\\mathrm{C}_{1}\"></span><br>(d) <span data-math=\"{}_{9}\\mathrm{C}_{8}\"></span><br>(e) <span data-math=\"{}_{9}\\mathrm{C}_{4}\"></span><br>(f) <span data-math=\"{}_{9}\\mathrm{C}_{5}\"></span></p>",
+    "steps": [
+      "<p>Remember <span data-math=\"{}_{n}\\mathrm{C}_{r} = \\frac{n!}{r!\\,(n-r)!}\"></span></p><p>(a) <span data-math=\"{}_{9}\\mathrm{C}_{0} = \\frac{\\cancel{9}\\times\\cancel{8}\\times\\dots\\times\\cancel{1}}{1\\times\\cancel{9}\\times\\cancel{8}\\times\\dots\\times\\cancel{1}} = 1\"></span>\n\n\nRemember <span data-math=\"0! = 1\"></span>. There is only one way to select 0 items from 9 and that's to take none of them!<br>\nIn general, <span data-math=\"{}_{n}\\mathrm{C}_{0} = 1\"></span></p>",
+      "<p>(b) <span data-math=\"{}_{9}\\mathrm{C}_{9} = \\frac{\\cancel{9}\\times\\cancel{8}\\times\\dots\\times\\cancel{1}}{\\cancel{9}\\times\\cancel{8}\\times\\dots\\times\\cancel{1}\\times 1} = 1\"></span>\n\n\nThere is only one way to select 9 items from 9 and that's to take all of them!<br>\nIn general, <span data-math=\"{}_{n}\\mathrm{C}_{n} = 1\"></span></p>",
+      "<p>(c) <span data-math=\"{}_{9}\\mathrm{C}_{1} = \\frac{9\\times\\cancel{8}\\times\\cancel{7}\\times\\dots\\times\\cancel{1}}{1\\times\\cancel{8}\\times\\cancel{7}\\times\\dots\\times\\cancel{1}} = 9\"></span>\n\n\nIn general, <span data-math=\"{}_{n}\\mathrm{C}_{1} = n\"></span></p>",
+      "<p>(d) <span data-math=\"{}_{9}\\mathrm{C}_{8} = \\frac{9\\times\\cancel{8}\\times\\cancel{7}\\times\\dots\\times\\cancel{1}}{\\cancel{8}\\times\\cancel{7}\\times\\dots\\times\\cancel{1}\\times 1} = 9\"></span>\n\n\nSelecting 8 items from 9 is the same as choosing the 1 item from 9 that you want to leave.</p>",
+      "<p>(e) <span data-math=\"{}_{9}\\mathrm{C}_{4} = \\frac{9\\times\\cancel{8}^{\\,2}\\times 7\\times\\cancel{6}}{1\\times\\cancel{2}\\times\\cancel{3}\\times\\cancel{4}} = 9\\times 2\\times 7 = 126\"></span>\n\n\nYou don't need to write out the whole of the numerator and denominator as <span data-math=\"5\\times 4\\times 3\\times 2\\times 1\"></span> cancels from the numerator and denominator.</p>",
+      "<p>(f) <span data-math=\"{}_{9}\\mathrm{C}_{5} = {}_{9}\\mathrm{C}_{4} = 126\"></span>\n\n\nIn general, <span data-math=\"{}_{n}\\mathrm{C}_{r} = {}_{n}\\mathrm{C}_{n-r}\"></span>. Choosing the <span data-math=\"r\"></span> items you want is the same as choosing the <span data-math=\"n-r\"></span> items you want to leave.</p>"
+    ]
+  },
+  {
+    "id": "im/binomial/level-1/q5",
+    "question": "<p>Without using a calculator, evaluate the following binomial coefficients.\n<br>(a) <span data-math=\"{}_{8}\\mathrm{C}_{3}\"></span><br>(b) <span data-math=\"{}_{12}\\mathrm{C}_{4}\"></span><br>(c) <span data-math=\"{}_{20}\\mathrm{C}_{18}\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"{}_{8}\\mathrm{C}_{3} = \\frac{8\\times 7\\times\\cancel{6}}{1\\times\\cancel{2}\\times\\cancel{3}} = 8\\times 7 = 56\"></span></p>",
+      "<p>(b) <span data-math=\"{}_{12}\\mathrm{C}_{4} = \\frac{\\cancel{12}\\times 11\\times\\cancel{10}^{\\,5}\\times 9}{1\\times\\cancel{2}\\times\\cancel{3}\\times\\cancel{4}} = 11\\times 9\\times 5 = 495\"></span></p>",
+      "<p>(c) <span data-math=\"{}_{20}\\mathrm{C}_{18} = {}_{20}\\mathrm{C}_{2} = \\frac{\\cancel{20}^{\\,10}\\times 19}{1\\times\\cancel{2}} = 10\\times 19 = 190\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/binomial/level-1/q6",
+    "question": "<p>Find:\n\n  <br>(a) the coefficient of <span data-math=\"x^3\"></span> in the expansion of <span data-math=\"(1+3x)^{10}\"></span>,\n  <br>(b) the coefficient of <span data-math=\"x^5\"></span> in the expansion of <span data-math=\"(1-2x)^9\"></span>,\n  <br>(c) the coefficient of <span data-math=\"x^{11}\"></span> in the expansion of <span data-math=\"(2+x)^{15}\"></span>.</p>",
+    "steps": [
+      "<p>(a) Term in <span data-math=\"x^3 = {}_{10}\\mathrm{C}_{3}(3x)^3 = 120\\times 27x^3 = 3240x^3\"></span><br>\nCoefficient of <span data-math=\"x^3\"></span> is <span data-math=\"3240\"></span>.</p>",
+      "<p>(b) Term in <span data-math=\"x^5 = {}_{9}\\mathrm{C}_{4}(-2x)^5 = 126\\times -32x^5 = -4032x^5\"></span><br>\nCoefficient of <span data-math=\"x^5\"></span> is <span data-math=\"-4032\"></span>.</p>",
+      "<p>(c) Term in <span data-math=\"x^{11} = {}_{15}\\mathrm{C}_{11}\\times 2^4x^{11} = 1365\\times 16x^{11} = 21840x^{11}\"></span><br>\nCoefficient of <span data-math=\"x^{11}\"></span> is <span data-math=\"21840\"></span>.</p>"
+    ]
+  }
+]

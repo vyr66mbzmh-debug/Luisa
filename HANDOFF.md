@@ -1,15 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v0.93 -->
-**Release 0.93 · GitHub #176.**
+<!-- LUISA-REPORT-HANDOFF v0.94 -->
+**Release 0.94 · GitHub #178.**
 
-The Cloudflare course home opens with Compass Point and displays one automatic mathematical construction at a time below the course links.
+Integral Maths Year 1 Pure exercises and topic assessments are available through one IM source, with complete worked solutions and suggested Edexcel-style mark allocations for assessments.
 
-Unit circle opens a sequence of ten unlabelled drawings. Each finishes and fades before the next begins. The footer has no playback controls and honours reduced motion.
+A single IM source includes a book, topic, subtopic and exercise-level filter. Teacher papers can select marked IM assessment questions; ordinary IM exercises remain available for practice.
 
-Shell Graphs displays larger coordinate grids. Each plotting-table entry reveals the substitution first and the answer on the next press.
+The course home and mathematical animation fit common laptop screens, the footer runs twice as fast, and Shell Graphs diagrams are reduced.
 
-Ada retains v0.91. See issue #176 for production verification.
+ADA includes the course home and returns signed-in pupils to their saved last-used page and selection.
+
+Cloudflare and ADA carry the release. See issue #178 for production verification.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

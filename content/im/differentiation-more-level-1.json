@@ -1,0 +1,45 @@
+[
+  {
+    "id": "im/differentiation/more-level-1/q1",
+    "question": "<p>Find <span data-math=\"\\frac{\\mathrm d^2y}{\\mathrm dx^2}\"></span> for each of the following.</p><p>(a) <span data-math=\"y=x^3-3x^2+4x-1\"></span></p><p>(b) <span data-math=\"y=\\frac1x-\\frac2{x^2}\"></span></p><p>(c) <span data-math=\"y=2\\sqrt{x}\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y\\prime=3x^2-6x+4,\\quad y\\prime\\prime=6x-6\"></span>.</p>",
+      "<p>(b) <span data-math=\"y=x^{-1}-2x^{-2},\\ y\\prime=-x^{-2}+4x^{-3},\\ y\\prime\\prime=2x^{-3}-12x^{-4}\"></span>.</p>",
+      "<p>(c) <span data-math=\"y=2x^{1/2},\\ y\\prime=x^{-1/2},\\ y\\prime\\prime=-\\frac12x^{-3/2}=-\\frac1{2x\\sqrt{x}}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/more-level-1/q2",
+    "question": "<p>A curve has equation <span data-math=\"y=x^3-3x^2+6\"></span>.</p><p>(a) Find <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}\"></span> and <span data-math=\"\\frac{\\mathrm d^2y}{\\mathrm dx^2}\"></span>.</p><p>(b) Find the coordinates of any turning points and use <span data-math=\"\\frac{\\mathrm d^2y}{\\mathrm dx^2}\"></span> to determine the nature of the turning points.</p><p>(c) Sketch the curve.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y\\prime=3x^2-6x,\\quad y\\prime\\prime=6x-6\"></span>.</p>",
+      "<p>(b) <span data-math=\"y\\prime=3x(x-2)=0\"></span> at <span data-math=\"x=0,2\"></span>, and <span data-math=\"y(0)=6,\\quad y(2)=2^3-3(2)^2+6=8-12+6=2\"></span>, giving <span data-math=\"(0,6)\"></span> and <span data-math=\"(2,2)\"></span>. The second derivative is −6 at the first (maximum) and 6 at the second (minimum).</p>",
+      "<p>(c) Sketch:</p><img src=\"resources/im/diff41-2.svg\" alt=\"Cubic with maximum (0,6) and minimum (2,2)\">"
+    ]
+  },
+  {
+    "id": "im/differentiation/more-level-1/q3",
+    "question": "<p>A farmer has 100 m of fence available, with which he intends to build a pen for his sheep. He intends to create a rectangular pen against a permanent stone wall, as in the diagram.</p><img src=\"resources/im/diff41-1.svg\" alt=\"Rectangular pen against wall\"><p>(a) Show that <span data-math=\"A=\\frac12x(100-x)\"></span>.</p><p>(b) Find <span data-math=\"\\frac{\\mathrm dA}{\\mathrm dx}\"></span> and <span data-math=\"\\frac{\\mathrm d^2A}{\\mathrm dx^2}\"></span>.</p><p>(c) Find the value of <span data-math=\"x\"></span> that makes the area as large as possible, and explain how you know that this is a maximum.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x+2y=100\\Rightarrow y=\\frac12(100-x),\\quad A=xy=\\frac12x(100-x)\"></span>.</p>",
+      "<p>(b) <span data-math=\"A=50x-\\frac12x^2,\\quad A\\prime=50-x,\\quad A\\prime\\prime=-1\"></span>.</p>",
+      "<p>(c) <span data-math=\"A\\prime=0\\Rightarrow x=50\"></span>. Since <span data-math=\"A\\prime\\prime&lt;0\"></span> this is a maximum; the area is <span data-math=\"50\\cdot25=1250\\text{ m}^2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/more-level-1/q4",
+    "question": "<p>Find the gradient of the chord joining the point with <span data-math=\"x\"></span>-coordinate 1 to the point with <span data-math=\"x\"></span>-coordinate <span data-math=\"1+h\"></span> on the curve <span data-math=\"y=x^2-3x+1\"></span>.</p>",
+    "steps": [
+      "<p>At <span data-math=\"x=1\"></span>, <span data-math=\"y=-1\"></span>; at <span data-math=\"x=1+h\"></span>, <span data-math=\"y=(1+h)^2-3(1+h)+1=1+2h+h^2-3-3h+1=h^2-h-1\"></span>.</p>",
+      "<p>The chord gradient is <span data-math=\"\\frac{h^2-h-1-(-1)}{1+h-1}=\\frac{h^2-h}h=h-1\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/more-level-1/q5",
+    "question": "<p>The point P on the curve <span data-math=\"y=2x^2-x-1\"></span> has <span data-math=\"x\"></span>-coordinate 1.</p><p>(a) Find the gradient of the chord joining P to the point on the curve with <span data-math=\"x\"></span>-coordinate <span data-math=\"1+h\"></span>.</p><p>(b) Hence find the gradient of the tangent to the curve at P.</p>",
+    "steps": [
+      "<p>(a) At <span data-math=\"x=1\"></span>, <span data-math=\"y=0\"></span>; at <span data-math=\"x=1+h\"></span>, <span data-math=\"y=2(1+h)^2-(1+h)-1=2+4h+2h^2-1-h-1=2h^2+3h\"></span>. The chord gradient is <span data-math=\"\\frac{2h^2+3h-0}{1+h-1}=\\frac{2h^2+3h}{h}=2h+3\"></span>.</p>",
+      "<p>(b) As <span data-math=\"h\\to0\"></span> the chord gradient approaches 3, the tangent gradient.</p>"
+    ]
+  }
+]

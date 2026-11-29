@@ -1,0 +1,42 @@
+[
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-2/q1",
+    "question": "<p>A golfer hits a ball B a distance of 170 m on a hole that measures 195 m from tee to hole. If his shot is directed 10° away from the direct line to the hole, find how far his ball is from the hole.</p>",
+    "steps": [
+      "<img src=\"resources/im/trig32-3.svg\" alt=\"Golfer, ball and hole\"><p><span data-math=\"t^2=170^2+195^2-2(170)(195)\\cos10^\\circ\\Rightarrow t=40.4\\text{ m}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-2/q2",
+    "question": "<p>Calculate AB in the diagram below given that CD is 15 m, angle BCA = 50° and angle BDA = 20°.</p><img src=\"resources/im/trig32-1.svg\" alt=\"Right triangle ABD with C on BD\">",
+    "steps": [
+      "<p>Angle ACD is 130° and angle CAD is 30°. By the sine rule <span data-math=\"\\frac{AD}{\\sin130^\\circ}=\\frac{15}{\\sin30^\\circ}\\Rightarrow AD=15\\sin130^\\circ/\\sin30^\\circ=22.98\"></span> m. In triangle ABD, <span data-math=\"AB=AD\\cos70^\\circ=7.86\\text{ m}\"></span> (3 s.f.).</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-2/q3",
+    "question": "<p>A tower stands on a slope inclined at 18° to the horizontal. From a point lower down the slope and 150 m from the base of the tower, the angle of elevation of the top of the tower is 27.5°, measured from the horizontal. Find the height of the tower.</p>",
+    "steps": [
+      "<img src=\"resources/im/trig32-4.svg\" alt=\"Tower on an inclined slope\"><p>The angle at the lower point is <span data-math=\"27.5^\\circ-18^\\circ=9.5^\\circ\"></span> and the angle at the top is <span data-math=\"62.5^\\circ\"></span>. <span data-math=\"\\frac h{\\sin9.5^\\circ}=\\frac{150}{\\sin62.5^\\circ}\\Rightarrow h=150\\sin9.5^\\circ/\\sin62.5^\\circ=27.9\\text{ m}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-2/q4",
+    "question": "<p>A barge is moving at a constant speed along a straight canal. The angle of elevation of a bridge is 10°. After 10 minutes the angle of elevation is 15°. After how much longer does the barge reach the bridge? Give your answer to the nearest second.</p>",
+    "steps": [
+      "<img src=\"resources/im/trig32-5.svg\" alt=\"Barge and bridge\"><p>Let speed be <span data-math=\"v\"></span> m/s, further time <span data-math=\"t\"></span> s and height <span data-math=\"h\"></span>. <span data-math=\"h=v(600+t)\\tan10^\\circ=vt\\tan15^\\circ\"></span>.</p>",
+      "<p><span data-math=\"600\\tan10^\\circ+t\\tan10^\\circ=t\\tan15^\\circ\\Rightarrow t=\\frac{600\\tan10^\\circ}{\\tan15^\\circ-\\tan10^\\circ}=1155\\text{ s}\"></span>, or 19 minutes 15 seconds.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-2/q5",
+    "question": "<p>Find all the lettered edges and angles in the figures in the following diagrams.</p><img src=\"resources/im/trig32-2.svg\" alt=\"Three labelled geometry diagrams\">",
+    "steps": [
+      "<p>(a) <span data-math=\"(10+x)\\tan15^\\circ=x\\tan40^\\circ\\Rightarrow10\\tan15^\\circ+x\\tan15^\\circ=x\\tan40^\\circ\\Rightarrow x=\\frac{10\\tan15^\\circ}{\\tan40^\\circ-\\tan15^\\circ}=4.69,\\ h=x\\tan40^\\circ=3.94\"></span>. By the sine rule <span data-math=\"\\frac a{\\sin140^\\circ}=\\frac{10}{\\sin25^\\circ}\\Rightarrow a=15.2,\\quad\\frac b{\\sin15^\\circ}=\\frac{10}{\\sin25^\\circ}\\Rightarrow b=6.12\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\sin\\beta/12=\\sin20^\\circ/6\\Rightarrow\\beta=43.16^\\circ\"></span>. <span data-math=\"\\alpha=116.84^\\circ,\\ \\theta=136.84^\\circ,\\ \\phi=13.16^\\circ\"></span>. <span data-math=\"x^2=6^2+12^2-2(6)(12)\\cos116.84^\\circ\\Rightarrow x=15.65\"></span>; <span data-math=\"c/\\sin\\theta=x/\\sin\\phi\\Rightarrow c=47.02\"></span>.</p>",
+      "<img src=\"resources/im/trig32-q5c-solutions.svg\" alt=\"Two triangles with angles and area labels\"><p>(c) The first triangle is isosceles, so <span data-math=\"\\alpha=30^\\circ\"></span> and <span data-math=\"\\frac12a^2\\sin30^\\circ=36\\Rightarrow a=12\"></span>. The angle at the lower right of the second triangle is <span data-math=\"117^\\circ-75^\\circ=42^\\circ\"></span>.</p>",
+      "<p><span data-math=\"\\sin\\theta/12=\\sin42^\\circ/10\\Rightarrow\\theta=53.41^\\circ,\\ \\beta=84.6^\\circ\"></span> as shown; <span data-math=\"P=\\frac12(12)(10)\\sin\\beta=59.7\\text{ cm}^2\"></span>.</p>",
+      "<p>The sine rule also allows <span data-math=\"\\theta=126.59^\\circ\"></span>, giving <span data-math=\"\\beta=11.41^\\circ\"></span> and <span data-math=\"P=\\frac12(12)(10)\\sin11.41^\\circ\\approx11.9\\text{ cm}^2\"></span>. The original solution gives the first configuration; the question does not explicitly rule out this second configuration.</p>"
+    ]
+  }
+]

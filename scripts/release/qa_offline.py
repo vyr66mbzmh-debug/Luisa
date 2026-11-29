@@ -65,7 +65,7 @@ def run(url, out, channel):
         p = c.new_page()
         p.goto(url + 'offline.html')
         expect(p.locator('#status')).to_contain_text('Choose chapters below', timeout=60000)
-        for book, chapter in (('pure-core-2', 6), ('maths-pure-year-2', 11)):
+        for book, chapter in (('pure-core-2', 6), ('maths-pure-year-2', 11), ('maths-pure-year-1', 1)):
             p.locator('#book').select_option(book)
             card = p.locator('.chapter').filter(has=p.locator(f'input[aria-label$="chapter {chapter}"]'))
             card.locator('input').check()
@@ -181,6 +181,21 @@ def run(url, out, channel):
             assert preview.locator('.madas-excerpt img').evaluate_all('ns=>ns.length>0&&ns.every(n=>n.complete&&n.naturalWidth)')
         printed(p, out, 'madas', madas_print)
         ok('Offline MADAS question and adapted scheme print from the downloaded chapter pack')
+        # The IM catalogue is shared, and its question data and SVG diagrams belong to chapter packs.
+        im = p.evaluate('''async () => {
+          const catalogue = await (await fetch('im-catalogue.json')).json();
+          const entry = catalogue.questions.find(q => q.id === 'im/surds-indices/assessment/q4');
+          if (!entry) return {error: 'assessment not found'};
+          const response = await fetch(entry.dataPath);
+          if (!response.ok) return {error: 'assessment unavailable offline'};
+          const question = (await response.json()).find(q => q.id === entry.id);
+          const doc = new DOMParser().parseFromString(question.question, 'text/html');
+          const src = doc.querySelector('img')?.getAttribute('src');
+          const image = src ? await fetch(src) : null;
+          return {id: entry.id, image: src, imageOk: !!image?.ok};
+        }''')
+        assert im == {'id':'im/surds-indices/assessment/q4', 'image':'resources/im/surds-quadrilateral.svg', 'imageOk':True}, im
+        ok('Offline IM assessment and its diagram are available from the downloaded chapter pack')
         b.close()
 
 

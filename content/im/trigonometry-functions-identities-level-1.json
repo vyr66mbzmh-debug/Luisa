@@ -1,0 +1,35 @@
+[
+  {
+    "id": "im/trigonometry/functions-identities-level-1/q1",
+    "question": "<p>Do not use a calculator or graphing software in this exercise.</p><p>Triangle ABC is right angled at B. AB = 10 cm and AC = 26 cm.</p><p>(a) Calculate the length of BC.</p><p>(b) Write down the values of sin A, cos A, and tan A leaving your answers as fractions.</p><p>(c) Write down the values of sin C, cos C, and tan C leaving your answers as fractions.</p><p>(d) Write down three separate equations connecting the trig ratios for angle A to those for angle C.</p><p>(e) In general, what conclusions can you draw from your answers to (d)?</p>",
+    "steps": [
+      "<img src=\"resources/im/trig11-1.svg\" alt=\"Right triangle ABC\"><p>(a) <span data-math=\"BC^2=26^2-10^2=576\\Rightarrow BC=24\\text{ cm}\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\sin A=\\frac{24}{26}=\\frac{12}{13},\\ \\cos A=\\frac{10}{26}=\\frac5{13},\\ \\tan A=\\frac{24}{10}=\\frac{12}5\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\sin C=\\frac{10}{26}=\\frac5{13},\\ \\cos C=\\frac{24}{26}=\\frac{12}{13},\\ \\tan C=\\frac{10}{24}=\\frac5{12}\"></span>.</p>",
+      "<p>(d) <span data-math=\"\\sin A=\\cos C,\\ \\cos A=\\sin C,\\ \\tan A=\\frac1{\\tan C}\"></span>.</p>",
+      "<p>(e) Since <span data-math=\"C=90^\\circ-A\"></span>, <span data-math=\"\\sin x=\\cos(90^\\circ-x),\\ \\cos x=\\sin(90^\\circ-x),\\ \\tan x=1/\\tan(90^\\circ-x)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/functions-identities-level-1/q2",
+    "question": "<p>Do not use a calculator or graphing software in this exercise.</p><p>(a) Sketch the curve of <span data-math=\"y=\\tan x\"></span> for angles between 0° and 360°.</p><p>(b) Add the line <span data-math=\"y=1\"></span> to your sketch and mark the points where the graphs intersect. Given that one of the intersections has coordinates (45, 1), find all the values of <span data-math=\"x\"></span> between 0° and 360° for which <span data-math=\"\\tan x=1\"></span>.</p><p>(c) Without using a calculator, find the values of <span data-math=\"x\"></span> in the interval 0° to 360° for which <span data-math=\"\\tan x=-1\"></span>.</p>",
+    "steps": [
+      "<img src=\"resources/im/trig11-2.svg\" alt=\"Tangent graph with y=1\"><p>(b) <span data-math=\"x=45^\\circ\\text{ or }180^\\circ+45^\\circ=225^\\circ\"></span>. (c) By symmetry <span data-math=\"x=180^\\circ-45^\\circ=135^\\circ\\text{ or }360^\\circ-45^\\circ=315^\\circ\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/functions-identities-level-1/q3",
+    "question": "<p>Do not use a calculator or graphing software in this exercise.</p><p>Using a sketch of <span data-math=\"y=\\sin x\"></span>, write down all of the angles between 90° and 540°</p><p>(a) that have the same sine as 40°;</p><p>(b) that have the same sine as 160°.</p>",
+    "steps": [
+      "<img src=\"resources/im/trig11-3.svg\" alt=\"Sine graph with matching heights\"><p>(a) <span data-math=\"180^\\circ-40^\\circ=140^\\circ,\\quad360^\\circ+40^\\circ=400^\\circ,\\quad540^\\circ-40^\\circ=500^\\circ\"></span>.</p>",
+      "<p>(b) <span data-math=\"160^\\circ,\\quad360^\\circ+20^\\circ=380^\\circ,\\quad540^\\circ-20^\\circ=520^\\circ\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/functions-identities-level-1/q4",
+    "question": "<p>Do not use a calculator or graphing software in this exercise.</p><p>Find all of the values of <span data-math=\"x\"></span> between 0° to 360° such that</p><p>(a) <span data-math=\"\\cos x=\\cos25^\\circ\"></span></p><p>(b) <span data-math=\"\\sin x=\\sin50^\\circ\"></span></p><p>(c) <span data-math=\"\\tan x=\\tan120^\\circ\"></span></p><p>(d) <span data-math=\"\\sin x=-\\sin60^\\circ\"></span></p><p>(e) <span data-math=\"\\cos x=-\\cos20^\\circ\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"25^\\circ,\\ 360^\\circ-25^\\circ=335^\\circ\"></span>. (b) <span data-math=\"50^\\circ,\\ 180^\\circ-50^\\circ=130^\\circ\"></span>. (c) <span data-math=\"120^\\circ,\\ 180^\\circ+120^\\circ=300^\\circ\"></span>. (d) <span data-math=\"180^\\circ+60^\\circ=240^\\circ,\\ 360^\\circ-60^\\circ=300^\\circ\"></span>. (e) <span data-math=\"180^\\circ-20^\\circ=160^\\circ,\\ 180^\\circ+20^\\circ=200^\\circ\"></span>.</p><img src=\"resources/im/trig11-4.svg\" alt=\"Sine, cosine and tangent graphs with horizontal lines\">"
+    ]
+  }
+]

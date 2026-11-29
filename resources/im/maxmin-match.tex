@@ -1,0 +1,10 @@
+\documentclass[tikz,border=3pt]{standalone}\usepackage{amsmath}\begin{document}\begin{tikzpicture}[scale=.7]
+\foreach \x/\y/\lbl in {0/6/f,6/6/g,0/3/p,6/3/q,0/0/A,6/0/B,0/-3/C,6/-3/D}{\begin{scope}[shift={(\x,\y)}]\draw[gray,->](-1.5,0)--(1.5,0);\draw[gray,->](0,-.5)--(0,2);\node at (-1.25,1.8) {\lbl};\end{scope}}
+\begin{scope}[shift={(0,6)}]\draw[red,domain=-.3:1.4,samples=40]plot(\x,{2*(\x-.6)^2-.1});\end{scope}
+\begin{scope}[shift={(6,6)}]\draw[red,domain=-1.2:1.2,samples=40]plot(\x,{1.4-\x*\x});\end{scope}
+\begin{scope}[shift={(0,3)}]\draw[red] (.3,-.5)--(1.4,2);\end{scope}
+\begin{scope}[shift={(6,3)}]\draw[red,domain=-1:1,samples=40]plot(\x,{.5+1.5*\x*\x});\end{scope}
+\begin{scope}[shift={(0,0)}]\draw[blue](-1.4,.7)--(1.4,.7);\end{scope}
+\begin{scope}[shift={(6,0)}]\draw[blue](-.8,1.6)--(.25,-.5);\end{scope}
+\begin{scope}[shift={(0,-3)}]\draw[blue](-.25,-.5)--(1,2);\end{scope}
+\begin{scope}[shift={(6,-3)}]\draw[blue](.3,-.5)--(1.5,2);\end{scope}\end{tikzpicture}\end{document}

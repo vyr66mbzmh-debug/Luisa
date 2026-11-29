@@ -1,3 +1,10 @@
+## Luisa v0.94
+
+- Integral Maths Year 1 Pure exercises and topic assessments are available through one IM source, with complete worked solutions and suggested Edexcel-style mark allocations for assessments.
+- A single IM source includes a book, topic, subtopic and exercise-level filter. Teacher papers can select marked IM assessment questions; ordinary IM exercises remain available for practice.
+- The course home and mathematical animation fit common laptop screens, the footer runs twice as fast, and Shell Graphs diagrams are reduced.
+- ADA includes the course home and returns signed-in pupils to their saved last-used page and selection.
+
 ## Luisa v0.93
 
 - The Cloudflare course home opens with Compass Point and displays one automatic mathematical construction at a time below the course links.

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "im/quadratics/graphs-level-1/q1",
+    "question": "<p>Factorise these quadratic expressions.</p><ol type=\"a\"><li><span data-math=\"x^2+5x-6\"></span></li><li><span data-math=\"x^2-5x-6\"></span></li><li><span data-math=\"x^2-x-6\"></span></li><li><span data-math=\"x^2+x-6\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2+6x-x-6=x(x+6)-1(x+6)=(x-1)(x+6)\"></span></p>",
+      "<p>(b) <span data-math=\"x^2-6x+x-6=x(x-6)+1(x-6)=(x+1)(x-6)\"></span></p>",
+      "<p>(c) <span data-math=\"x^2-3x+2x-6=x(x-3)+2(x-3)=(x+2)(x-3)\"></span></p>",
+      "<p>(d) <span data-math=\"x^2+3x-2x-6=x(x+3)-2(x+3)=(x-2)(x+3)\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-1/q2",
+    "question": "<p>Factorise these quadratic expressions.</p><ol type=\"a\"><li><span data-math=\"2x^2+3x+1\"></span></li><li><span data-math=\"3x^2+x-2\"></span></li><li><span data-math=\"4x^2-8x+3\"></span></li><li><span data-math=\"6x^2-x-12\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"2x^2+x+2x+1=x(2x+1)+1(2x+1)=(x+1)(2x+1)\"></span></p>",
+      "<p>(b) <span data-math=\"3x^2+3x-2x-2=3x(x+1)-2(x+1)=(3x-2)(x+1)\"></span></p>",
+      "<p>(c) <span data-math=\"4x^2-2x-6x+3=2x(2x-1)-3(2x-1)=(2x-3)(2x-1)\"></span></p>",
+      "<p>(d) <span data-math=\"6x^2+8x-9x-12=2x(3x+4)-3(3x+4)=(2x-3)(3x+4)\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-1/q3",
+    "question": "<p>Factorise:</p><ol type=\"a\"><li><span data-math=\"x^2-9\"></span></li><li><span data-math=\"4x^2-25\"></span></li><li><span data-math=\"x^2-4x\"></span></li><li><span data-math=\"x^2-2x+1\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2-9=(x+3)(x-3)\"></span></p>",
+      "<p>(b) <span data-math=\"4x^2-25=(2x+5)(2x-5)\"></span></p>",
+      "<p>(c) <span data-math=\"x^2-4x=x(x-4)\"></span></p>",
+      "<p>(d) <span data-math=\"x^2-2x+1=(x-1)^2\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-1/q4",
+    "question": "<p>Solve these quadratic equations by factorising.</p><ol type=\"a\"><li><span data-math=\"x^2+2x-3=0\"></span></li><li><span data-math=\"x^2-2x-3=0\"></span></li><li><span data-math=\"x^2-16=0\"></span></li><li><span data-math=\"x^2-8x+16=0\"></span></li><li><span data-math=\"2x^2+5x+3=0\"></span></li><li><span data-math=\"2x^2+5x=0\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"(x+3)(x-1)=0\\implies x=-3\\text{ or }x=1\"></span></p>",
+      "<p>(b) <span data-math=\"(x-3)(x+1)=0\\implies x=3\\text{ or }x=-1\"></span></p>",
+      "<p>(c) <span data-math=\"(x-4)(x+4)=0\\implies x=4\\text{ or }x=-4\"></span></p>",
+      "<p>(d) <span data-math=\"(x-4)^2=0\\implies x=4\\text{ (repeated)}\"></span></p>",
+      "<p>(e) <span data-math=\"(2x+3)(x+1)=0\\implies x=-\\frac32\\text{ or }x=-1\"></span></p>",
+      "<p>(f) <span data-math=\"x(2x+5)=0\\implies x=0\\text{ or }x=-\\frac52\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-1/q5",
+    "question": "<p>Write down the equation of the line of symmetry and the coordinates of the vertex of each of the following quadratic graphs, and sketch the graph.</p><ol type=\"a\"><li><span data-math=\"y=(x-4)^2+1\"></span></li><li><span data-math=\"y=(x+2)^2-3\"></span></li><li><span data-math=\"y=(2x-1)^2-5\"></span></li><li><span data-math=\"y=3-(x+1)^2\"></span></li></ol>",
+    "steps": [
+      "<p>(x − 4)² is never negative, so the smallest value it can take is 0, when x = 4, and the smallest value that (x − 4)² + 1 can take is 1.</p><p>(a) Line of symmetry <span data-math=\"x=4\"></span>. Vertex (minimum point) <span data-math=\"(4,1)\"></span>.</p><figure><img src=\"resources/im/quadratic-level1-5a.svg\" alt=\"A quadratic graph with vertex (4,1) and line of symmetry x = 4.\"></figure>",
+      "<p>(x + 2)² is never negative, so the smallest value it can take is 0, when x = −2, and the smallest value that (x + 2)² − 3 can take is −3.</p><p>(b) Line of symmetry <span data-math=\"x=-2\"></span>. Vertex (minimum point) <span data-math=\"(-2,-3)\"></span>.</p><figure><img src=\"resources/im/quadratic-level1-5b.svg\" alt=\"A quadratic graph with vertex (-2,-3) and line of symmetry x = -2.\"></figure>",
+      "<p>(2x − 1)² is never negative, so the smallest value it can take is 0, when x = ½, and the smallest value that (2x − 1)² − 5 can take is −5.</p><p>(c) Line of symmetry <span data-math=\"x=\\frac12\"></span>. Vertex (minimum point) <span data-math=\"(\\frac12,-5)\"></span>.</p><figure><img src=\"resources/im/quadratic-level1-5c.svg\" alt=\"A quadratic graph with vertex (\\frac12,-5) and line of symmetry x = \\frac12.\"></figure>",
+      "<p>In this case, the squared term is subtracted, so you are looking for a maximum value. (x + 1)² is never negative, so the smallest value that it can take is 0, when x = −1, and the largest value that 3 − (x + 1)² can take is 3.</p><p>(d) Line of symmetry <span data-math=\"x=-1\"></span>. Vertex (maximum point) <span data-math=\"(-1,3)\"></span>.</p><figure><img src=\"resources/im/quadratic-level1-5d.svg\" alt=\"A quadratic graph with vertex (-1,3) and line of symmetry x = -1.\"></figure>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-1/q6",
+    "question": "<p>A quadratic graph has minimum point <span data-math=\"(-1,2)\"></span>. Find an equation for the graph.</p>",
+    "steps": [
+      "<p><span data-math=\"y=(x+1)^2+2=x^2+2x+1+2=x^2+2x+3\"></span></p>",
+      "<p>Note that it is possible to find other quadratic equations with the same minimum point, for example <span data-math=\"y=(2x+2)^2+2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-1/q7",
+    "question": "<p>A quadratic graph has maximum point <span data-math=\"(2,5)\"></span>. Find an equation for the graph.</p>",
+    "steps": [
+      "<p><span data-math=\"y=5-(x-2)^2=5-(x^2-4x+4)=5-x^2+4x-4=-x^2+4x+1\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-1/q8",
+    "question": "<p>Write each of the following quadratic expressions in completed square form:</p><ol type=\"a\"><li><span data-math=\"x^2+6x+1\"></span></li><li><span data-math=\"x^2-6x+1\"></span></li><li><span data-math=\"x^2+x+1\"></span></li><li><span data-math=\"-x^2+5x\"></span></li><li><span data-math=\"2-4x-x^2\"></span></li><li><span data-math=\"2x^2+4x+3\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2+6x+1=(x+3)^2-3^2+1=(x+3)^2-8\"></span></p>",
+      "<p>(b) <span data-math=\"x^2-6x+1=(x-3)^2-3^2+1=(x-3)^2-8\"></span></p>",
+      "<p>(c) <span data-math=\"x^2+x+1=(x+\\frac12)^2-(\\frac12)^2+1=(x+\\frac12)^2+\\frac34\"></span></p>",
+      "<p>(d) <span data-math=\"-x^2+5x=-(x^2-5x)=-((x-\\frac52)^2-(\\frac52)^2)=-(x-\\frac52)^2+\\frac{25}4\"></span></p>",
+      "<p>(e) <span data-math=\"2-4x-x^2=2-(x^2+4x)=2-((x+2)^2-4)=6-(x+2)^2\"></span></p>",
+      "<p>(f) <span data-math=\"2x^2+4x+3=2(x^2+2x)+3=2((x+1)^2-1^2)+3=2(x+1)^2+1\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-1/q9",
+    "question": "<p>Using your answers from the previous question, write down the coordinates of the minimum or maximum point (the vertex) of the graph, and sketch the graph.</p><ol type=\"a\"><li><span data-math=\"y=x^2+6x+1\"></span></li><li><span data-math=\"y=x^2-6x+1\"></span></li><li><span data-math=\"y=x^2+x+1\"></span></li><li><span data-math=\"y=-x^2+5x\"></span></li><li><span data-math=\"y=2-4x-x^2\"></span></li><li><span data-math=\"y=2x^2+4x+3\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=x^2+6x+1\"></span>: <span data-math=\"(-3,-8)\"></span> minimum</p><figure><img src=\"resources/im/quadratic-level1-9a.svg\" alt=\"Quadratic graph with minimum at (-3,-8).\"></figure>",
+      "<p>(b) <span data-math=\"y=x^2-6x+1\"></span>: <span data-math=\"(3,-8)\"></span> minimum</p><figure><img src=\"resources/im/quadratic-level1-9b.svg\" alt=\"Quadratic graph with minimum at (3,-8).\"></figure>",
+      "<p>(c) <span data-math=\"y=x^2+x+1\"></span>: <span data-math=\"(-\\frac12,\\frac34)\"></span> minimum</p><figure><img src=\"resources/im/quadratic-level1-9c.svg\" alt=\"Quadratic graph with minimum at (-\\frac12,\\frac34).\"></figure>",
+      "<p>(d) <span data-math=\"y=-x^2+5x\"></span>: <span data-math=\"(\\frac52,\\frac{25}4)\"></span> maximum</p><figure><img src=\"resources/im/quadratic-level1-9d.svg\" alt=\"Quadratic graph with maximum at (\\frac52,\\frac{25}4).\"></figure>",
+      "<p>(e) <span data-math=\"y=2-4x-x^2\"></span>: <span data-math=\"(-2,6)\"></span> maximum</p><figure><img src=\"resources/im/quadratic-level1-9e.svg\" alt=\"Quadratic graph with maximum at (-2,6).\"></figure>",
+      "<p>(f) <span data-math=\"y=2x^2+4x+3\"></span>: <span data-math=\"(-1,1)\"></span> minimum</p><figure><img src=\"resources/im/quadratic-level1-9f.svg\" alt=\"Quadratic graph with minimum at (-1,1).\"></figure>"
+    ]
+  }
+]

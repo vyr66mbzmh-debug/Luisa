@@ -1,0 +1,15 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[x=4cm,y=3cm]
+\clip(-.5,-1)rectangle(2.35,3.1);
+\draw[step=.2,gray!25,very thin](-.5,-1)grid(2.2,3);
+\draw[->](0,-1)--(0,3.05) node[left]{$\log y$};
+\draw[->](-.5,0)--(2.3,0) node[below]{$\log x$};
+\draw[blue,thick,domain=-.5:2.08]plot(\x,{1.5*\x-.12});
+\foreach \x/\y in {.699/.954,1/1.380,1.176/1.681,1.301/1.839,1.398/2.009,1.477/2.117,1.544/2.220}{\draw[thick](\x-.025,\y-.035)--(\x+.025,\y+.035)(\x-.025,\y+.035)--(\x+.025,\y-.035);}
+\foreach \x/\label in {.4/0.4,.8/0.8,1.2/1.2,1.6/1.6,2.0/2.0}\node[below,font=\scriptsize]at(\x,0){\label};
+\foreach \y/\label in {-.8/-0.8,-.4/-0.4,.4/0.4,.8/0.8,1.2/1.2,1.6/1.6,2.0/2.0,2.4/2.4,2.8/2.8}\node[left,font=\scriptsize]at(0,\y){\label};
+\node[below left,font=\scriptsize]at(0,0){0};
+\end{tikzpicture}
+\end{document}

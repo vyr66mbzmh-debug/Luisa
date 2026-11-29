@@ -1,0 +1,40 @@
+[
+  {
+    "id": "im/integration/further-level-1/q1",
+    "question": "<p>Find the following indefinite integrals.</p><p>(a) <span data-math=\"\\int\\frac1{x^2}\\,\\mathrm dx\"></span></p><p>(b) <span data-math=\"\\int x^{1/4}\\,\\mathrm dx\"></span></p><p>(c) <span data-math=\"\\int\\sqrt[3]x\\,\\mathrm dx\"></span></p><p>(d) <span data-math=\"\\int(2x^{3/4}-3x^{2/3})\\,\\mathrm dx\"></span></p><p>(e) <span data-math=\"\\int(3x^{-3}-4x^{-4})\\,\\mathrm dx\"></span></p><p>(f) <span data-math=\"\\int(\\frac1{x^2}-\\frac2{x^3})\\,\\mathrm dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\int x^{-2}\\,\\mathrm dx=-x^{-1}+c=-\\frac1x+c\"></span></p>",
+      "<p>(b) <span data-math=\"\\int x^{1/4}\\,\\mathrm dx=\\frac45x^{5/4}+c\"></span></p>",
+      "<p>(c) <span data-math=\"\\int\\sqrt[3]x\\,\\mathrm dx=\\int x^{1/3}\\,\\mathrm dx=\\frac34x^{4/3}+c\"></span></p>",
+      "<p>(d) <span data-math=\"\\int(2x^{3/4}-3x^{2/3})\\,\\mathrm dx=\\frac87x^{7/4}-\\frac95x^{5/3}+c\"></span></p>",
+      "<p>(e) <span data-math=\"\\int(3x^{-3}-4x^{-4})\\,\\mathrm dx=-\\frac32x^{-2}+\\frac43x^{-3}+c\"></span></p>",
+      "<p>(f) <span data-math=\"\\int(\\frac1{x^2}-\\frac2{x^3})\\,\\mathrm dx=-\\frac1x+\\frac1{x^2}+c=\\frac{1-x}{x^2}+c\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/integration/further-level-1/q2",
+    "question": "<p>Without using a calculator, evaluate the following definite integrals.</p><p>(a) <span data-math=\"\\int_1^3\\frac1{x^3}\\,\\mathrm dx\"></span></p><p>(b) <span data-math=\"\\int_1^9\\frac1{\\sqrt x}\\,\\mathrm dx\"></span></p><p>(c) <span data-math=\"\\int_1^4(\\sqrt x-1)\\,\\mathrm dx\"></span></p><p>(d) <span data-math=\"\\int_1^3(\\frac1{x^2}-\\frac1{x^3})\\,\\mathrm dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\int_1^3x^{-3}\\,\\mathrm dx=[-\\frac12x^{-2}]_1^3=-\\frac1{18}+\\frac12=\\frac49\"></span></p>",
+      "<p>(b) <span data-math=\"\\int_1^9x^{-1/2}\\,\\mathrm dx=[2x^{1/2}]_1^9=6-2=4\"></span></p>",
+      "<p>(c) <span data-math=\"\\int_1^4(\\sqrt x-1)\\,\\mathrm dx=[\\frac23x^{3/2}-x]_1^4=(\\frac{16}3-4)-(\\frac23-1)=\\frac53\"></span></p>",
+      "<p>(d) <span data-math=\"\\int_1^3(\\frac1{x^2}-\\frac1{x^3})\\,\\mathrm dx=[-\\frac1x+\\frac1{2x^2}]_1^3=(-\\frac13+\\frac1{18})-(-1+\\frac12)=\\frac29\"></span></p>",
+      "<p>You could check these answers using a calculator’s definite integral function.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/further-level-1/q3",
+    "question": "<p>A curve has gradient function <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=2\\sqrt x-3x\"></span> and passes through the point (1, −1). Find the equation of the curve.</p>",
+    "steps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=2\\sqrt x-3x=2x^{1/2}-3x\"></span>. Integrating gives <span data-math=\"y=\\frac43x^{3/2}-\\frac32x^2+c\"></span>. At (1, −1), <span data-math=\"-1=\\frac43-\\frac32+c=-\\frac16+c\\Rightarrow c=-\\frac56\"></span>. Hence <span data-math=\"y=\\frac43x^{3/2}-\\frac32x^2-\\frac56\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/further-level-1/q4",
+    "question": "<p>Find the area under the curve <span data-math=\"y=\\frac1{x^2}+x\"></span> between <span data-math=\"x=1\"></span> and <span data-math=\"x=4\"></span>.</p>",
+    "steps": [
+      "<p>The value of <span data-math=\"y\"></span> is positive between 1 and 4, so the region is above the <span data-math=\"x\"></span>-axis.</p>",
+      "<p><span data-math=\"\\begin{aligned}\\int_1^4(\\frac1{x^2}+x)\\,\\mathrm dx&amp;=\\int_1^4(x^{-2}+x)\\,\\mathrm dx\\\\&amp;=[-x^{-1}+\\frac12x^2]_1^4\\\\&amp;=(-\\frac14+8)-(-1+\\frac12)=\\frac{31}4+\\frac12=\\frac{33}4\\end{aligned}\"></span>. The question permits a calculator for this integral.</p>"
+    ]
+  }
+]

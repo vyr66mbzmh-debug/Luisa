@@ -1,0 +1,4 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}\begin{tikzpicture}[scale=.48]
+\coordinate(P)at(-2,-1);\coordinate(Q)at(6,3);\coordinate(R)at(9,2);\coordinate(S)at(1,-2);\coordinate(T)at(7,1);
+\draw[thick](P)--(Q)--(R)--(S)--cycle;\draw(Q)--(T);\foreach \n/\p in {P/left,Q/above,R/right,S/below,T/below}{\fill(\n)circle(2pt);\node[\p]at(\n){$\n$};}
+\end{tikzpicture}\end{document}

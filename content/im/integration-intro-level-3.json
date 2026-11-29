@@ -1,0 +1,28 @@
+[
+  {
+    "id": "im/integration/intro-level-3/q1",
+    "question": "<p>For each of the following gradient functions, find the equation of the graph through the point given:</p><p>(a) <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=(x-2)(x+5)\"></span> through <span data-math=\"(0,3)\"></span>.</p><p>(b) <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=(x-2)(x+5)\"></span> through <span data-math=\"(1,2)\"></span>.</p><p>Make a comment on the relationship between the curves in (a) and (b).</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=(x-2)(x+5)=x^2+3x-10\\Rightarrow y=\\frac13x^3+\\frac32x^2-10x+k\"></span></p><p>The curve passes through <span data-math=\"(0,3)\"></span>, so <span data-math=\"k=3\"></span> and <span data-math=\"y=\\frac13x^3+\\frac32x^2-10x+3\"></span>.</p>",
+      "<p>(b) As before, <span data-math=\"y=\\frac13x^3+\\frac32x^2-10x+k\"></span>. The curve passes through <span data-math=\"(1,2)\"></span>, so <span data-math=\"\\frac13+\\frac32-10+k=2\\Rightarrow k=\\frac{61}{6}\"></span>. The curve is <span data-math=\"y=\\frac13x^3+\\frac32x^2-10x+\\frac{61}{6}\"></span>.</p><p>The two curves in (a) and (b) have the same shape, and the curve in (b) is obtained from that in (a) by a translation parallel to the <span data-math=\"y\"></span>-axis through <span data-math=\"\\begin{pmatrix}0\\\\\\frac{43}{6}\\end{pmatrix}\"></span>.</p><img src=\"resources/im/integration-level3-curves.svg\" alt=\"Two translated cubic curves\">"
+    ]
+  },
+  {
+    "id": "im/integration/intro-level-3/q2",
+    "question": "<p>Two graphs have gradient functions <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=3x^2+3x+a\"></span> and <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=3x^2-2x+1\"></span>. The graphs cross at the point <span data-math=\"(1,a)\"></span> and also at the point where <span data-math=\"x=-2\"></span>. Find the equations of the two graphs, and the value of <span data-math=\"a\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=3x^2+3x+a\\Rightarrow y=x^3+\\frac32x^2+ax+c_1\"></span></p><p>Passes through <span data-math=\"(1,a)\"></span> so <span data-math=\"a=1+\\frac32+a+c_1\\Rightarrow c_1=-\\frac52\"></span>. So curve is <span data-math=\"y=x^3+\\frac32x^2+ax-\\frac52\"></span>.</p>",
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=3x^2-2x+1\\Rightarrow y=x^3-x^2+x+c_2\"></span></p><p>Passes through <span data-math=\"(1,a)\"></span> so <span data-math=\"a=1-1+1+c_2\\Rightarrow c_2=a-1\"></span>. So curve is <span data-math=\"y=x^3-x^2+x+a-1\"></span>.</p>",
+      "<p>The curves also cross at <span data-math=\"x=-2\"></span>, so <span data-math=\"-8+\\frac32\\times4-2a-\\frac52=-8-4-2+a-1\"></span>. <span data-math=\"10.5=3a\\Rightarrow a=3.5\"></span>.</p><p>Equations of the curves are <span data-math=\"y=x^3+\\frac32x^2+\\frac72x-\\frac52\"></span> and <span data-math=\"y=x^3-x^2+x+\\frac52\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/intro-level-3/q3",
+    "question": "<p>A cubic curve has turning points at <span data-math=\"(2,1)\"></span> and <span data-math=\"(-1,-2)\"></span>. Find the equation of the curve.</p>",
+    "steps": [
+      "<p>The turning points are the roots of the gradient function, which is quadratic.</p><p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=k(x+1)(x-2)=k(x^2-x-2)\"></span></p><p><span data-math=\"y=k(\\frac13x^3-\\frac12x^2-2x)+c\"></span></p>",
+      "<p>Passes through <span data-math=\"(2,1)\"></span> so <span data-math=\"1=k(\\frac83-2-4)+c=-\\frac{10}{3}k+c\"></span>.</p><p>Passes through <span data-math=\"(-1,-2)\"></span> so <span data-math=\"-2=k(-\\frac13-\\frac12+2)+c=\\frac76k+c\"></span>.</p>",
+      "<p>Subtracting gives <span data-math=\"3=-\\frac92k\\Rightarrow k=-\\frac23\"></span> and <span data-math=\"c=1-\\frac{20}{9}=-\\frac{11}{9}\"></span>.</p><p>The equation of the curve is <span data-math=\"y=-\\frac23(\\frac13x^3-\\frac12x^2-2x)-\\frac{11}{9}=-\\frac29x^3+\\frac13x^2+\\frac43x-\\frac{11}{9}\"></span>.</p>"
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}\begin{tikzpicture}[x=.07cm,y=.0014cm]
+\draw[->,gray] (-10,0)--(65,0) node[below] {$x$};\draw[->,gray] (0,-350)--(0,1700) node[left] {$y$};
+\draw[blue,thick,domain=-3:53,samples=100] plot(\x,{\x*(100-2*\x)});\fill[blue] (25,1250) circle (2pt);\node[above right,blue] at (25,1250) {$(25,1250)$};\node[below] at (50,0) {$50$};
+\end{tikzpicture}\end{document}

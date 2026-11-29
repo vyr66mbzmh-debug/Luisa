@@ -1,0 +1,210 @@
+[
+  {
+    "id": "im/integration/assessment/q1",
+    "question": "<p>Find <span data-math=\"\\int(2\\sqrt x-\\frac3{\\sqrt x})\\,\\mathrm dx\"></span>.</p><p><span class=\"marks\">(3)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\int(2x^{1/2}-3x^{-1/2})\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2\\cdot\\frac23x^{3/2}-3\\cdot2x^{1/2}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac43x^{3/2}-6\\sqrt x+c\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\int(2x^{1/2}-3x^{-1/2})\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2\\cdot\\frac23x^{3/2}-3\\cdot2x^{1/2}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac43x^{3/2}-6\\sqrt x+c\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\int(2x^{1/2}-3x^{-1/2})\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2\\cdot\\frac23x^{3/2}-3\\cdot2x^{1/2}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac43x^{3/2}-6\\sqrt x+c\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/integration/assessment/q2",
+    "question": "<p>(a) Find <span data-math=\"\\int_1^2(\\frac6{x^2}-\\frac k{x^3})\\,\\mathrm dx\"></span>, where <span data-math=\"k\"></span> is a constant. [4]</p><p>(b) Find the value of <span data-math=\"k\"></span> for which <span data-math=\"\\int_1^2(\\frac6{x^2}-\\frac k{x^3})\\,\\mathrm dx=0\"></span>. [1]</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\int_1^2(6x^{-2}-kx^{-3})\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\left[-\\frac6x+\\frac{k}{2x^2}\\right]_1^2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(-3+\\frac k8)-(-6+\\frac k2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3-\\frac{3k}8\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"3-\\frac{3k}8=0\\Rightarrow k=8\"></span> <strong>[B1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\int_1^2(6x^{-2}-kx^{-3})\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\left[-\\frac6x+\\frac{k}{2x^2}\\right]_1^2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(-3+\\frac k8)-(-6+\\frac k2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3-\\frac{3k}8\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"3-\\frac{3k}8=0\\Rightarrow k=8\"></span> <strong>[B1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\int_1^2(6x^{-2}-kx^{-3})\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\left[-\\frac6x+\\frac{k}{2x^2}\\right]_1^2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(-3+\\frac k8)-(-6+\\frac k2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3-\\frac{3k}8\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"3-\\frac{3k}8=0\\Rightarrow k=8\"></span> <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/integration/assessment/q3",
+    "question": "<p>Given that <span data-math=\"f&#x27;(x)=6x^2-2x+3\"></span> and that <span data-math=\"f(1)=2\"></span>, find <span data-math=\"f(x)\"></span>.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"f(x)=\\int(6x^2-2x+3)\\,\\mathrm dx=2x^3-x^2+3x+c\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"f(1)=2\\Rightarrow2-1+3+c=2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"c=-2\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"f(x)=2x^3-x^2+3x-2\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"f(x)=\\int(6x^2-2x+3)\\,\\mathrm dx=2x^3-x^2+3x+c\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"f(1)=2\\Rightarrow2-1+3+c=2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"c=-2\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"f(x)=2x^3-x^2+3x-2\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"f(x)=\\int(6x^2-2x+3)\\,\\mathrm dx=2x^3-x^2+3x+c\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"f(1)=2\\Rightarrow2-1+3+c=2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"c=-2\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"f(x)=2x^3-x^2+3x-2\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/integration/assessment/q4",
+    "question": "<p>Find the equation of the curve with gradient function <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=\\frac1{x^2}-x\\sqrt x\"></span> which passes through the point <span data-math=\"(1,2)\"></span>.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=x^{-2}-x^{3/2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y=-x^{-1}-\\frac25x^{5/2}+c\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"(1,2)\\Rightarrow2=-1-\\frac25+c\\Rightarrow c=\\frac{17}5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y=-\\frac1x-\\frac25x^{5/2}+\\frac{17}5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=x^{-2}-x^{3/2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y=-x^{-1}-\\frac25x^{5/2}+c\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"(1,2)\\Rightarrow2=-1-\\frac25+c\\Rightarrow c=\\frac{17}5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y=-\\frac1x-\\frac25x^{5/2}+\\frac{17}5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=x^{-2}-x^{3/2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y=-x^{-1}-\\frac25x^{5/2}+c\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"(1,2)\\Rightarrow2=-1-\\frac25+c\\Rightarrow c=\\frac{17}5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y=-\\frac1x-\\frac25x^{5/2}+\\frac{17}5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/integration/assessment/q5",
+    "question": "<p>(a) Sketch the curve <span data-math=\"y=2-x-x^2\"></span>. [2]</p><p>(b) Find the area of the region enclosed by the curve and the <span data-math=\"x\"></span>-axis. [2]</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"y=2-x-x^2=(2+x)(1-x)\\text{ crosses at }x=-2,1\"></span> <strong>[B1]</strong></p>",
+      "<p>Correct downward parabola with intercept <span data-math=\"(0,2)\"></span>. <strong>[A1]</strong></p><img src=\"resources/im/integrationta-4.svg\" alt=\"Downward parabola through minus two and one\">",
+      "<p><span data-math=\"\\text{Area}=\\int_{-2}^{1}(2-x-x^2)\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=4.5\\text{ square units}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"y=2-x-x^2=(2+x)(1-x)\\text{ crosses at }x=-2,1\"></span> <strong>[B1]</strong></p>",
+      "<p>Correct downward parabola with intercept <span data-math=\"(0,2)\"></span>. <strong>[A1]</strong></p><img src=\"resources/im/integrationta-4.svg\" alt=\"Downward parabola through minus two and one\">",
+      "<p><span data-math=\"\\text{Area}=\\int_{-2}^{1}(2-x-x^2)\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=4.5\\text{ square units}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"y=2-x-x^2=(2+x)(1-x)\\text{ crosses at }x=-2,1\"></span> <strong>[B1]</strong></p>",
+      "<p>Correct downward parabola with intercept <span data-math=\"(0,2)\"></span>. <strong>[A1]</strong></p><img src=\"resources/im/integrationta-4.svg\" alt=\"Downward parabola through minus two and one\">",
+      "<p><span data-math=\"\\text{Area}=\\int_{-2}^{1}(2-x-x^2)\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=4.5\\text{ square units}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/integration/assessment/q6",
+    "question": "<p>The diagram below shows the curve <span data-math=\"y=x^3-ax^2\"></span>, where <span data-math=\"a\"></span> is a positive constant.</p><img src=\"resources/im/integrationta-1.svg\" alt=\"Curve with shaded region between origin and P\"><p>Find the area of the shaded region in terms of <span data-math=\"a\"></span>.</p><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p><span data-math=\"x^3-ax^2=x^2(x-a)=0\\Rightarrow x=0\\text{ or }a\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"P=(a,0)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\int_0^a(x^3-ax^2)\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\left[\\frac14x^4-\\frac a3x^3\\right]_0^a=\\frac14a^4-\\frac13a^4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{The integral is }-\\frac1{12}a^4\\text{ because the region is below the axis}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\frac1{12}a^4\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"x^3-ax^2=x^2(x-a)=0\\Rightarrow x=0\\text{ or }a\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"P=(a,0)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\int_0^a(x^3-ax^2)\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\left[\\frac14x^4-\\frac a3x^3\\right]_0^a=\\frac14a^4-\\frac13a^4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{The integral is }-\\frac1{12}a^4\\text{ because the region is below the axis}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\frac1{12}a^4\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"x^3-ax^2=x^2(x-a)=0\\Rightarrow x=0\\text{ or }a\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"P=(a,0)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\int_0^a(x^3-ax^2)\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\left[\\frac14x^4-\\frac a3x^3\\right]_0^a=\\frac14a^4-\\frac13a^4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{The integral is }-\\frac1{12}a^4\\text{ because the region is below the axis}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\frac1{12}a^4\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/integration/assessment/q7",
+    "question": "<p>The diagram shows part of the curve <span data-math=\"y=5-x^2-\\frac4{x^2}\"></span>.</p><img src=\"resources/im/integrationta-2.svg\" alt=\"Positive branch of a curve above the x axis\"><p>Find the area enclosed between the curve and the <span data-math=\"x\"></span>-axis. Give your answer in exact form. Solutions based entirely on graphical or numerical methods are not acceptable.</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"5-x^2-\\frac4{x^2}=0\\Rightarrow x^4-5x^2+4=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(x^2-1)(x^2-4)=0\\Rightarrow x=\\pm1,\\ \\pm2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{The displayed positive branch uses }x=1\\text{ to }x=2\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\int_1^2(5-x^2-4x^{-2})\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\frac23\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"5-x^2-\\frac4{x^2}=0\\Rightarrow x^4-5x^2+4=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(x^2-1)(x^2-4)=0\\Rightarrow x=\\pm1,\\ \\pm2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{The displayed positive branch uses }x=1\\text{ to }x=2\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\int_1^2(5-x^2-4x^{-2})\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\frac23\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"5-x^2-\\frac4{x^2}=0\\Rightarrow x^4-5x^2+4=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(x^2-1)(x^2-4)=0\\Rightarrow x=\\pm1,\\ \\pm2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{The displayed positive branch uses }x=1\\text{ to }x=2\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\int_1^2(5-x^2-4x^{-2})\\,\\mathrm dx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\frac23\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/integration/assessment/q8",
+    "question": "<p>The diagram shows the curve <span data-math=\"y=x^{1/3}-4x^{-1/3}\"></span>.</p><img src=\"resources/im/integrationta-3.svg\" alt=\"Curve, shaded region and vertical line x equals a\"><p>The shaded region shown is bounded by the curve, the <span data-math=\"x\"></span>-axis and the line <span data-math=\"x=a\"></span>. The shaded region has area 10 square units. Find the value of <span data-math=\"a\"></span>. Give your answer to 3 significant figures. Solutions based entirely on graphical or numerical methods are not acceptable.</p><p><span class=\"marks\">(9)</span></p>",
+    "steps": [
+      "<p><span data-math=\"x^{1/3}-4x^{-1/3}=0\\Rightarrow x^{2/3}=4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=4^{3/2}=8\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\int_8^a(x^{1/3}-4x^{-1/3})\\,\\mathrm dx=10\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\left[\\frac34x^{4/3}-6x^{2/3}\\right]_8^a=10\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac34a^{4/3}-6a^{2/3}-12+24=10\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"3a^{4/3}-24a^{2/3}+8=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"u=a^{2/3}\\Rightarrow3u^2-24u+8=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"u=0.3485\\text{ or }7.6515;\\quad u=0.3485\\text{ gives }a&lt;8\\text{ and is rejected}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"a=7.6515^{3/2}=21.2\\quad(3\\ \\mathrm{s.f.})\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"x^{1/3}-4x^{-1/3}=0\\Rightarrow x^{2/3}=4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=4^{3/2}=8\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\int_8^a(x^{1/3}-4x^{-1/3})\\,\\mathrm dx=10\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\left[\\frac34x^{4/3}-6x^{2/3}\\right]_8^a=10\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac34a^{4/3}-6a^{2/3}-12+24=10\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"3a^{4/3}-24a^{2/3}+8=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"u=a^{2/3}\\Rightarrow3u^2-24u+8=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"u=0.3485\\text{ or }7.6515;\\quad u=0.3485\\text{ gives }a&lt;8\\text{ and is rejected}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"a=7.6515^{3/2}=21.2\\quad(3\\ \\mathrm{s.f.})\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"x^{1/3}-4x^{-1/3}=0\\Rightarrow x^{2/3}=4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=4^{3/2}=8\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\int_8^a(x^{1/3}-4x^{-1/3})\\,\\mathrm dx=10\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\left[\\frac34x^{4/3}-6x^{2/3}\\right]_8^a=10\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac34a^{4/3}-6a^{2/3}-12+24=10\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"3a^{4/3}-24a^{2/3}+8=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"u=a^{2/3}\\Rightarrow3u^2-24u+8=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"u=0.3485\\text{ or }7.6515;\\quad u=0.3485\\text{ gives }a&lt;8\\text{ and is rejected}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"a=7.6515^{3/2}=21.2\\quad(3\\ \\mathrm{s.f.})\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

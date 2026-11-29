@@ -7,7 +7,7 @@
   const mathMacros = {"\\p":"\\mathrm P(#1)",'\\cosec':'\\operatorname{cosec}','\\cosech':'\\operatorname{cosech}','\\sech':'\\operatorname{sech}','\\coth':'\\operatorname{coth}','\\arcosech':'\\operatorname{arcosech}','\\arcsech':'\\operatorname{arcsech}','\\arsech':'\\operatorname{arsech}','\\arcoth':'\\operatorname{arcoth}','\\arsinh':'\\operatorname{arsinh}','\\arcosh':'\\operatorname{arcosh}','\\artanh':'\\operatorname{artanh}','\\Real':'\\operatorname{Re}','\\Imag':'\\operatorname{Im}','\\ssum':'\\sum_{r=1}^{#1}#2','\\arraystretch':'1'};
   const catalogue = [], rows = new Map(), contentCache = new Map();
   // PAP-077-3: there is no separate PMT source; PMT questions are exam-style questions.
-  const sources = ['practice', 'exam-style', 'madas', 'past-papers', 'old-spec'];
+  const sources = ['practice', 'exam-style', 'im', 'madas', 'past-papers', 'old-spec'];
   const chapters = new Map(), books = new Map(), papers = new Map();
   let textbook;
   let selectionOrder = [];
@@ -34,7 +34,7 @@
       window.katex.render(node.dataset.math, node, {displayMode: node.dataset.display === 'true', throwOnError: true, strict: 'error', macros: {...mathMacros}});
     }
   }
-  const sourceLabel = row => ['past-exam', 'pmt', 'madas', 'old-spec'].includes(row.sourceKind) ? `Source: ${row.sourceLabel.replace(/^Source:\s*/i, '')}` : row.sourceKind === 'practice-booklet'
+  const sourceLabel = row => ['past-exam', 'pmt', 'im', 'madas', 'old-spec'].includes(row.sourceKind) ? `Source: ${row.sourceLabel.replace(/^Source:\s*/i, '')}` : row.sourceKind === 'practice-booklet'
     ? `Source: Practice Booklet · Chapter ${row.chapterNumber} · ${row.subchapterLabel || row.subchapterTitle} · ${/^\d/.test(row.questionLabel) ? 'Q' : ''}${row.questionLabel}`
     : `Source: Luisa ${row.skillCode} Q${row.number}`;
   const showTopicContext = row => row.sourceKind !== 'madas' && !(row.sourceKind === 'past-exam' && row.paperCode?.startsWith('8'));
@@ -44,7 +44,7 @@
   function paperState() {
     const state = {
       version: 4, sources: Object.fromEntries(sources.map(source => [source, $('papers-source-' + source).checked])),
-      pastPaper: $('papers-past-paper').value, difficulty: $('papers-difficulty').value,
+      pastPaper: $('papers-past-paper').value, difficulty: $('papers-difficulty').value, imSection: $('papers-im-section').value,
       layout: printLayout(), includeAnswers: $('papers-answers').checked, order: $('papers-order').value,
       selected: selected.map(row => row.id), selectionOrder, course: $('papers-course').value,
       book: $('papers-book').value, chapters: [...chosenTopics], count: $('papers-count').value,
@@ -66,11 +66,14 @@
   function difficultyBucket(value) {
     return ({standard: 'medium', hard: 'difficult', 'very-hard': 'very-difficult'})[value] || value || 'unclassified';
   }
+  const imSectionTitle = row => row.kind === 'assessment' ? row.topicSummary + ' · Topic assessment' : row.topicSummary;
+  const imSection = row => `${row.imBook || row.chapterKeys[0].split('/')[1]}|${row.kind}|${row.topicSummary}`;
   function sourceMatches(row, includeMadas) {
     const difficulty = $('papers-difficulty').value;
     const paper = $('papers-past-paper').disabled ? '' : $('papers-past-paper').value;
     if (paper === 'old-spec-revision' && row.bank !== 'old-spec') return false;
     return (row.bank === 'madas' && includeMadas !== undefined ? includeMadas : $('papers-source-' + row.bank).checked) &&
+      (row.bank !== 'im' || !$('papers-im-section').value || imSection(row) === $('papers-im-section').value) &&
       (!difficulty || (row.difficulty || 'unclassified') === difficulty) &&
       (!['past-papers', 'old-spec'].includes(row.bank) || !paper || row.paperId === paper);
   }
@@ -97,7 +100,14 @@
     select.replaceChildren(new Option(label, ''), ...choices.map(([value, title]) => new Option(title, value)));
     select.value = choices.some(([value]) => value === wanted) ? wanted : '';
   }
+  function refreshImSections(wanted = $('papers-im-section').value) {
+    const field = $('papers-im-section-field');
+    field.hidden = !$('papers-source-im').checked;
+    const values = new Map(catalogue.filter(row => row.bank === 'im' && (!examFilter || examFilter(row)) && matchingChapters(row).length).map(row => [imSection(row), `${row.imBook || row.bookTitle} · ${imSectionTitle(row)}`]));
+    options('papers-im-section', 'All IM resources', [...values].sort((a, b) => a[1].localeCompare(b[1])), wanted);
+  }
   function refreshFilters() {
+    refreshImSections();
     const topics = [...chapters.values()].filter(inHierarchy);
     const idsByChapter = new Map();
     for (const row of catalogue) if ((!examFilter || examFilter(row)) && sourceMatches(row, examFilter ? examMadas : undefined)) for (const key of row.chapterKeys) {
@@ -323,7 +333,7 @@
   async function loadRow(descriptor, signal) {
     if (rows.has(descriptor.id)) return rows.get(descriptor.id);
     if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-    const practice = ['practice-booklet', 'past-exam', 'pmt', 'madas', 'old-spec'].includes(descriptor.sourceKind);
+    const practice = ['practice-booklet', 'past-exam', 'pmt', 'im', 'madas', 'old-spec'].includes(descriptor.sourceKind);
     const dataPath = practice ? descriptor.dataPath : `content/${encodeURIComponent(descriptor.skillId)}.json`;
     let content = contentCache.get(dataPath);
     if (!content) {
@@ -348,7 +358,7 @@
     }
     const marks = descriptor.sourceKind === 'practice-booklet' ? practiceMarks(question.question) : descriptor.marks;
     if (descriptor.bank === 'old-spec' && (!Array.isArray(question.markSchemeSteps) || !question.markSchemeSteps.length)) throw Error('This Old Spec mark scheme is incomplete.');
-    const row = Object.freeze({...descriptor, marks, workedSolutionSteps: question.workedSolutionSteps, markSchemeSteps: question.markSchemeSteps, schemeNote: question.schemeNote || null, question: question.question, contextHtml: question.contextHtml || '', steps: Object.freeze([...question.steps]), hints: Object.freeze([...(question.hints || [])]), source: Object.freeze({kind: practice ? descriptor.sourceKind : 'skill-question', courseId: descriptor.courseId, bookId: descriptor.bookId, topicId: descriptor.topicId, skillId: descriptor.skillId || null, questionId: question.id || null, questionNumber: ['past-exam', 'pmt', 'madas', 'old-spec'].includes(descriptor.sourceKind) ? descriptor.questionNumber : practice ? descriptor.questionLabel : question.number, chapterId: descriptor.chapterId || null, subchapterId: descriptor.subchapterId || null, practiceBookletQuestionId: descriptor.sourceKind === 'practice-booklet' ? descriptor.id : null})});
+    const row = Object.freeze({...descriptor, marks, workedSolutionSteps: question.workedSolutionSteps, markSchemeSteps: question.markSchemeSteps, schemeNote: question.schemeNote || null, question: question.question, contextHtml: question.contextHtml || '', steps: Object.freeze([...question.steps]), hints: Object.freeze([...(question.hints || [])]), source: Object.freeze({kind: practice ? descriptor.sourceKind : 'skill-question', courseId: descriptor.courseId, bookId: descriptor.bookId, topicId: descriptor.topicId, skillId: descriptor.skillId || null, questionId: question.id || null, questionNumber: ['past-exam', 'pmt', 'im', 'madas', 'old-spec'].includes(descriptor.sourceKind) ? descriptor.questionNumber : practice ? descriptor.questionLabel : question.number, chapterId: descriptor.chapterId || null, subchapterId: descriptor.subchapterId || null, practiceBookletQuestionId: descriptor.sourceKind === 'practice-booklet' ? descriptor.id : null})});
     rows.set(row.id, row); return row;
   }
   function questionMetadata(row) {
@@ -360,9 +370,9 @@
   }
   function fillPreview(container, row) {
     container.innerHTML = (row.contextHtml || '') + row.question;
-    if (row.bank === 'old-spec' || row.sourceKind === 'past-exam') {
+    if (row.bank === 'old-spec' || row.sourceKind === 'past-exam' || row.sourceKind === 'im') {
       const official = row.sourceKind === 'past-exam';
-      const materials = [['Worked solution', official ? row.workedSolutionSteps : row.steps],
+      const materials = [['Worked solution', official || row.sourceKind === 'im' ? row.workedSolutionSteps || row.steps : row.steps],
         ['Mark scheme', official ? row.steps : row.markSchemeSteps]];
       for (const [label, steps] of materials) {
         if (!steps?.length) continue;
@@ -592,6 +602,7 @@
     const course = resume?.defaultCourse || $('papers-course').value;
     for (const source of sources) $('papers-source-' + source).checked = ['practice', 'exam-style', 'past-papers'].includes(source);
     $('papers-difficulty').value = '';
+    $('papers-im-section').value = '';
     if ([...$('papers-course').options].some(option => option.value === course)) $('papers-course').value = course;
     refreshBooks('');
     chosenTopics.clear();
@@ -783,6 +794,22 @@
       add({...q, sourceKind: 'madas', bank: 'madas', courseTitle: chapter.courseTitle, bookTitle: chapter.bookTitle,
         topicTitle: chapter.title, skillTitle: q.topicSummary}, q.chapterKeys);
     }
+    const imResponse = await fetch(new URL('im-catalogue.json', document.baseURI));
+    if (!imResponse.ok) throw Error('The IM catalogue could not be loaded.');
+    const im = await imResponse.json();
+    if (im.version !== 1 || !Array.isArray(im.questions)) throw Error('Invalid IM catalogue.');
+    for (const q of im.questions) {
+      const chapter = chapters.get(q.chapterKeys?.[0]);
+      if (!chapter || !/^im\/[a-z0-9/-]+$/.test(q.id) || !/^content\/im\/[a-z0-9/-]+\.json$/.test(q.dataPath) ||
+          !['exercise', 'assessment'].includes(q.kind) || ![null,'easy','medium','difficult'].includes(q.difficulty) ||
+          (q.kind === 'exercise' && q.difficulty === null) ||
+          (q.kind === 'exercise' && q.markScheme !== 'none') ||
+          (q.kind === 'assessment' && (!Number.isInteger(q.marks) || q.marks < 1 || q.markScheme !== 'editorial'))) {
+        throw Error('Invalid IM question: ' + q.id);
+      }
+      add({...q, sourceKind:'im', bank:'im', courseTitle:chapter.courseTitle, bookTitle:chapter.bookTitle,
+        topicTitle:chapter.title, skillTitle:q.topicSummary}, q.chapterKeys);
+    }
     const oldResponse = await fetch(new URL('old-spec-catalogue.json', document.baseURI));
     if (!oldResponse.ok) throw Error('The Old Spec catalogue could not be loaded.');
     const oldSpec = await oldResponse.json();
@@ -812,7 +839,7 @@
     for (const source of sources) {
       // A version-2 session had one 'exam' box for exam-style and past papers. A saved 'pmt' box (v0.75-v0.76) is ignored (PAP-077-3).
       const key = saved?.version === 2 && ['exam-style', 'past-papers'].includes(source) ? 'exam' : source;
-      $('papers-source-' + source).checked = saved?.sources?.[key] ?? (!['madas', 'old-spec'].includes(source));
+      $('papers-source-' + source).checked = saved?.sources?.[key] ?? (!['im', 'madas', 'old-spec'].includes(source));
     }
     paperChoices = [...papers].sort(([,a],[,b]) => b.date.localeCompare(a.date) || a.code.localeCompare(b.code))
       .map(([id, paper]) => {
@@ -842,6 +869,7 @@
       .filter(key => chapters.has(key) && inHierarchy(chapters.get(key))));
     if (saved?.count && /^\d+$/.test(saved.count)) $('papers-count').value = saved.count;
     if (typeof saved?.minutes === 'string' && /^\d{1,3}$/.test(saved.minutes) && timing?.validMinutes(Number(saved.minutes))) $('papers-minutes').value = saved.minutes;
+    refreshImSections(saved?.imSection);
     // A first visit, or a legacy session without a saved mode, generates by number of questions.
     setMode(saved?.version === 4 && saved.mode === 'time' ? 'time' : 'count');
     refreshFilters();
@@ -854,6 +882,7 @@
         if (order === 'paper') updateSelection();
       });
     }
+    $('papers-im-section').addEventListener('change', refreshFilters);
     for (const id of ['papers-condensed','papers-answers']) $(id).addEventListener('change', persist);
     $('papers-order').addEventListener('change', updateSelection);
     const hierarchyChanged = () => {
@@ -865,7 +894,7 @@
     $('papers-book').addEventListener('change', hierarchyChanged);
     $('papers-topics').addEventListener('change', event => {
       if (event.target.checked) chosenTopics.add(event.target.value); else chosenTopics.delete(event.target.value);
-      updatePool();
+      refreshImSections(); updatePool();
     });
     $('papers-all-topics').addEventListener('click', () => { chosenTopics.clear(); refreshFilters(); });
     $('papers-count').addEventListener('change', persist);

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "im/vectors/level-2/q1",
+    "question": "<p>Find the unit vectors in the direction of</p><p>(a) <span data-math=\"\\mathbf{a}=\\begin{pmatrix}2\\\\1\\end{pmatrix}\"></span></p><p>(b) <span data-math=\"\\mathbf{b}=\\begin{pmatrix}4\\\\-3\\end{pmatrix}\"></span></p><p>(c) <span data-math=\"\\mathbf{c}=\\begin{pmatrix}-2\\\\5\\end{pmatrix}\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"|\\mathbf a|=\\sqrt{2^2+1^2}=\\sqrt5,\\quad\\hat{\\mathbf a}=\\frac1{\\sqrt5}\\begin{pmatrix}2\\\\1\\end{pmatrix}\"></span></p>",
+      "<p>(b) <span data-math=\"|\\mathbf b|=\\sqrt{4^2+(-3)^2}=5,\\quad\\hat{\\mathbf b}=\\frac15\\begin{pmatrix}4\\\\-3\\end{pmatrix}\"></span></p>",
+      "<p>(c) <span data-math=\"|\\mathbf c|=\\sqrt{(-2)^2+5^2}=\\sqrt{29},\\quad\\hat{\\mathbf c}=\\frac1{\\sqrt{29}}\\begin{pmatrix}-2\\\\5\\end{pmatrix}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/vectors/level-2/q2",
+    "question": "<p>In the diagram below, N is the midpoint of OB and M is the midpoint of AC.</p><img src=\"resources/im/vectors2-1.svg\" alt=\"Position vectors OA, OB and OC\"><p>(a) Express <span data-math=\"\\overrightarrow{AB}\"></span> and <span data-math=\"\\overrightarrow{AC}\"></span> in terms of <span data-math=\"\\mathbf{a},\\mathbf{b},\\mathbf{c}\"></span>.</p><p>(b) Express <span data-math=\"\\overrightarrow{AM}\"></span> in terms of <span data-math=\"\\mathbf{a}\"></span> and <span data-math=\"\\mathbf{c}\"></span>.</p><p>(c) Find the position vector of M.</p><p>(d) Write <span data-math=\"\\overrightarrow{NM}\"></span> in terms of <span data-math=\"\\mathbf{a},\\mathbf{b},\\mathbf{c}\"></span>.</p><p>(e) If N and M coincide, write down an equation connecting <span data-math=\"\\mathbf{a},\\mathbf{b},\\mathbf{c}\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\overrightarrow{AB}=-\\mathbf a+\\mathbf b=\\mathbf b-\\mathbf a\"></span>; <span data-math=\"\\overrightarrow{AC}=-\\mathbf a+\\mathbf c=\\mathbf c-\\mathbf a\"></span></p>",
+      "<p>(b) <span data-math=\"\\overrightarrow{AM}=\\frac12\\overrightarrow{AC}=\\frac12(\\mathbf c-\\mathbf a)\"></span></p>",
+      "<p>(c) <span data-math=\"\\overrightarrow{OM}=\\overrightarrow{OA}+\\overrightarrow{AM}=\\mathbf a+\\frac12(\\mathbf c-\\mathbf a)=\\frac12\\mathbf a+\\frac12\\mathbf c\"></span></p>",
+      "<p>(d) <span data-math=\"\\overrightarrow{NM}=\\overrightarrow{OM}-\\overrightarrow{ON}=\\overrightarrow{OM}-\\frac12\\overrightarrow{OB}=\\frac12\\mathbf a+\\frac12\\mathbf c-\\frac12\\mathbf b\"></span></p>",
+      "<p>(e) If N and M coincide, <span data-math=\"\\overrightarrow{NM}=\\mathbf0\"></span>. <span data-math=\"\\frac12\\mathbf a+\\frac12\\mathbf c-\\frac12\\mathbf b=\\mathbf0\\Rightarrow\\mathbf a+\\mathbf c=\\mathbf b\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/vectors/level-2/q3",
+    "question": "<p>The position vectors of A, B and C in the parallelogram ABCD are <span data-math=\"\\mathbf{a},\\mathbf{b}\"></span> and <span data-math=\"\\mathbf{c}\"></span> respectively. Find the position vector of D.</p>",
+    "steps": [
+      "<img src=\"resources/im/vectors2-2.svg\" alt=\"Parallelogram ABCD\"><p>It is a good idea to draw a sketch. Take care with your signs.</p><p><span data-math=\"\\begin{aligned}\\overrightarrow{OD}&amp;=\\overrightarrow{OA}+\\overrightarrow{AD}\\\\&amp;=\\overrightarrow{OA}+\\overrightarrow{BC}\\\\&amp;=\\overrightarrow{OA}+\\overrightarrow{OC}-\\overrightarrow{OB}\\\\&amp;=\\mathbf a+\\mathbf c-\\mathbf b\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/vectors/level-2/q4",
+    "question": "<p>Points A(2, 3), B(5, 7) and C(12, 8) are the vertices of a triangle. The midpoint of AB is L and the midpoint of BC is M.</p><p>(a) Find the position vectors of L and M.</p><p>(b) Find <span data-math=\"\\overrightarrow{AC}\"></span> and <span data-math=\"\\overrightarrow{LM}\"></span>.</p><p>(c) Find the lengths of AC and LM.</p><p>(d) What do you notice about these two lines?</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\begin{aligned}\\overrightarrow{OL}&amp;=\\overrightarrow{OA}+\\frac12\\overrightarrow{AB}\\\\&amp;=\\begin{pmatrix}2\\\\3\\end{pmatrix}+\\frac12\\left(\\begin{pmatrix}5\\\\7\\end{pmatrix}-\\begin{pmatrix}2\\\\3\\end{pmatrix}\\right)\\\\&amp;=\\begin{pmatrix}2\\\\3\\end{pmatrix}+\\frac12\\begin{pmatrix}3\\\\4\\end{pmatrix}=\\begin{pmatrix}3.5\\\\5\\end{pmatrix}\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}\\overrightarrow{OM}&amp;=\\overrightarrow{OB}+\\frac12\\overrightarrow{BC}\\\\&amp;=\\begin{pmatrix}5\\\\7\\end{pmatrix}+\\frac12\\left(\\begin{pmatrix}12\\\\8\\end{pmatrix}-\\begin{pmatrix}5\\\\7\\end{pmatrix}\\right)\\\\&amp;=\\begin{pmatrix}5\\\\7\\end{pmatrix}+\\frac12\\begin{pmatrix}7\\\\1\\end{pmatrix}=\\begin{pmatrix}8.5\\\\7.5\\end{pmatrix}\\end{aligned}\"></span></p>",
+      "<p>(b) <span data-math=\"\\overrightarrow{AC}=\\overrightarrow{OC}-\\overrightarrow{OA}=\\begin{pmatrix}12\\\\8\\end{pmatrix}-\\begin{pmatrix}2\\\\3\\end{pmatrix}=\\begin{pmatrix}10\\\\5\\end{pmatrix}\"></span>, <span data-math=\"\\overrightarrow{LM}=\\overrightarrow{OM}-\\overrightarrow{OL}=\\begin{pmatrix}8.5\\\\7.5\\end{pmatrix}-\\begin{pmatrix}3.5\\\\5\\end{pmatrix}=\\begin{pmatrix}5\\\\2.5\\end{pmatrix}\"></span></p>",
+      "<p>(c) <span data-math=\"AC=\\sqrt{(12-2)^2+(8-3)^2}=\\sqrt{100+25}=5\\sqrt5\"></span>, <span data-math=\"LM=\\sqrt{(8.5-3.5)^2+(7.5-5)^2}=\\sqrt{25+6.25}=2.5\\sqrt5\"></span></p>",
+      "<p>(d) AC and LM are parallel, and LM is half the length of AC.</p>"
+    ]
+  }
+]

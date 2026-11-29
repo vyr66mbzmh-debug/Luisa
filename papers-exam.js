@@ -35,8 +35,12 @@
   }
   function hasMarkScheme(row) {
     const steps = schemeSteps(row);
-    return carriesScheme(row) && Array.isArray(steps) && steps.length > 0 &&
-      steps.every(step => typeof step === 'string' && step.trim());
+    if (!carriesScheme(row) || !Array.isArray(steps) || !steps.length ||
+        !steps.every(step => typeof step === 'string' && step.trim())) return false;
+    if (row.sourceKind !== 'im') return true;
+    const awards = steps.flatMap(step => [...step.matchAll(/\[([MAB])(\d+)\]/g)]);
+    return row.kind === 'assessment' && awards.length > 0 &&
+      awards.reduce((total, award) => total + Number(award[2]), 0) === row.marks;
   }
   // PAP-074-3 / PAP-075: a question page names no source. A context block keeps its content but loses its source label
   // (for example "Reference from 9.5 Q1"), whatever source the row comes from.
@@ -377,12 +381,10 @@
   $('papers-exam-date').value = dateEdited ? saved.date ?? '' : todayLabel();
   $('papers-exam-instructions').value = saved.instructions ?? defaultInstructions;
   $('papers-exam-minutes').value = saved.targetMinutes ?? '60';
-  const madas = $('papers-exam-madas');
-  madas.checked = saved.includeMadas === true;
-  const examPool = () => builder.withoutDuplicateCopies(builder.pool(madas.checked));
-  const includeInExam = row => hasMarkScheme(row) && (madas.checked || row.sourceKind !== 'madas');
+  const examPool = () => builder.withoutDuplicateCopies(builder.pool());
+  const includeInExam = row => hasMarkScheme(row);
   const examSelection = () => builder.snapshot().filter(includeInExam);
-  const syncExamBrowse = () => builder.setExamFilter($('papers-exam').open ? carriesScheme : null, madas.checked, includeInExam);
+  const syncExamBrowse = () => builder.setExamFilter($('papers-exam').open ? carriesScheme : null, undefined, includeInExam);
   // NAV-091: Exam paper is the teacher's exam mode, with its own draft. Opening it opens the exam draft
   // (the first time, the practice paper's questions with a mark scheme); closing it returns to the practice paper.
   $('papers-exam').addEventListener('toggle', async () => {
@@ -406,7 +408,6 @@
   if (CONTENTS.includes(saved.printContent)) contentInputs.forEach(input => { input.checked = input.value === saved.printContent; });
   function save() {
     const state = Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(id).value]));
-    state.includeMadas = madas.checked;
     state.printContent = chosenContent();
     state.dateEdited = dateEdited;
     try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch (_) { /* Optional convenience only. */ }
@@ -425,13 +426,10 @@
     const totals = paperTotals(rows), busy = builder.busy();
     const candidates = examPool();
     const eligible = candidates.filter(carriesScheme).length;
-    madas.disabled = busy;
     $('papers-exam-print').disabled = busy || !rows.length || Boolean(totals.unknown.length) || Boolean(totals.noScheme.length);
     $('papers-exam-generate').disabled = busy || !eligible;
     const total = candidates.length;
-    const schemeDescription = candidates.some(row => row.bank === 'old-spec')
-      ? 'a mark scheme (including source tables and suggested marking guides)'
-      : madas.checked ? 'an eligible mark scheme (including MADAS editorial marks)' : 'an official mark scheme';
+    const schemeDescription = 'an eligible mark scheme';
     $('papers-exam-eligible').textContent = `${eligible.toLocaleString()} of ${total.toLocaleString()} question${total === 1 ? '' : 's'} in the chosen sources and topics ${eligible === 1 ? 'has' : 'have'} ${schemeDescription} and can go in an exam paper.`;
     $('papers-exam-order').disabled = busy || rows.length < 2 || Boolean(totals.unknown.length);
     $('papers-exam-summary').textContent = !rows.length ? 'Select questions to build an exam paper.'
@@ -440,8 +438,6 @@
     const selected = builder.snapshot();
     const unmarked = selected.filter(row => !hasMarkScheme(row)).length;
     if (unmarked) $('papers-exam-summary').textContent += ' ' + plural(unmarked, 'practice-paper question') + ' excluded from this exam because ' + (unmarked === 1 ? 'it has' : 'they have') + ' no mark scheme.';
-    const excludedMadas = selected.filter(row => !madas.checked && row.sourceKind === 'madas' && hasMarkScheme(row)).length;
-    if (excludedMadas) $('papers-exam-summary').textContent += ` Select “Include MADAS questions” to add ${excludedMadas === 1 ? 'the selected MADAS question' : 'the ' + excludedMadas + ' selected MADAS questions'}.`;
     const problems = totals.unknown.length ? [] : orderProblems(rows);
     const warning = $('papers-exam-order-warning');
     warning.hidden = !problems.length;
@@ -474,7 +470,9 @@
     builder.arrange(rows, `Question moved to position ${to + 1}. Order is now As selected.`);
   });
   for (const id of Object.values(fields)) $(id).addEventListener('input', () => { save(); if (id === fields.targetMinutes) targetPreview(); });
-  madas.addEventListener('change', () => { proposal = null; accept.hidden = true; save(); syncExamBrowse(); refresh(); });
+  for (const source of document.querySelectorAll('.source-choice input')) {
+    source.addEventListener('change', () => { proposal = null; accept.hidden = true; syncExamBrowse(); refresh(); });
+  }
   contentInputs.forEach(input => input.addEventListener('change', save));
   $('papers-exam-date').addEventListener('input', () => { dateEdited = true; save(); });
   document.querySelectorAll('[data-exam-preset]').forEach(button => button.addEventListener('click', () => {

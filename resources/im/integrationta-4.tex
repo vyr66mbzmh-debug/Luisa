@@ -1,0 +1,1 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}\begin{tikzpicture}[x=.9cm,y=.9cm]\clip(-3,-2)rectangle(2,3);\draw[gray,->](-3,0)--(2,0);\draw[gray,->](0,-2)--(0,3);\draw[red,thick,domain=-2.8:1.8,samples=100]plot(\x,{2-\x-\x*\x});\node[below]at(-2,0){$-2$};\node[below]at(1,0){$1$};\node[right]at(0,2){$2$};\end{tikzpicture}\end{document}

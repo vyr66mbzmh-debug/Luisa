@@ -1,0 +1,12 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[line width=.8pt,scale=.7]
+\coordinate (A) at (0,0);\coordinate (P) at (0,2.7);\coordinate (B) at (-4.5,0);\coordinate (C) at (-7.8,0);\coordinate (Q) at (0,-1.7);
+\draw[dashed] (C)--(P) (C)--(B);
+\draw[blue!60!black] (B)--(P)--(Q);\draw (B)--(A)--(P);
+\fill[blue!60!black] (B) circle (2.5pt) (P) circle (2.5pt) (Q) circle (4pt);
+\node[below] at (B) {$B$};\node[left] at (C) {$C$};\node[below left] at (A) {$A$};\node[right] at (P) {$P$};\node[right] at (Q) {$Q$};
+\node[above] at (-2.2,0) {$x\,\mathrm m$};\node[left] at (0,1.35) {$3\,\mathrm m$};\node[right] at (0,.65) {$L\,\mathrm m$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "im/integration/further-level-2/q1",
+    "question": "<p>Find the following indefinite integrals</p><p>(a) <span data-math=\"\\int(3\\sqrt x-2)^2\\,\\mathrm dx\"></span></p><p>(b) <span data-math=\"\\int\\frac{(x-1)^2}{x^5}\\,\\mathrm dx\"></span></p><p>(c) <span data-math=\"\\int\\frac{\\sqrt x+x^{3/2}+7x^3}{\\sqrt x}\\,\\mathrm dx\"></span></p><p>(d) <span data-math=\"\\int\\frac{(x^2-1)(x^2+1)}{x^2}\\,\\mathrm dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\int(3\\sqrt x-2)^2\\,\\mathrm dx=\\int(9x-12x^{1/2}+4)\\,\\mathrm dx=\\frac92x^2-8x^{3/2}+4x+c\"></span></p>",
+      "<p>(b) <span data-math=\"\\int\\frac{(x-1)^2}{x^5}\\,\\mathrm dx=\\int(x^{-3}-2x^{-4}+x^{-5})\\,\\mathrm dx=-\\frac12x^{-2}+\\frac23x^{-3}-\\frac14x^{-4}+c\"></span></p>",
+      "<p>(c) <span data-math=\"\\int\\frac{\\sqrt x+x^{3/2}+7x^3}{\\sqrt x}\\,\\mathrm dx=\\int(1+x+7x^{5/2})\\,\\mathrm dx=x+\\frac12x^2+2x^{7/2}+c\"></span></p>",
+      "<p>(d) <span data-math=\"\\int\\frac{(x^2-1)(x^2+1)}{x^2}\\,\\mathrm dx=\\int(x^2-\\frac1{x^2})\\,\\mathrm dx=\\frac13x^3+\\frac1x+c\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/integration/further-level-2/q2",
+    "question": "<p>Without using a calculator, evaluate the following definite integrals:</p><p>(a) <span data-math=\"\\int_1^4\\frac{2-x+3x^2}{\\sqrt x}\\,\\mathrm dx\"></span></p><p>(b) <span data-math=\"\\int_1^2\\frac{x^2-1}{x^4}\\,\\mathrm dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\begin{aligned}\\int_1^4\\frac{2-x+3x^2}{\\sqrt x}\\,\\mathrm dx&amp;=\\int_1^4(2x^{-1/2}-x^{1/2}+3x^{3/2})\\,\\mathrm dx\\\\&amp;=[4x^{1/2}-\\frac23x^{3/2}+\\frac65x^{5/2}]_1^4\\\\&amp;=(4(4)^{1/2}-\\frac23(4)^{3/2}+\\frac65(4)^{5/2})-(4(1)^{1/2}-\\frac23(1)^{3/2}+\\frac65(1)^{5/2})\\\\&amp;=(8-\\frac{16}3+\\frac{192}5)-(4-\\frac23+\\frac65)\\\\&amp;=\\frac{616}{15}-\\frac{68}{15}=\\frac{548}{15}\\end{aligned}\"></span></p>",
+      "<p>(b) <span data-math=\"\\begin{aligned}\\int_1^2\\frac{x^2-1}{x^4}\\,\\mathrm dx&amp;=\\int_1^2(x^{-2}-x^{-4})\\,\\mathrm dx\\\\&amp;=[-x^{-1}+\\frac13x^{-3}]_1^2\\\\&amp;=(-\\frac12+\\frac1{24})-(-1+\\frac13)=\\frac5{24}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/integration/further-level-2/q3",
+    "question": "<p>A curve has gradient function <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{x-3}{x^3}\"></span> and passes through the point (1, 1). Find the equation of the curve.</p>",
+    "steps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{x-3}{x^3}=x^{-2}-3x^{-3}\"></span>. Integrate: <span data-math=\"y=-x^{-1}+\\frac32x^{-2}+c\"></span>. At <span data-math=\"(1,1)\"></span>, <span data-math=\"1=-1+\\frac32+c\\Rightarrow c=\\frac12\"></span>. Hence <span data-math=\"y=-\\frac1x+\\frac3{2x^2}+\\frac12\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/further-level-2/q4",
+    "question": "<p>Find the area enclosed by the curve <span data-math=\"y=x-\\sqrt x\"></span> and the <span data-math=\"x\"></span>-axis.</p>",
+    "steps": [
+      "<p>Find where the curve crosses the axis: <span data-math=\"x-\\sqrt x=0\\Rightarrow\\sqrt x(\\sqrt x-1)=0\\Rightarrow x=0\\text{ or }1\"></span>. Between them the curve is below the axis.</p>",
+      "<p><span data-math=\"\\int_0^1(x-x^{1/2})\\,\\mathrm dx=-\\frac16\"></span>. Area is positive, so it is <span data-math=\"\\frac16\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/further-level-2/q5",
+    "question": "<p>The area under the curve <span data-math=\"y=\\sqrt[n]x\"></span> between <span data-math=\"x=0\"></span> and <span data-math=\"x=1\"></span> is 0.8. Find the value of <span data-math=\"n\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\int_0^1x^{1/n}\\,\\mathrm dx=0.8\\Rightarrow[\\frac{x^{1/n+1}}{1/n+1}]_0^1=0.8\\Rightarrow\\frac1{1/n+1}=0.8\"></span>. <span data-math=\"1=0.8(\\frac1n+1)\\Rightarrow n=0.8+0.8n\\Rightarrow0.2n=0.8\\Rightarrow n=4\"></span>.</p>"
+    ]
+  }
+]

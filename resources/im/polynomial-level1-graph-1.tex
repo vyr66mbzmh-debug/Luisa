@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath,pgfplots}\pgfplotsset{compat=1.18}\begin{document}\begin{tikzpicture}
+\begin{axis}[
+  width=9cm, height=7cm,
+  axis lines=middle,
+  axis line style={->},
+  xmin=-5.5, xmax=5, ymin=-26, ymax=22,
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={anchor=south},
+  ylabel style={anchor=west},
+  clip=true]
+\addplot[blue!70!violet, very thick, samples=200, domain=-4.6:3.55]
+  {(x+1)*(x-3)*(x+4)};
+\node[anchor=north east] at (axis cs:-4,0) {$-4$};
+\node[anchor=north east] at (axis cs:-1,0) {$-1$};
+\node[anchor=north west] at (axis cs:3,0) {$3$};
+\node[anchor=east] at (axis cs:0,-12) {$-12$};
+\end{axis}
+\end{tikzpicture}\end{document}

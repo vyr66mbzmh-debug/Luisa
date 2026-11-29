@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,decorations.markings}\newcommand{\vect}[1]{\mathbf{#1}}\begin{document}\begin{tikzpicture}[scale=0.5,
+  mid/.style={decoration={markings,mark=at position 0.5 with {\arrow{Stealth[length=5pt]}}},postaction={decorate}}]
+  % grid: 15 squares wide, 11 squares tall (as in source)
+  \draw[gray!70,thin] (0,0) grid (15,11);
+  % octagon, traversed a, b, c, ..., h
+  \draw[blue!70!black,thick,mid] (5,10) -- (9,10);   % a
+  \draw[blue!70!black,thick,mid] (9,10) -- (13,7);   % b
+  \draw[blue!70!black,thick,mid] (13,7) -- (13,4);   % c
+  \draw[blue!70!black,thick,mid] (13,4) -- (9,1);    % d
+  \draw[blue!70!black,thick,mid] (9,1) -- (5,1);     % e
+  \draw[blue!70!black,thick,mid] (5,1) -- (1,4);     % f
+  \draw[blue!70!black,thick,mid] (1,4) -- (1,7);     % g
+  \draw[blue!70!black,thick,mid] (1,7) -- (5,10);    % h
+  % labels
+  \node[above] at (7,10) {$\vect{a}$};
+  \node[above right] at (11,8.5) {$\vect{b}$};
+  \node[right] at (13,5.5) {$\vect{c}$};
+  \node[below right] at (11,2.5) {$\vect{d}$};
+  \node[below] at (7,1) {$\vect{e}$};
+  \node[below left] at (3,2.5) {$\vect{f}$};
+  \node[left] at (1,5.5) {$\vect{g}$};
+  \node[above left] at (3,8.5) {$\vect{h}$};
+  % unit vectors i and j
+  \draw[thick,-{Stealth[length=5pt]}] (13,9) -- (14,9);
+  \draw[thick,-{Stealth[length=5pt]}] (13,9) -- (13,10);
+  \node[below] at (14,9) {$\vect{i}$};
+  \node[left] at (13,10) {$\vect{j}$};
+\end{tikzpicture}\end{document}

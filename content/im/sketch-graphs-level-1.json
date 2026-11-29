@@ -1,0 +1,36 @@
+[
+  {
+    "id": "im/graphs/sketch-level-1/q1",
+    "question": "<p>Do not use a graphical calculator or graphing software for this exercise.</p><p>Sketch the following graphs:\n  \n    <br>(a) <span data-math=\"y=\\dfrac{1}{x}\"></span>\n    <br>(b) <span data-math=\"y=\\dfrac{2}{x^{2}}\"></span>\n    <br>(c) <span data-math=\"y=2x^{3}\"></span>\n    <br>(d) <span data-math=\"y=-x^{4}\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=\\dfrac{1}{x}\"></span>  \n\n<img src=\"resources/im/sketch-level1-graph-1.svg\" alt=\"Sketch of cubic graph\"></p>",
+      "<p>(b) <span data-math=\"y=\\dfrac{2}{x^{2}}\"></span>  \n\n<img src=\"resources/im/sketch-level1-graph-2.svg\" alt=\"Sketch of cubic graph\"></p>",
+      "<p>(c) <span data-math=\"y=2x^{3}\"></span>  \n\n<img src=\"resources/im/sketch-level1-graph-3.svg\" alt=\"Sketch of cubic graph\"></p>",
+      "<p>(d) <span data-math=\"y=-x^{4}\"></span>  \n\n<img src=\"resources/im/sketch-level1-graph-4.svg\" alt=\"Sketch of cubic graph\"></p>"
+    ]
+  },
+  {
+    "id": "im/graphs/sketch-level-1/q2",
+    "question": "<p>Do not use a graphical calculator or graphing software for this exercise.</p><p><br>(a) On the same axes, sketch the graphs of <span data-math=\"y=\\dfrac{2}{x}\"></span> and <span data-math=\"y=8x^{3}\"></span>.\n    <br>(b) Find the coordinates of the points of intersection of the curves.</p>",
+    "steps": [
+      "<p>(a) <img src=\"resources/im/sketch-level1-graph-5.svg\" alt=\"Sketch of cubic graph\"></p>",
+      "<p>(b) <span data-math=\"\\begin{aligned}\n\\frac{2}{x}&amp;=8x^{3}\\\\\n2&amp;=8x^{4}\\\\\nx^{4}&amp;=\\frac{1}{4}\\\\\nx&amp;=\\pm\\frac{1}{\\sqrt{2}}\n\\end{aligned}\"></span>\n\n(Added explanation: <span data-math=\"x\\neq 0\"></span>, so multiplying by <span data-math=\"x\"></span> is valid; <span data-math=\"x^{2}=\\tfrac12\"></span> since <span data-math=\"x^{2}\\geq 0\"></span>, giving <span data-math=\"x=\\pm\\tfrac{1}{\\sqrt2}\"></span>. Then <span data-math=\"y=\\dfrac{2}{x}=2\\sqrt2\"></span> when <span data-math=\"x=\\tfrac{1}{\\sqrt2}\"></span>; check: <span data-math=\"8\\left(\\tfrac{1}{\\sqrt2}\\right)^{3}=\\tfrac{8}{2\\sqrt2}=2\\sqrt2\"></span>.)\n\n \nWhen <span data-math=\"x=\\dfrac{1}{\\sqrt{2}}\"></span>, <span data-math=\"\\ y=2\\sqrt{2}\"></span>\n\n \nWhen <span data-math=\"x=-\\dfrac{1}{\\sqrt{2}}\"></span>, <span data-math=\"\\ y=-2\\sqrt{2}\"></span>\n\n \nThe points of intersection are <span data-math=\"\\left(\\dfrac{1}{\\sqrt{2}},\\,2\\sqrt{2}\\right)\"></span> and <span data-math=\"\\left(-\\dfrac{1}{\\sqrt{2}},\\,-2\\sqrt{2}\\right)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/graphs/sketch-level-1/q3",
+    "question": "<p>Do not use a graphical calculator or graphing software for this exercise.</p><p><span data-math=\"y\"></span> is directly proportional to <span data-math=\"x\"></span>, and when <span data-math=\"x=2,\\ y=10\"></span>.\n  \n    <br>(a) Find the equation connecting <span data-math=\"x\"></span> and <span data-math=\"y\"></span>, and sketch its graph.\n    <br>(b) Find the value of <span data-math=\"y\"></span> when <span data-math=\"x=20\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=kx\"></span> \nWhen <span data-math=\"x=2,\\ y=10\\ \\Rightarrow 10=2k\\quad\\Rightarrow k=5\"></span> \n<span data-math=\"y=5x\"></span>  \n\n<img src=\"resources/im/sketch-level1-graph-6.svg\" alt=\"Sketch of cubic graph\"></p>",
+      "<p>(b) When <span data-math=\"x=20\"></span>, <span data-math=\"\\ y=5\\times 20=100\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/graphs/sketch-level-1/q4",
+    "question": "<p>Do not use a graphical calculator or graphing software for this exercise.</p><p><span data-math=\"y\"></span> is inversely proportional to <span data-math=\"x\"></span>, and when <span data-math=\"x=5,\\ y=2\"></span>.\n  \n    <br>(a) Find the equation connecting <span data-math=\"x\"></span> and <span data-math=\"y\"></span>, and sketch its graph.\n    <br>(b) Find the value of <span data-math=\"y\"></span> when <span data-math=\"x=4\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=\\dfrac{k}{x}\"></span>  \nWhen <span data-math=\"x=5,\\ y=2\\ \\Rightarrow 2=\\dfrac{k}{5}\\quad\\Rightarrow k=10\"></span>  \n<span data-math=\"y=\\dfrac{10}{x}\"></span>  \n\n<img src=\"resources/im/sketch-level1-graph-7.svg\" alt=\"Sketch of cubic graph\"></p>",
+      "<p>(b) When <span data-math=\"x=4\"></span>, <span data-math=\"\\ y=\\dfrac{10}{4}=2.5\"></span></p>"
+    ]
+  }
+]

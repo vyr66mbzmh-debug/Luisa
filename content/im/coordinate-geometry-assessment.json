@@ -1,0 +1,188 @@
+[
+  {
+    "id": "im/coordinate-geometry/assessment/q1",
+    "question": "<p>A line <span data-math=\"l_1\"></span> has equation <span data-math=\"5y+4x=3\"></span>.</p><p>(a) Find the gradient of the line. [1]</p><p>(b) Find the equation of the line <span data-math=\"l_2\"></span> which is parallel to <span data-math=\"l_1\"></span> and passes through the point <span data-math=\"(1,-2)\"></span>. Give your answer in the form <span data-math=\"ax+by+c=0\"></span>. [2]</p><p><span class=\"marks\">(3)</span></p>",
+    "steps": [
+      "<p><span data-math=\"5y+4x=3\\Rightarrow y=-\\frac45x+\\frac35\\Rightarrow\\text{gradient}=-\\frac45\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"l_2:\\ 5y+4x+k=0,\\quad (1,-2)\\Rightarrow-10+4+k=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"k=6,\\quad5y+4x+6=0\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"5y+4x=3\\Rightarrow5y=-4x+3\\Rightarrow y=-\\frac45x+\\frac35\\Rightarrow\\text{gradient}=-\\frac45\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"l_2:\\ 5y+4x+k=0,\\quad (1,-2)\\Rightarrow-10+4+k=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"k=6,\\quad5y+4x+6=0\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"5y+4x=3\\Rightarrow5y=-4x+3\\Rightarrow y=-\\frac45x+\\frac35\\Rightarrow\\text{gradient}=-\\frac45\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"l_2:\\ 5y+4x+k=0,\\quad (1,-2)\\Rightarrow-10+4+k=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"k=6,\\quad5y+4x+6=0\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/coordinate-geometry/assessment/q2",
+    "question": "<p>The coordinates of two points are A <span data-math=\"(-1,-3)\"></span> and B <span data-math=\"(5,7)\"></span>. Calculate the equation of the perpendicular bisector of AB.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"m_{AB}=\\frac{-3-7}{-1-5}=\\frac53\\Rightarrow m_\\perp=-\\frac35\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Midpoint}=\\left(\\frac{-1+5}{2},\\frac{-3+7}{2}\\right)=(2,2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y-2=-\\frac35(x-2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"5y+3x=16\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"m_{AB}=\\frac{-3-7}{-1-5}=\\frac{-10}{-6}=\\frac53\\Rightarrow m_\\perp=-\\frac35\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Midpoint}=\\left(\\frac{-1+5}{2},\\frac{-3+7}{2}\\right)=(2,2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y-2=-\\frac35(x-2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"5(y-2)=-3(x-2)\\Rightarrow5y-10=-3x+6\\Rightarrow5y+3x=16\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"m_{AB}=\\frac{-3-7}{-1-5}=\\frac{-10}{-6}=\\frac53\\Rightarrow m_\\perp=-\\frac35\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Midpoint}=\\left(\\frac{-1+5}{2},\\frac{-3+7}{2}\\right)=(2,2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y-2=-\\frac35(x-2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"5(y-2)=-3(x-2)\\Rightarrow5y-10=-3x+6\\Rightarrow5y+3x=16\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/coordinate-geometry/assessment/q3",
+    "question": "<p>The line <span data-math=\"y=3x+k\"></span> does not intersect the circle <span data-math=\"x^2+y^2=10\"></span>. Find the range of values for <span data-math=\"k\"></span>. Solutions based entirely on graphical or numerical methods are not acceptable.</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"x^2+(3x+k)^2=10\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"10x^2+6kx+k^2-10=0\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\Delta=(6k)^2-4(10)(k^2-10)&lt;0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"36k^2-40k^2+400&lt;0\\Rightarrow k^2&gt;100\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"k&lt;-10\\text{ or }k&gt;10\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"x^2+(3x+k)^2=10\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x^2+9x^2+6kx+k^2=10\\Rightarrow10x^2+6kx+k^2-10=0\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\Delta=(6k)^2-4(10)(k^2-10)&lt;0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"36k^2-40k^2+400&lt;0\\Rightarrow4k^2&gt;400\\Rightarrow k^2&gt;100\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"k&lt;-10\\text{ or }k&gt;10\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"x^2+(3x+k)^2=10\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x^2+9x^2+6kx+k^2=10\\Rightarrow10x^2+6kx+k^2-10=0\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\Delta=(6k)^2-4(10)(k^2-10)&lt;0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"36k^2-40k^2+400&lt;0\\Rightarrow4k^2&gt;400\\Rightarrow k^2&gt;100\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"k&lt;-10\\text{ or }k&gt;10\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/coordinate-geometry/assessment/q4",
+    "question": "<p>The equation of a circle is <span data-math=\"x^2+y^2-4x+2y=15\"></span>.</p><p>(a) Find the coordinates of the centre C of the circle, and the radius of the circle. [3]</p><p>(b) Show that the point P <span data-math=\"(4,-5)\"></span> lies on the circle. [1]</p><p>(c) Find the equation of the tangent to the circle at the point P. [3]</p><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p><span data-math=\"x^2-4x+y^2+2y=15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(x-2)^2-4+(y+1)^2-1=15\\Rightarrow(x-2)^2+(y+1)^2=20\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"C=(2,-1),\\quad r=\\sqrt{20}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"(4-2)^2+(-5+1)^2=4+16=20\\Rightarrow P\\text{ lies on circle}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"m_{CP}=\\frac{-1-(-5)}{2-4}=-2\\Rightarrow m_{\\text{tangent}}=\\frac12\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y+5=\\frac12(x-4)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2y=x-14\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"x^2-4x+y^2+2y=15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(x-2)^2-4+(y+1)^2-1=15\\Rightarrow(x-2)^2+(y+1)^2=20\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"C=(2,-1),\\quad r=\\sqrt{20}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"(4-2)^2+(-5+1)^2=4+16=20\\Rightarrow P\\text{ lies on circle}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"m_{CP}=\\frac{-1-(-5)}{2-4}=-2\\Rightarrow m_{\\text{tangent}}=\\frac12\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y-(-5)=\\frac12(x-4)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2(y+5)=x-4\\Rightarrow2y+10=x-4\\Rightarrow2y=x-14\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"x^2-4x+y^2+2y=15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(x-2)^2-4+(y+1)^2-1=15\\Rightarrow(x-2)^2+(y+1)^2=20\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"C=(2,-1),\\quad r=\\sqrt{20}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"(4-2)^2+(-5+1)^2=4+16=20\\Rightarrow P\\text{ lies on circle}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"m_{CP}=\\frac{-1-(-5)}{2-4}=-2\\Rightarrow m_{\\text{tangent}}=\\frac12\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y-(-5)=\\frac12(x-4)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2(y+5)=x-4\\Rightarrow2y+10=x-4\\Rightarrow2y=x-14\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/coordinate-geometry/assessment/q5",
+    "question": "<p>The coordinates of four points are P <span data-math=\"(-2,-1)\"></span>, Q <span data-math=\"(6,3)\"></span>, R <span data-math=\"(9,2)\"></span> and S <span data-math=\"(1,-2)\"></span>.</p><p>(a) Prove that PQRS is a parallelogram. [3]</p><p>(b) Find the perpendicular distance of Q from SR. [6]</p><p>(c) Calculate the area of the parallelogram PQRS. [2]</p><p><span class=\"marks\">(11)</span></p>",
+    "steps": [
+      "<p><span data-math=\"m_{PQ}=\\frac{-1-3}{-2-6}=\\frac12,\\quad m_{RS}=\\frac{2-(-2)}{9-1}=\\frac12\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"m_{QR}=\\frac{3-2}{6-9}=-\\frac13,\\quad m_{SP}=\\frac{-2-(-1)}{1-(-2)}=-\\frac13\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"PQ\\parallel RS,\\quad QR\\parallel SP\\Rightarrow PQRS\\text{ is a parallelogram}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"SR:\\quad y+2=\\frac12(x-1)\\Rightarrow2y=x-5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Perpendicular through Q: }y-3=-2(x-6)\\Rightarrow y+2x=15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2y=x-5,\\quad y+2x=15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"T=(7,1)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"QT=\\sqrt{(7-6)^2+(1-3)^2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"QT=\\sqrt5\"></span> <strong>[A1]</strong></p>",
+      "<img src=\"resources/im/coordta-parallelogram.svg\" alt=\"Parallelogram PQRS and perpendicular QT\"><p><span data-math=\"SR=\\sqrt{(9-1)^2+(2-(-2))^2}=\\sqrt{80}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=SR\\times QT=\\sqrt{80}\\sqrt5=20\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"m_{PQ}=\\frac{-1-3}{-2-6}=\\frac{-4}{-8}=\\frac12,\\quad m_{RS}=\\frac{2-(-2)}{9-1}=\\frac48=\\frac12\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"m_{QR}=\\frac{3-2}{6-9}=\\frac1{-3}=-\\frac13,\\quad m_{SP}=\\frac{-2-(-1)}{1-(-2)}=\\frac{-1}3=-\\frac13\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"PQ\\parallel RS,\\quad QR\\parallel SP\\Rightarrow PQRS\\text{ is a parallelogram}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"SR:\\quad y+2=\\frac12(x-1)\\Rightarrow2(y+2)=x-1\\Rightarrow2y+4=x-1\\Rightarrow2y=x-5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Perpendicular through Q: }y-3=-2(x-6)\\Rightarrow y-3=-2x+12\\Rightarrow y+2x=15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2y=x-5,\\quad y+2x=15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"T=(7,1)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"QT=\\sqrt{(7-6)^2+(1-3)^2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"QT=\\sqrt{1+4}=\\sqrt5\"></span> <strong>[A1]</strong></p>",
+      "<img src=\"resources/im/coordta-parallelogram.svg\" alt=\"Parallelogram PQRS and perpendicular QT\"><p><span data-math=\"SR=\\sqrt{(9-1)^2+(2-(-2))^2}=\\sqrt{64+16}=\\sqrt{80}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=SR\\times QT=\\sqrt{64+16}\\sqrt5=\\sqrt{80}\\sqrt5=\\sqrt{16}\\sqrt5\\sqrt5=4\\times5=20\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"m_{PQ}=\\frac{-1-3}{-2-6}=\\frac{-4}{-8}=\\frac12,\\quad m_{RS}=\\frac{2-(-2)}{9-1}=\\frac48=\\frac12\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"m_{QR}=\\frac{3-2}{6-9}=\\frac1{-3}=-\\frac13,\\quad m_{SP}=\\frac{-2-(-1)}{1-(-2)}=\\frac{-1}3=-\\frac13\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"PQ\\parallel RS,\\quad QR\\parallel SP\\Rightarrow PQRS\\text{ is a parallelogram}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"SR:\\quad y+2=\\frac12(x-1)\\Rightarrow2(y+2)=x-1\\Rightarrow2y+4=x-1\\Rightarrow2y=x-5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Perpendicular through Q: }y-3=-2(x-6)\\Rightarrow y-3=-2x+12\\Rightarrow y+2x=15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2y=x-5,\\quad y+2x=15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"T=(7,1)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"QT=\\sqrt{(7-6)^2+(1-3)^2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"QT=\\sqrt{1+4}=\\sqrt5\"></span> <strong>[A1]</strong></p>",
+      "<img src=\"resources/im/coordta-parallelogram.svg\" alt=\"Parallelogram PQRS and perpendicular QT\"><p><span data-math=\"SR=\\sqrt{(9-1)^2+(2-(-2))^2}=\\sqrt{64+16}=\\sqrt{80}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=SR\\times QT=\\sqrt{64+16}\\sqrt5=\\sqrt{80}\\sqrt5=\\sqrt{16}\\sqrt5\\sqrt5=4\\times5=20\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/coordinate-geometry/assessment/q6",
+    "question": "<p>AB is the diameter of a circle. A is <span data-math=\"(1,3)\"></span> and B is <span data-math=\"(7,-1)\"></span>.</p><p>(a) Find the equation of the circle. [3]</p><p>(b) The line <span data-math=\"y+5x=8\"></span> cuts the circle at A and again at a second point D. Calculate the coordinates of D. [4]</p><p>(c) Find the area of triangle ABD. [3]</p><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<p><span data-math=\"C=\\left(\\frac{1+7}{2},\\frac{3+(-1)}2\\right)=(4,1)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"r=CA=\\sqrt{(4-1)^2+(1-3)^2}=\\sqrt{13}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(x-4)^2+(y-1)^2=13\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y=-5x+8\\Rightarrow(x-4)^2+(-5x+7)^2=13\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"26x^2-78x+52=0\\Rightarrow(x-1)(x-2)=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=1\\text{ is A; for D, }x=2,\\ y=-5(2)+8=-2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"D=(2,-2)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"AB\\text{ is a diameter, so }\\angle ADB=90^\\circ\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"AD^2=(2-1)^2+(-2-3)^2=26,\\quad BD^2=(2-7)^2+(-2+1)^2=26\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\frac12\\sqrt{26}\\sqrt{26}=13\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"C=\\left(\\frac{1+7}{2},\\frac{3+(-1)}2\\right)=(4,1)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"r=CA=\\sqrt{(4-1)^2+(1-3)^2}=\\sqrt{9+4}=\\sqrt{13}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(x-4)^2+(y-1)^2=13\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y=-5x+8\\Rightarrow(x-4)^2+(-5x+7)^2=13\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x^2-8x+16+25x^2-70x+49=13\\Rightarrow26x^2-78x+52=0\\Rightarrow x^2-3x+2=0\\Rightarrow(x-1)(x-2)=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=1\\text{ is A; for D, }x=2,\\ y=-5(2)+8=-2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"D=(2,-2)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"AB\\text{ is a diameter, so }\\angle ADB=90^\\circ\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"AD^2=(2-1)^2+(-2-3)^2=1+25=26,\\quad BD^2=(2-7)^2+(-2+1)^2=25+1=26\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\frac12\\sqrt{26}\\sqrt{26}=13\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"C=\\left(\\frac{1+7}{2},\\frac{3+(-1)}2\\right)=(4,1)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"r=CA=\\sqrt{(4-1)^2+(1-3)^2}=\\sqrt{9+4}=\\sqrt{13}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(x-4)^2+(y-1)^2=13\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y=-5x+8\\Rightarrow(x-4)^2+(-5x+7)^2=13\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x^2-8x+16+25x^2-70x+49=13\\Rightarrow26x^2-78x+52=0\\Rightarrow x^2-3x+2=0\\Rightarrow(x-1)(x-2)=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=1\\text{ is A; for D, }x=2,\\ y=-5(2)+8=-2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"D=(2,-2)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"AB\\text{ is a diameter, so }\\angle ADB=90^\\circ\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"AD^2=(2-1)^2+(-2-3)^2=1+25=26,\\quad BD^2=(2-7)^2+(-2+1)^2=25+1=26\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\frac12\\sqrt{26}\\sqrt{26}=13\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

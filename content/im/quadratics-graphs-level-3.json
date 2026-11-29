@@ -1,0 +1,36 @@
+[
+  {
+    "id": "im/quadratics/graphs-level-3/q1",
+    "question": "<p>The garden shown in the diagram is in the shape of a rectangle, with an attached triangular area. It is surrounded by a continuous fence, and the dimensions shown are measured in metres.</p><figure><img src=\"resources/im/garden.svg\" alt=\"Garden made from a rectangle and an attached right triangle. The height is x metres. The rectangle base is x + 4 metres and the triangle base is x + 2 metres.\"></figure><ol type=\"a\"><li>Write down a formula for the area <span data-math=\"A\\ \\mathrm{m^2}\"></span> of the garden.</li><li>Find a second formula for the length <span data-math=\"P\"></span> of the fence in metres, leaving a square root in your formula.</li><li>The area of the garden is 200 m². Find the length of the fence, giving your answer to 3 significant figures.</li></ol>",
+    "steps": [
+      "<p><span data-math=\"(a)\\quad A=x(x+4)+\\frac12x(x+2)=x^2+4x+\\frac12x^2+x=\\frac32x^2+5x\"></span></p>",
+      "<p><span data-math=\"(b)\\quad P=2(x+4)+x+(x+2)+\\sqrt{x^2+(x+2)^2}=4x+10+\\sqrt{x^2+(x+2)^2}\"></span></p>",
+      "<p><span data-math=\"(c)\\quad\\frac32x^2+5x=200\\implies3x^2+10x-400=0\\implies(x-10)(3x+40)=0\"></span></p>",
+      "<p><span data-math=\"x=10,\\quad P=4x+10+\\sqrt{x^2+(x+2)^2}=40+10+\\sqrt{100+144}=65.6\\text{ m (3 s.f.)}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-3/q2",
+    "question": "<p>In a cinema, there are <span data-math=\"n\"></span> rows of seats set out in a rectangular block of 300. After the cinema is enlarged, half as many rows plus two more are added, though with 5 fewer seats in each new row. This gives the cinema 120 extra seats. How many seats are in each of the old and new rows?</p>",
+    "steps": [
+      "<p>If <span data-math=\"x\"></span> is the number of seats in the original rows, then <span data-math=\"x=\\frac{300}n\"></span> and in the extension <span data-math=\"(2+\\frac n2)(x-5)=120\"></span>.</p>",
+      "<p><span data-math=\"(4+n)(\\frac{300}n-5)=240\"></span></p>",
+      "<p><span data-math=\"(4+n)(300-5n)=240n\"></span></p>",
+      "<p><span data-math=\"1200+300n-20n-5n^2=240n\\implies5n^2-40n-1200=0\"></span></p>",
+      "<p><span data-math=\"(5n+60)(n-20)=0\\implies n=20\"></span></p>",
+      "<p>So there are 20 rows of 15 seats in the first block, and 12 rows of 10 seats in the new extension.</p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-3/q3",
+    "question": "<p>A rectangular enclosure is to be constructed against a long straight wall. The enclosure is to be built using 100 metres of fencing.</p><ol type=\"a\"><li>Let the width of the enclosure be <span data-math=\"x\"></span> metres. Draw a sketch, and write down a formula for the area of the enclosure.</li><li>By completing the square, find the maximum possible area that can be enclosed, and find the dimensions of the enclosure to give that maximum area.</li><li>Sketch the graph of your formula for the area. Interpret and explain the values of the intercepts of the graph with the <span data-math=\"x\"></span>-axis in terms of the shape of the enclosure.</li></ol>",
+    "steps": [
+      "<p>(a)</p><figure><img src=\"resources/im/enclosure.svg\" alt=\"An enclosure against a wall has width x and fenced length 100 − 2x.\"></figure>",
+      "<p>If the width of the enclosure is <span data-math=\"x\"></span>, then length = <span data-math=\"100-2x\"></span>. The area is given by <span data-math=\"y=x(100-2x)=-2(x^2-50x)\"></span>.</p>",
+      "<p>(b) <span data-math=\"y=-2(x^2-50x)=-2[(x-25)^2-625]\"></span></p>",
+      "<p>For the maximum area, <span data-math=\"x=25\"></span> m, so the enclosure measures 25 metres wide by 50 metres long, and the area is 1250 m².</p>",
+      "<p>(c)</p><figure><img src=\"resources/im/enclosure-graph.svg\" alt=\"The area graph has a maximum at (25,1250) and x-intercepts 0 and 50.\"></figure>",
+      "<p>At the intercepts on the <span data-math=\"x\"></span>-axis, either <span data-math=\"x=0\"></span> or <span data-math=\"x=50\"></span>, and in either case, the ‘rectangle’ has a zero area.</p>"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+\documentclass[tikz,border=5pt]{standalone}\usepackage{amsmath}\usetikzlibrary{patterns}\begin{document}
+\begin{tikzpicture}[scale=.7]
+\clip (-3,-5) rectangle (5,5);\draw[->,gray] (-3,0)--(5,0) node[right] {$x$};\draw[->,gray] (0,-5)--(0,5) node[above] {$y$};
+\fill[pattern=north east lines,pattern color=gray] (-2.5,-5) -- plot[domain=-2.5:.5,samples=60] (\x,{2-\x*\x}) -- plot[domain=.5:2,samples=40] (\x,{\x*\x-5*\x+4}) -- plot[domain=2:2.65,samples=30] (\x,{2-\x*\x}) -- (2.65,-5) -- cycle;
+\draw[blue,domain=-1:4.5,samples=80] plot(\x,{\x*\x-5*\x+4});\draw[red,dashed,domain=-2.4:2.4,samples=80] plot(\x,{2-\x*\x});
+\node[above right] at (.5,1.75) {$(\frac12,\frac74)$};\node[below right] at (2,-2) {$(2,-2)$};
+\end{tikzpicture}\end{document}

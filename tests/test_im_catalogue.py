@@ -1,0 +1,59 @@
+"""IM catalogue integrity, including the teacher-paper mark totals."""
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class IntegralCatalogue(unittest.TestCase):
+    def test_tikz_even_powers_preserve_negative_input(self):
+        # PGF math treats -3^2 as -(3^2); a plotted negative input must be parenthesised.
+        for path in (ROOT / 'resources' / 'im').glob('*.tex'):
+            with self.subTest(path=path.name):
+                self.assertIsNone(re.search(r'\\[xy]\s*\^\s*(?:2|4|6|8)(?!\d)', path.read_text()))
+
+    def test_questions_and_mark_allocations(self):
+        catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())
+        self.assertEqual(catalogue['version'], 1)
+        self.assertEqual(len({q['id'] for q in catalogue['questions']}), len(catalogue['questions']))
+        cache = {}
+        for descriptor in catalogue['questions']:
+            with self.subTest(question=descriptor['id']):
+                path = ROOT / descriptor['dataPath']
+                self.assertTrue(path.resolve().is_relative_to(ROOT / 'content' / 'im'))
+                if path not in cache:
+                    cache[path] = {row['id']: row for row in json.loads(path.read_text())}
+                row = cache[path][descriptor['id']]
+                self.assertTrue(row['question'].strip())
+                self.assertTrue(row['steps'])
+                self.assertTrue(all(isinstance(step, str) and step.strip() for step in row['steps']))
+                for fragment in [row['question'], *row['steps'], *row.get('markSchemeSteps', [])]:
+                    # A lost backslash can turn a LaTeX command such as \times into a tab.
+                    self.assertFalse(re.search(r'[\x00-\x08\x0b\x0c\x0e-\x1f]|\t', fragment))
+                    for src in re.findall(r'<img\s+[^>]*src=[\"\']([^\"\']+)', fragment):
+                        image_path = ROOT / src
+                        self.assertTrue(image_path.is_file(), src)
+                        if image_path.suffix == '.svg' and src.startswith('resources/im/'):
+                            svg = image_path.read_text()
+                            bounds = re.search(r"width=['\"]([0-9.]+)pt['\"] height=['\"]([0-9.]+)pt", svg)
+                            self.assertIsNotNone(bounds, src)
+                            # Ghostscript-free DVI export previously dropped the drawn paths
+                            # and left only microscopic text glyphs in the SVG viewbox.
+                            self.assertGreater(float(bounds.group(1)), 35, src)
+                            self.assertGreater(float(bounds.group(2)), 25, src)
+                            self.assertLess(max(float(bounds.group(1)) / float(bounds.group(2)), float(bounds.group(2)) / float(bounds.group(1))), 10, src)
+                if descriptor['kind'] == 'exercise':
+                    self.assertEqual(descriptor['markScheme'], 'none')
+                    self.assertNotIn('marks', descriptor)
+                else:
+                    self.assertEqual(descriptor['markScheme'], 'editorial')
+                    self.assertEqual(row.get('schemeNote'), 'Suggested Edexcel-style allocation')
+                    awards = re.findall(r'\[[MAB](\d+)\]', ''.join(row['markSchemeSteps']))
+                    self.assertTrue(awards)
+                    self.assertEqual(sum(map(int, awards)), descriptor['marks'])
+
+
+if __name__ == '__main__':
+    unittest.main()

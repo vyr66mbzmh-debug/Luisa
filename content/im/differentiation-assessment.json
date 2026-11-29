@@ -1,0 +1,251 @@
+[
+  {
+    "id": "im/differentiation/assessment/q1",
+    "question": "<p>Given that <span data-math=\"y=\\frac1{2\\sqrt x}\"></span>, write down <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}\"></span>.</p><p><span class=\"marks\">(2)</span></p>",
+    "steps": [
+      "<p><span data-math=\"y=\\frac12x^{-1/2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=-\\frac14x^{-3/2}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"y=\\frac12x^{-1/2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=-\\frac14x^{-3/2}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"y=\\frac12x^{-1/2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=-\\frac14x^{-3/2}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/differentiation/assessment/q2",
+    "question": "<p>A curve has equation <span data-math=\"y=x^3+4x^2-3x+1\"></span>.</p><p>(a) Sketch the gradient function for the curve. [3]</p><p>(b) State the range of values of <span data-math=\"x\"></span> for which <span data-math=\"x^3+4x^2-3x+1\"></span> is decreasing. [2]</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=3x^2+8x-3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3x^2+8x-3=(3x-1)(x+3)\"></span> <strong>[A1]</strong></p>",
+      "<p>Upward quadratic crossing the axis at <span data-math=\"x=-3\"></span> and <span data-math=\"x=\\frac13\"></span>. <strong>[A1]</strong></p><img src=\"resources/im/diffta-graph.svg\" alt=\"Gradient quadratic crossing minus three and one third\">",
+      "<p><span data-math=\"\\text{Decreasing where }\\frac{\\mathrm dy}{\\mathrm dx}&lt;0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-3&lt;x&lt;\\frac13\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=3x^2+8x-3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3x^2+8x-3=(3x-1)(x+3)\"></span> <strong>[A1]</strong></p>",
+      "<p>Upward quadratic crossing the axis at <span data-math=\"x=-3\"></span> and <span data-math=\"x=\\frac13\"></span>. <strong>[A1]</strong></p><img src=\"resources/im/diffta-graph.svg\" alt=\"Gradient quadratic crossing minus three and one third\">",
+      "<p><span data-math=\"\\text{Decreasing where }\\frac{\\mathrm dy}{\\mathrm dx}&lt;0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-3&lt;x&lt;\\frac13\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=3x^2+8x-3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3x^2+8x-3=(3x-1)(x+3)\"></span> <strong>[A1]</strong></p>",
+      "<p>Upward quadratic crossing the axis at <span data-math=\"x=-3\"></span> and <span data-math=\"x=\\frac13\"></span>. <strong>[A1]</strong></p><img src=\"resources/im/diffta-graph.svg\" alt=\"Gradient quadratic crossing minus three and one third\">",
+      "<p><span data-math=\"\\text{Decreasing where }\\frac{\\mathrm dy}{\\mathrm dx}&lt;0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-3&lt;x&lt;\\frac13\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/differentiation/assessment/q3",
+    "question": "<p>Show that the only stationary point on the curve <span data-math=\"y=2x^2-\\sqrt x\"></span> is a minimum point.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=4x-\\frac12x^{-1/2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"4x-\\frac12x^{-1/2}=0\\Rightarrow x^{3/2}=\\frac18\\Rightarrow x=\\frac14\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm d^2y}{\\mathrm dx^2}=4+\\frac14x^{-3/2}&gt;0\\text{ at }x=\\frac14\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{The only stationary point is a minimum}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=4x-\\frac12x^{-1/2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"4x-\\frac12x^{-1/2}=0\\Rightarrow x^{3/2}=\\frac18\\Rightarrow x=\\frac14\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm d^2y}{\\mathrm dx^2}=4+\\frac14x^{-3/2}&gt;0\\text{ at }x=\\frac14\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{The only stationary point is a minimum}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=4x-\\frac12x^{-1/2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"4x-\\frac12x^{-1/2}=0\\Rightarrow x^{3/2}=\\frac18\\Rightarrow x=\\frac14\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm d^2y}{\\mathrm dx^2}=4+\\frac14x^{-3/2}&gt;0\\text{ at }x=\\frac14\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{The only stationary point is a minimum}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/differentiation/assessment/q4",
+    "question": "<p>A curve has equation <span data-math=\"y=2x^3-3x^2-8x+9\"></span>. Find the equations of the two tangents to the curve which have gradient 4.</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=6x^2-6x-8\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"6x^2-6x-8=4\\Rightarrow(x-2)(x+1)=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=2\\Rightarrow y=-3,\\quad x=-1\\Rightarrow y=12\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y+3=4(x-2)\\Rightarrow y=4x-11\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y-12=4(x+1)\\Rightarrow y=4x+16\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=6x^2-6x-8\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"6x^2-6x-8=4\\Rightarrow6x^2-6x-12=0\\Rightarrow x^2-x-2=0\\Rightarrow(x-2)(x+1)=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=2\\Rightarrow y=-3,\\quad x=-1\\Rightarrow y=12\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y+3=4(x-2)\\Rightarrow y=4x-11\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y-12=4(x+1)\\Rightarrow y=4x+16\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=6x^2-6x-8\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"6x^2-6x-8=4\\Rightarrow6x^2-6x-12=0\\Rightarrow x^2-x-2=0\\Rightarrow(x-2)(x+1)=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=2\\Rightarrow y=-3,\\quad x=-1\\Rightarrow y=12\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y+3=4(x-2)\\Rightarrow y=4x-11\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y-12=4(x+1)\\Rightarrow y=4x+16\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/differentiation/assessment/q5",
+    "question": "<p>(a) Find the equation of the normal to the graph <span data-math=\"y=x-\\frac2{x^2}\"></span> at the point where <span data-math=\"x=1\"></span>. [3]</p><p>(b) Show that the normal does not meet the curve again. [5]</p><p><span class=\"marks\">(8)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=1+4x^{-3};\\quad x=1\\Rightarrow m_{\\mathrm tangent}=5,\\quad m_{\\mathrm normal}=-\\frac15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=1\\Rightarrow y=-1,\\quad y+1=-\\frac15(x-1)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y=-\\frac15x-\\frac45\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"-\\frac15x-\\frac45=x-\\frac2{x^2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-x-4=5x-\\frac{10}{x^2}\\Rightarrow6x^3+4x^2-10=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3x^3+2x^2-5=(x-1)(3x^2+5x+5)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\Delta=25-4(3)(5)=-35&lt;0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{No other real intersections, so the normal does not meet the curve again}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=1+4x^{-3};\\quad x=1\\Rightarrow m_{\\mathrm tangent}=5,\\quad m_{\\mathrm normal}=-\\frac15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=1\\Rightarrow y=-1,\\quad y+1=-\\frac15(x-1)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y=-\\frac15x-\\frac45\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"-\\frac15x-\\frac45=x-\\frac2{x^2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-x-4=5x-\\frac{10}{x^2}\\Rightarrow6x^3+4x^2-10=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3x^3+2x^2-5=(x-1)(3x^2+5x+5)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\Delta=25-4(3)(5)=-35&lt;0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{No other real intersections, so the normal does not meet the curve again}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=1+4x^{-3};\\quad x=1\\Rightarrow m_{\\mathrm tangent}=5,\\quad m_{\\mathrm normal}=-\\frac15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=1\\Rightarrow y=-1,\\quad y+1=-\\frac15(x-1)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y=-\\frac15x-\\frac45\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"-\\frac15x-\\frac45=x-\\frac2{x^2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-x-4=5x-\\frac{10}{x^2}\\Rightarrow6x^3+4x^2-10=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3x^3+2x^2-5=(x-1)(3x^2+5x+5)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\Delta=25-4(3)(5)=-35&lt;0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{No other real intersections, so the normal does not meet the curve again}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/differentiation/assessment/q6",
+    "question": "<p>Sabah is using a spreadsheet to investigate the gradient of the curve <span data-math=\"y=x^4\"></span>. She uses the spreadsheet to calculate the gradient of the chord from the point where <span data-math=\"x=2\"></span> to the point where <span data-math=\"x=2+h\"></span> for different values of <span data-math=\"h\"></span>. Part of her spreadsheet is shown below.</p><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th>1</th><th>x</th><th>f(x)</th><th>h</th><th>x+h</th><th>f(x+h)</th><th>Gradient</th></tr><tr><th>2</th><td>2</td><td>16</td><td>1</td><td>3</td><td>81</td><td>65</td></tr><tr><th>3</th><td>2</td><td>16</td><td>0.1</td><td>2.1</td><td></td><td>34.481</td></tr><tr><th>4</th><td>2</td><td>16</td><td>0.01</td><td>2.01</td><td>16.32240801</td><td></td></tr><tr><th>5</th><td>2</td><td>16</td><td>0.001</td><td></td><td>16.03202401</td><td>32.024008</td></tr><tr><th>6</th><td>2</td><td>16</td><td>0.0001</td><td>2.0001</td><td>16.00320024</td><td>32.00240008</td></tr></table><p>(a) Fill in the missing values in cells D5, E3 and F4. [4]</p><p>(b) Use differentiation from first principles to show that the gradient of the curve <span data-math=\"y=x^4\"></span> at the point where <span data-math=\"x=2\"></span> is 32. [3]</p><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p><span data-math=\"D5=2.001\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"E3=(2.1)^4=19.4481\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"F4=\\frac{16.32240801-16}{2.01-2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"F4=32.240801\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"f(2)=16,\\quad f(2+h)=16+32h+24h^2+8h^3+h^4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"f\\prime(2)=\\lim_{h\\to0}\\frac{32h+24h^2+8h^3+h^4}{h}=\\lim_{h\\to0}(32+24h+8h^2+h^3)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"f\\prime(2)=32\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"D5=2.001\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"E3=(2.1)^4=19.4481\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"F4=\\frac{16.32240801-16}{2.01-2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"F4=32.240801\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"f(2)=16,\\quad f(2+h)=(2+h)^4=2^4+4(2)^3h+6(2)^2h^2+4(2)h^3+h^4=16+32h+24h^2+8h^3+h^4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"f\\prime(2)=\\lim_{h\\to0}\\frac{32h+24h^2+8h^3+h^4}{h}=\\lim_{h\\to0}(32+24h+8h^2+h^3)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"f\\prime(2)=32\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"D5=2.001\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"E3=(2.1)^4=19.4481\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"F4=\\frac{16.32240801-16}{2.01-2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"F4=32.240801\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"f(2)=16,\\quad f(2+h)=(2+h)^4=2^4+4(2)^3h+6(2)^2h^2+4(2)h^3+h^4=16+32h+24h^2+8h^3+h^4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"f\\prime(2)=\\lim_{h\\to0}\\frac{32h+24h^2+8h^3+h^4}{h}=\\lim_{h\\to0}(32+24h+8h^2+h^3)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"f\\prime(2)=32\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/differentiation/assessment/q7",
+    "question": "<p>Find the stationary points of the graph <span data-math=\"y=\\frac1x+\\frac1{x^2}-\\frac1{x^3}\"></span> and determine the nature of each. Solutions based entirely on graphical or numerical methods are not acceptable.</p><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p><span data-math=\"y=x^{-1}+x^{-2}-x^{-3}\\Rightarrow\\frac{\\mathrm dy}{\\mathrm dx}=-x^{-2}-2x^{-3}+3x^{-4}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac1{x^4}(-x^2-2x+3)=0\\Rightarrow(x+3)(x-1)=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=-3\\text{ or }x=1\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"x=-3\\Rightarrow y=-\\frac13+\\frac19+\\frac1{27}=-\\frac5{27};\\quad x=1\\Rightarrow y=1\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm d^2y}{\\mathrm dx^2}=\\frac2{x^3}+\\frac6{x^4}-\\frac{12}{x^5}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=-3:\\quad-\\frac2{27}+\\frac6{81}+\\frac{12}{243}&gt;0\\Rightarrow\\text{minimum}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"x=1:\\quad2+6-12&lt;0\\Rightarrow\\text{maximum}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"y=x^{-1}+x^{-2}-x^{-3}\\Rightarrow\\frac{\\mathrm dy}{\\mathrm dx}=-x^{-2}-2x^{-3}+3x^{-4}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac1{x^4}(-x^2-2x+3)=0\\Rightarrow(x+3)(x-1)=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=-3\\text{ or }x=1\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"x=-3\\Rightarrow y=-\\frac13+\\frac19+\\frac1{27}=-\\frac5{27};\\quad x=1\\Rightarrow y=1\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm d^2y}{\\mathrm dx^2}=\\frac2{x^3}+\\frac6{x^4}-\\frac{12}{x^5}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=-3:\\quad-\\frac2{27}+\\frac6{81}+\\frac{12}{243}&gt;0\\Rightarrow\\text{minimum}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"x=1:\\quad2+6-12&lt;0\\Rightarrow\\text{maximum}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"y=x^{-1}+x^{-2}-x^{-3}\\Rightarrow\\frac{\\mathrm dy}{\\mathrm dx}=-x^{-2}-2x^{-3}+3x^{-4}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac1{x^4}(-x^2-2x+3)=0\\Rightarrow(x+3)(x-1)=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=-3\\text{ or }x=1\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"x=-3\\Rightarrow y=-\\frac13+\\frac19+\\frac1{27}=-\\frac5{27};\\quad x=1\\Rightarrow y=1\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm d^2y}{\\mathrm dx^2}=\\frac2{x^3}+\\frac6{x^4}-\\frac{12}{x^5}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=-3:\\quad-\\frac2{27}+\\frac6{81}+\\frac{12}{243}&gt;0\\Rightarrow\\text{minimum}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"x=1:\\quad2+6-12&lt;0\\Rightarrow\\text{maximum}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/differentiation/assessment/q8",
+    "question": "<p>Two real numbers <span data-math=\"x\"></span> and <span data-math=\"y\"></span> are such that <span data-math=\"kx+y=100\"></span>, where <span data-math=\"k\"></span> is a positive constant. Find, in terms of <span data-math=\"k\"></span>, the maximum value of the product of the two numbers.</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"kx+y=100\\Rightarrow y=100-kx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"P=xy=100x-kx^2,\\quad\\frac{\\mathrm dP}{\\mathrm dx}=100-2kx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"100-2kx=0\\Rightarrow x=\\frac{50}{k}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"P\\text{ is a quadratic with negative }x^2\\text{ coefficient, hence this is a maximum}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y=50,\\quad P_{\\max}=\\frac{2500}{k}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"kx+y=100\\Rightarrow y=100-kx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"P=xy=100x-kx^2,\\quad\\frac{\\mathrm dP}{\\mathrm dx}=100-2kx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"100-2kx=0\\Rightarrow x=\\frac{50}{k}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"P\\text{ is a quadratic with negative }x^2\\text{ coefficient, hence this is a maximum}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y=50,\\quad P_{\\max}=\\frac{2500}{k}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"kx+y=100\\Rightarrow y=100-kx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"P=xy=100x-kx^2,\\quad\\frac{\\mathrm dP}{\\mathrm dx}=100-2kx\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"100-2kx=0\\Rightarrow x=\\frac{50}{k}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"P\\text{ is a quadratic with negative }x^2\\text{ coefficient, hence this is a maximum}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y=50,\\quad P_{\\max}=\\frac{2500}{k}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/differentiation/assessment/q9",
+    "question": "<p>A cuboid has a square base of length <span data-math=\"x\"></span> cm and height <span data-math=\"y\"></span> cm. The surface area of the cuboid is 24 cm².</p><p>(a) Show that <span data-math=\"V=6x-0.5x^3\"></span>. [3]</p><p>(b) Show that the maximum volume of the cuboid occurs when <span data-math=\"x=2\"></span>, and find this maximum volume. [4]</p><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p><span data-math=\"2x^2+4xy=24\\Rightarrow x^2+2xy=12\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y=\\frac{12-x^2}{2x}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"V=x^2y=x(\\frac{12-x^2}{2})=6x-0.5x^3\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm dV}{\\mathrm dx}=6-1.5x^2=0\\Rightarrow x=\\pm2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x&gt;0\\Rightarrow x=2\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm d^2V}{\\mathrm dx^2}=-3x=-6&lt;0\\Rightarrow\\text{maximum}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"V=6(2)-0.5(2)^3=8\\ \\mathrm{cm}^3\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"2x^2+4xy=24\\Rightarrow x^2+2xy=12\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y=\\frac{12-x^2}{2x}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"V=x^2y=x(\\frac{12-x^2}{2})=6x-0.5x^3\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm dV}{\\mathrm dx}=6-1.5x^2=0\\Rightarrow x=\\pm2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x&gt;0\\Rightarrow x=2\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm d^2V}{\\mathrm dx^2}=-3x=-6&lt;0\\Rightarrow\\text{maximum}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"V=6(2)-0.5(2)^3=8\\ \\mathrm{cm}^3\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"2x^2+4xy=24\\Rightarrow x^2+2xy=12\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"y=\\frac{12-x^2}{2x}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"V=x^2y=x(\\frac{12-x^2}{2})=6x-0.5x^3\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm dV}{\\mathrm dx}=6-1.5x^2=0\\Rightarrow x=\\pm2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x&gt;0\\Rightarrow x=2\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm d^2V}{\\mathrm dx^2}=-3x=-6&lt;0\\Rightarrow\\text{maximum}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"V=6(2)-0.5(2)^3=8\\ \\mathrm{cm}^3\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

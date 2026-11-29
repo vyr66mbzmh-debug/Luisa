@@ -1,0 +1,7 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}\begin{document}
+\begin{tikzpicture}[scale=.75,thick]
+\draw (-3.4,-.9) .. controls (-2.1,1.4) and (2.1,1.4) .. (3.4,-.9);
+\coordinate (L) at (-3.2,.8);\coordinate (R) at (3.2,.8);\draw[dashed] (L)--(R);\draw (-3.4,-.9)--(L)--(-2.15,-.2) (3.4,-.9)--(R)--(2.15,-.2);
+\fill[yellow] (L) circle (3pt) (R) circle (3pt);\draw (0,.6)--(0,1);\node[above] at (-1.6,.8) {$d_1$};\node[above] at (1.6,.8) {$d_2$};
+\end{tikzpicture}\end{document}

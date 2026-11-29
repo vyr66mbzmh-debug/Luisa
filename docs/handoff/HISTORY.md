@@ -2,6 +2,17 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v0.93 -->
+**Release 0.93 · GitHub #176.**
+
+The Cloudflare course home opens with Compass Point and displays one automatic mathematical construction at a time below the course links.
+
+Unit circle opens a sequence of ten unlabelled drawings. Each finishes and fades before the next begins. The footer has no playback controls and honours reduced motion.
+
+Shell Graphs displays larger coordinate grids. Each plotting-table entry reveals the substitution first and the answer on the next press.
+
+Ada retains v0.91. See issue #176 for production verification.
+
 <!-- LUISA-REPORT-HANDOFF v0.92 -->
 **Release 0.92 · GitHub #174.**
 

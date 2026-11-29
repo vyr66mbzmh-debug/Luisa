@@ -1093,6 +1093,76 @@ class PapersPrintTests(unittest.TestCase):
             self.assertIn(r['id'], ' '.join(texts[first_scheme:]))
         preview.close()
 
+    def test_im_exercise_collections_print_with_worked_solutions(self):
+        import fitz
+        catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())['questions']
+        by_path = {}
+        for meta in catalogue:
+            if meta['kind'] == 'exercise':
+                by_path.setdefault(meta['dataPath'], []).append(meta)
+        self.assertEqual(len(by_path), 79)
+        for path, metas in sorted(by_path.items()):
+            payload = {row['id']: row for row in json.loads((ROOT / path).read_text())}
+            rows = [dict(meta, **{k:v for k,v in payload[meta['id']].items() if k != 'id'},
+                         sourceKind='im', courseTitle='Mathematics A level', bookTitle='Pure Mathematics Year 1')
+                    for meta in metas]
+            with self.subTest(exercise=path):
+                preview, result = self.preview(rows, layout='condensed', includeAnswers=True)
+                try:
+                    self.assertTrue(result['ready'], result)
+                    self.assertTrue(preview.locator('.print-pages img').evaluate_all('ns=>ns.every(n=>n.complete&&n.naturalWidth>0)'))
+                    self.assertTrue(preview.locator('.print-page .page-content').evaluate_all('ns=>ns.every(n=>n.scrollHeight<=n.clientHeight+1)'))
+                    with fitz.open(stream=preview.pdf(prefer_css_page_size=True), filetype='pdf') as pdf:
+                        self.assertEqual(len(pdf), result['pageCount'])
+                finally:
+                    preview.close()
+
+    def test_im_practice_print_uses_full_worked_solution(self):
+        catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())['questions']
+        meta = next(q for q in catalogue if q['id'] == 'im/surds-indices/assessment/q4')
+        payload = next(q for q in json.loads((ROOT / meta['dataPath']).read_text()) if q['id'] == meta['id'])
+        row = dict(meta, **{k:v for k,v in payload.items() if k != 'id'}, sourceKind='im',
+                   courseTitle='Mathematics A level', bookTitle='Pure Mathematics Year 1')
+        preview, result = self.preview([row], layout='condensed', includeAnswers=True)
+        try:
+            self.assertTrue(result['ready'], result)
+            solution = preview.locator('.solutions-page .print-solution')
+            self.assertIn('surds-quadrilateral-solution.svg', solution.locator('img').first.get_attribute('src'))
+            self.assertIn('Perimeter', solution.inner_text())
+            self.assertTrue(solution.locator('img').evaluate_all('ns=>ns.every(n=>n.complete&&n.naturalWidth>0)'))
+        finally:
+            preview.close()
+
+    def test_im_assessments_print_with_mark_schemes(self):
+        import fitz
+        catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())['questions']
+        by_path = {}
+        for meta in catalogue:
+            if meta['kind'] == 'assessment':
+                by_path.setdefault(meta['dataPath'], []).append(meta)
+        self.assertEqual(len(by_path), 12)
+        for path, metas in sorted(by_path.items()):
+            payload = {row['id']: row for row in json.loads((ROOT / path).read_text())}
+            rows = [dict(meta, **{k:v for k,v in payload[meta['id']].items() if k != 'id'},
+                         sourceKind='im', courseTitle='Mathematics A level', bookTitle='Pure Mathematics Year 1')
+                    for meta in metas]
+            with self.subTest(assessment=path):
+                preview, result = self.exam_paper(rows, content='both', yearGroup='L6', title='Assessment', monthYear='November 2026')
+                try:
+                    self.assertTrue(result['ready'], result)
+                    self.assertEqual(len([h for h in preview.locator('.exam-scheme h2').all_inner_texts() if 'continued' not in h]), len(rows))
+                    self.assertTrue(preview.locator('.print-pages img').evaluate_all('ns=>ns.every(n=>n.complete&&n.naturalWidth>0)'))
+                    self.assertTrue(preview.locator('.exam-scheme-page .page-content').evaluate_all('ns=>ns.every(n=>n.scrollHeight<=n.clientHeight+1)'))
+                    self.assertTrue(preview.locator('.exam-page .page-content').evaluate_all('ns=>ns.every(n=>n.scrollHeight<=n.clientHeight+1)'))
+                    with fitz.open(stream=preview.pdf(prefer_css_page_size=True), filetype='pdf') as pdf:
+                        self.assertEqual(len(pdf), 1 + result['pageCount'] + result['schemePageCount'])
+                        text = ' '.join(page.get_text() for page in pdf)
+                        self.assertIn('Mark scheme', text)
+                        for row in rows:
+                            self.assertIn(row['id'], text)
+                finally:
+                    preview.close()
+
     def test_exam_mark_scheme_print_options_PAP_067(self):
         import fitz, re
         # Mixed Paper 1 and Paper 2 with overlapping question numbers, plus an exam-style practice question.

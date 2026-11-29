@@ -1,0 +1,22 @@
+[
+  {
+    "id": "im/trigonometry/equations-level-3/q1",
+    "question": "<p>The rise and fall of the tide at Port A is modelled by <span data-math=\"y=3(\\cos(\\frac{59x}2)^\\circ+1),\\quad0\\le x\\le50\"></span> where <span data-math=\"x\"></span> is the number of hours since midnight on Sunday night, and <span data-math=\"y\"></span> metres is the depth in the approach channel to the port.</p><p>(a) Sketch the graph of the tide.</p><p>(b) Find the times of high and low water on Tuesday, giving your answer to the nearest minute.</p><p>(c) It is planned to bring a vessel into Port A at some time on Tuesday, near midday. The vessel has a draught of 2 metres (i.e. it requires 2 metres of water to enter the port). Between what times on Tuesday must the vessel be brought into Port A?</p><p>(d) At a second port further along the coast, Port B, the times of high and low water occur 2 hours later than at Port A, and the depth of water in the approach channel to Port B varies from 1 to 5 metres. Adapt the formula given for Port A to give a similar formula to model the tides at Port B.</p><p>(e) At what times on Tuesday could the vessel be taken into Port B?</p><p>(f) Which of the ports is accessible for the longer period near Tuesday midday?</p>",
+    "steps": [
+      "<p>(a) The graph of Port A is green; Port B is red and the dashed line is depth 2 m.</p><img src=\"resources/im/trig23-1.svg\" alt=\"Depth of the tide at ports A and B\">",
+      "<p>(b) High water occurs at <span data-math=\"\\cos(\\frac{59x}2)^\\circ=1\\Rightarrow\\frac{59x}2=0^\\circ,360^\\circ,720^\\circ,1080^\\circ,1440^\\circ\"></span>: giving <span data-math=\"x=0,12.203,24.406,36.610,48.814\"></span>; Tuesday values <span data-math=\"x=24.406,36.610\"></span>, or 00:24 and 12:37. Low water occurs when <span data-math=\"\\cos(\\frac{59x}2)^\\circ=-1\\Rightarrow\\frac{59x}2=180^\\circ,540^\\circ,900^\\circ,1260^\\circ\"></span>, giving <span data-math=\"x=6.102,18.305,30.5085,42.712\"></span>; Tuesday values: <span data-math=\"x=30.5085,42.712\"></span>, or 06:31 and 18:43.</p>",
+      "<p>(c) <span data-math=\"y=2\\Rightarrow3(\\cos(59x/2)^\\circ+1)=2\\Rightarrow\\cos(59x/2)^\\circ=-\\frac13=\\cos109.47^\\circ\\Rightarrow\\frac{59x}2=970.53^\\circ,1189.47^\\circ\"></span> gives <span data-math=\"x=32.90,40.32\"></span>, or 08:54–16:19 Tuesday.</p>",
+      "<p>(d) <span data-math=\"y=2\\cos(\\frac{59}2(x-2))^\\circ+3\"></span>.</p>",
+      "<p>(e) <span data-math=\"2\\cos(\\frac{59}2(x-2))^\\circ+3=2\\Rightarrow\\cos(\\frac{59}2(x-2))^\\circ=-\\frac12=\\cos120^\\circ\\Rightarrow\\frac{59}2(x-2)=960^\\circ,1200^\\circ\"></span> gives <span data-math=\"x=34.54,42.68\"></span>, or 10:32–18:41 Tuesday.</p>",
+      "<p>(f) A is accessible approximately 7 h 25 min and B approximately 8 h 8 min. B is accessible for approximately 43 min longer (rounding the exact values).</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/equations-level-3/q2",
+    "question": "<p>(a) Show that <span data-math=\"x=\\frac12\"></span> satisfies the equation <span data-math=\"32x^3-48x^2+22x-3=0\"></span> and hence factorise the equation fully.</p><p>(b) Hence find all solutions of <span data-math=\"32\\cos^3x-48\\cos^2x+22\\cos x-3=0\"></span> for <span data-math=\"0^\\circ\\le x\\le360^\\circ\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"32(\\frac18)-48(\\frac14)+22(\\frac12)-3=4-12+11-3=0\"></span>. Factorising gives <span data-math=\"(2x-1)(16x^2-16x+3)=(2x-1)(4x-1)(4x-3)\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\cos x=\\frac12,\\frac14,\\frac34\"></span> gives <span data-math=\"x=41.4^\\circ,60^\\circ,75.5^\\circ,284.5^\\circ,300^\\circ,318.6^\\circ\"></span>.</p>"
+    ]
+  }
+]

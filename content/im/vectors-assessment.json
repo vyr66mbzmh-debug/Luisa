@@ -1,0 +1,177 @@
+[
+  {
+    "id": "im/vectors/assessment/q1",
+    "question": "<p>Given that <span data-math=\"\\mathbf p=\\begin{pmatrix}1\\\\4\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf q=\\begin{pmatrix}3\\\\-1\\end{pmatrix}\"></span></p><p>(a) Find <span data-math=\"2\\mathbf p+\\mathbf q\"></span>. [2]</p><p>(b) The vector <span data-math=\"\\mathbf p+k\\mathbf q\"></span> is parallel to the vector <span data-math=\"\\begin{pmatrix}1\\\\1\\end{pmatrix}\"></span>. Find <span data-math=\"k\"></span>. [3]</p><p>(c) Find <span data-math=\"a\"></span> and <span data-math=\"b\"></span> such that <span data-math=\"a\\mathbf p+b\\mathbf q=\\begin{pmatrix}1\\\\0\\end{pmatrix}\"></span>. [3]</p><p><span class=\"marks\">(8)</span></p>",
+    "steps": [
+      "<p><span data-math=\"2\\begin{pmatrix}1\\\\4\\end{pmatrix}+\\begin{pmatrix}3\\\\-1\\end{pmatrix}=\\begin{pmatrix}2\\\\8\\end{pmatrix}+\\begin{pmatrix}3\\\\-1\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2\\mathbf p+\\mathbf q=\\begin{pmatrix}5\\\\7\\end{pmatrix}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\begin{pmatrix}1\\\\4\\end{pmatrix}+k\\begin{pmatrix}3\\\\-1\\end{pmatrix}=\\begin{pmatrix}1+3k\\\\4-k\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1+3k=4-k\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"k=\\frac34\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"a\\begin{pmatrix}1\\\\4\\end{pmatrix}+b\\begin{pmatrix}3\\\\-1\\end{pmatrix}=\\begin{pmatrix}1\\\\0\\end{pmatrix}\\Rightarrow a+3b=1,\\quad4a-b=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"b=4a,\\quad a+12a=1\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=\\frac1{13},\\quad b=\\frac4{13}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"2\\begin{pmatrix}1\\\\4\\end{pmatrix}+\\begin{pmatrix}3\\\\-1\\end{pmatrix}=\\begin{pmatrix}2\\\\8\\end{pmatrix}+\\begin{pmatrix}3\\\\-1\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2\\mathbf p+\\mathbf q=\\begin{pmatrix}5\\\\7\\end{pmatrix}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\begin{pmatrix}1\\\\4\\end{pmatrix}+k\\begin{pmatrix}3\\\\-1\\end{pmatrix}=\\begin{pmatrix}1+3k\\\\4-k\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1+3k=4-k\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"k=\\frac34\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"a\\begin{pmatrix}1\\\\4\\end{pmatrix}+b\\begin{pmatrix}3\\\\-1\\end{pmatrix}=\\begin{pmatrix}1\\\\0\\end{pmatrix}\\Rightarrow a+3b=1,\\quad4a-b=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"b=4a,\\quad a+12a=1\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=\\frac1{13},\\quad b=\\frac4{13}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"2\\begin{pmatrix}1\\\\4\\end{pmatrix}+\\begin{pmatrix}3\\\\-1\\end{pmatrix}=\\begin{pmatrix}2\\\\8\\end{pmatrix}+\\begin{pmatrix}3\\\\-1\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2\\mathbf p+\\mathbf q=\\begin{pmatrix}5\\\\7\\end{pmatrix}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\begin{pmatrix}1\\\\4\\end{pmatrix}+k\\begin{pmatrix}3\\\\-1\\end{pmatrix}=\\begin{pmatrix}1+3k\\\\4-k\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1+3k=4-k\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"k=\\frac34\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"a\\begin{pmatrix}1\\\\4\\end{pmatrix}+b\\begin{pmatrix}3\\\\-1\\end{pmatrix}=\\begin{pmatrix}1\\\\0\\end{pmatrix}\\Rightarrow a+3b=1,\\quad4a-b=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"b=4a,\\quad a+12a=1\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=\\frac1{13},\\quad b=\\frac4{13}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/vectors/assessment/q2",
+    "question": "<p>The points A, B and C have coordinates <span data-math=\"(-4,0),\\ (2,-1)\"></span> and <span data-math=\"(3,2)\"></span> respectively.</p><p>(a) Write down the vectors <span data-math=\"\\overrightarrow{AB},\\ \\overrightarrow{AC}\"></span> and <span data-math=\"\\overrightarrow{BC}\"></span>. [3]</p><p>(b) Write down an equation linking vectors <span data-math=\"\\overrightarrow{AB},\\ \\overrightarrow{AC}\"></span> and <span data-math=\"\\overrightarrow{BC}\"></span>. [1]</p><p>(c) Find a unit vector in the direction of <span data-math=\"\\overrightarrow{BC}\"></span>. [2]</p><p>(d) A fourth point D is positioned so that ABCD is a trapezium with AD parallel to BC and <span data-math=\"|\\overrightarrow{AD}|=1\"></span>.</p><img src=\"resources/im/vectorta-trapezium.svg\" alt=\"Trapezium ABCD with AD length one\"><p>Find the coordinates of D. [3]</p><p><span class=\"marks\">(9)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}=\\begin{pmatrix}2\\\\-1\\end{pmatrix}-\\begin{pmatrix}-4\\\\0\\end{pmatrix}=\\begin{pmatrix}6\\\\-1\\end{pmatrix}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{AC}=\\overrightarrow{OC}-\\overrightarrow{OA}=\\begin{pmatrix}3\\\\2\\end{pmatrix}-\\begin{pmatrix}-4\\\\0\\end{pmatrix}=\\begin{pmatrix}7\\\\2\\end{pmatrix}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{BC}=\\overrightarrow{OC}-\\overrightarrow{OB}=\\begin{pmatrix}3\\\\2\\end{pmatrix}-\\begin{pmatrix}2\\\\-1\\end{pmatrix}=\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"|\\overrightarrow{BC}|=\\sqrt{1^2+3^2}=\\sqrt{10}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Unit vector}=\\frac1{\\sqrt{10}}\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{AD}=\\frac1{\\sqrt{10}}\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OD}=\\overrightarrow{OA}+\\overrightarrow{AD}=\\begin{pmatrix}-4\\\\0\\end{pmatrix}+\\frac1{\\sqrt{10}}\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"D=\\left(-4+\\frac1{\\sqrt{10}},\\frac3{\\sqrt{10}}\\right)\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}=\\begin{pmatrix}2\\\\-1\\end{pmatrix}-\\begin{pmatrix}-4\\\\0\\end{pmatrix}=\\begin{pmatrix}6\\\\-1\\end{pmatrix}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{AC}=\\overrightarrow{OC}-\\overrightarrow{OA}=\\begin{pmatrix}3\\\\2\\end{pmatrix}-\\begin{pmatrix}-4\\\\0\\end{pmatrix}=\\begin{pmatrix}7\\\\2\\end{pmatrix}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{BC}=\\overrightarrow{OC}-\\overrightarrow{OB}=\\begin{pmatrix}3\\\\2\\end{pmatrix}-\\begin{pmatrix}2\\\\-1\\end{pmatrix}=\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"|\\overrightarrow{BC}|=\\sqrt{1^2+3^2}=\\sqrt{10}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Unit vector}=\\frac1{\\sqrt{10}}\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{AD}=\\frac1{\\sqrt{10}}\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OD}=\\overrightarrow{OA}+\\overrightarrow{AD}=\\begin{pmatrix}-4\\\\0\\end{pmatrix}+\\frac1{\\sqrt{10}}\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"D=\\left(-4+\\frac1{\\sqrt{10}},\\frac3{\\sqrt{10}}\\right)\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\overrightarrow{AB}=\\overrightarrow{OB}-\\overrightarrow{OA}=\\begin{pmatrix}2\\\\-1\\end{pmatrix}-\\begin{pmatrix}-4\\\\0\\end{pmatrix}=\\begin{pmatrix}6\\\\-1\\end{pmatrix}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{AC}=\\overrightarrow{OC}-\\overrightarrow{OA}=\\begin{pmatrix}3\\\\2\\end{pmatrix}-\\begin{pmatrix}-4\\\\0\\end{pmatrix}=\\begin{pmatrix}7\\\\2\\end{pmatrix}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{BC}=\\overrightarrow{OC}-\\overrightarrow{OB}=\\begin{pmatrix}3\\\\2\\end{pmatrix}-\\begin{pmatrix}2\\\\-1\\end{pmatrix}=\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"|\\overrightarrow{BC}|=\\sqrt{1^2+3^2}=\\sqrt{10}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Unit vector}=\\frac1{\\sqrt{10}}\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{AD}=\\frac1{\\sqrt{10}}\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OD}=\\overrightarrow{OA}+\\overrightarrow{AD}=\\begin{pmatrix}-4\\\\0\\end{pmatrix}+\\frac1{\\sqrt{10}}\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"D=\\left(-4+\\frac1{\\sqrt{10}},\\frac3{\\sqrt{10}}\\right)\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/vectors/assessment/q3",
+    "question": "<p>OABC is a quadrilateral. Relative to point O, points A, B and C have position vectors <span data-math=\"\\mathbf a,\\mathbf b,\\mathbf c\"></span> respectively. The midpoints of AB, BC, CO and OA are the points P, Q, R and S respectively.</p><p>(a) Show P has position vector <span data-math=\"\\frac12(\\mathbf a+\\mathbf b)\"></span>. [2]</p><p>(b) Hence write down the position vectors of Q, R and S. [3]</p><p>(c) Show that <span data-math=\"\\overrightarrow{PQ}=\\overrightarrow{SR}\"></span>. [2]</p><p>(d) State, with a reason, what geometrical shape PQRS is. [2]</p><p><span class=\"marks\">(9)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac12\\overrightarrow{AB}=\\mathbf a+\\frac12(\\mathbf b-\\mathbf a)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OP}=\\frac12(\\mathbf a+\\mathbf b)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OQ}=\\frac12(\\mathbf b+\\mathbf c)\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OR}=\\frac12\\mathbf c\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OS}=\\frac12\\mathbf a\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{PQ}=\\frac12(\\mathbf b+\\mathbf c)-\\frac12(\\mathbf a+\\mathbf b)=\\frac12(\\mathbf c-\\mathbf a)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{SR}=\\frac12\\mathbf c-\\frac12\\mathbf a=\\overrightarrow{PQ}\"></span> <strong>[A1]</strong></p>",
+      "<p>PQRS is a parallelogram. <strong>[B1]</strong></p>",
+      "<p>One pair of opposite sides is parallel and equal in length. <strong>[B1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac12\\overrightarrow{AB}=\\mathbf a+\\frac12(\\mathbf b-\\mathbf a)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OP}=\\frac12(\\mathbf a+\\mathbf b)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OQ}=\\frac12(\\mathbf b+\\mathbf c)\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OR}=\\frac12\\mathbf c\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OS}=\\frac12\\mathbf a\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{PQ}=\\frac12(\\mathbf b+\\mathbf c)-\\frac12(\\mathbf a+\\mathbf b)=\\frac12(\\mathbf c-\\mathbf a)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{SR}=\\frac12\\mathbf c-\\frac12\\mathbf a=\\overrightarrow{PQ}\"></span> <strong>[A1]</strong></p>",
+      "<p>PQRS is a parallelogram. <strong>[B1]</strong></p>",
+      "<p>One pair of opposite sides is parallel and equal in length. <strong>[B1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\overrightarrow{OP}=\\overrightarrow{OA}+\\frac12\\overrightarrow{AB}=\\mathbf a+\\frac12(\\mathbf b-\\mathbf a)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OP}=\\frac12(\\mathbf a+\\mathbf b)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OQ}=\\frac12(\\mathbf b+\\mathbf c)\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OR}=\\frac12\\mathbf c\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OS}=\\frac12\\mathbf a\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{PQ}=\\frac12(\\mathbf b+\\mathbf c)-\\frac12(\\mathbf a+\\mathbf b)=\\frac12(\\mathbf c-\\mathbf a)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{SR}=\\frac12\\mathbf c-\\frac12\\mathbf a=\\overrightarrow{PQ}\"></span> <strong>[A1]</strong></p>",
+      "<p>PQRS is a parallelogram. <strong>[B1]</strong></p>",
+      "<p>One pair of opposite sides is parallel and equal in length. <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/vectors/assessment/q4",
+    "question": "<p>Relative to the point O, points A, B and C have position vectors <span data-math=\"\\begin{pmatrix}a\\\\1\\end{pmatrix},\\begin{pmatrix}-3\\\\6\\end{pmatrix}\"></span> and <span data-math=\"\\begin{pmatrix}7\\\\4\\end{pmatrix}\"></span> respectively. M is the midpoint of BC.</p><p>(a) You are given that <span data-math=\"|\\overrightarrow{OA}|+|\\overrightarrow{AM}|=|\\overrightarrow{OM}|\"></span>. Explain why O, A and M must form a straight line. [2]</p><p>(b) Hence find the value of <span data-math=\"a\"></span>. [5]</p><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p>If O, A and M formed a non-degenerate triangle, two sides would have a sum greater than the third. <strong>[M1]</strong></p>",
+      "<p>Equality implies A lies on the segment OM, so the three points form a straight line. <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OM}=\\overrightarrow{OB}+\\frac12\\overrightarrow{BC}=\\begin{pmatrix}-3\\\\6\\end{pmatrix}+\\frac12\\begin{pmatrix}10\\\\-2\\end{pmatrix}=\\begin{pmatrix}2\\\\5\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\begin{pmatrix}a\\\\1\\end{pmatrix}=k\\begin{pmatrix}2\\\\5\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1=5k\\Rightarrow k=\\frac15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=2k\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"a=\\frac25\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>If O, A and M formed a non-degenerate triangle, two sides would have a sum greater than the third. <strong>[M1]</strong></p>",
+      "<p>Equality implies A lies on the segment OM, so the three points form a straight line. <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OM}=\\overrightarrow{OB}+\\frac12\\overrightarrow{BC}=\\begin{pmatrix}-3\\\\6\\end{pmatrix}+\\frac12\\begin{pmatrix}10\\\\-2\\end{pmatrix}=\\begin{pmatrix}2\\\\5\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\begin{pmatrix}a\\\\1\\end{pmatrix}=k\\begin{pmatrix}2\\\\5\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1=5k\\Rightarrow k=\\frac15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=2k\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"a=\\frac25\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>If O, A and M formed a non-degenerate triangle, two sides would have a sum greater than the third. <strong>[M1]</strong></p>",
+      "<p>Equality implies A lies on the segment OM, so the three points form a straight line. <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{OM}=\\overrightarrow{OB}+\\frac12\\overrightarrow{BC}=\\begin{pmatrix}-3\\\\6\\end{pmatrix}+\\frac12\\begin{pmatrix}10\\\\-2\\end{pmatrix}=\\begin{pmatrix}2\\\\5\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\begin{pmatrix}a\\\\1\\end{pmatrix}=k\\begin{pmatrix}2\\\\5\\end{pmatrix}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1=5k\\Rightarrow k=\\frac15\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=2k\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"a=\\frac25\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/vectors/assessment/q5",
+    "question": "<p>The corners of triangle PQR lie on a circle. <span data-math=\"\\overrightarrow{PQ}=3\\mathbf i+4\\mathbf j\"></span> and <span data-math=\"\\overrightarrow{PR}=-8\\mathbf i+6\\mathbf j\"></span>.</p><p>(a) Find the lengths of PQ, QR and PR and explain how this shows that the triangle is right-angled. [4]</p><p>(b) Hence find the area of the circle. [3]</p><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p><span data-math=\"|PQ|^2=3^2+4^2=25,\\quad |PR|^2=(-8)^2+6^2=100\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{QR}=\\overrightarrow{PR}-\\overrightarrow{PQ}=-11\\mathbf i+2\\mathbf j,\\quad|QR|^2=125\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"PQ=5,\\quad PR=10,\\quad QR=\\sqrt{125}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"25+100=125\\Rightarrow\\text{right angle at P by Pythagoras}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\angle P=90^\\circ\\Rightarrow QR\\text{ is a diameter}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"r=\\frac12\\sqrt{125}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\pi r^2=\\frac{125\\pi}{4}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"|PQ|^2=3^2+4^2=25,\\quad |PR|^2=(-8)^2+6^2=100\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{QR}=\\overrightarrow{PR}-\\overrightarrow{PQ}=-11\\mathbf i+2\\mathbf j,\\quad|QR|^2=125\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"PQ=5,\\quad PR=10,\\quad QR=\\sqrt{125}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"25+100=125\\Rightarrow\\text{right angle at P by Pythagoras}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\angle P=90^\\circ\\Rightarrow QR\\text{ is a diameter}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"r=\\frac12\\sqrt{125}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\pi r^2=\\frac{125\\pi}{4}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"|PQ|^2=3^2+4^2=25,\\quad |PR|^2=(-8)^2+6^2=100\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\overrightarrow{QR}=\\overrightarrow{PR}-\\overrightarrow{PQ}=-11\\mathbf i+2\\mathbf j,\\quad|QR|^2=125\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"PQ=5,\\quad PR=10,\\quad QR=\\sqrt{125}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"25+100=125\\Rightarrow\\text{right angle at P by Pythagoras}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\angle P=90^\\circ\\Rightarrow QR\\text{ is a diameter}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"r=\\frac12\\sqrt{125}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{Area}=\\pi r^2=\\frac{125\\pi}{4}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

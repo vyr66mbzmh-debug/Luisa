@@ -1,0 +1,21 @@
+[
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-3/q1",
+    "question": "<p>A surveyor walks 40 metres from the base of a vertical radio mast PQ across horizontal ground to a point A. She then measures that the foot of the mast is on a bearing of 030°, and the angle of elevation of the top of the mast is 42°. She then walks due East to point B, where she measures the new angle of elevation as 31°.</p><p>(a) Draw a diagram to show the configuration.</p><p>(b) How far has she walked from A to B?</p><p>(c) What is the bearing of the foot of the mast from her at point B?</p>",
+    "steps": [
+      "<p>(a) A diagram of the configuration:</p><img src=\"resources/im/trig33-2.svg\" alt=\"Mast and surveyor positions\">",
+      "<p>(b) <span data-math=\"PQ=40\\tan42^\\circ,\\quad PB=PQ/\\tan31^\\circ=40\\tan42^\\circ/\\tan31^\\circ\"></span>.</p><img src=\"resources/im/trig33-3.svg\" alt=\"Plan view of positions A, B and P\">",
+      "<p><span data-math=\"\\sin\\alpha/40=\\sin60^\\circ/PB\\Rightarrow\\alpha=35.304^\\circ\"></span>; <span data-math=\"\\beta=180^\\circ-60^\\circ-\\alpha=84.696^\\circ\"></span>. <span data-math=\"AB^2=40^2+PB^2-2(40)PB\\cos\\beta\\Rightarrow AB=68.9\\text{ m}\"></span>.</p>",
+      "<p>(c) Bearing <span data-math=\"=270^\\circ+35.3^\\circ=305.3^\\circ\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-3/q2",
+    "question": "<p>A railway bridge is to be built at an angle across a canal as in the diagram. The railway runs in a straight line in a direction 040°, and the ends of the final support columns of the bridge are to be built at X and Y, each 10 metres along the railway from the banks of the canal. A surveyor walks 40 metres due South from point X to point Z, and the bearing of point Y is now 022°.</p><img src=\"resources/im/trig33-1.svg\" alt=\"Railway crossing canal between X and Y\"><p>(a) What is the length of the bridge from X to Y?</p><p>(b) The canal flows in the direction 155°, and where the bridge crosses it, the banks are straight, and parallel. What is the width of the canal?</p><p>(c) The highest point of the bridge structure is above H, exactly half-way between X and Y. What is the bearing of that point from the surveyor at Z?</p>",
+    "steps": [
+      "<img src=\"resources/im/trig33-4.svg\" alt=\"Surveyor at Z and bridge endpoints X and Y\"><p>(a) <span data-math=\"\\angle YXZ=140^\\circ,\\quad\\angle XYZ=18^\\circ\"></span>. By the sine rule <span data-math=\"XY/\\sin22^\\circ=40/\\sin18^\\circ\\Rightarrow XY=48.49\\text{ m}\"></span>.</p>",
+      "<img src=\"resources/im/trig33-5.svg\" alt=\"Canal and railway directions\"><p>(b) The distance between banks along the railway is <span data-math=\"48.49-20=28.49\"></span> m. The angle to the canal normal is <span data-math=\"50^\\circ-25^\\circ=25^\\circ\"></span>, so width <span data-math=\"=28.49\\cos25^\\circ=25.8\\text{ m}\"></span>.</p>",
+      "<img src=\"resources/im/trig33-6.svg\" alt=\"Midpoint H of bridge viewed from Z\"><p>(c) <span data-math=\"XH=24.25,\\ HR=XH\\sin40^\\circ=15.59,\\ RX=XH\\cos40^\\circ=18.58\"></span>. <span data-math=\"\\tan\\alpha=15.59/(40+18.58)\\Rightarrow\\alpha=14.9^\\circ\"></span>. The bearing is 015°.</p>"
+    ]
+  }
+]

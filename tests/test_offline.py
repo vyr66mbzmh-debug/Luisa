@@ -31,6 +31,21 @@ class OfflineInventory(unittest.TestCase):
             self.assertIn('Teaching slides',result['packs'][0]['unavailable'])
             self.assertIn('offline-catalogue.json',entries)
 
+    def test_im_catalogue_and_figures_are_available_offline(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d); entries = self.fixture(root)
+            additions = {
+                'im-catalogue.json': json.dumps({'questions': [{'id':'im/test/q1', 'dataPath':'content/im/test.json', 'chapterKeys':['test/test/1']}]}),
+                'content/im/test.json': json.dumps([{'id':'im/test/q1', 'question':'<img src="resources/im/example.svg">', 'steps':['Answer']}]),
+                'resources/im/example.svg':'<svg xmlns="http://www.w3.org/2000/svg"/>',
+            }
+            for name, data in additions.items():
+                p = root/name; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(data)
+                entries[name] = {'sha256':hashlib.sha256(data.encode()).hexdigest(), 'bytes':len(data.encode())}
+            result = offline.generate(root, entries, '0.94')
+            self.assertIn('im-catalogue.json', result['shared'])
+            self.assertTrue({'content/im/test.json', 'resources/im/example.svg'} <= set(result['packs'][0]['files']))
+
     def test_missing_nested_dependency_fails_PWA_001(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);entries=self.fixture(root,missing=True)

@@ -1,0 +1,8 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}\begin{document}
+\begin{tikzpicture}[x=.45cm,y=.30cm]
+\begin{scope}\clip (-1,-1) rectangle (5.5,9.25);
+\draw[->,gray] (-1,0)--(5.5,0);\draw[->,gray] (0,-1)--(0,9.25);
+\draw[red!75,thick,domain=-1:5.5,samples=90] plot (\x,{-(\x)^2+5*\x});
+\end{scope}\fill[blue] (2.5,6.25) circle (2pt);\node[below right,blue] at (2.5,6.25) {$(5/2,25/4)$};
+\end{tikzpicture}\end{document}

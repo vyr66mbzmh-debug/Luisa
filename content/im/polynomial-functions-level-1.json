@@ -1,0 +1,52 @@
+[
+  {
+    "id": "im/polynomials/functions-level-1/q1",
+    "question": "<p>Given that <span data-math=\"f(x)=x^3+2x^2-5x+4\"></span> and <span data-math=\"g(x)=x^3-3x^2+1\"></span>, find\n  \n    <br>(a) <span data-math=\"f(x)+g(x)\"></span>\n    <br>(b) <span data-math=\"f(x)-g(x)\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\begin{aligned}\nf(x)+g(x) &amp;= \\left(x^3+2x^2-5x+4\\right)+\\left(x^3-3x^2+1\\right)\\\\\n&amp;= x^3+2x^2-5x+4+x^3-3x^2+1\\\\\n&amp;= x^3+x^3+2x^2-3x^2-5x+4+1\\\\\n&amp;= 2x^3-x^2-5x+5\n\\end{aligned}\"></span></p>",
+      "<p>(b) <span data-math=\"\\begin{aligned}\nf(x)-g(x) &amp;= \\left(x^3+2x^2-5x+4\\right)-\\left(x^3-3x^2+1\\right)\\\\\n&amp;= x^3+2x^2-5x+4-x^3+3x^2-1\\\\\n&amp;= x^3-x^3+2x^2+3x^2-5x+4-1\\\\\n&amp;= 5x^2-5x+3\n\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/polynomials/functions-level-1/q2",
+    "question": "<p>Given that <span data-math=\"p(x)=2x^3-5x^2+3x-2\"></span> and <span data-math=\"q(x)=x^3-2x^2+1\"></span>, find\n  \n    <br>(a) <span data-math=\"q(x)-p(x)\"></span>\n    <br>(b) <span data-math=\"2p(x)+3q(x)\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\begin{aligned}\nq(x)-p(x) &amp;= \\left(x^3-2x^2+1\\right)-\\left(2x^3-5x^2+3x-2\\right)\\\\\n&amp;= x^3-2x^2+1-2x^3+5x^2-3x+2\\\\\n&amp;= x^3-2x^3-2x^2+5x^2-3x+1+2\\\\\n&amp;= -x^3+3x^2-3x+3\n\\end{aligned}\"></span></p>",
+      "<p>(b) <span data-math=\"\\begin{aligned}\n2p(x)+3q(x) &amp;= 2\\left(2x^3-5x^2+3x-2\\right)+3\\left(x^3-2x^2+1\\right)\\\\\n&amp;= 4x^3-10x^2+6x-4+3x^3-6x^2+3\\\\\n&amp;= 4x^3+3x^3-10x^2-6x^2+6x-4+3\\\\\n&amp;= 7x^3-16x^2+6x-1\n\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/polynomials/functions-level-1/q3",
+    "question": "<p>Given that <span data-math=\"f(x)=x^3+5x^2-3\"></span> and <span data-math=\"g(x)=3x^4-2x^3+x\"></span>, find\n  \n    <br>(a) <span data-math=\"g(x)-3f(x)\"></span>\n    <br>(b) <span data-math=\"(2x+1)f(x)\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\begin{aligned}\ng(x)-3f(x) &amp;= 3x^4-2x^3+x-3\\left(x^3+5x^2-3\\right)\\\\\n&amp;= 3x^4-2x^3+x-3x^3-15x^2+9\\\\\n&amp;= 3x^4-2x^3-3x^3-15x^2+x+9\\\\\n&amp;= 3x^4-5x^3-15x^2+x+9\n\\end{aligned}\"></span></p>",
+      "<p>(b) <span data-math=\"\\begin{aligned}\n(2x+1)f(x) &amp;= \\left(2x+1\\right)\\left(x^3+5x^2-3\\right)\\\\\n&amp;= 2x\\left(x^3+5x^2-3\\right)+\\left(x^3+5x^2-3\\right)\\\\\n&amp;= 2x^4+10x^3-6x+x^3+5x^2-3\\\\\n&amp;= 2x^4+10x^3+x^3+5x^2-6x-3\\\\\n&amp;= 2x^4+11x^3+5x^2-6x-3\n\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/polynomials/functions-level-1/q4",
+    "question": "<p>Expand the brackets and simplify the following as far as possible:\n  \n    <br>(a) <span data-math=\"(x-2)(2x^2-3x+1)\"></span>\n    <br>(b) <span data-math=\"(3x-2)(x^3-2x+4)\"></span>\n    <br>(c) <span data-math=\"(2x+1)(x^3+2x^2-3x-5)\"></span>\n    <br>(d) <span data-math=\"(x+3)(2x-1)(x-4)\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\begin{aligned}\n(x-2)(2x^2-3x+1) &amp;= x(2x^2-3x+1)-2(2x^2-3x+1)\\\\\n&amp;= 2x^3-3x^2+x-4x^2+6x-2\\\\\n&amp;= 2x^3-7x^2+7x-2\n\\end{aligned}\"></span></p>",
+      "<p>(b) <span data-math=\"\\begin{aligned}\n(3x-2)(x^3-2x+4) &amp;= 3x(x^3-2x+4)-2(x^3-2x+4)\\\\\n&amp;= 3x^4-6x^2+12x-2x^3+4x-8\\\\\n&amp;= 3x^4-2x^3-6x^2+16x-8\n\\end{aligned}\"></span></p>",
+      "<p>(c) <span data-math=\"\\begin{aligned}\n&amp;(2x+1)(x^3+2x^2-3x-5)\\\\\n&amp;\\quad= 2x(x^3+2x^2-3x-5)+(x^3+2x^2-3x-5)\\\\\n&amp;\\quad= 2x^4+4x^3-6x^2-10x+x^3+2x^2-3x-5\\\\\n&amp;\\quad= 2x^4+5x^3-4x^2-13x-5\n\\end{aligned}\"></span></p>",
+      "<p>(d) <span data-math=\"\\begin{aligned}\n(x+3)(2x-1)(x-4) &amp;= (x+3)(2x^2-8x-x+4)\\\\\n&amp;= (x+3)(2x^2-9x+4)\\\\\n&amp;= x(2x^2-9x+4)+3(2x^2-9x+4)\\\\\n&amp;= 2x^3-9x^2+4x+6x^2-27x+12\\\\\n&amp;= 2x^3-3x^2-23x+12\n\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/polynomials/functions-level-1/q5",
+    "question": "<p>Given <span data-math=\"p(x)=2x^2+x-1\"></span> and <span data-math=\"q(x)=2x-1\"></span> find\n  \n    <br>(a) <span data-math=\"p(x)+q(x)\"></span>\n    <br>(b) <span data-math=\"p(x)q(x)\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\begin{aligned}\np(x)+q(x) &amp;= (2x^2+x-1)+(2x-1)\\\\\n&amp;= 2x^2+3x-2\n\\end{aligned}\"></span></p>",
+      "<p>(b) <span data-math=\"\\begin{aligned}\np(x)q(x) &amp;= (2x^2+x-1)(2x-1)\\\\\n&amp;= 2x(2x^2+x-1)-1(2x^2+x-1) &amp;&amp; \\text{\\small\\textit{(added working)}}\\\\\n&amp;= 4x^3+2x^2-2x-2x^2-x+1 &amp;&amp; \\text{\\small\\textit{(added working)}}\\\\\n&amp;= 4x^3-3x+1\n\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/polynomials/functions-level-1/q6",
+    "question": "<p>Without using graphing software or a graphical calculator, sketch the following curves:\n  \n    <br>(a) <span data-math=\"y=(x+1)(x-3)(x+4)\"></span>\n    <br>(b) <span data-math=\"y=(x+2)^2(2x-1)\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=(x+1)(x-3)(x+4)\"></span>\n\n\nThis is a cubic curve which cuts the <span data-math=\"x\"></span>-axis at <span data-math=\"(-1,0)\"></span>, <span data-math=\"(3,0)\"></span> and <span data-math=\"(-4,0)\"></span>.<br>\nWhen <span data-math=\"x=0\"></span>,  <span data-math=\"y=1\\times-3\\times4=-12\"></span><br>\nWhen <span data-math=\"x\"></span> is large and positive, <span data-math=\"y\"></span> is positive<br>\nWhen <span data-math=\"x\"></span> is large and negative, <span data-math=\"y\"></span> is negative\n\n\n\n<img src=\"resources/im/polynomial-level1-graph-1.svg\" alt=\"Sketch of cubic graph\"></p>",
+      "<p>(b) <span data-math=\"y=(x+2)^2(2x-1)\"></span>\n\n\nThis is a cubic curve which touches the <span data-math=\"x\"></span>-axis at <span data-math=\"(-2,0)\"></span> and cuts the <span data-math=\"x\"></span>-axis at <span data-math=\"\\left(\\tfrac12,0\\right)\"></span><br>\nWhen <span data-math=\"x=0\"></span>,  <span data-math=\"y=2^2\\times-1=-4\"></span><br>\nWhen <span data-math=\"x\"></span> is large and positive, <span data-math=\"y\"></span> is positive<br>\nWhen <span data-math=\"x\"></span> is large and negative, <span data-math=\"y\"></span> is negative\n\n\n\n<img src=\"resources/im/polynomial-level1-graph-2.svg\" alt=\"Sketch of cubic graph\"></p>"
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "im/quadratics/formula-level-2/q1",
+    "question": "<p>Without using a calculator, solve the following quadratic equations, where possible. Give answers in exact form.</p><ol type=\"a\"><li><span data-math=\"x^2+2x-2=0\"></span></li><li><span data-math=\"x^2-3x+5=0\"></span></li><li><span data-math=\"2x^2+x-4=0\"></span></li><li><span data-math=\"2x^2-5x-12=0\"></span></li><li><span data-math=\"x^2-5x-3=0\"></span></li><li><span data-math=\"3x^2+x+1=0\"></span></li><li><span data-math=\"4x^2+12x+9=0\"></span></li><li><span data-math=\"4x^2+10x+5=0\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"a=1,\\ b=2,\\ c=-2\"></span></p><p>(a) <span data-math=\"\\Delta=2^2-4(1)(-2)=12,\\quad x=\\frac{-2\\pm\\sqrt{12}}2=\\frac{-2\\pm2\\sqrt3}2=-1\\pm\\sqrt3\"></span></p>",
+      "<p><span data-math=\"a=1,\\ b=-3,\\ c=5\"></span></p><p>(b) <span data-math=\"\\Delta=(-3)^2-4(1)(5)=9-20=-11&lt;0\\quad\\text{so no real roots}\"></span></p>",
+      "<p><span data-math=\"a=2,\\ b=1,\\ c=-4\"></span></p><p>(c) <span data-math=\"\\Delta=1^2-4(2)(-4)=33,\\quad x=\\frac{-1\\pm\\sqrt{33}}4\"></span></p>",
+      "<p><span data-math=\"a=2,\\ b=-5,\\ c=-12\"></span></p><p>(d) <span data-math=\"\\Delta=(-5)^2-4(2)(-12)=121,\\quad(2x+3)(x-4)=0\\implies x=-\\frac32\\text{ or }4\"></span></p>",
+      "<p>Since the discriminant is a perfect square, then it is possible to factorise.</p>",
+      "<p><span data-math=\"a=1,\\ b=-5,\\ c=-3\"></span></p><p>(e) <span data-math=\"\\Delta=(-5)^2-4(1)(-3)=37,\\quad x=\\frac{5\\pm\\sqrt{37}}2\"></span></p>",
+      "<p><span data-math=\"a=3,\\ b=1,\\ c=1\"></span></p><p>(f) <span data-math=\"\\Delta=1^2-4(3)(1)=-11&lt;0\\quad\\text{so no real roots}\"></span></p>",
+      "<p><span data-math=\"a=4,\\ b=12,\\ c=9\"></span></p><p>(g) <span data-math=\"\\Delta=12^2-4(4)(9)=0,\\quad(2x+3)^2=0\\implies x=-\\frac32\"></span></p>",
+      "<p><span data-math=\"a=4,\\ b=10,\\ c=5\"></span></p><p>(h) <span data-math=\"\\Delta=10^2-4(4)(5)=20,\\quad x=\\frac{-10\\pm\\sqrt{20}}8=\\frac{-10\\pm2\\sqrt5}8=\\frac{-5\\pm\\sqrt5}4\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/formula-level-2/q2",
+    "question": "<p>Solve the following equations, giving your answers in exact form.</p><ol type=\"a\"><li><span data-math=\"x=\\frac3x-1\"></span></li><li><span data-math=\"6\\sqrt x-7=x\"></span></li><li><span data-math=\"x^4-2x^2-3=0\"></span></li><li><span data-math=\"t(t^5-13t^2)=27+13t^3\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2=3-x\\implies x^2+x-3=0\\implies x=\\frac{-1\\pm\\sqrt{1^2-4(1)(-3)}}{2(1)}=\\frac{-1\\pm\\sqrt{13}}2\"></span></p>",
+      "<p>(b) <span data-math=\"\\sqrt x=y\\implies6y-7=y^2\\implies y^2-6y+7=0\\implies y=\\frac{6\\pm\\sqrt{36-28}}2=\\frac{6\\pm\\sqrt8}2=\\frac{6\\pm2\\sqrt2}2=3\\pm\\sqrt2\\implies x=y^2=(3\\pm\\sqrt2)^2=9\\pm6\\sqrt2+2=11\\pm6\\sqrt2\"></span></p>",
+      "<p>(c) <span data-math=\"x^2=y\\implies y^2-2y-3=0\\implies(y-3)(y+1)=0\\implies y=3\\text{ or }-1;\\quad x^2=3\\implies x=\\pm\\sqrt3\"></span></p>",
+      "<p>There are no real values of <span data-math=\"x\"></span> for <span data-math=\"y=-1\"></span>.</p>",
+      "<p>(d) <span data-math=\"t^6-13t^3-27-13t^3=0\\implies t^6-26t^3-27=0;\\quad p=t^3\\implies p^2-26p-27=0\\implies(p-27)(p+1)=0\\implies p=27\\text{ or }-1\\implies t=\\sqrt[3]{27}=3\\text{ or }t=\\sqrt[3]{-1}=-1\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/formula-level-2/q3",
+    "question": "<p>A cylinder has height 20 cm and surface area 300 cm². Find the radius of the cylinder, to 3 significant figures.</p>",
+    "steps": [
+      "<p><span data-math=\"\\text{Surface area}=2\\pi r^2+2\\pi rh=2\\pi r^2+40\\pi r\"></span></p>",
+      "<p><span data-math=\"2\\pi r^2+40\\pi r=300\\implies\\pi r^2+20\\pi r-150=0\"></span></p>",
+      "<p><span data-math=\"r=\\frac{-20\\pi\\pm\\sqrt{(20\\pi)^2-4\\pi(-150)}}{2\\pi}=2.16\\text{ or }-22.2\"></span></p>",
+      "<p>Since the radius must be positive, <span data-math=\"r=2.16\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/formula-level-2/q4",
+    "question": "<p>The equation <span data-math=\"x^2+(3k+1)x+4k+13=0\"></span> has a repeated root. Find the possible values of <span data-math=\"k\"></span>.</p>",
+    "steps": [
+      "<p>If there is a repeated root, the discriminant is zero.</p>",
+      "<p><span data-math=\"a=1,\\quad b=3k+1,\\quad c=4k+13\"></span></p>",
+      "<p><span data-math=\"(3k+1)^2-4(4k+13)=0\\implies9k^2+6k+1-16k-52=0\"></span></p>",
+      "<p><span data-math=\"9k^2-10k-51=0\\implies(k-3)(9k+17)=0\\implies k=3\\text{ or }k=-\\frac{17}9\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/formula-level-2/q5",
+    "question": "<p>What is the greatest possible value of <span data-math=\"k\"></span> if the equation <span data-math=\"2x^2-5x+k=0\"></span> has at least one real root?</p>",
+    "steps": [
+      "<p>If there is at least one real root, the discriminant is greater than or equal to zero.</p>",
+      "<p><span data-math=\"a=2,\\quad b=-5,\\quad c=k\"></span></p>",
+      "<p><span data-math=\"(-5)^2-4(2)k\\ge0\\implies25-8k\\ge0\\implies k\\le\\frac{25}8\"></span></p>",
+      "<p>The greatest possible value of <span data-math=\"k\"></span> is <span data-math=\"\\frac{25}8\"></span>.</p>"
+    ]
+  }
+]

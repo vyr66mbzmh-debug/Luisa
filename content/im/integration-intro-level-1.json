@@ -1,0 +1,47 @@
+[
+  {
+    "id": "im/integration/intro-level-1/q1",
+    "question": "<p>Find the following indefinite integrals.</p><ol type=\"a\"><li><span data-math=\"\\int(2x+3)\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\int(x^2-4x-1)\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\int(x^5+1)\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\int(x^3+2x-7)\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\int(3x-1)^2\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\int x(3x-4)\\,\\mathrm{d}x\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\int(2x+3)\\,\\mathrm dx=x^2+3x+c\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\int(x^2-4x-1)\\,\\mathrm dx=\\frac13x^3-2x^2-x+c\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\int(x^5+1)\\,\\mathrm dx=\\frac16x^6+x+c\"></span>.</p>",
+      "<p>(d) <span data-math=\"\\int(x^3+2x-7)\\,\\mathrm dx=\\frac14x^4+x^2-7x+c\"></span>.</p>",
+      "<p>(e) <span data-math=\"\\int(3x-1)^2\\,\\mathrm dx=\\int(9x^2-6x+1)\\,\\mathrm dx=3x^3-3x^2+x+c\"></span>.</p>",
+      "<p>(f) <span data-math=\"\\int x(3x-4)\\,\\mathrm dx=\\int(3x^2-4x)\\,\\mathrm dx=x^3-2x^2+c\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/intro-level-1/q2",
+    "question": "<p>A curve has gradient function <span data-math=\"\\frac{\\mathrm{d}y}{\\mathrm{d}x}=3x^2-4\"></span>.</p><ol type=\"a\"><li>Find an expression for <span data-math=\"y\"></span> in terms of <span data-math=\"x\"></span>.</li><li>Given that the curve passes through the point <span data-math=\"(2,-1)\"></span>, find the equation of the curve.</li><li>Show that this curve also passes through the point <span data-math=\"(1,-4)\"></span>.</li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=3x^2-4,\\quad y=3\\times\\frac13x^3-4x+c=x^3-4x+c\"></span>.</p>",
+      "<p>(b) When <span data-math=\"x=2,y=-1\"></span>, <span data-math=\"-1=2^3-4(2)+c=8-8+c\\Rightarrow c=-1\"></span>. The equation is <span data-math=\"y=x^3-4x-1\"></span>.</p>",
+      "<p>(c) When <span data-math=\"x=1\"></span>, <span data-math=\"y=1^3-4(1)-1=1-4-1=-4\"></span>, so the curve passes through <span data-math=\"(1,-4)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/intro-level-1/q3",
+    "question": "<p>The gradient function of a curve is given by <span data-math=\"\\frac{\\mathrm{d}y}{\\mathrm{d}x}=4x-x^2\"></span>. Find the equation of the curve given that it passes through the point <span data-math=\"(3,2)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=4x-x^2,\\quad y=4\\times\\frac12x^2-\\frac13x^3+c=2x^2-\\frac13x^3+c\"></span>.</p>",
+      "<p>When <span data-math=\"x=3,y=2\"></span>, <span data-math=\"2=2(3^2)-\\frac13(3^3)+c=18-9+c\\Rightarrow c=2-18+9=-7\"></span>. Hence <span data-math=\"y=2x^2-\\frac13x^3-7\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/intro-level-1/q4",
+    "question": "<p>A stone is thrown vertically upwards such that <span data-math=\"\\frac{\\mathrm{d}h}{\\mathrm{d}t}=25-10t\"></span>, where <span data-math=\"t\"></span> is the time in seconds and <span data-math=\"h\"></span> is the height of the stone in metres.</p><p>Given that when <span data-math=\"t=0\"></span>, <span data-math=\"h=30\"></span>, find the value of <span data-math=\"t\"></span> for which <span data-math=\"h=0\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\frac{\\mathrm dh}{\\mathrm dt}=25-10t\\Rightarrow h=25t-5t^2+c\"></span>. At <span data-math=\"t=0,h=30\"></span>, <span data-math=\"c=30\"></span>, so <span data-math=\"h=25t-5t^2+30\"></span>.</p>",
+      "<p>When <span data-math=\"h=0\"></span>, <span data-math=\"25t-5t^2+30=0\\Rightarrow5t-t^2+6=0\\Rightarrow t^2-5t-6=0\\Rightarrow(t-6)(t+1)=0\"></span>. Thus <span data-math=\"t=6\"></span> or <span data-math=\"t=-1\"></span>; time must be positive, so <span data-math=\"t=6\"></span> seconds.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/intro-level-1/q5",
+    "question": "<p>Find <span data-math=\"y\"></span> in terms of <span data-math=\"x\"></span> given that <span data-math=\"\\frac{\\mathrm{d}y}{\\mathrm{d}x}=(x+1)^2\"></span> and that <span data-math=\"y=0\"></span> when <span data-math=\"x=2\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=(x+1)^2=x^2+2x+1\\Rightarrow y=\\frac13x^3+x^2+x+c\"></span>.</p>",
+      "<p>When <span data-math=\"x=2,y=0\"></span>, <span data-math=\"0=\\frac13(2^3)+2^2+2+c=\\frac83+4+2+c\\Rightarrow c=-\\frac{26}3\"></span>. Hence <span data-math=\"y=\\frac13x^3+x^2+x-\\frac{26}3\"></span>.</p>"
+    ]
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "im/circles/level-2/q1",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>(a) Show that the line <span data-math=\"y=4-x\"></span> is a tangent to the circle <span data-math=\"x^2+y^2=8\"></span>.</p><p>(b) Show that the line <span data-math=\"4y=3x-25\"></span> is a tangent to the circle <span data-math=\"x^2+y^2=25\"></span>.</p>",
+    "steps": [
+      "<p>(a) Substitute <span data-math=\"y=4-x\"></span> into <span data-math=\"x^2+y^2=8\"></span>: <span data-math=\"x^2+(4-x)^2=8\\Rightarrow x^2+16-8x+x^2=8\\Rightarrow2x^2-8x+8=0\\Rightarrow x^2-4x+4=0\\Rightarrow(x-2)^2=0\"></span>. The line meets the circle at one point, so it is a tangent. Alternatively <span data-math=\"\\Delta=(-4)^2-4(1)(4)=0\"></span> shows a repeated root.</p>",
+      "<p>(b) <span data-math=\"4y=3x-25\\Rightarrow y=\\frac{3x-25}4\"></span>. Substitute: <span data-math=\"x^2+(\\frac{3x-25}4)^2=25\\Rightarrow x^2+\\frac{(3x-25)^2}{16}=25\\Rightarrow16x^2+9x^2-150x+625=400\\Rightarrow25x^2-150x+225=0\\Rightarrow x^2-6x+9=0\\Rightarrow(x-3)^2=0\"></span>. There is one intersection, so the line is tangent.</p>"
+    ]
+  },
+  {
+    "id": "im/circles/level-2/q2",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>A circle passes through the points Q(0, 3) and R(0, 9) and touches the <span data-math=\"x\"></span>-axis. Work out two possible equations for the circle.</p>",
+    "steps": [
+      "<img src=\"resources/im/circles2-diagram.svg\" alt=\"Circle through Q and R touching x-axis\"><p>The midpoint M of QR is <span data-math=\"(0,6)\"></span>. The line through the centre perpendicular to QR is horizontal, so the centre has <span data-math=\"b=6\"></span>. Since the circle touches the <span data-math=\"x\"></span>-axis, its radius is 6.</p>",
+      "<p><span data-math=\"(x-a)^2+(y-6)^2=36\"></span>. Passing through <span data-math=\"(0,3)\"></span> gives <span data-math=\"(0-a)^2+(3-6)^2=6^2\\Rightarrow a^2+9=36\\Rightarrow a^2=27\\Rightarrow a=\\pm\\sqrt{27}=\\pm3\\sqrt3\"></span>. The equations are <span data-math=\"(x-3\\sqrt3)^2+(y-6)^2=36\"></span> or <span data-math=\"(x+3\\sqrt3)^2+(y-6)^2=36\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/circles/level-2/q3",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>The line <span data-math=\"2y+x=10\"></span> meets the circle <span data-math=\"x^2+y^2=65\"></span> at P and Q. Calculate the length of PQ.</p>",
+    "steps": [
+      "<p><span data-math=\"2y+x=10\\Rightarrow x=10-2y\"></span>. Substitute into <span data-math=\"x^2+y^2=65\"></span>: <span data-math=\"(10-2y)^2+y^2=65\\Rightarrow100-40y+4y^2+y^2=65\\Rightarrow5y^2-40y+35=0\\Rightarrow y^2-8y+7=0\\Rightarrow(y-1)(y-7)=0\"></span>.</p>",
+      "<p>When <span data-math=\"y=1\"></span>, <span data-math=\"x=10-2(1)=8\"></span>; when <span data-math=\"y=7\"></span>, <span data-math=\"x=10-2(7)=-4\"></span>. So P and Q are <span data-math=\"(8,1)\"></span> and <span data-math=\"(-4,7)\"></span>, and <span data-math=\"PQ=\\sqrt{(8-(-4))^2+(1-7)^2}=\\sqrt{144+36}=\\sqrt{180}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/circles/level-2/q4",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>The line <span data-math=\"y=x+1\"></span> does not intersect the circle <span data-math=\"(x-1)^2+(y+2)^2=k\"></span>. Find the possible values for <span data-math=\"k\"></span>.</p>",
+    "steps": [
+      "<p>Substitute <span data-math=\"y=x+1\"></span> into <span data-math=\"(x-1)^2+(y+2)^2=k\"></span>: <span data-math=\"(x-1)^2+(x+1+2)^2=k\\Rightarrow(x-1)^2+(x+3)^2=k\\Rightarrow x^2-2x+1+x^2+6x+9=k\\Rightarrow2x^2+4x+10-k=0\"></span>.</p>",
+      "<p>For no intersections, <span data-math=\"\\Delta=4^2-4(2)(10-k)&lt;0\\Rightarrow16-8(10-k)&lt;0\\Rightarrow2-(10-k)&lt;0\\Rightarrow2-10+k&lt;0\\Rightarrow k&lt;8\"></span>. Since <span data-math=\"k&gt;0\"></span> for a circle, <span data-math=\"0&lt;k&lt;8\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/circles/level-2/q5",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>The points P (−2, 6), Q (6, 0) and R (5, 7) all lie on a circle.</p><p>(a) Show that PR is perpendicular to QR.</p><p>(b) Explain why the result from (a) shows that PQ is a diameter of the circle.</p><p>(c) Hence calculate the equation of the circle.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"m_{PR}=\\frac{7-6}{5-(-2)}=\\frac17,\\quad m_{QR}=\\frac{7-0}{5-6}=-7\"></span>. Their product is −1, so PR and QR are perpendicular.</p>",
+      "<p>(b) The angle in a semicircle is <span data-math=\"90^\\circ\"></span>, so PQ must be a diameter.</p>",
+      "<p>(c) The centre is the midpoint <span data-math=\"C=(\\frac{-2+6}2,\\frac{6+0}2)=(2,3)\"></span>. Radius <span data-math=\"CQ=\\sqrt{(6-2)^2+(0-3)^2}=\\sqrt{16+9}=\\sqrt{25}=5\"></span>. The circle is <span data-math=\"(x-2)^2+(y-3)^2=25\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/circles/level-2/q6",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>(a) Write down the equation of the circle centre (0, 0) and radius <span data-math=\"\\sqrt{17}\"></span>.</p><p>(b) Show that the point P(−4, −1) lies on the circle.</p><p>(c) Find the equation of the tangent at P.</p><p>The line <span data-math=\"x+y=3\"></span> meets the circle at two points, Q and R.</p><p>(d) Find the coordinates of Q and R.</p><p>(e) Find the coordinates of the point, S, where the tangent at P intersects the line <span data-math=\"x+y=3\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2+y^2=17\"></span>.</p>",
+      "<p>(b) At <span data-math=\"(-4,-1)\"></span>, <span data-math=\"x^2+y^2=(-4)^2+(-1)^2=16+1=17\"></span>.</p>",
+      "<p>(c) <span data-math=\"m_{OP}=\\frac{-1-0}{-4-0}=\\frac14\"></span> so the perpendicular tangent has gradient −4. <span data-math=\"y+1=-4(x+4)\\Rightarrow y+1=-4x-16\\Rightarrow y+4x+17=0\"></span>.</p>",
+      "<p>(d) <span data-math=\"y=3-x\"></span>. <span data-math=\"x^2+(3-x)^2=17\\Rightarrow x^2+9-6x+x^2=17\\Rightarrow2x^2-6x-8=0\\Rightarrow x^2-3x-4=0\\Rightarrow(x-4)(x+1)=0\\Rightarrow x=4\\text{ or }x=-1\"></span>. The intersections are <span data-math=\"(4,-1)\"></span> and <span data-math=\"(-1,4)\"></span>.</p>",
+      "<p>(e) Substitute <span data-math=\"y=3-x\"></span> into <span data-math=\"y+4x+17=0\"></span>: <span data-math=\"(3-x)+4x+17=0\\Rightarrow20+3x=0\\Rightarrow x=-\\frac{20}3\"></span>. Then <span data-math=\"y=3+\\frac{20}3=\\frac{29}3\"></span>, so <span data-math=\"S=(-\\frac{20}3,\\frac{29}3)\"></span>.</p>"
+    ]
+  }
+]

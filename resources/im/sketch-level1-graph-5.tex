@@ -1,0 +1,9 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath,pgfplots}\pgfplotsset{compat=1.18,sketch/.style={axis lines=middle,width=7cm,height=5.5cm,xtick=\empty,ytick=\empty,xlabel={$x$},ylabel={$y$},samples=200,clip=true}}\begin{document}\begin{tikzpicture}
+\begin{axis}[sketch, width=9cm, height=7cm, xmin=-2, xmax=2, ymin=-4, ymax=5]
+  \addplot[red!80, very thick, domain=0.4:2]{2/x};
+  \addplot[red!80, very thick, domain=-2:-0.5]{2/x};
+  \addplot[green!50!black, very thick, domain=-0.8:0.86]{8*x^3};
+  \node[green!50!black, anchor=west] at (axis cs:0.85,4.2) {$y=8x^{3}$};
+  \node[red!80, anchor=south] at (axis cs:1.5,1.4) {$y=\dfrac{2}{x}$};
+\end{axis}
+\end{tikzpicture}\end{document}
