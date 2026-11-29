@@ -1,0 +1,201 @@
+[
+  {
+    "id": "im/year-2-pure/vectors/assessment/q1",
+    "question": "<p>The points A, B, C and D have coordinates <span data-math=\"(2,1,3),\\ (4,1,5),\\ (2,5,p)\"></span> and <span data-math=\"(q,r,1)\"></span> respectively. If <span data-math=\"\\overrightarrow{AB}=\\overrightarrow{CD}\"></span> what are the values of <span data-math=\"p,q\"></span> and <span data-math=\"r\"></span>? [3]</p>",
+    "steps": [
+      "<p><span data-math=\"\\overrightarrow{AB}=(2,0,2)\"></span>. <strong>[B1]</strong></p>",
+      "<p>Equate <span data-math=\"(q-2,r-5,1-p)=(2,0,2)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"p=-1,\\ q=4,\\ r=5\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\overrightarrow{AB}=(2,0,2)\"></span>. <strong>[B1]</strong></p>",
+      "<p>Equate <span data-math=\"(q-2,r-5,1-p)=(2,0,2)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"p=-1,\\ q=4,\\ r=5\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\overrightarrow{AB}=(2,0,2)\"></span>. <strong>[B1]</strong></p>",
+      "<p>Equate <span data-math=\"(q-2,r-5,1-p)=(2,0,2)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"p=-1,\\ q=4,\\ r=5\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/vectors/assessment/q2",
+    "question": "<p>Points A and B have coordinates <span data-math=\"(2,1,1)\"></span> and <span data-math=\"(20,-5,13)\"></span> respectively. If point C is such that <span data-math=\"2\\overrightarrow{AC}=\\overrightarrow{CB}\"></span>, what are the coordinates of C? [5]</p>",
+    "steps": [
+      "<p>Let <span data-math=\"C=(p,q,r)\"></span> and form <span data-math=\"\\overrightarrow{AC}=(p-2,q-1,r-1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Form <span data-math=\"\\overrightarrow{CB}=(20-p,-5-q,13-r)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Equating components gives <span data-math=\"2(p-2)=20-p,\\ 2(q-1)=-5-q,\\ 2(r-1)=13-r\"></span>. <strong>[M1]</strong></p>",
+      "<p>Solve <span data-math=\"p=8,\\ q=-1,\\ r=5\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"C=(8,-1,5)\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Let <span data-math=\"C=(p,q,r)\"></span> and form <span data-math=\"\\overrightarrow{AC}=(p-2,q-1,r-1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Form <span data-math=\"\\overrightarrow{CB}=(20-p,-5-q,13-r)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Equating components gives <span data-math=\"2(p-2)=20-p,\\ 2(q-1)=-5-q,\\ 2(r-1)=13-r\"></span>. <strong>[M1]</strong></p>",
+      "<p>Solve <span data-math=\"p=8,\\ q=-1,\\ r=5\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"C=(8,-1,5)\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Let <span data-math=\"C=(p,q,r)\"></span> and form <span data-math=\"\\overrightarrow{AC}=(p-2,q-1,r-1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Form <span data-math=\"\\overrightarrow{CB}=(20-p,-5-q,13-r)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Equating components gives <span data-math=\"2(p-2)=20-p,\\ 2(q-1)=-5-q,\\ 2(r-1)=13-r\"></span>. <strong>[M1]</strong></p>",
+      "<p>Solve <span data-math=\"p=8,\\ q=-1,\\ r=5\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"C=(8,-1,5)\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/vectors/assessment/q3",
+    "question": "<p>The point P has coordinates <span data-math=\"(-2,4,0)\"></span>. The point Q is such that <span data-math=\"\\overrightarrow{PQ}=\\begin{pmatrix}3\\\\-2\\\\1\\end{pmatrix}\"></span>. The point R has coordinates <span data-math=\"(-1,1,r)\"></span>. For which value of <span data-math=\"r\"></span> is PQR an equilateral triangle? [5]</p>",
+    "steps": [
+      "<p>Calculate <span data-math=\"Q=P+\\overrightarrow{PQ}=(1,2,1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Form <span data-math=\"\\overrightarrow{PR}=(1,-3,r)\"></span> and <span data-math=\"\\overrightarrow{QR}=(-2,-1,r-1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Their squared lengths are <span data-math=\"|PQ|^2=14,\\ |PR|^2=10+r^2,\\ |QR|^2=r^2-2r+6\"></span>. <strong>[A1]</strong></p>",
+      "<p>Equate <span data-math=\"|PQ|^2=|PR|^2\"></span> and <span data-math=\"|PR|^2=|QR|^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>These imply <span data-math=\"r=\\pm2\"></span> and <span data-math=\"r=-2\"></span> respectively, so <span data-math=\"r=-2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Calculate <span data-math=\"Q=P+\\overrightarrow{PQ}=(1,2,1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Form <span data-math=\"\\overrightarrow{PR}=(1,-3,r)\"></span> and <span data-math=\"\\overrightarrow{QR}=(-2,-1,r-1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Their squared lengths are <span data-math=\"|PQ|^2=14,\\ |PR|^2=10+r^2,\\ |QR|^2=r^2-2r+6\"></span>. <strong>[A1]</strong></p>",
+      "<p>Equate <span data-math=\"|PQ|^2=|PR|^2\"></span> and <span data-math=\"|PR|^2=|QR|^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>These imply <span data-math=\"r=\\pm2\"></span> and <span data-math=\"r=-2\"></span> respectively, so <span data-math=\"r=-2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Calculate <span data-math=\"Q=P+\\overrightarrow{PQ}=(1,2,1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Form <span data-math=\"\\overrightarrow{PR}=(1,-3,r)\"></span> and <span data-math=\"\\overrightarrow{QR}=(-2,-1,r-1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Their squared lengths are <span data-math=\"|PQ|^2=14,\\ |PR|^2=10+r^2,\\ |QR|^2=r^2-2r+6\"></span>. <strong>[A1]</strong></p>",
+      "<p>Equate <span data-math=\"|PQ|^2=|PR|^2\"></span> and <span data-math=\"|PR|^2=|QR|^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>These imply <span data-math=\"r=\\pm2\"></span> and <span data-math=\"r=-2\"></span> respectively, so <span data-math=\"r=-2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/vectors/assessment/q4",
+    "question": "<p>Point A has coordinates <span data-math=\"(2,3,6)\"></span>. Point B has coordinates <span data-math=\"(8,6,8)\"></span>. Find the point C so that <span data-math=\"\\overrightarrow{AB}\"></span> and <span data-math=\"\\overrightarrow{AC}\"></span> are in the same direction and <span data-math=\"|\\overrightarrow{AC}|=77\"></span>. [6]</p>",
+    "steps": [
+      "<p>Calculate <span data-math=\"\\overrightarrow{AB}=(6,3,2)\"></span>. <strong>[B1]</strong></p>",
+      "<p>Let <span data-math=\"\\overrightarrow{AC}=k(6,3,2)\"></span> with <span data-math=\"k&gt;0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Use <span data-math=\"|\\overrightarrow{AC}|=k\\sqrt{6^2+3^2+2^2}=7k\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set <span data-math=\"7k=77\"></span> and find <span data-math=\"k=11\"></span>. <strong>[A1]</strong></p>",
+      "<p>Add <span data-math=\"\\overrightarrow{AC}=11(6,3,2)\"></span> to A. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"C=(68,36,28)\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Calculate <span data-math=\"\\overrightarrow{AB}=(6,3,2)\"></span>. <strong>[B1]</strong></p>",
+      "<p>Let <span data-math=\"\\overrightarrow{AC}=k(6,3,2)\"></span> with <span data-math=\"k&gt;0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Use <span data-math=\"|\\overrightarrow{AC}|=k\\sqrt{6^2+3^2+2^2}=7k\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set <span data-math=\"7k=77\"></span> and find <span data-math=\"k=11\"></span>. <strong>[A1]</strong></p>",
+      "<p>Add <span data-math=\"\\overrightarrow{AC}=11(6,3,2)\"></span> to A. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"C=(68,36,28)\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Calculate <span data-math=\"\\overrightarrow{AB}=(6,3,2)\"></span>. <strong>[B1]</strong></p>",
+      "<p>Let <span data-math=\"\\overrightarrow{AC}=k(6,3,2)\"></span> with <span data-math=\"k&gt;0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Use <span data-math=\"|\\overrightarrow{AC}|=k\\sqrt{6^2+3^2+2^2}=7k\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set <span data-math=\"7k=77\"></span> and find <span data-math=\"k=11\"></span>. <strong>[A1]</strong></p>",
+      "<p>Add <span data-math=\"\\overrightarrow{AC}=11(6,3,2)\"></span> to A. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"C=(68,36,28)\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/vectors/assessment/q5",
+    "question": "<p>Forces <span data-math=\"\\mathbf F_1=\\lambda(3\\mathbf i-2\\mathbf j+\\mathbf k)\"></span> N and <span data-math=\"\\mathbf F_2=\\mu(\\mathbf i+\\mathbf j+3\\mathbf k)\"></span> N, where <span data-math=\"\\lambda\"></span> and <span data-math=\"\\mu\"></span> are scalars, act on a box. Prove that it is not possible for their resultant force to act in the direction of <span data-math=\"\\mathbf k\"></span>. [6]</p>",
+    "steps": [
+      "<p>The resultant is <span data-math=\"(3\\lambda+\\mu,-2\\lambda+\\mu,\\lambda+3\\mu)\"></span>. <strong>[B1]</strong></p>",
+      "<p>A resultant in the direction of <span data-math=\"\\mathbf k\"></span> must have zero first two components and a nonzero third component. <strong>[M1]</strong></p>",
+      "<p>Set <span data-math=\"3\\lambda+\\mu=0\"></span>, so <span data-math=\"\\mu=-3\\lambda\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set <span data-math=\"-2\\lambda+\\mu=0\"></span>, so <span data-math=\"\\mu=2\\lambda\"></span>. <strong>[M1]</strong></p>",
+      "<p>Equating gives <span data-math=\"\\lambda=\\mu=0\"></span>. <strong>[A1]</strong></p>",
+      "<p>The third component is also zero, a contradiction; the zero vector has no direction. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>The resultant is <span data-math=\"(3\\lambda+\\mu,-2\\lambda+\\mu,\\lambda+3\\mu)\"></span>. <strong>[B1]</strong></p>",
+      "<p>A resultant in the direction of <span data-math=\"\\mathbf k\"></span> must have zero first two components and a nonzero third component. <strong>[M1]</strong></p>",
+      "<p>Set <span data-math=\"3\\lambda+\\mu=0\"></span>, so <span data-math=\"\\mu=-3\\lambda\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set <span data-math=\"-2\\lambda+\\mu=0\"></span>, so <span data-math=\"\\mu=2\\lambda\"></span>. <strong>[M1]</strong></p>",
+      "<p>Equating gives <span data-math=\"\\lambda=\\mu=0\"></span>. <strong>[A1]</strong></p>",
+      "<p>The third component is also zero, a contradiction; the zero vector has no direction. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>The resultant is <span data-math=\"(3\\lambda+\\mu,-2\\lambda+\\mu,\\lambda+3\\mu)\"></span>. <strong>[B1]</strong></p>",
+      "<p>A resultant in the direction of <span data-math=\"\\mathbf k\"></span> must have zero first two components and a nonzero third component. <strong>[M1]</strong></p>",
+      "<p>Set <span data-math=\"3\\lambda+\\mu=0\"></span>, so <span data-math=\"\\mu=-3\\lambda\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set <span data-math=\"-2\\lambda+\\mu=0\"></span>, so <span data-math=\"\\mu=2\\lambda\"></span>. <strong>[M1]</strong></p>",
+      "<p>Equating gives <span data-math=\"\\lambda=\\mu=0\"></span>. <strong>[A1]</strong></p>",
+      "<p>The third component is also zero, a contradiction; the zero vector has no direction. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/vectors/assessment/q6",
+    "question": "<p>The points P, Q and R have position vectors <span data-math=\"\\begin{pmatrix}3\\\\-1\\\\4\\end{pmatrix}\"></span>, <span data-math=\"\\begin{pmatrix}2\\\\-3\\\\0\\end{pmatrix}\"></span> and <span data-math=\"\\begin{pmatrix}7\\\\1\\\\3\\end{pmatrix}\"></span>.<br>(a) Show that the triangle PQR is isosceles. [2]<br>(b) M is the midpoint of QR. Find the position vector of M. [1]<br>(c) Calculate the area of the triangle PQR. [4]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\overrightarrow{PQ}=(-1,-2,-4),\\ \\overrightarrow{PR}=(4,2,-1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Both lengths are <span data-math=\"\\sqrt{21}\"></span>, so PQR is isosceles. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"\\overrightarrow{OM}=(4.5,-1,1.5)\"></span>. <strong>[B1]</strong></p>",
+      "<p>(c) The midpoint-to-apex line is perpendicular to QR; <span data-math=\"\\overrightarrow{PM}=(1.5,0,-2.5)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Its length is <span data-math=\"\\sqrt{17}/2\"></span>. <strong>[A1]</strong></p>",
+      "<p>The base <span data-math=\"\\overrightarrow{QR}=(5,4,3)\"></span> has length <span data-math=\"\\sqrt{50}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Area <span data-math=\"=\\frac12(\\sqrt{50})(\\sqrt{17}/2)=5\\sqrt{34}/4\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\overrightarrow{PQ}=(-1,-2,-4),\\ \\overrightarrow{PR}=(4,2,-1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Both lengths are <span data-math=\"\\sqrt{21}\"></span>, so PQR is isosceles. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"\\overrightarrow{OM}=(4.5,-1,1.5)\"></span>. <strong>[B1]</strong></p>",
+      "<p>(c) The midpoint-to-apex line is perpendicular to QR; <span data-math=\"\\overrightarrow{PM}=(1.5,0,-2.5)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Its length is <span data-math=\"\\sqrt{17}/2\"></span>. <strong>[A1]</strong></p>",
+      "<p>The base <span data-math=\"\\overrightarrow{QR}=(5,4,3)\"></span> has length <span data-math=\"\\sqrt{50}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Area <span data-math=\"=\\frac12(\\sqrt{50})(\\sqrt{17}/2)=5\\sqrt{34}/4\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"\\overrightarrow{PQ}=(-1,-2,-4),\\ \\overrightarrow{PR}=(4,2,-1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Both lengths are <span data-math=\"\\sqrt{21}\"></span>, so PQR is isosceles. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"\\overrightarrow{OM}=(4.5,-1,1.5)\"></span>. <strong>[B1]</strong></p>",
+      "<p>(c) The midpoint-to-apex line is perpendicular to QR; <span data-math=\"\\overrightarrow{PM}=(1.5,0,-2.5)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Its length is <span data-math=\"\\sqrt{17}/2\"></span>. <strong>[A1]</strong></p>",
+      "<p>The base <span data-math=\"\\overrightarrow{QR}=(5,4,3)\"></span> has length <span data-math=\"\\sqrt{50}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Area <span data-math=\"=\\frac12(\\sqrt{50})(\\sqrt{17}/2)=5\\sqrt{34}/4\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/vectors/assessment/q7",
+    "question": "<p>The points A, B, C and D have position vectors <span data-math=\"\\begin{pmatrix}2\\\\-1\\\\4\\end{pmatrix}\"></span>, <span data-math=\"\\begin{pmatrix}-3\\\\-1\\\\14\\end{pmatrix}\"></span>, <span data-math=\"\\begin{pmatrix}-11\\\\4\\\\20\\end{pmatrix}\"></span> and <span data-math=\"\\begin{pmatrix}-6\\\\4\\\\10\\end{pmatrix}\"></span>.<br>(a) Write down the vector <span data-math=\"\\overrightarrow{AB}\"></span>. [1]<br>(b) Calculate the length BC. [2]<br>(c) Prove that ABCD is a rhombus. [5]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\overrightarrow{AB}=(-5,0,10)\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) <span data-math=\"\\overrightarrow{BC}=(-8,5,6)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"|BC|=\\sqrt{64+25+36}=5\\sqrt5\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) Calculate <span data-math=\"\\overrightarrow{AD}=(-8,5,6)=\\overrightarrow{BC}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Calculate <span data-math=\"\\overrightarrow{DC}=(-5,0,10)=\\overrightarrow{AB}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Opposite sides are parallel, so ABCD is a parallelogram. <strong>[A1]</strong></p>",
+      "<p>Also <span data-math=\"|AB|=\\sqrt{25+100}=5\\sqrt5=|BC|\"></span>. <strong>[M1]</strong></p>",
+      "<p>Adjacent sides are equal, so ABCD is a rhombus. <strong>[A1]</strong></p>",
+      "<p>Alternatively, calculate <span data-math=\"|AB|=|BC|=|CD|=|DA|=5\\sqrt5\"></span>; all four sides are equal.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\overrightarrow{AB}=(-5,0,10)\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) <span data-math=\"\\overrightarrow{BC}=(-8,5,6)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"|BC|=\\sqrt{64+25+36}=5\\sqrt5\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) Calculate <span data-math=\"\\overrightarrow{AD}=(-8,5,6)=\\overrightarrow{BC}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Calculate <span data-math=\"\\overrightarrow{DC}=(-5,0,10)=\\overrightarrow{AB}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Opposite sides are parallel, so ABCD is a parallelogram. <strong>[A1]</strong></p>",
+      "<p>Also <span data-math=\"|AB|=\\sqrt{25+100}=5\\sqrt5=|BC|\"></span>. <strong>[M1]</strong></p>",
+      "<p>Adjacent sides are equal, so ABCD is a rhombus. <strong>[A1]</strong></p>",
+      "<p>Alternatively, calculate <span data-math=\"|AB|=|BC|=|CD|=|DA|=5\\sqrt5\"></span>; all four sides are equal.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"\\overrightarrow{AB}=(-5,0,10)\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) <span data-math=\"\\overrightarrow{BC}=(-8,5,6)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"|BC|=\\sqrt{64+25+36}=5\\sqrt5\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) Calculate <span data-math=\"\\overrightarrow{AD}=(-8,5,6)=\\overrightarrow{BC}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Calculate <span data-math=\"\\overrightarrow{DC}=(-5,0,10)=\\overrightarrow{AB}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Opposite sides are parallel, so ABCD is a parallelogram. <strong>[A1]</strong></p>",
+      "<p>Also <span data-math=\"|AB|=\\sqrt{25+100}=5\\sqrt5=|BC|\"></span>. <strong>[M1]</strong></p>",
+      "<p>Adjacent sides are equal, so ABCD is a rhombus. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]
