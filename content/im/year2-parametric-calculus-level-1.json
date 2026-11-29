@@ -1,0 +1,31 @@
+[
+  {
+    "id": "im/year-2-pure/parametric-equations/differentiation-and-integration/level-1/q1",
+    "question": "<p>Find <span data-math=\"\\frac{dy}{dx}\"></span> in terms of the parameter for:<br>(a) <span data-math=\"x=3t-2,\\ y=t^3+1\"></span><br>(b) <span data-math=\"x=2\\cos^3\\theta,\\ y=3\\sin^3\\theta\"></span><br>(c) <span data-math=\"x=1/t^2,\\ y=1+t\"></span></p>",
+    "steps": [
+      "<p>Use <span data-math=\"dy/dx=(dy/dt)/(dx/dt)\"></span> wherever the denominator is nonzero.</p>",
+      "<p>(a) <span data-math=\"dx/dt=3,\\ dy/dt=3t^2\"></span>, so <span data-math=\"dy/dx=t^2\"></span>.</p>",
+      "<p>(b) <span data-math=\"dx/d\\theta=-6\\sin\\theta\\cos^2\\theta\"></span> and <span data-math=\"dy/d\\theta=9\\sin^2\\theta\\cos\\theta\"></span>. Their ratio gives <span data-math=\"dy/dx=-\\frac32\\tan\\theta\"></span> wherever the cancellation is valid.</p>",
+      "<p>(c) <span data-math=\"dx/dt=-2t^{-3},\\ dy/dt=1\"></span>, so <span data-math=\"dy/dx=-\\frac12t^3\"></span> for <span data-math=\"t\\ne0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/parametric-equations/differentiation-and-integration/level-1/q2",
+    "question": "<p>Given <span data-math=\"x=t^3-2t,\\ y=5t^2+\\frac1t\"></span>.<br>(a) Find the coordinates of the point where <span data-math=\"t=1\"></span>.<br>(b) Find <span data-math=\"\\frac{dy}{dx}\"></span>.<br>(c) Find the gradient of the curve when <span data-math=\"t=1\"></span>.<br>(d) Hence find the equations of the tangent and normal at that point.</p>",
+    "steps": [
+      "<p>(a) At <span data-math=\"t=1\"></span>, <span data-math=\"x=1-2=-1,\\ y=5+1=6\"></span>.</p>",
+      "<p>(b) <span data-math=\"dx/dt=3t^2-2\"></span> and <span data-math=\"dy/dt=10t-t^{-2}\"></span>. Therefore <span data-math=\"dy/dx=\\frac{10t-t^{-2}}{3t^2-2}\"></span>.</p>",
+      "<p>(c) At <span data-math=\"t=1\"></span> the gradient is <span data-math=\"(10-1)/(3-2)=9\"></span>.</p>",
+      "<p>(d) The tangent is <span data-math=\"y-6=9(x+1)\"></span>, or <span data-math=\"y=9x+15\"></span>. The normal gradient is <span data-math=\"-1/9\"></span>, giving <span data-math=\"y-6=-\\frac19(x+1)\"></span> or <span data-math=\"9y+x=53\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/parametric-equations/differentiation-and-integration/level-1/q3",
+    "question": "<p>A curve has parametric equations <span data-math=\"x=t+t^2,\\ y=t-t^2\"></span>.<br>(a) Find the values of <span data-math=\"t\"></span> for which the curve meets the <span data-math=\"x\"></span>-axis.<br>(b) Find the area enclosed between the curve and the <span data-math=\"x\"></span>-axis.</p>",
+    "steps": [
+      "<p>(a) Set <span data-math=\"y=t-t^2=t(1-t)=0\"></span>, giving <span data-math=\"t=0\"></span> or <span data-math=\"t=1\"></span>.</p>",
+      "<p>(b) <span data-math=\"dx/dt=1+2t\"></span>. The area is <span data-math=\"\\int_0^1 y\\frac{dx}{dt}\\,dt=\\int_0^1(t-t^2)(1+2t)dt\"></span>.</p>",
+      "<p>Expand and integrate: <span data-math=\"\\int_0^1(t+t^2-2t^3)dt=[\\frac12t^2+\\frac13t^3-\\frac12t^4]_0^1=\\frac13\"></span> square units.</p>"
+    ]
+  }
+]
