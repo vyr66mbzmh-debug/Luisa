@@ -1,0 +1,99 @@
+[
+  {
+    "id": "im/year-2-pure/integration/substitution/level-1/q1",
+    "question": "<p>Find<br>(a) <span data-math=\"\\int(2x+3)^3\\,dx\"></span><br>(b) <span data-math=\"\\int\\frac{1}{(3x-2)^2}\\,dx\"></span><br>(c) <span data-math=\"\\int\\sqrt{3-4x}\\,dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\int(2x+3)^3dx=\\frac12\\cdot\\frac{(2x+3)^4}{4}+C=\\frac18(2x+3)^4+C\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\int(3x-2)^{-2}dx=\\frac13\\frac{(3x-2)^{-1}}{-1}+C=-\\frac1{3(3x-2)}+C\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\int(3-4x)^{1/2}dx=-\\frac14\\cdot\\frac23(3-4x)^{3/2}+C=-\\frac16(3-4x)^{3/2}+C\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-1/q2",
+    "question": "<p>Without using a calculator, evaluate<br>(a) <span data-math=\"\\int_{-1}^{1}(3-2x)^4\\,dx\"></span><br>(b) <span data-math=\"\\int_0^2\\sqrt{1+4x}\\,dx\"></span><br>(c) <span data-math=\"\\int_{-1}^1\\frac{1}{(2x-1)^3}\\,dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\left[-\\frac1{10}(3-2x)^5\\right]_{-1}^{1}=-\\frac1{10}(1-5^5)=\\frac{3124}{10}=312.4\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\left[\\frac16(1+4x)^{3/2}\\right]_0^2=\\frac16(27-1)=\\frac{13}{3}\"></span>.</p>",
+      "<p>(c) The integrand is undefined at <span data-math=\"x=\\frac12\"></span>, inside the interval. The one-sided improper integrals diverge, so the integral does not exist.</p>",
+      "<p>The supplied solution evaluates an antiderivative across this singularity to obtain <span data-math=\"-2/9\"></span>; that calculation does not give a convergent definite integral.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-1/q3",
+    "question": "<p>Find the following indefinite integrals.<br>(a) <span data-math=\"\\int e^{3x-1}\\,dx\"></span><br>(b) <span data-math=\"\\int\\frac1{2x+1}\\,dx\"></span><br>(c) <span data-math=\"\\int\\sin(1-2x)\\,dx\"></span><br>(d) <span data-math=\"\\int\\cos(3x+2)\\,dx\"></span><br>(e) <span data-math=\"\\int\\sec^2(2x)\\,dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac13e^{3x-1}+C\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac12\\ln|2x+1|+C\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\frac12\\cos(1-2x)+C\"></span>.</p>",
+      "<p>(d) <span data-math=\"\\frac13\\sin(3x+2)+C\"></span>.</p>",
+      "<p>(e) <span data-math=\"\\frac12\\tan2x+C\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-1/q4",
+    "question": "<p>Evaluate<br>(a) <span data-math=\"\\int_1^2\\frac1x\\,dx\"></span><br>(b) <span data-math=\"\\int_{-3}^{-1}\\frac1x\\,dx\"></span><br>(c) <span data-math=\"\\int_0^2e^{3x}\\,dx\"></span><br>(d) <span data-math=\"\\int_0^{\\pi/4}\\cos2x\\,dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"[\\ln x]_1^2=\\ln2\"></span>.</p>",
+      "<p>(b) <span data-math=\"[\\ln|x|]_{-3}^{-1}=\\ln1-\\ln3=-\\ln3\"></span>.</p>",
+      "<p>(c) <span data-math=\"[\\frac13e^{3x}]_0^2=\\frac13(e^6-1)\"></span>.</p>",
+      "<p>(d) <span data-math=\"[\\frac12\\sin2x]_0^{\\pi/4}=\\frac12\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-1/q5",
+    "question": "<p>Show that <span data-math=\"\\int_0^{\\pi/4}(3\\cos x-\\sin x)\\,dx=2\\sqrt2-1\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\int_0^{\\pi/4}(3\\cos x-\\sin x)\\,dx=[3\\sin x+\\cos x]_0^{\\pi/4}\"></span>.</p>",
+      "<p>This is <span data-math=\"3\\frac{\\sqrt2}{2}+\\frac{\\sqrt2}{2}-1=2\\sqrt2-1\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-1/q6",
+    "question": "<p>Use the substitution <span data-math=\"u=x^3+2\"></span> to find <span data-math=\"\\int x^2(x^3+2)^3\\,dx\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"du/dx=3x^2\"></span>, so <span data-math=\"x^2dx=du/3\"></span>.</p>",
+      "<p>The integral is <span data-math=\"\\frac13\\int u^3du=\\frac{u^4}{12}+C=\\frac{(x^3+2)^4}{12}+C\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-1/q7",
+    "question": "<p>Use the substitution <span data-math=\"u=x+x^2\"></span> to find <span data-math=\"\\int\\frac{1+2x}{\\sqrt{x+x^2}}\\,dx\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"du/dx=1+2x\"></span>. The integral becomes <span data-math=\"\\int u^{-1/2}du=2u^{1/2}+C=2\\sqrt{x+x^2}+C\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-1/q8",
+    "question": "<p>Use the substitution <span data-math=\"u=1+e^{2x}\"></span> to evaluate <span data-math=\"\\int_0^{\\ln2}\\frac{e^{2x}}{1+e^{2x}}\\,dx\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"du=2e^{2x}dx\"></span>. The bounds <span data-math=\"x=0,\\ln2\"></span> become <span data-math=\"u=2,5\"></span>.</p>",
+      "<p>Therefore <span data-math=\"\\frac12\\int_2^5\\frac{du}{u}=\\frac12[\\ln u]_2^5=\\frac12\\ln\\frac52\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-1/q9",
+    "question": "<p>Use the substitution <span data-math=\"u=9+x^2\"></span> to evaluate <span data-math=\"\\int_0^4x\\sqrt{9+x^2}\\,dx\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"du=2x\\,dx\"></span> and the bounds become <span data-math=\"u=9,25\"></span>.</p>",
+      "<p>Thus <span data-math=\"\\frac12\\int_9^{25}u^{1/2}du=\\left[\\frac13u^{3/2}\\right]_9^{25}=\\frac13(125-27)=\\frac{98}{3}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-1/q10",
+    "question": "<p>Find<br>(a) <span data-math=\"\\int2\\sin^2x\\,dx\"></span><br>(b) <span data-math=\"\\int3\\cos^3x\\,dx\"></span><br>(c) <span data-math=\"\\int4\\tan x\\,dx\"></span></p>",
+    "steps": [
+      "<p>(a) Using <span data-math=\"2\\sin^2x=1-\\cos2x\"></span>, the integral is <span data-math=\"x-\\frac12\\sin2x+C\"></span>.</p>",
+      "<p>(b) <span data-math=\"3\\cos^3x=3\\cos x(1-\\sin^2x)\"></span>, giving <span data-math=\"3\\sin x-\\sin^3x+C\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\int4\\frac{\\sin x}{\\cos x}\\,dx=-4\\ln|\\cos x|+C\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-1/q11",
+    "question": "<p>Without using a calculator, evaluate<br>(a) <span data-math=\"\\int_0^{\\pi/3}2\\sin^3x\\,dx\"></span><br>(b) <span data-math=\"\\int_0^{\\pi/4}\\cos^2x\\,dx\"></span><br>(c) <span data-math=\"\\int_0^{\\pi/4}\\tan x\\,dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\int_0^{\\pi/3}2\\sin x(1-\\cos^2x)dx=[-2\\cos x+\\frac23\\cos^3x]_0^{\\pi/3}=\\frac5{12}\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\int_0^{\\pi/4}\\frac12(1+\\cos2x)dx=[\\frac12x+\\frac14\\sin2x]_0^{\\pi/4}=\\frac\\pi8+\\frac14\"></span>.</p>",
+      "<p>(c) <span data-math=\"[-\\ln|\\cos x|]_0^{\\pi/4}=-\\ln(1/\\sqrt2)=\\frac12\\ln2\"></span>.</p>"
+    ]
+  }
+]
