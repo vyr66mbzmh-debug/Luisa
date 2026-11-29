@@ -382,8 +382,12 @@
     container.innerHTML = (row.contextHtml || '') + row.question;
     if (row.bank === 'old-spec' || row.sourceKind === 'past-exam' || row.sourceKind === 'im') {
       const official = row.sourceKind === 'past-exam';
-      const materials = [['Worked solution', official || row.sourceKind === 'im' ? row.workedSolutionSteps || row.steps : row.steps],
-        ['Mark scheme', official ? row.steps : row.markSchemeSteps]];
+      const worked = official || row.sourceKind === 'im' ? row.workedSolutionSteps || row.steps : row.steps;
+      const scheme = official ? row.steps : row.markSchemeSteps;
+      // IM assessment working and marking are the same material; keep any extra guidance once.
+      const materials = row.sourceKind === 'im' && row.kind === 'assessment'
+        ? [['Worked solution / Mark scheme', [...worked, ...(scheme || []).filter(step => !worked.includes(step))]]]
+        : [['Worked solution', worked], ['Mark scheme', scheme]];
       for (const [label, steps] of materials) {
         if (!steps?.length) continue;
         const details = element('details'), body = element('div');
