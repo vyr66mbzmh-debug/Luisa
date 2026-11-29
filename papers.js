@@ -108,6 +108,11 @@
   }
   function refreshFilters() {
     refreshImSections();
+    const imNote = $('papers-im-difficulty-note');
+    imNote.hidden = !$('papers-source-im').checked;
+    imNote.textContent = examFilter
+      ? 'IM assessments are unclassified. Close Exam paper to select Level 1–3 exercises.'
+      : 'IM: Level 1 = Easy, Level 2 = Medium, Level 3 = Difficult.';
     const topics = [...chapters.values()].filter(inHierarchy);
     const idsByChapter = new Map();
     for (const row of catalogue) if ((!examFilter || examFilter(row)) && sourceMatches(row, examFilter ? examMadas : undefined)) for (const key of row.chapterKeys) {
