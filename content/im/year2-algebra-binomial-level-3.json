@@ -1,0 +1,44 @@
+[
+  {
+    "id": "im/year-2-pure/algebra/general-binomial/level-3/q1",
+    "question": "<p>Find the sum to infinity of the series <span data-math=\"1-x+\\frac{1\\times3}{1\\times2}x^2-\\frac{1\\times3\\times5}{1\\times2\\times3}x^3+\\cdots\"></span>. Hint: compare coefficients with those in the expansion of <span data-math=\"(1+ax)^n\"></span>.</p>",
+    "steps": [
+      "<p>The general expansion is <span data-math=\"(1+ax)^n=1+nax+\\frac{n(n-1)}{2!}(ax)^2+\\frac{n(n-1)(n-2)}{3!}(ax)^3+\\cdots\"></span>. Comparing coefficients of x gives <span data-math=\"na=-1\"></span> and those of <span data-math=\"x^2\"></span> give <span data-math=\"n(n-1)a^2=3\"></span>.</p>",
+      "<p>Since <span data-math=\"n^2a^2=1\"></span> and <span data-math=\"na=-1\"></span>, <span data-math=\"n(n-1)a^2=1+a=3\"></span>. Hence <span data-math=\"a=2,n=-1/2\"></span>.</p>",
+      "<p>The cubic coefficient also agrees, so the sum is <span data-math=\"(1+2x)^{-1/2}=1/\\sqrt{1+2x}\"></span> for <span data-math=\"|x|&lt;1/2\"></span>. The series also converges at <span data-math=\"x=1/2\"></span> by the alternating-series test; it diverges at <span data-math=\"x=-1/2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/algebra/general-binomial/level-3/q2",
+    "question": "<p>Show that for small x, <span data-math=\"1/(1-x)-1/(1+x)\\approx2x\"></span>, and deduce an approximation for <span data-math=\"1000/0.999-1000/1.001\"></span>.</p>",
+    "steps": [
+      "<p>Using the geometric expansions <span data-math=\"(1-x)^{-1}=1+x+x^2+\\cdots\"></span> and <span data-math=\"(1+x)^{-1}=1-x+x^2-\\cdots\"></span>, the difference is <span data-math=\"2x+2x^3+\\cdots\\approx2x\"></span>.</p>",
+      "<p>Put <span data-math=\"x=0.001\"></span>: <span data-math=\"1/0.999-1/1.001\\approx0.002\"></span>. Multiplying by 1000 gives the requested approximation 2.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/algebra/general-binomial/level-3/q3",
+    "question": "<p>Show that the coefficient of <span data-math=\"x^{2n}\"></span> in the expansion of <span data-math=\"(1+\\sqrt2 x)^{-2}\"></span> is <span data-math=\"(2n+1)2^n\"></span>.</p>",
+    "steps": [
+      "<p>For exponent −2 the coefficient of <span data-math=\"z^r\"></span> in <span data-math=\"(1+z)^{-2}\"></span> is <span data-math=\"(-1)^r(r+1)\"></span>. Substituting <span data-math=\"z=\\sqrt2 x\"></span> gives the <span data-math=\"x^r\"></span> coefficient <span data-math=\"(-1)^r(r+1)(\\sqrt2)^r\"></span>.</p>",
+      "<p>At <span data-math=\"r=2n\"></span> this is <span data-math=\"(-1)^{2n}(2n+1)(\\sqrt2)^{2n}=(2n+1)2^n\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/algebra/general-binomial/level-3/q4",
+    "question": "<p>Expand <span data-math=\"(2+x)^{-2}\"></span> in ascending powers of <span data-math=\"1/x\"></span>, giving the range of values for x for which the expansion is valid.</p>",
+    "steps": [
+      "<p>Factor <span data-math=\"(2+x)^{-2}=x^{-2}(1+2/x)^{-2}\"></span>. Then <span data-math=\"(1+2/x)^{-2}=1-4/x+12/x^2-32/x^3+\\cdots\"></span>.</p>",
+      "<p>Hence <span data-math=\"(2+x)^{-2}=x^{-2}-4x^{-3}+12x^{-4}-32x^{-5}+\\cdots\"></span>. The condition <span data-math=\"|2/x|&lt;1\"></span> gives <span data-math=\"|x|&gt;2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/algebra/general-binomial/level-3/q5",
+    "question": "<p>Given that the coefficients of <span data-math=\"x^2\"></span> and <span data-math=\"x^3\"></span> are equal in the expansion of <span data-math=\"(1+nx)^n\"></span>, find the possible values of n.</p>",
+    "steps": [
+      "<p>Equating coefficients gives <span data-math=\"n(n-1)n^2/2=n(n-1)(n-2)n^3/6\"></span>.</p>",
+      "<p>Rearrange without dividing by possible zero factors: <span data-math=\"n^3(n-1)[n(n-2)-3]=0\"></span>. Factor the bracket to obtain <span data-math=\"n^3(n-1)(n-3)(n+1)=0\"></span>.</p>",
+      "<p>The possible values are <span data-math=\"n=0,1,-1,3\"></span>.</p>"
+    ]
+  }
+]
