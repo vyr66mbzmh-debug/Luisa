@@ -1,0 +1,56 @@
+[
+  {
+    "id": "im/year-2-pure/functions/transformations/level-2/q1",
+    "question": "<p>The function d is defined as: d(n) = the number of factors of n, where <span data-math=\"n\\in\\mathbb Z\"></span>. e.g. d(25) = 3 since 25 has 3 factors: 1, 5 and 25.<br>(a) Find (i) d(6) (ii) d(5) (iii) d(16) (iv) d(13).<br>(b) Describe the set of numbers for which d(n) = 2.<br>(c) Describe the set of numbers for which d(n) is an odd number.</p>",
+    "steps": [
+      "<p>(a) The factors of 6 are 1, 2, 3 and 6, so d(6) = 4; those of 5 are 1 and 5, so d(5) = 2. The factors of 16 are 1, 2, 4, 8 and 16, so d(16) = 5; those of 13 are 1 and 13, so d(13) = 2.</p>",
+      "<p>(b) The positive integers with exactly two positive factors are the primes.</p>",
+      "<p>(c) Positive factors normally come in pairs. For perfect squares the square root is paired with itself, so positive perfect squares have an odd number of positive factors.</p>",
+      "<p>The source states the domain as all integers, but zero has infinitely many divisors and negative inputs require a convention. The descriptions above follow its positive-integer examples and solution.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/transformations/level-2/q2",
+    "question": "<p>The function f is defined as: <span data-math=\"f:x\\mapsto\\frac1{x-1}\"></span>.<br>(a) What value of x must be excluded from the domain of this function?<br>(b) Find (i) f(2) (ii) f(−3) (iii) f(0).<br>(c) For what value of x is f(x) = 2?</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x=1\"></span> makes the denominator zero.</p>",
+      "<p>(b) <span data-math=\"f(2)=1/(2-1)=1\"></span>; <span data-math=\"f(-3)=1/(-3-1)=-1/4\"></span>; <span data-math=\"f(0)=1/(0-1)=-1\"></span>.</p>",
+      "<p>(c) <span data-math=\"1/(x-1)=2\\Rightarrow1=2(x-1)\\Rightarrow2x=3\\Rightarrow x=3/2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/transformations/level-2/q3",
+    "question": "<p>The diagram below shows the curve <span data-math=\"y=f(x)\"></span>, where <span data-math=\"0\\le x\\le7\"></span>. The curve passes through the point A (0, 5), B <span data-math=\"(\\pi,0)\"></span> and C <span data-math=\"(2\\pi,0)\"></span> and has a turning point at D (4.5, −2).</p><img src=\"resources/im/y2-functions-l2-q3-q.svg\" alt=\"Curve through A, B and C with minimum at D\"><p>Sketch the following curves, giving the coordinates of the turning point, D, and the images of A, B and C in each case. Write down the new domain and range in each case.<br>(a) <span data-math=\"y=f(x-2)+0.5\"></span><br>(b) <span data-math=\"y=f(\\frac12x+3)\"></span>.</p>",
+    "steps": [
+      "<p>(a) Translate right 2 and up 0.5. The images are <span data-math=\"A&#x27;=(2,5.5),\\ B&#x27;=(\\pi+2,0.5),\\ C&#x27;=(2\\pi+2,0.5),\\ D&#x27;=(6.5,-1.5)\"></span>. Domain <span data-math=\"2\\le x\\le9\"></span>; range <span data-math=\"-1.5\\le y\\le5.5\"></span>.</p><img src=\"resources/im/y2-functions-l2-q3-a.svg\" alt=\"Translated curve\">",
+      "<p>(b) Translate left 3, then stretch parallel to the x-axis by factor 2: each original x-coordinate becomes <span data-math=\"2(x-3)\"></span>. Thus <span data-math=\"A&#x27;=(-6,5),\\ B&#x27;=(2(\\pi-3),0),\\ C&#x27;=(2(2\\pi-3),0),\\ D&#x27;=(3,-2)\"></span>. Domain <span data-math=\"-6\\le x\\le8\"></span>; range <span data-math=\"-2\\le y\\le5\"></span>.</p><img src=\"resources/im/y2-functions-l2-q3-b.svg\" alt=\"Translated and horizontally stretched curve\">"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/transformations/level-2/q4",
+    "question": "<p>The curve <span data-math=\"y=x^2-2x\"></span> undergoes the following transformations. Translation through <span data-math=\"\\binom{-2}{1}\"></span>, followed by a stretch parallel to the x-axis, scale factor <span data-math=\"1/3\"></span> and a reflection in the y-axis.<br>(a) Find the equation of the new curve in the form <span data-math=\"y=ax^2+bx+c\"></span>.<br>(b) Write down the equation of the line of symmetry of the final curve.<br>(c) Write down the coordinates of the turning point of the new curve.</p>",
+    "steps": [
+      "<p>(a) After translation <span data-math=\"y=(x+2)^2-2(x+2)+1\"></span>. After the stretch <span data-math=\"y=(3x+2)^2-2(3x+2)+1\"></span>. After reflection <span data-math=\"y=(-3x+2)^2-2(-3x+2)+1=9x^2-6x+1\"></span>.</p>",
+      "<p>(b) The original line of symmetry <span data-math=\"x=1\"></span> maps to <span data-math=\"x=-1\"></span>, then <span data-math=\"x=-1/3\"></span>, then <span data-math=\"x=1/3\"></span>.</p>",
+      "<p>(c) The turning point is <span data-math=\"(1/3,0)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/transformations/level-2/q5",
+    "question": "<p>Explain how you could use transformations to obtain each of the following curves from the curve <span data-math=\"y=\\sin x\"></span>.<br>(a) <span data-math=\"y=1+\\sin(x+30^\\circ)\"></span><br>(b) <span data-math=\"y=-3\\sin(\\frac12x)\"></span>.</p>",
+    "steps": [
+      "<p>(a) Translate through <span data-math=\"\\binom{-30^\\circ}{1}\"></span>.</p>",
+      "<p>(b) Stretch by factor 2 parallel to the x-axis, stretch by factor 3 parallel to the y-axis, and reflect in the x-axis. These may be carried out in any order.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/transformations/level-2/q6",
+    "question": "<p>(a) Write <span data-math=\"y=5x^2-15x+4\"></span> in completed square form.<br>(b) Write down the sequence of transformations that should be applied to <span data-math=\"y=5x^2-15x+4\"></span> to map it onto <span data-math=\"y=x^2\"></span>.<br>(c) Show algebraically that the sequence of transformations will map <span data-math=\"y=5x^2-15x+4\"></span> onto <span data-math=\"y=x^2\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=5(x^2-3x)+4=5[(x-3/2)^2-9/4]+4=5(x-3/2)^2-29/4\"></span>.</p>",
+      "<p>(b) Translate through <span data-math=\"\\binom{-3/2}{29/4}\"></span>, then stretch by scale factor <span data-math=\"0.2\"></span> parallel to the y-axis.</p>",
+      "<p>(c) The translation gives <span data-math=\"y=5(x+3/2)^2-15(x+3/2)+4+29/4=5(x+3/2)^2-15(x+3/2)+45/4\"></span>.</p>",
+      "<p>The stretch gives <span data-math=\"y=(1/5)[5(x+3/2)^2-15(x+3/2)+45/4]=(x+3/2)^2-3(x+3/2)+9/4=x^2\"></span>.</p>"
+    ]
+  }
+]
