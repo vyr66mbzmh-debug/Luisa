@@ -5,7 +5,7 @@
     "steps": [
       "<p>(a) <span data-math=\"y&#x27;=3ax^2+2bx+c\"></span> and <span data-math=\"y&#x27;&#x27;=6ax+2b=6a(x+b/(3a))\"></span>. The unique zero of <span data-math=\"y&#x27;&#x27;\"></span> is <span data-math=\"x=-b/(3a)\"></span>. Since <span data-math=\"a\\ne0\"></span>, the linear second derivative changes sign there, so this is the unique inflection.</p>",
       "<p>Substitution gives <span data-math=\"y=-b^3/(27a^2)+b^3/(9a^2)-bc/(3a)+d=2b^3/(27a^2)-bc/(3a)+d\"></span>. The coordinates are <span data-math=\"(-b/(3a),\\ 2b^3/(27a^2)-bc/(3a)+d)\"></span>.</p>",
-      "<p>(b) At the inflection, <span data-math=\"y&#x27;=3a(-b/(3a))^2+2b(-b/(3a))+c=c-b^2/(3a)\"></span>. This equals zero if and only if <span data-math=\"b^2=3ac\"></span>.</p>"
+      "<p>(b) At the inflection, <span data-math=\"y&#x27;=3a(-b/(3a))^2+2b(-b/(3a))+c=b^2/(3a)-2b^2/(3a)+c=c-b^2/(3a)\"></span>. If it is zero then <span data-math=\"b^2/(3a)=c\"></span>, if and only if <span data-math=\"b^2=3ac\"></span>.</p>"
     ]
   },
   {
@@ -24,7 +24,7 @@
       "<p>The quadratic second derivative has roots 1 and −2, so write <span data-math=\"y&#x27;&#x27;=a(x-1)(x+2)=a(x^2+x-2)\"></span>.</p>",
       "<p>Integrate: <span data-math=\"y&#x27;=a(x^3/3+x^2/2-2x)+c\"></span>. Stationarity at <span data-math=\"x=1\"></span> gives <span data-math=\"-7a/6+c=0\"></span>, so <span data-math=\"c=7a/6\"></span>.</p>",
       "<p>Integrating again, <span data-math=\"y=a(x^4/12+x^3/6-x^2+7x/6)+k\"></span>. Substituting (1,37) gives <span data-math=\"5a/12+k=37\"></span>; substituting (−2,−125) gives <span data-math=\"-19a/3+k=-125\"></span>.</p>",
-      "<p>Subtracting yields <span data-math=\"81a/12=162\"></span>, hence <span data-math=\"a=24\"></span> and <span data-math=\"k=27\"></span>. Therefore <span data-math=\"y=2x^4+4x^3-24x^2+28x+27\"></span>.</p>"
+      "<p>Subtracting yields <span data-math=\"81a/12=162\"></span>, hence <span data-math=\"a=24\"></span>. Substituting gives <span data-math=\"24\\times5/12+k=37\\Rightarrow10+k=37\\Rightarrow k=27\"></span>. Therefore <span data-math=\"y=2x^4+4x^3-24x^2+28x+27\"></span>.</p>"
     ]
   }
 ]

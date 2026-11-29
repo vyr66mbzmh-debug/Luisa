@@ -4,7 +4,7 @@
     "question": "<p>(a) Find the stationary points on the curve <span data-math=\"y=x^4-2x^3\"></span> and distinguish between them, showing all of the relevant working clearly.<br>(b) Find the non-stationary point of inflection.<br>(c) Sketch the curve.</p>",
     "steps": [
       "<p>(a) <span data-math=\"y&#x27;=4x^3-6x^2=2x^2(2x-3)\"></span> vanishes at <span data-math=\"x=0\"></span> and <span data-math=\"x=3/2\"></span>. The corresponding points are <span data-math=\"(0,0)\"></span> and <span data-math=\"(3/2,-27/16)\"></span>.</p>",
-      "<p>The gradient is negative on either side of <span data-math=\"x=0\"></span>, so it is a stationary point of inflection. At <span data-math=\"x=3/2\"></span> the gradient changes from negative to positive, giving a minimum.</p>",
+      "<p>The gradient is negative on either side of <span data-math=\"x=0\"></span>, so it is a stationary point of inflection. At <span data-math=\"x=3/2\"></span> the gradient changes from negative to positive, giving a minimum.</p><table><tr><th>x</th><td><span data-math=\"x&lt;0\"></span></td><td>0</td><td><span data-math=\"0&lt;x&lt;3/2\"></span></td><td><span data-math=\"3/2\"></span></td><td><span data-math=\"x&gt;3/2\"></span></td></tr><tr><th>Gradient</th><td>−</td><td>0</td><td>−</td><td>0</td><td>+</td></tr></table>",
       "<p>(b) <span data-math=\"y&#x27;&#x27;=12x^2-12x=12x(x-1)\"></span> vanishes at 0 and 1. The root <span data-math=\"x=1\"></span> changes concavity and is non-stationary; <span data-math=\"y=1-2=-1\"></span>, so the point is (1,−1).</p>",
       "<p>(c) Sketch:</p><img src=\"resources/im/y2-diff-shape-l2-q1.svg\" alt=\"Quartic curve with stationary inflection at origin and minimum at three halves\">"
     ]
@@ -14,7 +14,7 @@
     "question": "<p>A curve has equation <span data-math=\"y=3x^4-16x^3+30x^2-24x+12\"></span>.<br>(a) Find an expression for <span data-math=\"dy/dx\"></span>.<br>(b) Factorise your expression for <span data-math=\"dy/dx\"></span>, and hence show that the curve has just two points where <span data-math=\"dy/dx=0\"></span>.<br>(c) By considering the value of the gradient on both sides of the points you found in (b) above, show that just one of them is a turning point, and determine whether it is a maximum or minimum. What happens at the other point you found?<br>(d) Make a rough sketch of the curve.</p>",
     "steps": [
       "<p>(a) <span data-math=\"y&#x27;=12x^3-48x^2+60x-24\"></span>; also <span data-math=\"y&#x27;&#x27;=36x^2-96x+60\"></span>.</p>",
-      "<p>(b) <span data-math=\"y&#x27;=12(x^3-4x^2+5x-2)=12(x-1)^2(x-2)\"></span>. Hence the two distinct stationary points are <span data-math=\"(1,5)\"></span> and <span data-math=\"(2,4)\"></span>.</p>",
+      "<p>(b) <span data-math=\"y&#x27;=12(x^3-4x^2+5x-2)=12(x-1)(x^2-3x+2)=12(x-1)(x-1)(x-2)=12(x-1)^2(x-2)\"></span>. Hence the two distinct stationary points are <span data-math=\"(1,5)\"></span> and <span data-math=\"(2,4)\"></span>.</p>",
       "<p>(c) Near <span data-math=\"x=1\"></span> the gradient is negative on both sides (e.g. near −0.1 at 0.9 and 1.1), so (1,5) is an inflection. Near <span data-math=\"x=2\"></span> it changes from negative to positive (e.g. about −0.97 at 1.9 and +1.5 at 2.1), so (2,4) is a local minimum.</p>",
       "<p>(d) The curve crosses the y-axis at (0,12).</p><img src=\"resources/im/y2-diff-shape-l2-q2.svg\" alt=\"Quartic with stationary inflection at one five and minimum at two four\">"
     ]
@@ -23,9 +23,9 @@
     "id": "im/year-2-pure/differentiation/shape/level-2/q3",
     "question": "<p>The equation of a curve is <span data-math=\"y=(x+1)(x-3)^3\"></span>.<br>(a) Write the equation of the curve in the form <span data-math=\"y=ax^4+bx^3+cx^2+dx+e\"></span>.<br>(b) Find the coordinates of the points where <span data-math=\"dy/dx=0\"></span>.<br>(c) Classify the stationary points.<br>(d) Sketch the curve.</p>",
     "steps": [
-      "<p>(a) <span data-math=\"(x+1)(x^3-9x^2+27x-27)=x^4-8x^3+18x^2-27\"></span>.</p>",
-      "<p>(b) <span data-math=\"y&#x27;=4x^3-24x^2+36x=4x(x-3)^2\"></span>. At <span data-math=\"x=0\"></span>, <span data-math=\"y=-27\"></span>; at <span data-math=\"x=3\"></span>, <span data-math=\"y=0\"></span>.</p>",
-      "<p>(c) <span data-math=\"y&#x27;&#x27;=12x^2-48x+36\"></span> is positive at 0, so (0,−27) is a minimum. At 3 the second derivative is zero and the gradient is positive on either side, so (3,0) is a stationary inflection.</p>",
+      "<p>(a) <span data-math=\"(x+1)(x^3-9x^2+27x-27)=x^4-9x^3+27x^2-27x+x^3-9x^2+27x-27=x^4-8x^3+18x^2-27\"></span>.</p>",
+      "<p>(b) <span data-math=\"y&#x27;=4x^3-24x^2+36x=4x(x^2-6x+9)=4x(x-3)^2\"></span>. At <span data-math=\"x=0\"></span>, <span data-math=\"y=-27\"></span>; at <span data-math=\"x=3\"></span>, <span data-math=\"y=0\"></span>.</p>",
+      "<p>(c) <span data-math=\"y&#x27;&#x27;=12x^2-48x+36\"></span> gives <span data-math=\"y\\prime\\prime(0)=36&gt;0\"></span>, so (0,−27) is a minimum. At 3 the second derivative is zero and <span data-math=\"y\\prime\\prime(3)=0\"></span> and the gradient is positive on either side, since <span data-math=\"y\\prime(2)=8\"></span> and <span data-math=\"y\\prime(4)=16\"></span>, so (3,0) is a stationary inflection.</p>",
       "<p>(d) The x-intercepts are <span data-math=\"x=-1\"></span> and <span data-math=\"x=3\"></span>.</p><img src=\"resources/im/y2-diff-shape-l2-q3.svg\" alt=\"Quartic through minus one zero with minimum zero minus twenty seven and inflection three zero\">"
     ]
   },
