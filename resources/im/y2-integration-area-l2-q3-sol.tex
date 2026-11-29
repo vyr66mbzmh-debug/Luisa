@@ -1,0 +1,10 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=.9cm,y=.36cm,>=stealth]
+\draw[->] (-2.7,0)--(2.9,0) node[right] {$x$};\draw[->] (0,-8)--(0,8) node[above] {$y$};
+\draw[blue!65!black,thick,domain=-2.25:2.45,samples=140] plot (\x,{(\x)^3-(\x)^2-4*\x+4});
+\draw[red!75,thick,domain=-2:2.05,samples=140] plot (\x,{(\x)^3-\x});
+\foreach \x in {-2,1,2}{\fill (\x,0) circle(1.6pt) node[below] {$\x$};}
+\fill (0,4) circle(1.6pt) node[right] {$4$};
+\node[blue!65!black,right] at (1.2,5.5) {$y=x^3-x^2-4x+4$};
+\node[red!75,right] at (1.2,-6) {$y=x^3-x$};
+\end{tikzpicture}\end{document}

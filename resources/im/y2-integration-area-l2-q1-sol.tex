@@ -1,0 +1,6 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=.45cm,y=.8cm,>=stealth]
+\draw[->] (-1,0)--(10,0) node[right] {$x$};\draw[->] (0,-.5)--(0,4) node[above] {$y$};
+\draw[blue!65!black,thick,domain=-.5:9,samples=100] plot (\x,{sqrt(9-\x)});
+\fill (0,3) circle(2pt) node[left] {$(0,3)$};\fill (9,0) circle(2pt) node[below] {$(9,0)$};
+\end{tikzpicture}\end{document}
