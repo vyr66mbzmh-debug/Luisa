@@ -5,7 +5,7 @@
     "steps": [
       "<p>(a) The intercepts are <span data-math=\"(0,3)\"></span> and <span data-math=\"(9,0)\"></span>.</p>",
       "<p><img src=\"resources/im/y2-integration-area-l2-q1-sol.svg\" alt=\"Solution sketch for question 1\"></p>",
-      "<p>(b) <span data-math=\"y^2=9-x\"></span>, so <span data-math=\"x=9-y^2\"></span>. Integrating with respect to <span data-math=\"y\"></span>: <span data-math=\"\\text{Area}=\\int_0^3(9-y^2)\\,dy=\\left[9y-\\frac{y^3}{3}\\right]_0^3=18\"></span> square units.</p>"
+      "<p>(b) <span data-math=\"y^2=9-x\"></span>, so <span data-math=\"x=9-y^2\"></span>. Integrating with respect to <span data-math=\"y\"></span>: <span data-math=\"\\text{Area}=\\int_0^3(9-y^2)\\,dy=\\left[9y-\\frac{y^3}{3}\\right]_0^3=27-9-0=18\"></span> square units.</p>"
     ]
   },
   {
@@ -14,17 +14,17 @@
     "steps": [
       "<p>Equating <span data-math=\"x^2=x^3\"></span> gives intersections at <span data-math=\"x=0\"></span> and <span data-math=\"x=1\"></span>.</p>",
       "<p><img src=\"resources/im/y2-integration-area-l2-q2-sol.svg\" alt=\"Solution sketch for question 2\"></p>",
-      "<p>The area is <span data-math=\"\\int_0^1(x^2-x^3)\\,dx=\\left[\\frac{x^3}{3}-\\frac{x^4}{4}\\right]_0^1=\\frac13-\\frac14=\\frac1{12}\"></span> square units.</p>"
+      "<p>The area is <span data-math=\"\\int_0^1(x^2-x^3)\\,dx=\\left[\\frac{x^3}{3}-\\frac{x^4}{4}\\right]_0^1=\\frac13-\\frac14-0=\\frac1{12}\"></span> square units.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/integration/finding-areas/level-2/q3",
     "question": "<p>(a) Find the coordinates of the points where the curve <span data-math=\"y=x^3-x^2-4x+4\"></span> crosses the coordinate axes, and sketch the curve.<br>(b) Sketch the curve <span data-math=\"y=x^3-x\"></span> on the same axes.<br>(c) Find the points of intersection of the curves.<br>(d) Find the area between the curves.</p>",
     "steps": [
-      "<p>(a) <span data-math=\"x^3-x^2-4x+4=(x-1)(x^2-4)=(x-1)(x-2)(x+2)\"></span>. The intercepts are <span data-math=\"(-2,0),(1,0),(2,0)\"></span> and <span data-math=\"(0,4)\"></span>.</p>",
+      "<p>(a) First <span data-math=\"f(1)=1-1-4+4=0\"></span>. Then <span data-math=\"x^3-x^2-4x+4=(x-1)(x^2-4)=(x-1)(x-2)(x+2)\"></span>. The intercepts are <span data-math=\"(-2,0),(1,0),(2,0)\"></span> and <span data-math=\"(0,4)\"></span>.</p>",
       "<p>(b) <span data-math=\"x^3-x=x(x-1)(x+1)\"></span>. A sketch near the origin follows; the other intersection at <span data-math=\"x=-4\"></span> lies outside this view.</p>",
       "<p><img src=\"resources/im/y2-integration-area-l2-q3-sol.svg\" alt=\"Solution sketch for question 3\"></p>",
-      "<p>(c) Equating and simplifying gives <span data-math=\"-x^2-3x+4=0\"></span>, or <span data-math=\"(x-1)(x+4)=0\"></span>. The intersections are <span data-math=\"(1,0)\"></span> and <span data-math=\"(-4,-60)\"></span>.</p>",
+      "<p>(c) Equating <span data-math=\"x^3-x^2-4x+4=x^3-x\"></span> and simplifying gives <span data-math=\"-x^2-3x+4=0\"></span>, or <span data-math=\"(x-1)(x+4)=0\"></span>. The intersections are <span data-math=\"(1,0)\"></span> and <span data-math=\"(-4,-60)\"></span>.</p>",
       "<p>(d) Between <span data-math=\"-4\"></span> and <span data-math=\"1\"></span>, the first curve is above the second. The area is <span data-math=\"\\int_{-4}^{1}(-x^2-3x+4)\\,dx=\\left[-\\frac{x^3}{3}-\\frac{3x^2}{2}+4x\\right]_{-4}^1=\\frac{125}{6}\"></span> square units.</p>"
     ]
   },
@@ -32,7 +32,7 @@
     "id": "im/year-2-pure/integration/finding-areas/level-2/q4",
     "question": "<p>(a) Show that the curves <span data-math=\"y=x(x^2-k^2)\"></span> and <span data-math=\"y=k(k^2-x^2)\"></span> intersect at exactly two points.<br>(b) Find, in terms of <span data-math=\"k\"></span>, the area of the region enclosed between the two curves.</p>",
     "steps": [
-      "<p>(a) At an intersection, <span data-math=\"x(x^2-k^2)-k(k^2-x^2)=(x-k)(x+k)^2=0\"></span>. For <span data-math=\"k\\ne0\"></span> there are exactly two distinct points, at <span data-math=\"x=k\"></span> and <span data-math=\"x=-k\"></span>. If <span data-math=\"k=0\"></span> they coincide, so the question implicitly requires <span data-math=\"k\\ne0\"></span>.</p>",
+      "<p>(a) At an intersection, <span data-math=\"x(x^2-k^2)-k(k^2-x^2)=x(x^2-k^2)+k(x^2-k^2)=(x+k)(x+k)(x-k)=0\"></span>. For <span data-math=\"k\\ne0\"></span> there are exactly two distinct points, at <span data-math=\"x=k\"></span> and <span data-math=\"x=-k\"></span>. If <span data-math=\"k=0\"></span> they coincide, so the question implicitly requires <span data-math=\"k\\ne0\"></span>.</p>",
       "<p>(b) For <span data-math=\"k&gt;0\"></span> the region is illustrated below.</p>",
       "<p><img src=\"resources/im/y2-integration-area-l2-q4-sol.svg\" alt=\"Solution sketch for question 4\"></p>",
       "<p>For <span data-math=\"k&gt;0\"></span>, <span data-math=\"\\text{Area}=\\int_{-k}^k[k(k^2-x^2)-x(x^2-k^2)]\\,dx\"></span>.</p>",
