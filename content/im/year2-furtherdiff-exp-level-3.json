@@ -1,0 +1,31 @@
+[
+  {
+    "id": "im/year-2-pure/further-differentiation/exponentials-logarithms/level-3/q1",
+    "question": "<p>(a) Express <span data-math=\"2^x\"></span> in the form <span data-math=\"e^{x\\ln a}\"></span>, for a suitable constant a.<br>(b) Hence, using the chain rule, find the derivative of <span data-math=\"y=2^x\"></span>, expressing <span data-math=\"dy/dx\"></span> as a multiple of <span data-math=\"2^x\"></span>.<br>(c) Express <span data-math=\"y=x^x\"></span> as an exponential, and hence find the derivative of <span data-math=\"y=x^x,\\ x&gt;0\"></span>. Also find the exact coordinates of the stationary point on the curve.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"2^x=e^{\\ln(2^x)}=e^{x\\ln2}\"></span>, so <span data-math=\"a=2\"></span>.</p>",
+      "<p>(b) The chain rule gives <span data-math=\"dy/dx=e^{x\\ln2}\\ln2=2^x\\ln2\"></span>.</p>",
+      "<p>(c) <span data-math=\"x^x=e^{x\\ln x}\"></span>. The derivative of the exponent is <span data-math=\"\\ln x+1\"></span>, so <span data-math=\"dy/dx=(1+\\ln x)e^{x\\ln x}=(1+\\ln x)x^x\"></span>.</p>",
+      "<p>The exponential factor is nonzero, so stationarity requires <span data-math=\"\\ln x=-1\"></span>, i.e. <span data-math=\"x=e^{-1}\"></span>. The point is <span data-math=\"(e^{-1},(e^{-1})^{e^{-1}})\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/exponentials-logarithms/level-3/q2",
+    "question": "<p>(a) Given that <span data-math=\"y=\\ln x\"></span>, express x as a function of y and hence prove that <span data-math=\"dy/dx=1/x\"></span>.<br>(b) Given <span data-math=\"y=\\ln(\\ln x)\"></span>, use the chain rule to find an expression for <span data-math=\"dy/dx\"></span>.<br>(c) By first simplifying <span data-math=\"y=\\ln(\\ln x^x)\"></span>, show that <span data-math=\"dy/dx=(1+\\ln x)/(x\\ln x)\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x=e^y\"></span> gives <span data-math=\"dx/dy=e^y=x\"></span> and <span data-math=\"dy/dx=1/(dx/dy)=1/x\"></span>.</p>",
+      "<p>(b) With <span data-math=\"u=\\ln x\"></span>, <span data-math=\"dy/dx=(1/u)(1/x)=1/(x\\ln x)\"></span>.</p>",
+      "<p>(c) On the real domain <span data-math=\"x&gt;1\"></span>, <span data-math=\"y=\\ln(x\\ln x)=\\ln x+\\ln(\\ln x)\"></span>. Thus <span data-math=\"dy/dx=1/x+1/(x\\ln x)=(1+\\ln x)/(x\\ln x)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/exponentials-logarithms/level-3/q3",
+    "question": "<p>(a) Given that <span data-math=\"f(x)=\\ln(1+x)-x+\\frac12x^2,\\ x\\ge0\"></span>, find <span data-math=\"f&#x27;(x)\"></span>.<br>(b) Show that <span data-math=\"f&#x27;(x)&gt;0\"></span> for <span data-math=\"x&gt;0\"></span>, and deduce that <span data-math=\"\\ln(1+x)&gt;x-\\frac12x^2,\\ x&gt;0\"></span>.<br>(c) Similarly show that <span data-math=\"\\ln(1+x)&lt;x-\\frac12x^2+\\frac13x^3,\\ x&gt;0\"></span>.<br>(d) Hence show that <span data-math=\"3/8&lt;\\ln(3/2)&lt;5/12\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"f&#x27;(x)=1/(1+x)-1+x=x^2/(1+x)\"></span>.</p>",
+      "<p>(b) For <span data-math=\"x&gt;0\"></span> both numerator and denominator are positive, so <span data-math=\"f&#x27;(x)&gt;0\"></span>. Since <span data-math=\"f(0)=0\"></span>, <span data-math=\"f(x)&gt;0\"></span>, giving the stated lower bound.</p>",
+      "<p>(c) Let <span data-math=\"g(x)=\\ln(1+x)-x+x^2/2-x^3/3\"></span>. Then <span data-math=\"g&#x27;(x)=1/(1+x)-1+x-x^2=-x^3/(1+x)&lt;0\"></span> for <span data-math=\"x&gt;0\"></span>. Since <span data-math=\"g(0)=0\"></span>, <span data-math=\"g(x)&lt;0\"></span>, proving the upper bound.</p>",
+      "<p>(d) Put <span data-math=\"x=1/2\"></span>: the lower bound is <span data-math=\"1/2-1/8=3/8\"></span> and the upper bound is <span data-math=\"1/2-1/8+1/24=5/12\"></span>. Therefore <span data-math=\"3/8&lt;\\ln(3/2)&lt;5/12\"></span>.</p>"
+    ]
+  }
+]
