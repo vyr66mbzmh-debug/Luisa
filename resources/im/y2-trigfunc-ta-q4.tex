@@ -1,0 +1,12 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.018cm,y=1.2cm]
+\draw[->] (-10,0)--(370,0) node[right] {$x$};\draw[->] (0,-2.5)--(0,2.5) node[above] {$y$};
+\begin{scope}\clip (0,-2.5) rectangle (360,2.5);
+\draw[blue,thick,domain=0:360,samples=180] plot (\x,{sin(\x)});
+\draw[red,thick,domain=5:175,samples=180] plot (\x,{cos(\x)/sin(\x)});
+\draw[red,thick,domain=185:355,samples=180] plot (\x,{cos(\x)/sin(\x)});\end{scope}
+\draw[dashed] (180,-2.5)--(180,2.5);\fill (51.827,0.786) circle (2pt);\fill (308.173,-.786) circle (2pt);
+\node[below] at (180,0) {$180^\circ$};\node[below] at (360,0) {$360^\circ$};\end{tikzpicture}
+\end{document}

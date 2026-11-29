@@ -1,0 +1,63 @@
+[
+  {
+    "id": "im/year-2-pure/trigonometric-functions/reciprocal-inverse/level-2/q1",
+    "question": "<p>Simplify the following expressions.<br>(a) <span data-math=\"(1-\\sec^2x)/(1-\\operatorname{cosec}^2x)\"></span><br>(b) <span data-math=\"(1-\\sin^2x)/(1+\\tan^2x)\"></span><br>(c) <span data-math=\"\\sin x/(1+\\cot^2x)\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"(1-\\sec^2x)/(1-\\operatorname{cosec}^2x)=(-\\tan^2x)/(-\\cot^2x)=\\tan^4x\"></span>.</p>",
+      "<p>(b) <span data-math=\"(1-\\sin^2x)/(1+\\tan^2x)=\\cos^2x/\\sec^2x=\\cos^4x\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\sin x/(1+\\cot^2x)=\\sin x/\\operatorname{cosec}^2x=\\sin^3x\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-functions/reciprocal-inverse/level-2/q2",
+    "question": "<p>Solve the following equations for <span data-math=\"0^\\circ\\le x\\le180^\\circ\"></span>.<br>(a) <span data-math=\"\\operatorname{cosec}(x+10^\\circ)=3\"></span><br>(b) <span data-math=\"\\cot(x-30^\\circ)=0.45\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\sin(x+10^\\circ)=1/3\"></span>. In the relevant quadrants <span data-math=\"x+10^\\circ\\approx19.5^\\circ\"></span> or <span data-math=\"160.5^\\circ\"></span>, so <span data-math=\"x\\approx9.5^\\circ,150.5^\\circ\"></span> (1 d.p.).</p>",
+      "<p>(b) <span data-math=\"\\tan(x-30^\\circ)=1/0.45\"></span>. The solution in the interval is <span data-math=\"x-30^\\circ\\approx65.8^\\circ\"></span>, so <span data-math=\"x\\approx95.8^\\circ\"></span> (3 s.f.).</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-functions/reciprocal-inverse/level-2/q3",
+    "question": "<p>For the function <span data-math=\"f(x)=1+\\sin2x\"></span> with domain <span data-math=\"-\\pi/4\\le x\\le\\pi/4\"></span>:<br>(a) state the range of the function<br>(b) find the inverse of the function, and give its domain<br>(c) sketch the function and its inverse on the same graph.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"0\\le f(x)\\le2\"></span>.</p>",
+      "<p>(b) <span data-math=\"x=1+\\sin2y\\Rightarrow2y=\\arcsin(x-1)\"></span>, hence <span data-math=\"f^{-1}(x)=\\frac12\\arcsin(x-1)\"></span> for <span data-math=\"0\\le x\\le2\"></span>.</p>",
+      "<p>(c) The two graphs are reflections in <span data-math=\"y=x\"></span>.</p><img src=\"resources/im/y2-trigfunc-l2-q3.svg\" alt=\"Function one plus sine two x and its inverse\">"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-functions/reciprocal-inverse/level-2/q4",
+    "question": "<p>For the function <span data-math=\"f(x)=\\frac12\\tan(x-\\pi/2)\"></span> with domain <span data-math=\"0&lt;x&lt;\\pi\"></span>:<br>(a) state the range of the function<br>(b) find the inverse of the function, and give its domain<br>(c) sketch the function and its inverse on the same graph.</p>",
+    "steps": [
+      "<p>(a) The range is <span data-math=\"\\mathbb R\"></span>.</p>",
+      "<p>(b) <span data-math=\"x=\\frac12\\tan(y-\\pi/2)\\Rightarrow2x=\\tan(y-\\pi/2)\\Rightarrow y=\\arctan(2x)+\\pi/2\"></span>. Thus <span data-math=\"f^{-1}(x)=\\arctan(2x)+\\pi/2\"></span> for <span data-math=\"x\\in\\mathbb R\"></span>.</p>",
+      "<p>(c) The graphs are reflections in <span data-math=\"y=x\"></span>.</p><img src=\"resources/im/y2-trigfunc-l2-q4.svg\" alt=\"Shifted tangent function and its inverse\">"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-functions/reciprocal-inverse/level-2/q5",
+    "question": "<p>Prove the following identities.<br>(a) <span data-math=\"\\tan^2\\theta+\\cot^2\\theta\\equiv\\sec^2\\theta+\\operatorname{cosec}^2\\theta-2\"></span><br>(b) <span data-math=\"\\sec^2\\theta\\equiv\\operatorname{cosec}\\theta/(\\operatorname{cosec}\\theta-\\sin\\theta)\"></span><br>(c) <span data-math=\"(1-\\cos\\theta)(1+\\sec\\theta)\\equiv\\sin\\theta\\tan\\theta\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\tan^2\\theta+\\cot^2\\theta=(\\sec^2\\theta-1)+(\\operatorname{cosec}^2\\theta-1)\"></span>, giving the right-hand side.</p>",
+      "<p>(b) Multiply numerator and denominator by <span data-math=\"\\sin\\theta\"></span>: <span data-math=\"\\operatorname{cosec}\\theta/(\\operatorname{cosec}\\theta-\\sin\\theta)=1/(1-\\sin^2\\theta)=1/\\cos^2\\theta=\\sec^2\\theta\"></span>.</p>",
+      "<p>(c) Expanding and using <span data-math=\"\\cos\\theta\\sec\\theta=1\"></span> gives <span data-math=\"(1-\\cos\\theta)(1+\\sec\\theta)=\\sec\\theta-\\cos\\theta=(1-\\cos^2\\theta)/\\cos\\theta=\\sin\\theta\\tan\\theta\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-functions/reciprocal-inverse/level-2/q6",
+    "question": "<p>Solve the following equations for <span data-math=\"0^\\circ\\le x\\le360^\\circ\"></span>.<br>(a) <span data-math=\"2\\tan x\\operatorname{cosec}x=3\"></span><br>(b) <span data-math=\"\\tan^2x=\\sec x\\tan x\"></span>.</p>",
+    "steps": [
+      "<p>(a) Where the original expression is defined, <span data-math=\"2\\tan x\\operatorname{cosec}x=2/\\cos x\"></span>. Hence <span data-math=\"\\cos x=2/3\"></span> and <span data-math=\"x\\approx48.2^\\circ,311.8^\\circ\"></span>.</p>",
+      "<p>(b) Substitution gives <span data-math=\"\\sin^2x=\\sin x\"></span> where <span data-math=\"\\cos x\\ne0\"></span>. Hence <span data-math=\"\\sin x=0\"></span> or 1, but 1 is excluded because cosine is zero. The solutions are <span data-math=\"0^\\circ,180^\\circ,360^\\circ\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-functions/reciprocal-inverse/level-2/q7",
+    "question": "<p>Solve the following for <span data-math=\"-180^\\circ\\le x\\le180^\\circ\"></span>.<br>(a) <span data-math=\"2\\tan x-\\cot x=1\"></span><br>(b) <span data-math=\"2\\cos x=3-\\sec x\"></span><br>(c) <span data-math=\"\\tan^2x=\\sec x+5\"></span>.</p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"t=\\tan x\"></span>; <span data-math=\"2t-1/t=1\\Rightarrow2t^2-t-1=(2t+1)(t-1)=0\"></span>. Thus <span data-math=\"t=-1/2\"></span> or 1, giving <span data-math=\"x\\approx-135^\\circ,-26.6^\\circ,45^\\circ,153.4^\\circ\"></span>.</p>",
+      "<p>(b) Multiplying by nonzero <span data-math=\"\\cos x\"></span> gives <span data-math=\"2\\cos^2x-3\\cos x+1=(2\\cos x-1)(\\cos x-1)=0\"></span>. Therefore <span data-math=\"x=-60^\\circ,0^\\circ,60^\\circ\"></span>.</p>",
+      "<p>(c) Using <span data-math=\"\\tan^2x=\\sec^2x-1\"></span> gives <span data-math=\"\\sec^2x-\\sec x-6=(\\sec x-3)(\\sec x+2)=0\"></span>. Thus <span data-math=\"\\cos x=1/3\"></span> or <span data-math=\"-1/2\"></span>, giving <span data-math=\"x\\approx-120^\\circ,-70.5^\\circ,70.5^\\circ,120^\\circ\"></span>.</p>"
+    ]
+  }
+]

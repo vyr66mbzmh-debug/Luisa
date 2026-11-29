@@ -1,0 +1,9 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.025cm,y=.0045cm]
+\draw[->] (-10,0)--(195,0) node[right] {$D$};\draw[->] (0,-50)--(0,1250) node[above] {$M$};
+\draw[dotted,thick,domain=0:183,samples=150] plot (\x,{741+376*cos(180*(\x/183))});
+\foreach \x in {0,20,...,180} {\draw (\x,0)--(\x,-20) node[below] {\tiny\x};}
+\foreach \y in {200,400,...,1200} {\draw (0,\y)--(-3,\y) node[left] {\tiny\y};}\end{tikzpicture}
+\end{document}
