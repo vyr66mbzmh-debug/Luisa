@@ -1,0 +1,8 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=1cm,y=1cm]
+\draw[->] (-1,0)--(2.5,0) node[right] {$x$};\draw[->] (0,-.5)--(0,4.5) node[above] {$y$};
+\begin{scope}\clip (-1,-.5) rectangle (2.5,4.5);\draw[very thick,blue,domain=-1:2.5,samples=180] plot (\x,{3*(\x)^4-8*(\x)^3+6*(\x)^2+1});\end{scope}
+\fill (0,1) circle (2pt) node[above left] {$(0,1)$};\fill (1,2) circle (2pt) node[above] {$(1,2)$};\end{tikzpicture}
+\end{document}
