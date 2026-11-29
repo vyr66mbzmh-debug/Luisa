@@ -14,7 +14,7 @@
     "question": "<p>(a) Given that <span data-math=\"2\\sin\\theta+3\\cos\\theta=R\\sin(\\theta+\\alpha)\"></span>, show that <span data-math=\"R\\cos\\alpha=2\"></span> and <span data-math=\"R\\sin\\alpha=3\"></span>.<br>(b) Hence find the values of R and α, given that <span data-math=\"R&gt;0\"></span> and <span data-math=\"0^\\circ&lt;\\alpha&lt;90^\\circ\"></span>.</p>",
     "steps": [
       "<p>(a) Expand <span data-math=\"R\\sin(\\theta+\\alpha)=R\\cos\\alpha\\sin\\theta+R\\sin\\alpha\\cos\\theta\"></span> and compare coefficients to obtain the two relations.</p>",
-      "<p>(b) Squaring and adding gives <span data-math=\"R^2=2^2+3^2=13\"></span>, so <span data-math=\"R=\\sqrt{13}\"></span>. Dividing gives <span data-math=\"\\tan\\alpha=3/2\"></span>, so <span data-math=\"\\alpha\\approx56.3^\\circ\"></span>.</p>"
+      "<p>From the coefficient equations, <span data-math=\"R^2\\cos^2\\alpha=4,\\quad R^2\\sin^2\\alpha=9,\\quad(R\\sin\\alpha)/(R\\cos\\alpha)=3/2\"></span>.</p><p>(b) Squaring and adding gives <span data-math=\"R^2=2^2+3^2=13\"></span>, so <span data-math=\"R=\\sqrt{13}\"></span>. Dividing gives <span data-math=\"\\tan\\alpha=3/2\"></span>, so <span data-math=\"\\alpha\\approx56.3^\\circ\"></span>.</p>"
     ]
   },
   {
@@ -22,7 +22,7 @@
     "question": "<p>(a) Given that <span data-math=\"\\sin\\theta-4\\cos\\theta=R\\sin(\\theta-\\alpha)\"></span>, show that <span data-math=\"R\\cos\\alpha=1\"></span> and <span data-math=\"R\\sin\\alpha=4\"></span>.<br>(b) Hence find the values of R and α, given that <span data-math=\"R&gt;0\"></span> and <span data-math=\"0^\\circ&lt;\\alpha&lt;90^\\circ\"></span>.</p>",
     "steps": [
       "<p>(a) Expand <span data-math=\"R\\sin(\\theta-\\alpha)=R\\cos\\alpha\\sin\\theta-R\\sin\\alpha\\cos\\theta\"></span> and compare coefficients.</p>",
-      "<p>(b) <span data-math=\"R^2=1+16=17\"></span>, so <span data-math=\"R=\\sqrt{17}\"></span>; <span data-math=\"\\tan\\alpha=4\"></span> gives <span data-math=\"\\alpha\\approx76.0^\\circ\"></span>.</p>"
+      "<p>From the coefficient equations, <span data-math=\"R^2\\cos^2\\alpha=1,\\quad R^2\\sin^2\\alpha=16,\\quad(R\\sin\\alpha)/(R\\cos\\alpha)=4/1\"></span>.</p><p>(b) <span data-math=\"R^2=1+16=17\"></span>, so <span data-math=\"R=\\sqrt{17}\"></span>; <span data-math=\"\\tan\\alpha=4\"></span> gives <span data-math=\"\\alpha\\approx76.0^\\circ\"></span>.</p>"
     ]
   },
   {
@@ -30,7 +30,7 @@
     "question": "<p>(a) Given that <span data-math=\"4\\cos\\theta-5\\sin\\theta=R\\cos(\\theta+\\alpha)\"></span>, show that <span data-math=\"R\\cos\\alpha=4\"></span> and <span data-math=\"R\\sin\\alpha=5\"></span>.<br>(b) Hence find the values of R and α, given that <span data-math=\"R&gt;0\"></span> and <span data-math=\"0^\\circ&lt;\\alpha&lt;90^\\circ\"></span>.</p>",
     "steps": [
       "<p>(a) <span data-math=\"R\\cos(\\theta+\\alpha)=R\\cos\\alpha\\cos\\theta-R\\sin\\alpha\\sin\\theta\"></span>. Compare coefficients.</p>",
-      "<p>(b) <span data-math=\"R^2=16+25=41\"></span>, so <span data-math=\"R=\\sqrt{41}\"></span>; <span data-math=\"\\tan\\alpha=5/4\"></span> gives <span data-math=\"\\alpha\\approx51.3^\\circ\"></span>.</p>"
+      "<p>From the coefficient equations, <span data-math=\"R^2\\cos^2\\alpha=16,\\quad R^2\\sin^2\\alpha=25,\\quad(R\\sin\\alpha)/(R\\cos\\alpha)=5/4\"></span>.</p><p>(b) <span data-math=\"R^2=16+25=41\"></span>, so <span data-math=\"R=\\sqrt{41}\"></span>; <span data-math=\"\\tan\\alpha=5/4\"></span> gives <span data-math=\"\\alpha\\approx51.3^\\circ\"></span>.</p>"
     ]
   },
   {
@@ -38,7 +38,7 @@
     "question": "<p>(a) Given that <span data-math=\"3\\sin\\theta+\\cos\\theta=R\\cos(\\theta-\\alpha)\"></span>, show that <span data-math=\"R\\cos\\alpha=1\"></span> and <span data-math=\"R\\sin\\alpha=3\"></span>.<br>(b) Hence find the values of R and α, given that <span data-math=\"R&gt;0\"></span> and <span data-math=\"0^\\circ&lt;\\alpha&lt;90^\\circ\"></span>.</p>",
     "steps": [
       "<p>(a) <span data-math=\"R\\cos(\\theta-\\alpha)=R\\cos\\alpha\\cos\\theta+R\\sin\\alpha\\sin\\theta\"></span>. Compare coefficients.</p>",
-      "<p>(b) <span data-math=\"R^2=1+9=10\"></span>, so <span data-math=\"R=\\sqrt{10}\"></span>; <span data-math=\"\\tan\\alpha=3\"></span> gives <span data-math=\"\\alpha\\approx71.6^\\circ\"></span>.</p>"
+      "<p>From the coefficient equations, <span data-math=\"R^2\\cos^2\\alpha=1,\\quad R^2\\sin^2\\alpha=9,\\quad(R\\sin\\alpha)/(R\\cos\\alpha)=3/1\"></span>.</p><p>(b) <span data-math=\"R^2=1+9=10\"></span>, so <span data-math=\"R=\\sqrt{10}\"></span>; <span data-math=\"\\tan\\alpha=3\"></span> gives <span data-math=\"\\alpha\\approx71.6^\\circ\"></span>.</p>"
     ]
   }
 ]
