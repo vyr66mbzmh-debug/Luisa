@@ -153,6 +153,33 @@ class PapersSelection(unittest.TestCase):
         self.page.locator('.question-card button[data-add]').first.click()
         self.assertIn('10 marks', self.page.locator('#papers-exam-summary').inner_text())
 
+    def test_im_assessment_difficulty_and_exam_mode_controls(self):
+        self.page.unroute('**/papers-print.js')
+        self.page.unroute('**/im-catalogue.json')
+        self.page.reload()
+        self.page.wait_for_selector('#papers-source-im:enabled')
+        for source in ('practice', 'exam-style', 'past-papers'):
+            self.page.locator('#papers-source-' + source).uncheck()
+        self.page.locator('#papers-source-im').check()
+        self.page.locator('#papers-exam > summary').click()
+        self.page.wait_for_function("document.querySelector('.generate-panel').inert")
+        self.assertTrue(self.page.locator('.generate-panel').evaluate('(panel) => panel.inert'))
+        self.assertTrue(self.page.locator('#papers-generate').is_disabled())
+        self.page.locator('#papers-browse').click()
+        for difficulty in ('easy', 'medium', 'difficult'):
+            self.page.locator('#papers-difficulty').select_option(difficulty)
+            self.page.wait_for_selector('.question-card details summary')
+            self.page.wait_for_function("document.querySelector('#papers-questions').getAttribute('aria-busy') === 'false'")
+            self.assertGreater(self.page.locator('.question-card').count(), 0)
+            self.assertTrue(all('topic assessment' in text for text in self.page.locator('.question-card .source-label').all_text_contents()))
+            self.assertTrue(all(difficulty in text.lower() for text in self.page.locator('.question-card .question-meta').all_text_contents()))
+        summaries = self.page.locator('.question-card').first.locator('details summary').all_text_contents()
+        self.assertEqual(summaries, ['Worked solution / Mark scheme'])
+        self.page.locator('#papers-exam > summary').click()
+        self.page.wait_for_function("!document.querySelector('.generate-panel').inert")
+        self.assertFalse(self.page.locator('.generate-panel').evaluate('(panel) => panel.inert'))
+        self.assertTrue(self.page.locator('#papers-generate').is_enabled())
+
     def test_invalid_im_assessment_is_not_available_in_teacher_papers(self):
         self.page.unroute('**/papers-print.js')
         self.page.unroute('**/im-catalogue.json')
