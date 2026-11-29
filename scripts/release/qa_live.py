@@ -517,6 +517,9 @@ def exam_checks(p, role, out, expected24):
     if p.locator('#papers-clear').is_enabled():
         p.locator('#papers-clear').click()
     p.locator('#papers-browse').click()
+    # Browsing loads asynchronously; do not mistake the loading state for
+    # an absent question and skip the first page.
+    expect(p.locator('[data-add]').first).to_be_visible(timeout=90000)
     for ident in expected24:
         while not p.locator(f'[data-add="{ident}"]').count():
             first = p.locator('[data-add]').first
