@@ -1,0 +1,9 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=1.4cm,y=1.4cm]
+\draw[->] (-.1,0)--(3.3,0) node[right] {$x$};\draw[->] (0,-1.4)--(0,1.4) node[above] {$y$};
+\draw[thick,orange!80!black,domain=0:3.14159,samples=100] plot (\x,{cos(\x r)});
+\draw[thick,red,domain=0:3.14159,samples=100] plot (\x,{sin((\x/2) r)});
+\fill (1.0472,.5) circle (1.5pt) node[above] {$P$};
+\end{tikzpicture}
+\end{document}

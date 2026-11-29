@@ -1,0 +1,28 @@
+[
+  {
+    "id": "im/year-2-pure/trigonometric-identities/alternative-forms/level-3/q1",
+    "question": "<p>Find the points of intersection of the curves <span data-math=\"y=\\cos x\"></span> and <span data-math=\"y=2+\\sqrt3\\sin x\"></span> for <span data-math=\"0&lt;x&lt;9\\pi\"></span>.</p>",
+    "steps": [
+      "<p>Equating gives <span data-math=\"\\cos x-\\sqrt3\\sin x=2\"></span>. Write the left side as <span data-math=\"R\\cos(x+\\alpha)\"></span>, where <span data-math=\"R\\cos\\alpha=1,R\\sin\\alpha=\\sqrt3\"></span>. Thus <span data-math=\"R=2,\\alpha=\\pi/3\"></span>.</p>",
+      "<p>Hence <span data-math=\"\\cos(x+\\pi/3)=1\"></span>. In the interval, <span data-math=\"x+\\pi/3=2\\pi,4\\pi,6\\pi,8\\pi\"></span>, giving <span data-math=\"x=5\\pi/3,11\\pi/3,17\\pi/3,23\\pi/3\"></span>. At each point <span data-math=\"y=\\cos x=1/2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-identities/alternative-forms/level-3/q2",
+    "question": "<p>(a) Verify that <span data-math=\"x=\\pi/4\"></span> is a root of the equation <span data-math=\"2\\sqrt5\\sin x+4\\sqrt5\\cos x=3\\sqrt{10}\"></span>.<br>(b) Show further that <span data-math=\"2\\sqrt5\\sin x+4\\sqrt5\\cos x=R\\sin(x+\\theta)\"></span>, where R is a constant to be determined and <span data-math=\"\\theta=\\arctan2\"></span>.<br>(c) Hence, or otherwise, show that <span data-math=\"\\pi=4\\arcsin(3/\\sqrt{10})-4\\arctan2\"></span>.</p>",
+    "steps": [
+      "<p>(a) At <span data-math=\"x=\\pi/4\"></span> both sine and cosine equal <span data-math=\"\\sqrt2/2\"></span>. The left side is <span data-math=\"2\\sqrt5(\\sqrt2/2)+4\\sqrt5(\\sqrt2/2)=3\\sqrt{10}\"></span>.</p>",
+      "<p>(b) Compare <span data-math=\"R\\cos\\theta=2\\sqrt5\"></span> and <span data-math=\"R\\sin\\theta=4\\sqrt5\"></span>. Thus <span data-math=\"R=10\"></span> and <span data-math=\"\\tan\\theta=2\"></span>, giving <span data-math=\"\\theta=\\arctan2\"></span>.</p>",
+      "<p>(c) The printed identity is false: its right side is approximately 0.568, not π. From (a) and (b), <span data-math=\"\\sin(\\pi/4+\\arctan2)=3/\\sqrt{10}\"></span>. The angle lies in quadrant II, so the principal inverse gives <span data-math=\"\\arcsin(3/\\sqrt{10})=3\\pi/4-\\arctan2\"></span>. Rearranging yields the source solution’s corrected identity <span data-math=\"\\pi=\\frac43[\\arcsin(3/\\sqrt{10})+\\arctan2]\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-identities/alternative-forms/level-3/q3",
+    "question": "<p>The function <span data-math=\"g(x)\"></span> is defined by <span data-math=\"g(x)=7\\cos^2x+\\sin^2x-8\\sin x\\cos x\"></span>.<br>(a) Show that <span data-math=\"g(x)\"></span> can be expressed in the form <span data-math=\"a+b\\cos(2x+\\alpha)\"></span> where <span data-math=\"\\tan\\alpha=4/3\"></span> and a and b are constants to be determined.<br>(b) Find the greatest and the least values of <span data-math=\"g(x)\"></span>.<br>(c) Find, in exact form, the least positive value of x for which <span data-math=\"g(x)=0\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"g(x)=6\\cos^2x+1-8\\sin x\\cos x=4+3\\cos2x-4\\sin2x\"></span>. Comparing with <span data-math=\"4+b\\cos(2x+\\alpha)\"></span> gives <span data-math=\"b\\cos\\alpha=3,b\\sin\\alpha=4\"></span>, so <span data-math=\"a=4,b=5,\\tan\\alpha=4/3\"></span>.</p>",
+      "<p>(b) The greatest value is 9 and the least is −1.</p>",
+      "<p>(c) <span data-math=\"g(x)=0\"></span> requires <span data-math=\"\\cos(2x+\\alpha)=-4/5\"></span>. Let <span data-math=\"\\cos\\beta=4/5\"></span>. The 3–4–5 triangle gives <span data-math=\"\\alpha+\\beta=\\pi/2\"></span>. The first eligible angle is <span data-math=\"2x+\\alpha=\\pi-\\beta=\\pi/2+\\alpha\"></span>, hence <span data-math=\"x=\\pi/4\"></span>.</p><img src=\"resources/im/y2-alt-l3-triangle.svg\" alt=\"Three four five triangle showing alpha and beta\">"
+    ]
+  }
+]
