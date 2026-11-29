@@ -1,9 +1,10 @@
 \documentclass[tikz,border=5pt]{standalone}
-\begin{document}
-\begin{tikzpicture}[scale=.5,line join=round]
-\draw[line width=14mm,draw=orange!25] (0,0)--(8,0)--(0,6)--cycle;
-\fill[white] (0,0)--(8,0)--(0,6)--cycle;\draw (0,0)--(8,0)--(0,6)--cycle;
+\begin{document}\begin{tikzpicture}[scale=.5,line join=round]
+\fill[orange!20] (-1,0)--(-1,6) arc (180:53.1301:1)--(8.6,.8) arc (53.1301:-90:1)--(0,-1) arc (-90:-180:1)--cycle;
+\fill[white] (0,0)--(8,0)--(0,6)--cycle;
+\draw[orange!70!black] (-1,0)--(-1,6) arc (180:53.1301:1)--(8.6,.8) arc (53.1301:-90:1)--(0,-1) arc (-90:-180:1)--cycle;
+\draw[orange!70!black] (0,0)--(-1,0) (0,0)--(0,-1) (0,6)--(-1,6) (0,6)--(.6,6.8) (8,0)--(8.6,.8) (8,0)--(8,-1);
+\draw (0,0)--(8,0)--(0,6)--cycle;
 \node[left] at (0,3) {$6$};\node[below] at (4,0) {$8$};\node[above right] at (4,3) {$10$};
 \node[above left] at (0,6) {$A$};\node[below right] at (8,0) {$B$};\node[below left] at (0,0) {$C$};\draw (0,.35)--(.35,.35)--(.35,0);
-\end{tikzpicture}
-\end{document}
+\end{tikzpicture}\end{document}
