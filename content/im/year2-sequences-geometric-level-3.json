@@ -16,9 +16,9 @@
     "steps": [
       "<p>(a) Generally the consecutive terms have neither a constant difference nor a constant ratio. For <span data-math=\"x=1\"></span> the terms are arithmetic; special values such as <span data-math=\"x=0\"></span> also need separate consideration.</p>",
       "<p>(b) <span data-math=\"S_n=1+2x+3x^2+\\cdots+nx^{n-1}\"></span> and <span data-math=\"xS_n=x+2x^2+3x^3+\\cdots+nx^n\"></span>. Subtraction gives <span data-math=\"(1-x)S_n=1+x+\\cdots+x^{n-1}-nx^n\"></span>.</p>",
-      "<p>For <span data-math=\"x\\ne1\"></span>, summing the geometric series and simplifying gives <span data-math=\"S_n=-\\frac{x^n-1}{(x-1)^2}+\\frac{nx^n}{x-1}\"></span>. At <span data-math=\"x=1\"></span>, <span data-math=\"S_n=n(n+1)/2\"></span>.</p>",
+      "<p>For <span data-math=\"x\\ne1\"></span>, summing the geometric series gives <span data-math=\"(1-x)S_n=\\frac{x^n-1}{x-1}-nx^n\"></span>; simplifying gives <span data-math=\"S_n=-\\frac{x^n-1}{(x-1)^2}+\\frac{nx^n}{x-1}\"></span>. At <span data-math=\"x=1\"></span>, <span data-math=\"S_n=n(n+1)/2\"></span>.</p>",
       "<p>(c) For A, <span data-math=\"x=2,n=4\"></span> and <span data-math=\"S_4=(4\\cdot2^4)/(2-1)-(2^4-1)/(2-1)^2=49\"></span>; directly <span data-math=\"1+4+12+32=49\"></span>.</p>",
-      "<p>For B, <span data-math=\"x=1/2,n=5\"></span> and the formula gives <span data-math=\"S_5=57/16\"></span>; directly <span data-math=\"1+1+3/4+1/2+5/16=57/16\"></span>.</p>"
+      "<p>For B, <span data-math=\"x=1/2,n=5\"></span> and the formula gives <span data-math=\"S_5=-\\frac{(1/2)^5-1}{(1/2-1)^2}+\\frac{5(1/2)^5}{1/2-1}=57/16\"></span>; directly <span data-math=\"1+1+3/4+1/2+5/16=57/16\"></span>.</p>"
     ]
   },
   {
