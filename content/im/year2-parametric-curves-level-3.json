@@ -1,0 +1,39 @@
+[
+  {
+    "id": "im/year-2-pure/parametric-equations/parametric-curves/level-3/q1",
+    "question": "<p>The curve C has parametric equations <span data-math=\"x=f(t)\"></span> and <span data-math=\"y=g(t)\"></span>, where <span data-math=\"f(t)=2t^2-2\"></span> and <span data-math=\"g(t)=t^3-t\"></span>.<br>(a) Sketch the graphs of <span data-math=\"x=f(t)\"></span> and <span data-math=\"y=g(t)\"></span> and hence find the range of values for <span data-math=\"x\"></span> and <span data-math=\"y\"></span> in the curve C.<br>(b) Find the points where the curve C meets the line <span data-math=\"y=x\"></span>.<br>(c) Show that the Cartesian equation of the curve C is <span data-math=\"8y^2=x^3+2x^2\"></span>. Use graphing software to sketch the curve.</p>",
+    "steps": [
+      "<p>(a) The parameter graphs are shown:</p>",
+      "<p><img src=\"resources/im/y2-param-curves-l3-q1a-sol.svg\" alt=\"Graphs of x and y against t\"></p>",
+      "<p>Their ranges give <span data-math=\"x\\ge-2,\\ y\\in\\mathbb R\"></span>.</p>",
+      "<p>(b) Equating <span data-math=\"x=y\"></span> gives <span data-math=\"t^3-t=2t^2-2\"></span>, or <span data-math=\"t^3-2t^2-t+2=0\"></span>.</p>",
+      "<p>Since <span data-math=\"t=1\"></span> is a root, <span data-math=\"(t-1)(t^2-t-2)=(t-1)(t+1)(t-2)=0\"></span>. The points are <span data-math=\"(0,0)\"></span> at <span data-math=\"t=\\pm1\"></span> and <span data-math=\"(6,6)\"></span> at <span data-math=\"t=2\"></span>.</p>",
+      "<p>(c) <span data-math=\"t^2=(x+2)/2\"></span> and <span data-math=\"y=t(t^2-1)\"></span>. Thus <span data-math=\"y^2=t^2(t^2-1)^2=\\frac{x+2}{2}(\\frac{x}{2})^2\"></span>, so <span data-math=\"8y^2=x^2(x+2)=x^3+2x^2\"></span>.</p>",
+      "<p><img src=\"resources/im/y2-param-curves-l3-q1c-sol.svg\" alt=\"Graph of eight y squared equals x cubed plus two x squared\"></p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/parametric-equations/parametric-curves/level-3/q2",
+    "question": "<p>The folium of Descartes (the Latin word folium means leaf) is defined by the equation <span data-math=\"x^3+y^3=3xy\"></span>. The curve is shown in the diagram below.</p><p><img src=\"resources/im/y2-param-curves-l3-q2.svg\" alt=\"Folium of Descartes with its asymptote\"></p><p>(a) Show that the curve is symmetric in the line <span data-math=\"y=x\"></span>.<br>(b) By using the substitution <span data-math=\"y=tx\"></span>, show that the parametric equations of the curve are <span data-math=\"x=\\frac{3t}{1+t^3}\"></span> and <span data-math=\"y=\\frac{3t^2}{1+t^3}\"></span>.<br>(c) Find the points where the curve meets the line <span data-math=\"y=x\"></span>.<br>(d) By using implicit differentiation, show that the maximum point on the leaf (first quadrant) corresponds to <span data-math=\"t=2^{1/3}\"></span> and find the coordinates of the maximum point.</p>",
+    "steps": [
+      "<p>(a) If <span data-math=\"(a,b)\"></span> lies on the curve, <span data-math=\"a^3+b^3=3ab\"></span>. Interchanging <span data-math=\"a\"></span> and <span data-math=\"b\"></span> leaves the equation unchanged, so <span data-math=\"(b,a)\"></span> also lies on it.</p>",
+      "<p>(b) Substitute <span data-math=\"y=tx\"></span>: <span data-math=\"x^3+(tx)^3=3tx^2\"></span>. For <span data-math=\"x\\ne0\"></span>, <span data-math=\"x(1+t^3)=3t\"></span>. Thus <span data-math=\"x=\\frac{3t}{1+t^3},\\ y=\\frac{3t^2}{1+t^3}\"></span>, with <span data-math=\"t\\ne-1\"></span>. The origin is included at <span data-math=\"t=0\"></span>.</p>",
+      "<p>(c) <span data-math=\"3t/(1+t^3)=3t^2/(1+t^3)\"></span> gives <span data-math=\"t(t-1)=0\"></span>. The intersections are <span data-math=\"(0,0)\"></span> and <span data-math=\"(3/2,3/2)\"></span>.</p>",
+      "<p>(d) Implicit differentiation yields <span data-math=\"3x^2+3y^2\\frac{dy}{dx}=3y+3x\\frac{dy}{dx}\"></span>. At a horizontal tangent <span data-math=\"dy/dx=0\"></span>, so <span data-math=\"x^2=y\"></span>.</p>",
+      "<p>Substitute the parametrisation: <span data-math=\"\\left(\\frac{3t}{1+t^3}\\right)^2=\\frac{3t^2}{1+t^3}\"></span>. Hence <span data-math=\"9t^2=3t^2(1+t^3)\"></span> and <span data-math=\"3t^2(t^3-2)=0\"></span>.</p>",
+      "<p>The non-origin maximum has <span data-math=\"t=2^{1/3}\"></span>. Its coordinates are <span data-math=\"(2^{1/3},2^{2/3})\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/parametric-equations/parametric-curves/level-3/q3",
+    "question": "<p>A curve has parametric equations <span data-math=\"x=\\cos^2t,\\ y=\\frac12\\sin2t\"></span>, where <span data-math=\"0\\le t&lt;\\pi\"></span>.<br>(a) Show that the curve is a circle and find its Cartesian equation.<br>(b) Sketch the curve and indicate in your diagram the points on the circle for <span data-math=\"t=0\"></span>, <span data-math=\"t=\\pi/4\"></span> and <span data-math=\"t=\\pi/2\"></span>.<br>(c) Given that <span data-math=\"\\theta\"></span> is the angle at the centre of the circle between the <span data-math=\"x\"></span>-axis and the line joining the centre and a point P on the circle, show that <span data-math=\"\\tan\\theta=\\tan2t\"></span> for <span data-math=\"0&lt;t&lt;\\pi/2\"></span> and <span data-math=\"\\tan\\theta=-\\tan2t\"></span> for <span data-math=\"\\pi/2&lt;t&lt;\\pi\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=\\sin t\\cos t\"></span>, so <span data-math=\"y^2=\\sin^2t\\cos^2t=(1-\\cos^2t)\\cos^2t=x-x^2\"></span>. Rearranging and completing the square gives <span data-math=\"(x-\\frac12)^2+y^2=\\frac14\"></span>. This is a circle with centre <span data-math=\"(1/2,0)\"></span> and radius <span data-math=\"1/2\"></span>.</p>",
+      "<p>(b) The points are <span data-math=\"(1,0)\"></span> for <span data-math=\"t=0\"></span>, <span data-math=\"(1/2,1/2)\"></span> for <span data-math=\"t=\\pi/4\"></span> and <span data-math=\"(0,0)\"></span> for <span data-math=\"t=\\pi/2\"></span>.</p>",
+      "<p><img src=\"resources/im/y2-param-curves-l3-q3-sol.svg\" alt=\"Circle with the three requested parameter points\"></p>",
+      "<p>(c) The source uses <span data-math=\"\\frac{y}{x-1/2}=\\frac{\\sin2t}{2\\cos^2t-1}=\\tan2t\"></span> for the first interval, and <span data-math=\"\\frac{y}{1/2-x}=\\frac{\\sin2t}{1-2\\cos^2t}=-\\tan2t\"></span> for the second.</p>",
+      "<p>The meaning of the angle is ambiguous: switching the denominator changes the reference direction, and the source diagrams do not cover all points in the intervals. For a consistently oriented angle from the positive <span data-math=\"x\"></span>-axis, the slope is <span data-math=\"\\tan\\theta=y/(x-1/2)=\\tan2t\"></span> wherever defined, in both intervals.</p>",
+      "<p><img src=\"resources/im/y2-param-curves-l3-q3c-sol.svg\" alt=\"Two actual parameter points on the circle showing the change in position\"></p>"
+    ]
+  }
+]
