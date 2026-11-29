@@ -273,7 +273,7 @@
         const workedSteps = official ? row.workedSolutionSteps : row.sourceKind === 'im' ? row.workedSolutionSteps || row.steps : row.steps;
         const markingSteps = official ? row.steps : row.markSchemeSteps;
         const combinedIM = row.sourceKind === 'im' && row.kind === 'assessment';
-        const combinedSteps = combinedIM ? [...(workedSteps || []), ...(markingSteps || []).filter(step => !(workedSteps || []).includes(step))] : workedSteps;
+        const combinedSteps = combinedIM ? row.combinedSolutionSteps || [...(workedSteps || []), ...(markingSteps || []).filter(step => !(workedSteps || []).includes(step))] : workedSteps;
         const solution = includeAnswers && combinedSteps?.length ? answers(combinedSteps) : null;
         const markScheme = !combinedIM && includeAnswers && markingSteps?.length ? answers(markingSteps) : null;
         const noteTarget = markScheme || solution;
