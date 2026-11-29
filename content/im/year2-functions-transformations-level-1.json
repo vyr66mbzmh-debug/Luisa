@@ -1,0 +1,68 @@
+[
+  {
+    "id": "im/year-2-pure/functions/transformations/level-1/q1",
+    "question": "<p>For each of the mappings below:<br>(i) Describe the mapping as either; one-to-one, many-to-one, one-to-many or many-to-many.<br>(ii) State whether the mapping is a function or not.</p><img src=\"resources/im/y2-functions-l1-q1.svg\" alt=\"Four mapping diagrams labelled a to d\">",
+    "steps": [
+      "<p>(a) One-to-many; not a function.</p>",
+      "<p>(b) One-to-one; a function.</p>",
+      "<p>(c) Many-to-many; not a function.</p>",
+      "<p>(d) Many-to-one; a function.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/transformations/level-1/q2",
+    "question": "<p>Three mappings are as follows:<br>A: ‘is a prime factor of’ with domain {2, 3, 5, 7} and range {6, 10, 21, 23}<br>B: ‘is <span data-math=\"\\frac13\"></span> of’ with domain {1, 2, 3, 4} and range {3, 6, 9, 12}<br>C: ‘is the number of factors of’ with domain {1, 2, 3, 4} and range {8, 9, 10, 11}<br>For each mapping:<br>(a) Draw a mapping diagram.<br>(b) Describe the mapping as either; one-to-one, many-to-one, one-to-many or many-to-many.<br>(c) State whether the mapping is a function or not.</p>",
+    "steps": [
+      "<p>(a) A:</p><img src=\"resources/im/y2-functions-l1-q2-a.svg\" alt=\"Mapping A\">",
+      "<p>B:</p><img src=\"resources/im/y2-functions-l1-q2-b.svg\" alt=\"Mapping B\">",
+      "<p>C:</p><img src=\"resources/im/y2-functions-l1-q2-c.svg\" alt=\"Mapping C\">",
+      "<p>(b) A is many-to-many; B is one-to-one; C is one-to-many.</p>",
+      "<p>(c) B is a function; A and C are not functions.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/transformations/level-1/q3",
+    "question": "<p>Find the range of each of the following functions.<br>(a) <span data-math=\"f(x)=1-3x\"></span> where <span data-math=\"x&gt;0\"></span><br>(b) <span data-math=\"f(x)=x^2\"></span> where <span data-math=\"x\\in\\mathbb R\"></span><br>(c) <span data-math=\"f(x)=\\frac1{1+x^2}\"></span> where <span data-math=\"-1\\le x\\le1\"></span>.</p>",
+    "steps": [
+      "<p>(a) The range is <span data-math=\"f(x)&lt;1\"></span>.</p>",
+      "<p>(b) The range is <span data-math=\"f(x)\\ge0\"></span>.</p>",
+      "<p>(c) The maximum is 1 at <span data-math=\"x=0\"></span>; the minimum is <span data-math=\"1/2\"></span> at <span data-math=\"x=\\pm1\"></span>. Hence <span data-math=\"1/2\\le f(x)\\le1\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/transformations/level-1/q4",
+    "question": "<p>Find the range of each of the following functions.<br>(a) <span data-math=\"f(x)=(x+3)^2\"></span> where <span data-math=\"x\\in\\mathbb R^+\"></span><br>(b) <span data-math=\"f(x)=3\\sqrt{x}-9\"></span> where <span data-math=\"x\\in\\mathbb R,\\ 0\\le x&lt;100\"></span><br>(c) <span data-math=\"f(x)=\\sin x\"></span> where <span data-math=\"x\\in\\mathbb R\"></span><br>(d) <span data-math=\"f(x)=e^x\"></span> where <span data-math=\"x\\in\\mathbb R\"></span><br>(e) <span data-math=\"f(x)=\\ln x\"></span> where <span data-math=\"x\\in\\mathbb R^+\"></span><br>(f) <span data-math=\"f(x)=\\cos^2x\"></span> where <span data-math=\"x\\in\\mathbb R\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"f(x)\\ge9\"></span> under the source convention that <span data-math=\"\\mathbb R^+\"></span> includes zero; if it means strictly positive reals, <span data-math=\"f(x)&gt;9\"></span>.</p>",
+      "<p>(b) <span data-math=\"-9\\le f(x)&lt;21\"></span>.</p>",
+      "<p>(c) <span data-math=\"-1\\le f(x)\\le1\"></span>.</p>",
+      "<p>(d) <span data-math=\"f(x)&gt;0\"></span>.</p>",
+      "<p>(e) <span data-math=\"f(x)\\in\\mathbb R\"></span>.</p>",
+      "<p>(f) <span data-math=\"0\\le f(x)\\le1\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/transformations/level-1/q5",
+    "question": "<p>The diagram below shows the curve <span data-math=\"y=f(x)\"></span>. The curve passes through the origin and has a turning point at (1, 2).</p><img src=\"resources/im/y2-functions-l1-q5.svg\" alt=\"A curve through the origin with turning point at (1,2)\"><p>Sketch the following graphs, giving the coordinates of the turning point in each case.<br>(a) <span data-math=\"y=f(x+2)\"></span><br>(b) <span data-math=\"y=f(3x)\"></span><br>(c) <span data-math=\"y=f(x-1)+2\"></span><br>(d) <span data-math=\"y=f(-x)\"></span><br>(e) <span data-math=\"y=-2f(x)\"></span><br>(f) <span data-math=\"y=f(\\frac12x-1)\"></span>.</p>",
+    "steps": [
+      "<p>(a) Translate two units left; turning point <span data-math=\"(-1,2)\"></span>.</p><img src=\"resources/im/y2-functions-l1-q5-a.svg\" alt=\"Graph translated two units left\">",
+      "<p>(b) Stretch parallel to the x-axis by scale factor <span data-math=\"1/3\"></span>; turning point <span data-math=\"(1/3,2)\"></span>.</p><img src=\"resources/im/y2-functions-l1-q5-b.svg\" alt=\"Graph stretched horizontally by one third\">",
+      "<p>(c) Translate by <span data-math=\"\\binom12\"></span>; turning point <span data-math=\"(2,4)\"></span>.</p><img src=\"resources/im/y2-functions-l1-q5-c.svg\" alt=\"Graph translated right one and up two\">",
+      "<p>(d) Reflect in the y-axis; turning point <span data-math=\"(-1,2)\"></span>.</p><img src=\"resources/im/y2-functions-l1-q5-d.svg\" alt=\"Graph reflected in the y-axis\">",
+      "<p>(e) Reflect in the x-axis and stretch parallel to the y-axis by factor 2; turning point <span data-math=\"(1,-4)\"></span>.</p><img src=\"resources/im/y2-functions-l1-q5-e.svg\" alt=\"Graph reflected and stretched vertically\">",
+      "<p>(f) Translate one unit right followed by a stretch parallel to the x-axis by factor 2; turning point <span data-math=\"(4,2)\"></span>.</p><img src=\"resources/im/y2-functions-l1-q5-f.svg\" alt=\"Graph translated and stretched horizontally\">"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/transformations/level-1/q6",
+    "question": "<p>The graph <span data-math=\"y=x^2\"></span> undergoes the following transformations. Find the equation of the new graph in the form <span data-math=\"y=ax^2+bx+c\"></span> in each case (starting with <span data-math=\"y=x^2\"></span> in each part).<br>(a) Translation through <span data-math=\"\\binom3{-1}\"></span><br>(b) Stretch parallel to the x-axis, scale factor <span data-math=\"1/2\"></span><br>(c) Reflection in the y-axis<br>(d) Stretch parallel to the y-axis, scale factor 3<br>(e) Translation through <span data-math=\"\\binom{-2}0\"></span> followed by reflection in the x-axis<br>(f) Stretch parallel to the y-axis, scale factor 2, followed by translation through <span data-math=\"\\binom12\"></span>, followed by reflection in the y-axis.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=(x-3)^2-1=x^2-6x+8\"></span>.</p>",
+      "<p>(b) <span data-math=\"y=(2x)^2=4x^2\"></span>.</p>",
+      "<p>(c) <span data-math=\"y=(-x)^2=x^2\"></span>.</p>",
+      "<p>(d) <span data-math=\"y=3x^2\"></span>.</p>",
+      "<p>(e) Translate: <span data-math=\"y=(x+2)^2\"></span>; reflect: <span data-math=\"y=-(x+2)^2=-x^2-4x-4\"></span>.</p>",
+      "<p>(f) Stretch: <span data-math=\"y=2x^2\"></span>; translate: <span data-math=\"y=2(x-1)^2+2\"></span>; reflect: <span data-math=\"y=2(-x-1)^2+2=2x^2+4x+4\"></span>.</p>"
+    ]
+  }
+]

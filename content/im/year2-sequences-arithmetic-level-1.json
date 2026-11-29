@@ -1,0 +1,85 @@
+[
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-1/q1",
+    "question": "<p>Find the common difference of each of the following arithmetic series:<br>(a) <span data-math=\"1+3+5+7+9+11+\\cdots+17+19\"></span><br>(b) <span data-math=\"5+10+15+20+\\cdots+195+200\"></span><br>(c) <span data-math=\"50+46+42+\\cdots+14+10\"></span></p>",
+    "steps": [
+      "<p>(a) 2</p>",
+      "<p>(b) 5</p>",
+      "<p>(c) −4</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-1/q2",
+    "question": "<p>Find the number of terms in each of the following arithmetic series:<br>(a) <span data-math=\"1+3+5+7+9+11+\\cdots+17+19\"></span><br>(b) <span data-math=\"5+10+15+20+\\cdots+195+200\"></span><br>(c) <span data-math=\"50+46+42+\\cdots+14+10\"></span></p>",
+    "steps": [
+      "<p>(a) Difference 2; the first-to-last difference is 18, so 2 is added 9 times: 10 terms.</p>",
+      "<p>(b) Difference 5; the first-to-last difference is 195, so 5 is added 39 times: 40 terms.</p>",
+      "<p>(c) Difference −4; the first-to-last difference is −40, so −4 is added 10 times: 11 terms.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-1/q3",
+    "question": "<p>Calculate the total each of the following summations:<br>(a) <span data-math=\"1+3+5+7+9+11+\\cdots+17+19\"></span><br>(b) <span data-math=\"5+10+15+20+\\cdots+195+200\"></span><br>(c) <span data-math=\"50+46+42+\\cdots+14+10\"></span></p>",
+    "steps": [
+      "<p>Use <span data-math=\"S_n=\\tfrac12n(\\text{first term}+\\text{last term})\"></span>.</p>",
+      "<p>(a) <span data-math=\"\\tfrac12(10)(1+19)=5(20)=100\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\tfrac12(40)(5+200)=20(205)=4100\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\tfrac12(11)(50+10)=11(30)=330\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-1/q4",
+    "question": "<p>Find the 15th term of the arithmetic sequence <span data-math=\"-12,-5,2,9,\\ldots\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"a=-12,d=7\"></span>. The 15th term is <span data-math=\"-12+14(7)=-12+98=86\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-1/q5",
+    "question": "<p>Find the sum of the first 50 odd numbers.</p>",
+    "steps": [
+      "<p>Here <span data-math=\"a=1,d=2,n=50\"></span>. <span data-math=\"S_n=\\frac n2[2a+(n-1)d]\"></span>, so <span data-math=\"S_{50}=25[2+49(2)]=25(100)=2500\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-1/q6",
+    "question": "<p>The first term of an arithmetic sequence is 2 and the common difference is 4.<br>(a) Find the 8th term.<br>(b) Find the sum of the first 10 terms.<br>(c) The last term is 278. How many terms are there in the sequence?</p>",
+    "steps": [
+      "<p><span data-math=\"a=2,d=4\"></span>.</p>",
+      "<p>(a) <span data-math=\"a+7d=2+7(4)=30\"></span>.</p>",
+      "<p>(b) <span data-math=\"S_{10}=\\frac{10}{2}[2(2)+9(4)]=5(40)=200\"></span>.</p>",
+      "<p>(c) <span data-math=\"2+4(n-1)=278\\Rightarrow4(n-1)=276\\Rightarrow n-1=69\\Rightarrow n=70\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-1/q7",
+    "question": "<p>An arithmetic sequence has 15 terms. The first term is 30 and the last term is −12.<br>(a) Find the common difference.<br>(b) Find the sum of the terms of the sequence.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"30+14d=-12\\Rightarrow14d=-42\\Rightarrow d=-3\"></span>.</p>",
+      "<p>(b) <span data-math=\"S_{15}=\\frac{15}{2}(30-12)=15(9)=135\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-1/q8",
+    "question": "<p>Find the sum of the series <span data-math=\"2+5+8+\\cdots+92\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"a=2,d=3\"></span>. <span data-math=\"2+3(n-1)=92\\Rightarrow3(n-1)=90\\Rightarrow n=31\"></span>. Thus <span data-math=\"S_{31}=\\frac{31}{2}(2+92)=31(47)=1457\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-1/q9",
+    "question": "<p>An arithmetic sequence has first term 12, and the third term is 26.<br>(a) Find the common difference.<br>(b) Find the sum of the first 15 terms.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"u_3=u_1+2d\\Rightarrow26=12+2d\\Rightarrow d=7\"></span>.</p>",
+      "<p>(b) <span data-math=\"S_{15}=\\frac{15}{2}[2(12)+(15-1)(7)]=915\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-1/q10",
+    "question": "<p>Find the sum of the series <span data-math=\"123+117+111+\\cdots-57\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"d=-6\"></span>. <span data-math=\"123-6(n-1)=-57\\Rightarrow6(n-1)=180\\Rightarrow n=31\"></span>.</p>",
+      "<p><span data-math=\"S_{31}=\\frac{31}{2}[2(123)+(31-1)(-6)]=1023\"></span>. Alternatively <span data-math=\"S_{31}=\\frac{31}{2}(123-57)=1023\"></span>.</p>"
+    ]
+  }
+]

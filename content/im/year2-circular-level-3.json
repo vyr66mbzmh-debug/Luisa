@@ -1,0 +1,25 @@
+[
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-3/q1",
+    "question": "<p>An ornamental garden pond is designed as three circles of radii 2 metres, 4 metres, and 3 metres, as in the diagram. The circles overlap so that the chords forming the lines of intersection AB and PQ are both of length 1 metre.</p><img src=\"resources/im/y2-circular-l3-q1.svg\" alt=\"Three overlapping circles with intersection chords AB and PQ\"><p>(a) Find, in radians, the angles <span data-math=\"\\alpha,\\beta,\\gamma\"></span> subtended at the three centres by the intersection chords AB and PQ.<br>(b) Find the length of the perimeter of the complete pond.<br>(c) Find the surface area of the pond.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2-circular-l3-q1-solution.svg\" alt=\"Three overlapping circles and central angles alpha, beta and gamma\">",
+      "<p>(a) For the 2 m pond, <span data-math=\"\\sin(\\alpha/2)=0.5/2=0.25\"></span>, so <span data-math=\"\\alpha\\approx0.5054\"></span>. For the 4 m pond, <span data-math=\"\\sin(\\beta/2)=0.5/4=0.125\"></span>, so <span data-math=\"\\beta\\approx0.2507\"></span>. For the 3 m pond, <span data-math=\"\\sin(\\gamma/2)=0.5/3\"></span>, so <span data-math=\"\\gamma\\approx0.3349\"></span> radians.</p>",
+      "<p>(b) The 2 m pond contributes <span data-math=\"2\\pi(2)-2\\alpha\\approx11.56\"></span> m, the 3 m pond contributes <span data-math=\"2\\pi(3)-3\\gamma\\approx17.85\"></span> m, and the 4 m pond contributes <span data-math=\"2\\pi(4)-2(4)\\beta\\approx23.13\"></span> m. Total perimeter is approximately <span data-math=\"52.5\"></span> m (3 s.f.).</p>",
+      "<p>(c) The 2 m pond contributes <span data-math=\"\\tfrac12(2)^2(2\\pi-\\alpha)+\\tfrac12(2)^2\\sin\\alpha\\approx12.52\"></span> m²; the 3 m pond contributes <span data-math=\"\\tfrac12(3)^2(2\\pi-\\gamma)+\\tfrac12(3)^2\\sin\\gamma\\approx28.25\"></span> m²; and the 4 m pond contributes <span data-math=\"\\tfrac12(4)^2(2\\pi-2\\beta)+2(\\tfrac12)(4)^2\\sin\\beta\\approx50.22\"></span> m². Total area is approximately <span data-math=\"91\"></span> m² (2 s.f.).</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-3/q2",
+    "question": "<p>An experimental botanical laboratory consists of two hemispherical domes, of radii 30 metres and 20 metres respectively, intersecting with their centres at A and B. The points at ground level where the two domes meet are P and Q, and the line PQ has length 8 metres.</p><img src=\"resources/im/y2-circular-l3-q2.svg\" alt=\"Two intersecting hemispherical domes on the ground\"><p>(a) Find the angles subtended at the centres A and B by the line PQ.<br>(b) Find the total floor area enclosed by the intersecting domes.<br>(c) The two domes are separated by a partition wall, vertically above PQ. Find the area of the wall.<br>(d) A power cable runs along the curve of the intersection of the two domes. Find the length of the power cable.<br>(e) The smaller dome is also partitioned by a vertical wall, directly above the line of centres AB. Find the area of this wall.<br>(f) Find the total perimeter of the two intersecting domes at ground level.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2-circular-l3-plan.svg\" alt=\"Ground plan of two intersecting circles with centres A and B and chord PQ\">",
+      "<p>(a) Let half the centre angles be <span data-math=\"\\alpha,\\beta\"></span>. <span data-math=\"\\sin\\alpha=4/30\"></span> gives <span data-math=\"\\alpha\\approx0.1337\"></span> and <span data-math=\"\\theta=2\\alpha\\approx0.2675\"></span> radians. <span data-math=\"\\sin\\beta=4/20\"></span> gives <span data-math=\"\\beta\\approx0.2014\"></span> and <span data-math=\"\\phi=2\\beta\\approx0.4027\"></span> radians.</p>",
+      "<p>(b) The part in the 30 m dome has area <span data-math=\"\\tfrac12(30)^2(2\\pi-\\theta)+\\tfrac12(30)^2\\sin\\theta\\approx2826.00\"></span> m². The part in the 20 m dome has area <span data-math=\"\\tfrac12(20)^2(2\\pi-\\phi)+\\tfrac12(20)^2\\sin\\phi\\approx1254.47\"></span> m². Total floor area is approximately <span data-math=\"4080\"></span> m² (3 s.f.).</p>",
+      "<img src=\"resources/im/y2-circular-l3-wall.svg\" alt=\"Semicircular partition with diameter PQ of 8 metres\"><p>(c) The partition is a semicircle of radius 4 m, so its area is <span data-math=\"\\tfrac12\\pi(4)^2=25.1\"></span> m² (3 s.f.).</p>",
+      "<p>(d) The cable is the semicircular arc of radius 4 m: length <span data-math=\"=\\tfrac12(2\\pi\\times4)=12.6\"></span> m (3 s.f.).</p>",
+      "<img src=\"resources/im/y2-circular-l3-section.svg\" alt=\"Vertical section of the smaller dome with partition height 4 metres above PQ\"><p>(e) The wall height above PQ is 4 m. Since X lies on the semicircular wall in (c), <span data-math=\"\\psi=\\beta\"></span>. Its area is <span data-math=\"\\tfrac12(20)^2(\\pi-\\psi)+\\tfrac12(20\\cos\\psi)(4)=627\"></span> m² (3 s.f.).</p>",
+      "<p>(f) Ground-level perimeter <span data-math=\"=30(2\\pi-\\theta)+20(2\\pi-\\phi)=298\"></span> m (3 s.f.).</p>"
+    ]
+  }
+]

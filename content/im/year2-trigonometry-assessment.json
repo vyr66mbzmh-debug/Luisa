@@ -1,0 +1,196 @@
+[
+  {
+    "id": "im/year-2-pure/trigonometry/assessment/q1",
+    "question": "<p>Solve these equations for <span data-math=\"0\\le\\theta\\le2\\pi\"></span>. Give your answers as a multiple of <span data-math=\"\\pi\"></span>.<br>(a) <span data-math=\"\\cos\\theta=\\sqrt3/2\"></span> [2]<br>(b) <span data-math=\"\\sin\\theta=-0.5\"></span> [2]</p>",
+    "steps": [
+      "<p>(a) The reference angle is <span data-math=\"\\pi/6\"></span>. <strong>[M1]</strong></p>",
+      "<p>First and fourth quadrants give <span data-math=\"\\theta=\\pi/6,11\\pi/6\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) The reference angle is <span data-math=\"\\pi/6\"></span>. <strong>[M1]</strong></p>",
+      "<p>Third and fourth quadrants give <span data-math=\"\\theta=7\\pi/6,11\\pi/6\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) The reference angle is <span data-math=\"\\pi/6\"></span>. <strong>[M1]</strong></p>",
+      "<p>First and fourth quadrants give <span data-math=\"\\theta=\\pi/6,11\\pi/6\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) The reference angle is <span data-math=\"\\pi/6\"></span>. <strong>[M1]</strong></p>",
+      "<p>Third and fourth quadrants give <span data-math=\"\\theta=7\\pi/6,11\\pi/6\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) The reference angle is <span data-math=\"\\pi/6\"></span>. <strong>[M1]</strong></p>",
+      "<p>First and fourth quadrants give <span data-math=\"\\theta=\\pi/6,11\\pi/6\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) The reference angle is <span data-math=\"\\pi/6\"></span>. <strong>[M1]</strong></p>",
+      "<p>Third and fourth quadrants give <span data-math=\"\\theta=7\\pi/6,11\\pi/6\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/assessment/q2",
+    "question": "<p>A circle has radius 4 cm. The perimeter of a sector of the circle is equal to the area of the sector. Find the angle in the sector, giving your answer in degrees to 1 decimal place. <span class=\"marks\">[4]</span></p>",
+    "steps": [
+      "<p>Perimeter <span data-math=\"=4+4+4\\theta=8+4\\theta\"></span>. <strong>[M1]</strong></p>",
+      "<p>Area <span data-math=\"=\\tfrac12(4)^2\\theta=8\\theta\"></span>. <strong>[M1]</strong></p>",
+      "<p>Equating, <span data-math=\"8+4\\theta=8\\theta\"></span>, so <span data-math=\"\\theta=2\"></span> radians. <strong>[A1]</strong></p>",
+      "<p>Convert: <span data-math=\"2(180/\\pi)=114.6^\\circ\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Perimeter <span data-math=\"=4+4+4\\theta=8+4\\theta\"></span>. <strong>[M1]</strong></p>",
+      "<p>Area <span data-math=\"=\\tfrac12(4)^2\\theta=8\\theta\"></span>. <strong>[M1]</strong></p>",
+      "<p>Equating, <span data-math=\"8+4\\theta=8\\theta\"></span>, so <span data-math=\"\\theta=2\"></span> radians. <strong>[A1]</strong></p>",
+      "<p>Convert: <span data-math=\"2(180/\\pi)=114.6^\\circ\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Perimeter <span data-math=\"=4+4+4\\theta=8+4\\theta\"></span>. <strong>[M1]</strong></p>",
+      "<p>Area <span data-math=\"=\\tfrac12(4)^2\\theta=8\\theta\"></span>. <strong>[M1]</strong></p>",
+      "<p>Equating, <span data-math=\"8+4\\theta=8\\theta\"></span>, so <span data-math=\"\\theta=2\"></span> radians. <strong>[A1]</strong></p>",
+      "<p>Convert: <span data-math=\"2(180/\\pi)=114.6^\\circ\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/assessment/q3",
+    "question": "<p>(a) When <span data-math=\"x\"></span> is small, show that <span data-math=\"\\sin3x\\times\\cos4x\"></span> can be approximated by <span data-math=\"3x-24x^3\"></span>. [3]<br>(b) Hence, approximate the value of <span data-math=\"\\sin0.3\\times\\cos0.4\"></span>. [2]<br>(c) Calculate the percentage error in your approximation to 3 significant figures. [1]</p>",
+    "steps": [
+      "<p>(a) Using <span data-math=\"\\sin x\\approx x\"></span> and <span data-math=\"\\cos x\\approx1-x^2/2\"></span>, <span data-math=\"\\sin3x\\approx3x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Also <span data-math=\"\\cos4x\\approx1-(4x)^2/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"\\sin3x\\cos4x\\approx3x(1-8x^2)=3x-24x^3\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) Put <span data-math=\"x=0.1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"3(0.1)-24(0.1)^3=0.276\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) Percentage error <span data-math=\"=\\left|\\frac{0.276-\\sin0.3\\cos0.4}{\\sin0.3\\cos0.4}\\right|100\\%=1.40\\%\"></span>. <strong>[A1]</strong></p>",
+      "<p>The requested expression follows from the stated basic truncations. It is not the complete cubic Taylor approximation: including the omitted sine term gives <span data-math=\"3x-\\tfrac{57}{2}x^3+O(x^5)\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Using <span data-math=\"\\sin x\\approx x\"></span> and <span data-math=\"\\cos x\\approx1-x^2/2\"></span>, <span data-math=\"\\sin3x\\approx3x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Also <span data-math=\"\\cos4x\\approx1-(4x)^2/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"\\sin3x\\cos4x\\approx3x(1-8x^2)=3x-24x^3\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) Put <span data-math=\"x=0.1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"3(0.1)-24(0.1)^3=0.276\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) Percentage error <span data-math=\"=\\left|\\frac{0.276-\\sin0.3\\cos0.4}{\\sin0.3\\cos0.4}\\right|100\\%=1.40\\%\"></span>. <strong>[A1]</strong></p>",
+      "<p>The requested expression follows from the stated basic truncations. It is not the complete cubic Taylor approximation: including the omitted sine term gives <span data-math=\"3x-\\tfrac{57}{2}x^3+O(x^5)\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) Using <span data-math=\"\\sin x\\approx x\"></span> and <span data-math=\"\\cos x\\approx1-x^2/2\"></span>, <span data-math=\"\\sin3x\\approx3x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Also <span data-math=\"\\cos4x\\approx1-(4x)^2/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"\\sin3x\\cos4x\\approx3x(1-8x^2)=3x-24x^3\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) Put <span data-math=\"x=0.1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"3(0.1)-24(0.1)^3=0.276\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) Percentage error <span data-math=\"=\\left|\\frac{0.276-\\sin0.3\\cos0.4}{\\sin0.3\\cos0.4}\\right|100\\%=1.40\\%\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/assessment/q4",
+    "question": "<p>The diagram below shows the cross section of a cylinder of radius 2.5 m. A belt is wrapped around the cylinder and passes through a point 5 metres from the centre of the cylinder.</p><img src=\"resources/im/y2-trig-ta-q4.svg\" alt=\"Circle with belt tangent at two points meeting 5 metres from its centre\"><p>Find the length of the belt. <span class=\"marks\">[6]</span></p>",
+    "steps": [
+      "<img src=\"resources/im/y2-trig-ta-q4-solution.svg\" alt=\"Right triangle from circle centre to tangent point and external point\">",
+      "<p><span data-math=\"\\cos\\theta=2.5/5=1/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"\\theta=60^\\circ\"></span>. <strong>[A1]</strong></p>",
+      "<p>The circular arc subtends <span data-math=\"360^\\circ-60^\\circ-60^\\circ=240^\\circ=4\\pi/3\"></span>. <strong>[M1]</strong></p>",
+      "<p>Its length is <span data-math=\"2.5(4\\pi/3)=10\\pi/3\"></span>. <strong>[A1]</strong></p>",
+      "<p>Each straight segment has length <span data-math=\"x=2.5\\tan60^\\circ\"></span>. <strong>[M1]</strong></p>",
+      "<p>Total belt length <span data-math=\"=10\\pi/3+2x=10\\pi/3+5\\tan60^\\circ=19.1\"></span> m (3 s.f.). <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<img src=\"resources/im/y2-trig-ta-q4-solution.svg\" alt=\"Right triangle from circle centre to tangent point and external point\">",
+      "<p><span data-math=\"\\cos\\theta=2.5/5=1/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"\\theta=60^\\circ\"></span>. <strong>[A1]</strong></p>",
+      "<p>The circular arc subtends <span data-math=\"360^\\circ-60^\\circ-60^\\circ=240^\\circ=4\\pi/3\"></span>. <strong>[M1]</strong></p>",
+      "<p>Its length is <span data-math=\"2.5(4\\pi/3)=10\\pi/3\"></span>. <strong>[A1]</strong></p>",
+      "<p>Each straight segment has length <span data-math=\"x=2.5\\tan60^\\circ\"></span>. <strong>[M1]</strong></p>",
+      "<p>Total belt length <span data-math=\"=10\\pi/3+2x=10\\pi/3+5\\tan60^\\circ=19.1\"></span> m (3 s.f.). <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<img src=\"resources/im/y2-trig-ta-q4-solution.svg\" alt=\"Right triangle from circle centre to tangent point and external point\">",
+      "<p><span data-math=\"\\cos\\theta=2.5/5=1/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"\\theta=60^\\circ\"></span>. <strong>[A1]</strong></p>",
+      "<p>The circular arc subtends <span data-math=\"360^\\circ-60^\\circ-60^\\circ=240^\\circ=4\\pi/3\"></span>. <strong>[M1]</strong></p>",
+      "<p>Its length is <span data-math=\"2.5(4\\pi/3)=10\\pi/3\"></span>. <strong>[A1]</strong></p>",
+      "<p>Each straight segment has length <span data-math=\"x=2.5\\tan60^\\circ\"></span>. <strong>[M1]</strong></p>",
+      "<p>Total belt length <span data-math=\"=10\\pi/3+2x=10\\pi/3+5\\tan60^\\circ=19.1\"></span> m (3 s.f.). <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/assessment/q5",
+    "question": "<p>(a) Sketch the graph of <span data-math=\"y=\\cos x\"></span> for <span data-math=\"-\\pi\\le x\\le\\pi\"></span>. [2]<br>(b) Sketch the line <span data-math=\"y=3x\"></span> on the same axes, and indicate the point where the graphs intersect. [1]<br>(c) Use small angle approximations to find an approximate value for the <span data-math=\"x\"></span>-coordinate of the intersection point. [5]</p>",
+    "steps": [
+      "<img src=\"resources/im/y2-trig-ta-q5.svg\" alt=\"Cosine graph from minus pi to pi, line y equals 3x and their intersection\">",
+      "<p>(a) Draw the cosine curve with its correct shape and intercepts. <strong>[B1]</strong></p>",
+      "<p>Include the maximum <span data-math=\"(0,1)\"></span> and endpoints <span data-math=\"(-\\pi,-1),(\\pi,-1)\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) Draw <span data-math=\"y=3x\"></span> and indicate its positive intersection with the curve. <strong>[B1]</strong></p>",
+      "<p>(c) At the intersection <span data-math=\"\\cos x=3x\"></span>; use <span data-math=\"\\cos x\\approx1-x^2/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"1-x^2/2=3x\"></span>, so <span data-math=\"x^2+6x-2=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>The quadratic formula gives <span data-math=\"x=(-6\\pm\\sqrt{36+8})/2=-3\\pm\\sqrt{11}\"></span>. <strong>[M1]</strong></p>",
+      "<p>The relevant root is <span data-math=\"-3+\\sqrt{11}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Thus <span data-math=\"x\\approx0.317\"></span>. The other root <span data-math=\"-6.32\"></span> comes from the quadratic approximation and lies outside the graph’s interval. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<img src=\"resources/im/y2-trig-ta-q5.svg\" alt=\"Cosine graph from minus pi to pi, line y equals 3x and their intersection\">",
+      "<p>(a) Draw the cosine curve with its correct shape and intercepts. <strong>[B1]</strong></p>",
+      "<p>Include the maximum <span data-math=\"(0,1)\"></span> and endpoints <span data-math=\"(-\\pi,-1),(\\pi,-1)\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) Draw <span data-math=\"y=3x\"></span> and indicate its positive intersection with the curve. <strong>[B1]</strong></p>",
+      "<p>(c) At the intersection <span data-math=\"\\cos x=3x\"></span>; use <span data-math=\"\\cos x\\approx1-x^2/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"1-x^2/2=3x\"></span>, so <span data-math=\"x^2+6x-2=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>The quadratic formula gives <span data-math=\"x=(-6\\pm\\sqrt{36+8})/2=-3\\pm\\sqrt{11}\"></span>. <strong>[M1]</strong></p>",
+      "<p>The relevant root is <span data-math=\"-3+\\sqrt{11}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Thus <span data-math=\"x\\approx0.317\"></span>. The other root <span data-math=\"-6.32\"></span> comes from the quadratic approximation and lies outside the graph’s interval. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<img src=\"resources/im/y2-trig-ta-q5.svg\" alt=\"Cosine graph from minus pi to pi, line y equals 3x and their intersection\">",
+      "<p>(a) Draw the cosine curve with its correct shape and intercepts. <strong>[B1]</strong></p>",
+      "<p>Include the maximum <span data-math=\"(0,1)\"></span> and endpoints <span data-math=\"(-\\pi,-1),(\\pi,-1)\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) Draw <span data-math=\"y=3x\"></span> and indicate its positive intersection with the curve. <strong>[B1]</strong></p>",
+      "<p>(c) At the intersection <span data-math=\"\\cos x=3x\"></span>; use <span data-math=\"\\cos x\\approx1-x^2/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"1-x^2/2=3x\"></span>, so <span data-math=\"x^2+6x-2=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>The quadratic formula gives <span data-math=\"x=(-6\\pm\\sqrt{36+8})/2=-3\\pm\\sqrt{11}\"></span>. <strong>[M1]</strong></p>",
+      "<p>The relevant root is <span data-math=\"-3+\\sqrt{11}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Thus <span data-math=\"x\\approx0.317\"></span>. The other root <span data-math=\"-6.32\"></span> comes from the quadratic approximation and lies outside the graph’s interval. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/assessment/q6",
+    "question": "<p>Find the perimeter and area of the shaded sections of these shapes.<br>(a) [6]</p><img src=\"resources/im/y2-trig-ta-q6a.svg\" alt=\"Circle radius 3 cm, central angle 60 degrees, shaded minor segment\"><p>(b) [6]</p><img src=\"resources/im/y2-trig-ta-q6b.svg\" alt=\"Shaded 45 degree annular sector with radii 8 cm and 10 cm\">",
+    "steps": [
+      "<p>(a) <span data-math=\"60^\\circ=\\pi/3\"></span>. <strong>[M1]</strong></p>",
+      "<p>Arc length <span data-math=\"=3(\\pi/3)=\\pi\"></span>. <strong>[A1]</strong></p>",
+      "<p>The triangle is equilateral, so its chord is 3 cm. <strong>[B1]</strong></p>",
+      "<p>Sector area <span data-math=\"=\\tfrac12(3)^2(\\pi/3)=3\\pi/2\"></span>; subtract the triangle. <strong>[M1]</strong></p>",
+      "<p>Shaded area <span data-math=\"=3\\pi/2-\\tfrac12(3)(3)\\sin60^\\circ=0.815\"></span> cm². <strong>[A1]</strong></p>",
+      "<p>Perimeter <span data-math=\"=3+\\pi=6.14\"></span> cm. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"45^\\circ=\\pi/4\"></span>; use arc length <span data-math=\"r\\theta\"></span> for both boundaries. <strong>[M1]</strong></p>",
+      "<p>The arc lengths are <span data-math=\"10\\pi/4=5\\pi/2\"></span> and <span data-math=\"8\\pi/4=2\\pi\"></span>. <strong>[A1]</strong></p>",
+      "<p>Each radial side is <span data-math=\"10-8=2\"></span> cm. <strong>[M1]</strong></p>",
+      "<p>Perimeter <span data-math=\"=2+2+5\\pi/2+2\\pi=18.1\"></span> cm. <strong>[A1]</strong></p>",
+      "<p>Subtract the sector areas <span data-math=\"\\tfrac12(10)^2(\\pi/4)=25\\pi/2\"></span> and <span data-math=\"\\tfrac12(8)^2(\\pi/4)=8\\pi\"></span>. <strong>[M1]</strong></p>",
+      "<p>Shaded area <span data-math=\"=25\\pi/2-8\\pi=14.1\"></span> cm². <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"60^\\circ=\\pi/3\"></span>. <strong>[M1]</strong></p>",
+      "<p>Arc length <span data-math=\"=3(\\pi/3)=\\pi\"></span>. <strong>[A1]</strong></p>",
+      "<p>The triangle is equilateral, so its chord is 3 cm. <strong>[B1]</strong></p>",
+      "<p>Sector area <span data-math=\"=\\tfrac12(3)^2(\\pi/3)=3\\pi/2\"></span>; subtract the triangle. <strong>[M1]</strong></p>",
+      "<p>Shaded area <span data-math=\"=3\\pi/2-\\tfrac12(3)(3)\\sin60^\\circ=0.815\"></span> cm². <strong>[A1]</strong></p>",
+      "<p>Perimeter <span data-math=\"=3+\\pi=6.14\"></span> cm. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"45^\\circ=\\pi/4\"></span>; use arc length <span data-math=\"r\\theta\"></span> for both boundaries. <strong>[M1]</strong></p>",
+      "<p>The arc lengths are <span data-math=\"10\\pi/4=5\\pi/2\"></span> and <span data-math=\"8\\pi/4=2\\pi\"></span>. <strong>[A1]</strong></p>",
+      "<p>Each radial side is <span data-math=\"10-8=2\"></span> cm. <strong>[M1]</strong></p>",
+      "<p>Perimeter <span data-math=\"=2+2+5\\pi/2+2\\pi=18.1\"></span> cm. <strong>[A1]</strong></p>",
+      "<p>Subtract the sector areas <span data-math=\"\\tfrac12(10)^2(\\pi/4)=25\\pi/2\"></span> and <span data-math=\"\\tfrac12(8)^2(\\pi/4)=8\\pi\"></span>. <strong>[M1]</strong></p>",
+      "<p>Shaded area <span data-math=\"=25\\pi/2-8\\pi=14.1\"></span> cm². <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"60^\\circ=\\pi/3\"></span>. <strong>[M1]</strong></p>",
+      "<p>Arc length <span data-math=\"=3(\\pi/3)=\\pi\"></span>. <strong>[A1]</strong></p>",
+      "<p>The triangle is equilateral, so its chord is 3 cm. <strong>[B1]</strong></p>",
+      "<p>Sector area <span data-math=\"=\\tfrac12(3)^2(\\pi/3)=3\\pi/2\"></span>; subtract the triangle. <strong>[M1]</strong></p>",
+      "<p>Shaded area <span data-math=\"=3\\pi/2-\\tfrac12(3)(3)\\sin60^\\circ=0.815\"></span> cm². <strong>[A1]</strong></p>",
+      "<p>Perimeter <span data-math=\"=3+\\pi=6.14\"></span> cm. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"45^\\circ=\\pi/4\"></span>; use arc length <span data-math=\"r\\theta\"></span> for both boundaries. <strong>[M1]</strong></p>",
+      "<p>The arc lengths are <span data-math=\"10\\pi/4=5\\pi/2\"></span> and <span data-math=\"8\\pi/4=2\\pi\"></span>. <strong>[A1]</strong></p>",
+      "<p>Each radial side is <span data-math=\"10-8=2\"></span> cm. <strong>[M1]</strong></p>",
+      "<p>Perimeter <span data-math=\"=2+2+5\\pi/2+2\\pi=18.1\"></span> cm. <strong>[A1]</strong></p>",
+      "<p>Subtract the sector areas <span data-math=\"\\tfrac12(10)^2(\\pi/4)=25\\pi/2\"></span> and <span data-math=\"\\tfrac12(8)^2(\\pi/4)=8\\pi\"></span>. <strong>[M1]</strong></p>",
+      "<p>Shaded area <span data-math=\"=25\\pi/2-8\\pi=14.1\"></span> cm². <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

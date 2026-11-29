@@ -1,0 +1,11 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[scale=.27]
+\fill[gray!30] (0:10) arc (0:45:10)--(45:8) arc (45:0:8)--cycle;
+\draw (0,0)--(0:10) arc (0:45:10)--cycle;\draw (0:8) arc (0:45:8);
+\draw (1.7,0) arc (0:45:1.7);\node[right] at (1.4,.6) {$45^\circ$};
+\draw[<->] (0,-.8)--(10,-.8) node[midway,below] {$10\text{ cm}$};
+\draw[<->] (135:.7)--++(45:8) node[midway,above left] {$8\text{ cm}$};
+\end{tikzpicture}
+\end{document}

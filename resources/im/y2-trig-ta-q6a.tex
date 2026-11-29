@@ -1,0 +1,8 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[scale=1.2]
+\fill[gray!30] (30:1.5) arc (30:-30:1.5)--cycle;\draw (0,0) circle (1.5);\draw (0,0)--(30:1.5)--(-30:1.5)--cycle;
+\draw (.45,0) arc (0:30:.45);\draw (.45,0) arc (0:-30:.45);\node[right] at (.35,0) {$60^\circ$};\node[above] at (30:.75) {$3\text{ cm}$};
+\end{tikzpicture}
+\end{document}

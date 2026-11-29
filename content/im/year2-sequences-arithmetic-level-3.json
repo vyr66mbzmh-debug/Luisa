@@ -1,0 +1,31 @@
+[
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-3/q1",
+    "question": "<p>Fred has recently bought a new bathroom suite, at a cost of £2000 in total, including any interest payments. He chooses to pay using the supplier’s ‘easy terms’ Scheme A.<br>A: Pay £20 in the first month and then increase the payments by £4 every subsequent month.<br>(a) Explain why in scheme A, Fred’s payments would form an arithmetic sequence.<br>(b) Find two formulae for <span data-math=\"u_n\"></span>, the figure Fred pays in the nth month, and <span data-math=\"S_n\"></span>, the total that Fred has paid after n months.<br>(c) Use your formulae in (b) to determine in which month Fred has finally fully paid for his purchase.<br>(d) In fact, the final month’s payment is too much to cover the remaining debt. Calculate how much Fred should pay in the final month to clear his debt exactly.</p>",
+    "steps": [
+      "<p>(a) The payments form an arithmetic sequence with <span data-math=\"a=20\"></span> and common difference <span data-math=\"d=4\"></span>.</p>",
+      "<p>(b) <span data-math=\"u_n=20+(n-1)4=4(n+4)\"></span> and <span data-math=\"S_n=\\frac n2[2(20)+(n-1)4]=2n(n+9)\"></span>.</p>",
+      "<p>(c) <span data-math=\"S_n=2000\\Rightarrow n^2+9n-1000=0\"></span>, so <span data-math=\"n\\approx27.4\"></span> or <span data-math=\"n\\approx-36.4\"></span> (discard). Fred has paid in full by the end of month 28.</p>",
+      "<p>(d) <span data-math=\"S_{27}=54(36)=1944\"></span>. The final payment is <span data-math=\"2000-1944=56\"></span>, or £56.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-3/q2",
+    "question": "<p>Priya has recently left university and started a job, so she is beginning to save money for a pension. She expects to save £1000 from her earnings in the first year, and then increase her annual savings by £200 so that in year 2 she will save £1200, in year 3 £1400, and so on. She intends to follow this plan for the next 30 years.<br>(a) How much does she expect to save in total?<br>(b) She decides that she needs to save more, and sets a ‘pension pot’ of £150000 as her target. She feels she cannot save more in the first year, so what annual increase must she plan to make instead?<br>(c) In fact, after 10 years at work (using the scheme in part (b) above) she finds that she earns enough to modify her plans. She decides to increase her payment in year 11 and all subsequent years by £350 each year instead of £200. What will now be her total savings after 30 years?</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"a=1000,\\ d=200,\\ S_{30}=\\frac{30}{2}[2000+29(200)]=117000\"></span>. She saves £117000.</p>",
+      "<p>(b) <span data-math=\"S_{30}=\\frac{30}{2}(2000+29d)=150000\"></span>, hence <span data-math=\"2000+29d=10000\"></span> and <span data-math=\"d=8000/29\\approx275.86\"></span>. The source rounds the yearly increase to £275.86.</p>",
+      "<p>(c) Using the rounded increase from (b), <span data-math=\"u_{10}=1000+9(275.86)=3482.74\"></span> and <span data-math=\"S_{10}=\\frac{10}{2}[2000+9(275.86)]=22413.70\"></span>.</p>",
+      "<p>The next 20 years form an arithmetic sequence with <span data-math=\"a=3482.74+350=3832.74\"></span> and <span data-math=\"d=350\"></span>. Thus <span data-math=\"S_{20}=\\frac{20}{2}[2(3832.74)+19(350)]=143154.80\"></span> and the total is <span data-math=\"22413.70+143154.80=165568.50\"></span>, or £165568.50. The reference to £200 in part (c) conflicts with the instruction to use part (b); the calculation follows the latter, as in the source solution.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/arithmetic/level-3/q3",
+    "question": "<p>Jane sets out on a ‘gap year’ trip to the Pacific with £13000 saved in her account. She pays £450 for her initial airfare, and requires a further £500 for her return fare at the end of the year.<br>(a) She expects her expenditure to increase by £100 per month while she is away, and uses her knowledge of arithmetic series to budget. What can she plan to spend in month one, if her trip lasts exactly 12 months?<br>(b) After 5 months, she makes an unexpected return to the UK to attend a friend’s wedding, which costs her £1000. If she then changes her budget, and wants to continue to increase her monthly expenditure by an adjusted £75, how much can she now plan to spend in month 6?</p>",
+    "steps": [
+      "<p>(a) Total available is <span data-math=\"13000-450-500=12050\"></span>. With first month <span data-math=\"M_1\"></span> and difference £100, <span data-math=\"S_{12}=\\frac{12}{2}[2M_1+11(100)]=12050\"></span>, giving <span data-math=\"M_1\\approx454.17\"></span>.</p>",
+      "<p>(b) Using the rounded amount, <span data-math=\"S_5=\\frac52[2(454.17)+4(100)]=3270.85\"></span>. Remaining funds are <span data-math=\"12050-3270.85-1000=7779.15\"></span>.</p>",
+      "<p>Let <span data-math=\"P\"></span> be month 6 expenditure. For the remaining seven months, <span data-math=\"S_7=\\frac72(2P+6(75))=7779.15\"></span>, so <span data-math=\"P\\approx886.31\"></span>.</p>"
+    ]
+  }
+]

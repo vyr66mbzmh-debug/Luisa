@@ -1,0 +1,40 @@
+[
+  {
+    "id": "im/year-2-pure/sequences/definitions/level-2/q1",
+    "question": "<p>Write each of the following series in the form <span data-math=\"\\sum_1^n a_k\"></span>.<br>(a) <span data-math=\"2+4+6+\\cdots+20\"></span><br>(b) <span data-math=\"1+4+9+\\cdots+144\"></span><br>(c) <span data-math=\"1+\\frac12+\\frac13+\\cdots+\\frac1{20}\"></span><br>(d) <span data-math=\"1-2+4-8+\\cdots+64\"></span></p>",
+    "steps": [
+      "<p>(a) Terms have the form <span data-math=\"2k\"></span>, with last term the tenth: <span data-math=\"\\sum_{k=1}^{10}2k\"></span>.</p>",
+      "<p>(b) Terms have the form <span data-math=\"k^2\"></span>, with last term the twelfth: <span data-math=\"\\sum_{k=1}^{12}k^2\"></span>.</p>",
+      "<p>(c) Terms have the form <span data-math=\"1/k\"></span>, with last term the twentieth: <span data-math=\"\\sum_{k=1}^{20}1/k\"></span>.</p>",
+      "<p>(d) Terms have the form <span data-math=\"(-2)^{k-1}\"></span>, with last term the seventh: <span data-math=\"\\sum_{k=1}^{7}(-2)^{k-1}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/definitions/level-2/q2",
+    "question": "<p>Find<br>(a) <span data-math=\"\\sum_1^5(2k+1)\"></span><br>(b) <span data-math=\"\\sum_1^4k^2\"></span><br>(c) <span data-math=\"\\sum_0^4 2^k\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\sum_{k=1}^{5}(2k+1)=3+5+7+9+11=35\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\sum_{k=1}^{4}k^2=1+4+9+16=30\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\sum_{k=0}^{4}2^k=1+2+4+8+16=31\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/definitions/level-2/q3",
+    "question": "<p>Write each of the following out fully to find the results.<br>(a) <span data-math=\"\\sum_1^6(2k^2-1)\"></span><br>(b) <span data-math=\"\\sum_1^5r^2-\\sum_0^3\\frac{r}{r+1}\"></span><br>(c) <span data-math=\"\\sum_0^4(2k+1)-\\sum_0^4(2k-1)\"></span><br>(d) <span data-math=\"\\sum_1^5r^2+\\sum_1^5(2r+1)\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\sum_{k=1}^{6}(2k^2-1)=1+7+17+31+49+71=176\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\sum_{r=1}^{5}r^2-\\sum_{r=0}^{3}\\frac r{r+1}=(1+4+9+16+25)-(0+\\frac12+\\frac23+\\frac34)=\\frac{637}{12}=53\\frac1{12}\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\sum_{k=0}^{4}(2k+1)-\\sum_{k=0}^{4}(2k-1)=(1+3+5+7+9)-(-1+1+3+5+7)=10\"></span>.</p>",
+      "<p>(d) <span data-math=\"\\sum_{r=1}^{5}r^2+\\sum_{r=1}^{5}(2r+1)=(1+4+9+16+25)+(3+5+7+9+11)=90\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/definitions/level-2/q4",
+    "question": "<p>Explain how your results in 3(c) and 3(d) could have been found more directly by simplifying the summations.</p>",
+    "steps": [
+      "<p>(c) Combine the sums: <span data-math=\"\\sum_{k=0}^{4}((2k+1)-(2k-1))=\\sum_{k=0}^{4}2=2+2+2+2+2=10\"></span>.</p>",
+      "<p>(d) <span data-math=\"\\sum_{r=1}^{5}(r^2+2r+1)=\\sum_{r=1}^{5}(r+1)^2=4+9+16+25+36=90\"></span>.</p>"
+    ],
+    "contextHtml": "<p>Question 3(c): <span data-math=\"\\sum_0^4(2k+1)-\\sum_0^4(2k-1)\"></span><br>Question 3(d): <span data-math=\"\\sum_1^5r^2+\\sum_1^5(2r+1)\"></span></p>"
+  }
+]

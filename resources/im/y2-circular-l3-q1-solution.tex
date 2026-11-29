@@ -1,0 +1,11 @@
+\documentclass[tikz,border=5pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[scale=.47]
+\coordinate (L) at (0,0);\coordinate (M) at (5.9051,0);\coordinate (R) at (12.8317,0);
+\draw[blue!70] (L) circle (2) (M) circle (4) (R) circle (3);
+\draw[dashed] (1.9365,-.5)--(1.9365,.5) (9.8737,-.5)--(9.8737,.5);
+\draw (L)--(1.9365,-.5) (L)--(1.9365,.5) (M)--(1.9365,-.5) (M)--(1.9365,.5) (M)--(9.8737,-.5) (M)--(9.8737,.5) (R)--(9.8737,-.5) (R)--(9.8737,.5);
+\node[below] at (1.9365,-.5) {$A$};\node[above] at (1.9365,.5) {$B$};\node[below] at (9.8737,-.5) {$P$};\node[above] at (9.8737,.5) {$Q$};
+\node[above left] at (L) {$\alpha$};\node[above] at (M) {$\beta$};\node[above right] at (R) {$\gamma$};
+\end{tikzpicture}
+\end{document}
