@@ -1,7 +1,7 @@
 \documentclass[tikz,border=4pt]{standalone}
 \begin{document}
 \begin{tikzpicture}[x=1.25cm,y=.75cm,>=stealth]
-\fill[orange!12] (0,0)--(2.25,0) plot[domain=0:3,samples=70,variable=\t] ({(9-(\t)^2)/4},{\t})--cycle;
+\fill[orange!12] (0,0)--(2.25,0) -- plot[domain=0:3,samples=70,variable=\t] ({(9-(\t)^2)/4},{\t})--cycle;
 \draw[->,gray] (-.9,0)--(2.8,0) node[right] {$x$};
 \draw[->,gray] (0,-.8)--(0,4.1) node[above] {$y$};
 \draw[green!50!black,thick,domain=-.8:2.25,samples=90] plot (\x,{sqrt(9-4*\x)});
