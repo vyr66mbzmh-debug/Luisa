@@ -69,9 +69,9 @@
     "id": "im/year-2-pure/trigonometric-functions/assessment/q4",
     "question": "<p>In this test, solutions based entirely on graphical or numerical methods are not acceptable. (a) Solve the equation <span data-math=\"\\cot x=\\sin x\"></span> for <span data-math=\"0^\\circ\\le x\\le360^\\circ\"></span>. [5]<br>(b) Sketch the graphs of <span data-math=\"y=\\cot x\"></span> and <span data-math=\"y=\\sin x\"></span> for <span data-math=\"0^\\circ\\le x\\le360^\\circ\"></span> on the same axes, and indicate the roots found in part (i) on your graph. [3]</p>",
     "steps": [
-      "<p>(a) Using <span data-math=\"\\cot x=\\cos x/\\sin x\"></span> with <span data-math=\"\\sin x\\ne0\"></span> gives <span data-math=\"\\cos x=\\sin^2x\"></span>. <strong>[M1]</strong></p>",
+      "<p>(a) Using <span data-math=\"\\cot x=\\cos x/\\sin x\"></span> with <span data-math=\"\\sin x\\ne0\"></span> gives <span data-math=\"\\cos x=\\sin^2x=1-\\cos^2x\"></span>. <strong>[M1]</strong></p>",
       "<p>Then <span data-math=\"\\cos^2x+\\cos x-1=0\"></span>. <strong>[M1]</strong></p>",
-      "<p>The roots are <span data-math=\"\\cos x=(-1\\pm\\sqrt5)/2\"></span>. <strong>[A1]</strong></p>",
+      "<p>The roots are <span data-math=\"\\cos x=(-1\\pm\\sqrt{1-4\\cdot1\\cdot(-1)})/2=(-1\\pm\\sqrt5)/2\"></span>. <strong>[A1]</strong></p>",
       "<p>The negative root is less than −1 and is inadmissible. <strong>[B1]</strong></p>",
       "<p>The remaining root gives <span data-math=\"x\\approx51.8^\\circ,308.2^\\circ\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) Draw both graphs with cotangent asymptotes at multiples of 180°. <strong>[M1]</strong></p><img src=\"resources/im/y2-trigfunc-ta-q4.svg\" alt=\"Sine and cotangent graphs with intersections\">",
@@ -79,9 +79,9 @@
       "<p>Mark the intersections at approximately 51.8° and 308.2°. <strong>[A1]</strong></p>"
     ],
     "workedSolutionSteps": [
-      "<p>(a) Using <span data-math=\"\\cot x=\\cos x/\\sin x\"></span> with <span data-math=\"\\sin x\\ne0\"></span> gives <span data-math=\"\\cos x=\\sin^2x\"></span>. <strong>[M1]</strong></p>",
+      "<p>(a) Using <span data-math=\"\\cot x=\\cos x/\\sin x\"></span> with <span data-math=\"\\sin x\\ne0\"></span> gives <span data-math=\"\\cos x=\\sin^2x=1-\\cos^2x\"></span>. <strong>[M1]</strong></p>",
       "<p>Then <span data-math=\"\\cos^2x+\\cos x-1=0\"></span>. <strong>[M1]</strong></p>",
-      "<p>The roots are <span data-math=\"\\cos x=(-1\\pm\\sqrt5)/2\"></span>. <strong>[A1]</strong></p>",
+      "<p>The roots are <span data-math=\"\\cos x=(-1\\pm\\sqrt{1-4\\cdot1\\cdot(-1)})/2=(-1\\pm\\sqrt5)/2\"></span>. <strong>[A1]</strong></p>",
       "<p>The negative root is less than −1 and is inadmissible. <strong>[B1]</strong></p>",
       "<p>The remaining root gives <span data-math=\"x\\approx51.8^\\circ,308.2^\\circ\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) Draw both graphs with cotangent asymptotes at multiples of 180°. <strong>[M1]</strong></p><img src=\"resources/im/y2-trigfunc-ta-q4.svg\" alt=\"Sine and cotangent graphs with intersections\">",
@@ -89,9 +89,9 @@
       "<p>Mark the intersections at approximately 51.8° and 308.2°. <strong>[A1]</strong></p>"
     ],
     "markSchemeSteps": [
-      "<p>(a) Using <span data-math=\"\\cot x=\\cos x/\\sin x\"></span> with <span data-math=\"\\sin x\\ne0\"></span> gives <span data-math=\"\\cos x=\\sin^2x\"></span>. <strong>[M1]</strong></p>",
+      "<p>(a) Using <span data-math=\"\\cot x=\\cos x/\\sin x\"></span> with <span data-math=\"\\sin x\\ne0\"></span> gives <span data-math=\"\\cos x=\\sin^2x=1-\\cos^2x\"></span>. <strong>[M1]</strong></p>",
       "<p>Then <span data-math=\"\\cos^2x+\\cos x-1=0\"></span>. <strong>[M1]</strong></p>",
-      "<p>The roots are <span data-math=\"\\cos x=(-1\\pm\\sqrt5)/2\"></span>. <strong>[A1]</strong></p>",
+      "<p>The roots are <span data-math=\"\\cos x=(-1\\pm\\sqrt{1-4\\cdot1\\cdot(-1)})/2=(-1\\pm\\sqrt5)/2\"></span>. <strong>[A1]</strong></p>",
       "<p>The negative root is less than −1 and is inadmissible. <strong>[B1]</strong></p>",
       "<p>The remaining root gives <span data-math=\"x\\approx51.8^\\circ,308.2^\\circ\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) Draw both graphs with cotangent asymptotes at multiples of 180°. <strong>[M1]</strong></p><img src=\"resources/im/y2-trigfunc-ta-q4.svg\" alt=\"Sine and cotangent graphs with intersections\">",
@@ -107,8 +107,8 @@
       "<p>(a) Domain <span data-math=\"-1\\le x\\le1\"></span>. <strong>[B1]</strong></p>",
       "<p>Range <span data-math=\"-1\\le f(x)\\le2\\pi-1\"></span>. <strong>[B1]</strong></p>",
       "<p>(b) <span data-math=\"\\arccos(-0.5)=2\\pi/3\"></span>. <strong>[M1]</strong></p>",
-      "<p>Therefore <span data-math=\"f(-0.5)=4\\pi/3-1\"></span>. <strong>[A1]</strong></p>",
-      "<p>(c) From <span data-math=\"y=2\\arccos x-1\"></span>, obtain <span data-math=\"(y+1)/2=\\arccos x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"f(-0.5)=2(2\\pi/3)-1=4\\pi/3-1\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) From <span data-math=\"y=2\\arccos x-1\"></span>, obtain <span data-math=\"y+1=2\\arccos x\\Rightarrow(y+1)/2=\\arccos x\"></span>. <strong>[M1]</strong></p>",
       "<p>Hence <span data-math=\"x=\\cos((y+1)/2)\"></span>. <strong>[M1]</strong></p>",
       "<p>The inverse is <span data-math=\"f^{-1}(x)=\\cos((x+1)/2)\"></span> on <span data-math=\"-1\\le x\\le2\\pi-1\"></span>. <strong>[A1]</strong></p>"
     ],
@@ -116,8 +116,8 @@
       "<p>(a) Domain <span data-math=\"-1\\le x\\le1\"></span>. <strong>[B1]</strong></p>",
       "<p>Range <span data-math=\"-1\\le f(x)\\le2\\pi-1\"></span>. <strong>[B1]</strong></p>",
       "<p>(b) <span data-math=\"\\arccos(-0.5)=2\\pi/3\"></span>. <strong>[M1]</strong></p>",
-      "<p>Therefore <span data-math=\"f(-0.5)=4\\pi/3-1\"></span>. <strong>[A1]</strong></p>",
-      "<p>(c) From <span data-math=\"y=2\\arccos x-1\"></span>, obtain <span data-math=\"(y+1)/2=\\arccos x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"f(-0.5)=2(2\\pi/3)-1=4\\pi/3-1\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) From <span data-math=\"y=2\\arccos x-1\"></span>, obtain <span data-math=\"y+1=2\\arccos x\\Rightarrow(y+1)/2=\\arccos x\"></span>. <strong>[M1]</strong></p>",
       "<p>Hence <span data-math=\"x=\\cos((y+1)/2)\"></span>. <strong>[M1]</strong></p>",
       "<p>The inverse is <span data-math=\"f^{-1}(x)=\\cos((x+1)/2)\"></span> on <span data-math=\"-1\\le x\\le2\\pi-1\"></span>. <strong>[A1]</strong></p>"
     ],
@@ -125,8 +125,8 @@
       "<p>(a) Domain <span data-math=\"-1\\le x\\le1\"></span>. <strong>[B1]</strong></p>",
       "<p>Range <span data-math=\"-1\\le f(x)\\le2\\pi-1\"></span>. <strong>[B1]</strong></p>",
       "<p>(b) <span data-math=\"\\arccos(-0.5)=2\\pi/3\"></span>. <strong>[M1]</strong></p>",
-      "<p>Therefore <span data-math=\"f(-0.5)=4\\pi/3-1\"></span>. <strong>[A1]</strong></p>",
-      "<p>(c) From <span data-math=\"y=2\\arccos x-1\"></span>, obtain <span data-math=\"(y+1)/2=\\arccos x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"f(-0.5)=2(2\\pi/3)-1=4\\pi/3-1\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) From <span data-math=\"y=2\\arccos x-1\"></span>, obtain <span data-math=\"y+1=2\\arccos x\\Rightarrow(y+1)/2=\\arccos x\"></span>. <strong>[M1]</strong></p>",
       "<p>Hence <span data-math=\"x=\\cos((y+1)/2)\"></span>. <strong>[M1]</strong></p>",
       "<p>The inverse is <span data-math=\"f^{-1}(x)=\\cos((x+1)/2)\"></span> on <span data-math=\"-1\\le x\\le2\\pi-1\"></span>. <strong>[A1]</strong></p>"
     ],
@@ -137,36 +137,37 @@
     "question": "<p>In this test, solutions based entirely on graphical or numerical methods are not acceptable. (a) Prove that <span data-math=\"(\\sec\\theta-\\tan\\theta)^2\\equiv(1-\\sin\\theta)/(1+\\sin\\theta)\"></span>. [4]<br>(b) Hence solve the equation <span data-math=\"2(\\sec\\theta-\\tan\\theta)^2=-3\\operatorname{cosec}\\theta\"></span> for <span data-math=\"0\\le\\theta\\le2\\pi\"></span>. [5]</p>",
     "steps": [
       "<p>(a) Multiply the right side by <span data-math=\"(1-\\sin\\theta)/(1-\\sin\\theta)\"></span>. <strong>[M1]</strong></p>",
-      "<p>The denominator becomes <span data-math=\"1-\\sin^2\\theta=\\cos^2\\theta\"></span>. <strong>[A1]</strong></p>",
-      "<p>Expand to obtain <span data-math=\"(1-2\\sin\\theta+\\sin^2\\theta)/\\cos^2\\theta\"></span>. <strong>[M1]</strong></p>",
+      "<p>The denominator becomes <span data-math=\"(1+\\sin\\theta)(1-\\sin\\theta)=1-\\sin^2\\theta=\\cos^2\\theta\"></span>. <strong>[A1]</strong></p>",
+      "<p>Expand to obtain <span data-math=\"(1-2\\sin\\theta+\\sin^2\\theta)/(1-\\sin^2\\theta)=(1-2\\sin\\theta+\\sin^2\\theta)/\\cos^2\\theta=1/\\cos^2\\theta-2\\sin\\theta/\\cos^2\\theta+\\sin^2\\theta/\\cos^2\\theta\"></span>. <strong>[M1]</strong></p>",
       "<p>This is <span data-math=\"\\sec^2\\theta-2\\sec\\theta\\tan\\theta+\\tan^2\\theta=(\\sec\\theta-\\tan\\theta)^2\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) Substitute the identity: <span data-math=\"2(1-\\sin\\theta)/(1+\\sin\\theta)=-3/\\sin\\theta\"></span>. <strong>[M1]</strong></p>",
-      "<p>Multiply by the nonzero denominators and rearrange to <span data-math=\"2\\sin^2\\theta-5\\sin\\theta-3=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Multiply by the nonzero denominators and rearrange to <span data-math=\"2-2\\sin\\theta=-3\\operatorname{cosec}\\theta-3\\Rightarrow2\\sin\\theta-5-3\\operatorname{cosec}\\theta=0\\Rightarrow2\\sin^2\\theta-5\\sin\\theta-3=0\"></span>. <strong>[M1]</strong></p>",
       "<p>Factor <span data-math=\"(2\\sin\\theta+1)(\\sin\\theta-3)=0\"></span>. <strong>[A1]</strong></p>",
       "<p>Reject <span data-math=\"\\sin\\theta=3\"></span> and use <span data-math=\"\\sin\\theta=-1/2\"></span>. <strong>[A1]</strong></p>",
       "<p>The solutions are <span data-math=\"\\theta=7\\pi/6,11\\pi/6\"></span>. <strong>[A1]</strong></p>"
     ],
     "workedSolutionSteps": [
       "<p>(a) Multiply the right side by <span data-math=\"(1-\\sin\\theta)/(1-\\sin\\theta)\"></span>. <strong>[M1]</strong></p>",
-      "<p>The denominator becomes <span data-math=\"1-\\sin^2\\theta=\\cos^2\\theta\"></span>. <strong>[A1]</strong></p>",
-      "<p>Expand to obtain <span data-math=\"(1-2\\sin\\theta+\\sin^2\\theta)/\\cos^2\\theta\"></span>. <strong>[M1]</strong></p>",
+      "<p>The denominator becomes <span data-math=\"(1+\\sin\\theta)(1-\\sin\\theta)=1-\\sin^2\\theta=\\cos^2\\theta\"></span>. <strong>[A1]</strong></p>",
+      "<p>Expand to obtain <span data-math=\"(1-2\\sin\\theta+\\sin^2\\theta)/(1-\\sin^2\\theta)=(1-2\\sin\\theta+\\sin^2\\theta)/\\cos^2\\theta=1/\\cos^2\\theta-2\\sin\\theta/\\cos^2\\theta+\\sin^2\\theta/\\cos^2\\theta\"></span>. <strong>[M1]</strong></p>",
       "<p>This is <span data-math=\"\\sec^2\\theta-2\\sec\\theta\\tan\\theta+\\tan^2\\theta=(\\sec\\theta-\\tan\\theta)^2\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) Substitute the identity: <span data-math=\"2(1-\\sin\\theta)/(1+\\sin\\theta)=-3/\\sin\\theta\"></span>. <strong>[M1]</strong></p>",
-      "<p>Multiply by the nonzero denominators and rearrange to <span data-math=\"2\\sin^2\\theta-5\\sin\\theta-3=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Multiply by the nonzero denominators and rearrange to <span data-math=\"2-2\\sin\\theta=-3\\operatorname{cosec}\\theta-3\\Rightarrow2\\sin\\theta-5-3\\operatorname{cosec}\\theta=0\\Rightarrow2\\sin^2\\theta-5\\sin\\theta-3=0\"></span>. <strong>[M1]</strong></p>",
       "<p>Factor <span data-math=\"(2\\sin\\theta+1)(\\sin\\theta-3)=0\"></span>. <strong>[A1]</strong></p>",
       "<p>Reject <span data-math=\"\\sin\\theta=3\"></span> and use <span data-math=\"\\sin\\theta=-1/2\"></span>. <strong>[A1]</strong></p>",
       "<p>The solutions are <span data-math=\"\\theta=7\\pi/6,11\\pi/6\"></span>. <strong>[A1]</strong></p>"
     ],
     "markSchemeSteps": [
       "<p>(a) Multiply the right side by <span data-math=\"(1-\\sin\\theta)/(1-\\sin\\theta)\"></span>. <strong>[M1]</strong></p>",
-      "<p>The denominator becomes <span data-math=\"1-\\sin^2\\theta=\\cos^2\\theta\"></span>. <strong>[A1]</strong></p>",
-      "<p>Expand to obtain <span data-math=\"(1-2\\sin\\theta+\\sin^2\\theta)/\\cos^2\\theta\"></span>. <strong>[M1]</strong></p>",
+      "<p>The denominator becomes <span data-math=\"(1+\\sin\\theta)(1-\\sin\\theta)=1-\\sin^2\\theta=\\cos^2\\theta\"></span>. <strong>[A1]</strong></p>",
+      "<p>Expand to obtain <span data-math=\"(1-2\\sin\\theta+\\sin^2\\theta)/(1-\\sin^2\\theta)=(1-2\\sin\\theta+\\sin^2\\theta)/\\cos^2\\theta=1/\\cos^2\\theta-2\\sin\\theta/\\cos^2\\theta+\\sin^2\\theta/\\cos^2\\theta\"></span>. <strong>[M1]</strong></p>",
       "<p>This is <span data-math=\"\\sec^2\\theta-2\\sec\\theta\\tan\\theta+\\tan^2\\theta=(\\sec\\theta-\\tan\\theta)^2\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) Substitute the identity: <span data-math=\"2(1-\\sin\\theta)/(1+\\sin\\theta)=-3/\\sin\\theta\"></span>. <strong>[M1]</strong></p>",
-      "<p>Multiply by the nonzero denominators and rearrange to <span data-math=\"2\\sin^2\\theta-5\\sin\\theta-3=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Multiply by the nonzero denominators and rearrange to <span data-math=\"2-2\\sin\\theta=-3\\operatorname{cosec}\\theta-3\\Rightarrow2\\sin\\theta-5-3\\operatorname{cosec}\\theta=0\\Rightarrow2\\sin^2\\theta-5\\sin\\theta-3=0\"></span>. <strong>[M1]</strong></p>",
       "<p>Factor <span data-math=\"(2\\sin\\theta+1)(\\sin\\theta-3)=0\"></span>. <strong>[A1]</strong></p>",
       "<p>Reject <span data-math=\"\\sin\\theta=3\"></span> and use <span data-math=\"\\sin\\theta=-1/2\"></span>. <strong>[A1]</strong></p>",
-      "<p>The solutions are <span data-math=\"\\theta=7\\pi/6,11\\pi/6\"></span>. <strong>[A1]</strong></p>"
+      "<p>The solutions are <span data-math=\"\\theta=7\\pi/6,11\\pi/6\"></span>. <strong>[A1]</strong></p>",
+      "<p>Alternative for (a): award the corresponding four method and accuracy marks for an equally valid proof starting from the left-hand side; award no extra marks.</p>"
     ],
     "schemeNote": "Suggested Edexcel-style allocation"
   },
@@ -174,24 +175,24 @@
     "id": "im/year-2-pure/trigonometric-functions/assessment/q7",
     "question": "<p>In this test, solutions based entirely on graphical or numerical methods are not acceptable. Table 1 gives the lengths of the longest and shortest days in Stockholm, Sweden in 2018.</p><table><thead><tr><th>Day, D</th><th>Date</th><th>Sunrise</th><th>Sunset</th><th>Minutes of sunlight, M</th></tr></thead><tbody><tr><td>0</td><td>21st June 2018</td><td>03:30</td><td>22:08</td><td>1117</td></tr><tr><td>183</td><td>21st December 2018</td><td>0843</td><td>1448</td><td>365</td></tr></tbody></table><p>Table 1. These data points are used to model the number of minutes of sunlight each day across this period as shown below.</p><img src=\"resources/im/y2-trigfunc-ta-q7.svg\" alt=\"Model of daylight minutes from day zero to day 183\"><p>(a) The algebraic model used is of the form <span data-math=\"M=A+B\\cos((180D/183)^\\circ)\"></span>. Find the values of A and B. [2]<br>(b) According to the model, which was the first day in this period on which there was less than 12 hours of sunlight? [3]</p>",
     "steps": [
-      "<p>(a) The endpoints give <span data-math=\"A+B=1117\"></span> and <span data-math=\"A-B=365\"></span>. <strong>[M1]</strong></p>",
+      "<p>(a) The endpoints give <span data-math=\"1117=A+B\\cos0^\\circ=A+B\"></span> and <span data-math=\"365=A+B\\cos180^\\circ=A-B\"></span>. <strong>[M1]</strong></p>",
       "<p>Solving gives <span data-math=\"A=741,\\ B=376\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) Twelve hours is 720 minutes; solve <span data-math=\"741+376\\cos((180D/183)^\\circ)&lt;720\"></span>. <strong>[M1]</strong></p>",
-      "<p>This gives <span data-math=\"D&gt;94.75\"></span> approximately. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"\\cos((180D/183)^\\circ)&lt;-0.05585\\ldots\\Rightarrow(180D/183)^\\circ&gt;93.20^\\circ\\Rightarrow D&gt;94.75\"></span> approximately. <strong>[M1]</strong></p>",
       "<p>The first whole day is day 95, 24 September. <strong>[A1]</strong></p>"
     ],
     "workedSolutionSteps": [
-      "<p>(a) The endpoints give <span data-math=\"A+B=1117\"></span> and <span data-math=\"A-B=365\"></span>. <strong>[M1]</strong></p>",
+      "<p>(a) The endpoints give <span data-math=\"1117=A+B\\cos0^\\circ=A+B\"></span> and <span data-math=\"365=A+B\\cos180^\\circ=A-B\"></span>. <strong>[M1]</strong></p>",
       "<p>Solving gives <span data-math=\"A=741,\\ B=376\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) Twelve hours is 720 minutes; solve <span data-math=\"741+376\\cos((180D/183)^\\circ)&lt;720\"></span>. <strong>[M1]</strong></p>",
-      "<p>This gives <span data-math=\"D&gt;94.75\"></span> approximately. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"\\cos((180D/183)^\\circ)&lt;-0.05585\\ldots\\Rightarrow(180D/183)^\\circ&gt;93.20^\\circ\\Rightarrow D&gt;94.75\"></span> approximately. <strong>[M1]</strong></p>",
       "<p>The first whole day is day 95, 24 September. <strong>[A1]</strong></p>"
     ],
     "markSchemeSteps": [
-      "<p>(a) The endpoints give <span data-math=\"A+B=1117\"></span> and <span data-math=\"A-B=365\"></span>. <strong>[M1]</strong></p>",
+      "<p>(a) The endpoints give <span data-math=\"1117=A+B\\cos0^\\circ=A+B\"></span> and <span data-math=\"365=A+B\\cos180^\\circ=A-B\"></span>. <strong>[M1]</strong></p>",
       "<p>Solving gives <span data-math=\"A=741,\\ B=376\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) Twelve hours is 720 minutes; solve <span data-math=\"741+376\\cos((180D/183)^\\circ)&lt;720\"></span>. <strong>[M1]</strong></p>",
-      "<p>This gives <span data-math=\"D&gt;94.75\"></span> approximately. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"\\cos((180D/183)^\\circ)&lt;-0.05585\\ldots\\Rightarrow(180D/183)^\\circ&gt;93.20^\\circ\\Rightarrow D&gt;94.75\"></span> approximately. <strong>[M1]</strong></p>",
       "<p>The first whole day is day 95, 24 September. <strong>[A1]</strong></p>"
     ],
     "schemeNote": "Suggested Edexcel-style allocation"
