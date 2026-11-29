@@ -23,7 +23,8 @@
     "steps": [
       "<p>(a) Suppose <span data-math=\"p/q\"></span> is a rational solution in lowest terms. Substitution gives <span data-math=\"p^3/q^3+p/q+1=0\"></span>, so <span data-math=\"p^3+pq^2+q^3=0\"></span>.</p>",
       "<p>(b) If <span data-math=\"p,q\"></span> are odd, all three terms are odd. If <span data-math=\"p\"></span> is even and <span data-math=\"q\"></span> odd, the first two terms are even and the third odd. If <span data-math=\"p\"></span> is odd and <span data-math=\"q\"></span> even, the first is odd and the other two even. Each sum is odd and cannot be zero.</p>",
-      "<p>(c) If both are even, they share the factor 2, contradicting lowest terms. All parity cases give a contradiction, so there is no rational solution.</p>"
+      "<p>(c) If both are even, they share the factor 2, contradicting lowest terms. All parity cases give a contradiction, so there is no rational solution.</p>",
+      "<p>The excluded case <span data-math=\"x=0\"></span> is not a solution either, since <span data-math=\"0^3+0+1=1\\ne0\"></span>.</p>"
     ]
   },
   {
