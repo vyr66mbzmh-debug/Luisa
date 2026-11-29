@@ -804,7 +804,7 @@
           !['exercise', 'assessment'].includes(q.kind) || ![null,'easy','medium','difficult'].includes(q.difficulty) ||
           (q.kind === 'exercise' && q.difficulty === null) ||
           (q.kind === 'exercise' && q.markScheme !== 'none') ||
-          (q.kind === 'assessment' && (!Number.isInteger(q.marks) || q.marks < 1 || q.markScheme !== 'editorial'))) {
+          (q.kind === 'assessment' && (!Number.isInteger(q.marks) || q.marks < 1 || !['editorial', 'none'].includes(q.markScheme)))) {
         throw Error('Invalid IM question: ' + q.id);
       }
       add({...q, sourceKind:'im', bank:'im', courseTitle:chapter.courseTitle, bookTitle:chapter.bookTitle,

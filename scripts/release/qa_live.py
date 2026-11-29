@@ -233,6 +233,12 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
             expect(p.locator('a[href$="papers.html"]')).to_have_count(1)
     p.goto(url + 'papers.html', wait_until='commit', timeout=90000)
     expect(p.locator('a[href$="papers.html"]')).to_have_count(1)
+    if role == 'student':
+        # A new pupil starts in their class's course; compare like for like with
+        # the owner total, which is calculated with All courses selected.
+        expect(p.locator('#papers-generate')).to_be_enabled(timeout=90000)
+        expect(p.locator('#papers-course')).to_have_value('maths-a-level')
+        p.locator('#papers-course').select_option('')
     try:
         expect(p.locator('#filter-title')).to_have_text(total_text, timeout=25000)
     except AssertionError:

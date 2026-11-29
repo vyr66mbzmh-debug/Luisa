@@ -1,0 +1,9 @@
+\documentclass[tikz,border=5pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[scale=1.0]
+\draw (0,0) circle (2);\draw (90:2)--(210:2)--(330:2)--cycle;
+\draw[dashed] (0,0)--(90:2) (0,0)--(210:2) (0,0)--(330:2);
+\draw (210:.5) arc (210:330:.5);\node at (0,-.72) {$120^\circ$};
+\node[below left] at (210:2) {$A$};\node[below right] at (330:2) {$B$};\node[above left] at (0,0) {$O$};\node[above right] at (330:1) {$10$};
+\end{tikzpicture}
+\end{document}

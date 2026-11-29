@@ -1,0 +1,10 @@
+\documentclass[tikz,border=5pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[scale=1.5]
+\fill[gray!20] (21.486:1.5) arc (21.486:-21.486:1.5) -- cycle;
+\draw (0,0) circle (1.5);\draw (0,0)--(21.486:1.5)--(-21.486:1.5)--cycle;
+\draw (21.486:.32) arc (21.486:-21.486:.32);
+\node[left] at (0,0) {$O$};\node[right] at (21.486:1.5) {$A$};\node[right] at (-21.486:1.5) {$B$};
+\node[above] at (10.743:.75) {$20$};\node[right] at (.33,0) {$0.75$};
+\end{tikzpicture}
+\end{document}

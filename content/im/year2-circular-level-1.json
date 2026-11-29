@@ -1,0 +1,54 @@
+[
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-1/q1",
+    "question": "<p>Find the length of the arc for each of the sectors of circles described below.<br>(a) Radius 10 cm, angle 2 radians<br>(b) Radius 8 cm, angle <span data-math=\"7\\pi/12\"></span> radians.<br>(c) Radius 15 cm, angle <span data-math=\"105^\\circ\"></span>.</p>",
+    "steps": [
+      "<p>Arc length is <span data-math=\"r\\theta\"></span>.</p>",
+      "<p>(a) <span data-math=\"10\\times2=20\"></span> cm.</p>",
+      "<p>(b) <span data-math=\"8\\times7\\pi/12=14\\pi/3=14.7\"></span> cm (3 s.f.).</p>",
+      "<p>(c) First convert the angle: <span data-math=\"105^\\circ=105\\pi/180\"></span> radians. Arc length <span data-math=\"=15\\times105\\pi/180=35\\pi/4=27.5\"></span> cm (3 s.f.).</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-1/q2",
+    "question": "<p>Find the areas of each of the sectors in question 1.</p>",
+    "steps": [
+      "<p>Sector area is <span data-math=\"\\tfrac12r^2\\theta\"></span>.</p>",
+      "<p>(a) <span data-math=\"\\tfrac12\\times10^2\\times2=100\"></span> cm².</p>",
+      "<p>(b) <span data-math=\"\\tfrac12\\times8^2\\times7\\pi/12=56\\pi/3=58.6\"></span> cm² (3 s.f.).</p>",
+      "<p>(c) <span data-math=\"\\tfrac12\\times15^2\\times105\\pi/180=525\\pi/8=206\"></span> cm² (3 s.f.).</p>"
+    ],
+    "contextHtml": "<p>The sectors in question 1 are:<br>(a) Radius 10 cm, angle 2 radians<br>(b) Radius 8 cm, angle <span data-math=\"7\\pi/12\"></span> radians.<br>(c) Radius 15 cm, angle <span data-math=\"105^\\circ\"></span>.</p>"
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-1/q3",
+    "question": "<p>An arc AB subtends an angle of 1.5 radians at the centre O of a circle of diameter 20 cm. Find the length of arc AB and the area of sector AOB.</p>",
+    "steps": [
+      "<p>The radius is 10 cm. Arc length <span data-math=\"=r\\theta=10\\times1.5=15\"></span> cm.</p>",
+      "<p>Sector area <span data-math=\"=\\tfrac12r^2\\theta=\\tfrac12\\times10^2\\times1.5=75\"></span> cm².</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-1/q4",
+    "question": "<p>If the angle <span data-math=\"\\theta\"></span>, measured in radians, is small, find an approximate expression for each of the following.<br>(a) <span data-math=\"\\sin2\\theta\"></span><br>(b) <span data-math=\"\\tan3\\theta\"></span><br>(c) <span data-math=\"\\sin\\theta\\cos\\theta\"></span><br>(d) <span data-math=\"\\tan\\theta\\cos2\\theta\"></span><br>(e) <span data-math=\"1-\\cos2\\theta\"></span></p>",
+    "steps": [
+      "<p>Using <span data-math=\"\\sin x\\approx x\"></span>, <span data-math=\"\\cos x\\approx1-x^2/2\"></span> and <span data-math=\"\\tan x\\approx x\"></span>:</p>",
+      "<p>(a) <span data-math=\"\\sin2\\theta\\approx2\\theta\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\tan3\\theta\\approx3\\theta\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\sin\\theta\\cos\\theta\\approx\\theta(1-\\theta^2/2)=\\theta-\\theta^3/2\"></span>.</p>",
+      "<p>(d) <span data-math=\"\\tan\\theta\\cos2\\theta\\approx\\theta(1-(2\\theta)^2/2)=\\theta-2\\theta^3\"></span>.</p>",
+      "<p>(e) <span data-math=\"1-\\cos2\\theta\\approx1-(1-(2\\theta)^2/2)=2\\theta^2\"></span>.</p>",
+      "<p>These follow from substituting the stated approximations. In (c) and (d), the cubic coefficients are not full third-order approximations because cubic terms in sine or tangent were omitted. Including them gives <span data-math=\"\\theta-\\tfrac23\\theta^3+O(\\theta^5)\"></span> and <span data-math=\"\\theta-\\tfrac53\\theta^3+O(\\theta^5)\"></span>, respectively.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-1/q5",
+    "question": "<p>A chord AB subtends an angle of 0.75 radians at the centre of a circle of radius 20 cm.</p><img src=\"resources/im/y2-circular-segment.svg\" alt=\"Circle centre O with chord AB and shaded minor segment\"><p>Find the area of the minor segment cut off by AB, shaded in the diagram above.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2-circular-segment-solution.svg\" alt=\"Circle with radii OA and OB, radius 20 and angle AOB 0.75 radians, shaded minor segment\">",
+      "<p>Triangle area <span data-math=\"=\\tfrac12\\times20\\times20\\sin0.75=200\\sin0.75\"></span> cm².</p>",
+      "<p>Sector area <span data-math=\"=\\tfrac12\\times20^2\\times0.75=150\"></span> cm².</p>",
+      "<p>With the calculator in radians, minor segment area <span data-math=\"=150-200\\sin0.75=13.7\"></span> cm² (3 s.f.).</p>"
+    ]
+  }
+]

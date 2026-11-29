@@ -1,0 +1,67 @@
+[
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-2/q1",
+    "question": "<p>An equilateral triangle is inscribed in a circle of radius 10 cm.<br>(a) Find the area of the circle.<br>(b) Find the area of the triangle.<br>(c) Find the area of the three segments surrounding the triangle.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2-circular-l2-q1.svg\" alt=\"Equilateral triangle inscribed in a circle of radius 10; central angle 120 degrees\">",
+      "<p>(a) Circle area <span data-math=\"=\\pi\\times10^2=314\"></span> cm² (3 s.f.).</p>",
+      "<p>(b) Each of the three triangles has central angle <span data-math=\"120^\\circ\"></span> and area <span data-math=\"\\tfrac12\\times10\\times10\\sin120^\\circ=50\\sin120^\\circ\"></span>. The total triangle area is <span data-math=\"3\\times50\\sin120^\\circ=130\"></span> cm² (3 s.f.).</p>",
+      "<p>(c) The segments have area <span data-math=\"100\\pi-150\\sin120^\\circ=184\"></span> cm² (3 s.f.).</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-2/q2",
+    "question": "<p>How far is a chord AB from the centre of a circle of radius 5 cm given that the arc length AB is 9.3 cm?</p>",
+    "steps": [
+      "<img src=\"resources/im/y2-circular-l2-q2.svg\" alt=\"Circle with radius 5, chord AB and perpendicular distance d from centre O\">",
+      "<p>Let <span data-math=\"\\theta\"></span> be half the angle subtended by the arc. Arc length <span data-math=\"r\\theta\"></span> gives <span data-math=\"9.3=5\\times2\\theta\"></span>, hence <span data-math=\"\\theta=0.93\"></span>. The distance is <span data-math=\"d=5\\cos0.93=2.99\"></span> cm.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-2/q3",
+    "question": "<p>Use small angle approximations to find an approximate value for the smallest positive root of each of the following equations.<br>(a) <span data-math=\"3\\cos x-\\sin2x=2\"></span><br>(b) <span data-math=\"x\\tan x=5\\sin x-\\cos x\"></span></p>",
+    "steps": [
+      "<p>(a) With small-angle approximations, <span data-math=\"3(1-x^2/2)-2x=2\"></span>, so <span data-math=\"3-\\tfrac32x^2-2x=2\\Rightarrow3x^2+4x-2=0\"></span>. Thus <span data-math=\"x=(-4\\pm\\sqrt{16-4(3)(-2)})/6=(-4\\pm\\sqrt{40})/6\"></span>; the smallest positive root is approximately <span data-math=\"0.39\"></span>.</p>",
+      "<p>(b) <span data-math=\"x\\cdot x=5x-(1-x^2/2)\"></span>, so <span data-math=\"x^2=5x-1+x^2/2\\Rightarrow x^2-10x+2=0\"></span>. Thus <span data-math=\"x=(10\\pm\\sqrt{100-4(1)(2)})/2=(10\\pm\\sqrt{92})/2\"></span>; the smaller root is approximately <span data-math=\"0.204\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-2/q4",
+    "question": "<p>Once upon a time a hermit found an island shaped like a triangle with straight shores of lengths 6 km, 8 km, and 10 km. Needing seclusion, he declared that no one should approach within 1 km of his shore. What was the area of his ‘exclusion’ zone?</p>",
+    "steps": [
+      "<img src=\"resources/im/y2-circular-l2-q4.svg\" alt=\"Right triangular island with a one kilometre exclusion zone around its three sides\">",
+      "<p>Since <span data-math=\"6^2+8^2=10^2\"></span>, the triangle is right-angled.</p>",
+      "<p>At A, <span data-math=\"\\sin A=8/10\"></span> gives <span data-math=\"A=0.927\"></span> radians. The exterior sector angle is <span data-math=\"\\pi-0.927=2.214\"></span> and its area is <span data-math=\"\\tfrac12(1)^2(2.214)=1.107\"></span> km².</p>",
+      "<p>At B, <span data-math=\"\\sin B=6/10\"></span> gives <span data-math=\"B=0.6435\"></span>. The exterior sector angle is <span data-math=\"\\pi-0.6435=2.498\"></span> and its area is <span data-math=\"1.249\"></span> km².</p>",
+      "<p>The quarter-circle at C has area <span data-math=\"\\tfrac12(1)^2(\\pi/2)=0.785\"></span> km². The rectangular strips have areas 6, 8 and 10 km². The total exclusion area is <span data-math=\"6+8+10+1.107+1.249+0.785=27.1\"></span> km² (3 s.f.).</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-2/q5",
+    "question": "<p>Two circles with centres A and B intersect at points P and Q such that <span data-math=\"\\angle APB\"></span> is a right angle and <span data-math=\"\\angle PAQ=\\pi/3\"></span>. If AB = 10 cm, find the length of the perimeter of the region common to the two circles.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2-circular-l2-q5.svg\" alt=\"Intersecting circles and the right triangle APB, showing radii r A and r B and AB equals 10\">",
+      "<p>The right triangle has <span data-math=\"AB=10\"></span> and <span data-math=\"\\angle PAB=\\pi/6\"></span>. Thus <span data-math=\"r_A=10\\cos(\\pi/6)=5\\sqrt3\"></span>, and arc PQ centred at A has length <span data-math=\"r_A\\pi/3=5\\sqrt3\\pi/3\"></span>.</p>",
+      "<p>Also <span data-math=\"r_B=10\\sin(\\pi/6)=5\"></span>, and its arc PQ has length <span data-math=\"r_B(2\\pi/3)=10\\pi/3\"></span>. The common-region perimeter is <span data-math=\"5\\sqrt3\\pi/3+10\\pi/3=19.5\"></span> cm (3 s.f.).</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-2/q6",
+    "question": "<p>Two parallel chords of lengths 8 cm and 11 cm lie on the same side of a circle of radius 6 cm. Calculate the perimeter and area of the region enclosed by the two chords.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2-circular-l2-q6.svg\" alt=\"Circle of radius 6 with parallel chords AD of length 11 and BC of length 8\">",
+      "<p>Let <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span> be the central angles subtended by the 11 cm and 8 cm chords. <span data-math=\"2(6)\\sin(\\alpha/2)=11\"></span>, so <span data-math=\"\\alpha=2.319\"></span>; and <span data-math=\"2(6)\\sin(\\beta/2)=8\"></span>, so <span data-math=\"\\beta=1.459\"></span>.</p>",
+      "<p>The intervening arcs together have length <span data-math=\"6(\\alpha-\\beta)=5.16\"></span> cm. The perimeter is <span data-math=\"11+8+5.16=24.2\"></span> cm (3 s.f.).</p>",
+      "<p>Sector OAD has area <span data-math=\"18\\alpha\"></span> and triangle OAD has area <span data-math=\"18\\sin\\alpha\"></span>, so the larger minor segment has area <span data-math=\"18(\\alpha-\\sin\\alpha)\"></span>. Similarly the smaller has area <span data-math=\"18(\\beta-\\sin\\beta)\"></span>. Their difference is <span data-math=\"18(\\alpha-\\sin\\alpha)-18(\\beta-\\sin\\beta)=20.2\"></span> cm² (3 s.f.).</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometry/circular/level-2/q7",
+    "question": "<p>Part of a hump-backed bridge is modelled by an arc of a circle, placed on a horizontal straight line representing the road on either side, as in the diagram. The length along the curve of the road is 30 metres, and while travelling over the bridge the direction of a vehicle changes from 20° above horizontal to 20° below horizontal.</p><img src=\"resources/im/y2-circular-l2-q7.svg\" alt=\"Circular road arc above a horizontal line with tangents at 20 degrees above and below horizontal\"><p>(a) Find the angle in radians subtended at the centre of the circle in the model, and find the radius of the curve of the bridge, giving an exact answer in terms of <span data-math=\"\\pi\"></span>.<br>(b) The side of the arch is to be built of brick, extending from ground level to the road surface. Find the area of the brickwork, on one side of the bridge, to the nearest square metre.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2-circular-l2-q7-solution.svg\" alt=\"Circular road arc with tangent directions at 20 degrees and a central angle of 40 degrees\">",
+      "<p>(a) The arc subtends <span data-math=\"40^\\circ=40\\pi/180=2\\pi/9\"></span> at the centre. Since <span data-math=\"30=r(2\\pi/9)\"></span>, <span data-math=\"r=270/(2\\pi)=135/\\pi\"></span> m.</p>",
+      "<p>(b) Brickwork area is sector area minus triangle area: <span data-math=\"\\tfrac12r^2(2\\pi/9)-2(\\tfrac12r\\sin(\\pi/9)\\,r\\cos(\\pi/9))=r^2(\\pi/9-\\sin(\\pi/9)\\cos(\\pi/9))\"></span>. Substituting <span data-math=\"r=135/\\pi\"></span> gives <span data-math=\"51.1\"></span> m² (3 s.f.), or <span data-math=\"51\"></span> m² to the nearest square metre.</p>"
+    ]
+  }
+]

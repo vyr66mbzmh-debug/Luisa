@@ -1,0 +1,12 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{calc}
+\begin{document}
+\begin{tikzpicture}[scale=1.4]
+\coordinate (A) at (0,0); \coordinate (D) at (3,0); \coordinate (B) at (5,0); \coordinate (C) at (3,2.44949);
+\draw (A)--(C)--(B)--cycle (C)--(D);
+\draw (2.82,0)--(2.82,.18)--(3,.18);
+\draw ($(C)+(-.14,-.1143)$)--($(C)+(-.0257,-.2543)$)--($(C)+(.1143,-.14)$);
+\node[below left] at (A) {$A$};\node[below] at (D) {$D$};\node[below right] at (B) {$B$};\node[above] at (C) {$C$};
+\node[above left] at (1.5,1.2247) {$b$};\node[above right] at (4,1.2247) {$a$};\node[below] at (1.5,0) {$c-x$};\node[below] at (4,0) {$x$};
+\end{tikzpicture}
+\end{document}

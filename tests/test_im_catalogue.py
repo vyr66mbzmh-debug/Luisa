@@ -47,6 +47,10 @@ class IntegralCatalogue(unittest.TestCase):
                 if descriptor['kind'] == 'exercise':
                     self.assertEqual(descriptor['markScheme'], 'none')
                     self.assertNotIn('marks', descriptor)
+                elif descriptor['markScheme'] == 'none':
+                    # A source assessment can contain an invalid question; retain it
+                    # for practice without inventing an exam mark scheme.
+                    self.assertNotIn('markSchemeSteps', row)
                 else:
                     self.assertEqual(descriptor['markScheme'], 'editorial')
                     self.assertEqual(row.get('schemeNote'), 'Suggested Edexcel-style allocation')
