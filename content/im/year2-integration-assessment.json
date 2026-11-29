@@ -1,0 +1,211 @@
+[
+  {
+    "id": "im/year-2-pure/integration/assessment/q1",
+    "question": "<p>The diagram below shows the graphs of <span data-math=\"y=x^2+x+1\"></span> and <span data-math=\"y=5+3x-x^2\"></span>.</p><img src=\"resources/im/y2-integration-ta-q1.svg\" alt=\"Two parabolas and their shaded enclosed area\"><p>Calculate the shaded area. [6]</p>",
+    "steps": [
+      "<p>Equate the two curve expressions. <strong>[M1]</strong></p>",
+      "<p>Rearrange to <span data-math=\"2x^2-2x-4=0\"></span>. <strong>[A1]</strong></p>",
+      "<p>Solve the quadratic, for example using <span data-math=\"(x+1)(x-2)=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>The intersections have <span data-math=\"x=-1,2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Integrate upper minus lower: <span data-math=\"\\int_{-1}^2[(5+3x-x^2)-(x^2+x+1)]dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Evaluate <span data-math=\"\\left[4x+x^2-\\frac23x^3\\right]_{-1}^2=9\"></span> square units. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Equate the two curve expressions. <strong>[M1]</strong></p>",
+      "<p>Rearrange to <span data-math=\"2x^2-2x-4=0\"></span>. <strong>[A1]</strong></p>",
+      "<p>Solve the quadratic, for example using <span data-math=\"(x+1)(x-2)=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>The intersections have <span data-math=\"x=-1,2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Integrate upper minus lower: <span data-math=\"\\int_{-1}^2[(5+3x-x^2)-(x^2+x+1)]dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Evaluate <span data-math=\"\\left[4x+x^2-\\frac23x^3\\right]_{-1}^2=9\"></span> square units. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Equate the two curve expressions. <strong>[M1]</strong></p>",
+      "<p>Rearrange to <span data-math=\"2x^2-2x-4=0\"></span>. <strong>[A1]</strong></p>",
+      "<p>Solve the quadratic, for example using <span data-math=\"(x+1)(x-2)=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>The intersections have <span data-math=\"x=-1,2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Integrate upper minus lower: <span data-math=\"\\int_{-1}^2[(5+3x-x^2)-(x^2+x+1)]dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Evaluate <span data-math=\"\\left[4x+x^2-\\frac23x^3\\right]_{-1}^2=9\"></span> square units. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/integration/assessment/q2",
+    "question": "<p>Find the following indefinite integrals, using any appropriate method.<br>(a) <span data-math=\"\\int\\frac{x^2}{(x^3+2)^2}\\,dx\"></span> [3]<br>(b) <span data-math=\"\\int\\frac{e^x}{1+e^x}\\,dx\"></span> [3]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac d{dx}(x^3+2)=3x^2\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use the derivative of the inner function: <span data-math=\"\\frac13\\int3x^2(x^3+2)^{-2}dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>The result is <span data-math=\"-\\frac1{3(x^3+2)}+C\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"\\frac d{dx}(1+e^x)=e^x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Recognise the logarithmic derivative or substitute <span data-math=\"u=1+e^x\"></span>. <strong>[M1]</strong></p>",
+      "<p>The result is <span data-math=\"\\ln(1+e^x)+C\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\frac d{dx}(x^3+2)=3x^2\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use the derivative of the inner function: <span data-math=\"\\frac13\\int3x^2(x^3+2)^{-2}dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>The result is <span data-math=\"-\\frac1{3(x^3+2)}+C\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"\\frac d{dx}(1+e^x)=e^x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Recognise the logarithmic derivative or substitute <span data-math=\"u=1+e^x\"></span>. <strong>[M1]</strong></p>",
+      "<p>The result is <span data-math=\"\\ln(1+e^x)+C\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"\\frac d{dx}(x^3+2)=3x^2\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use the derivative of the inner function: <span data-math=\"\\frac13\\int3x^2(x^3+2)^{-2}dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>The result is <span data-math=\"-\\frac1{3(x^3+2)}+C\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"\\frac d{dx}(1+e^x)=e^x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Recognise the logarithmic derivative or substitute <span data-math=\"u=1+e^x\"></span>. <strong>[M1]</strong></p>",
+      "<p>The result is <span data-math=\"\\ln(1+e^x)+C\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/integration/assessment/q3",
+    "question": "<p>Find the exact values of the following:<br>(a) <span data-math=\"\\int_0^2xe^{x^2}\\,dx\"></span>. [4]<br>(b) <span data-math=\"\\int_0^{\\pi/2}\\frac{\\cos x}{\\sin x+1}\\,dx\"></span>. [4]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac d{dx}e^{x^2}=2xe^{x^2}\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use the chain rule in reverse to obtain <span data-math=\"\\frac12e^{x^2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Apply the bounds <span data-math=\"0,2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The value is <span data-math=\"\\frac12(e^4-1)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"\\frac d{dx}(\\sin x+1)=\\cos x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use the logarithmic derivative to obtain <span data-math=\"\\ln(\\sin x+1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Apply the bounds <span data-math=\"0,\\pi/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The value is <span data-math=\"\\ln2-\\ln1=\\ln2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\frac d{dx}e^{x^2}=2xe^{x^2}\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use the chain rule in reverse to obtain <span data-math=\"\\frac12e^{x^2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Apply the bounds <span data-math=\"0,2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The value is <span data-math=\"\\frac12(e^4-1)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"\\frac d{dx}(\\sin x+1)=\\cos x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use the logarithmic derivative to obtain <span data-math=\"\\ln(\\sin x+1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Apply the bounds <span data-math=\"0,\\pi/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The value is <span data-math=\"\\ln2-\\ln1=\\ln2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"\\frac d{dx}e^{x^2}=2xe^{x^2}\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use the chain rule in reverse to obtain <span data-math=\"\\frac12e^{x^2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Apply the bounds <span data-math=\"0,2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The value is <span data-math=\"\\frac12(e^4-1)\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"\\frac d{dx}(\\sin x+1)=\\cos x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use the logarithmic derivative to obtain <span data-math=\"\\ln(\\sin x+1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Apply the bounds <span data-math=\"0,\\pi/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The value is <span data-math=\"\\ln2-\\ln1=\\ln2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/integration/assessment/q4",
+    "question": "<p>Find <span data-math=\"\\int x\\sin3x\\,dx\"></span>. [4]</p>",
+    "steps": [
+      "<p>Use integration by parts with <span data-math=\"u=x,\\ dv/dx=\\sin3x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"du/dx=1,\\ v=-\\frac13\\cos3x\"></span>. <strong>[A1]</strong></p>",
+      "<p>Obtain <span data-math=\"-\\frac13x\\cos3x+\\frac13\\int\\cos3x\\,dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"-\\frac13x\\cos3x+\\frac19\\sin3x+C\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Use integration by parts with <span data-math=\"u=x,\\ dv/dx=\\sin3x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"du/dx=1,\\ v=-\\frac13\\cos3x\"></span>. <strong>[A1]</strong></p>",
+      "<p>Obtain <span data-math=\"-\\frac13x\\cos3x+\\frac13\\int\\cos3x\\,dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"-\\frac13x\\cos3x+\\frac19\\sin3x+C\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Use integration by parts with <span data-math=\"u=x,\\ dv/dx=\\sin3x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"du/dx=1,\\ v=-\\frac13\\cos3x\"></span>. <strong>[A1]</strong></p>",
+      "<p>Obtain <span data-math=\"-\\frac13x\\cos3x+\\frac13\\int\\cos3x\\,dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"-\\frac13x\\cos3x+\\frac19\\sin3x+C\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/integration/assessment/q5",
+    "question": "<p>Use a substitution to show that <span data-math=\"\\int x\\sqrt{1-x}\\,dx=(Ax+B)(\\sqrt{1-x})^3+c\"></span> where <span data-math=\"A\"></span> and <span data-math=\"B\"></span> are rational numbers to be found. [5]</p>",
+    "steps": [
+      "<p>Substitute <span data-math=\"u=1-x\"></span>, so <span data-math=\"x=1-u,\\ dx=-du\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rewrite the integral as <span data-math=\"-\\int(1-u)u^{1/2}du\"></span>. <strong>[A1]</strong></p>",
+      "<p>Integrate to <span data-math=\"-\\frac23u^{3/2}+\\frac25u^{5/2}+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute back and factor <span data-math=\"(1-x)^{3/2}[-\\frac23+\\frac25(1-x)]+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"A=-\\frac25,\\ B=-\\frac4{15}\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Substitute <span data-math=\"u=1-x\"></span>, so <span data-math=\"x=1-u,\\ dx=-du\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rewrite the integral as <span data-math=\"-\\int(1-u)u^{1/2}du\"></span>. <strong>[A1]</strong></p>",
+      "<p>Integrate to <span data-math=\"-\\frac23u^{3/2}+\\frac25u^{5/2}+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute back and factor <span data-math=\"(1-x)^{3/2}[-\\frac23+\\frac25(1-x)]+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"A=-\\frac25,\\ B=-\\frac4{15}\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Substitute <span data-math=\"u=1-x\"></span>, so <span data-math=\"x=1-u,\\ dx=-du\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rewrite the integral as <span data-math=\"-\\int(1-u)u^{1/2}du\"></span>. <strong>[A1]</strong></p>",
+      "<p>Integrate to <span data-math=\"-\\frac23u^{3/2}+\\frac25u^{5/2}+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute back and factor <span data-math=\"(1-x)^{3/2}[-\\frac23+\\frac25(1-x)]+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"A=-\\frac25,\\ B=-\\frac4{15}\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/integration/assessment/q6",
+    "question": "<p>The diagram shows part of the curve <span data-math=\"y=x^2\\ln x\"></span> for <span data-math=\"x&gt;0\"></span>.</p><img src=\"resources/im/y2-integration-ta-q6.svg\" alt=\"Curve y equals x squared log x and region R above the x-axis bounded by x equals e\"><p>R is the region above the <span data-math=\"x\"></span>-axis bounded by the curve, the <span data-math=\"x\"></span> axis and the line <span data-math=\"x=e\"></span>. Show that the area of R is <span data-math=\"pe^3+q\"></span> where <span data-math=\"p\"></span> and <span data-math=\"q\"></span> are rational numbers to be found. [8]</p>",
+    "steps": [
+      "<p>Set <span data-math=\"x^2\\ln x=0\"></span> for <span data-math=\"x&gt;0\"></span> and obtain <span data-math=\"x=1\"></span>. <strong>[B1]</strong></p>",
+      "<p>Form the area integral <span data-math=\"\\int_1^e x^2\\ln x\\,dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Use integration by parts with <span data-math=\"u=\\ln x,\\ dv/dx=x^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"du/dx=1/x,\\ v=x^3/3\"></span>. <strong>[A1]</strong></p>",
+      "<p>Obtain <span data-math=\"[\\frac13x^3\\ln x]_1^e-\\frac13\\int_1^e x^2dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate to <span data-math=\"[\\frac13x^3\\ln x-\\frac19x^3]_1^e\"></span>. <strong>[A1]</strong></p>",
+      "<p>Evaluate the bounds to get <span data-math=\"\\frac13e^3-\\frac19e^3+\\frac19\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"p=\\frac29,\\ q=\\frac19\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Set <span data-math=\"x^2\\ln x=0\"></span> for <span data-math=\"x&gt;0\"></span> and obtain <span data-math=\"x=1\"></span>. <strong>[B1]</strong></p>",
+      "<p>Form the area integral <span data-math=\"\\int_1^e x^2\\ln x\\,dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Use integration by parts with <span data-math=\"u=\\ln x,\\ dv/dx=x^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"du/dx=1/x,\\ v=x^3/3\"></span>. <strong>[A1]</strong></p>",
+      "<p>Obtain <span data-math=\"[\\frac13x^3\\ln x]_1^e-\\frac13\\int_1^e x^2dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate to <span data-math=\"[\\frac13x^3\\ln x-\\frac19x^3]_1^e\"></span>. <strong>[A1]</strong></p>",
+      "<p>Evaluate the bounds to get <span data-math=\"\\frac13e^3-\\frac19e^3+\\frac19\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"p=\\frac29,\\ q=\\frac19\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Set <span data-math=\"x^2\\ln x=0\"></span> for <span data-math=\"x&gt;0\"></span> and obtain <span data-math=\"x=1\"></span>. <strong>[B1]</strong></p>",
+      "<p>Form the area integral <span data-math=\"\\int_1^e x^2\\ln x\\,dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Use integration by parts with <span data-math=\"u=\\ln x,\\ dv/dx=x^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"du/dx=1/x,\\ v=x^3/3\"></span>. <strong>[A1]</strong></p>",
+      "<p>Obtain <span data-math=\"[\\frac13x^3\\ln x]_1^e-\\frac13\\int_1^e x^2dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate to <span data-math=\"[\\frac13x^3\\ln x-\\frac19x^3]_1^e\"></span>. <strong>[A1]</strong></p>",
+      "<p>Evaluate the bounds to get <span data-math=\"\\frac13e^3-\\frac19e^3+\\frac19\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"p=\\frac29,\\ q=\\frac19\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/integration/assessment/q7",
+    "question": "<p>If <span data-math=\"f(x)=\\frac{x}{(x+1)(x+2)}\"></span>, evaluate <span data-math=\"\\int_0^2f(x)\\,dx\"></span>, giving your answer in simplified logarithmic form. [7]</p>",
+    "steps": [
+      "<p>Use partial fractions <span data-math=\"\\frac{x}{(x+1)(x+2)}=\\frac A{x+1}+\\frac B{x+2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Multiply through: <span data-math=\"x=A(x+2)+B(x+1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute <span data-math=\"x=-1,-2\"></span> to obtain <span data-math=\"A=-1,\\ B=2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\int_0^2(\\frac2{x+2}-\\frac1{x+1})dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>An antiderivative is <span data-math=\"2\\ln|x+2|-\\ln|x+1|\"></span>. <strong>[A1]</strong></p>",
+      "<p>Apply bounds: <span data-math=\"2\\ln4-\\ln3-2\\ln2+\\ln1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Simplify to <span data-math=\"\\ln(4/3)\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Use partial fractions <span data-math=\"\\frac{x}{(x+1)(x+2)}=\\frac A{x+1}+\\frac B{x+2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Multiply through: <span data-math=\"x=A(x+2)+B(x+1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute <span data-math=\"x=-1,-2\"></span> to obtain <span data-math=\"A=-1,\\ B=2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\int_0^2(\\frac2{x+2}-\\frac1{x+1})dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>An antiderivative is <span data-math=\"2\\ln|x+2|-\\ln|x+1|\"></span>. <strong>[A1]</strong></p>",
+      "<p>Apply bounds: <span data-math=\"2\\ln4-\\ln3-2\\ln2+\\ln1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Simplify to <span data-math=\"\\ln(4/3)\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Use partial fractions <span data-math=\"\\frac{x}{(x+1)(x+2)}=\\frac A{x+1}+\\frac B{x+2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Multiply through: <span data-math=\"x=A(x+2)+B(x+1)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute <span data-math=\"x=-1,-2\"></span> to obtain <span data-math=\"A=-1,\\ B=2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\int_0^2(\\frac2{x+2}-\\frac1{x+1})dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>An antiderivative is <span data-math=\"2\\ln|x+2|-\\ln|x+1|\"></span>. <strong>[A1]</strong></p>",
+      "<p>Apply bounds: <span data-math=\"2\\ln4-\\ln3-2\\ln2+\\ln1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Simplify to <span data-math=\"\\ln(4/3)\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]
