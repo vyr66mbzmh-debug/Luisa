@@ -5,7 +5,7 @@
 \draw[->,gray] (0,-5.1)--(0,4.6) node[above] {$y$};
 \draw[blue!60!black,thick,domain=-4.5:4.1,samples=250,smooth,variable=\t] plot ({(pi+\t)/(3+2*cos(\t r))},{\t});
 \draw[red!70,thick] (-1.2,{-1.2-pi})--(7, {7-pi});
-\fill (0,{-pi}) circle(1.4pt) node[below left] {$P$};
+\fill (0,{-pi}) circle(1.4pt) node[below left,fill=white,inner sep=1pt] {$P$};
 \fill ({2*pi},pi) circle(1.4pt) node[below right] {$Q$};
 \end{tikzpicture}
 \end{document}
