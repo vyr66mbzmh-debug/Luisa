@@ -511,9 +511,14 @@ def exam_checks(p, role, out, expected24):
     p.locator('#papers-exam summary').click()
     # NAV-091: the exam draft is kept apart from the practice paper (it was first opened for the MADAS note above).
     expect(p.locator('#papers-status')).to_contain_text('Exam draft:')
-    p.locator('#papers-count').fill(str(len(expected24)))
-    p.locator('#papers-generate').click()
-    expect(p.locator('#papers-cancel')).to_be_hidden(timeout=90000)
+    # Exam mode intentionally disables the ordinary practice generator. Select the
+    # known marked paper via the question browser instead of bypassing that rule.
+    expect(p.locator('#papers-generate')).to_be_disabled()
+    if p.locator('#papers-clear').is_enabled():
+        p.locator('#papers-clear').click()
+    p.locator('#papers-browse').click()
+    for ident in expected24:
+        p.locator(f'[data-add="{ident}"]').click(timeout=90000)
     expect(p.locator('#papers-selected-count')).to_have_text(str(len(expected24)))
     p.locator('#papers-order').select_option('paper')
     assert p.locator('[data-remove]').evaluate_all('ns=>ns.map(n=>n.dataset.remove)') == expected24
