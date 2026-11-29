@@ -1,0 +1,47 @@
+[
+  {
+    "id": "im/year-2-pure/numerical-methods/numerical-integration/level-1/q1",
+    "question": "<p>Use the trapezium rule to obtain approximate answers to 3 d.p. for the following integrals.<br>(a) <span data-math=\"\\int_0^2\\frac1{1+x^2}\\,dx\"></span> with 4 strips<br>(b) <span data-math=\"\\int_0^3\\sqrt{1+x^2}\\,dx\"></span> with 3 strips</p>",
+    "steps": [
+      "<p>(a) With <span data-math=\"h=0.5\"></span>, the ordinates are <span data-math=\"1,0.8,0.5,1/3.25,0.2\"></span>. The trapezium rule gives <span data-math=\"\\frac{0.5}{2}[1+0.2+2(0.8+0.5+1/3.25)]\\approx1.104\"></span>.</p>",
+      "<p>(b) With <span data-math=\"h=1\"></span>, the ordinates are <span data-math=\"1,\\sqrt2,\\sqrt5,\\sqrt{10}\"></span>. Thus <span data-math=\"\\frac12[1+\\sqrt{10}+2(\\sqrt2+\\sqrt5)]\\approx5.731\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/numerical-integration/level-1/q2",
+    "question": "<p>(a) The diagrams below show how four rectangles can be used to find an underestimate and an overestimate for the value of <span data-math=\"\\int_0^2\\sqrt{1+x^3}\\,dx\"></span>.</p><img src=\"resources/im/y2-numerical-integration-l1-q2.svg\" alt=\"Numerical integration diagram for question 2\"><p>Find the underestimate and the overestimate from these rectangles.<br>(b) Find underestimates and overestimates for the value of <span data-math=\"\\int_0^2\\sqrt{1+x^3}\\,dx\"></span> using 8 rectangles.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"f(x)=\\sqrt{1+x^3}\"></span>. Since it increases on the interval, left endpoints give an underestimate and right endpoints an overestimate.</p>",
+      "<p>(a) With <span data-math=\"h=0.5\"></span>, the underestimate is <span data-math=\"0.5[f(0)+f(0.5)+f(1)+f(1.5)]\\approx2.783\"></span>.</p>",
+      "<p>The overestimate is <span data-math=\"0.5[f(0.5)+f(1)+f(1.5)+f(2)]\\approx3.783\"></span>.</p>",
+      "<p>(b) With <span data-math=\"h=0.25\"></span>, the left sum <span data-math=\"0.25[f(0)+f(0.25)+\\cdots+f(1.75)]\\approx3.002\"></span> and the right sum <span data-math=\"0.25[f(0.25)+f(0.5)+\\cdots+f(2)]\\approx3.502\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/numerical-integration/level-1/q3",
+    "question": "<p>Values for a continuous function obtained experimentally are shown in the table below.</p><table><tbody><tr><th><span data-math=\"x\"></span></th><td>1</td><td>1.5</td><td>2</td><td>2.5</td><td>3</td></tr><tr><th><span data-math=\"f(x)\"></span></th><td>8.01</td><td>6.02</td><td>4.69</td><td>3.80</td><td>3.27</td></tr></tbody></table><p>Use these values and the trapezium rule to estimate the value of <span data-math=\"\\int_1^3 f(x)\\,dx\"></span>.</p>",
+    "steps": [
+      "<p>There are four strips, each of width <span data-math=\"h=0.5\"></span>.</p>",
+      "<p>The estimate is <span data-math=\"\\frac{0.5}{2}[8.01+3.27+2(6.02+4.69+3.80)]=10.075\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/numerical-integration/level-1/q4",
+    "question": "<p>Use the trapezium rule with 4 strips to find an approximation to <span data-math=\"I=\\int_2^3\\sqrt{x^{3/2}+1}\\,dx\"></span>.</p>",
+    "steps": [
+      "<p>The strip width is <span data-math=\"h=0.25\"></span>. For <span data-math=\"x=2,2.25,2.5,2.75,3\"></span>, the corresponding ordinates are approximately <span data-math=\"1.9566,2.0917,2.2254,2.3580,2.4892\"></span>.</p>",
+      "<p>Therefore <span data-math=\"I\\approx\\frac{0.25}{2}[1.9566+2(2.0917+2.2254+2.3580)+2.4892]\\approx2.2245\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/numerical-integration/level-1/q5",
+    "question": "<p>(a) Find an estimate for the shaded area shown, beneath the curve <span data-math=\"y=\\frac{x}{4}+\\sin(\\frac{x}{4})\"></span>, using the trapezium rule with four strips.</p><img src=\"resources/im/y2-numerical-integration-l1-q5.svg\" alt=\"Numerical integration diagram for question 5\"><p>(b) Is the result found in part (a) an overestimate or an underestimate? Justify your answer.</p>",
+    "steps": [
+      "<p>(a) The limits are <span data-math=\"4\\pi\"></span> and <span data-math=\"8\\pi\"></span>, so <span data-math=\"h=\\pi\"></span>.</p>",
+      "<p>At <span data-math=\"x=4\\pi,5\\pi,6\\pi,7\\pi,8\\pi\"></span>, the ordinates are approximately <span data-math=\"3.14159,3.21988,3.71238,4.79068,6.28318\"></span>.</p>",
+      "<p>The estimate is <span data-math=\"\\frac\\pi2[3.14159+2(3.21988+3.71238+4.79068)+6.28318]\\approx51.63315\"></span> square units.</p>",
+      "<p>(b) The trapezia lie above this convex part of the curve, giving an overestimate.</p>",
+      "<p><img src=\"resources/im/y2-numerical-integration-l1-q5-sol.svg\" alt=\"Four trapezia compared with the curve\"></p>"
+    ]
+  }
+]

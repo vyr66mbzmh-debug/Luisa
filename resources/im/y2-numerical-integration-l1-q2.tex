@@ -1,0 +1,4 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=1.5cm,y=1cm,>=stealth]
+\foreach \shift/\mode in {0/0,3.5/1}{\begin{scope}[xshift=\shift cm]\draw[->] (-.1,0)--(2.45,0) node[right] {$x$};\draw[->] (0,-.1)--(0,3.6) node[above] {$y$};\foreach \i in {0,1,2,3}{\pgfmathsetmacro{\leftx}{\i/2}\pgfmathsetmacro{\rightx}{(\i+1)/2}\pgfmathsetmacro{\height}{sqrt(1+((\i+\mode)/2)^3)}\filldraw[fill=blue!10,draw=blue!60] (\leftx,0) rectangle (\rightx,\height);}\draw[red!70,thick,domain=0:2.1,samples=100] plot (\x,{sqrt(1+(\x)^3)});\end{scope}}
+\end{tikzpicture}\end{document}

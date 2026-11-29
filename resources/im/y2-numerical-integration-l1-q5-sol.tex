@@ -1,0 +1,5 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=.35cm,y=.7cm,>=stealth]
+\foreach \i in {4,...,7}{\pgfmathsetmacro{\a}{\i*pi}\pgfmathsetmacro{\b}{(\i+1)*pi}\pgfmathsetmacro{\ya}{\a/4+sin((\a/4) r)}\pgfmathsetmacro{\yb}{\b/4+sin((\b/4) r)}\filldraw[fill=blue!10,draw=blue!60] (\a,0)--(\a,\ya)--(\b,\yb)--(\b,0)--cycle;}
+\draw[red!70,thick,domain=12:26,samples=120] plot (\x,{\x/4+sin((\x/4) r)});\draw (12,0)--(26,0);\foreach \i in {4,...,8}{\node[below] at ({\i*pi},0) {$\i\pi$};}
+\end{tikzpicture}\end{document}
