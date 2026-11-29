@@ -518,6 +518,12 @@ def exam_checks(p, role, out, expected24):
         p.locator('#papers-clear').click()
     p.locator('#papers-browse').click()
     for ident in expected24:
+        while not p.locator(f'[data-add="{ident}"]').count():
+            first = p.locator('[data-add]').first
+            shown = first.get_attribute('data-add')
+            expect(p.locator('#papers-next')).to_be_enabled()
+            p.locator('#papers-next').click()
+            expect(first).not_to_have_attribute('data-add', shown, timeout=90000)
         p.locator(f'[data-add="{ident}"]').click(timeout=90000)
     expect(p.locator('#papers-selected-count')).to_have_text(str(len(expected24)))
     p.locator('#papers-order').select_option('paper')
