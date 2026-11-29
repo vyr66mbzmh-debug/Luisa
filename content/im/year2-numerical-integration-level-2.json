@@ -13,17 +13,17 @@
     "steps": [
       "<p>(a)(i) Three ordinates mean two strips of width <span data-math=\"0.5\"></span>. The values are <span data-math=\"1,0.77880,0.36788\"></span>, giving <span data-math=\"\\frac{0.5}{2}[1+0.36788+2(0.77880)]\\approx0.731\"></span>.</p>",
       "<p>(ii) With four strips of width <span data-math=\"0.25\"></span>, the ordinates are <span data-math=\"1,0.93941,0.77880,0.56978,0.36788\"></span>. The estimate is <span data-math=\"\\frac{0.25}{2}[1+0.36788+2(0.93941+0.77880+0.56978)]\\approx0.743\"></span>.</p>",
-      "<p>(b) <span data-math=\"f\\prime(x)=-2xe^{-x^2}\"></span> and <span data-math=\"f\\prime\\prime(x)=(4x^2-2)e^{-x^2}\"></span>. The curvature changes at <span data-math=\"x=1/\\sqrt2\"></span>: the curve is concave then convex. Curvature alone therefore does not determine the net error; separate comparison would be needed.</p>"
+      "<p>(b) <span data-math=\"f\\prime(x)=-2xe^{-x^2}\"></span> and <span data-math=\"f\\prime\\prime(x)=-2e^{-x^2}-2x(-2x)e^{-x^2}=(4x^2-2)e^{-x^2}\"></span>. The curvature changes at <span data-math=\"x=1/\\sqrt2\"></span>: the curve is concave then convex. Curvature alone therefore does not determine the net error; separate comparison would be needed.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/numerical-methods/numerical-integration/level-2/q3",
     "question": "<p>(a) Use calculus to prove that the trapezium rule will always give an overestimate for the value of the integral <span data-math=\"\\int_0^1e^{-\\sin x}\\,dx\"></span>.<br>(b) Find underestimates and overestimates for the value of <span data-math=\"\\int_0^1e^{-\\sin x}\\,dx\"></span> (i) using rectangles of width 0.25, (ii) using rectangles of width 0.1.</p>",
     "steps": [
-      "<p>(a) Let <span data-math=\"f(x)=e^{-\\sin x}\"></span>. Then <span data-math=\"f\\prime(x)=-\\cos x\\,e^{-\\sin x}\"></span> and <span data-math=\"f\\prime\\prime(x)=(\\sin x+\\cos^2x)e^{-\\sin x}&gt;0\"></span> for <span data-math=\"0\\le x\\le1\"></span>. Therefore the curve is convex and the trapezia lie above it.</p>",
+      "<p>(a) Let <span data-math=\"f(x)=e^{-\\sin x}\"></span>. Then <span data-math=\"f\\prime(x)=-\\cos x\\,e^{-\\sin x}\"></span> and <span data-math=\"f\\prime\\prime(x)=\\sin x\\,e^{-\\sin x}-\\cos x(-\\cos x)e^{-\\sin x}=(\\sin x+\\cos^2x)e^{-\\sin x}&gt;0\"></span> for <span data-math=\"0\\le x\\le1\"></span>. Therefore the curve is convex and the trapezia lie above it.</p>",
       "<p>(b) The function is decreasing, so right-endpoint rectangles underestimate and left-endpoint rectangles overestimate.</p>",
-      "<p>(i) Width <span data-math=\"0.25\"></span>: <span data-math=\"0.25[f(0.25)+f(0.5)+f(0.75)+f(1)]\\approx0.5842\"></span> and <span data-math=\"0.25[f(0)+f(0.25)+f(0.5)+f(0.75)]\\approx0.7264\"></span>.</p>",
-      "<p>(ii) Width <span data-math=\"0.1\"></span>: <span data-math=\"0.1[f(0.1)+f(0.2)+\\cdots+f(1)]\\approx0.6235\"></span> and <span data-math=\"0.1[f(0)+f(0.1)+\\cdots+f(0.9)]\\approx0.6804\"></span>.</p>"
+      "<p>(i) Width <span data-math=\"0.25\"></span>: <span data-math=\"0.25[f(0.25)+f(0.5)+f(0.75)+f(1)]=0.25[e^{-\\sin0.25}+e^{-\\sin0.5}+e^{-\\sin0.75}+e^{-\\sin1}]\\approx0.5842\"></span> and <span data-math=\"0.25[f(0)+f(0.25)+f(0.5)+f(0.75)]=0.25[1+e^{-\\sin0.25}+e^{-\\sin0.5}+e^{-\\sin0.75}]\\approx0.7264\"></span>.</p>",
+      "<p>(ii) Width <span data-math=\"0.1\"></span>: <span data-math=\"0.1[f(0.1)+f(0.2)+\\cdots+f(1)]=0.1[e^{-\\sin0.1}+e^{-\\sin0.2}+e^{-\\sin0.3}+e^{-\\sin0.4}+e^{-\\sin0.5}+e^{-\\sin0.6}+e^{-\\sin0.7}+e^{-\\sin0.8}+e^{-\\sin0.9}+e^{-\\sin1}]\\approx0.6235\"></span> and <span data-math=\"0.1[f(0)+f(0.1)+\\cdots+f(0.9)]=0.1[1+e^{-\\sin0.1}+e^{-\\sin0.2}+e^{-\\sin0.3}+e^{-\\sin0.4}+e^{-\\sin0.5}+e^{-\\sin0.6}+e^{-\\sin0.7}+e^{-\\sin0.8}+e^{-\\sin0.9}]\\approx0.6804\"></span>.</p>"
     ]
   },
   {
@@ -31,8 +31,8 @@
     "question": "<p>(a) Using the trapezium rule with 5 strips, find an approximate value to 4 d.p. for <span data-math=\"\\int_0^{0.5}(1+x^2)^{12}\\,dx\"></span>.<br>(b) Using the binomial expansion expand <span data-math=\"(1+x^2)^{12}\"></span> in ascending powers of <span data-math=\"x\"></span> up to and including the term in <span data-math=\"x^8\"></span>.<br>(c) Use the expansion in (b) to obtain an approximation to 4 d.p. for the integral in (a).<br>(d) Explain how you know that the estimate in part (a) is an overestimate and that in part (c) an underestimate. What could you do to improve the accuracy of both methods and bring the answers closer together?</p>",
     "steps": [
       "<p>(a) With <span data-math=\"h=0.1\"></span>, the ordinates are <span data-math=\"1,1.01^{12},1.04^{12},1.09^{12},1.16^{12},1.25^{12}\"></span>. The trapezium rule gives <span data-math=\"\\frac{0.1}{2}[1+1.25^{12}+2(1.01^{12}+1.04^{12}+1.09^{12}+1.16^{12})]\\approx1.9253\"></span>.</p>",
-      "<p>(b) The binomial coefficients give <span data-math=\"(1+x^2)^{12}=1+12x^2+66x^4+220x^6+495x^8+\\cdots\"></span>.</p>",
-      "<p>(c) Integrating these terms gives <span data-math=\"[x+4x^3+\\frac{66}{5}x^5+\\frac{220}{7}x^7+55x^9]_0^{0.5}\\approx1.7655\"></span>.</p>",
+      "<p>(b) The binomial coefficients give <span data-math=\"(1+x^2)^{12}=1+12x^2+\\frac{12\\cdot11}{2!}x^4+\\frac{12\\cdot11\\cdot10}{3!}x^6+\\frac{12\\cdot11\\cdot10\\cdot9}{4!}x^8+\\cdots=1+12x^2+66x^4+220x^6+495x^8+\\cdots\"></span>.</p>",
+      "<p>(c) Integrate <span data-math=\"\\int_0^{0.5}(1+12x^2+66x^4+220x^6+495x^8)dx\"></span>. This gives <span data-math=\"[x+4x^3+\\frac{66}{5}x^5+\\frac{220}{7}x^7+55x^9]_0^{0.5}\\approx1.7655\"></span>.</p>",
       "<p>(d) The integrand is convex on the interval, so the trapezium rule overestimates. The omitted binomial terms are positive, so the truncated series underestimates. More strips and more expansion terms improve the respective estimates.</p>"
     ]
   },
@@ -41,7 +41,7 @@
     "question": "<p>(a) Use the trapezium rule to find an estimate for the value of <span data-math=\"\\int_0^1\\ln(x^2+1)\\,dx\"></span> using strips of width 0.2.<br>(b) Use calculus to determine whether this estimate is an overestimate or an underestimate.<br>(c) Use rectangles of width 0.2 to find another bound for the value of the integral.</p>",
     "steps": [
       "<p>(a) The ordinates are <span data-math=\"0,\\ln1.04,\\ln1.16,\\ln1.36,\\ln1.64,\\ln2\"></span>. The trapezium rule gives <span data-math=\"0.1[\\ln2+2(\\ln1.04+\\ln1.16+\\ln1.36+\\ln1.64)]\\approx0.2673\"></span>.</p>",
-      "<p>(b) <span data-math=\"f\\prime(x)=2x/(x^2+1)\"></span> and <span data-math=\"f\\prime\\prime(x)=2(1-x^2)/(x^2+1)^2\\ge0\"></span> on <span data-math=\"[0,1]\"></span>. Thus the trapezia overestimate.</p>",
+      "<p>(b) <span data-math=\"f\\prime(x)=2x/(x^2+1)\"></span> and <span data-math=\"f\\prime\\prime(x)=[2(x^2+1)-2x(2x)]/(x^2+1)^2=2(1-x^2)/(x^2+1)^2\\ge0\"></span> on <span data-math=\"[0,1]\"></span>. Thus the trapezia overestimate.</p>",
       "<p>(c) The function is increasing, so left rectangles yield a lower bound: <span data-math=\"0.2[0+\\ln1.04+\\ln1.16+\\ln1.36+\\ln1.64]\\approx0.1980\"></span>.</p>"
     ]
   }
