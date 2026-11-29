@@ -10,7 +10,7 @@
     "id": "im/year-2-pure/further-differentiation/exponentials-logarithms/level-1/q2",
     "question": "<p>(a) Show that the derivative of <span data-math=\"y=\\ln2x\"></span> is the same as the derivative of <span data-math=\"y=\\ln x\"></span>.<br>(b) By expressing ln 2x in terms of ln x and ln 2, explain the result from part (a).</p>",
     "steps": [
-      "<p>(a) Let <span data-math=\"u=2x\"></span>. Then <span data-math=\"du/dx=2\"></span> and <span data-math=\"dy/du=1/u\"></span>. Thus <span data-math=\"dy/dx=(1/u)2=1/x\"></span>, the derivative of <span data-math=\"\\ln x\"></span>.</p>",
+      "<p>(a) Let <span data-math=\"u=2x\"></span>. Then <span data-math=\"du/dx=2\"></span> and <span data-math=\"dy/du=1/u\"></span>. Thus <span data-math=\"dy/dx=(1/u)\\cdot2=(1/(2x))\\cdot2=1/x\"></span>, the derivative of <span data-math=\"\\ln x\"></span>.</p>",
       "<p>(b) <span data-math=\"\\ln2x=\\ln2+\\ln x\"></span> for <span data-math=\"x&gt;0\"></span>. Since <span data-math=\"\\ln2\"></span> is constant, the derivatives agree.</p>"
     ]
   },
@@ -27,16 +27,16 @@
     "steps": [
       "<p>(a) With <span data-math=\"u=x,v=e^{2x}\"></span>, <span data-math=\"u&#x27;=1,v&#x27;=2e^{2x}\"></span>. The product rule gives <span data-math=\"y&#x27;=2xe^{2x}+e^{2x}=(2x+1)e^{2x}\"></span>.</p>",
       "<p>(b) With <span data-math=\"u=e^{-x},v=2x+1\"></span>, <span data-math=\"u&#x27;=-e^{-x},v&#x27;=2\"></span>. The quotient rule gives <span data-math=\"y&#x27;=\\frac{-(2x+1)e^{-x}-2e^{-x}}{(2x+1)^2}=-\\frac{(2x+3)e^{-x}}{(2x+1)^2}\"></span>.</p>",
-      "<p>(c) Let <span data-math=\"u=2x-x^2\"></span>. Then <span data-math=\"u&#x27;=2-2x\"></span> and <span data-math=\"dy/du=e^u\"></span>, giving <span data-math=\"y&#x27;=(2-2x)e^{2x-x^2}\"></span>.</p>"
+      "<p>(c) Let <span data-math=\"u=2x-x^2\"></span>. Then <span data-math=\"u&#x27;=2-2x\"></span> and <span data-math=\"dy/du=e^u\"></span>, giving <span data-math=\"dy/dx=e^u(2-2x)\"></span>, hence <span data-math=\"y&#x27;=(2-2x)e^{2x-x^2}\"></span>.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/further-differentiation/exponentials-logarithms/level-1/q5",
     "question": "<p>Differentiate:<br>(a) <span data-math=\"x^2\\ln x\"></span> (b) <span data-math=\"\\ln x/(1+x)\"></span> (c) <span data-math=\"\\ln(1+x^2)\"></span>.</p>",
     "steps": [
-      "<p>(a) The product rule gives <span data-math=\"y&#x27;=2x\\ln x+x^2(1/x)=2x\\ln x+x\"></span>.</p>",
-      "<p>(b) The quotient rule gives <span data-math=\"y&#x27;=\\frac{(1+x)/x-\\ln x}{(1+x)^2}\"></span>.</p>",
-      "<p>(c) Put <span data-math=\"u=1+x^2\"></span>. By the chain rule <span data-math=\"y&#x27;=(1/u)(2x)=2x/(1+x^2)\"></span>.</p>"
+      "<p>(a) With <span data-math=\"u=x^2,\\ u\\prime=2x,\\ v=\\ln x,\\ v\\prime=1/x\"></span>, The product rule gives <span data-math=\"y&#x27;=2x\\ln x+x^2(1/x)=2x\\ln x+x\"></span>.</p>",
+      "<p>(b) With <span data-math=\"u=\\ln x,\\ u\\prime=1/x,\\ v=1+x,\\ v\\prime=1\"></span>, The quotient rule gives <span data-math=\"y&#x27;=\\frac{(1+x)/x-\\ln x}{(1+x)^2}=\\frac{1+x-x\\ln x}{x(1+x)^2}\"></span>.</p>",
+      "<p>(c) With <span data-math=\"u=1+x^2,\\ du/dx=2x,\\ dy/du=1/u\"></span>. By the chain rule <span data-math=\"y&#x27;=(1/u)(2x)=2x/(1+x^2)\"></span>.</p>"
     ]
   }
 ]
