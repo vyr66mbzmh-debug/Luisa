@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{calc}
+\begin{document}
+\begin{tikzpicture}[scale=1.4]
+\coordinate (A) at (0,0); \coordinate (D) at (3,0); \coordinate (B) at (5,0); \coordinate (C) at (3,2.44949);
+\draw (A)--(C)--(B)--cycle (C)--(D);
+\draw (2.82,0)--(2.82,.18)--(3,.18);
+\draw ($(C)+(-.14,-.1143)$)--($(C)+(-.0257,-.2543)$)--($(C)+(.1143,-.14)$);
+\node[below left] at (A) {$A$};\node[below] at (D) {$D$};\node[below right] at (B) {$B$};\node[above] at (C) {$C$};
+\node[above left] at (1.5,1.2247) {$b$};\node[above right] at (4,1.2247) {$a$};\node[below] at (1.5,0) {$c-x$};\node[below] at (4,0) {$x$};
+\draw[->,thick] (1.7,2.65)--(2.73,2.28);\node[left] at (1.7,2.65) {$\theta$};
+\draw[->,thick] (4.5,2.65)--(3.2,2.22);\node[right] at (4.5,2.65) {$90^\circ-\theta$};
+\draw[->,thick] (-.55,.65)--(.35,.13);\node[left] at (-.55,.65) {$90^\circ-\theta$};
+\draw[->,thick] (5.3,.65)--(4.82,.12);\node[right] at (5.3,.65) {$\theta$};
+\end{tikzpicture}
+\end{document}

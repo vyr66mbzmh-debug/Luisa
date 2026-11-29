@@ -5,17 +5,17 @@
     "steps": [
       "<p><span data-math=\"(x-y)^2\\ge0\"></span> <strong>[M1]</strong></p>",
       "<p>Hence <span data-math=\"(x-y)^2+1&gt;0\"></span>. <strong>[M1]</strong></p>",
-      "<p>Expanding and rearranging gives <span data-math=\"x^2+1&gt;2xy-y^2\"></span>. <strong>[A1]</strong></p>"
+      "<p>Expanding gives <span data-math=\"x^2-2xy+y^2+1&gt;0\"></span>; rearranging gives <span data-math=\"x^2+1&gt;2xy-y^2\"></span>. <strong>[A1]</strong></p>"
     ],
     "workedSolutionSteps": [
       "<p><span data-math=\"(x-y)^2\\ge0\"></span> <strong>[M1]</strong></p>",
       "<p>Hence <span data-math=\"(x-y)^2+1&gt;0\"></span>. <strong>[M1]</strong></p>",
-      "<p>Expanding and rearranging gives <span data-math=\"x^2+1&gt;2xy-y^2\"></span>. <strong>[A1]</strong></p>"
+      "<p>Expanding gives <span data-math=\"x^2-2xy+y^2+1&gt;0\"></span>; rearranging gives <span data-math=\"x^2+1&gt;2xy-y^2\"></span>. <strong>[A1]</strong></p>"
     ],
     "markSchemeSteps": [
       "<p><span data-math=\"(x-y)^2\\ge0\"></span> <strong>[M1]</strong></p>",
       "<p>Hence <span data-math=\"(x-y)^2+1&gt;0\"></span>. <strong>[M1]</strong></p>",
-      "<p>Expanding and rearranging gives <span data-math=\"x^2+1&gt;2xy-y^2\"></span>. <strong>[A1]</strong></p>"
+      "<p>Expanding gives <span data-math=\"x^2-2xy+y^2+1&gt;0\"></span>; rearranging gives <span data-math=\"x^2+1&gt;2xy-y^2\"></span>. <strong>[A1]</strong></p>"
     ],
     "schemeNote": "Suggested Edexcel-style allocation"
   },
@@ -25,20 +25,20 @@
     "steps": [
       "<p>(a) Take <span data-math=\"a=\\sqrt3\"></span> and <span data-math=\"b=\\sqrt3-1\"></span>. <strong>[B1]</strong></p>",
       "<p>These are distinct irrational numbers, but <span data-math=\"a-b=1\"></span> is rational, so the statement is false. <strong>[B1]</strong></p>",
-      "<p>(b) Take <span data-math=\"n=7\"></span>. <strong>[B1]</strong></p>",
-      "<p>Then <span data-math=\"n^3-n+7=7^3=343\"></span>, which is not prime. Any positive multiple of 7 also gives a multiple of 7 greater than 7. <strong>[B1]</strong></p>"
+      "<p>(b) For example, take <span data-math=\"n=7\"></span>.; accept any valid positive integer counterexample. <strong>[B1]</strong></p>",
+      "<p>Then <span data-math=\"n^3-n+7=7^3=343\"></span>, which is not prime. Accept a correct composite demonstration for any valid counterexample; for example <span data-math=\"6^3-6+7=217=7\\times31\"></span>. Any positive multiple of 7 also gives a multiple of 7 greater than 7. <strong>[B1]</strong></p>"
     ],
     "workedSolutionSteps": [
       "<p>(a) Take <span data-math=\"a=\\sqrt3\"></span> and <span data-math=\"b=\\sqrt3-1\"></span>. <strong>[B1]</strong></p>",
       "<p>These are distinct irrational numbers, but <span data-math=\"a-b=1\"></span> is rational, so the statement is false. <strong>[B1]</strong></p>",
-      "<p>(b) Take <span data-math=\"n=7\"></span>. <strong>[B1]</strong></p>",
-      "<p>Then <span data-math=\"n^3-n+7=7^3=343\"></span>, which is not prime. Any positive multiple of 7 also gives a multiple of 7 greater than 7. <strong>[B1]</strong></p>"
+      "<p>(b) For example, take <span data-math=\"n=7\"></span>.; accept any valid positive integer counterexample. <strong>[B1]</strong></p>",
+      "<p>Then <span data-math=\"n^3-n+7=7^3=343\"></span>, which is not prime. Accept a correct composite demonstration for any valid counterexample; for example <span data-math=\"6^3-6+7=217=7\\times31\"></span>. Any positive multiple of 7 also gives a multiple of 7 greater than 7. <strong>[B1]</strong></p>"
     ],
     "markSchemeSteps": [
       "<p>(a) Take <span data-math=\"a=\\sqrt3\"></span> and <span data-math=\"b=\\sqrt3-1\"></span>. <strong>[B1]</strong></p>",
       "<p>These are distinct irrational numbers, but <span data-math=\"a-b=1\"></span> is rational, so the statement is false. <strong>[B1]</strong></p>",
-      "<p>(b) Take <span data-math=\"n=7\"></span>. <strong>[B1]</strong></p>",
-      "<p>Then <span data-math=\"n^3-n+7=7^3=343\"></span>, which is not prime. Any positive multiple of 7 also gives a multiple of 7 greater than 7. <strong>[B1]</strong></p>"
+      "<p>(b) For example, take <span data-math=\"n=7\"></span>.; accept any valid positive integer counterexample. <strong>[B1]</strong></p>",
+      "<p>Then <span data-math=\"n^3-n+7=7^3=343\"></span>, which is not prime. Accept a correct composite demonstration for any valid counterexample; for example <span data-math=\"6^3-6+7=217=7\\times31\"></span>. Any positive multiple of 7 also gives a multiple of 7 greater than 7. <strong>[B1]</strong></p>"
     ],
     "schemeNote": "Suggested Edexcel-style allocation"
   },
@@ -49,13 +49,15 @@
       "<p>Evaluate <span data-math=\"n^2+n+41\"></span> for <span data-math=\"n=1,2,3\"></span>. <strong>[M1]</strong></p>",
       "<p>These give <span data-math=\"43,47,53\"></span>, all prime. <strong>[A1]</strong></p>",
       "<p>Evaluate for <span data-math=\"n=4,5,6\"></span>. <strong>[M1]</strong></p>",
-      "<p>These give <span data-math=\"61,71,83\"></span>, all prime. This exhausts the cases. <strong>[A1]</strong></p>"
+      "<p>These give <span data-math=\"61,71,83\"></span>, all prime. This exhausts the cases. <strong>[A1]</strong></p>",
+      "<p>For <span data-math=\"n=1,2,3,4,5,6\"></span>, respectively: <span data-math=\"1^2+1+41=43,\\quad2^2+2+41=47,\\quad3^2+3+41=53\"></span> and <span data-math=\"4^2+4+41=61,\\quad5^2+5+41=71,\\quad6^2+6+41=83\"></span>.</p>"
     ],
     "workedSolutionSteps": [
       "<p>Evaluate <span data-math=\"n^2+n+41\"></span> for <span data-math=\"n=1,2,3\"></span>. <strong>[M1]</strong></p>",
       "<p>These give <span data-math=\"43,47,53\"></span>, all prime. <strong>[A1]</strong></p>",
       "<p>Evaluate for <span data-math=\"n=4,5,6\"></span>. <strong>[M1]</strong></p>",
-      "<p>These give <span data-math=\"61,71,83\"></span>, all prime. This exhausts the cases. <strong>[A1]</strong></p>"
+      "<p>These give <span data-math=\"61,71,83\"></span>, all prime. This exhausts the cases. <strong>[A1]</strong></p>",
+      "<p>For <span data-math=\"n=1,2,3,4,5,6\"></span>, respectively: <span data-math=\"1^2+1+41=43,\\quad2^2+2+41=47,\\quad3^2+3+41=53\"></span> and <span data-math=\"4^2+4+41=61,\\quad5^2+5+41=71,\\quad6^2+6+41=83\"></span>.</p>"
     ],
     "markSchemeSteps": [
       "<p>Evaluate <span data-math=\"n^2+n+41\"></span> for <span data-math=\"n=1,2,3\"></span>. <strong>[M1]</strong></p>",
@@ -70,6 +72,7 @@
     "question": "<p>Prove by contradiction that the product of a rational number and an irrational number is irrational. <span class=\"marks\">[4]</span></p>",
     "steps": [
       "<p>The statement is false as printed. <span data-math=\"0\"></span> is rational, <span data-math=\"\\sqrt2\"></span> is irrational, and <span data-math=\"0\\cdot\\sqrt2=0\"></span> is rational.</p>",
+      "<p>The supplied argument assumes <span data-math=\"a=m/n\"></span> and <span data-math=\"ab=p/q\"></span> for integers with nonzero denominators, giving <span data-math=\"mb/n=p/q\"></span> and then <span data-math=\"b=np/(mq)\"></span>. The final division is invalid when <span data-math=\"m=0\"></span>, precisely the case omitted by the source.</p>",
       "<p>The supplied argument divides by the rational factor without excluding zero. A nonzero rational factor is needed for the intended statement. No mark scheme is provided for an impossible proof.</p>"
     ],
     "workedSolutionSteps": [
@@ -101,7 +104,8 @@
       "<p>Expand <span data-math=\"(2n+1)^2=4n^2+4n+1\"></span>. <strong>[M1]</strong></p>",
       "<p>Factorise to obtain <span data-math=\"4n(n+1)+1\"></span>. <strong>[A1]</strong></p>",
       "<p>Consecutive integers <span data-math=\"n,n+1\"></span> include an even integer. <strong>[M1]</strong></p>",
-      "<p>Thus <span data-math=\"4n(n+1)\"></span> is divisible by 8 and the remainder is 1. <strong>[A1]</strong></p>"
+      "<p>Thus <span data-math=\"4n(n+1)\"></span> is divisible by 8 and the remainder is 1. <strong>[A1]</strong></p>",
+      "<p>Alternative method: award equivalent credit for taking the two cases <span data-math=\"4n+1\"></span> and <span data-math=\"4n-1\"></span>, expanding both squares and showing each has the form <span data-math=\"8k+1\"></span>. These marks are an alternative allocation, not additional marks.</p>"
     ],
     "schemeNote": "Suggested Edexcel-style allocation"
   },
