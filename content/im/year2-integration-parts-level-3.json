@@ -29,7 +29,7 @@
     "question": "<p>By first writing <span data-math=\"e^{\\sqrt{x}}\"></span> as <span data-math=\"x^{1/2}x^{-1/2}e^{x^{1/2}}\"></span>, find <span data-math=\"\\int e^{\\sqrt{x}}\\,dx\"></span>.<br>(Hint: use a suitable substitution first).</p>",
     "steps": [
       "<p>Write <span data-math=\"\\int e^{\\sqrt{x}}dx=\\int x^{1/2}x^{-1/2}e^{x^{1/2}}dx\"></span>.</p>",
-      "<p>Let <span data-math=\"z=x^{1/2}\"></span>. Then <span data-math=\"dz/dx=\\frac12x^{-1/2}\"></span> and <span data-math=\"dx=2x^{1/2}dz\"></span>. The integral becomes <span data-math=\"\\int x^{1/2}e^z\\cdot2x^{1/2}dz=2\\int ze^z\\,dz\"></span>.</p>",
+      "<p>Let <span data-math=\"z=x^{1/2}\"></span>. Then <span data-math=\"dz/dx=\\frac12x^{-1/2}\"></span> and <span data-math=\"dx=2x^{1/2}dz\"></span>. The integral becomes <span data-math=\"\\int x^{1/2}x^{-1/2}e^z\\cdot2x^{1/2}dz=2\\int ze^z\\,dz\"></span>.</p>",
       "<p>With <span data-math=\"u=z,\\ v=e^z\"></span>, integration by parts gives <span data-math=\"2\\int ze^z\\,dz=2ze^z-2\\int e^z\\,dz=2ze^z-2e^z+C\"></span>.</p>",
       "<p>Substitute back: <span data-math=\"2\\sqrt{x}e^{\\sqrt{x}}-2e^{\\sqrt{x}}+C\"></span>.</p>"
     ]
