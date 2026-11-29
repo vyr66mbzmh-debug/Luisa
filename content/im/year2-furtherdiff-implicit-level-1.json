@@ -14,7 +14,7 @@
     "steps": [
       "<p>(a) <span data-math=\"\\frac{d}{dx}\\left(2x\\right)=2\"></span>.</p>",
       "<p>(b) <span data-math=\"\\frac{d}{dx}\\left(y^2\\right)=2y\\frac{dy}{dx}\"></span>.</p>",
-      "<p>(c) <span data-math=\"\\frac{d}{dx}\\left(2xy^2\\right)=2y^2+4xy\\frac{dy}{dx}\"></span>. Use the product rule.</p>"
+      "<p>(c) <span data-math=\"\\frac{d}{dx}\\left(2xy^2\\right)=2\\cdot y^2+2x\\cdot2y\\frac{dy}{dx}=2y^2+4xy\\frac{dy}{dx}\"></span>. Use the product rule.</p>"
     ]
   },
   {
@@ -33,7 +33,7 @@
       "<p>(a) <span data-math=\"\\frac{d}{dx}(e^y)=e^y\\frac{dy}{dx}\"></span>.</p>",
       "<p>(b) <span data-math=\"\\frac{d}{dx}(\\ln y)=\\frac1y\\frac{dy}{dx}\"></span>.</p>",
       "<p>(c) Write <span data-math=\"e^{x+y}+x\\ln y=e^xe^y+x\\ln y\"></span>.</p>",
-      "<p>Apply the product rule to both terms: <span data-math=\"e^xe^y+e^xe^y\\frac{dy}{dx}+\\ln y+\\frac{x}{y}\\frac{dy}{dx}\"></span>.</p>"
+      "<p>Apply the product rule to both terms: <span data-math=\"e^xe^y+e^xe^y\\frac{dy}{dx}+\\ln y+\\frac{x}{y}\\frac{dy}{dx}=e^{x+y}+e^{x+y}\\frac{dy}{dx}+\\ln y+\\frac{x}{y}\\frac{dy}{dx}\"></span>.</p>"
     ]
   },
   {

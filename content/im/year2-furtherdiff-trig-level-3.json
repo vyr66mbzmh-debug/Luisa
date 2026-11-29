@@ -4,7 +4,7 @@
     "question": "<p>(a) Given that <span data-math=\"f(x)=\\sin^2x+\\cos^2x\"></span>, show that <span data-math=\"f&#x27;(x)=0\"></span> for all x.<br>(b) By considering <span data-math=\"f(0)\"></span>, deduce a well-known identity.</p>",
     "steps": [
       "<p>(a) <span data-math=\"f&#x27;(x)=2\\sin x\\cos x-2\\cos x\\sin x=0\"></span>.</p>",
-      "<p>(b) Since the derivative is zero everywhere, f is constant. <span data-math=\"f(0)=\\sin^20+\\cos^20=1\"></span>, so <span data-math=\"\\sin^2x+\\cos^2x=1\"></span>.</p>"
+      "<p>(b) Since the derivative is zero everywhere, f is constant. <span data-math=\"f(0)=0+1=1\"></span>, so <span data-math=\"\\sin^2x+\\cos^2x=1\"></span>.</p>"
     ]
   },
   {
@@ -12,7 +12,7 @@
     "question": "<p>(a) Given <span data-math=\"y=\\arcsin x\"></span>, express x in terms of y, and hence find <span data-math=\"dx/dy\"></span> as a function of y.<br>(b) Express <span data-math=\"dy/dx\"></span> as a function of x and hence find <span data-math=\"\\int 1/\\sqrt{1-x^2}\\,dx\"></span>.</p>",
     "steps": [
       "<p>(a) <span data-math=\"x=\\sin y\"></span>, so <span data-math=\"dx/dy=\\cos y\"></span>.</p>",
-      "<p>(b) <span data-math=\"dy/dx=1/\\cos y\"></span>. Since <span data-math=\"-\\pi/2\\le y\\le\\pi/2\"></span>, <span data-math=\"\\cos y=\\sqrt{1-\\sin^2y}=\\sqrt{1-x^2}\"></span> on the inverse-sine range. Thus <span data-math=\"dy/dx=1/\\sqrt{1-x^2}\"></span> for <span data-math=\"|x|&lt;1\"></span>, and <span data-math=\"\\int 1/\\sqrt{1-x^2}\\,dx=\\arcsin x+C\"></span>.</p>"
+      "<p>(b) <span data-math=\"dy/dx=1/\\cos y\"></span>. Since <span data-math=\"-\\pi/2\\le y\\le\\pi/2\"></span>, <span data-math=\"\\cos^2y=1-\\sin^2y\\Rightarrow\\cos y=\\sqrt{1-\\sin^2y}=\\sqrt{1-x^2}\"></span> on the inverse-sine range. Thus <span data-math=\"dy/dx=1/\\sqrt{1-x^2}\"></span> for <span data-math=\"|x|&lt;1\"></span>, and <span data-math=\"\\int 1/\\sqrt{1-x^2}\\,dx=\\arcsin x+C\"></span>.</p>"
     ]
   },
   {
@@ -21,7 +21,7 @@
     "steps": [
       "<p>(a) The chain rule gives <span data-math=\"dy/dx=-\\pi e^x\\sin(\\pi e^x)\"></span>.</p>",
       "<p>(b) Since <span data-math=\"e^x&gt;0\"></span>, a stationary point requires <span data-math=\"\\pi e^x=m\\pi\"></span>, where m is an integer. In fact <span data-math=\"m&gt;0\"></span>, so <span data-math=\"x=\\ln m\"></span> for positive integers m; m=0 is excluded because <span data-math=\"\\ln0\"></span> is undefined.</p>",
-      "<p>(c) Consecutive stationary x-coordinates are separated by <span data-math=\"\\ln(m+1)-\\ln m=\\ln(1+1/m)\\to0\"></span> as <span data-math=\"m\\to\\infty\"></span>.</p>",
+      "<p>(c) Consecutive stationary x-coordinates are separated by <span data-math=\"\\ln(m+1)-\\ln m=\\ln[(m+1)/m]=\\ln(1+1/m)\\to\\ln1=0\"></span> as <span data-math=\"m\\to\\infty\"></span>.</p>",
       "<p>(d) The graph approaches 1 as <span data-math=\"x\\to-\\infty\"></span> and oscillates increasingly rapidly as x increases.</p><img src=\"resources/im/y2-trigdiff-l3-q3.svg\" alt=\"Cosine of pi e to the x oscillating increasingly rapidly\">"
     ]
   }
