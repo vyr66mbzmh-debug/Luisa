@@ -12,7 +12,7 @@
     "id": "im/year-2-pure/algebra/general-binomial/level-3/q2",
     "question": "<p>Show that for small x, <span data-math=\"1/(1-x)-1/(1+x)\\approx2x\"></span>, and deduce an approximation for <span data-math=\"1000/0.999-1000/1.001\"></span>.</p>",
     "steps": [
-      "<p>Using the geometric expansions <span data-math=\"(1-x)^{-1}=1+x+x^2+\\cdots\"></span> and <span data-math=\"(1+x)^{-1}=1-x+x^2-\\cdots\"></span>, the source subtraction starts <span data-math=\"1+x+x^2-(1-x+x^2)=1+x+x^2-1+x-x^2\"></span>; the difference is <span data-math=\"2x+2x^3+\\cdots\\approx2x\"></span>.</p>",
+      "<p>Using the geometric expansions <span data-math=\"(1-x)^{-1}=1+x+x^2+\\cdots\"></span> and <span data-math=\"(1+x)^{-1}=1-x+x^2-\\cdots\"></span>, subtracting the terms gives <span data-math=\"1+x+x^2-(1-x+x^2)=1+x+x^2-1+x-x^2\"></span>; the difference is <span data-math=\"2x+2x^3+\\cdots\\approx2x\"></span>.</p>",
       "<p>Put <span data-math=\"x=0.001\"></span>: <span data-math=\"1/0.999-1/1.001\\approx0.002\"></span>. Multiplying by 1000 gives the requested approximation 2.</p>"
     ]
   },
