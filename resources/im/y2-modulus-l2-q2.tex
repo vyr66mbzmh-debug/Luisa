@@ -4,5 +4,6 @@
 \draw[->] (0,0)--(6.583,0) node[right] {$x$}; \draw[->] (0,0)--(0,5) node[above] {$y$};
 \begin{scope}\clip (0,0) rectangle (6.283,5);
 \draw[very thick,blue,domain=0:6.283,samples=160] plot (\x,{abs(4*sin(\x r))});
-\end{scope}\end{tikzpicture}
+\end{scope}\node[left] at (0,4) {$4$}; \node[below] at (3.14159,0) {$\pi$}; \node[below] at (6.28318,0) {$2\pi$}; \node[above] at (1.57,4) {$y=|4\sin x|$};
+\end{tikzpicture}
 \end{document}
