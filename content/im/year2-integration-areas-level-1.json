@@ -4,9 +4,9 @@
     "question": "<p>The diagram shows the curve <span data-math=\"y=\\sqrt{9-4x}\"></span>.</p><img src=\"resources/im/y2-integration-area-l1-q1.svg\" alt=\"Square root curve and shaded region between the curve and axes\"><p>(a) Write down the coordinates of point A.<br>(b) Express <span data-math=\"x\"></span> in terms of <span data-math=\"y\"></span>.<br>(c) Without using a calculator, use <span data-math=\"\\int x\\,dy\"></span> to find the area of the shaded region.</p>",
     "steps": [
       "<p>(a) At <span data-math=\"x=0\"></span>, <span data-math=\"y=3\"></span>, so <span data-math=\"A=(0,3)\"></span>.</p>",
-      "<p>(b) <span data-math=\"y^2=9-4x\"></span>, so <span data-math=\"x=\\frac{9-y^2}{4}\"></span>.</p>",
+      "<p>(b) <span data-math=\"y^2=9-4x\\Rightarrow4x=9-y^2\"></span>, so <span data-math=\"x=\\frac{9-y^2}{4}\"></span>.</p>",
       "<p>(c) <span data-math=\"\\text{Area}=\\int_0^3\\frac{9-y^2}{4}\\,dy=\\left[\\frac{9y}{4}-\\frac{y^3}{12}\\right]_0^3\"></span>.</p>",
-      "<p>Hence <span data-math=\"\\text{Area}=\\frac{27}{4}-\\frac{27}{12}=\\frac92\"></span> square units.</p>"
+      "<p>Hence <span data-math=\"\\text{Area}=\\frac{27}{4}-\\frac{27}{12}-0=\\frac92\"></span> square units.</p>"
     ]
   },
   {
@@ -15,14 +15,14 @@
     "steps": [
       "<p>The intersections satisfy <span data-math=\"x^2=k\"></span>, so <span data-math=\"x=\\pm\\sqrt{k}\"></span>.</p>",
       "<p>By symmetry, <span data-math=\"\\text{Area}=2\\int_0^{\\sqrt{k}}(k-x^2)\\,dx=2\\left[kx-\\frac{x^3}{3}\\right]_0^{\\sqrt{k}}\"></span>.</p>",
-      "<p>Thus <span data-math=\"\\text{Area}=\\frac43 k^{3/2}=36\"></span>, so <span data-math=\"k^{3/2}=27\"></span> and <span data-math=\"k=9\"></span>.</p>"
+      "<p>Thus <span data-math=\"\\text{Area}=2(k^{3/2}-\\frac13k^{3/2})=\\frac43 k^{3/2}=36\"></span>, so <span data-math=\"k^{3/2}=27\"></span> and <span data-math=\"k=27^{2/3}=9\"></span>.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/integration/finding-areas/level-1/q3",
     "question": "<p>The diagram shows the curves <span data-math=\"y=x^2-5x+2\"></span> and <span data-math=\"y=-x^2+x+2\"></span>.</p><img src=\"resources/im/y2-integration-area-l1-q3.svg\" alt=\"Two parabolas with their enclosed region shaded\"><p>(a) Find the points of intersection of the curves.<br>(b) Find the area of the shaded region between the two curves.</p>",
     "steps": [
-      "<p>(a) Equating gives <span data-math=\"x^2-5x+2=-x^2+x+2\"></span>, so <span data-math=\"2x^2-6x=2x(x-3)=0\"></span>. The intersections are <span data-math=\"(0,2)\"></span> and <span data-math=\"(3,-4)\"></span>.</p>",
+      "<p>(a) Equating gives <span data-math=\"x^2-5x+2=-x^2+x+2\"></span>, so <span data-math=\"2x^2-6x=0\\Rightarrow x^2-3x=0\\Rightarrow2x(x-3)=0\"></span>. The intersections are <span data-math=\"(0,2)\"></span> and <span data-math=\"(3,-4)\"></span>.</p>",
       "<p>(b) Subtract lower from upper: <span data-math=\"\\text{Area}=\\int_0^3[(-x^2+x+2)-(x^2-5x+2)]\\,dx=\\int_0^3(-2x^2+6x)\\,dx\"></span>.</p>",
       "<p>Evaluating gives <span data-math=\"\\left[-\\frac23x^3+3x^2\\right]_0^3=-18+27=9\"></span> square units.</p>"
     ]
