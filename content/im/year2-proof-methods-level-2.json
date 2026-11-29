@@ -11,7 +11,7 @@
   },
   {
     "id": "im/year-2-pure/proof/methods/level-2/q2",
-    "question": "<p>The number <span data-math=\"100\\ldots01\"></span> (with <span data-math=\"3n-1\"></span> zeros, where <span data-math=\"n\"></span> is an integer larger then 0) can be written as <span data-math=\"10^{3n}+1\"></span>.<br>(a) Use the identity <span data-math=\"a^3+b^3=(a+b)(a^2-ab+b^2)\"></span> with <span data-math=\"a=10^n\"></span> and <span data-math=\"b=1\"></span> to write this number as the product of two factors.<br>(b) Prove that no numbers of this form are prime numbers, by showing that both factors are greater than 1 for all values of <span data-math=\"n\"></span> greater than 0.</p>",
+    "question": "<p>The number <span data-math=\"100\\ldots01\"></span> (with <span data-math=\"3n-1\"></span> zeros, where <span data-math=\"n\"></span> is an integer larger than 0) can be written as <span data-math=\"10^{3n}+1\"></span>.<br>(a) Use the identity <span data-math=\"a^3+b^3=(a+b)(a^2-ab+b^2)\"></span> with <span data-math=\"a=10^n\"></span> and <span data-math=\"b=1\"></span> to write this number as the product of two factors.<br>(b) Prove that no numbers of this form are prime numbers, by showing that both factors are greater than 1 for all values of <span data-math=\"n\"></span> greater than 0.</p>",
     "steps": [
       "<p>(a) <span data-math=\"10^{3n}+1=(10^n+1)(10^{2n}-10^n+1)\"></span>.</p>",
       "<p>(b) <span data-math=\"10^n+1&gt;1\"></span> for <span data-math=\"n&gt;0\"></span>. Also <span data-math=\"10^{2n}-10^n+1=10^n(10^n-1)+1&gt;1\"></span>, since <span data-math=\"10^n\\ge10\"></span>. Both factors are integers greater than 1, so the number is not prime.</p>"

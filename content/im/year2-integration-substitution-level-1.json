@@ -15,7 +15,8 @@
       "<p>(a) <span data-math=\"\\left[-\\frac1{10}(3-2x)^5\\right]_{-1}^{1}=-\\frac1{10}(1-5^5)=\\frac{3124}{10}=312.4\"></span>.</p>",
       "<p>(b) <span data-math=\"\\left[\\frac16(1+4x)^{3/2}\\right]_0^2=\\frac16(27-1)=\\frac{13}{3}\"></span>.</p>",
       "<p>(c) The integrand is undefined at <span data-math=\"x=\\frac12\"></span>, inside the interval. The one-sided improper integrals diverge, so the integral does not exist.</p>",
-      "<p>The supplied solution evaluates an antiderivative across this singularity to obtain <span data-math=\"-2/9\"></span>; that calculation does not give a convergent definite integral.</p>"
+      "<p>The supplied solution evaluates <span data-math=\"\\left[-\\frac{1}{4(2x-1)^2}\\right]_{-1}^1=-\\frac14+\\frac1{36}=-\\frac29\"></span>. However, this antiderivative cannot be evaluated across the singularity.</p>",
+      "<p>Splitting at <span data-math=\"\\frac12\"></span> gives <span data-math=\"\\int_{-1}^{1/2}\\frac{dx}{(2x-1)^3}=-\\infty\"></span> and <span data-math=\"\\int_{1/2}^1\\frac{dx}{(2x-1)^3}=+\\infty\"></span>. The improper integral therefore diverges.</p>"
     ]
   },
   {
