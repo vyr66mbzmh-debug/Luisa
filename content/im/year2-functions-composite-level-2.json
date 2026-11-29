@@ -1,0 +1,49 @@
+[
+  {
+    "id": "im/year-2-pure/functions/composite-inverse/level-2/q1",
+    "question": "<p>The function f is defined as: <span data-math=\"f(x)=\\frac{3-2x}{x-5},\\quad x\\in\\mathbb R,\\ x\\ne5\"></span>. The curve <span data-math=\"y=f(x)\"></span> is shown below. The curve has a vertical asymptote at <span data-math=\"x=5\"></span> and a horizontal asymptote at <span data-math=\"y=-2\"></span>.</p><img src=\"resources/im/y2-functions-composite-l2-q1.svg\" alt=\"Two branches with asymptotes x equals 5 and y equals minus 2\"><p>(a) State the range of <span data-math=\"f(x)\"></span>.<br>(b) Find <span data-math=\"f^{-1}(x)\"></span> and state its domain and range.<br>(c) The gradient of the curve <span data-math=\"y=f(x)\"></span> at the point (4,5) is 7. Write down the gradient of <span data-math=\"y=f^{-1}(x)\"></span> at the point where <span data-math=\"x=5\"></span>.</p>",
+    "steps": [
+      "<p>(a) The range is <span data-math=\"f(x)\\in\\mathbb R,\\ f(x)\\ne-2\"></span>.</p>",
+      "<p>(b) Interchange x and y: <span data-math=\"x=(3-2y)/(y-5)\\Rightarrow xy-5x=3-2y\\Rightarrow y(x+2)=3+5x\"></span>. Hence <span data-math=\"f^{-1}(x)=(3+5x)/(x+2)\"></span>.</p>",
+      "<p>Its domain is <span data-math=\"x\\in\\mathbb R,\\ x\\ne-2\"></span> and its range is <span data-math=\"f^{-1}(x)\\in\\mathbb R,\\ f^{-1}(x)\\ne5\"></span>.</p>",
+      "<p>(c) The inverse gradient is the reciprocal, <span data-math=\"1/7\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/composite-inverse/level-2/q2",
+    "question": "<p>The function f is defined as: <span data-math=\"f(x)=\\frac1{3-x},\\quad x\\in\\mathbb R,\\ x\\ne3\"></span>.<br>(a) State the range of <span data-math=\"f(x)\"></span>.<br>(b) Find <span data-math=\"ff(x)\"></span> and state its domain.<br>(c) Find <span data-math=\"f^{-1}(x)\"></span> and state its domain and range.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"f(x)\\in\\mathbb R,\\ f(x)\\ne0\"></span>.</p>",
+      "<p>(b) <span data-math=\"ff(x)=1/[3-1/(3-x)]=(3-x)/[3(3-x)-1]=(3-x)/(8-3x)\"></span>. Its domain excludes <span data-math=\"x=3\"></span> and <span data-math=\"x=8/3\"></span>.</p>",
+      "<p>(c) <span data-math=\"x=1/(3-y)\\Rightarrow3x-xy=1\\Rightarrow y=3-1/x\"></span>. Thus <span data-math=\"f^{-1}(x)=3-1/x\"></span> with domain <span data-math=\"x\\ne0\"></span> and range <span data-math=\"f^{-1}(x)\\ne3\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/composite-inverse/level-2/q3",
+    "question": "<p>The functions f and g are defined as: <span data-math=\"f(x)=x^2-2,\\quad x\\in\\mathbb R,\\ x\\ge0\"></span> and <span data-math=\"g(x)=1/x,\\quad x\\in\\mathbb R,\\ x\\ne0\"></span>.<br>(a) State the range of <span data-math=\"f(x)\"></span>.<br>(b) Find <span data-math=\"gf(x)\"></span> and state its domain.<br>(c) Find <span data-math=\"gg(x)\"></span> and interpret your answer.<br>(d) Find <span data-math=\"(fg)^{-1}(x)\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"f(x)\\ge-2\"></span>.</p>",
+      "<p>(b) <span data-math=\"gf(x)=1/(x^2-2)\"></span> with <span data-math=\"x\\ge0\"></span> and <span data-math=\"x\\ne\\sqrt2\"></span>.</p>",
+      "<p>(c) <span data-math=\"gg(x)=1/(1/x)=x\"></span> for <span data-math=\"x\\ne0\"></span>. Thus g is self-inverse.</p>",
+      "<p>(d) <span data-math=\"fg(x)=f(1/x)=1/x^2-2\"></span>. Since the output of g must lie in the domain of f, the domain of fg is <span data-math=\"x&gt;0\"></span>. From <span data-math=\"y=1/x^2-2\"></span> we obtain <span data-math=\"y+2=1/x^2\\Rightarrow x^2=1/(y+2)\\Rightarrow x=1/\\sqrt{y+2}\"></span>. Thus <span data-math=\"(fg)^{-1}(x)=1/\\sqrt{x+2}\"></span> for <span data-math=\"x&gt;-2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/composite-inverse/level-2/q4",
+    "question": "<p>The functions f and g are defined as: <span data-math=\"f(x)=e^x,\\quad x\\in\\mathbb R\"></span> and <span data-math=\"g(x)=x^2,\\quad x\\in\\mathbb R,\\ x\\ge0\"></span>. Express in terms of f and g.<br>(a) <span data-math=\"e^{2x},\\quad x\\in\\mathbb R\"></span><br>(b) <span data-math=\"e^{4x},\\quad x\\in\\mathbb R\"></span><br>(c) <span data-math=\"e^{2x^2},\\quad x\\in\\mathbb R,\\ x\\ge0\"></span><br>(d) <span data-math=\"e^{\\sqrt{x}},\\quad x\\in\\mathbb R,\\ x\\ge0\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"e^{2x}=(e^x)^2=gf(x)\"></span>.</p>",
+      "<p>(b) <span data-math=\"e^{4x}=(e^{2x})^2=((e^x)^2)^2=ggf(x)\"></span>.</p>",
+      "<p>(c) <span data-math=\"e^{2x^2}=(e^{x^2})^2=gfg(x)\"></span>.</p>",
+      "<p>(d) <span data-math=\"e^{\\sqrt x}=fg^{-1}(x)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/composite-inverse/level-2/q5",
+    "question": "<p>The functions f and g are defined as: <span data-math=\"f(x)=2x,\\quad x\\in\\mathbb R\"></span> and <span data-math=\"g(x)=\\sin x,\\quad x\\in\\mathbb R,\\ -90\\le x\\le90\"></span>.<br>(a) Find <span data-math=\"fg(x)\"></span>.<br>(b) Find <span data-math=\"(fg)^{-1}(x)\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"fg(x)=2\\sin x\"></span> for <span data-math=\"-90\\le x\\le90\"></span> degrees.</p>",
+      "<p>(b) <span data-math=\"y=2\\sin x\\Rightarrow\\sin y=x/2\\Rightarrow y=\\arcsin(x/2)\"></span> after interchanging variables. Thus <span data-math=\"(fg)^{-1}(x)=\\arcsin(x/2)\"></span> for <span data-math=\"-2\\le x\\le2\"></span>.</p>"
+    ]
+  }
+]

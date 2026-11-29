@@ -1,0 +1,13 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[>=stealth,scale=1.0]
+\draw[->] (-3,0)--(4,0) node[right] {$x$};\draw[->] (0,-3)--(0,4) node[above] {$y$};
+\draw[dashed,gray] (-2.9,-2.9)--(3.9,3.9);
+\draw[densely dashed] (3.14159,-3)--(3.14159,4);\draw[densely dashed] (-3,3.14159)--(4,3.14159);
+\begin{scope}\clip (-3,-3) rectangle (4,4);
+\draw[blue,thick,domain=.15:2.99,samples=150] plot (\x,{.5*tan((\x-1.570796) r)});
+\draw[red,thick,domain=.15:2.99,samples=150] plot ({.5*tan((\x-1.570796) r)},\x);\end{scope}
+\node[blue] at (2.4,-2) {$f$};\node[red] at (-2,2.4) {$f^{-1}$};\node[below] at (1.5708,0) {$\pi/2$}; \node[below] at (3.14159,0) {$\pi$}; \node[left] at (0,1.5708) {$\pi/2$}; \node[left] at (0,3.14159) {$\pi$};
+\end{tikzpicture}
+\end{document}

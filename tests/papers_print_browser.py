@@ -1100,7 +1100,7 @@ class PapersPrintTests(unittest.TestCase):
         for meta in catalogue:
             if meta['kind'] == 'exercise':
                 by_path.setdefault(meta['dataPath'], []).append(meta)
-        self.assertEqual(len(by_path), 79)
+        self.assertEqual(len(by_path), 165)
         for path, metas in sorted(by_path.items()):
             payload = {row['id']: row for row in json.loads((ROOT / path).read_text())}
             rows = [dict(meta, **{k:v for k,v in payload[meta['id']].items() if k != 'id'},
@@ -1138,9 +1138,10 @@ class PapersPrintTests(unittest.TestCase):
         catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())['questions']
         by_path = {}
         for meta in catalogue:
-            if meta['kind'] == 'assessment':
+            if meta['kind'] == 'assessment' and meta['markScheme'] == 'editorial':
                 by_path.setdefault(meta['dataPath'], []).append(meta)
-        self.assertEqual(len(by_path), 12)
+        self.assertEqual(len(by_path), 26)
+        self.assertEqual(sum(q['kind'] == 'assessment' and q['markScheme'] == 'none' for q in catalogue), 4)
         for path, metas in sorted(by_path.items()):
             payload = {row['id']: row for row in json.loads((ROOT / path).read_text())}
             rows = [dict(meta, **{k:v for k,v in payload[meta['id']].items() if k != 'id'},

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "im/year-2-pure/numerical-methods/solution-of-equations/level-2/q1",
+    "question": "<p>(a) By considering turning points, show that the equation <span data-math=\"x^4+4x^3+5x^2-9=0\"></span> has only one positive root.<br>(b) Show that the equation can be rearranged to the form <span data-math=\"x=\\sqrt{\\frac9{x^2+4x+5}}\"></span>.<br>(c) Using the equation from part (b) as the iterative formula, find this positive root to 2 d.p.</p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"f(x)=x^4+4x^3+5x^2-9\"></span>. Then <span data-math=\"f\\prime(x)=4x^3+12x^2+10x=2x(2x^2+6x+5)\"></span>.</p>",
+      "<p>The quadratic has discriminant <span data-math=\"6^2-4(2)(5)=-4&lt;0\"></span> and is positive everywhere. The only stationary point is <span data-math=\"(0,-9)\"></span>; <span data-math=\"f(x)\\to\\infty\"></span> as <span data-math=\"x\\to\\pm\\infty\"></span>. Therefore there is exactly one positive root.</p>",
+      "<p>(b) Rearrange <span data-math=\"x^4+4x^3+5x^2=9\\Rightarrow x^2(x^2+4x+5)=9\\Rightarrow x^2=9/(x^2+4x+5)\"></span>. For the positive root, <span data-math=\"x=\\sqrt{9/(x^2+4x+5)}\"></span>.</p>",
+      "<p>(c) <span data-math=\"f(0)=-9,\\ f(1)=1+4+5-9=1\"></span>. Starting at <span data-math=\"x_0=1\"></span> gives <span data-math=\"x_1=\\sqrt{9/(1^2+4(1)+5)},\\ x_2=\\sqrt{9/(0.94868^2+4(0.94868)+5)},\\ x_3=\\sqrt{9/(0.96350^2+4(0.96350)+5)}\"></span>, hence <span data-math=\"x_1=0.94868,\\ x_2=0.96350,\\ x_3=0.95918\"></span>. Continuing gives the positive root <span data-math=\"0.96\"></span> to 2 d.p.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/solution-of-equations/level-2/q2",
+    "question": "<p>(a) Show that <span data-math=\"x^3-x-4=0\"></span> has one real root only and find two integers between which the root lies.<br>(b) Using an initial value of <span data-math=\"x_0=2\"></span>, find the values of <span data-math=\"x_1\"></span> and <span data-math=\"x_2\"></span> using each of the following iterative formulae, and draw a diagram to show how each procedure diverges or converges.<br>(i) <span data-math=\"x_{n+1}=x_n^3-4\"></span><br>(ii) <span data-math=\"x_{n+1}=\\frac{x_n+4}{x_n^2}\"></span><br>(iii) <span data-math=\"x_{n+1}=(x_n+4)^{1/3}\"></span></p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"f(x)=x^3-x-4\"></span>. Then <span data-math=\"f\\prime(x)=3x^2-1\"></span> and stationary points occur at <span data-math=\"x=\\pm1/\\sqrt3\"></span>.</p>",
+      "<p>Both stationary values are negative: <span data-math=\"f(1/\\sqrt3)=1/(3\\sqrt3)-1/\\sqrt3-4&lt;0\"></span> and <span data-math=\"f(-1/\\sqrt3)=-1/(3\\sqrt3)+1/\\sqrt3-4&lt;0\"></span>. The cubic therefore crosses the axis once.</p>",
+      "<p><img src=\"resources/im/y2-numerical-roots-l2-q2a-sol.svg\" alt=\"Iteration or curve sketch q2a\"></p>",
+      "<p>As <span data-math=\"f(1)=1-1-4=-4\"></span> and <span data-math=\"f(2)=8-2-4=2\"></span>, the root lies between 1 and 2.</p>",
+      "<p>(b) The diagrams show <span data-math=\"y=g(x)\"></span> in blue, <span data-math=\"y=x\"></span> in green, and the iteration in red.</p>",
+      "<p>(i) <span data-math=\"x_1=2^3-4=4,\\ x_2=4^3-4=60\"></span>; this diverges.</p>",
+      "<p><img src=\"resources/im/y2-numerical-roots-l2-q2b1-sol.svg\" alt=\"Iteration or curve sketch q2b1\"></p>",
+      "<p>(ii) <span data-math=\"x_1=(2+4)/2^2=1.5,\\ x_2=(1.5+4)/1.5^2\\approx2.444\"></span>; the iteration diverges.</p>",
+      "<p><img src=\"resources/im/y2-numerical-roots-l2-q2b2-sol.svg\" alt=\"Iteration or curve sketch q2b2\"></p>",
+      "<p>(iii) <span data-math=\"x_1=6^{1/3}\\approx1.81712,\\ x_2=(1.81712+4)^{1/3}\\approx1.79847\"></span>; this converges.</p>",
+      "<p><img src=\"resources/im/y2-numerical-roots-l2-q2b3-sol.svg\" alt=\"Iteration or curve sketch q2b3\"></p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/solution-of-equations/level-2/q3",
+    "question": "<p>For the real root of each equation in parts (a) to (e):<br>(i) find the two consecutive integers between which the root lies,<br>(ii) use the Newton-Raphson method to find the root correct to three decimal places.<br>(a) <span data-math=\"x^3-2x-2=0\"></span><br>(b) <span data-math=\"x^3-x+3=0\"></span><br>(c) <span data-math=\"2x^5-x^2+1=0\"></span><br>(d) <span data-math=\"x^5-x-1=0\"></span><br>(e) <span data-math=\"3x^3+2x^2-3=0\"></span></p>",
+    "steps": [
+      "<p>Use <span data-math=\"x_{n+1}=x_n-f(x_n)/f\\prime(x_n)\"></span>.</p>",
+      "<p>(a) <span data-math=\"f(1)=-3,\\ f(2)=2\"></span>, so the root lies in <span data-math=\"(1,2)\"></span>. With <span data-math=\"f\\prime(x)=3x^2-2\"></span> and <span data-math=\"x_0=2\"></span>, the update is <span data-math=\"x_{n+1}=x_n-\\frac{x_n^3-2x_n-2}{3x_n^2-2}\"></span>. The iterates are <span data-math=\"1.8,1.769948187,1.769292663,1.769292354\"></span>. The root is <span data-math=\"1.769\"></span>; <span data-math=\"f(1.7685)&lt;0&lt;f(1.7695)\"></span>.</p>",
+      "<p>(b) <span data-math=\"f(-2)=-3,\\ f(-1)=3\"></span>, so the root lies in <span data-math=\"(-2,-1)\"></span>. With <span data-math=\"f\\prime(x)=3x^2-1\"></span> and <span data-math=\"x_0=-2\"></span>, the update is <span data-math=\"x_{n+1}=x_n-\\frac{x_n^3-x_n+3}{3x_n^2-1}\"></span>. The iterates are <span data-math=\"-1.727272727,-1.673691174,-1.671702570,-1.671699882,-1.671699882\"></span>. The root is <span data-math=\"-1.672\"></span>; <span data-math=\"f(-1.6725)&lt;0&lt;f(-1.6715)\"></span>.</p>",
+      "<p>(c) <span data-math=\"f(-1)=-2,\\ f(0)=1\"></span>, so the root lies in <span data-math=\"(-1,0)\"></span>. With <span data-math=\"f\\prime(x)=10x^4-2x\"></span> and <span data-math=\"x_0=-1\"></span>, the update is <span data-math=\"x_{n+1}=x_n-\\frac{2x_n^5-x_n^2+1}{10x_n^4-2x_n}\"></span>. The iterates are <span data-math=\"-0.8333333333,-0.7565596512,-0.7423377915,-0.7419128372,-0.7419124700\"></span>. The root is <span data-math=\"-0.742\"></span>; <span data-math=\"f(-0.7425)&lt;0&lt;f(-0.7415)\"></span>.</p>",
+      "<p>(d) <span data-math=\"f(1)=-1,\\ f(2)=29\"></span>, so the root lies in <span data-math=\"(1,2)\"></span>. With <span data-math=\"f\\prime(x)=5x^4-1\"></span> and <span data-math=\"x_0=1\"></span>, the update is <span data-math=\"x_{n+1}=x_n-\\frac{x_n^5-x_n-1}{5x_n^4-1}\"></span>. The iterates are <span data-math=\"1.25,1.178459394,1.167537389,1.167304083,1.167303978\"></span>. The root is <span data-math=\"1.167\"></span>; <span data-math=\"f(1.1665)&lt;0&lt;f(1.1675)\"></span>.</p>",
+      "<p>(e) <span data-math=\"f(0)=-3,\\ f(1)=2\"></span>, so the root lies in <span data-math=\"(0,1)\"></span>. With <span data-math=\"f\\prime(x)=9x^2+4x\"></span> and <span data-math=\"x_0=1\"></span>, the update is <span data-math=\"x_{n+1}=x_n-\\frac{3x_n^3+2x_n^2-3}{9x_n^2+4x_n}\"></span>. The iterates are <span data-math=\"0.8461538462,0.8207752512,0.8201178710,0.8201174365\"></span>. The root is <span data-math=\"0.820\"></span>; <span data-math=\"f(0.8195)&lt;0&lt;f(0.8205)\"></span>.</p>"
+    ]
+  }
+]

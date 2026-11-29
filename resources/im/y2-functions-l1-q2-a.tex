@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[>=stealth,every node/.style={font=\small}]
+\draw (0,1.5) ellipse (.55 and 1.7); \draw (3.2,1.5) ellipse (.55 and 1.7);
+\node (l0) at (0,3) {2}; \node (r0) at (3.2,3) {6};
+\node (l1) at (0,2) {3}; \node (r1) at (3.2,2) {10};
+\node (l2) at (0,1) {5}; \node (r2) at (3.2,1) {21};
+\node (l3) at (0,0) {7}; \node (r3) at (3.2,0) {23};
+\draw[->] (l0.east)--(r0.west);
+\draw[->] (l0.east)--(r1.west);
+\draw[->] (l1.east)--(r0.west);
+\draw[->] (l1.east)--(r2.west);
+\draw[->] (l2.east)--(r1.west);
+\draw[->] (l3.east)--(r2.west);
+\end{tikzpicture}
+\end{document}

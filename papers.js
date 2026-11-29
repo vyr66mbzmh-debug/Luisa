@@ -108,6 +108,11 @@
   }
   function refreshFilters() {
     refreshImSections();
+    const imNote = $('papers-im-difficulty-note');
+    imNote.hidden = !$('papers-source-im').checked;
+    imNote.textContent = examFilter
+      ? 'IM topic assessments: first two questions Easy, last Difficult, others Medium.'
+      : 'IM exercises: Level 1 = Easy, Level 2 = Medium, Level 3 = Difficult.';
     const topics = [...chapters.values()].filter(inHierarchy);
     const idsByChapter = new Map();
     for (const row of catalogue) if ((!examFilter || examFilter(row)) && sourceMatches(row, examFilter ? examMadas : undefined)) for (const key of row.chapterKeys) {
@@ -259,8 +264,13 @@
   });
   function updateControls() {
     const busy = Boolean(operation) || printing;
-    $('papers-generate').disabled = busy || !visiblePool().length;
-    $('papers-regenerate').disabled = busy || !selected.length || !visiblePool().length;
+    const examMode = Boolean(examFilter);
+    const generator = document.querySelector('.generate-panel');
+    generator.inert = examMode;
+    generator.classList.toggle('exam-disabled', examMode);
+    generator.setAttribute('aria-disabled', String(examMode));
+    $('papers-generate').disabled = examMode || busy || !visiblePool().length;
+    $('papers-regenerate').disabled = examMode || busy || !selected.length || !visiblePool().length;
     $('papers-clear').disabled = busy || !selected.length;
     $('papers-print').disabled = busy || !selected.length || !window.LUISA_PAPERS_PRINT;
     $('papers-cancel').hidden = !operation;
@@ -358,7 +368,7 @@
     }
     const marks = descriptor.sourceKind === 'practice-booklet' ? practiceMarks(question.question) : descriptor.marks;
     if (descriptor.bank === 'old-spec' && (!Array.isArray(question.markSchemeSteps) || !question.markSchemeSteps.length)) throw Error('This Old Spec mark scheme is incomplete.');
-    const row = Object.freeze({...descriptor, marks, workedSolutionSteps: question.workedSolutionSteps, markSchemeSteps: question.markSchemeSteps, schemeNote: question.schemeNote || null, question: question.question, contextHtml: question.contextHtml || '', steps: Object.freeze([...question.steps]), hints: Object.freeze([...(question.hints || [])]), source: Object.freeze({kind: practice ? descriptor.sourceKind : 'skill-question', courseId: descriptor.courseId, bookId: descriptor.bookId, topicId: descriptor.topicId, skillId: descriptor.skillId || null, questionId: question.id || null, questionNumber: ['past-exam', 'pmt', 'im', 'madas', 'old-spec'].includes(descriptor.sourceKind) ? descriptor.questionNumber : practice ? descriptor.questionLabel : question.number, chapterId: descriptor.chapterId || null, subchapterId: descriptor.subchapterId || null, practiceBookletQuestionId: descriptor.sourceKind === 'practice-booklet' ? descriptor.id : null})});
+    const row = Object.freeze({...descriptor, marks, workedSolutionSteps: question.workedSolutionSteps, combinedSolutionSteps: question.combinedSolutionSteps, markSchemeSteps: question.markSchemeSteps, schemeNote: question.schemeNote || null, question: question.question, contextHtml: question.contextHtml || '', steps: Object.freeze([...question.steps]), hints: Object.freeze([...(question.hints || [])]), source: Object.freeze({kind: practice ? descriptor.sourceKind : 'skill-question', courseId: descriptor.courseId, bookId: descriptor.bookId, topicId: descriptor.topicId, skillId: descriptor.skillId || null, questionId: question.id || null, questionNumber: ['past-exam', 'pmt', 'im', 'madas', 'old-spec'].includes(descriptor.sourceKind) ? descriptor.questionNumber : practice ? descriptor.questionLabel : question.number, chapterId: descriptor.chapterId || null, subchapterId: descriptor.subchapterId || null, practiceBookletQuestionId: descriptor.sourceKind === 'practice-booklet' ? descriptor.id : null})});
     rows.set(row.id, row); return row;
   }
   function questionMetadata(row) {
@@ -372,8 +382,12 @@
     container.innerHTML = (row.contextHtml || '') + row.question;
     if (row.bank === 'old-spec' || row.sourceKind === 'past-exam' || row.sourceKind === 'im') {
       const official = row.sourceKind === 'past-exam';
-      const materials = [['Worked solution', official || row.sourceKind === 'im' ? row.workedSolutionSteps || row.steps : row.steps],
-        ['Mark scheme', official ? row.steps : row.markSchemeSteps]];
+      const worked = official || row.sourceKind === 'im' ? row.workedSolutionSteps || row.steps : row.steps;
+      const scheme = official ? row.steps : row.markSchemeSteps;
+      // IM assessment working and marking are the same material; keep any extra guidance once.
+      const materials = row.sourceKind === 'im' && row.kind === 'assessment'
+        ? [['Worked solution / Mark scheme', row.combinedSolutionSteps || [...worked, ...(scheme || []).filter(step => !worked.includes(step))]]]
+        : [['Worked solution', worked], ['Mark scheme', scheme]];
       for (const [label, steps] of materials) {
         if (!steps?.length) continue;
         const details = element('details'), body = element('div');
@@ -804,7 +818,7 @@
           !['exercise', 'assessment'].includes(q.kind) || ![null,'easy','medium','difficult'].includes(q.difficulty) ||
           (q.kind === 'exercise' && q.difficulty === null) ||
           (q.kind === 'exercise' && q.markScheme !== 'none') ||
-          (q.kind === 'assessment' && (!Number.isInteger(q.marks) || q.marks < 1 || q.markScheme !== 'editorial'))) {
+          (q.kind === 'assessment' && (!Number.isInteger(q.marks) || q.marks < 1 || !['editorial', 'none'].includes(q.markScheme)))) {
         throw Error('Invalid IM question: ' + q.id);
       }
       add({...q, sourceKind:'im', bank:'im', courseTitle:chapter.courseTitle, bookTitle:chapter.bookTitle,

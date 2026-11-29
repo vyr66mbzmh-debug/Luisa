@@ -1,0 +1,25 @@
+[
+  {
+    "id": "im/year-2-pure/vectors/three-dimensions/level-3/q1",
+    "question": "<p>Use vectors to prove that the line joining the midpoints of two sides of a triangle is parallel to the third side and half of its length.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"M,N\"></span> be the midpoints of <span data-math=\"CA,CB\"></span> respectively, and let <span data-math=\"\\mathbf a,\\mathbf b,\\mathbf c\"></span> be the position vectors of <span data-math=\"A,B,C\"></span>.</p>",
+      "<p><img src=\"resources/im/y2-vectors-l3-q1-sol.svg\" alt=\"Solution diagram for question 1\"></p>",
+      "<p><span data-math=\"\\overrightarrow{MN}=\\overrightarrow{MA}+\\overrightarrow{AB}+\\overrightarrow{BN}=\\frac12\\overrightarrow{CA}+\\overrightarrow{AB}+\\frac12\\overrightarrow{BC}\"></span>.</p>",
+      "<p>Substitute position vectors: <span data-math=\"\\overrightarrow{MN}=\\frac12(\\mathbf a-\\mathbf c)+(\\mathbf b-\\mathbf a)+\\frac12(\\mathbf c-\\mathbf b)=\\frac12\\mathbf a-\\frac12\\mathbf c+\\mathbf b-\\mathbf a+\\frac12\\mathbf c-\\frac12\\mathbf b\"></span>.</p>",
+      "<p>Collect terms to get <span data-math=\"\\overrightarrow{MN}=-\\frac12\\mathbf a+\\frac12\\mathbf b=\\frac12(\\mathbf b-\\mathbf a)=\\frac12\\overrightarrow{AB}\"></span>. Thus MN is parallel to AB and has half its length.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/vectors/three-dimensions/level-3/q2",
+    "question": "<p>For <span data-math=\"\\mathbf a=\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix},\\ \\mathbf b=\\begin{pmatrix}-1\\\\1\\\\1\\end{pmatrix},\\ \\mathbf d=\\begin{pmatrix}1\\\\-1\\\\1\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf e=\\begin{pmatrix}1\\\\1\\\\-1\\end{pmatrix}\"></span>, the points A, B, D and E have position vectors <span data-math=\"\\mathbf a,\\mathbf b,\\mathbf d\"></span> and <span data-math=\"\\mathbf e\"></span>, respectively.<br>(a) Show that AB, AD and AE are edges of a cube.<br>(b) Find the coordinates of vertex G which is diagonally opposite vertex A.<br>(c) Hence, or otherwise, find the angle that the diagonal of the cube makes with the base of the cube.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\overrightarrow{AB}=\\mathbf b-\\mathbf a=(-1,1,1)-(1,1,1)=(-2,0,0)\"></span>, <span data-math=\"\\overrightarrow{AD}=\\mathbf d-\\mathbf a=(1,-1,1)-(1,1,1)=(0,-2,0)\"></span>, and <span data-math=\"\\overrightarrow{AE}=\\mathbf e-\\mathbf a=(1,1,-1)-(1,1,1)=(0,0,-2)\"></span>.</p>",
+      "<p>Each has magnitude 2 and the three vectors are mutually perpendicular, so they form the edges of a cube at A.</p>",
+      "<p>(b) <span data-math=\"\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}=(-2,-2,-2)\"></span>. Hence <span data-math=\"\\mathbf g-\\mathbf a=(-2,-2,-2),\\quad\\mathbf g=\\mathbf a+\\overrightarrow{AG}=(-1,-1,-1)\"></span> and <span data-math=\"G=(-1,-1,-1)\"></span>.</p>",
+      "<p>(c) In the base, <span data-math=\"AC^2=2^2+2^2\"></span>, so <span data-math=\"AC=2\\sqrt2\"></span>. The space diagonal has <span data-math=\"AG^2=2^2+2^2+2^2=12,\\quad AG=\\sqrt{12}=2\\sqrt3\"></span>.</p>",
+      "<p><img src=\"resources/im/y2-vectors-l3-q2-sol.svg\" alt=\"Solution diagram for question 2\"></p>",
+      "<p>The angle to the base satisfies <span data-math=\"\\cos\\theta=AC/AG=\\sqrt2/\\sqrt3\"></span>, giving <span data-math=\"\\theta\\approx35.3^\\circ\"></span>.</p>"
+    ]
+  }
+]

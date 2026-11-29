@@ -1,0 +1,49 @@
+[
+  {
+    "id": "im/year-2-pure/further-differentiation/trigonometric-functions/level-2/q1",
+    "question": "<p>Given <span data-math=\"f(x)=e^{2x}\\tan x\"></span>, find <span data-math=\"f&#x27;(x)\"></span>.</p>",
+    "steps": [
+      "<p>Using the product rule, the factor derivatives are <span data-math=\"2e^{2x}\"></span> and <span data-math=\"\\sec^2x\"></span>. Hence <span data-math=\"f&#x27;(x)=e^{2x}\\sec^2x+2e^{2x}\\tan x=e^{2x}(\\sec^2x+2\\tan x)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/trigonometric-functions/level-2/q2",
+    "question": "<p>(a) Show that <span data-math=\"y=\\sin x+2\\cos x\"></span> has a stationary point when <span data-math=\"\\tan x=1/2\"></span>.<br>(b) Given that <span data-math=\"0&lt;x&lt;\\pi/2\"></span>, find the exact value of y at this point.<br>Hint: Sketch a right angled triangle with short sides 1 and 2, and use this to find <span data-math=\"\\sin x\"></span> and <span data-math=\"\\cos x\"></span> given that <span data-math=\"\\tan x=1/2\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"dy/dx=\\cos x-2\\sin x\"></span>. At a stationary point <span data-math=\"\\cos x=2\\sin x\"></span>, so <span data-math=\"\\tan x=1/2\"></span>.</p>",
+      "<p>(b) The triangle has hypotenuse <span data-math=\"\\sqrt5\"></span>, so <span data-math=\"\\sin x=1/\\sqrt5\"></span> and <span data-math=\"\\cos x=2/\\sqrt5\"></span>.</p><img src=\"resources/im/y2-trigdiff-l2-q2.svg\" alt=\"Right triangle with sides one, two and square root five\">",
+      "<p>Thus <span data-math=\"y=1/\\sqrt5+4/\\sqrt5=\\sqrt5\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/trigonometric-functions/level-2/q3",
+    "question": "<p>Given that <span data-math=\"y=\\sin3x\"></span>, show that <span data-math=\"d^2y/dx^2=-9y\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"dy/dx=3\\cos3x\"></span> and <span data-math=\"d^2y/dx^2=3(-3\\sin3x)=-9\\sin3x=-9y\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/trigonometric-functions/level-2/q4",
+    "question": "<p>(a) Differentiate <span data-math=\"\\sin^3x\"></span>.<br>(b) Hence find <span data-math=\"\\int_0^{\\pi/2}\\sin^2x\\cos x\\,dx\"></span>.</p>",
+    "steps": [
+      "<p>(a) By the chain rule <span data-math=\"d(\\sin^3x)/dx=3\\sin^2x\\cos x\"></span>.</p>",
+      "<p>(b) Therefore <span data-math=\"\\int\\sin^2x\\cos x\\,dx=\\frac13\\int3\\sin^2x\\cos x\\,dx=\\frac13\\sin^3x+C\"></span> and the definite integral is <span data-math=\"[\\sin^3x/3]_0^{\\pi/2}=\\frac13[\\sin^3x]_0^{\\pi/2}=(1-0)/3=1/3\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/trigonometric-functions/level-2/q5",
+    "question": "<p>The height x metres of water above a sand-bar t hours after noon on a certain day is modelled by the equation <span data-math=\"x=5\\sin(\\frac12t)\"></span>.<br>(a) Calculate the height of the water at 2 pm, and the approximate rate at which the water is rising at this time.<br>(b) When is the water rising most rapidly, and at what rate?</p>",
+    "steps": [
+      "<p>(a) At <span data-math=\"t=2\"></span>, <span data-math=\"x=5\\sin1\\approx4.21\"></span> m. Differentiating gives <span data-math=\"dx/dt=(5/2)\\cos(t/2)\"></span>. At <span data-math=\"t=2\"></span> this is <span data-math=\"(5/2)\\cos1\\approx1.35\"></span> m/hour.</p>",
+      "<p>(b) The greatest derivative is 2.5 m/hour when <span data-math=\"\\cos(t/2)=1\"></span>, including <span data-math=\"t=0\"></span>, noon. The model repeats these maxima every <span data-math=\"4\\pi\"></span> hours.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/trigonometric-functions/level-2/q6",
+    "question": "<p>A weight on the end of a spring, which is hanging vertically, is oscillating so that its height y metres above the floor after t seconds is given by: <span data-math=\"y=0.5+0.2\\sin(10t)\"></span>.<br>(a) What are the greatest and least heights of the weight?<br>(b) Find the speed of the weight after 0.5 seconds.</p>",
+    "steps": [
+      "<p>(a) Since sine ranges from −1 to 1, the greatest height is <span data-math=\"0.5+0.2=0.7\"></span> m and the least is <span data-math=\"0.5-0.2=0.3\"></span> m.</p>",
+      "<p>(b) <span data-math=\"dy/dt=0.2\\times10\\cos(10t)=2\\cos(10t)\"></span>. At <span data-math=\"t=0.5\"></span> this is <span data-math=\"2\\cos(10\\times0.5)=2\\cos5\\approx0.567\"></span> m/s; the speed is 0.567 m/s.</p>"
+    ]
+  }
+]

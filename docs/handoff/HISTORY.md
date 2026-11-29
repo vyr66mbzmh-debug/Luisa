@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v0.94 -->
+**Release 0.94 · GitHub #178.**
+
+Integral Maths Year 1 Pure exercises and topic assessments are available through one IM source, with complete worked solutions and suggested Edexcel-style mark allocations for assessments.
+
+A single IM source includes a book, topic, subtopic and exercise-level filter. Teacher papers can select marked IM assessment questions; ordinary IM exercises remain available for practice.
+
+The course home and mathematical animation fit common laptop screens, the footer runs twice as fast, and Shell Graphs diagrams are reduced.
+
+ADA includes the course home and returns signed-in pupils to their saved last-used page and selection.
+
+Cloudflare and ADA carry the release. See issue #178 for production verification.
+
 <!-- LUISA-REPORT-HANDOFF v0.93 -->
 **Release 0.93 · GitHub #176.**
 

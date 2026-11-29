@@ -1,0 +1,26 @@
+[
+  {
+    "id": "im/year-2-pure/differentiation/product-quotient/level-3/q1",
+    "question": "<p>(a) Given that <span data-math=\"f(x)=(x-a)^2g(x)\"></span>, show that <span data-math=\"f&#x27;(a)=0\"></span>.<br>(b) Given further that <span data-math=\"g(a)&gt;0\"></span>, determine the nature of the stationary point at <span data-math=\"x=a\"></span>.</p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"u=(x-a)^2\"></span> and <span data-math=\"v=g(x)\"></span>. Then <span data-math=\"u&#x27;=2(x-a),\\ v&#x27;=g&#x27;(x)\"></span>. By the product rule, <span data-math=\"f&#x27;(x)=2(x-a)g(x)+(x-a)^2g&#x27;(x)\"></span>, so <span data-math=\"f&#x27;(a)=0+0=0\"></span>.</p>",
+      "<p>(b) Differentiate again: <span data-math=\"f&#x27;&#x27;(x)=2g(x)+2(x-a)g&#x27;(x)+2(x-a)g&#x27;(x)+(x-a)^2g&#x27;&#x27;(x)=2g(x)+4(x-a)g&#x27;(x)+(x-a)^2g&#x27;&#x27;(x)\"></span>. Thus <span data-math=\"f&#x27;&#x27;(a)=2g(a)+0+0=2g(a)&gt;0\"></span>, so the stationary point is a minimum.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/product-quotient/level-3/q2",
+    "question": "<p>(a) Use the quotient rule to find <span data-math=\"dy/dx\"></span> for the curve <span data-math=\"y=(x+1)/(x-1)\"></span>.<br>(b) By first writing <span data-math=\"(x+1)/(x-1)=(x-1+2)/(x-1)=1+2/(x-1)\"></span>, obtain the result in (a) using the chain rule.</p>",
+    "steps": [
+      "<p>(a) With <span data-math=\"u=x+1,\\ v=x-1\"></span> and <span data-math=\"u&#x27;=v&#x27;=1\"></span>, <span data-math=\"dy/dx=\\frac{(x-1)-(x+1)}{(x-1)^2}=-\\frac2{(x-1)^2}\"></span>.</p>",
+      "<p>(b) <span data-math=\"y=1+2(x-1)^{-1}\"></span>. By the chain rule, <span data-math=\"dy/dx=0+2(-1)(x-1)^{-2}=-2/(x-1)^2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/product-quotient/level-3/q3",
+    "question": "<p>(a) Given <span data-math=\"y=1/g(x)\"></span>, use the chain rule to show that <span data-math=\"dy/dx=-g&#x27;(x)/[g(x)]^2\"></span>.<br>(b) Now suppose <span data-math=\"y=f(x)/g(x)\"></span>. By writing y as <span data-math=\"f(x)\\times1/g(x)\"></span>, use the product rule to find <span data-math=\"dy/dx\"></span>. By expressing this as a single fraction, derive the quotient rule formula for differentiation.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=[g(x)]^{-1}\"></span>. The chain rule gives <span data-math=\"dy/dx=-[g(x)]^{-2}g&#x27;(x)=-g&#x27;(x)/[g(x)]^2\"></span>.</p>",
+      "<p>(b) Using the product rule and (a), <span data-math=\"dy/dx=f&#x27;(x)\\times1/g(x)+f(x)\\times\\frac{d[1/g(x)]}{dx}=f&#x27;(x)/g(x)+f(x)\\times[-g&#x27;(x)/g(x)^2]=f&#x27;(x)/g(x)-f(x)g&#x27;(x)/[g(x)]^2\"></span>. Combining the terms gives <span data-math=\"dy/dx=\\frac{f&#x27;(x)g(x)-f(x)g&#x27;(x)}{[g(x)]^2}\"></span>, the quotient rule.</p>"
+    ]
+  }
+]

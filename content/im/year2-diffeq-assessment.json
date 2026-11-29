@@ -1,0 +1,215 @@
+[
+  {
+    "id": "im/year-2-pure/differential-equations/assessment/q1",
+    "question": "<p>Find <span data-math=\"y\"></span> in terms of <span data-math=\"x\"></span> given that <span data-math=\"\\frac{dy}{dx}=x(y-1)\"></span>. [4]</p>",
+    "steps": [
+      "<p>Separate <span data-math=\"\\frac{dy}{y-1}=x\\,dx\"></span> for <span data-math=\"y\\ne1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\ln|y-1|=x^2/2+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Exponentiate to obtain <span data-math=\"|y-1|=e^{x^2/2+C}=e^C e^{x^2/2}\\Rightarrow y-1=Ae^{x^2/2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"y=1+Ae^{x^2/2}\"></span>; <span data-math=\"A=0\"></span> includes the constant solution. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Separate <span data-math=\"\\frac{dy}{y-1}=x\\,dx\"></span> for <span data-math=\"y\\ne1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\ln|y-1|=x^2/2+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Exponentiate to obtain <span data-math=\"|y-1|=e^{x^2/2+C}=e^C e^{x^2/2}\\Rightarrow y-1=Ae^{x^2/2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"y=1+Ae^{x^2/2}\"></span>; <span data-math=\"A=0\"></span> includes the constant solution. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Separate <span data-math=\"\\frac{dy}{y-1}=x\\,dx\"></span> for <span data-math=\"y\\ne1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\ln|y-1|=x^2/2+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Exponentiate to obtain <span data-math=\"|y-1|=e^{x^2/2+C}=e^C e^{x^2/2}\\Rightarrow y-1=Ae^{x^2/2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"y=1+Ae^{x^2/2}\"></span>; <span data-math=\"A=0\"></span> includes the constant solution. <strong>[A1]</strong></p>",
+      "<p>Equivalent valid integration and logarithmic forms earn the corresponding marks. No extra marks.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/differential-equations/assessment/q2",
+    "question": "<p>Solve <span data-math=\"(x-1)\\frac{dy}{dx}=xy\"></span> for <span data-math=\"x&gt;1\"></span> and <span data-math=\"y&gt;0\"></span>, given that <span data-math=\"y=1\"></span> when <span data-math=\"x=3\"></span>. [5]</p>",
+    "steps": [
+      "<p>Separate to <span data-math=\"\\frac{dy}{y}=\\frac{x}{x-1}\\,dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Write <span data-math=\"x/(x-1)=1+1/(x-1)\"></span> and integrate <span data-math=\"\\ln y=x+\\ln(x-1)+C\\Rightarrow\\ln[y/(x-1)]=x+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Apply <span data-math=\"(x,y)=(3,1)\"></span> to get <span data-math=\"\\ln(1/2)=3+C\\Rightarrow C=-3-\\ln2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"\\ln[y/(x-1)]=x-3-\\ln2=\\ln[(1/2)e^{x-3}]\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"y=\\frac12(x-1)e^{x-3}\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Separate to <span data-math=\"\\frac{dy}{y}=\\frac{x}{x-1}\\,dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Write <span data-math=\"x/(x-1)=1+1/(x-1)\"></span> and integrate <span data-math=\"\\ln y=x+\\ln(x-1)+C\\Rightarrow\\ln[y/(x-1)]=x+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Apply <span data-math=\"(x,y)=(3,1)\"></span> to get <span data-math=\"\\ln(1/2)=3+C\\Rightarrow C=-3-\\ln2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"\\ln[y/(x-1)]=x-3-\\ln2=\\ln[(1/2)e^{x-3}]\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"y=\\frac12(x-1)e^{x-3}\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Separate to <span data-math=\"\\frac{dy}{y}=\\frac{x}{x-1}\\,dx\"></span>. <strong>[M1]</strong></p>",
+      "<p>Write <span data-math=\"x/(x-1)=1+1/(x-1)\"></span> and integrate <span data-math=\"\\ln y=x+\\ln(x-1)+C\\Rightarrow\\ln[y/(x-1)]=x+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Apply <span data-math=\"(x,y)=(3,1)\"></span> to get <span data-math=\"\\ln(1/2)=3+C\\Rightarrow C=-3-\\ln2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"\\ln[y/(x-1)]=x-3-\\ln2=\\ln[(1/2)e^{x-3}]\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"y=\\frac12(x-1)e^{x-3}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Equivalent valid integration and logarithmic forms earn the corresponding marks. No extra marks.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/differential-equations/assessment/q3",
+    "question": "<p>Obtain a particular solution to <span data-math=\"(1-e^{2y})\\frac{dy}{dx}=e^y\"></span> given that <span data-math=\"y=0\"></span> when <span data-math=\"x=2\"></span>. (There is no need to express <span data-math=\"y\"></span> in terms of <span data-math=\"x\"></span>). [5]</p>",
+    "steps": [
+      "<p>The separated integrand is <span data-math=\"(1-e^{2y})e^{-y}=e^{-y}-e^y\"></span>. The source separates to <span data-math=\"\\int(e^{-y}-e^y)dy=\\int dx\"></span>, giving <span data-math=\"-e^{-y}-e^y=x+C\"></span>. Applying <span data-math=\"(x,y)=(2,0)\"></span> gives <span data-math=\"-1-1=2+C\\Rightarrow C=-4\"></span>, hence the source relation <span data-math=\"x=4-e^{-y}-e^y\"></span>.</p>",
+      "<p>However, at the required initial point <span data-math=\"y=0\"></span> the original equation becomes <span data-math=\"0\\cdot dy/dx=1\"></span>. No differentiable solution can satisfy the stated initial condition. The source relation therefore does not solve the original initial-value problem at that point.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differential-equations/assessment/q4",
+    "question": "<p>Find an expression for <span data-math=\"y\"></span> in terms of <span data-math=\"x\"></span> given that <span data-math=\"x^2\\frac{dy}{dx}-y^2=0\"></span>. [4]</p>",
+    "steps": [
+      "<p>Separate <span data-math=\"y^{-2}dy=x^{-2}dx\"></span> where <span data-math=\"x,y\\ne0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate <span data-math=\"-1/y=-1/x+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rearrange <span data-math=\"1/y=1/x-C=(1-Cx)/x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"y=x/(1+Kx)\"></span> after renaming the constant. The constant solution <span data-math=\"y=0\"></span> also satisfies the equation. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Separate <span data-math=\"y^{-2}dy=x^{-2}dx\"></span> where <span data-math=\"x,y\\ne0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate <span data-math=\"-1/y=-1/x+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rearrange <span data-math=\"1/y=1/x-C=(1-Cx)/x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"y=x/(1+Kx)\"></span> after renaming the constant. The constant solution <span data-math=\"y=0\"></span> also satisfies the equation. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Separate <span data-math=\"y^{-2}dy=x^{-2}dx\"></span> where <span data-math=\"x,y\\ne0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate <span data-math=\"-1/y=-1/x+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rearrange <span data-math=\"1/y=1/x-C=(1-Cx)/x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"y=x/(1+Kx)\"></span> after renaming the constant. The constant solution <span data-math=\"y=0\"></span> also satisfies the equation. <strong>[A1]</strong></p>",
+      "<p>Equivalent valid integration and logarithmic forms earn the corresponding marks. No extra marks.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/differential-equations/assessment/q5",
+    "question": "<p>At time <span data-math=\"t\"></span> seconds the rate of increase in the concentration of flesh eating bugs in a controlled environment is proportional to the concentration <span data-math=\"C\"></span> of bugs present. Initially <span data-math=\"C=100\"></span> bugs and after 2 seconds there are five times as many.<br>(a) Write down a differential equation connecting <span data-math=\"dC/dt\"></span>, <span data-math=\"C\"></span> and <span data-math=\"t\"></span> and hence find an expression for <span data-math=\"C\"></span> in terms of <span data-math=\"t\"></span>. [7]<br>(b) How many bugs are present after 5 seconds? [2]<br>(c) When will the number of bugs exceed 5000? [3]<br>(d) Find the time at which the concentration of bugs has increased by 50% of the initial concentration. [3]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"dC/dt=kC\"></span>. <strong>[B1]</strong></p>",
+      "<p>Separate <span data-math=\"dC/C=k\\,dt\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\ln C=kt+c,\\quad c=\\ln100\"></span>. <strong>[M1]</strong></p>",
+      "<p>Use <span data-math=\"C=100\"></span> at <span data-math=\"t=0\"></span> to get <span data-math=\"C=100e^{kt}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Use <span data-math=\"C(2)=500\"></span> to obtain <span data-math=\"500=100e^{2k}\\Rightarrow e^{2k}=5\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"k=\\frac12\\ln5\"></span>. <strong>[A1]</strong></p>",
+      "<p>Therefore <span data-math=\"C=100\\cdot5^{t/2}\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) Substitute <span data-math=\"t=5\"></span>: <span data-math=\"C=100\\cdot5^{5/2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>This is approximately 5590 bugs. <strong>[A1]</strong></p>",
+      "<p>(c) Solve <span data-math=\"100\\cdot5^{t/2}&gt;5000\\Rightarrow e^{kt}&gt;50\"></span>. <strong>[M1]</strong></p>",
+      "<p>Taking logarithms gives <span data-math=\"t&gt;2\\ln50/\\ln5\"></span>. <strong>[M1]</strong></p>",
+      "<p>The number exceeds 5000 after approximately 4.86 seconds. <strong>[A1]</strong></p>",
+      "<p>(d) Set <span data-math=\"100\\cdot5^{t/2}=150\\Rightarrow e^{kt}=1.5\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"t=2\\ln1.5/\\ln5\"></span>. <strong>[M1]</strong></p>",
+      "<p>The time is approximately 0.504 seconds. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"dC/dt=kC\"></span>. <strong>[B1]</strong></p>",
+      "<p>Separate <span data-math=\"dC/C=k\\,dt\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\ln C=kt+c,\\quad c=\\ln100\"></span>. <strong>[M1]</strong></p>",
+      "<p>Use <span data-math=\"C=100\"></span> at <span data-math=\"t=0\"></span> to get <span data-math=\"C=100e^{kt}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Use <span data-math=\"C(2)=500\"></span> to obtain <span data-math=\"500=100e^{2k}\\Rightarrow e^{2k}=5\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"k=\\frac12\\ln5\"></span>. <strong>[A1]</strong></p>",
+      "<p>Therefore <span data-math=\"C=100\\cdot5^{t/2}\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) Substitute <span data-math=\"t=5\"></span>: <span data-math=\"C=100\\cdot5^{5/2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>This is approximately 5590 bugs. <strong>[A1]</strong></p>",
+      "<p>(c) Solve <span data-math=\"100\\cdot5^{t/2}&gt;5000\\Rightarrow e^{kt}&gt;50\"></span>. <strong>[M1]</strong></p>",
+      "<p>Taking logarithms gives <span data-math=\"t&gt;2\\ln50/\\ln5\"></span>. <strong>[M1]</strong></p>",
+      "<p>The number exceeds 5000 after approximately 4.86 seconds. <strong>[A1]</strong></p>",
+      "<p>(d) Set <span data-math=\"100\\cdot5^{t/2}=150\\Rightarrow e^{kt}=1.5\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"t=2\\ln1.5/\\ln5\"></span>. <strong>[M1]</strong></p>",
+      "<p>The time is approximately 0.504 seconds. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"dC/dt=kC\"></span>. <strong>[B1]</strong></p>",
+      "<p>Separate <span data-math=\"dC/C=k\\,dt\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\ln C=kt+c,\\quad c=\\ln100\"></span>. <strong>[M1]</strong></p>",
+      "<p>Use <span data-math=\"C=100\"></span> at <span data-math=\"t=0\"></span> to get <span data-math=\"C=100e^{kt}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Use <span data-math=\"C(2)=500\"></span> to obtain <span data-math=\"500=100e^{2k}\\Rightarrow e^{2k}=5\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"k=\\frac12\\ln5\"></span>. <strong>[A1]</strong></p>",
+      "<p>Therefore <span data-math=\"C=100\\cdot5^{t/2}\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) Substitute <span data-math=\"t=5\"></span>: <span data-math=\"C=100\\cdot5^{5/2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>This is approximately 5590 bugs. <strong>[A1]</strong></p>",
+      "<p>(c) Solve <span data-math=\"100\\cdot5^{t/2}&gt;5000\\Rightarrow e^{kt}&gt;50\"></span>. <strong>[M1]</strong></p>",
+      "<p>Taking logarithms gives <span data-math=\"t&gt;2\\ln50/\\ln5\"></span>. <strong>[M1]</strong></p>",
+      "<p>The number exceeds 5000 after approximately 4.86 seconds. <strong>[A1]</strong></p>",
+      "<p>(d) Set <span data-math=\"100\\cdot5^{t/2}=150\\Rightarrow e^{kt}=1.5\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"t=2\\ln1.5/\\ln5\"></span>. <strong>[M1]</strong></p>",
+      "<p>The time is approximately 0.504 seconds. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/differential-equations/assessment/q6",
+    "question": "<p>Water is pouring out of a small hole in the bottom of a conical container of height 25 cm. Initially the container is full. The rate at which the height <span data-math=\"x\"></span> of the water remaining in the container is given by <span data-math=\"\\frac{dx}{dt}=-\\frac{50}{\\pi}x^{-3/2}\"></span>.<br>(a) Solve the differential equation to find <span data-math=\"x\"></span> in terms of <span data-math=\"t\"></span>. [5]<br>(b) How long does it take for the container to empty completely? [2]</p>",
+    "steps": [
+      "<p>(a) Separate <span data-math=\"x^{3/2}dx=-(50/\\pi)dt\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\frac25x^{5/2}=-(50/\\pi)t+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Apply <span data-math=\"x(0)=25\"></span> to find <span data-math=\"C=(2/5)25^{5/2}=1250\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rearrange <span data-math=\"x^{5/2}=3125-125t/\\pi\"></span>. <strong>[A1]</strong></p>",
+      "<p>Thus <span data-math=\"x=(3125-125t/\\pi)^{2/5}\"></span> until empty. <strong>[A1]</strong></p>",
+      "<p>(b) In the limiting solution, <span data-math=\"x\\to0^+\"></span>; the original rate is undefined at zero. This gives <span data-math=\"t=25\\pi\"></span>. <strong>[M1]</strong></p>",
+      "<p>The time is approximately 78.5 seconds. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Separate <span data-math=\"x^{3/2}dx=-(50/\\pi)dt\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\frac25x^{5/2}=-(50/\\pi)t+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Apply <span data-math=\"x(0)=25\"></span> to find <span data-math=\"C=(2/5)25^{5/2}=1250\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rearrange <span data-math=\"x^{5/2}=3125-125t/\\pi\"></span>. <strong>[A1]</strong></p>",
+      "<p>Thus <span data-math=\"x=(3125-125t/\\pi)^{2/5}\"></span> until empty. <strong>[A1]</strong></p>",
+      "<p>(b) In the limiting solution, <span data-math=\"x\\to0^+\"></span>; the original rate is undefined at zero. This gives <span data-math=\"t=25\\pi\"></span>. <strong>[M1]</strong></p>",
+      "<p>The time is approximately 78.5 seconds. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) Separate <span data-math=\"x^{3/2}dx=-(50/\\pi)dt\"></span>. <strong>[M1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\frac25x^{5/2}=-(50/\\pi)t+C\"></span>. <strong>[M1]</strong></p>",
+      "<p>Apply <span data-math=\"x(0)=25\"></span> to find <span data-math=\"C=(2/5)25^{5/2}=1250\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rearrange <span data-math=\"x^{5/2}=3125-125t/\\pi\"></span>. <strong>[A1]</strong></p>",
+      "<p>Thus <span data-math=\"x=(3125-125t/\\pi)^{2/5}\"></span> until empty. <strong>[A1]</strong></p>",
+      "<p>(b) In the limiting solution, <span data-math=\"x\\to0^+\"></span>; the original rate is undefined at zero. This gives <span data-math=\"t=25\\pi\"></span>. <strong>[M1]</strong></p>",
+      "<p>The time is approximately 78.5 seconds. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/differential-equations/assessment/q7",
+    "question": "<p>The rate at which a body loses temperature at any instant is proportional to the amount by which the temperature of the body, at that instant, exceeds the temperature of its surroundings. A cup of tea is in a room. The ambient temperature of the room is 20°C and the temperature of the tea is 84°C. 5 minutes later the tea’s temperature has fallen by 32°C.<br>(a) How long will it take for the tea to cool to 21°C? [9]<br>(b) Suggest one limitation of this model. [1]</p>",
+    "steps": [
+      "<p>(a) Model <span data-math=\"dT/dt=k(T-20)\"></span>. <strong>[B1]</strong></p>",
+      "<p>Separate and integrate <span data-math=\"\\ln|T-20|=kt+c\"></span>. <strong>[M1]</strong></p>",
+      "<p>Write <span data-math=\"T-20=Ae^{kt}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Initially <span data-math=\"T=84\"></span>, so <span data-math=\"A=64\"></span>. <strong>[A1]</strong></p>",
+      "<p>At 5 minutes <span data-math=\"T=52\"></span>; use <span data-math=\"32=64e^{5k}\\Rightarrow e^{5k}=1/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"k=-\\ln2/5\"></span>. <strong>[A1]</strong></p>",
+      "<p>Set <span data-math=\"21-20=64e^{-(\\ln2)t/5}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Taking logs gives <span data-math=\"-(\\ln2)t/5=\\ln(1/64)=-6\\ln2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"t=30\"></span> minutes from the initial reading, or 25 minutes after the five-minute reading. <strong>[A1]</strong></p>",
+      "<p>(b) For example, the model assumes constant room temperature. <strong>[B1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Model <span data-math=\"dT/dt=k(T-20)\"></span>. <strong>[B1]</strong></p>",
+      "<p>Separate and integrate <span data-math=\"\\ln|T-20|=kt+c\"></span>. <strong>[M1]</strong></p>",
+      "<p>Write <span data-math=\"T-20=Ae^{kt}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Initially <span data-math=\"T=84\"></span>, so <span data-math=\"A=64\"></span>. <strong>[A1]</strong></p>",
+      "<p>At 5 minutes <span data-math=\"T=52\"></span>; use <span data-math=\"32=64e^{5k}\\Rightarrow e^{5k}=1/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"k=-\\ln2/5\"></span>. <strong>[A1]</strong></p>",
+      "<p>Set <span data-math=\"21-20=64e^{-(\\ln2)t/5}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Taking logs gives <span data-math=\"-(\\ln2)t/5=\\ln(1/64)=-6\\ln2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"t=30\"></span> minutes from the initial reading, or 25 minutes after the five-minute reading. <strong>[A1]</strong></p>",
+      "<p>(b) For example, the model assumes constant room temperature. <strong>[B1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) Model <span data-math=\"dT/dt=k(T-20)\"></span>. <strong>[B1]</strong></p>",
+      "<p>Separate and integrate <span data-math=\"\\ln|T-20|=kt+c\"></span>. <strong>[M1]</strong></p>",
+      "<p>Write <span data-math=\"T-20=Ae^{kt}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Initially <span data-math=\"T=84\"></span>, so <span data-math=\"A=64\"></span>. <strong>[A1]</strong></p>",
+      "<p>At 5 minutes <span data-math=\"T=52\"></span>; use <span data-math=\"32=64e^{5k}\\Rightarrow e^{5k}=1/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"k=-\\ln2/5\"></span>. <strong>[A1]</strong></p>",
+      "<p>Set <span data-math=\"21-20=64e^{-(\\ln2)t/5}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Taking logs gives <span data-math=\"-(\\ln2)t/5=\\ln(1/64)=-6\\ln2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"t=30\"></span> minutes from the initial reading, or 25 minutes after the five-minute reading. <strong>[A1]</strong></p>",
+      "<p>(b) For example, the model assumes constant room temperature. <strong>[B1]</strong></p>",
+      "<p>For (a), an equivalent valid half-life method earns the corresponding marks. For (b), accept other reasonable modelling limitations. No extra marks.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

@@ -1,0 +1,117 @@
+[
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q1",
+    "question": "<p>Without using a calculator, find the area enclosed by the curve <span data-math=\"y=\\sqrt{1+2x}\"></span>, the <span data-math=\"x\"></span>-axis and the line <span data-math=\"x=4\"></span>.</p>",
+    "steps": [
+      "<p><img src=\"resources/im/y2-substitution-l2-q1-sol.svg\" alt=\"Solution sketch for question 1\"></p>",
+      "<p>The curve meets the axis at <span data-math=\"x=-\\frac12\"></span>.</p>",
+      "<p>Thus <span data-math=\"\\text{Area}=\\int_{-1/2}^4\\sqrt{1+2x}\\,dx=\\left[\\frac13(1+2x)^{3/2}\\right]_{-1/2}^4=\\frac13(27-0)=9\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q2",
+    "question": "<p>Without using a calculator, find the area enclosed by the curve <span data-math=\"y=1-\\frac1{(3-2x)^3}\"></span> and the coordinate axes.</p>",
+    "steps": [
+      "<p>When <span data-math=\"y=0\"></span>, <span data-math=\"(3-2x)^3=1\"></span> and <span data-math=\"x=1\"></span>. The curve is related to <span data-math=\"y=1/x\"></span>.</p>",
+      "<p><img src=\"resources/im/y2-substitution-l2-q2-sol.svg\" alt=\"Solution sketch for question 2\"></p>",
+      "<p><span data-math=\"\\text{Area}=\\int_0^1\\left(1-\\frac1{(3-2x)^3}\\right)dx=\\left[x-\\frac1{4(3-2x)^2}\\right]_0^1\"></span>.</p>",
+      "<p>Hence <span data-math=\"\\text{Area}=1-\\frac14-(0-\\frac1{36})=\\frac79\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q3",
+    "question": "<p>(a) Use integration by inspection to find <span data-math=\"\\int\\frac{x}{\\sqrt{1+x^2}}\\,dx\"></span>.<br>(b) Verify your result using the substitution <span data-math=\"u=\\sqrt{1+x^2}\"></span>.</p>",
+    "steps": [
+      "<p>(a) By inspection, <span data-math=\"\\int\\frac{x}{\\sqrt{1+x^2}}dx=\\sqrt{1+x^2}+C\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac{du}{dx}=\\frac12(1+x^2)^{-1/2}\\cdot2x=\\frac{x}{\\sqrt{1+x^2}}\"></span>. Thus <span data-math=\"dx=\\frac{\\sqrt{1+x^2}}{x}\\,du\"></span> where <span data-math=\"x\\ne0\"></span>.</p>",
+      "<p>The integral becomes <span data-math=\"\\int\\frac{x}{\\sqrt{1+x^2}}\\frac{\\sqrt{1+x^2}}{x}\\,du=\\int du=u+C=\\sqrt{1+x^2}+C\"></span>; the result extends continuously through <span data-math=\"x=0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q4",
+    "question": "<p>Find<br>(a) <span data-math=\"\\int\\frac1{2x+1}\\,dx\"></span><br>(b) <span data-math=\"\\int\\frac{3x}{1+x^2}\\,dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac12\\ln|2x+1|+C\"></span>.</p>",
+      "<p>(b) With <span data-math=\"u=1+x^2\"></span>, <span data-math=\"du=2x\\,dx\"></span>. Thus <span data-math=\"\\int\\frac{3x}{1+x^2}dx=\\int(3x/u)(1/(2x))\\,du=\\frac32\\int\\frac{du}{u}=\\frac32\\ln(1+x^2)+C\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q5",
+    "question": "<p>Without using a calculator, find the area under the curve <span data-math=\"y=e^{2x}+e^{-x}\"></span> between <span data-math=\"x=0\"></span> and <span data-math=\"x=1\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\int_0^1(e^{2x}+e^{-x})dx=[\\frac12e^{2x}-e^{-x}]_0^1\"></span>.</p>",
+      "<p>This is <span data-math=\"\\frac12e^2-e^{-1}-(\\frac12-1)=\\frac12e^2-e^{-1}+\\frac12\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q6",
+    "question": "<p>Without using a calculator, find the area under the curve <span data-math=\"y=\\frac1{2x-1}\"></span> between <span data-math=\"x=1\"></span> and <span data-math=\"x=2\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\int_1^2\\frac{dx}{2x-1}=[\\frac12\\ln|2x-1|]_1^2=\\frac12\\ln3-\\frac12\\ln1=\\frac12\\ln3\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q7",
+    "question": "<p>(a) Sketch the curve <span data-math=\"y=1+\\cos2x\"></span> for <span data-math=\"-\\frac\\pi2\\le x\\le\\frac\\pi2\"></span>.<br>(b) Without using a calculator, find the area under the curve.</p>",
+    "steps": [
+      "<p>(a) The maximum is <span data-math=\"(0,2)\"></span>; the curve meets the axis at <span data-math=\"x=\\pm\\pi/2\"></span>.</p>",
+      "<p><img src=\"resources/im/y2-substitution-l2-q7-sol.svg\" alt=\"Solution sketch for question 7\"></p>",
+      "<p>(b) <span data-math=\"\\int_{-\\pi/2}^{\\pi/2}(1+\\cos2x)dx=[x+\\frac12\\sin2x]_{-\\pi/2}^{\\pi/2}=\\pi/2+\\frac12\\sin\\pi-(-\\pi/2+\\frac12\\sin(-\\pi))=\\pi\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q8",
+    "question": "<p>Find<br>(a) <span data-math=\"\\int\\cot^2 2x\\,dx\"></span><br>(b) <span data-math=\"\\int\\frac{\\tan x}{\\sin2x}\\,dx\"></span><br>(c) <span data-math=\"\\int\\sin^23x\\,dx\"></span><br>(d) <span data-math=\"\\int(\\sin2x+\\cos2x)^2\\,dx\"></span></p>",
+    "steps": [
+      "<p>(a) Use <span data-math=\"\\cot^22x=\\operatorname{cosec}^22x-1\"></span>. The integral is <span data-math=\"-\\frac12\\cot2x-x+C\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac{\\tan x}{\\sin2x}=\\frac{\\sin x/\\cos x}{2\\sin x\\cos x}=\\frac1{2\\cos^2x}=\\frac12\\sec^2x\"></span>. Thus the integral is <span data-math=\"\\frac12\\tan x+C\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\sin^23x=\\frac12(1-\\cos6x)\"></span>. Therefore <span data-math=\"\\int\\sin^23x\\,dx=\\frac12x-\\frac1{12}\\sin6x+C\"></span>.</p>",
+      "<p>(d) Expand using <span data-math=\"(\\sin2x+\\cos2x)^2=\\sin^22x+2\\sin2x\\cos2x+\\cos^22x,\\quad\\sin^22x+\\cos^22x=1\"></span> and <span data-math=\"2\\sin2x\\cos2x=\\sin4x\"></span>. The integral is <span data-math=\"\\int(1+\\sin4x)dx=x-\\frac14\\cos4x+C\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q9",
+    "question": "<p>Without using a calculator, evaluate<br>(a) <span data-math=\"\\int_0^{\\pi/4}\\sin^32x\\,dx\"></span><br>(b) <span data-math=\"\\int_0^{\\pi/12}\\cos^4x\\,dx\"></span><br>(c) <span data-math=\"\\int_0^{\\pi/3}\\tan\\frac{x}{2}\\,dx\"></span><br>(d) <span data-math=\"\\int_0^{\\pi/2}(1+\\cos x)^3\\,dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\sin^32x=\\sin2x(1-\\cos^22x)=\\sin2x-\\sin2x\\cos^22x\"></span>, so <span data-math=\"\\left[-\\frac12\\cos2x+\\frac16\\cos^32x\\right]_0^{\\pi/4}=\\frac13\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\cos^4x=\\frac14(1+2\\cos2x+\\cos^22x)=\\frac18(3+4\\cos2x+\\cos4x)\"></span>.</p>",
+      "<p>Thus <span data-math=\"\\left[\\frac38x+\\frac14\\sin2x+\\frac1{32}\\sin4x\\right]_0^{\\pi/12}=\\frac14[(1/8)\\sin(\\pi/3)+\\sin(\\pi/6)+(3/2)(\\pi/12)]=\\frac\\pi{32}+\\frac18+\\frac{\\sqrt3}{64}\"></span>.</p>",
+      "<p>(c) <span data-math=\"[-2\\ln|\\cos(x/2)|]_0^{\\pi/3}=-2\\ln(\\cos(\\pi/6))+2\\ln(\\cos0)=-2\\ln(\\sqrt3/2)\"></span>.</p>",
+      "<p>(d) Expand <span data-math=\"(1+\\cos x)^3=1+3\\cos x+3\\cos^2x+\\cos^3x\"></span>.</p>",
+      "<p>Using <span data-math=\"\\cos^2x=(1+\\cos2x)/2\"></span> and <span data-math=\"\\cos^3x=\\cos x(1-\\sin^2x)\"></span>, the integrand becomes <span data-math=\"5/2+4\\cos x+(3/2)\\cos2x-\\cos x\\sin^2x\"></span>, and an antiderivative is <span data-math=\"\\frac52x+4\\sin x+\\frac34\\sin2x-\\frac13\\sin^3x\"></span>.</p>",
+      "<p>Evaluating gives <span data-math=\"[(5/2)(\\pi/2)+4\\sin(\\pi/2)+(3/4)\\sin\\pi-(1/3)\\sin^3(\\pi/2)]-0=\\frac{5\\pi}{4}+4-\\frac13=\\frac{5\\pi}{4}+\\frac{11}{3}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q10",
+    "question": "<p>Find<br>(a) <span data-math=\"\\int(e^{2x+1}-\\cos(3x-2))\\,dx\"></span><br>(b) <span data-math=\"\\int(2\\sec^2x+\\frac1{2x^2}-\\frac1{3x+2})\\,dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac12e^{2x+1}-\\frac13\\sin(3x-2)+C\"></span>.</p>",
+      "<p>(b) Integrate term by term: <span data-math=\"2\\tan x+\\frac12(-1/x)-\\frac13\\ln|3x+2|=2\\tan x-\\frac1{2x}-\\frac13\\ln|3x+2|+C\"></span>. The inverse-square term uses the power rule.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q11",
+    "question": "<p>Without using a calculator, evaluate <span data-math=\"\\int_0^1\\frac{x^2}{x^3+2}\\,dx\"></span>, expressing your answer as a single logarithm.</p>",
+    "steps": [
+      "<p><span data-math=\"\\int_0^1\\frac{x^2}{x^3+2}dx=[\\frac13\\ln(x^3+2)]_0^1=\\frac13\\ln3-\\frac13\\ln2=\\frac13\\ln\\frac32\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q12",
+    "question": "<p>Find<br>(a) <span data-math=\"\\int\\frac{1-2x}{1+x-x^2}\\,dx\"></span><br>(b) <span data-math=\"\\int e^x(1+e^x)\\,dx\"></span><br>(c) <span data-math=\"\\int\\cos^2x\\sin x\\,dx\"></span></p>",
+    "steps": [
+      "<p>(a) By inspection, <span data-math=\"\\ln|1+x-x^2|+C\"></span>.</p>",
+      "<p>(b) By inspection, <span data-math=\"\\frac12(1+e^x)^2+C\"></span>.</p>",
+      "<p>(c) Let <span data-math=\"u=\\cos x\"></span>, so <span data-math=\"du=-\\sin x\\,dx\"></span>. Then <span data-math=\"-\\int u^2du=-\\frac13u^3+C=-\\frac13\\cos^3x+C\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/substitution/level-2/q13",
+    "question": "<p>Without using a calculator, use integration by inspection to find, in exact form<br>(a) <span data-math=\"\\int_0^{\\pi/2}\\frac{\\cos x}{1+2\\sin x}\\,dx\"></span><br>(b) <span data-math=\"\\int_0^1\\frac{1+e^x}{x+e^x}\\,dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"[\\frac12\\ln|1+2\\sin x|]_0^{\\pi/2}=\\frac12\\ln3-\\frac12\\ln1=\\frac12\\ln3\"></span>.</p>",
+      "<p>(b) <span data-math=\"[\\ln|x+e^x|]_0^1=\\ln(1+e)-\\ln1=\\ln(1+e)\"></span>.</p>"
+    ]
+  }
+]

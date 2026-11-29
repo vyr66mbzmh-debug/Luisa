@@ -1,0 +1,196 @@
+[
+  {
+    "id": "im/year-2-pure/further-differentiation/assessment/q1",
+    "question": "<p>Differentiate the following functions.<br>(a) <span data-math=\"y=\\sin^2x\"></span> [4]<br>(b) <span data-math=\"y=x^2\\cos x\"></span> [4]<br>(c) <span data-math=\"y=\\frac{x}{\\tan2x}\"></span> [4]<br>(d) <span data-math=\"y=a^{2x^2}\"></span> where <span data-math=\"a\"></span> is a positive constant greater than 1. [4]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac d{dx}\\sin x=\\cos x\"></span>. <strong>[B1]</strong></p>",
+      "<p>For <span data-math=\"u=\\sin x\"></span>, <span data-math=\"\\frac d{du}u^2=2u\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the chain rule: <span data-math=\"\\frac{dy}{dx}=2u\\frac{du}{dx}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"\\frac{dy}{dx}=2\\sin x\\cos x\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"\\frac d{dx}x^2=2x\"></span>. <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\frac d{dx}\\cos x=-\\sin x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the product rule: <span data-math=\"\\frac{dy}{dx}=x^2(-\\sin x)+(2x)\\cos x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"\\frac{dy}{dx}=2x\\cos x-x^2\\sin x\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) <span data-math=\"\\frac d{dx}\\tan2x=2\\sec^22x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the quotient rule to <span data-math=\"x/\\tan2x\"></span>. <strong>[M1]</strong></p>",
+      "<p>The numerator is <span data-math=\"\\tan2x\\cdot1-x\\cdot2\\sec^22x=\\tan2x-2x\\sec^22x\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"\\frac{dy}{dx}=\\frac{\\tan2x\\cdot1-x\\cdot2\\sec^22x}{\\tan^22x}=\\frac{\\tan2x-2x\\sec^22x}{\\tan^22x}\"></span>. <strong>[A1]</strong></p>",
+      "<p>(d) Rewrite <span data-math=\"a^{2x^2}=e^{2x^2\\ln a}\"></span>. <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\frac d{dx}(2x^2\\ln a)=4x\\ln a\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the chain rule: <span data-math=\"\\frac{dy}{dx}=e^{2x^2\\ln a}(4x\\ln a)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"\\frac{dy}{dx}=4xa^{2x^2}\\ln a\"></span>. <strong>[A1]</strong></p>",
+      "<p>Alternative methods, including direct differentiation and logarithmic differentiation, may earn full credit for equivalent correct working. For (d), <span data-math=\"\\ln y=2x^2\\ln a\"></span>, so <span data-math=\"\\frac1y\\frac{dy}{dx}=4x\\ln a\"></span> and <span data-math=\"\\frac{dy}{dx}=4xy\\ln a=4xa^{2x^2}\\ln a\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\frac d{dx}\\sin x=\\cos x\"></span>. <strong>[B1]</strong></p>",
+      "<p>For <span data-math=\"u=\\sin x\"></span>, <span data-math=\"\\frac d{du}u^2=2u\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the chain rule: <span data-math=\"\\frac{dy}{dx}=2u\\frac{du}{dx}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"\\frac{dy}{dx}=2\\sin x\\cos x\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"\\frac d{dx}x^2=2x\"></span>. <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\frac d{dx}\\cos x=-\\sin x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the product rule: <span data-math=\"\\frac{dy}{dx}=x^2(-\\sin x)+(2x)\\cos x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"\\frac{dy}{dx}=2x\\cos x-x^2\\sin x\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) <span data-math=\"\\frac d{dx}\\tan2x=2\\sec^22x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the quotient rule to <span data-math=\"x/\\tan2x\"></span>. <strong>[M1]</strong></p>",
+      "<p>The numerator is <span data-math=\"\\tan2x\\cdot1-x\\cdot2\\sec^22x=\\tan2x-2x\\sec^22x\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"\\frac{dy}{dx}=\\frac{\\tan2x\\cdot1-x\\cdot2\\sec^22x}{\\tan^22x}=\\frac{\\tan2x-2x\\sec^22x}{\\tan^22x}\"></span>. <strong>[A1]</strong></p>",
+      "<p>(d) Rewrite <span data-math=\"a^{2x^2}=e^{2x^2\\ln a}\"></span>. <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\frac d{dx}(2x^2\\ln a)=4x\\ln a\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the chain rule: <span data-math=\"\\frac{dy}{dx}=e^{2x^2\\ln a}(4x\\ln a)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"\\frac{dy}{dx}=4xa^{2x^2}\\ln a\"></span>. <strong>[A1]</strong></p>",
+      "<p>Alternative methods, including direct differentiation and logarithmic differentiation, may earn full credit for equivalent correct working. For (d), <span data-math=\"\\ln y=2x^2\\ln a\"></span>, so <span data-math=\"\\frac1y\\frac{dy}{dx}=4x\\ln a\"></span> and <span data-math=\"\\frac{dy}{dx}=4xy\\ln a=4xa^{2x^2}\\ln a\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"\\frac d{dx}\\sin x=\\cos x\"></span>. <strong>[B1]</strong></p>",
+      "<p>For <span data-math=\"u=\\sin x\"></span>, <span data-math=\"\\frac d{du}u^2=2u\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the chain rule: <span data-math=\"\\frac{dy}{dx}=2u\\frac{du}{dx}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"\\frac{dy}{dx}=2\\sin x\\cos x\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"\\frac d{dx}x^2=2x\"></span>. <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\frac d{dx}\\cos x=-\\sin x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the product rule: <span data-math=\"\\frac{dy}{dx}=x^2(-\\sin x)+(2x)\\cos x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"\\frac{dy}{dx}=2x\\cos x-x^2\\sin x\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) <span data-math=\"\\frac d{dx}\\tan2x=2\\sec^22x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the quotient rule to <span data-math=\"x/\\tan2x\"></span>. <strong>[M1]</strong></p>",
+      "<p>The numerator is <span data-math=\"\\tan2x\\cdot1-x\\cdot2\\sec^22x=\\tan2x-2x\\sec^22x\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"\\frac{dy}{dx}=\\frac{\\tan2x\\cdot1-x\\cdot2\\sec^22x}{\\tan^22x}=\\frac{\\tan2x-2x\\sec^22x}{\\tan^22x}\"></span>. <strong>[A1]</strong></p>",
+      "<p>(d) Rewrite <span data-math=\"a^{2x^2}=e^{2x^2\\ln a}\"></span>. <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\frac d{dx}(2x^2\\ln a)=4x\\ln a\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the chain rule: <span data-math=\"\\frac{dy}{dx}=e^{2x^2\\ln a}(4x\\ln a)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"\\frac{dy}{dx}=4xa^{2x^2}\\ln a\"></span>. <strong>[A1]</strong></p>",
+      "<p>Equivalent direct or logarithmic differentiation earns corresponding marks. For (c), writing <span data-math=\"x/\\tan2x=x\\cot2x\"></span> and differentiating by the product rule is equally valid. No extra marks.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/assessment/q2",
+    "question": "<p>(a) Show from first principles that for the curve <span data-math=\"y=\\sin x\"></span>, where <span data-math=\"x\"></span> is in radians, <span data-math=\"\\frac{dy}{dx}=\\cos x\"></span>. You may use the formula for <span data-math=\"\\sin(A\\pm B)\"></span> without proof and assume that as <span data-math=\"h\\to0\"></span>, <span data-math=\"\\frac{\\cos h-1}{h}\\to0\"></span> and <span data-math=\"\\frac{\\sin h}{h}\\to1\"></span>. [5]<br>(b) Identify where in the proof this assumption that <span data-math=\"x\"></span> is in radians is needed. [1]</p>",
+    "steps": [
+      "<p>Let P be <span data-math=\"(x,\\sin x)\"></span> and Q be <span data-math=\"(x+h,\\sin(x+h))\"></span>.</p>",
+      "<p>(a) Form the chord gradient <span data-math=\"\\frac{\\sin(x+h)-\\sin x}{h}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"\\sin(x+h)=\\sin x\\cos h+\\cos x\\sin h\"></span>. <strong>[M1]</strong></p>",
+      "<p>The chord gradient becomes <span data-math=\"\\frac{\\sin x\\cos h+\\cos x\\sin h-\\sin x}{h}=\\frac{\\sin x\\cos h-\\sin x}{h}+\\frac{\\cos x\\sin h}{h}\"></span>.</p>",
+      "<p>Rearrange to <span data-math=\"\\sin x\\frac{\\cos h-1}{h}+\\cos x\\frac{\\sin h}{h}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Take the limit as <span data-math=\"h\\to0\"></span> using the stated limits. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"\\sin x(0)+\\cos x(1)=\\cos x\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) The small-angle limits used in the proof require radians. <strong>[B1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Let P be <span data-math=\"(x,\\sin x)\"></span> and Q be <span data-math=\"(x+h,\\sin(x+h))\"></span>.</p>",
+      "<p>(a) Form the chord gradient <span data-math=\"\\frac{\\sin(x+h)-\\sin x}{h}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"\\sin(x+h)=\\sin x\\cos h+\\cos x\\sin h\"></span>. <strong>[M1]</strong></p>",
+      "<p>The chord gradient becomes <span data-math=\"\\frac{\\sin x\\cos h+\\cos x\\sin h-\\sin x}{h}=\\frac{\\sin x\\cos h-\\sin x}{h}+\\frac{\\cos x\\sin h}{h}\"></span>.</p>",
+      "<p>Rearrange to <span data-math=\"\\sin x\\frac{\\cos h-1}{h}+\\cos x\\frac{\\sin h}{h}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Take the limit as <span data-math=\"h\\to0\"></span> using the stated limits. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"\\sin x(0)+\\cos x(1)=\\cos x\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) The small-angle limits used in the proof require radians. <strong>[B1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) Form the chord gradient <span data-math=\"\\frac{\\sin(x+h)-\\sin x}{h}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"\\sin(x+h)=\\sin x\\cos h+\\cos x\\sin h\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rearrange to <span data-math=\"\\sin x\\frac{\\cos h-1}{h}+\\cos x\\frac{\\sin h}{h}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Take the limit as <span data-math=\"h\\to0\"></span> using the stated limits. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"\\sin x(0)+\\cos x(1)=\\cos x\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) The small-angle limits used in the proof require radians. <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/assessment/q3",
+    "question": "<p>(a) Find an expression in terms of <span data-math=\"x\"></span> and <span data-math=\"y\"></span> for the gradient of the curve <span data-math=\"x^2+kxy+4y^2=48\"></span>. [3]<br>(b) The diagram shows the curve where <span data-math=\"k=2\"></span>.</p><img src=\"resources/im/y2-furtherdiff-ta-q3.svg\" alt=\"Tilted ellipse crossing both axes\"><p>Find the values of <span data-math=\"y\"></span> for which the tangent to the curve is vertical. [3]<br>(c) Explain what happens to the gradient when <span data-math=\"k=4\"></span>. [1]</p>",
+    "steps": [
+      "<p>(a) Differentiate implicitly: <span data-math=\"2x+k(x\\frac{dy}{dx}+y)+8y\\frac{dy}{dx}=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Collect <span data-math=\"(kx+8y)\\frac{dy}{dx}=-2x-ky\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"\\frac{dy}{dx}=\\frac{-2x-ky}{kx+8y}\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) A vertical tangent requires <span data-math=\"2x+8y=0\"></span>, hence <span data-math=\"x=-4y\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute in the curve: <span data-math=\"16y^2-8y^2+4y^2=48\"></span>, so <span data-math=\"12y^2=48\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"y=\\pm2\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) For <span data-math=\"k=4\"></span>, <span data-math=\"dy/dx=-(2x+4y)/(4x+8y)=-2(x+2y)/[4(x+2y)]=-1/2\"></span>; the gradient is constant. <strong>[B1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Differentiate implicitly: <span data-math=\"2x+k(x\\frac{dy}{dx}+y)+8y\\frac{dy}{dx}=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Collect <span data-math=\"(kx+8y)\\frac{dy}{dx}=-2x-ky\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"\\frac{dy}{dx}=\\frac{-2x-ky}{kx+8y}\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) A vertical tangent requires <span data-math=\"2x+8y=0\"></span>, hence <span data-math=\"x=-4y\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute in the curve: <span data-math=\"16y^2-8y^2+4y^2=48\"></span>, so <span data-math=\"12y^2=48\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"y=\\pm2\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) For <span data-math=\"k=4\"></span>, <span data-math=\"dy/dx=-(2x+4y)/(4x+8y)=-2(x+2y)/[4(x+2y)]=-1/2\"></span>; the gradient is constant. <strong>[B1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) Differentiate implicitly: <span data-math=\"2x+k(x\\frac{dy}{dx}+y)+8y\\frac{dy}{dx}=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Collect <span data-math=\"(kx+8y)\\frac{dy}{dx}=-2x-ky\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"\\frac{dy}{dx}=\\frac{-2x-ky}{kx+8y}\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) A vertical tangent requires <span data-math=\"2x+8y=0\"></span>, hence <span data-math=\"x=-4y\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute in the curve: <span data-math=\"16y^2-8y^2+4y^2=48\"></span>, so <span data-math=\"12y^2=48\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"y=\\pm2\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) For <span data-math=\"k=4\"></span>, <span data-math=\"dy/dx=-(2x+4y)/(4x+8y)=-2(x+2y)/[4(x+2y)]=-1/2\"></span>; the gradient is constant. <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/assessment/q4",
+    "question": "<p>Show that the curve <span data-math=\"y=x-\\ln x\"></span> has one stationary point only, and give the coordinates of this point. Solutions based entirely on graphical or numerical methods are not acceptable. [5]</p>",
+    "steps": [
+      "<p>Differentiate to obtain <span data-math=\"dy/dx=1-1/x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set <span data-math=\"1-1/x=0\\Rightarrow1/x=1\"></span>. <strong>[M1]</strong></p>",
+      "<p>The only solution in the domain <span data-math=\"x&gt;0\"></span> is <span data-math=\"x=1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Substitute into the curve: <span data-math=\"y=1-\\ln1=1\"></span>. <strong>[M1]</strong></p>",
+      "<p>The unique stationary point is <span data-math=\"(1,1)\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Differentiate to obtain <span data-math=\"dy/dx=1-1/x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set <span data-math=\"1-1/x=0\\Rightarrow1/x=1\"></span>. <strong>[M1]</strong></p>",
+      "<p>The only solution in the domain <span data-math=\"x&gt;0\"></span> is <span data-math=\"x=1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Substitute into the curve: <span data-math=\"y=1-\\ln1=1\"></span>. <strong>[M1]</strong></p>",
+      "<p>The unique stationary point is <span data-math=\"(1,1)\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Differentiate to obtain <span data-math=\"dy/dx=1-1/x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set <span data-math=\"1-1/x=0\\Rightarrow1/x=1\"></span>. <strong>[M1]</strong></p>",
+      "<p>The only solution in the domain <span data-math=\"x&gt;0\"></span> is <span data-math=\"x=1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Substitute into the curve: <span data-math=\"y=1-\\ln1=1\"></span>. <strong>[M1]</strong></p>",
+      "<p>The unique stationary point is <span data-math=\"(1,1)\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/assessment/q5",
+    "question": "<p>A curve has <span data-math=\"y=e^{2x}\\cos x\"></span>.<br>(a) Show that the turning points of the curve occur at the points for which <span data-math=\"\\tan x=2\"></span>. Solutions based entirely on graphical or numerical methods are not acceptable. [5]<br>(b) Find the equation of the normal to the curve at the point for which <span data-math=\"x=0\"></span>. [5]</p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"u=e^{2x},\\ v=\\cos x\"></span>; an equivalent direct product-rule setup also earns the method mark. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"du/dx=2e^{2x},\\ dv/dx=-\\sin x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Product rule: <span data-math=\"dy/dx=2e^{2x}\\cos x-e^{2x}\\sin x\"></span>. <strong>[M1]</strong></p>",
+      "<p>At a turning point <span data-math=\"e^{2x}(2\\cos x-\\sin x)=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Since <span data-math=\"e^{2x}\\ne0\"></span>, <span data-math=\"\\sin x=2\\cos x\"></span> and <span data-math=\"\\tan x=2\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) At <span data-math=\"x=0\"></span>, the tangent gradient is <span data-math=\"-e^0\\sin0+2e^0\\cos0=2\"></span>. <strong>[B1]</strong></p>",
+      "<p>The normal gradient is <span data-math=\"-1/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The point has <span data-math=\"y=e^0\\cos0=1\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"y-1=-\\frac12(x-0)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"2y=-x+2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Let <span data-math=\"u=e^{2x},\\ v=\\cos x\"></span>; an equivalent direct product-rule setup also earns the method mark. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"du/dx=2e^{2x},\\ dv/dx=-\\sin x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Product rule: <span data-math=\"dy/dx=2e^{2x}\\cos x-e^{2x}\\sin x\"></span>. <strong>[M1]</strong></p>",
+      "<p>At a turning point <span data-math=\"e^{2x}(2\\cos x-\\sin x)=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Since <span data-math=\"e^{2x}\\ne0\"></span>, <span data-math=\"\\sin x=2\\cos x\"></span> and <span data-math=\"\\tan x=2\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) At <span data-math=\"x=0\"></span>, the tangent gradient is <span data-math=\"-e^0\\sin0+2e^0\\cos0=2\"></span>. <strong>[B1]</strong></p>",
+      "<p>The normal gradient is <span data-math=\"-1/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The point has <span data-math=\"y=e^0\\cos0=1\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"y-1=-\\frac12(x-0)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"2y=-x+2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) Let <span data-math=\"u=e^{2x},\\ v=\\cos x\"></span>; an equivalent direct product-rule setup also earns the method mark. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"du/dx=2e^{2x},\\ dv/dx=-\\sin x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Product rule: <span data-math=\"dy/dx=2e^{2x}\\cos x-e^{2x}\\sin x\"></span>. <strong>[M1]</strong></p>",
+      "<p>At a turning point <span data-math=\"e^{2x}(2\\cos x-\\sin x)=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Since <span data-math=\"e^{2x}\\ne0\"></span>, <span data-math=\"\\sin x=2\\cos x\"></span> and <span data-math=\"\\tan x=2\"></span>. <strong>[A1]</strong></p>",
+      "<p>(b) At <span data-math=\"x=0\"></span>, the tangent gradient is <span data-math=\"-e^0\\sin0+2e^0\\cos0=2\"></span>. <strong>[B1]</strong></p>",
+      "<p>The normal gradient is <span data-math=\"-1/2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The point has <span data-math=\"y=e^0\\cos0=1\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"y-1=-\\frac12(x-0)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"2y=-x+2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "im/year-2-pure/proof/methods/level-1/q1",
+    "question": "<p>For each of the following conjectures, decide whether it is true or false. If it is true prove it, stating which method you have used. If it is false give a counter-example.</p><p>(a) If <span data-math=\"a\"></span> is a factor of <span data-math=\"b\"></span> and <span data-math=\"a\"></span> is a factor of <span data-math=\"c\"></span> then <span data-math=\"a\"></span> is a factor of <span data-math=\"b+c\"></span>, where <span data-math=\"a\"></span>, <span data-math=\"b\"></span> and <span data-math=\"c\"></span> are positive integers.<br>(b) 103 is a prime number<br>(c) <span data-math=\"n^2+n+1\"></span> is a prime number for all values of <span data-math=\"n\"></span>.<br>(d) If <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are real numbers, then <span data-math=\"a^2+b^2\\ge 2ab\"></span>.<br>(e) The cube root of 2 is irrational.</p>",
+    "steps": [
+      "<p>(a) True. Direct proof: <span data-math=\"b=ma\"></span> and <span data-math=\"c=na\"></span> for integers <span data-math=\"m,n\"></span>. Therefore <span data-math=\"b+c=ma+na=(m+n)a\"></span>. Since <span data-math=\"m+n\"></span> is an integer, <span data-math=\"a\"></span> is a factor of <span data-math=\"b+c\"></span>.</p>",
+      "<p>(b) True. Proof by exhaustion: 2, 3, 5, 7 and 11 are not factors of 103. Since <span data-math=\"11&gt;\\sqrt{103}\"></span>, all possible prime divisors up to the square root have been checked, so 103 is prime.</p>",
+      "<p>(c) False. For <span data-math=\"n=4\"></span>, <span data-math=\"n^2+n+1=21\"></span>, which is not prime.</p>",
+      "<p>(d) True. Direct proof: <span data-math=\"(a-b)^2\\ge0\\Rightarrow a^2-2ab+b^2\\ge0\\Rightarrow a^2+b^2\\ge2ab\"></span> for all real <span data-math=\"a,b\"></span>.</p>",
+      "<p>(e) True. Proof by contradiction: assume <span data-math=\"\\sqrt[3]{2}=a/b\"></span> for integers <span data-math=\"a,b\"></span> with no common factor. Then <span data-math=\"a^3/b^3=2\\Rightarrow a^3=2b^3\"></span>. Thus <span data-math=\"a^3\"></span> and <span data-math=\"a\"></span> are even; write <span data-math=\"a=2p\"></span>. Then <span data-math=\"(2p)^3=2b^3\\Rightarrow8p^3=2b^3\\Rightarrow b^3=4p^3\"></span>. Thus <span data-math=\"b^3\"></span> and <span data-math=\"b\"></span> are even. Both <span data-math=\"a\"></span> and <span data-math=\"b\"></span> have a factor of 2, contradicting the assumption. Hence <span data-math=\"\\sqrt[3]{2}\"></span> is irrational.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/proof/methods/level-1/q2",
+    "question": "<p>(a) Prove that if <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are rational numbers, then <span data-math=\"a+b\"></span> is a rational number.<br>(b) Give a counter-example to disprove the statement that if <span data-math=\"a+b\"></span> is a rational number, then <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are both rational numbers.<br>(c) Use the method of proof by contradiction to prove that if <span data-math=\"a\"></span> is a rational number and <span data-math=\"b\"></span> is an irrational number, then <span data-math=\"a+b\"></span> is an irrational number.</p>",
+    "steps": [
+      "<p>(a) Write <span data-math=\"a=m/n\"></span> and <span data-math=\"b=p/q\"></span> for integers <span data-math=\"m,n,p,q\"></span> with <span data-math=\"n,q\\ne0\"></span>. Then <span data-math=\"a+b=m/n+p/q=(mq+np)/(nq)\"></span>. Since both numerator and denominator are integers and <span data-math=\"nq\\ne0\"></span>, the sum is rational.</p>",
+      "<p>(b) Take <span data-math=\"a=\\sqrt2\"></span> and <span data-math=\"b=1-\\sqrt2\"></span>. Then <span data-math=\"a+b=1\"></span> is rational, but <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are irrational.</p>",
+      "<p>(c) Suppose <span data-math=\"a\"></span> is rational, <span data-math=\"b\"></span> irrational, and <span data-math=\"a+b\"></span> rational. Write <span data-math=\"a=m/n\"></span> and <span data-math=\"a+b=p/q\"></span> with integer numerators and nonzero integer denominators. Then <span data-math=\"m/n+b=p/q\"></span>, so <span data-math=\"b=p/q-m/n=(np-mq)/(nq)\"></span>. This is rational, contradicting the assumption. Hence <span data-math=\"a+b\"></span> is irrational.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/proof/methods/level-1/q3",
+    "question": "<p>The triangle below has a right-angle at C.</p><img src=\"resources/im/y2-proof-triangle.svg\" alt=\"Right triangle ABC with perpendicular CD to AB; AC=b, BC=a, AD=c−x and DB=x\"><p>(a) Explain why triangle ADC is similar to triangle ACB. Use these similar triangles to write down a relationship between <span data-math=\"b,c\"></span> and <span data-math=\"x\"></span>.<br>(b) Explain why triangle BDC is similar to triangle BCA. Use these similar triangles to write down a relationship between <span data-math=\"a,c\"></span> and <span data-math=\"x\"></span>.<br>(c) Eliminate <span data-math=\"x\"></span> from the two equations you have found. What well-known result have you proved?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"\\angle ACD=\\theta^\\circ\"></span>. Then <span data-math=\"\\angle CAD=90^\\circ-\\theta^\\circ\"></span>, <span data-math=\"\\angle BCD=90^\\circ-\\theta^\\circ\"></span> and <span data-math=\"\\angle CBD=\\theta^\\circ\"></span>.</p><img src=\"resources/im/y2-proof-triangle-solution.svg\" alt=\"Right triangle ABC with labelled angles theta and ninety degrees minus theta\">",
+      "<p>(a) Triangles ADC and ACB each have angles <span data-math=\"90^\\circ,\\theta^\\circ,90^\\circ-\\theta^\\circ\"></span>, so are similar. Corresponding sides give <span data-math=\"(c-x)/b=b/c\"></span>.</p>",
+      "<p>(b) Triangles BDC and BCA have the same three angles, so are similar. Corresponding sides give <span data-math=\"x/a=a/c\"></span>.</p>",
+      "<p>(c) From (b), <span data-math=\"x=a^2/c\"></span>. Substituting into (a) gives <span data-math=\"c(c-a^2/c)=b^2\\Rightarrow c^2-a^2=b^2\\Rightarrow a^2+b^2=c^2\"></span>. This is Pythagoras’ theorem.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/proof/methods/level-1/q4",
+    "question": "<p>Prove that there are no positive integer solutions to the equation <span data-math=\"x^2-y^2=1\"></span> using the method of proof by contradiction as follows:<br>(a) Write the left-hand side of the equation as the product of two factors.<br>(b) Assume that a solution <span data-math=\"(x,y)\"></span> exists where <span data-math=\"x\"></span> and <span data-math=\"y\"></span> are positive integers.<br>(c) Write down the possible values of each factor of the left-hand side.<br>(d) Show that each case leads to values of <span data-math=\"x\"></span> and <span data-math=\"y\"></span> which are not both positive integers.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2-y^2=(x+y)(x-y)=1\"></span>.</p>",
+      "<p>(b) Suppose a solution exists with <span data-math=\"x,y\"></span> positive integers.</p>",
+      "<p>(c) The integer factor pairs are <span data-math=\"x+y=1,\\ x-y=1\"></span> or <span data-math=\"x+y=-1,\\ x-y=-1\"></span>.</p>",
+      "<p>(d) The first gives <span data-math=\"x=1,y=0\"></span>; the second gives <span data-math=\"x=-1,y=0\"></span>. Neither has both variables positive, a contradiction. Alternatively, <span data-math=\"x,y\\ge1\\Rightarrow x+y\\ge2\"></span>, so <span data-math=\"x+y\"></span> cannot be 1 or −1. Therefore there is no such solution.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/proof/methods/level-1/q5",
+    "question": "<p>Use the method of Question 4 to show that there are no positive integer solutions to the equation <span data-math=\"x^2-y^2=10\"></span>.</p>",
+    "steps": [
+      "<p>Factorise: <span data-math=\"(x+y)(x-y)=10\"></span>. Assume <span data-math=\"x,y\"></span> are positive integers. Since <span data-math=\"x+y\\ge2\"></span> and <span data-math=\"x+y&gt;x-y&gt;0\"></span>, the possible factor pairs are <span data-math=\"(x+y,x-y)=(5,2)\"></span> or <span data-math=\"(10,1)\"></span>.</p>",
+      "<p>The first gives <span data-math=\"x=3.5,y=1.5\"></span>; the second gives <span data-math=\"x=5.5,y=4.5\"></span>. Neither consists of integers, contradicting the assumption. There are no positive integer solutions.</p>"
+    ]
+  }
+]

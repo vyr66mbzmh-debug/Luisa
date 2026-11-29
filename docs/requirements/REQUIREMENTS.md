@@ -350,3 +350,4 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-nav-094'></a>NAV-094 | The Cloudflare course home opens with Compass Point and displays one automatic mathematical construction at a time below the course links. | Cloudflare owner edition | implemented | agent_checked |
 | <a name='req-pap-093'></a>PAP-093 | Make Integral Year 1 Pure exercises and topic assessments available through the IM source. | Papers, owner and Ada editions | implemented | agent_checked |
 | <a name='req-nav-095'></a>NAV-095 | Fit the course entrance on laptop screens and retain each pupil’s saved Ada destination. | Course entrance, Shell Graphs and Ada | implemented | agent_checked |
+| <a name='req-pap-095-im'></a>PAP-095-IM | Import Integral Maths Year 2 Pure and make IM difficulty and teacher-paper controls accurate. | Papers, owner and ADA editions | implemented | agent_checked |

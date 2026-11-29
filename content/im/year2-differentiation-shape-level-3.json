@@ -1,0 +1,30 @@
+[
+  {
+    "id": "im/year-2-pure/differentiation/shape/level-3/q1",
+    "question": "<p>A curve has equation <span data-math=\"y=ax^3+bx^2+cx+d\"></span>, where <span data-math=\"a\\ne0\"></span>.<br>(a) Prove that the curve has a single point of inflection in all cases, and find its coordinates.<br>(b) Prove that the point of inflection is a stationary point if and only if <span data-math=\"b^2=3ac\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y&#x27;=3ax^2+2bx+c\"></span> and <span data-math=\"y&#x27;&#x27;=6ax+2b=6a(x+b/(3a))\"></span>. The unique zero of <span data-math=\"y&#x27;&#x27;\"></span> is <span data-math=\"x=-b/(3a)\"></span>. Since <span data-math=\"a\\ne0\"></span>, the linear second derivative changes sign there, so this is the unique inflection.</p>",
+      "<p>Substitution gives <span data-math=\"y=-b^3/(27a^2)+b^3/(9a^2)-bc/(3a)+d=2b^3/(27a^2)-bc/(3a)+d\"></span>. The coordinates are <span data-math=\"(-b/(3a),\\ 2b^3/(27a^2)-bc/(3a)+d)\"></span>.</p>",
+      "<p>(b) At the inflection, <span data-math=\"y&#x27;=3a(-b/(3a))^2+2b(-b/(3a))+c=b^2/(3a)-2b^2/(3a)+c=c-b^2/(3a)\"></span>. If it is zero then <span data-math=\"b^2/(3a)=c\"></span>, if and only if <span data-math=\"b^2=3ac\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/shape/level-3/q2",
+    "question": "<p>A curve has equation <span data-math=\"y=ax^4+bx^3+cx^2+dx+e\"></span>, where <span data-math=\"a\\ne0\"></span>. Prove that the curve has no points of inflection if <span data-math=\"3b^2\\le8ac\"></span>.</p>",
+    "steps": [
+      "<p>Differentiate twice: <span data-math=\"y&#x27;=4ax^3+3bx^2+2cx+d\"></span> and <span data-math=\"y&#x27;&#x27;=12ax^2+6bx+2c\"></span>. The second derivative is zero exactly when <span data-math=\"6ax^2+3bx+c=0\"></span>.</p>",
+      "<p>Its discriminant is <span data-math=\"9b^2-24ac=3(3b^2-8ac)\"></span>. If <span data-math=\"3b^2&lt;8ac\"></span> it has no real zero and hence no inflection.</p>",
+      "<p>If <span data-math=\"3b^2=8ac\"></span> it has a repeated real zero and does not change sign there, so that zero is not an inflection. Thus there are no inflections whenever <span data-math=\"3b^2\\le8ac\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/shape/level-3/q3",
+    "question": "<p>A quartic curve has a stationary point of inflection at (1, 37) and a non-stationary point of inflection at (−2, −125). Find the equation of the curve.</p>",
+    "steps": [
+      "<p>The quadratic second derivative has roots 1 and −2, so write <span data-math=\"y&#x27;&#x27;=a(x-1)(x+2)=a(x^2+x-2)\"></span>.</p>",
+      "<p>Integrate: <span data-math=\"y&#x27;=a(x^3/3+x^2/2-2x)+c\"></span>. Stationarity at <span data-math=\"x=1\"></span> gives <span data-math=\"-7a/6+c=0\"></span>, so <span data-math=\"c=7a/6\"></span>.</p>",
+      "<p>Integrating again, <span data-math=\"y=a(x^4/12+x^3/6-x^2+7x/6)+k\"></span>. Substituting (1,37) gives <span data-math=\"5a/12+k=37\"></span>; substituting (−2,−125) gives <span data-math=\"-19a/3+k=-125\"></span>.</p>",
+      "<p>Subtracting yields <span data-math=\"81a/12=162\"></span>, hence <span data-math=\"a=24\"></span>. Substituting gives <span data-math=\"24\\times5/12+k=37\\Rightarrow10+k=37\\Rightarrow k=27\"></span>. Therefore <span data-math=\"y=2x^4+4x^3-24x^2+28x+27\"></span>.</p>"
+    ]
+  }
+]

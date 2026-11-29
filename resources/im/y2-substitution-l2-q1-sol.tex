@@ -1,0 +1,7 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=.8cm,y=.7cm,>=stealth]
+\fill[orange!12] (-.5,0)--(4,0)--(4,3) -- plot[domain=4:-.5,samples=80] (\x,{sqrt(1+2*\x)})--cycle;
+\draw[->] (-1,0)--(5,0) node[right] {$x$};\draw[->] (0,-.6)--(0,4) node[above] {$y$};
+\draw[blue,thick,domain=-.5:4.8,samples=100] plot (\x,{sqrt(1+2*\x)});\draw (4,-.5)--(4,3.6);
+\node[below] at (-.5,0) {$-\frac12$};\node[below] at (4,0) {$4$};\node[blue] at (2.4,3.6) {$y=\sqrt{1+2x}$};
+\end{tikzpicture}\end{document}

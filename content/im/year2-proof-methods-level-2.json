@@ -1,0 +1,53 @@
+[
+  {
+    "id": "im/year-2-pure/proof/methods/level-2/q1",
+    "question": "<p>Prove that, for real numbers, <span data-math=\"|a+b|\"></span> is less than or equal to <span data-math=\"|a|+|b|\"></span>, by considering each of the cases:<br>(a) <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are both positive<br>(b) <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are both negative<br>(c) <span data-math=\"a\"></span> is positive, <span data-math=\"b\"></span> is negative and <span data-math=\"|a|&gt;|b|\"></span><br>(d) <span data-math=\"a\"></span> is positive, <span data-math=\"b\"></span> is negative and <span data-math=\"|a|&lt;|b|\"></span><br>(e) <span data-math=\"a\"></span> is negative, <span data-math=\"b\"></span> is positive and <span data-math=\"|a|&gt;|b|\"></span><br>(f) <span data-math=\"a\"></span> is negative, <span data-math=\"b\"></span> is positive and <span data-math=\"|a|&lt;|b|\"></span>.</p>",
+    "steps": [
+      "<p>(a) If <span data-math=\"a,b\"></span> are both positive, <span data-math=\"|a+b|=|a|+|b|\"></span>.</p>",
+      "<p>(b) If <span data-math=\"a,b\"></span> are both negative, <span data-math=\"|a+b|=|a|+|b|\"></span>.</p>",
+      "<p>(c) If <span data-math=\"a&gt;0,b&lt;0\"></span> and <span data-math=\"|a|&gt;|b|\"></span>, then <span data-math=\"|a+b|&lt;|a|&lt;|a|+|b|\"></span>.</p>",
+      "<p>(d) If <span data-math=\"a&gt;0,b&lt;0\"></span> and <span data-math=\"|a|&lt;|b|\"></span>, then <span data-math=\"|a+b|&lt;|b|&lt;|a|+|b|\"></span>.</p>",
+      "<p>(e) If <span data-math=\"a&lt;0,b&gt;0\"></span> and <span data-math=\"|a|&gt;|b|\"></span>, then <span data-math=\"|a+b|&lt;|a|&lt;|a|+|b|\"></span>.</p>",
+      "<p>(f) If <span data-math=\"a&lt;0,b&gt;0\"></span> and <span data-math=\"|a|&lt;|b|\"></span>, then <span data-math=\"|a+b|&lt;|b|&lt;|a|+|b|\"></span>.</p>",
+      "<p>If either number is zero, equality holds. If opposite signs have equal absolute values, <span data-math=\"|a+b|=0\\le|a|+|b|\"></span>. Thus the inequality holds for all real <span data-math=\"a,b\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/proof/methods/level-2/q2",
+    "question": "<p>The number <span data-math=\"100\\ldots01\"></span> (with <span data-math=\"3n-1\"></span> zeros, where <span data-math=\"n\"></span> is an integer larger than 0) can be written as <span data-math=\"10^{3n}+1\"></span>.<br>(a) Use the identity <span data-math=\"a^3+b^3=(a+b)(a^2-ab+b^2)\"></span> with <span data-math=\"a=10^n\"></span> and <span data-math=\"b=1\"></span> to write this number as the product of two factors.<br>(b) Prove that no numbers of this form are prime numbers, by showing that both factors are greater than 1 for all values of <span data-math=\"n\"></span> greater than 0.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"10^{3n}+1=(10^n+1)(10^{2n}-10^n+1)\"></span>.</p>",
+      "<p>(b) <span data-math=\"10^n+1&gt;1\"></span> for <span data-math=\"n&gt;0\"></span>. Also <span data-math=\"10^{2n}-10^n+1=10^n(10^n-1)+1&gt;1\"></span>, since <span data-math=\"10^n\\ge10\"></span>. Both factors are integers greater than 1, so the number is not prime.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/proof/methods/level-2/q3",
+    "question": "<p>Prove that there are no rational number solutions to the equation <span data-math=\"x^3+x+1=0\"></span> using the method of proof by contradiction as follows:<br>(a) Assume that there is a rational number <span data-math=\"p/q\"></span> in its lowest terms, with <span data-math=\"p,q\\ne0\"></span>, which satisfies the equation. Substitute <span data-math=\"x=p/q\"></span> and multiply through by <span data-math=\"q^3\"></span> to obtain an equation involving <span data-math=\"p\"></span> and <span data-math=\"q\"></span>.<br>(b) Show that in each of the following cases the left-hand side of the equation must be odd and therefore cannot be zero:<br>(i) <span data-math=\"p\"></span> and <span data-math=\"q\"></span> are both odd<br>(ii) <span data-math=\"p\"></span> is even and <span data-math=\"q\"></span> is odd<br>(iii) <span data-math=\"p\"></span> is odd and <span data-math=\"q\"></span> is even<br>(c) Explain why the case <span data-math=\"p\"></span> and <span data-math=\"q\"></span> are both even contradicts the assumption in (a).</p>",
+    "steps": [
+      "<p>(a) Suppose <span data-math=\"p/q\"></span> is a rational solution in lowest terms. Substitution gives <span data-math=\"p^3/q^3+p/q+1=0\"></span>, so <span data-math=\"p^3+pq^2+q^3=0\"></span>.</p>",
+      "<p>(b) If <span data-math=\"p,q\"></span> are both odd, <span data-math=\"p^3,pq^2,q^3\"></span> are each odd, so their sum is odd.</p><p>If <span data-math=\"p\"></span> is even and <span data-math=\"q\"></span> odd, <span data-math=\"p^3\"></span> and <span data-math=\"pq^2\"></span> are even while <span data-math=\"q^3\"></span> is odd, so the sum is odd.</p><p>If <span data-math=\"p\"></span> is odd and <span data-math=\"q\"></span> even, <span data-math=\"p^3\"></span> is odd while <span data-math=\"pq^2\"></span> and <span data-math=\"q^3\"></span> are even, so the sum is odd. In each case it cannot be zero.</p>",
+      "<p>(c) If both are even, they share the factor 2, contradicting lowest terms. All parity cases give a contradiction, so there is no rational solution.</p>",
+      "<p>The excluded case <span data-math=\"x=0\"></span> is not a solution either, since <span data-math=\"0^3+0+1=1\\ne0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/proof/methods/level-2/q4",
+    "question": "<p>Use the method of Question 3 to prove that there is no rational number solution to the equation <span data-math=\"x^5+x^4+x^3+x^2+1=0\"></span>.</p>",
+    "steps": [
+      "<p>Suppose <span data-math=\"p/q\"></span> in lowest terms is a rational solution, with <span data-math=\"q\\ne0\"></span>. Substitution gives <span data-math=\"\\frac{p^5}{q^5}+\\frac{p^4}{q^4}+\\frac{p^3}{q^3}+\\frac{p^2}{q^2}+1=0\"></span>.</p>",
+      "<p>Multiplying by <span data-math=\"q^5\"></span> gives <span data-math=\"p^5+p^4q+p^3q^2+p^2q^3+q^5=0\"></span>.</p>",
+      "<p>If <span data-math=\"p,q\"></span> are odd, each of <span data-math=\"p^5,p^4q,p^3q^2,p^2q^3,q^5\"></span> is odd, so the sum is odd.</p>",
+      "<p>If <span data-math=\"p\"></span> is even and <span data-math=\"q\"></span> odd, <span data-math=\"p^5,p^4q,p^3q^2,p^2q^3\"></span> are even and <span data-math=\"q^5\"></span> is odd, so the sum is odd.</p>",
+      "<p>If <span data-math=\"p\"></span> is odd and <span data-math=\"q\"></span> even, <span data-math=\"p^5\"></span> is odd and <span data-math=\"p^4q,p^3q^2,p^2q^3,q^5\"></span> are even, so the sum is odd.</p>",
+      "<p>Each odd sum cannot be zero. If both <span data-math=\"p,q\"></span> are even, <span data-math=\"p/q\"></span> is not in lowest terms. This contradiction rules out rational solutions.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/proof/methods/level-2/q5",
+    "question": "<p>(a) Show that <span data-math=\"n^7-n=(n-1)(n+1)n(n^2+n+1)(n^2-n+1)\"></span>.<br>(b) Prove that if <span data-math=\"n\"></span> is a positive integer then <span data-math=\"n^7-n\"></span> is divisible by 7 using proof by exhaustion by considering the cases <span data-math=\"n=7x\"></span>, <span data-math=\"n=7x+1\"></span>, … <span data-math=\"n=7x+6\"></span> where <span data-math=\"x\"></span> is a positive integer.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"(n-1)(n+1)n(n^2+n+1)(n^2-n+1)=n(n^2-1)((n^2+1)+n)((n^2+1)-n)\"></span>.</p><p><span data-math=\"=n(n^2-1)((n^2+1)^2-n^2)=n(n^2-1)(n^4+2n^2+1-n^2)\"></span>.</p><p><span data-math=\"=n(n^2-1)(n^4+n^2+1)=n(n^6+n^4+n^2-n^4-n^2-1)=n(n^6-1)=n^7-n\"></span>.</p>",
+      "<p>(b) Write <span data-math=\"n=7x+r\"></span> for <span data-math=\"r\\in\\{0,1,\\ldots,6\\}\"></span>. If <span data-math=\"r=0\"></span>, <span data-math=\"n=7x\"></span> is divisible by 7. If <span data-math=\"r=1\"></span>, <span data-math=\"n-1=7x+1-1=7x\"></span>.</p><p>If <span data-math=\"r=2\"></span>, <span data-math=\"n^2+n+1=(7x+2)^2+(7x+2)+1=49x^2+35x+7=7(7x^2+5x+1)\"></span>.</p><p>If <span data-math=\"r=3\"></span>, <span data-math=\"n^2-n+1=(7x+3)^2-(7x+3)+1=49x^2+35x+7=7(7x^2+5x+1)\"></span>.</p><p>If <span data-math=\"r=4\"></span>, <span data-math=\"n^2+n+1=(7x+4)^2+(7x+4)+1=49x^2+63x+21=7(7x^2+9x+3)\"></span>.</p><p>If <span data-math=\"r=5\"></span>, <span data-math=\"n^2-n+1=(7x+5)^2-(7x+5)+1=49x^2+63x+21=7(7x^2+9x+3)\"></span>.</p><p>If <span data-math=\"r=6\"></span>, <span data-math=\"n+1=7x+6+1=7x+7=7(x+1)\"></span>. In every case a factor, and hence <span data-math=\"n^7-n\"></span>, is divisible by 7. This includes <span data-math=\"x=0\"></span> when <span data-math=\"1\\le n\\le6\"></span>.</p>"
+    ]
+  }
+]

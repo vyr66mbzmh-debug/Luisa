@@ -1,0 +1,9 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\clip (-3.2,-3.2) rectangle (2.5,2.5);\draw[step=.5,gray!15,very thin] (-3.2,-3.2) grid (2.5,2.5);
+\draw[->] (-3.2,0)--(2.5,0) node[right] {$x$};\draw[->] (0,-3.2)--(0,2.5) node[above] {$y$};\draw[red!60,dashed] (-3.2,2.2)--(2.2,-3.2);
+\draw[blue!65!black,thick,domain=-5:-1.15,samples=200,variable=\t] plot ({3*\t/(1+(\t)^3)},{3*(\t)^2/(1+(\t)^3)});
+\draw[blue!65!black,thick,domain=-.87:5,samples=240,variable=\t] plot ({3*\t/(1+(\t)^3)},{3*(\t)^2/(1+(\t)^3)});
+\draw[blue!65!black,thick,domain=-.2:0,samples=80,variable=\s] plot ({3*(\s)^2/(1+(\s)^3)},{3*\s/(1+(\s)^3)});
+\draw[blue!65!black,thick,domain=0:.2,samples=80,variable=\s] plot ({3*(\s)^2/(1+(\s)^3)},{3*\s/(1+(\s)^3)});
+\end{tikzpicture}\end{document}

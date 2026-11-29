@@ -1,0 +1,5 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=2.5cm,y=2.5cm,>=stealth]
+\begin{scope}\draw[->] (-.2,0)--(1.25,0) node[right] {$x$};\draw[->] (0,-.65)--(0,.65) node[above] {$y$};\draw[blue!65!black] (.5,0) circle(.5);\fill (.75,.433) circle(.6pt) node[above right] {$P$};\draw[blue!65!black] (.5,0)--(.75,.433);\node[below] at (.5,0) {$\frac12$};\node at (.5,-.8) {$t=\pi/6$};\end{scope}
+\begin{scope}[xshift=5cm]\draw[->] (-.2,0)--(1.25,0) node[right] {$x$};\draw[->] (0,-.65)--(0,.65) node[above] {$y$};\draw[blue!65!black] (.5,0) circle(.5);\fill (.25,-.433) circle(.6pt) node[below left] {$P$};\draw[blue!65!black] (.5,0)--(.25,-.433);\node[above] at (.5,0) {$\frac12$};\node at (.5,-.8) {$t=2\pi/3$};\end{scope}
+\end{tikzpicture}\end{document}

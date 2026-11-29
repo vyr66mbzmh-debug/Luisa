@@ -1,0 +1,9 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.65cm,y=.65cm]
+\draw[->] (-1,0)--(4,0) node[right] {$x$}; \draw[->] (0,-1)--(0,7) node[above] {$y$};
+\draw[very thick,blue,domain=-1:4,samples=100] plot (\x,{abs(\x-3)});
+\draw[red,domain=-1:4,samples=2] plot (\x,{2*\x+1});
+\node[below] at (-.5,0) {$-\frac12$}; \node[below] at (3,0) {$3$};
+\end{tikzpicture}
+\end{document}

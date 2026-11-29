@@ -1,0 +1,4 @@
+\documentclass[tikz,border=4pt]{standalone}\begin{document}\begin{tikzpicture}[x=1.3cm,y=1.3cm,>=stealth]
+\draw[->] (-.3,0)--(3.3,0) node[right] {$x$};\draw[->] (0,-.2)--(0,2.5) node[above] {$y$};\draw[thick] plot[smooth] coordinates {(0,0) (.5,1.35) (1,1.84) (1.5,1.85) (2,2.12) (2.5,1.86) (3,0)};
+\foreach \xx/\yy/\lab in {.5/1.35/1.35,1/1.84/1.84,1.5/1.85/1.85,2/2.12/2.12,2.5/1.86/1.86}{\draw (\xx,0)--(\xx,\yy);\node[rotate=90] at (\xx-.1,.58) {\scriptsize \lab};}\node[below] at (.5,0) {$0.5$};
+\end{tikzpicture}\end{document}

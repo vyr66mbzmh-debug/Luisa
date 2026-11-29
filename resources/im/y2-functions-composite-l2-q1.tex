@@ -1,0 +1,10 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.55cm,y=.55cm]
+\draw[->] (-5,0)--(14,0) node[right] {$x$}; \draw[->] (0,-8)--(0,9) node[above] {$y$};
+\draw[dashed] (5,-8)--(5,9) node[below left] {}; \draw[dashed] (-5,-2)--(14,-2);
+\node[below left] at (5,0) {$5$}; \node[below left] at (0,-2) {$-2$};
+\draw[very thick,green!50!black,domain=-5:4.36,samples=120] plot (\x,{(3-2*\x)/(\x-5)});
+\draw[very thick,green!50!black,domain=6.17:14,samples=120] plot (\x,{(3-2*\x)/(\x-5)});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "im/year-2-pure/numerical-methods/solution-of-equations/level-1/q1",
+    "question": "<p>Show that a root <span data-math=\"\\alpha\"></span> of the equation <span data-math=\"e^x-3x+0.2=0\"></span> lies between 1.34 and 1.35.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"f(x)=e^x-3x+0.2\"></span>. Then <span data-math=\"f(1.34)=e^{1.34}-3(1.34)+0.2\\approx-0.00096\"></span> and <span data-math=\"f(1.35)=e^{1.35}-3(1.35)+0.2\\approx0.0074\"></span>.</p>",
+      "<p>The continuous function changes sign, so a root lies between 1.34 and 1.35.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/solution-of-equations/level-1/q2",
+    "question": "<p>Show that a root of the equation <span data-math=\"x^3-7x-12=0\"></span> is 3.267 correct to 3 decimal places.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"f(x)=x^3-7x-12\"></span>. At the rounding boundaries <span data-math=\"f(3.2665)=3.2665^3-7(3.2665)-12\\approx-0.0119\"></span> and <span data-math=\"f(3.2675)=3.2675^3-7(3.2675)-12\\approx0.0131\"></span>.</p>",
+      "<p>Continuity and the sign change place a root between the boundaries, so it rounds to 3.267 to 3 decimal places.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/solution-of-equations/level-1/q3",
+    "question": "<p>The equation <span data-math=\"x^3-x-1=0\"></span> has one real root near <span data-math=\"x=1\"></span>.<br>(a) Show that the equation can be rearranged into the form <span data-math=\"x=(1+x)^{1/3}\"></span>.<br>(b) Using the iterative formula <span data-math=\"x_{n+1}=(1+x_n)^{1/3}\"></span> and initial approximation <span data-math=\"x_0=1\"></span>, find the values of <span data-math=\"x_2,x_3,x_4,x_5\"></span> and <span data-math=\"x_6\"></span>.<br>(c) Use your results from (b) to state the value this root to 3 d.p., and use a change of sign method to verify that your root is indeed correct to 3 d.p.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^3-x-1=0\\Rightarrow x^3=1+x\\Rightarrow x=(1+x)^{1/3}\"></span>.</p>",
+      "<p>(b) Starting with <span data-math=\"x_0=1\"></span>, the updates are <span data-math=\"x_1=(1+1)^{1/3},\\ x_2=(1+1.25992)^{1/3},\\ x_3=(1+1.31229)^{1/3},\\ x_4=(1+1.32235)^{1/3},\\ x_5=(1+1.32427)^{1/3},\\ x_6=(1+1.32463)^{1/3}\"></span>. Thus the iterates are <span data-math=\"x_1=1.25992,\\ x_2=1.31229,\\ x_3=1.32235,\\ x_4=1.32427,\\ x_5=1.32463,\\ x_6=1.32470\"></span> approximately.</p>",
+      "<p>(c) The suggested root is <span data-math=\"1.325\"></span> to 3 d.p. For <span data-math=\"f(x)=x^3-x-1\"></span>, <span data-math=\"f(1.3245)\\approx-0.000929\"></span> and <span data-math=\"f(1.3255)\\approx0.00333\"></span>. Continuity and the sign change verify the rounding.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/solution-of-equations/level-1/q4",
+    "question": "<p>(a) By drawing the curve <span data-math=\"y=\\sin x\"></span> and the line <span data-math=\"2y=2x-1\"></span> show that the equation <span data-math=\"2\\sin x-2x+1=0\"></span> has one real root only.<br>(b) Find the root to 3 d.p. using the iterative formula <span data-math=\"x_{n+1}=\\sin x_n+0.5\"></span>.<br>(c) Use a change of sign method to verify that your root is indeed correct to 3 d.p.</p>",
+    "steps": [
+      "<p>(a) The equation is equivalent to <span data-math=\"2\\sin x=2x-1\\Rightarrow\\sin x=x-1/2\"></span>. The curves intersect once:</p>",
+      "<p><img src=\"resources/im/y2-numerical-roots-l1-q4-sol.svg\" alt=\"Sine curve and line intersecting once\"></p>",
+      "<p>More generally <span data-math=\"f(x)=2\\sin x-2x+1\"></span> is strictly decreasing: <span data-math=\"f\\prime(x)=2\\cos x-2\\le0\"></span> with equality only at isolated points. Its limits at negative and positive infinity have opposite signs, so there is exactly one real root.</p>",
+      "<p>(b) Starting at <span data-math=\"x_0=1\"></span> gives <span data-math=\"x_1=\\sin1+0.5,\\ x_2=\\sin(1.34147)+0.5,\\ x_3=\\sin(1.47382)+0.5,\\ x_4=\\sin(1.49530)+0.5,\\ x_5=\\sin(1.49715)+0.5\"></span>, and hence <span data-math=\"x_1=1.34147,\\ x_2=1.47382,\\ x_3=1.49530,\\ x_4=1.49715,\\ x_5=1.49729\"></span>. The root is 1.497 to 3 d.p.</p>",
+      "<p>(c) <span data-math=\"f(1.4965)\\approx0.00148&gt;0\"></span> and <span data-math=\"f(1.4975)\\approx-0.000369&lt;0\"></span>. The sign change verifies the rounding.</p>"
+    ]
+  }
+]

@@ -1,0 +1,217 @@
+[
+  {
+    "id": "im/year-2-pure/sequences/assessment/q1",
+    "question": "<p>An arithmetic sequence has first term 3 and common difference 5. Find<br>(a) the 4th term [1]<br>(b) the sum of the first 12 terms. [3]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"a_4=3+3(5)=18\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) Use <span data-math=\"S_n=\\frac n2[2a+(n-1)d]\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute <span data-math=\"S_{12}=\\frac{12}{2}[2(3)+11(5)]\"></span>. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"S_{12}=6(61)=366\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"a_4=3+3(5)=18\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) Use <span data-math=\"S_n=\\frac n2[2a+(n-1)d]\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute <span data-math=\"S_{12}=\\frac{12}{2}[2(3)+11(5)]\"></span>. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"S_{12}=6(61)=366\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"a_4=3+3(5)=18\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) Use <span data-math=\"S_n=\\frac n2[2a+(n-1)d]\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute <span data-math=\"S_{12}=\\frac{12}{2}[2(3)+11(5)]\"></span>. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"S_{12}=6(61)=366\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/sequences/assessment/q2",
+    "question": "<p>If <span data-math=\"u_{n+1}=\\frac15u_n\"></span>, where <span data-math=\"u_1=5\"></span>, find the exact value of <span data-math=\"\\sum_{r=1}^{\\infty}u_r-\\sum_{r=1}^4u_r\"></span>. [6]</p>",
+    "steps": [
+      "<p>The terms <span data-math=\"5,1,\\frac15,\\frac1{25},\\ldots\"></span> form a geometric sequence. <strong>[B1]</strong></p>",
+      "<p>The common ratio is <span data-math=\"r=1/5\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"S_\\infty=a/(1-r)\"></span>. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"S_\\infty=5/(1-1/5)=25/4=6.25\"></span>. <strong>[A1]</strong></p>",
+      "<p>Use <span data-math=\"S_4=5(1-(1/5)^4)/(1-1/5)=6.24\"></span>. <strong>[M1]</strong></p>",
+      "<p>The difference is <span data-math=\"6.25-6.24=0.01=1/100\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>The terms <span data-math=\"5,1,\\frac15,\\frac1{25},\\ldots\"></span> form a geometric sequence. <strong>[B1]</strong></p>",
+      "<p>The common ratio is <span data-math=\"r=1/5\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"S_\\infty=a/(1-r)\"></span>. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"S_\\infty=5/(1-1/5)=25/4=6.25\"></span>. <strong>[A1]</strong></p>",
+      "<p>Use <span data-math=\"S_4=5(1-(1/5)^4)/(1-1/5)=6.24\"></span>. <strong>[M1]</strong></p>",
+      "<p>The difference is <span data-math=\"6.25-6.24=0.01=1/100\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>The terms <span data-math=\"5,1,\\frac15,\\frac1{25},\\ldots\"></span> form a geometric sequence. <strong>[B1]</strong></p>",
+      "<p>The common ratio is <span data-math=\"r=1/5\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"S_\\infty=a/(1-r)\"></span>. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"S_\\infty=5/(1-1/5)=25/4=6.25\"></span>. <strong>[A1]</strong></p>",
+      "<p>Use <span data-math=\"S_4=5(1-(1/5)^4)/(1-1/5)=6.24\"></span>. <strong>[M1]</strong></p>",
+      "<p>The difference is <span data-math=\"6.25-6.24=0.01=1/100\"></span>. <strong>[A1]</strong></p>",
+      "<p>Alternative: use the first omitted term <span data-math=\"u_5=1/125\"></span> and <span data-math=\"r=1/5\"></span>, then sum the tail to infinity: <span data-math=\"(1/125)/(1-1/5)=1/100\"></span>. Award the applicable identification marks, M1 for a valid infinite-series method, A1 for its correct value, M1 for finding the tail and A1 for 1/100; award no extra marks.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/sequences/assessment/q3",
+    "question": "<p>Show that <span data-math=\"\\sum_{k=1}^{10}(2^k+3k-5)=2161\"></span>. [4]</p>",
+    "steps": [
+      "<p>Split the sum into <span data-math=\"\\sum2^k+3\\sum k-5(10)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Geometric sum: <span data-math=\"\\sum_{k=1}^{10}2^k=2(2^{10}-1)/(2-1)=2046\"></span>. <strong>[A1]</strong></p>",
+      "<p>Arithmetic sum: <span data-math=\"\\sum_{k=1}^{10}k=\\frac{10}{2}[2+9]=55\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"2046+3(55)-50=2161\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Split the sum into <span data-math=\"\\sum2^k+3\\sum k-5(10)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Geometric sum: <span data-math=\"\\sum_{k=1}^{10}2^k=2(2^{10}-1)/(2-1)=2046\"></span>. <strong>[A1]</strong></p>",
+      "<p>Arithmetic sum: <span data-math=\"\\sum_{k=1}^{10}k=\\frac{10}{2}[2+9]=55\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"2046+3(55)-50=2161\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Split the sum into <span data-math=\"\\sum2^k+3\\sum k-5(10)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Geometric sum: <span data-math=\"\\sum_{k=1}^{10}2^k=2(2^{10}-1)/(2-1)=2046\"></span>. <strong>[A1]</strong></p>",
+      "<p>Arithmetic sum: <span data-math=\"\\sum_{k=1}^{10}k=\\frac{10}{2}[2+9]=55\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"2046+3(55)-50=2161\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/sequences/assessment/q4",
+    "question": "<p>A geometric sequence has first term 54 and 4th term 2. After how many terms is the sum of the terms of the sequence greater than 99% of the sum to infinity? [6]</p>",
+    "steps": [
+      "<p>Use <span data-math=\"ar^3=2\"></span> with <span data-math=\"a=54\"></span>. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"r^3=1/27\"></span>, so <span data-math=\"r=1/3\"></span>. <strong>[A1]</strong></p>",
+      "<p>Compare <span data-math=\"S_n=\\frac{a(1-r^n)}{1-r}\"></span> with <span data-math=\"0.99S_\\infty=0.99\\frac{a}{1-r}\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"r^n&lt;0.01\"></span>. <strong>[A1]</strong></p>",
+      "<p>Taking logs and reversing on division by <span data-math=\"\\log(1/3)&lt;0\"></span> gives <span data-math=\"n&gt;\\log(0.01)/\\log(1/3)=4.191\\ldots\"></span>. <strong>[M1]</strong></p>",
+      "<p>The sum first exceeds 99% after 5 terms. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Use <span data-math=\"ar^3=2\"></span> with <span data-math=\"a=54\"></span>. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"r^3=1/27\"></span>, so <span data-math=\"r=1/3\"></span>. <strong>[A1]</strong></p>",
+      "<p>Compare <span data-math=\"S_n=\\frac{a(1-r^n)}{1-r}\"></span> with <span data-math=\"0.99S_\\infty=0.99\\frac{a}{1-r}\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"r^n&lt;0.01\"></span>. <strong>[A1]</strong></p>",
+      "<p>Taking logs and reversing on division by <span data-math=\"\\log(1/3)&lt;0\"></span> gives <span data-math=\"n&gt;\\log(0.01)/\\log(1/3)=4.191\\ldots\"></span>. <strong>[M1]</strong></p>",
+      "<p>The sum first exceeds 99% after 5 terms. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Use <span data-math=\"ar^3=2\"></span> with <span data-math=\"a=54\"></span>. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"r^3=1/27\"></span>, so <span data-math=\"r=1/3\"></span>. <strong>[A1]</strong></p>",
+      "<p>Compare <span data-math=\"S_n=\\frac{a(1-r^n)}{1-r}\"></span> with <span data-math=\"0.99S_\\infty=0.99\\frac{a}{1-r}\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"r^n&lt;0.01\"></span>. <strong>[A1]</strong></p>",
+      "<p>Taking logs and reversing on division by <span data-math=\"\\log(1/3)&lt;0\"></span> gives <span data-math=\"n&gt;\\log(0.01)/\\log(1/3)=4.191\\ldots\"></span>. <strong>[M1]</strong></p>",
+      "<p>The sum first exceeds 99% after 5 terms. <strong>[A1]</strong></p>",
+      "<p>Alternative: after finding the ratio, compare exact cumulative sums with <span data-math=\"0.99S_\\infty=80.19\"></span>. Award M1 for a valid comparison, A1 for the threshold or equivalent, M1 for establishing <span data-math=\"S_4=80&lt;80.19&lt;S_5=80\\tfrac23\"></span>, and A1 for five terms; award no extra marks.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/sequences/assessment/q5",
+    "question": "<p>A car association predicts that a new car will lose approximately 20% of its value each year. Lisa buys a new car. She wants to keep it until its value is less than 25% of its original value.<br>(a) Using this model, how long will she keep the car? Solutions based entirely on graphical or numerical methods are not acceptable. [4]<br>(b) Suggest a reason why this model is unlikely to be accurate in the long term. [1]</p>",
+    "steps": [
+      "<p>(a) After <span data-math=\"n\"></span> years its value is <span data-math=\"0.8^na\"></span> for original value <span data-math=\"a\"></span>. <strong>[M1]</strong></p>",
+      "<p>Require <span data-math=\"0.8^n&lt;0.25\"></span>. <strong>[M1]</strong></p>",
+      "<p>Taking logs gives <span data-math=\"n\\log0.8&lt;\\log0.25\"></span>. Dividing by the negative <span data-math=\"\\log0.8\"></span> reverses the inequality: <span data-math=\"n&gt;\\log0.25/\\log0.8=6.21\\ldots\"></span>. <strong>[A1]</strong></p>",
+      "<p>She keeps it for 7 complete years. <strong>[A1]</strong></p>",
+      "<p>(b) Other factors, such as mileage and condition, affect an older car’s value. <strong>[B1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) After <span data-math=\"n\"></span> years its value is <span data-math=\"0.8^na\"></span> for original value <span data-math=\"a\"></span>. <strong>[M1]</strong></p>",
+      "<p>Require <span data-math=\"0.8^n&lt;0.25\"></span>. <strong>[M1]</strong></p>",
+      "<p>Taking logs gives <span data-math=\"n\\log0.8&lt;\\log0.25\"></span>. Dividing by the negative <span data-math=\"\\log0.8\"></span> reverses the inequality: <span data-math=\"n&gt;\\log0.25/\\log0.8=6.21\\ldots\"></span>. <strong>[A1]</strong></p>",
+      "<p>She keeps it for 7 complete years. <strong>[A1]</strong></p>",
+      "<p>(b) Other factors, such as mileage and condition, affect an older car’s value. <strong>[B1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) After <span data-math=\"n\"></span> years its value is <span data-math=\"0.8^na\"></span> for original value <span data-math=\"a\"></span>. <strong>[M1]</strong></p>",
+      "<p>Require <span data-math=\"0.8^n&lt;0.25\"></span>. <strong>[M1]</strong></p>",
+      "<p>Taking logs gives <span data-math=\"n\\log0.8&lt;\\log0.25\"></span>. Dividing by the negative <span data-math=\"\\log0.8\"></span> reverses the inequality: <span data-math=\"n&gt;\\log0.25/\\log0.8=6.21\\ldots\"></span>. <strong>[A1]</strong></p>",
+      "<p>She keeps it for 7 complete years. <strong>[A1]</strong></p>",
+      "<p>(b) Other factors, such as mileage and condition, affect an older car’s value. <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/sequences/assessment/q6",
+    "question": "<p>In this question, assume that a year is exactly 52 weeks. When Mirka is 5 years old, her parents start to give her pocket money of 50p per week. On her birthday each year, her parents increase her pocket money by 50p.<br>(a) How much pocket money does Mirka get in the first year? [1]<br>(b) How much more money in total does Mirka get in the second year than the first year? [2]<br>(c) After how many complete years is the total amount Mirka has been given more than £1000? [7]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"52(£0.50)=£26\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) The extra 50p is received each of 52 weeks. <strong>[M1]</strong></p>",
+      "<p>Increase <span data-math=\"=52(£0.50)=£26\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) Annual totals form an arithmetic progression with <span data-math=\"a=26,d=26\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"S_n=\\frac n2[2(26)+(n-1)26]\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set the boundary <span data-math=\"13n^2+13n=1000\"></span>. <strong>[A1]</strong></p>",
+      "<p>Solve <span data-math=\"13n^2+13n-1000=0\"></span> using the quadratic formula: <span data-math=\"n=\\frac{-13\\pm\\sqrt{169+52000}}{26}\"></span>. <strong>[M1]</strong></p>",
+      "<p>The roots are approximately <span data-math=\"8.285\"></span> and <span data-math=\"-9.28\"></span>; discard the negative value. <strong>[A1]</strong></p>",
+      "<p>The smallest complete number above the positive root is 9. <strong>[M1]</strong></p>",
+      "<p>Check <span data-math=\"S_8=936&lt;1000\"></span> and <span data-math=\"S_9=1170&gt;1000\"></span>: 9 complete years. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"52(£0.50)=£26\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) The extra 50p is received each of 52 weeks. <strong>[M1]</strong></p>",
+      "<p>Increase <span data-math=\"=52(£0.50)=£26\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) Annual totals form an arithmetic progression with <span data-math=\"a=26,d=26\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"S_n=\\frac n2[2(26)+(n-1)26]\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set the boundary <span data-math=\"13n^2+13n=1000\"></span>. <strong>[A1]</strong></p>",
+      "<p>Solve <span data-math=\"13n^2+13n-1000=0\"></span> using the quadratic formula: <span data-math=\"n=\\frac{-13\\pm\\sqrt{169+52000}}{26}\"></span>. <strong>[M1]</strong></p>",
+      "<p>The roots are approximately <span data-math=\"8.285\"></span> and <span data-math=\"-9.28\"></span>; discard the negative value. <strong>[A1]</strong></p>",
+      "<p>The smallest complete number above the positive root is 9. <strong>[M1]</strong></p>",
+      "<p>Check <span data-math=\"S_8=936&lt;1000\"></span> and <span data-math=\"S_9=1170&gt;1000\"></span>: 9 complete years. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"52(£0.50)=£26\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) The extra 50p is received each of 52 weeks. <strong>[M1]</strong></p>",
+      "<p>Increase <span data-math=\"=52(£0.50)=£26\"></span>. <strong>[A1]</strong></p>",
+      "<p>(c) Annual totals form an arithmetic progression with <span data-math=\"a=26,d=26\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"S_n=\\frac n2[2(26)+(n-1)26]\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set the boundary <span data-math=\"13n^2+13n=1000\"></span>. <strong>[A1]</strong></p>",
+      "<p>Solve <span data-math=\"13n^2+13n-1000=0\"></span> using the quadratic formula: <span data-math=\"n=\\frac{-13\\pm\\sqrt{169+52000}}{26}\"></span>. <strong>[M1]</strong></p>",
+      "<p>The roots are approximately <span data-math=\"8.285\"></span> and <span data-math=\"-9.28\"></span>; discard the negative value. <strong>[A1]</strong></p>",
+      "<p>The smallest complete number above the positive root is 9. <strong>[M1]</strong></p>",
+      "<p>Check <span data-math=\"S_8=936&lt;1000\"></span> and <span data-math=\"S_9=1170&gt;1000\"></span>: 9 complete years. <strong>[A1]</strong></p>",
+      "<p>Alternative for (c): an exact cumulative-sums table may establish <span data-math=\"S_8=936&lt;1000&lt;1170=S_9\"></span>. Award B1 for the annual progression, M1 for a valid summation method, A1 for the threshold comparison setup, M1 and A1 for correct boundary totals, M1 for identifying the first complete year, and A1 for nine years; award no extra marks.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/sequences/assessment/q7",
+    "question": "<p>At the beginning of each month, Mark puts £N from his salary into a savings account. At the end of every month, interest is added to his savings at the rate of r% per month.<br>(a) Show that the amount of money in Mark’s account at the end of n months is given by <span data-math=\"N(1+\\frac r{100})+N(1+\\frac r{100})^2+N(1+\\frac r{100})^3+\\cdots+N(1+\\frac r{100})^n\"></span>. [6]<br>(b) How much does Mark have after 5 years if he saves £100 a month at an interest rate of 0.5% per month? [4]</p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"q=1+r/100\"></span> be the monthly multiplier. <strong>[B1]</strong></p>",
+      "<p>After month 1 the amount is <span data-math=\"Nq\"></span>. <strong>[A1]</strong></p>",
+      "<p>For month 2 add N, then multiply the whole by q. <strong>[M1]</strong></p>",
+      "<p>The result is <span data-math=\"(Nq+N)q=Nq+Nq^2\"></span>. <strong>[A1]</strong></p>",
+      "<p>The third month similarly gives <span data-math=\"(Nq+Nq^2+N)q=Nq+Nq^2+Nq^3\"></span>. <strong>[M1]</strong></p>",
+      "<p>Continuing gives <span data-math=\"Nq+Nq^2+\\cdots+Nq^n\"></span>, as required. <strong>[A1]</strong></p>",
+      "<p>(b) This is geometric with first term <span data-math=\"Nq\"></span> and ratio <span data-math=\"q\"></span>. <strong>[M1]</strong></p>",
+      "<p>Five years is 60 months, with <span data-math=\"N=100\"></span> and <span data-math=\"q=1.005\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"S_{60}=\\frac{100(1.005)[1.005^{60}-1]}{1.005-1}\"></span>. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"S_{60}=7011.888\\ldots=£7011.89\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Let <span data-math=\"q=1+r/100\"></span> be the monthly multiplier. <strong>[B1]</strong></p>",
+      "<p>After month 1 the amount is <span data-math=\"Nq\"></span>. <strong>[A1]</strong></p>",
+      "<p>For month 2 add N, then multiply the whole by q. <strong>[M1]</strong></p>",
+      "<p>The result is <span data-math=\"(Nq+N)q=Nq+Nq^2\"></span>. <strong>[A1]</strong></p>",
+      "<p>The third month similarly gives <span data-math=\"(Nq+Nq^2+N)q=Nq+Nq^2+Nq^3\"></span>. <strong>[M1]</strong></p>",
+      "<p>Continuing gives <span data-math=\"Nq+Nq^2+\\cdots+Nq^n\"></span>, as required. <strong>[A1]</strong></p>",
+      "<p>(b) This is geometric with first term <span data-math=\"Nq\"></span> and ratio <span data-math=\"q\"></span>. <strong>[M1]</strong></p>",
+      "<p>Five years is 60 months, with <span data-math=\"N=100\"></span> and <span data-math=\"q=1.005\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"S_{60}=\\frac{100(1.005)[1.005^{60}-1]}{1.005-1}\"></span>. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"S_{60}=7011.888\\ldots=£7011.89\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) Let <span data-math=\"q=1+r/100\"></span> be the monthly multiplier. <strong>[B1]</strong></p>",
+      "<p>After month 1 the amount is <span data-math=\"Nq\"></span>. <strong>[A1]</strong></p>",
+      "<p>For month 2 add N, then multiply the whole by q. <strong>[M1]</strong></p>",
+      "<p>The result is <span data-math=\"(Nq+N)q=Nq+Nq^2\"></span>. <strong>[A1]</strong></p>",
+      "<p>The third month similarly gives <span data-math=\"(Nq+Nq^2+N)q=Nq+Nq^2+Nq^3\"></span>. <strong>[M1]</strong></p>",
+      "<p>Continuing gives <span data-math=\"Nq+Nq^2+\\cdots+Nq^n\"></span>, as required. <strong>[A1]</strong></p>",
+      "<p>(b) This is geometric with first term <span data-math=\"Nq\"></span> and ratio <span data-math=\"q\"></span>. <strong>[M1]</strong></p>",
+      "<p>Five years is 60 months, with <span data-math=\"N=100\"></span> and <span data-math=\"q=1.005\"></span>. <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"S_{60}=\\frac{100(1.005)[1.005^{60}-1]}{1.005-1}\"></span>. <strong>[M1]</strong></p>",
+      "<p><span data-math=\"S_{60}=7011.888\\ldots=£7011.89\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

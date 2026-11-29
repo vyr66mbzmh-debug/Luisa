@@ -1,0 +1,43 @@
+[
+  {
+    "id": "im/year-2-pure/functions/modulus/level-1/q1",
+    "question": "<p>Sketch the graphs of each of the following functions.<br>(a) <span data-math=\"y=|x|\"></span><br>(b) <span data-math=\"y=|x-2|\"></span><br>(c) <span data-math=\"y=|2x+1|\"></span><br>(d) <span data-math=\"y=2|x|+1\"></span><br>(e) <span data-math=\"y=|3x-1|+1\"></span><br>(f) <span data-math=\"y=1-|x|\"></span>.</p>",
+    "steps": [
+      "<p>(a) Draw <span data-math=\"y=x\"></span> and reflect its negative part in the x-axis.</p><img src=\"resources/im/y2-modulus-l1-q1a.svg\" alt=\"Modulus graph y equals absolute x\">",
+      "<p>(b) Draw <span data-math=\"y=x-2\"></span> and reflect its negative part in the x-axis.</p><img src=\"resources/im/y2-modulus-l1-q1b.svg\" alt=\"Modulus graph y equals absolute x minus two\">",
+      "<p>(c) Draw <span data-math=\"y=2x+1\"></span> and reflect its negative part in the x-axis.</p><img src=\"resources/im/y2-modulus-l1-q1c.svg\" alt=\"Modulus graph y equals absolute two x plus one\">",
+      "<p>(d) Stretch <span data-math=\"y=|x|\"></span> by factor 2 vertically, then translate up 1.</p><img src=\"resources/im/y2-modulus-l1-q1d.svg\" alt=\"Modulus graph vertically stretched and translated up\">",
+      "<p>(e) Reflect the negative part of <span data-math=\"y=3x-1\"></span> in the x-axis, then translate up 1.</p><img src=\"resources/im/y2-modulus-l1-q1e.svg\" alt=\"Modulus graph of three x minus one translated up\">",
+      "<p>(f) Reflect <span data-math=\"y=|x|\"></span> in the x-axis, then translate up 1.</p><img src=\"resources/im/y2-modulus-l1-q1f.svg\" alt=\"Inverted modulus graph translated up\">"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/modulus/level-1/q2",
+    "question": "<p>By sketching a graph, or otherwise, find the solution(s) to each of the following equations.<br>(a) <span data-math=\"|3x-2|=1\"></span><br>(b) <span data-math=\"|2x+3|=1-x\"></span><br>(c) <span data-math=\"|x-3|=2x+1\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"3x-2=1\\Rightarrow3x=3\"></span> gives <span data-math=\"x=1\"></span>; <span data-math=\"-3x+2=1\\Rightarrow3x=1\"></span> gives <span data-math=\"x=1/3\"></span>.</p><img src=\"resources/im/y2-modulus-l1-q2a.svg\" alt=\"Intersections of absolute three x minus two and one\">",
+      "<p>(b) <span data-math=\"2x+3=1-x\\Rightarrow3x=-2\"></span> gives <span data-math=\"x=-2/3\"></span>; <span data-math=\"-2x-3=1-x\"></span> gives <span data-math=\"x=-4\"></span>.</p><img src=\"resources/im/y2-modulus-l1-q2b.svg\" alt=\"Intersections of absolute two x plus three and one minus x\">",
+      "<p>(c) The valid intersection is on the reflected branch: <span data-math=\"-x+3=2x+1\\Rightarrow3x=2\\Rightarrow x=2/3\"></span>.</p><img src=\"resources/im/y2-modulus-l1-q2c.svg\" alt=\"Intersection of absolute x minus three and two x plus one\">"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/modulus/level-1/q3",
+    "question": "<p>Solve the following inequalities:<br>(a) <span data-math=\"|x+2|&lt;4\"></span><br>(b) <span data-math=\"|3x+1|\\ge2\"></span><br>(c) <span data-math=\"|x-2|\\le1\"></span><br>(d) <span data-math=\"|2x-5|&gt;3\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"-4&lt;x+2&lt;4\\Rightarrow-6&lt;x&lt;2\"></span>.</p>",
+      "<p>(b) <span data-math=\"3x+1\\ge2\\Rightarrow3x\\ge1\\Rightarrow x\\ge1/3\"></span> or <span data-math=\"3x+1\\le-2\\Rightarrow3x\\le-3\\Rightarrow x\\le-1\"></span>.</p>",
+      "<p>(c) <span data-math=\"-1\\le x-2\\le1\\Rightarrow1\\le x\\le3\"></span>.</p>",
+      "<p>(d) <span data-math=\"2x-5&gt;3\\Rightarrow2x&gt;8\\Rightarrow x&gt;4\"></span> or <span data-math=\"2x-5&lt;-3\\Rightarrow2x&lt;2\\Rightarrow x&lt;1\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/modulus/level-1/q4",
+    "question": "<p>Express each of the following inequalities in the form <span data-math=\"|x-a|&lt;b\"></span>.<br>(a) <span data-math=\"1&lt;x&lt;9\"></span><br>(b) <span data-math=\"-4&lt;x&lt;6\"></span><br>(c) <span data-math=\"-3&lt;x&lt;8\"></span><br>(d) <span data-math=\"2&lt;x&lt;11\"></span>.</p>",
+    "steps": [
+      "<p>(a) Subtract 5: <span data-math=\"-4&lt;x-5&lt;4\\Rightarrow|x-5|&lt;4\"></span>.</p>",
+      "<p>(b) Subtract 1: <span data-math=\"-5&lt;x-1&lt;5\\Rightarrow|x-1|&lt;5\"></span>.</p>",
+      "<p>(c) Subtract 2.5: <span data-math=\"-5.5&lt;x-2.5&lt;5.5\\Rightarrow|x-2.5|&lt;5.5\"></span>.</p>",
+      "<p>(d) Subtract 6.5: <span data-math=\"-4.5&lt;x-6.5&lt;4.5\\Rightarrow|x-6.5|&lt;4.5\"></span>.</p>"
+    ]
+  }
+]

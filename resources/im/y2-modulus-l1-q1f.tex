@@ -1,0 +1,8 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.65cm,y=.65cm]
+\draw[->] (-3,0)--(3,0) node[right] {$x$}; \draw[->] (0,-3)--(0,2) node[above] {$y$};
+\draw[very thick,blue,domain=-3:3,samples=100] plot (\x,{1-abs(\x)});
+\node[below] at (-1,0) {$-1$}; \node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+\end{tikzpicture}
+\end{document}

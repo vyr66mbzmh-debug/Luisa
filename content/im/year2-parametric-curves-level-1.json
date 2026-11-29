@@ -1,0 +1,32 @@
+[
+  {
+    "id": "im/year-2-pure/parametric-equations/parametric-curves/level-1/q1",
+    "question": "<p>Find the Cartesian equations of the curves given by:<br>(a) <span data-math=\"x=t,\\ y=2t^2+t\"></span><br>(b) <span data-math=\"x=t+2,\\ y=2t^2+t\"></span><br>(c) <span data-math=\"x=\\frac2t,\\ y=2t^2+t\"></span></p>",
+    "steps": [
+      "<p>(a) Substitute <span data-math=\"t=x\"></span> to obtain <span data-math=\"y=2x^2+x\"></span>.</p>",
+      "<p>(b) Substitute <span data-math=\"t=x-2\"></span>: <span data-math=\"y=2(x-2)^2+(x-2)=2x^2-8x+8+x-2=2x^2-7x+6\"></span>.</p>",
+      "<p>(c) <span data-math=\"t=2/x\"></span>, so <span data-math=\"y=2(2/x)^2+2/x=8/x^2+2/x\"></span>, where <span data-math=\"x\\ne0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/parametric-equations/parametric-curves/level-1/q2",
+    "question": "<p>Find the Cartesian equations of the curves given by:<br>(a) <span data-math=\"x=1-t,\\ y=t^2-4\"></span><br>(b) <span data-math=\"x=2t^2,\\ y=\\frac1t\"></span><br>(c) <span data-math=\"x=2\\cos\\theta+\\sin\\theta,\\ y=\\cos\\theta-2\\sin\\theta\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"t=1-x\"></span>, so <span data-math=\"y=(1-x)^2-4=x^2-2x-3\"></span>.</p>",
+      "<p>(b) <span data-math=\"t=1/y\"></span>, so <span data-math=\"x=2/y^2\"></span> and <span data-math=\"xy^2=2\"></span>; <span data-math=\"y\\ne0\"></span>.</p>",
+      "<p>(c) Squaring gives <span data-math=\"x^2=4\\cos^2\\theta+4\\cos\\theta\\sin\\theta+\\sin^2\\theta\"></span> and <span data-math=\"y^2=\\cos^2\\theta-4\\cos\\theta\\sin\\theta+4\\sin^2\\theta\"></span>.</p>",
+      "<p>Adding produces <span data-math=\"x^2+y^2=5\\cos^2\\theta+5\\sin^2\\theta=5\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/parametric-equations/parametric-curves/level-1/q3",
+    "question": "<p>A curve has parametric equations <span data-math=\"x=t^2,\\ y=t^3\"></span>.<br>(a) Calculate values for <span data-math=\"x\"></span> and <span data-math=\"y\"></span> for values of <span data-math=\"t\"></span> between –3 and +3.<br>(b) Sketch the curve.<br>(c) Find the Cartesian equation of the curve.</p>",
+    "steps": [
+      "<p>(a) For integer values of <span data-math=\"t\"></span>:</p>",
+      "<table><tbody><tr><th>t</th><td>-3</td><td>-2</td><td>-1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>x</th><td>9</td><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td><td>9</td></tr><tr><th>y</th><td>-27</td><td>-8</td><td>-1</td><td>0</td><td>1</td><td>8</td><td>27</td></tr></tbody></table>",
+      "<p>(b) The two branches meet at the origin.</p>",
+      "<p><img src=\"resources/im/y2-param-curves-l1-q3-sol.svg\" alt=\"Two branches y equals plus or minus x to the power three halves meeting at the origin\"></p>",
+      "<p>(c) <span data-math=\"x=t^2\"></span> implies <span data-math=\"t=\\pm\\sqrt{x}\"></span>. Then <span data-math=\"y=t^3=\\pm x^{3/2}\"></span> with <span data-math=\"x\\ge0\"></span>; equivalently <span data-math=\"y^2=x^3\"></span>.</p>"
+    ]
+  }
+]

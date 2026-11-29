@@ -1,0 +1,56 @@
+[
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-2/q1",
+    "question": "<p>The numbers <span data-math=\"5x+1\"></span>, <span data-math=\"4x-4\"></span> and <span data-math=\"3x-5\"></span> form three consecutive terms of a geometric sequence.<br>(a) Find the two possible values of <span data-math=\"x\"></span>.<br>(b) Find the common ratio corresponding to each possible value of <span data-math=\"x\"></span>.</p>",
+    "steps": [
+      "<p>(a) Equating ratios, <span data-math=\"\\frac{4x-4}{5x+1}=\\frac{3x-5}{4x-4}\"></span>. Thus <span data-math=\"(4x-4)^2=(3x-5)(5x+1)\"></span>.</p>",
+      "<p>Expanding, <span data-math=\"16x^2-32x+16=15x^2-22x-5\"></span>, hence <span data-math=\"x^2-10x+21=(x-3)(x-7)=0\"></span> and <span data-math=\"x=3\"></span> or <span data-math=\"x=7\"></span>.</p>",
+      "<p>(b) <span data-math=\"r=\\frac{4x-4}{5x+1}\"></span>. For <span data-math=\"x=3\"></span>, <span data-math=\"r=8/16=1/2\"></span>; for <span data-math=\"x=7\"></span>, <span data-math=\"r=24/36=2/3\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-2/q2",
+    "question": "<p>The infinite recurring decimal <span data-math=\"0.\\overline{45}=0.454545\\ldots\"></span> can be written as the infinite geometric series <span data-math=\"0.45+0.0045+0.000045+\\cdots\"></span>.<br>(a) Write down the first term and the common ratio of this geometric series.<br>(b) Find the sum to infinity of the series and hence express <span data-math=\"0.\\overline{45}\"></span> as an exact fraction in its lowest terms.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"a=0.45,\\ r=0.01\"></span>.</p>",
+      "<p>(b) <span data-math=\"S_\\infty=\\frac{a}{1-r}=\\frac{0.45}{0.99}=\\frac{45}{99}=\\frac5{11}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-2/q3",
+    "question": "<p>Using the same method as in Question 2, express the recurring decimal <span data-math=\"0.\\overline{407}\"></span> as an exact fraction in its lowest terms.</p>",
+    "steps": [
+      "<p>Write <span data-math=\"0.\\overline{407}=0.407+0.000407+0.000000407+\\cdots\"></span> with <span data-math=\"a=0.407\"></span> and <span data-math=\"r=0.001\"></span>.</p>",
+      "<p>Then <span data-math=\"S_\\infty=\\frac{0.407}{1-0.001}=\\frac{407}{999}=\\frac{11}{27}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-2/q4",
+    "question": "<p>Aisha works for the same company for 10 years. Her starting salary is £18000, and each year she receives a pay rise of 4%.<br>(a) How much does Aisha earn in the 10th year?<br>(b) How much has she earned in total over the 10 year period?</p>",
+    "steps": [
+      "<p>The salaries form a geometric sequence with <span data-math=\"a=18000\"></span> and <span data-math=\"r=1.04\"></span>.</p>",
+      "<p>(a) <span data-math=\"ar^9=18000(1.04)^9=25619.61\"></span>, or £25619.61 to the nearest penny.</p>",
+      "<p>(b) <span data-math=\"S_{10}=\\frac{18000(1.04^{10}-1)}{1.04-1}=216109.93\"></span>, or £216109.93 to the nearest penny.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-2/q5",
+    "question": "<p>A ball is dropped from a height of 2 metres. After each bounce it rebounds to a height 0.8 times the height that it reached after the last bounce.<br>(a) After how many bounces does the ball first rebound to less than 10 cm from the ground?<br>(b) Find the total distance travelled by the ball before it comes to rest.<br>(c) After how many bounces has the ball travelled more than 99% of the total distance it travels before coming to rest?</p>",
+    "steps": [
+      "<p>The rebound heights have <span data-math=\"a=2(0.8)=1.6\"></span> and <span data-math=\"r=0.8\"></span>.</p>",
+      "<p>(a) <span data-math=\"1.6(0.8)^{n-1}&lt;0.1\\Rightarrow0.8^{n-1}&lt;0.0625\"></span>. Taking logarithms and reversing the inequality on division by <span data-math=\"\\log0.8&lt;0\"></span> gives <span data-math=\"n-1&gt;\\log(0.0625)/\\log(0.8)\\approx12.4\"></span>, so <span data-math=\"n&gt;13.4\"></span>. The first is 14 bounces.</p>",
+      "<p>(b) The initial drop plus twice the sum of all rebound heights is <span data-math=\"2+2S_\\infty=2+2(1.6)/(1-0.8)=18\"></span> metres.</p>",
+      "<p>(c) Using the source convention of counting the complete up-and-down travel associated with each rebound, <span data-math=\"2+2S_n=2+16(1-0.8^n)&gt;0.99(18)=17.82\"></span>. Hence <span data-math=\"0.8^n&lt;0.01125\"></span>, giving <span data-math=\"n&gt;\\log(0.01125)/\\log(0.8)\\approx20.1\"></span>. The answer is 21 bounces.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-2/q6",
+    "question": "<p>A series is <span data-math=\"S=1-\\frac12+\\frac14-\\frac18+\\cdots\"></span>.<br>(a) Find the sum to infinity of the series.<br>(b) Express the terms in the odd numbered positions of the series S as a geometric sequence, and find its sum to infinity.<br>(c) Express the terms in the even numbered positions of the series S as a geometric sequence, and find its sum to infinity.<br>(d) Show that your solutions in parts (b) and (c) confirm your answer in (a).</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"a=1,\\ r=-1/2\"></span>, so <span data-math=\"S_\\infty=\\frac1{1-(-1/2)}=\\frac23\"></span>.</p>",
+      "<p>(b) Odd terms are <span data-math=\"1+\\frac14+\\frac1{16}+\\cdots\"></span>, with <span data-math=\"a=1,r=1/4\"></span> and sum <span data-math=\"1/(1-1/4)=4/3\"></span>.</p>",
+      "<p>(c) Even terms are <span data-math=\"-\\frac12-\\frac18-\\frac1{32}-\\cdots\"></span>, with <span data-math=\"a=-1/2,r=1/4\"></span> and sum <span data-math=\"(-1/2)/(1-1/4)=-2/3\"></span>.</p>",
+      "<p>(d) <span data-math=\"S_\\infty=4/3-2/3=2/3\"></span>, as in (a).</p>"
+    ]
+  }
+]

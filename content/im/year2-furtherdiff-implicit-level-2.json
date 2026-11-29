@@ -1,0 +1,47 @@
+[
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-2/q1",
+    "question": "<p>Differentiate with respect to <span data-math=\"x\"></span>:<br>(a) <span data-math=\"xy^2\"></span><br>(b) <span data-math=\"x\\sin y\"></span><br>(c) <span data-math=\"\\frac{y}{1+x}\"></span>.</p>",
+    "steps": [
+      "<p>(a) Product rule: <span data-math=\"\\frac d{dx}(xy^2)=1\\cdot y^2+x\\cdot2y\\frac{dy}{dx}=y^2+2xy\\frac{dy}{dx}\"></span>.</p>",
+      "<p>(b) Product rule: <span data-math=\"\\frac d{dx}(x\\sin y)=1\\cdot\\sin y+x\\cos y\\frac{dy}{dx}=\\sin y+x\\cos y\\frac{dy}{dx}\"></span>.</p>",
+      "<p>(c) Quotient rule: <span data-math=\"\\frac d{dx}\\left(\\frac y{1+x}\\right)=\\frac{(1+x)\\frac{dy}{dx}-y}{(1+x)^2}=\\frac1{1+x}\\frac{dy}{dx}-\\frac{y}{(1+x)^2}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-2/q2",
+    "question": "<p>(a) Given that <span data-math=\"x^3+y^3-3x-6=0\"></span>, find <span data-math=\"\\frac{dy}{dx}\"></span> in terms of <span data-math=\"x\"></span> and <span data-math=\"y\"></span>.<br>(b) Hence find the turning points of this curve.</p>",
+    "steps": [
+      "<p>(a) Differentiate: <span data-math=\"3x^2+3y^2\\frac{dy}{dx}-3=0\\Rightarrow3y^2\\frac{dy}{dx}=3-3x^2\"></span>. Hence <span data-math=\"\\frac{dy}{dx}=\\frac{1-x^2}{y^2}\"></span>.</p>",
+      "<p>(b) At a turning point <span data-math=\"1-x^2=0\"></span>, so <span data-math=\"x=\\pm1\"></span>.</p>",
+      "<p>When <span data-math=\"x=1\"></span>, <span data-math=\"1+y^3-3-6=0\"></span>, giving <span data-math=\"y^3=8\"></span> and <span data-math=\"y=2\"></span>.</p>",
+      "<p>When <span data-math=\"x=-1\"></span>, <span data-math=\"-1+y^3+3-6=0\"></span>, giving <span data-math=\"y^3=4\"></span> and <span data-math=\"y=\\sqrt[3]{4}\"></span>. The turning points are <span data-math=\"(1,2)\"></span> and <span data-math=\"(-1,\\sqrt[3]{4})\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-2/q3",
+    "question": "<p>(a) Given that <span data-math=\"y^2=\\frac{x^2}{1+2x}\"></span>, show that <span data-math=\"\\frac{dy}{dx}=\\frac{x(1+x)}{y(1+2x)^2}\"></span>.<br>(b) Hence find <span data-math=\"\\frac{dy}{dx}\"></span> in terms of <span data-math=\"x\"></span>.</p>",
+    "steps": [
+      "<p>(a) Differentiate using the quotient rule: <span data-math=\"2y\\frac{dy}{dx}=\\frac{2x(1+2x)-2x^2}{(1+2x)^2}=\\frac{2x+2x^2}{(1+2x)^2}=\\frac{2x(1+x)}{(1+2x)^2}\"></span>. Hence <span data-math=\"y\\,dy/dx=(x+x^2)/(1+2x)^2\"></span>. Divide by <span data-math=\"y\"></span> where <span data-math=\"y\ne0\"></span> to obtain the stated result.</p>",
+      "<p>(b) For the branch <span data-math=\"y=x/\\sqrt{1+2x}\"></span> used in the supplied solution, for <span data-math=\"x\\ne0\"></span>, substitution gives <span data-math=\"\\frac{dy}{dx}=\\frac{x(1+x)}{[x/\\sqrt{1+2x}](1+2x)^2}=\\frac{1+x}{(1+2x)^{3/2}}\"></span>. At <span data-math=\"x=0\"></span>, differentiating the explicit branch gives the same derivative by continuity. The other branch has the negative of this derivative; valid real branches require <span data-math=\"1+2x&gt;0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-2/q4",
+    "question": "<p>(a) Given that <span data-math=\"y=2^x\"></span>, find <span data-math=\"\\ln y\"></span> in the form <span data-math=\"kx\"></span>, where <span data-math=\"k\"></span> is a constant.<br>(b) Hence deduce that <span data-math=\"\\frac{dy}{dx}=2^x\\ln2\"></span>.</p>",
+    "steps": [
+      "<p>(a) Taking logarithms gives <span data-math=\"\\ln y=\\ln(2^x)=x\\ln2\"></span>.</p>",
+      "<p>(b) Differentiate implicitly: <span data-math=\"\\frac1y\\frac{dy}{dx}=\\ln2\"></span>. Thus <span data-math=\"\\frac{dy}{dx}=y\\ln2=2^x\\ln2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-2/q5",
+    "question": "<p>The graph shows part of the curve <span data-math=\"2x\\cos y=\\pi-3x+y\"></span> and the tangent to the curve at the point <span data-math=\"P(0,p)\"></span>.<br><img src=\"resources/im/y2-implicit-l2-q5.svg\" alt=\"Curve and tangent meeting at P and Q\"><br>(a) Find the equation of the tangent to the curve at <span data-math=\"P\"></span>.<br>(b) The tangent meets the curve again at the point <span data-math=\"Q\"></span>. Find the coordinates of <span data-math=\"Q\"></span>.</p>",
+    "steps": [
+      "<p>(a) At <span data-math=\"x=0\"></span>, <span data-math=\"0=\\pi+y\"></span>, so <span data-math=\"P=(0,-\\pi)\"></span>.</p>",
+      "<p>Differentiate implicitly: <span data-math=\"2\\cos y-2x\\sin y\\frac{dy}{dx}=-3+\\frac{dy}{dx}\"></span>. Thus <span data-math=\"(1+2x\\sin y)\\frac{dy}{dx}=2\\cos y+3\\Rightarrow\\frac{dy}{dx}=\\frac{2\\cos y+3}{1+2x\\sin y}\"></span>.</p>",
+      "<p>At <span data-math=\"(0,-\\pi)\"></span> the gradient is <span data-math=\"(2\\cos(-\\pi)+3)/1=1\"></span>, so the tangent is <span data-math=\"y+\\pi=x\"></span> or <span data-math=\"y=x-\\pi\"></span>.</p>",
+      "<p>(b) Substitute into the curve: <span data-math=\"2x\\cos(x-\\pi)=\\pi-3x+(x-\\pi)=-2x\"></span>. For the second intersection, <span data-math=\"\\cos(x-\\pi)=-1\"></span>. The next solution is <span data-math=\"x=2\\pi\"></span> and <span data-math=\"y=2\\pi-\\pi=\\pi\"></span>. Therefore <span data-math=\"Q=(2\\pi,\\pi)\"></span>.</p>"
+    ]
+  }
+]

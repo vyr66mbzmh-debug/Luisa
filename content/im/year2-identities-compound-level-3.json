@@ -1,0 +1,28 @@
+[
+  {
+    "id": "im/year-2-pure/trigonometric-identities/compound-angles/level-3/q1",
+    "question": "<p>(a) Show that <span data-math=\"[1-\\cos(\\theta+\\pi/4)][1+\\sin(\\theta+\\pi/4)]=(1/\\sqrt2+\\sin\\theta)^2\"></span>.<br>(b) Hence find the values of k for which the equation <span data-math=\"[1-\\cos(\\theta+\\pi/4)][1+\\sin(\\theta+\\pi/4)]=k\"></span> has no real roots.</p>",
+    "steps": [
+      "<p>(a) Expand the angle sums to get <span data-math=\"(1-\\cos\\theta/\\sqrt2+\\sin\\theta/\\sqrt2)(1+\\sin\\theta/\\sqrt2+\\cos\\theta/\\sqrt2)\"></span>.</p>",
+      "<p>This is <span data-math=\"(1+\\sin\\theta/\\sqrt2)^2-\\cos^2\\theta/2=1+\\sqrt2\\sin\\theta+\\sin^2\\theta/2-(1-\\sin^2\\theta)/2=1/2+\\sqrt2\\sin\\theta+\\sin^2\\theta\"></span>, which simplifies to <span data-math=\"(1/\\sqrt2+\\sin\\theta)^2\"></span>.</p>",
+      "<p>(b) The equation is <span data-math=\"(1/\\sqrt2+\\sin\\theta)^2=k\"></span>. As <span data-math=\"\\sin\\theta\\in[-1,1]\"></span>, the square ranges from 0 to <span data-math=\"(1+1/\\sqrt2)^2=3/2+\\sqrt2\"></span>. There are no real roots for <span data-math=\"k&lt;0\"></span> or <span data-math=\"k&gt;3/2+\\sqrt2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-identities/compound-angles/level-3/q2",
+    "question": "<p>(a) Prove the identity <span data-math=\"\\tan3\\theta=(3\\tan\\theta-\\tan^3\\theta)/(1-3\\tan^2\\theta)\"></span>.<br>(b) Hence find <span data-math=\"\\tan\\theta\"></span> given that <span data-math=\"\\tan3\\theta=1\"></span> and <span data-math=\"0&lt;\\theta&lt;\\pi/4\"></span>.</p>",
+    "steps": [
+      "<p>(a) Apply the addition formula: <span data-math=\"\\tan3\\theta=(\\tan2\\theta+\\tan\\theta)/(1-\\tan2\\theta\\tan\\theta)\"></span>. Substitute <span data-math=\"\\tan2\\theta=2\\tan\\theta/(1-\\tan^2\\theta)\"></span> and write <span data-math=\"[(2t/(1-t^2))+t]/[1-t(2t/(1-t^2))]=[2t+t(1-t^2)]/[(1-t^2)-2t^2]=(2t+t-t^3)/(1-t^2-2t^2)\"></span>, where <span data-math=\"t=\\tan\\theta\"></span>. This simplifies to <span data-math=\"(3\\tan\\theta-\\tan^3\\theta)/(1-3\\tan^2\\theta)\"></span>.</p>",
+      "<p>(b) Put <span data-math=\"t=\\tan\\theta\"></span>. Setting the expression to 1 gives <span data-math=\"3t-t^3=1-3t^2\"></span>, so <span data-math=\"t^3-3t^2-3t+1=(t+1)(t^2-4t+1)=0\"></span>. The quadratic factor gives <span data-math=\"t=(4\\pm\\sqrt{16-4})/2=2\\pm\\sqrt3\"></span>. The roots are <span data-math=\"-1,2+\\sqrt3,2-\\sqrt3\"></span>. The restriction <span data-math=\"0&lt;t&lt;1\"></span> leaves <span data-math=\"\\tan\\theta=2-\\sqrt3\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-identities/compound-angles/level-3/q3",
+    "question": "<p>Let <span data-math=\"f(x)=\\sin x-\\frac12\\sin2x+\\frac13\\sin3x\"></span>.<br>(a) Show that <span data-math=\"\\sin3x=\\sin x(4\\cos^2x-1)\"></span>.<br>(b) Show that there are no values of x in the interval <span data-math=\"0&lt;x&lt;\\pi\"></span> for which <span data-math=\"f(x)=0\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\sin3x=\\sin2x\\cos x+\\cos2x\\sin x=2\\sin x\\cos^2x+(2\\cos^2x-1)\\sin x=\\sin x(2\\cos^2x+2\\cos^2x-1)=\\sin x(4\\cos^2x-1)\"></span>.</p>",
+      "<p>(b) Substitution begins with <span data-math=\"f(x)=\\sin x-\\frac12(2\\sin x\\cos x)+\\frac13\\sin x(4\\cos^2x-1)\"></span>, giving <span data-math=\"3f(x)=\\sin x[3-3\\cos x+4\\cos^2x-1]=\\sin x(4\\cos^2x-3\\cos x+2)\"></span>.</p>",
+      "<p>On <span data-math=\"0&lt;x&lt;\\pi\"></span>, <span data-math=\"\\sin x\\ne0\"></span>. The quadratic in <span data-math=\"\\cos x\"></span> has discriminant <span data-math=\"(-3)^2-4(4)(2)=-23&lt;0\"></span>, so it has no real zero. Hence <span data-math=\"f(x)\\ne0\"></span> throughout the interval.</p>"
+    ]
+  }
+]

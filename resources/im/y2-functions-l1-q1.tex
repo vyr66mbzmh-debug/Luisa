@@ -1,0 +1,56 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[>=stealth, every node/.style={font=\small}]
+\begin{scope}[shift={(0,0.0)}]
+\node at (-.8,2.5) {(a)};
+\draw (0,1.5) ellipse (.45 and 1.7); \draw (2.5,1.5) ellipse (.45 and 1.7);
+\fill (0,3) circle (2.6pt); \fill (2.5,3) circle (2.6pt);
+\fill (0,2) circle (2.6pt); \fill (2.5,2) circle (2.6pt);
+\fill (0,1) circle (2.6pt); \fill (2.5,1) circle (2.6pt);
+\fill (0,0) circle (2.6pt); \fill (2.5,0) circle (2.6pt);
+\draw[->] (.08,3) -- (2.42,2);
+\draw[->] (.08,2) -- (2.42,3);
+\draw[->] (.08,2) -- (2.42,0);
+\draw[->] (.08,0) -- (2.42,1);
+\end{scope}
+\begin{scope}[shift={(5,0.0)}]
+\node at (-.8,2.5) {(b)};
+\draw (0,1.5) ellipse (.45 and 1.7); \draw (2.5,1.5) ellipse (.45 and 1.7);
+\fill (0,3) circle (2.6pt); \fill (2.5,3) circle (2.6pt);
+\fill (0,2) circle (2.6pt); \fill (2.5,2) circle (2.6pt);
+\fill (0,1) circle (2.6pt); \fill (2.5,1) circle (2.6pt);
+\fill (0,0) circle (2.6pt); \fill (2.5,0) circle (2.6pt);
+\draw[->] (.08,3) -- (2.42,3);
+\draw[->] (.08,2) -- (2.42,0);
+\draw[->] (.08,1) -- (2.42,2);
+\draw[->] (.08,0) -- (2.42,1);
+\end{scope}
+\begin{scope}[shift={(0,-4.0)}]
+\node at (-.8,2.5) {(c)};
+\draw (0,1.5) ellipse (.45 and 1.7); \draw (2.5,1.5) ellipse (.45 and 1.7);
+\fill (0,3) circle (2.6pt); \fill (2.5,3) circle (2.6pt);
+\fill (0,2) circle (2.6pt); \fill (2.5,2) circle (2.6pt);
+\fill (0,1) circle (2.6pt); \fill (2.5,1) circle (2.6pt);
+\fill (0,0) circle (2.6pt); \fill (2.5,0) circle (2.6pt);
+\draw[->] (.08,3) -- (2.42,3);
+\draw[->] (.08,3) -- (2.42,1);
+\draw[->] (.08,2) -- (2.42,3);
+\draw[->] (.08,1) -- (2.42,1);
+\draw[->] (.08,1) -- (2.42,0);
+\draw[->] (.08,0) -- (2.42,2);
+\end{scope}
+\begin{scope}[shift={(5,-4.0)}]
+\node at (-.8,2.5) {(d)};
+\draw (0,1.5) ellipse (.45 and 1.7); \draw (2.5,1.5) ellipse (.45 and 1.7);
+\fill (0,3) circle (2.6pt); \fill (2.5,3) circle (2.6pt);
+\fill (0,2) circle (2.6pt); \fill (2.5,2) circle (2.6pt);
+\fill (0,1) circle (2.6pt); \fill (2.5,1) circle (2.6pt);
+\fill (0,0) circle (2.6pt); \fill (2.5,0) circle (2.6pt);
+\draw[->] (.08,3) -- (2.42,2);
+\draw[->] (.08,2) -- (2.42,1);
+\draw[->] (.08,1) -- (2.42,2);
+\draw[->] (.08,0) -- (2.42,0);
+\end{scope}
+\end{tikzpicture}
+\end{document}

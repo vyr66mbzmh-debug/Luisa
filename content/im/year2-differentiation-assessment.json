@@ -1,0 +1,206 @@
+[
+  {
+    "id": "im/year-2-pure/differentiation/assessment/q1",
+    "question": "<p>Using the chain rule, differentiate <span data-math=\"(x^2-1)^6\"></span>. [3]</p>",
+    "steps": [
+      "<p>Let <span data-math=\"u=x^2-1\"></span>; then <span data-math=\"du/dx=2x\"></span>. <strong>[M1]</strong></p>",
+      "<p>For <span data-math=\"y=u^6\"></span>, <span data-math=\"dy/du=6u^5\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"dy/dx=6u^5(2x)=12x(x^2-1)^5\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Let <span data-math=\"u=x^2-1\"></span>; then <span data-math=\"du/dx=2x\"></span>. <strong>[M1]</strong></p>",
+      "<p>For <span data-math=\"y=u^6\"></span>, <span data-math=\"dy/du=6u^5\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"dy/dx=6u^5(2x)=12x(x^2-1)^5\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Let <span data-math=\"u=x^2-1\"></span>; then <span data-math=\"du/dx=2x\"></span>. <strong>[M1]</strong></p>",
+      "<p>For <span data-math=\"y=u^6\"></span>, <span data-math=\"dy/du=6u^5\"></span>. <strong>[M1]</strong></p>",
+      "<p>Therefore <span data-math=\"dy/dx=6u^5(2x)=12x(x^2-1)^5\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/differentiation/assessment/q2",
+    "question": "<p>Show that the gradient of <span data-math=\"y=(x^2-1)(x-2)^3\"></span> is given by <span data-math=\"dy/dx=(x-2)^2(5x^2-4x-3)\"></span>. [4]</p>",
+    "steps": [
+      "<p>Using the product rule, <span data-math=\"y&#x27;=2x(x-2)^3+3(x^2-1)(x-2)^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The inner derivatives are <span data-math=\"2x\"></span> and <span data-math=\"3(x-2)^2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Factor out <span data-math=\"(x-2)^2\"></span> to obtain <span data-math=\"(x-2)^2[2x(x-2)+3(x^2-1)]\"></span>. <strong>[M1]</strong></p>",
+      "<p>Simplifying gives <span data-math=\"(x-2)^2(2x^2-4x+3x^2-3)=(x-2)^2(5x^2-4x-3)\"></span>, as required. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Using the product rule, <span data-math=\"y&#x27;=2x(x-2)^3+3(x^2-1)(x-2)^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The inner derivatives are <span data-math=\"2x\"></span> and <span data-math=\"3(x-2)^2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Factor out <span data-math=\"(x-2)^2\"></span> to obtain <span data-math=\"(x-2)^2[2x(x-2)+3(x^2-1)]\"></span>. <strong>[M1]</strong></p>",
+      "<p>Simplifying gives <span data-math=\"(x-2)^2(2x^2-4x+3x^2-3)=(x-2)^2(5x^2-4x-3)\"></span>, as required. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Using the product rule, <span data-math=\"y&#x27;=2x(x-2)^3+3(x^2-1)(x-2)^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The inner derivatives are <span data-math=\"2x\"></span> and <span data-math=\"3(x-2)^2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Factor out <span data-math=\"(x-2)^2\"></span> to obtain <span data-math=\"(x-2)^2[2x(x-2)+3(x^2-1)]\"></span>. <strong>[M1]</strong></p>",
+      "<p>Simplifying gives <span data-math=\"(x-2)^2(2x^2-4x+3x^2-3)=(x-2)^2(5x^2-4x-3)\"></span>, as required. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/differentiation/assessment/q3",
+    "question": "<p>Show that the gradient of the curve <span data-math=\"y=(x-1)/(x^2-3)\"></span> at the point where <span data-math=\"x=2\"></span> is −3. [5]</p>",
+    "steps": [
+      "<p>Identify numerator and denominator, or use equivalent correct quotient-rule substitution: <span data-math=\"u=x-1,\\ v=x^2-3\"></span>. <strong>[B1]</strong></p>",
+      "<p>Then <span data-math=\"u&#x27;=1,\\ v&#x27;=2x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the quotient rule <span data-math=\"y&#x27;=\\frac{(x^2-3)-2x(x-1)}{(x^2-3)^2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Simplify the numerator to <span data-math=\"x^2-3-2x^2+2x=-x^2+2x-3\"></span>. <strong>[A1]</strong></p>",
+      "<p>At <span data-math=\"x=2\"></span> the gradient is <span data-math=\"(-4+4-3)/(4-3)^2=-3\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Identify numerator and denominator, or use equivalent correct quotient-rule substitution: <span data-math=\"u=x-1,\\ v=x^2-3\"></span>. <strong>[B1]</strong></p>",
+      "<p>Then <span data-math=\"u&#x27;=1,\\ v&#x27;=2x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the quotient rule <span data-math=\"y&#x27;=\\frac{(x^2-3)-2x(x-1)}{(x^2-3)^2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Simplify the numerator to <span data-math=\"x^2-3-2x^2+2x=-x^2+2x-3\"></span>. <strong>[A1]</strong></p>",
+      "<p>At <span data-math=\"x=2\"></span> the gradient is <span data-math=\"(-4+4-3)/(4-3)^2=-3\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Identify numerator and denominator, or use equivalent correct quotient-rule substitution: <span data-math=\"u=x-1,\\ v=x^2-3\"></span>. <strong>[B1]</strong></p>",
+      "<p>Then <span data-math=\"u&#x27;=1,\\ v&#x27;=2x\"></span>. <strong>[B1]</strong></p>",
+      "<p>Apply the quotient rule <span data-math=\"y&#x27;=\\frac{(x^2-3)-2x(x-1)}{(x^2-3)^2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Simplify the numerator to <span data-math=\"x^2-3-2x^2+2x=-x^2+2x-3\"></span>. <strong>[A1]</strong></p>",
+      "<p>At <span data-math=\"x=2\"></span> the gradient is <span data-math=\"(-4+4-3)/(4-3)^2=-3\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/differentiation/assessment/q4",
+    "question": "<p>A potter is making an open topped vessel shaped as a right circular cylinder of radius r and height 2r.<br>(a) Show that the volume V of the vessel is given by <span data-math=\"V=2\\pi r^3\"></span>. [1]<br>(b) Find the rate at which the volume is increasing when the radius is 2 cm and increasing at a rate of 0.25 cm/s. [4]<br>(c) Given that the volume is increasing at a rate of <span data-math=\"5\\pi\"></span> cm³/s when the radius is 5 cm, find the rate at which the surface area is increasing at this point. [6]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"V=\\pi r^2h=\\pi r^2(2r)=2\\pi r^3\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) <span data-math=\"dV/dr=6\\pi r^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Use <span data-math=\"dV/dt=(dV/dr)(dr/dt)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute <span data-math=\"r=2,\\ dr/dt=0.25\"></span>. <strong>[M1]</strong></p>",
+      "<p>The rate is <span data-math=\"6\\pi(2)^2(0.25)=6\\pi\\approx18.8\"></span> cm³/s. <strong>[A1]</strong></p>",
+      "<p>(c) The open surface area is <span data-math=\"A=2\\pi rh+\\pi r^2=2\\pi r(2r)+\\pi r^2=5\\pi r^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"dA/dr=10\\pi r\"></span>. <strong>[A1]</strong></p>",
+      "<p>From <span data-math=\"dV/dt=6\\pi r^2(dr/dt)\"></span>, find <span data-math=\"dr/dt=(dV/dt)/(6\\pi r^2)\"></span>. <strong>[M1]</strong></p>",
+      "<p>At the given instant <span data-math=\"dr/dt=5\\pi/(6\\pi\\cdot25)=1/30\"></span> cm/s. <strong>[A1]</strong></p>",
+      "<p>Use <span data-math=\"dA/dt=(dA/dr)(dr/dt)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"dA/dt=10\\pi(5)(1/30)=5\\pi/3\\approx5.24\"></span> cm²/s. <strong>[A1]</strong></p>",
+      "<p>Alternatively, directly apply the chain rule: <span data-math=\"dA/dt=(dA/dr)(dr/dV)(dV/dt)=\\frac{5}{3r}\\frac{dV}{dt}=\\frac{5\\pi}{3}\"></span> cm²/s.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"V=\\pi r^2h=\\pi r^2(2r)=2\\pi r^3\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) <span data-math=\"dV/dr=6\\pi r^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Use <span data-math=\"dV/dt=(dV/dr)(dr/dt)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute <span data-math=\"r=2,\\ dr/dt=0.25\"></span>. <strong>[M1]</strong></p>",
+      "<p>The rate is <span data-math=\"6\\pi(2)^2(0.25)=6\\pi\\approx18.8\"></span> cm³/s. <strong>[A1]</strong></p>",
+      "<p>(c) The open surface area is <span data-math=\"A=2\\pi rh+\\pi r^2=2\\pi r(2r)+\\pi r^2=5\\pi r^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"dA/dr=10\\pi r\"></span>. <strong>[A1]</strong></p>",
+      "<p>From <span data-math=\"dV/dt=6\\pi r^2(dr/dt)\"></span>, find <span data-math=\"dr/dt=(dV/dt)/(6\\pi r^2)\"></span>. <strong>[M1]</strong></p>",
+      "<p>At the given instant <span data-math=\"dr/dt=5\\pi/(6\\pi\\cdot25)=1/30\"></span> cm/s. <strong>[A1]</strong></p>",
+      "<p>Use <span data-math=\"dA/dt=(dA/dr)(dr/dt)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"dA/dt=10\\pi(5)(1/30)=5\\pi/3\\approx5.24\"></span> cm²/s. <strong>[A1]</strong></p>",
+      "<p>Alternatively, directly apply the chain rule: <span data-math=\"dA/dt=(dA/dr)(dr/dV)(dV/dt)=\\frac{5}{3r}\\frac{dV}{dt}=\\frac{5\\pi}{3}\"></span> cm²/s.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"V=\\pi r^2h=\\pi r^2(2r)=2\\pi r^3\"></span>. <strong>[B1]</strong></p>",
+      "<p>(b) <span data-math=\"dV/dr=6\\pi r^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Use <span data-math=\"dV/dt=(dV/dr)(dr/dt)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Substitute <span data-math=\"r=2,\\ dr/dt=0.25\"></span>. <strong>[M1]</strong></p>",
+      "<p>The rate is <span data-math=\"6\\pi(2)^2(0.25)=6\\pi\\approx18.8\"></span> cm³/s. <strong>[A1]</strong></p>",
+      "<p>(c) The open surface area is <span data-math=\"A=2\\pi rh+\\pi r^2=2\\pi r(2r)+\\pi r^2=5\\pi r^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"dA/dr=10\\pi r\"></span>. <strong>[A1]</strong></p>",
+      "<p>From <span data-math=\"dV/dt=6\\pi r^2(dr/dt)\"></span>, find <span data-math=\"dr/dt=(dV/dt)/(6\\pi r^2)\"></span>. <strong>[M1]</strong></p>",
+      "<p>At the given instant <span data-math=\"dr/dt=5\\pi/(6\\pi\\cdot25)=1/30\"></span> cm/s. <strong>[A1]</strong></p>",
+      "<p>Use <span data-math=\"dA/dt=(dA/dr)(dr/dt)\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"dA/dt=10\\pi(5)(1/30)=5\\pi/3\\approx5.24\"></span> cm²/s. <strong>[A1]</strong></p>",
+      "<p>Alternatively, directly apply the chain rule: <span data-math=\"dA/dt=(dA/dr)(dr/dV)(dV/dt)=\\frac{5}{3r}\\frac{dV}{dt}=\\frac{5\\pi}{3}\"></span> cm²/s.</p>",
+      "<p>Alternative for (c): accept a direct chain <span data-math=\"dA/dt=(dA/dr)(dr/dV)(dV/dt)=5(dV/dt)/(3r)\"></span>. Award the corresponding method and accuracy marks for this route, without requiring a separately displayed <span data-math=\"dr/dt\"></span>; award no extra marks.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/differentiation/assessment/q5",
+    "question": "<p>A curve has equation <span data-math=\"y=3x^4-8x^3+6x^2+1\"></span>.<br>(a) Find the coordinates of the stationary points and determine their nature. [6]<br>(b) Sketch the curve. [2]<br>(c) Find the values for x for which the curve is convex. [3]</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y&#x27;=12x^3-24x^2+12x=12x(x-1)^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"x=0\"></span> or <span data-math=\"x=1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Substitution gives <span data-math=\"y(1)=3-8+6+1=2\"></span>, hence <span data-math=\"(0,1)\"></span> and <span data-math=\"(1,2)\"></span>. <strong>[A1]</strong></p>",
+      "<p>The second derivative is <span data-math=\"y&#x27;&#x27;=36x^2-48x+12\"></span>. <strong>[M1]</strong></p>",
+      "<p>At 0 it is positive, so (0,1) is a local minimum. <strong>[A1]</strong></p>",
+      "<p>At 1 it is zero; the gradient remains positive on both sides: <span data-math=\"y\\prime(0.5)=1.5\"></span> and <span data-math=\"y\\prime(2)=24\"></span>, so (1,2) is a stationary inflection. <strong>[A1]</strong></p>",
+      "<p>(b) Sketch the quartic with its local minimum at (0,1). <strong>[B1]</strong></p><img src=\"resources/im/y2-diff-ta-q5.svg\" alt=\"Quartic with local minimum at zero one and stationary inflection at one two\">",
+      "<p>The graph has a stationary inflection at (1,2) and rises at both ends. <strong>[B1]</strong></p>",
+      "<p>(c) Convexity requires <span data-math=\"y&#x27;&#x27;=36x^2-48x+12&gt;0\\Rightarrow3x^2-4x+1&gt;0\\Rightarrow12(3x-1)(x-1)&gt;0\"></span>. <strong>[M1]</strong></p>",
+      "<p>The critical values are <span data-math=\"x=1/3\"></span> and <span data-math=\"x=1\"></span>. <strong>[A1]</strong></p>",
+      "<p>The sign is positive for <span data-math=\"x&lt;1/3\"></span> or <span data-math=\"x&gt;1\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"y&#x27;=12x^3-24x^2+12x=12x(x-1)^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"x=0\"></span> or <span data-math=\"x=1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Substitution gives <span data-math=\"y(1)=3-8+6+1=2\"></span>, hence <span data-math=\"(0,1)\"></span> and <span data-math=\"(1,2)\"></span>. <strong>[A1]</strong></p>",
+      "<p>The second derivative is <span data-math=\"y&#x27;&#x27;=36x^2-48x+12\"></span>. <strong>[M1]</strong></p>",
+      "<p>At 0 it is positive, so (0,1) is a local minimum. <strong>[A1]</strong></p>",
+      "<p>At 1 it is zero; the gradient remains positive on both sides: <span data-math=\"y\\prime(0.5)=1.5\"></span> and <span data-math=\"y\\prime(2)=24\"></span>, so (1,2) is a stationary inflection. <strong>[A1]</strong></p>",
+      "<p>(b) Sketch the quartic with its local minimum at (0,1). <strong>[B1]</strong></p><img src=\"resources/im/y2-diff-ta-q5.svg\" alt=\"Quartic with local minimum at zero one and stationary inflection at one two\">",
+      "<p>The graph has a stationary inflection at (1,2) and rises at both ends. <strong>[B1]</strong></p>",
+      "<p>(c) Convexity requires <span data-math=\"y&#x27;&#x27;=36x^2-48x+12&gt;0\\Rightarrow3x^2-4x+1&gt;0\\Rightarrow12(3x-1)(x-1)&gt;0\"></span>. <strong>[M1]</strong></p>",
+      "<p>The critical values are <span data-math=\"x=1/3\"></span> and <span data-math=\"x=1\"></span>. <strong>[A1]</strong></p>",
+      "<p>The sign is positive for <span data-math=\"x&lt;1/3\"></span> or <span data-math=\"x&gt;1\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) <span data-math=\"y&#x27;=12x^3-24x^2+12x=12x(x-1)^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"x=0\"></span> or <span data-math=\"x=1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Substitution gives <span data-math=\"y(1)=3-8+6+1=2\"></span>, hence <span data-math=\"(0,1)\"></span> and <span data-math=\"(1,2)\"></span>. <strong>[A1]</strong></p>",
+      "<p>The second derivative is <span data-math=\"y&#x27;&#x27;=36x^2-48x+12\"></span>. <strong>[M1]</strong></p>",
+      "<p>At 0 it is positive, so (0,1) is a local minimum. <strong>[A1]</strong></p>",
+      "<p>At 1 it is zero; the gradient remains positive on both sides: <span data-math=\"y\\prime(0.5)=1.5\"></span> and <span data-math=\"y\\prime(2)=24\"></span>, so (1,2) is a stationary inflection. <strong>[A1]</strong></p>",
+      "<p>(b) Sketch the quartic with its local minimum at (0,1). <strong>[B1]</strong></p><img src=\"resources/im/y2-diff-ta-q5.svg\" alt=\"Quartic with local minimum at zero one and stationary inflection at one two\">",
+      "<p>The graph has a stationary inflection at (1,2) and rises at both ends. <strong>[B1]</strong></p>",
+      "<p>(c) Convexity requires <span data-math=\"y&#x27;&#x27;=36x^2-48x+12&gt;0\\Rightarrow3x^2-4x+1&gt;0\\Rightarrow12(3x-1)(x-1)&gt;0\"></span>. <strong>[M1]</strong></p>",
+      "<p>The critical values are <span data-math=\"x=1/3\"></span> and <span data-math=\"x=1\"></span>. <strong>[A1]</strong></p>",
+      "<p>The sign is positive for <span data-math=\"x&lt;1/3\"></span> or <span data-math=\"x&gt;1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Alternative for (a): award the corresponding method and accuracy marks for a valid first-derivative sign test establishing the local minimum at (0,1) and the stationary inflection at (1,2). A second derivative is not required; award no extra marks.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/differentiation/assessment/q6",
+    "question": "<p>A log of wood is modelled as a cylinder with radius 10 cm and height 25 cm. It is to be made into a cuboid with dimensions 2x cm by 2y cm by 25 cm by trimming the cylinder. The cross-section is shown in the diagram.</p><img src=\"resources/im/y2-diff-ta-q6.svg\" alt=\"Rectangle inscribed in circular cross section\"><p>(a) Find the value of x for which the area of the rectangle is maximum. Solutions based entirely on graphical or numerical methods are not acceptable. [8]<br>(b) Calculate the volume of the largest cuboid that can be cut from the log. [2]</p>",
+    "steps": [
+      "<p>(a) The rectangle area is <span data-math=\"A=4xy\"></span>. <strong>[B1]</strong></p>",
+      "<p>The circle gives <span data-math=\"x^2+y^2=100\"></span>, so <span data-math=\"y=\\sqrt{100-x^2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"A=4x\\sqrt{100-x^2}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Use product and chain rules: <span data-math=\"dA/dx=4\\sqrt{100-x^2}+4x\\cdot\\frac12(100-x^2)^{-1/2}(-2x)=4\\sqrt{100-x^2}-4x^2/\\sqrt{100-x^2}=(400-8x^2)/\\sqrt{100-x^2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set the derivative to zero and combine fractions. <strong>[M1]</strong></p>",
+      "<p>This yields <span data-math=\"400-8x^2=0\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"x=\\sqrt{50}=5\\sqrt2\"></span> cm, taking the positive value. <strong>[A1]</strong></p>",
+      "<p>The derivative changes from positive to negative there, so the area is a maximum. <strong>[M1]</strong></p>",
+      "<p>(b) <span data-math=\"A=4\\sqrt{50}\\sqrt{50}=200\"></span> cm². <strong>[M1]</strong></p>",
+      "<p>The maximum volume is <span data-math=\"200(25)=5000\"></span> cm³. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) The rectangle area is <span data-math=\"A=4xy\"></span>. <strong>[B1]</strong></p>",
+      "<p>The circle gives <span data-math=\"x^2+y^2=100\"></span>, so <span data-math=\"y=\\sqrt{100-x^2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"A=4x\\sqrt{100-x^2}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Use product and chain rules: <span data-math=\"dA/dx=4\\sqrt{100-x^2}+4x\\cdot\\frac12(100-x^2)^{-1/2}(-2x)=4\\sqrt{100-x^2}-4x^2/\\sqrt{100-x^2}=(400-8x^2)/\\sqrt{100-x^2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set the derivative to zero and combine fractions. <strong>[M1]</strong></p>",
+      "<p>This yields <span data-math=\"400-8x^2=0\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"x=\\sqrt{50}=5\\sqrt2\"></span> cm, taking the positive value. <strong>[A1]</strong></p>",
+      "<p>The derivative changes from positive to negative there, so the area is a maximum. <strong>[M1]</strong></p>",
+      "<p>(b) <span data-math=\"A=4\\sqrt{50}\\sqrt{50}=200\"></span> cm². <strong>[M1]</strong></p>",
+      "<p>The maximum volume is <span data-math=\"200(25)=5000\"></span> cm³. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) The rectangle area is <span data-math=\"A=4xy\"></span>. <strong>[B1]</strong></p>",
+      "<p>The circle gives <span data-math=\"x^2+y^2=100\"></span>, so <span data-math=\"y=\\sqrt{100-x^2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"A=4x\\sqrt{100-x^2}\"></span>. <strong>[A1]</strong></p>",
+      "<p>Use product and chain rules: <span data-math=\"dA/dx=4\\sqrt{100-x^2}+4x\\cdot\\frac12(100-x^2)^{-1/2}(-2x)=4\\sqrt{100-x^2}-4x^2/\\sqrt{100-x^2}=(400-8x^2)/\\sqrt{100-x^2}\"></span>. <strong>[M1]</strong></p>",
+      "<p>Set the derivative to zero and combine fractions. <strong>[M1]</strong></p>",
+      "<p>This yields <span data-math=\"400-8x^2=0\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"x=\\sqrt{50}=5\\sqrt2\"></span> cm, taking the positive value. <strong>[A1]</strong></p>",
+      "<p>The derivative changes from positive to negative there, so the area is a maximum. <strong>[M1]</strong></p>",
+      "<p>(b) <span data-math=\"A=4\\sqrt{50}\\sqrt{50}=200\"></span> cm². <strong>[M1]</strong></p>",
+      "<p>The maximum volume is <span data-math=\"200(25)=5000\"></span> cm³. <strong>[A1]</strong></p>",
+      "<p>Alternative for (a): credit another complete valid analytic optimisation method with equivalent method and accuracy marks, including a justified maximum; award no extra marks.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

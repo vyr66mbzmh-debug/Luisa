@@ -1,0 +1,205 @@
+[
+  {
+    "id": "im/year-2-pure/proof/assessment/q1",
+    "question": "<p>Prove that <span data-math=\"x^2+1&gt;2xy-y^2\"></span> for all <span data-math=\"x,y\\in\\mathbb R\"></span>. <span class=\"marks\">[3]</span></p>",
+    "steps": [
+      "<p><span data-math=\"(x-y)^2\\ge0\"></span> <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"(x-y)^2+1&gt;0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Expanding gives <span data-math=\"x^2-2xy+y^2+1&gt;0\"></span>; rearranging gives <span data-math=\"x^2+1&gt;2xy-y^2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"(x-y)^2\\ge0\"></span> <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"(x-y)^2+1&gt;0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Expanding gives <span data-math=\"x^2-2xy+y^2+1&gt;0\"></span>; rearranging gives <span data-math=\"x^2+1&gt;2xy-y^2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"(x-y)^2\\ge0\"></span> <strong>[M1]</strong></p>",
+      "<p>Hence <span data-math=\"(x-y)^2+1&gt;0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Expanding gives <span data-math=\"x^2-2xy+y^2+1&gt;0\"></span>; rearranging gives <span data-math=\"x^2+1&gt;2xy-y^2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/proof/assessment/q2",
+    "question": "<p>By finding counter-examples, disprove the following statements:<br>(a) If <span data-math=\"a-b\"></span> is a rational number and <span data-math=\"a\\ne b\"></span>, then <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are both rational numbers. [2]<br>(b) If <span data-math=\"n\\in\\mathbb Z^+\"></span> then <span data-math=\"n^3-n+7\"></span> is a prime number. [2]</p>",
+    "steps": [
+      "<p>(a) Take <span data-math=\"a=\\sqrt3\"></span> and <span data-math=\"b=\\sqrt3-1\"></span>. <strong>[B1]</strong></p>",
+      "<p>These are distinct irrational numbers, but <span data-math=\"a-b=1\"></span> is rational, so the statement is false. <strong>[B1]</strong></p>",
+      "<p>(b) For example, take <span data-math=\"n=7\"></span>; accept any valid positive integer counterexample. <strong>[B1]</strong></p>",
+      "<p>Then <span data-math=\"n^3-n+7=7^3=343\"></span>, which is not prime. Accept a correct composite demonstration for any valid counterexample; for example <span data-math=\"6^3-6+7=217=7\\times31\"></span>. Any positive multiple of 7 also gives a multiple of 7 greater than 7. <strong>[B1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Take <span data-math=\"a=\\sqrt3\"></span> and <span data-math=\"b=\\sqrt3-1\"></span>. <strong>[B1]</strong></p>",
+      "<p>These are distinct irrational numbers, but <span data-math=\"a-b=1\"></span> is rational, so the statement is false. <strong>[B1]</strong></p>",
+      "<p>(b) For example, take <span data-math=\"n=7\"></span>; accept any valid positive integer counterexample. <strong>[B1]</strong></p>",
+      "<p>Then <span data-math=\"n^3-n+7=7^3=343\"></span>, which is not prime. Accept a correct composite demonstration for any valid counterexample; for example <span data-math=\"6^3-6+7=217=7\\times31\"></span>. Any positive multiple of 7 also gives a multiple of 7 greater than 7. <strong>[B1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) Take <span data-math=\"a=\\sqrt3\"></span> and <span data-math=\"b=\\sqrt3-1\"></span>. <strong>[B1]</strong></p>",
+      "<p>These are distinct irrational numbers, but <span data-math=\"a-b=1\"></span> is rational, so the statement is false. <strong>[B1]</strong></p>",
+      "<p>(b) For example, take <span data-math=\"n=7\"></span>; accept any valid positive integer counterexample. <strong>[B1]</strong></p>",
+      "<p>Then <span data-math=\"n^3-n+7=7^3=343\"></span>, which is not prime. Accept a correct composite demonstration for any valid counterexample; for example <span data-math=\"6^3-6+7=217=7\\times31\"></span>. Any positive multiple of 7 also gives a multiple of 7 greater than 7. <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/proof/assessment/q3",
+    "question": "<p>Prove by exhaustion that if <span data-math=\"n\\in\\mathbb Z^+,\\ n\\le6\"></span> then <span data-math=\"n^2+n+41\"></span> is a prime number. <span class=\"marks\">[4]</span></p>",
+    "steps": [
+      "<p>Evaluate <span data-math=\"n^2+n+41\"></span> for <span data-math=\"n=1,2,3\"></span>. <strong>[M1]</strong></p>",
+      "<p>These give <span data-math=\"43,47,53\"></span>, all prime. <strong>[A1]</strong></p>",
+      "<p>Evaluate for <span data-math=\"n=4,5,6\"></span>. <strong>[M1]</strong></p>",
+      "<p>These give <span data-math=\"61,71,83\"></span>, all prime. This exhausts the cases. <strong>[A1]</strong></p>",
+      "<p>For <span data-math=\"n=1,2,3,4,5,6\"></span>, respectively: <span data-math=\"1^2+1+41=43,\\quad2^2+2+41=47,\\quad3^2+3+41=53\"></span> and <span data-math=\"4^2+4+41=61,\\quad5^2+5+41=71,\\quad6^2+6+41=83\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Evaluate <span data-math=\"n^2+n+41\"></span> for <span data-math=\"n=1,2,3\"></span>. <strong>[M1]</strong></p>",
+      "<p>These give <span data-math=\"43,47,53\"></span>, all prime. <strong>[A1]</strong></p>",
+      "<p>Evaluate for <span data-math=\"n=4,5,6\"></span>. <strong>[M1]</strong></p>",
+      "<p>These give <span data-math=\"61,71,83\"></span>, all prime. This exhausts the cases. <strong>[A1]</strong></p>",
+      "<p>For <span data-math=\"n=1,2,3,4,5,6\"></span>, respectively: <span data-math=\"1^2+1+41=43,\\quad2^2+2+41=47,\\quad3^2+3+41=53\"></span> and <span data-math=\"4^2+4+41=61,\\quad5^2+5+41=71,\\quad6^2+6+41=83\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Evaluate <span data-math=\"n^2+n+41\"></span> for <span data-math=\"n=1,2,3\"></span>. <strong>[M1]</strong></p>",
+      "<p>These give <span data-math=\"43,47,53\"></span>, all prime. <strong>[A1]</strong></p>",
+      "<p>Evaluate for <span data-math=\"n=4,5,6\"></span>. <strong>[M1]</strong></p>",
+      "<p>These give <span data-math=\"61,71,83\"></span>, all prime. This exhausts the cases. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/proof/assessment/q4",
+    "question": "<p>Prove by contradiction that the product of a rational number and an irrational number is irrational. <span class=\"marks\">[4]</span></p>",
+    "steps": [
+      "<p>The statement is false as printed. <span data-math=\"0\"></span> is rational, <span data-math=\"\\sqrt2\"></span> is irrational, and <span data-math=\"0\\cdot\\sqrt2=0\"></span> is rational.</p>",
+      "<p>The supplied argument assumes <span data-math=\"a=m/n\"></span> and <span data-math=\"ab=p/q\"></span> for integers with nonzero denominators, giving <span data-math=\"mb/n=p/q\"></span> and then <span data-math=\"b=np/(mq)\"></span>. The final division is invalid when <span data-math=\"m=0\"></span>, precisely the case omitted by the source.</p>",
+      "<p>The supplied argument divides by the rational factor without excluding zero. A nonzero rational factor is needed for the intended statement. No mark scheme is provided for an impossible proof.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>The statement is false as printed. <span data-math=\"0\"></span> is rational, <span data-math=\"\\sqrt2\"></span> is irrational, and <span data-math=\"0\\cdot\\sqrt2=0\"></span> is rational.</p>",
+      "<p>The supplied argument divides by the rational factor without excluding zero. A nonzero rational factor is needed for the intended statement. No mark scheme is provided for an impossible proof.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/proof/assessment/q5",
+    "question": "<p>Prove that when the square of an odd number is divided by 8, the remainder is 1. <span class=\"marks\">[5]</span></p>",
+    "steps": [
+      "<p>Let the odd integer be <span data-math=\"2n+1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"(2n+1)^2=4n^2+4n+1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Factorise to obtain <span data-math=\"4n(n+1)+1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Consecutive integers <span data-math=\"n,n+1\"></span> include an even integer. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"4n(n+1)\"></span> is divisible by 8 and the remainder is 1. <strong>[A1]</strong></p>",
+      "<p>Alternative: every odd integer has the form <span data-math=\"4n+1\"></span> or <span data-math=\"4n-1\"></span>. Their squares are <span data-math=\"16n^2+8n+1=8(2n^2+n)+1\"></span> and <span data-math=\"16n^2-8n+1=8(2n^2-n)+1\"></span>. Both leave remainder 1.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Let the odd integer be <span data-math=\"2n+1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"(2n+1)^2=4n^2+4n+1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Factorise to obtain <span data-math=\"4n(n+1)+1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Consecutive integers <span data-math=\"n,n+1\"></span> include an even integer. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"4n(n+1)\"></span> is divisible by 8 and the remainder is 1. <strong>[A1]</strong></p>",
+      "<p>Alternative: every odd integer has the form <span data-math=\"4n+1\"></span> or <span data-math=\"4n-1\"></span>. Their squares are <span data-math=\"16n^2+8n+1=8(2n^2+n)+1\"></span> and <span data-math=\"16n^2-8n+1=8(2n^2-n)+1\"></span>. Both leave remainder 1.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Let the odd integer be <span data-math=\"2n+1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"(2n+1)^2=4n^2+4n+1\"></span>. <strong>[M1]</strong></p>",
+      "<p>Factorise to obtain <span data-math=\"4n(n+1)+1\"></span>. <strong>[A1]</strong></p>",
+      "<p>Consecutive integers <span data-math=\"n,n+1\"></span> include an even integer. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"4n(n+1)\"></span> is divisible by 8 and the remainder is 1. <strong>[A1]</strong></p>",
+      "<p>Alternative allocation (five marks in place of the main method): M1 for considering odd integers as <span data-math=\"4n+1\"></span> or <span data-math=\"4n-1\"></span>; M1 for expanding both squares; A1 for correct expansions <span data-math=\"16n^2\\pm8n+1\"></span>; M1 for writing both as <span data-math=\"8(2n^2\\pm n)+1\"></span>; A1 for concluding that each remainder is 1. Do not add these marks to the main method.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/proof/assessment/q6",
+    "question": "<p>Prove that the final digit of a square number cannot be 3. <span class=\"marks\">[6]</span></p>",
+    "steps": [
+      "<p>Write an integer as <span data-math=\"10a+b\"></span>, where <span data-math=\"b\\in\\{0,1,\\ldots,9\\}\"></span> is its final digit. <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"(10a+b)^2=100a^2+20ab+b^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rewrite as <span data-math=\"10(10a^2+2ab)+b^2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Its last digit is the last digit of <span data-math=\"b^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The squares <span data-math=\"0,1,4,9,16,25,36,49,64,81\"></span> give final digits <span data-math=\"0,1,4,9,6,5,6,9,4,1\"></span>. <strong>[M1]</strong></p>",
+      "<p>None has final digit 3. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Write an integer as <span data-math=\"10a+b\"></span>, where <span data-math=\"b\\in\\{0,1,\\ldots,9\\}\"></span> is its final digit. <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"(10a+b)^2=100a^2+20ab+b^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rewrite as <span data-math=\"10(10a^2+2ab)+b^2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Its last digit is the last digit of <span data-math=\"b^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The squares <span data-math=\"0,1,4,9,16,25,36,49,64,81\"></span> give final digits <span data-math=\"0,1,4,9,6,5,6,9,4,1\"></span>. <strong>[M1]</strong></p>",
+      "<p>None has final digit 3. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Write an integer as <span data-math=\"10a+b\"></span>, where <span data-math=\"b\\in\\{0,1,\\ldots,9\\}\"></span> is its final digit. <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"(10a+b)^2=100a^2+20ab+b^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rewrite as <span data-math=\"10(10a^2+2ab)+b^2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Its last digit is the last digit of <span data-math=\"b^2\"></span>. <strong>[M1]</strong></p>",
+      "<p>The squares <span data-math=\"0,1,4,9,16,25,36,49,64,81\"></span> give final digits <span data-math=\"0,1,4,9,6,5,6,9,4,1\"></span>. <strong>[M1]</strong></p>",
+      "<p>None has final digit 3. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/proof/assessment/q7",
+    "question": "<p>Prove by contradiction that <span data-math=\"\\log_3 2\"></span> is irrational. <span class=\"marks\">[6]</span></p>",
+    "steps": [
+      "<p>Suppose <span data-math=\"\\log_3 2=m/n\"></span> for positive integers <span data-math=\"m,n\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"3^{m/n}=2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Raise both sides to the power <span data-math=\"n\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"3^m=2^n\"></span>. <strong>[A1]</strong></p>",
+      "<p>The left side is odd and the right side is even. <strong>[M1]</strong></p>",
+      "<p>This is a contradiction; therefore <span data-math=\"\\log_3 2\"></span> is irrational. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Suppose <span data-math=\"\\log_3 2=m/n\"></span> for positive integers <span data-math=\"m,n\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"3^{m/n}=2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Raise both sides to the power <span data-math=\"n\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"3^m=2^n\"></span>. <strong>[A1]</strong></p>",
+      "<p>The left side is odd and the right side is even. <strong>[M1]</strong></p>",
+      "<p>This is a contradiction; therefore <span data-math=\"\\log_3 2\"></span> is irrational. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Suppose <span data-math=\"\\log_3 2=m/n\"></span> for positive integers <span data-math=\"m,n\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"3^{m/n}=2\"></span>. <strong>[M1]</strong></p>",
+      "<p>Raise both sides to the power <span data-math=\"n\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"3^m=2^n\"></span>. <strong>[A1]</strong></p>",
+      "<p>The left side is odd and the right side is even. <strong>[M1]</strong></p>",
+      "<p>This is a contradiction; therefore <span data-math=\"\\log_3 2\"></span> is irrational. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/year-2-pure/proof/assessment/q8",
+    "question": "<p>(a) Prove by contradiction that <span data-math=\"\\sqrt5\"></span> is irrational. [6]<br>(b) Explain where the proof above fails if you try to use it to prove that <span data-math=\"\\sqrt4\"></span> is irrational. [2]</p>",
+    "steps": [
+      "<p>(a) Suppose <span data-math=\"\\sqrt5=m/n\"></span> for coprime integers <span data-math=\"m,n\"></span> with <span data-math=\"n\\ne0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Square and rearrange. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"m^2=5n^2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Since 5 is prime, <span data-math=\"5\\mid m^2\"></span> implies <span data-math=\"5\\mid m\"></span>; write <span data-math=\"m=5q\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"5n^2=25q^2\"></span>, so <span data-math=\"n^2=5q^2\"></span> and <span data-math=\"5\\mid n\"></span>. <strong>[M1]</strong></p>",
+      "<p>The common factor 5 contradicts coprimality, so <span data-math=\"\\sqrt5\"></span> is irrational. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"m^2=4n^2\"></span> makes <span data-math=\"m\"></span> even, but does not imply that <span data-math=\"m\"></span> is divisible by 4. <strong>[M1]</strong></p>",
+      "<p>For example, <span data-math=\"m=2,n=1\"></span> is coprime and <span data-math=\"\\sqrt4=2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Suppose <span data-math=\"\\sqrt5=m/n\"></span> for coprime integers <span data-math=\"m,n\"></span> with <span data-math=\"n\\ne0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Square and rearrange. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"m^2=5n^2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Since 5 is prime, <span data-math=\"5\\mid m^2\"></span> implies <span data-math=\"5\\mid m\"></span>; write <span data-math=\"m=5q\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"5n^2=25q^2\"></span>, so <span data-math=\"n^2=5q^2\"></span> and <span data-math=\"5\\mid n\"></span>. <strong>[M1]</strong></p>",
+      "<p>The common factor 5 contradicts coprimality, so <span data-math=\"\\sqrt5\"></span> is irrational. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"m^2=4n^2\"></span> makes <span data-math=\"m\"></span> even, but does not imply that <span data-math=\"m\"></span> is divisible by 4. <strong>[M1]</strong></p>",
+      "<p>For example, <span data-math=\"m=2,n=1\"></span> is coprime and <span data-math=\"\\sqrt4=2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(a) Suppose <span data-math=\"\\sqrt5=m/n\"></span> for coprime integers <span data-math=\"m,n\"></span> with <span data-math=\"n\\ne0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Square and rearrange. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"m^2=5n^2\"></span>. <strong>[A1]</strong></p>",
+      "<p>Since 5 is prime, <span data-math=\"5\\mid m^2\"></span> implies <span data-math=\"5\\mid m\"></span>; write <span data-math=\"m=5q\"></span>. <strong>[M1]</strong></p>",
+      "<p>Then <span data-math=\"5n^2=25q^2\"></span>, so <span data-math=\"n^2=5q^2\"></span> and <span data-math=\"5\\mid n\"></span>. <strong>[M1]</strong></p>",
+      "<p>The common factor 5 contradicts coprimality, so <span data-math=\"\\sqrt5\"></span> is irrational. <strong>[A1]</strong></p>",
+      "<p>(b) <span data-math=\"m^2=4n^2\"></span> makes <span data-math=\"m\"></span> even, but does not imply that <span data-math=\"m\"></span> is divisible by 4. <strong>[M1]</strong></p>",
+      "<p>For example, <span data-math=\"m=2,n=1\"></span> is coprime and <span data-math=\"\\sqrt4=2\"></span>. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

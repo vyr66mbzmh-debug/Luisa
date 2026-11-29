@@ -1,0 +1,11 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[x=.55cm,y=.75cm]
+\draw[->] (-3.6,0)--(3.6,0) node[right] {$x$};\draw[->] (0,-1.5)--(0,1.8) node[above] {$y$};
+\node[below] at (-3.14159,-.08) {$-\pi$};\node[below] at (-1.5708,-.08) {$-\frac{\pi}{2}$};\node[below] at (1.5708,-.08) {$\frac{\pi}{2}$};\node[below] at (3.14159,-.08) {$\pi$};
+\node[left] at (0,1) {$1$};\node[below left] at (0,0) {$0$};
+\draw[green!50!black,thick,domain=-3.14159:3.14159,samples=100] plot (\x,{cos(\x r)});
+\draw[blue!70,thick,domain=-.45:.55] plot (\x,{3*\x});\fill (.317, .951) circle (.05);
+\end{tikzpicture}
+\end{document}

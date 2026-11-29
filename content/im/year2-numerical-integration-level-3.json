@@ -1,0 +1,28 @@
+[
+  {
+    "id": "im/year-2-pure/numerical-methods/numerical-integration/level-3/q1",
+    "question": "<p>A scientist is estimating the mass of water in a wave at sea. The wave has a height from trough to peak of 5 metres, and the wave extends approximately at right-angles for 175 metres. The scientist models the cross-section of the wave by the graph <span data-math=\"y=a+b\\cos x\"></span> for <span data-math=\"-\\pi\\le x\\le+\\pi\"></span> with the trough of the wave given by <span data-math=\"y=0\"></span>.<br>(a) Suggest values for <span data-math=\"a\"></span> and <span data-math=\"b\"></span>.<br>(b) Sketch the graph of the cross-section.<br>(c) Use the trapezium rule with 6 strips to find the area of the cross-section between <span data-math=\"x=0\"></span> and <span data-math=\"x=\\pi\"></span>.<br>(d) If one cubic metre of sea water has a mass of approximately 1 tonne, estimate the total mass of water in the wave.</p>",
+    "steps": [
+      "<p>(a) A minimum of 0 and maximum of 5 are obtained with <span data-math=\"a=b=5/2\"></span>, giving <span data-math=\"y=\\frac52+\\frac52\\cos x\"></span>.</p>",
+      "<p>(b) The cross-section is:</p>",
+      "<p><img src=\"resources/im/y2-numerical-integration-l3-q1-sol.svg\" alt=\"Numerical integration solution sketch 1\"></p>",
+      "<p>(c) With <span data-math=\"h=\\pi/6\"></span>, the values are:</p>",
+      "<table><tbody><tr><th><span data-math=\"x\"></span></th><td><span data-math=\"0\"></span></td><td><span data-math=\"\\pi/6\"></span></td><td><span data-math=\"\\pi/3\"></span></td><td><span data-math=\"\\pi/2\"></span></td><td><span data-math=\"2\\pi/3\"></span></td><td><span data-math=\"5\\pi/6\"></span></td><td><span data-math=\"\\pi\"></span></td></tr><tr><th><span data-math=\"y\"></span></th><td>5</td><td>4.6651</td><td>3.75</td><td>2.5</td><td>1.25</td><td>0.3349</td><td>0</td></tr></tbody></table>",
+      "<p>The trapezium estimate is <span data-math=\"\\frac\\pi{12}[5+0+2(4.6651+3.75+2.5+1.25+0.3349)]\\approx7.854\"></span>.</p>",
+      "<p>(d) By symmetry, the full cross-section is twice this. Taking the horizontal coordinate scale to be in metres as assumed in the source, the estimated mass is <span data-math=\"7.854\\times2\\times175\\approx2750\"></span> tonnes to 3 s.f.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/numerical-methods/numerical-integration/level-3/q2",
+    "question": "<p>(a) Find <span data-math=\"I=\\int_0^{0.5}\\sqrt[4]{x}\\,dx\"></span>, giving your answer to 4 decimal places.<br>(b) Use the trapezium rule with 4 strips to estimate <span data-math=\"I\"></span> to 4 decimal places.<br>(c) Find the percentage error in the estimate.<br>(d) With the help of a sketch, explain why the trapezium rule gives a poor estimate in this example.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"I=[\\frac45x^{5/4}]_0^{1/2}\\approx0.3364\"></span>.</p>",
+      "<p>(b) The width is <span data-math=\"h=0.125\"></span> and the ordinates are:</p>",
+      "<table><tbody><tr><th><span data-math=\"x\"></span></th><td>0</td><td>0.125</td><td>0.25</td><td>0.375</td><td>0.5</td></tr><tr><th><span data-math=\"y\"></span></th><td>0</td><td>0.5946</td><td>0.7071</td><td>0.7825</td><td>0.8409</td></tr></tbody></table>",
+      "<p>Thus <span data-math=\"I\\approx\\frac{0.125}{2}[0+0.8409+2(0.5946+0.7071+0.7825)]\\approx0.3130\"></span>.</p>",
+      "<p>(c) The percentage error is approximately <span data-math=\"\\frac{0.3364-0.3130}{0.3364}\\times100\\%\\approx6.9\\%\"></span>.</p>",
+      "<p>(d) The curve is very steep near <span data-math=\"x=0\"></span>; the first trapezium is a poor approximation.</p>",
+      "<p><img src=\"resources/im/y2-numerical-integration-l3-q2-sol.svg\" alt=\"Numerical integration solution sketch 2\"></p>"
+    ]
+  }
+]

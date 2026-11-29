@@ -233,6 +233,12 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
             expect(p.locator('a[href$="papers.html"]')).to_have_count(1)
     p.goto(url + 'papers.html', wait_until='commit', timeout=90000)
     expect(p.locator('a[href$="papers.html"]')).to_have_count(1)
+    if role == 'student':
+        # A new pupil starts in their class's course; compare like for like with
+        # the owner total, which is calculated with All courses selected.
+        expect(p.locator('#papers-generate')).to_be_enabled(timeout=90000)
+        expect(p.locator('#papers-course')).to_have_value('maths-a-level')
+        p.locator('#papers-course').select_option('')
     try:
         expect(p.locator('#filter-title')).to_have_text(total_text, timeout=25000)
     except AssertionError:
@@ -505,9 +511,23 @@ def exam_checks(p, role, out, expected24):
     p.locator('#papers-exam summary').click()
     # NAV-091: the exam draft is kept apart from the practice paper (it was first opened for the MADAS note above).
     expect(p.locator('#papers-status')).to_contain_text('Exam draft:')
-    p.locator('#papers-count').fill(str(len(expected24)))
-    p.locator('#papers-generate').click()
-    expect(p.locator('#papers-cancel')).to_be_hidden(timeout=90000)
+    # Exam mode intentionally disables the ordinary practice generator. Select the
+    # known marked paper via the question browser instead of bypassing that rule.
+    expect(p.locator('#papers-generate')).to_be_disabled()
+    if p.locator('#papers-clear').is_enabled():
+        p.locator('#papers-clear').click()
+    p.locator('#papers-browse').click()
+    # Browsing loads asynchronously; do not mistake the loading state for
+    # an absent question and skip the first page.
+    expect(p.locator('[data-add]').first).to_be_visible(timeout=90000)
+    for ident in expected24:
+        while not p.locator(f'[data-add="{ident}"]').count():
+            first = p.locator('[data-add]').first
+            shown = first.get_attribute('data-add')
+            expect(p.locator('#papers-next')).to_be_enabled()
+            p.locator('#papers-next').click()
+            expect(first).not_to_have_attribute('data-add', shown, timeout=90000)
+        p.locator(f'[data-add="{ident}"]').click(timeout=90000)
     expect(p.locator('#papers-selected-count')).to_have_text(str(len(expected24)))
     p.locator('#papers-order').select_option('paper')
     assert p.locator('[data-remove]').evaluate_all('ns=>ns.map(n=>n.dataset.remove)') == expected24

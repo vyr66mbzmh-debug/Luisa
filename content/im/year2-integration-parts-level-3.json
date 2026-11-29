@@ -1,0 +1,37 @@
+[
+  {
+    "id": "im/year-2-pure/integration/integration-by-parts/level-3/q1",
+    "question": "<p>(a) Use integration by parts to find <span data-math=\"\\int\\cos^2x\\,dx\"></span>.<br>(b) Hence find <span data-math=\"\\int\\cos^4x\\,dx\"></span>.</p>",
+    "steps": [
+      "<p>(a) Set <span data-math=\"u=\\cos x,\\ du/dx=-\\sin x,\\ dv/dx=\\cos x,\\ v=\\sin x\"></span>.</p>",
+      "<p>By parts, <span data-math=\"\\int\\cos^2x\\,dx=\\cos x\\sin x+\\int\\sin^2x\\,dx=\\cos x\\sin x+\\int(1-\\cos^2x)dx\"></span>.</p>",
+      "<p>Hence <span data-math=\"2\\int\\cos^2x\\,dx=\\cos x\\sin x+x+C\"></span>, giving <span data-math=\"\\int\\cos^2x\\,dx=\\frac12\\cos x\\sin x+\\frac12x+C\"></span>.</p>",
+      "<p>(b) Set <span data-math=\"u=\\cos^3x,\\ du/dx=-3\\cos^2x\\sin x,\\ dv/dx=\\cos x,\\ v=\\sin x\"></span>.</p>",
+      "<p>Then <span data-math=\"\\int\\cos^4x\\,dx=\\cos^3x\\sin x+3\\int\\cos^2x\\sin^2x\\,dx\"></span>.</p>",
+      "<p>Using <span data-math=\"\\sin^2x=1-\\cos^2x\"></span>, <span data-math=\"\\int\\cos^4x\\,dx=\\cos^3x\\sin x+\\int3\\cos^2x(1-\\cos^2x)dx\\Rightarrow4\\int\\cos^4x\\,dx=\\cos^3x\\sin x+3\\int\\cos^2x\\,dx=\\cos^3x\\sin x+\\frac32\\cos x\\sin x+\\frac32x\"></span>.</p>",
+      "<p>Substitute (a): <span data-math=\"\\int\\cos^4x\\,dx=\\frac14\\cos^3x\\sin x+\\frac38\\cos x\\sin x+\\frac38x+C\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/integration-by-parts/level-3/q2",
+    "question": "<p>(a) Let <span data-math=\"I=\\int e^{ax}\\sin bx\\,dx\"></span>. Use integration by parts twice to show that <span data-math=\"I=\\frac{e^{ax}}{a^2+b^2}(a\\sin bx-b\\cos bx)\"></span>.<br>(b) Hence evaluate <span data-math=\"\\int_0^\\infty e^{-2x}\\sin3x\\,dx\"></span>.</p>",
+    "steps": [
+      "<p>(a) For <span data-math=\"a\\ne0\"></span>, choose <span data-math=\"u=\\sin bx,\\ du/dx=b\\cos bx,\\ dv/dx=e^{ax},\\ v=e^{ax}/a\"></span>. Then <span data-math=\"I=\\frac1a e^{ax}\\sin bx-\\frac ba\\int e^{ax}\\cos bx\\,dx\"></span>.</p>",
+      "<p>For the remaining integral use <span data-math=\"u=\\cos bx,\\ du/dx=-b\\sin bx,\\ v=e^{ax}/a\"></span>: <span data-math=\"\\int e^{ax}\\cos bx\\,dx=\\frac1a e^{ax}\\cos bx+\\frac ba I\"></span>.</p>",
+      "<p>Substitution gives <span data-math=\"I=\\frac1a e^{ax}\\sin bx-\\frac ba[\\frac1a e^{ax}\\cos bx+\\frac ba I]=\\frac1a e^{ax}\\sin bx-\\frac b{a^2}e^{ax}\\cos bx-\\frac{b^2}{a^2}I\"></span>.</p>",
+      "<p>Thus <span data-math=\"(1+\\frac{b^2}{a^2})I=\\frac{a^2+b^2}{a^2}I=\\frac{e^{ax}(a\\sin bx-b\\cos bx)}{a^2}\"></span>, so <span data-math=\"I=\\frac{e^{ax}}{a^2+b^2}(a\\sin bx-b\\cos bx)+C\"></span>. For <span data-math=\"a=0\"></span> and <span data-math=\"b\\ne0\"></span> the same formula follows directly; <span data-math=\"a=b=0\"></span> makes the displayed formula undefined.</p>",
+      "<p>(b) With <span data-math=\"a=-2,b=3\"></span>, <span data-math=\"\\int_0^\\infty e^{-2x}\\sin3x\\,dx=[\\frac{e^{-2x}}{13}(-2\\sin3x-3\\cos3x)]_0^\\infty\"></span>.</p>",
+      "<p>The upper limit is zero because the trigonometric factor is bounded and <span data-math=\"e^{-2x}\\to0\"></span>. Subtracting the lower limit gives <span data-math=\"0-(-3/13)=3/13\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/integration-by-parts/level-3/q3",
+    "question": "<p>By first writing <span data-math=\"e^{\\sqrt{x}}\"></span> as <span data-math=\"x^{1/2}x^{-1/2}e^{x^{1/2}}\"></span>, find <span data-math=\"\\int e^{\\sqrt{x}}\\,dx\"></span>.<br>(Hint: use a suitable substitution first).</p>",
+    "steps": [
+      "<p>Write <span data-math=\"\\int e^{\\sqrt{x}}dx=\\int x^{1/2}x^{-1/2}e^{x^{1/2}}dx\"></span>.</p>",
+      "<p>Let <span data-math=\"z=x^{1/2}\"></span>. Then <span data-math=\"dz/dx=\\frac12x^{-1/2}\"></span> and <span data-math=\"dx=2x^{1/2}dz\"></span>. The integral becomes <span data-math=\"\\int x^{1/2}x^{-1/2}e^z\\cdot2x^{1/2}dz=2\\int ze^z\\,dz\"></span>.</p>",
+      "<p>With <span data-math=\"u=z,\\ v=e^z\"></span>, integration by parts gives <span data-math=\"2\\int ze^z\\,dz=2ze^z-2\\int e^z\\,dz=2ze^z-2e^z+C\"></span>.</p>",
+      "<p>Substitute back: <span data-math=\"2\\sqrt{x}e^{\\sqrt{x}}-2e^{\\sqrt{x}}+C\"></span>.</p>"
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "id": "im/year-2-pure/differential-equations/forming-and-solving/level-2/q1",
+    "question": "<p>Find the solution of the differential equation <span data-math=\"x\\frac{dy}{dx}=\\frac1{\\cos y}\"></span> which passes through the point <span data-math=\"(1,\\frac34\\pi)\"></span>.</p>",
+    "steps": [
+      "<p>Separate and integrate: <span data-math=\"\\int\\cos y\\,dy=\\int\\frac1x\\,dx\"></span>, giving <span data-math=\"\\sin y=\\ln|x|+C\"></span>.</p>",
+      "<p>At <span data-math=\"(1,3\\pi/4)\"></span>, <span data-math=\"\\sin(3\\pi/4)=\\ln1+C\\Rightarrow C=\\sin(3\\pi/4)=1/\\sqrt2\"></span>. Thus <span data-math=\"\\sin y=\\ln|x|+1/\\sqrt2\"></span>.</p>",
+      "<p>Near the given point, <span data-math=\"x&gt;0\"></span> and the appropriate branch is <span data-math=\"y=\\pi-\\arcsin(\\ln x+1/\\sqrt2)\"></span> wherever this branch satisfies the original equation.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differential-equations/forming-and-solving/level-2/q2",
+    "question": "<p>Solve the differential equation <span data-math=\"\\frac{dy}{dx}=-xy\"></span>, given that <span data-math=\"y=1\"></span> when <span data-math=\"x=0\"></span>. Make <span data-math=\"y\"></span> the subject of your solution.</p>",
+    "steps": [
+      "<p>Separate: <span data-math=\"\\int\\frac1y\\,dy=-\\int x\\,dx\"></span>, so <span data-math=\"\\ln|y|=-x^2/2+C\"></span>.</p>",
+      "<p>The condition <span data-math=\"(0,1)\"></span> gives <span data-math=\"\\ln1=0+C\\Rightarrow C=0\"></span> and selects the positive branch. Hence <span data-math=\"y=e^{-x^2/2}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differential-equations/forming-and-solving/level-2/q3",
+    "question": "<p>Find the general solution of the differential equation <span data-math=\"x+y\\frac{dy}{dx}=10\"></span>.</p>",
+    "steps": [
+      "<p>Rearrange and separate: <span data-math=\"y\\frac{dy}{dx}=10-x\"></span>, so <span data-math=\"\\int y\\,dy=\\int(10-x)dx\"></span>.</p>",
+      "<p>Then <span data-math=\"\\frac12y^2=10x-\\frac12x^2+C\"></span>, or <span data-math=\"y^2=20x-x^2+K\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differential-equations/forming-and-solving/level-2/q4",
+    "question": "<p>During a fermentation process, the rate of decomposition of fermenting mass <span data-math=\"m\"></span> kg at time <span data-math=\"t\"></span> hours after the start of the process is given by <span data-math=\"\\frac{dm}{dt}=-\\frac{m}{(1+t)^2}\"></span>. Show that if the initial mass to be fermented is 10 kg, after a very long time there will be about 3.7 kg of the fermenting mass left.</p>",
+    "steps": [
+      "<p>Separate and integrate: <span data-math=\"\\int\\frac1m\\,dm=-\\int(1+t)^{-2}dt\"></span>, giving <span data-math=\"\\ln m=1/(1+t)+C\"></span> for positive mass.</p>",
+      "<p>At <span data-math=\"t=0,m=10\"></span>, <span data-math=\"C=\\ln10-1\"></span>. Therefore <span data-math=\"\\ln m=\\ln10-1+1/(1+t)=\\ln10-t/(1+t)\"></span>.</p>",
+      "<p>Hence <span data-math=\"m=e^{\\ln10-t/(1+t)}=10e^{-t/(1+t)}\"></span>. As <span data-math=\"t\\to\\infty\"></span>, <span data-math=\"m\\to10e^{-1}\\approx3.7\"></span> kg.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differential-equations/forming-and-solving/level-2/q5",
+    "question": "<p>Find the general solution of the differential equation <span data-math=\"\\frac{dy}{dx}=\\frac{2y}{x^2-1}\"></span>, giving <span data-math=\"y\"></span> in terms of <span data-math=\"x\"></span>.</p>",
+    "steps": [
+      "<p>For <span data-math=\"y\\ne0\"></span>, separate: <span data-math=\"\\int\\frac1y\\,dy=\\int\\frac2{(x+1)(x-1)}dx\"></span>.</p>",
+      "<p>With <span data-math=\"2=A(x-1)+B(x+1)\"></span>, putting <span data-math=\"x=1\"></span> gives <span data-math=\"B=1\"></span> and <span data-math=\"x=-1\"></span> gives <span data-math=\"A=-1\"></span>. Partial fractions give <span data-math=\"\\frac2{(x+1)(x-1)}=\\frac1{x-1}-\\frac1{x+1}\"></span>.</p>",
+      "<p>Thus <span data-math=\"\\ln|y|=\\ln|x-1|-\\ln|x+1|+C\"></span>, giving <span data-math=\"y=A\\frac{x-1}{x+1}\"></span> on an interval excluding <span data-math=\"x=\\pm1\"></span>. Any real <span data-math=\"A\"></span> is allowed; <span data-math=\"A=0\"></span> includes the zero solution.</p>"
+    ]
+  }
+]

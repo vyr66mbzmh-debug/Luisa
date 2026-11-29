@@ -1,15 +1,15 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v0.94 -->
-**Release 0.94 · GitHub #178.**
+<!-- LUISA-REPORT-HANDOFF v0.95 -->
+**Release 0.95 · GitHub #178.**
 
-Integral Maths Year 1 Pure exercises and topic assessments are available through one IM source, with complete worked solutions and suggested Edexcel-style mark allocations for assessments.
+Integral Maths Year 2 Pure adds 491 exercise and assessment questions, with worked solutions and linked diagrams.
 
-A single IM source includes a book, topic, subtopic and exercise-level filter. Teacher papers can select marked IM assessment questions; ordinary IM exercises remain available for practice.
+The IM difficulty filter maps exercise levels and classifies topic-assessment questions by their order.
 
-The course home and mathematical animation fit common laptop screens, the footer runs twice as fast, and Shell Graphs diagrams are reduced.
+Teacher Exam paper mode disables the ordinary practice generator; IM assessment workings and marking guidance appear together.
 
-ADA includes the course home and returns signed-in pupils to their saved last-used page and selection.
+Four assessment questions with source errors or ambiguity remain available for practice but are excluded from teacher exam papers.
 
 Cloudflare and ADA carry the release. See issue #178 for production verification.
 <!-- END LUISA-RELEASE-BLOCK -->

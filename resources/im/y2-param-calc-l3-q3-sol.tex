@@ -1,0 +1,5 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=.85cm,y=.7cm,>=stealth]
+\draw[->] (-.5,0)--(6.2,0) node[right] {$x$};\draw[->] (0,-5.5)--(0,5.5) node[above] {$y$};
+\draw[blue!65!black,thick,domain=-2.25:2.25,samples=200,variable=\t] plot ({(\t)^2},{(\t)^3-3*\t});\node[below] at (3,0) {$3$};\node[above left] at (1,2) {$(1,2)$};\node[below left] at (1,-2) {$(1,-2)$};
+\end{tikzpicture}\end{document}

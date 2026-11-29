@@ -1,0 +1,36 @@
+[
+  {
+    "id": "im/year-2-pure/functions/modulus/level-2/q1",
+    "question": "<p>(a) Sketch the graph of <span data-math=\"y=|\\frac12x-1|\"></span>.<br>(b) Solve <span data-math=\"3=|\\frac12x-1|\"></span>.<br>(c) Express the solution to <span data-math=\"|\\frac12x-1|\\le3\"></span> in the form <span data-math=\"|x+a|\\le b\"></span>.</p>",
+    "steps": [
+      "<p>(a) Reflect the negative part of <span data-math=\"y=\\frac12x-1\"></span> above the x-axis; the vertex is (2,0).</p><img src=\"resources/im/y2-modulus-l2-q1.svg\" alt=\"Absolute value of half x minus one\">",
+      "<p>(b) <span data-math=\"x/2-1=3\\Rightarrow x/2=4\\Rightarrow x=8\"></span> or <span data-math=\"-(x/2-1)=3\\Rightarrow x/2=-2\\Rightarrow x=-4\"></span>.</p>",
+      "<p>(c) Multiply the expression inside the modulus by 2: <span data-math=\"|x-2|\\le6\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/modulus/level-2/q2",
+    "question": "<p>(a) Sketch the graph of <span data-math=\"y=|4\\sin x|,\\quad0\\le x\\le2\\pi\"></span>.<br>(b) How many solutions are there to the equation <span data-math=\"0.4=|4\\sin x|\"></span> in <span data-math=\"0\\le x\\le2\\pi\"></span>?</p>",
+    "steps": [
+      "<p>(a) Reflect the negative half of the sine graph in the x-axis.</p><img src=\"resources/im/y2-modulus-l2-q2.svg\" alt=\"Absolute sine curve over zero to two pi\">",
+      "<p>(b) The horizontal line at 0.4 intersects the curve four times, so there are 4 solutions.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/modulus/level-2/q3",
+    "question": "<p>Solve <span data-math=\"|3x-2|&gt;1\"></span>.</p>",
+    "steps": [
+      "<p>The equality holds at <span data-math=\"3x-2=1\\Rightarrow3x=3\\Rightarrow x=1\"></span> or <span data-math=\"-(3x-2)=1\\Rightarrow3x=1\\Rightarrow x=1/3\"></span>.</p><img src=\"resources/im/y2-modulus-l2-q3.svg\" alt=\"Modulus graph and horizontal line y equals one\">",
+      "<p>The modulus is greater than 1 outside the intersections: <span data-math=\"x&lt;1/3\"></span> or <span data-math=\"x&gt;1\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/functions/modulus/level-2/q4",
+    "question": "<p>(a) Sketch a graph of <span data-math=\"y=|6x-2|\"></span>.<br>(b) On the same axes, sketch <span data-math=\"y=|x-5|\"></span>.<br>(c) Hence, or otherwise, solve <span data-math=\"|6x-2|&lt;|x-5|\"></span>.<br>(d) Express your solution in the form <span data-math=\"|ax+b|&lt;c\"></span>.</p>",
+    "steps": [
+      "<p>(a), (b) Draw the two modulus curves on the same axes.</p><img src=\"resources/im/y2-modulus-l2-q4.svg\" alt=\"Two modulus graphs intersect at minus three fifths and one\">",
+      "<p>(c) Both intersections lie on the branch <span data-math=\"y=-(x-5)\"></span>. Solving <span data-math=\"6x-2=5-x\\Rightarrow7x=7\"></span> gives <span data-math=\"x=1\"></span>; solving <span data-math=\"-(6x-2)=5-x\\Rightarrow5x=-3\"></span> gives <span data-math=\"x=-3/5\"></span>. The first graph lies below the second between these: <span data-math=\"-3/5&lt;x&lt;1\"></span>.</p>",
+      "<p>(d) <span data-math=\"-3/5&lt;x&lt;1\\Rightarrow-4/5&lt;x-1/5&lt;4/5\\Rightarrow-4&lt;5x-1&lt;4\\Rightarrow|5x-1|&lt;4\"></span>.</p>"
+    ]
+  }
+]

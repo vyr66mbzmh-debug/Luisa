@@ -220,6 +220,18 @@ src=sqlite3.connect({data + '/accounts.sqlite'!r});dst=sqlite3.connect({back!r})
     if sqlite3.connect(target).execute('pragma integrity_check').fetchone() != ('ok',):
         raise SystemExit('Private account snapshot failed its integrity check.')
     private.remote('rm ' + q(back))
+    # Install the additive preference tables before starting a release which
+    # reads them. Older ADA editions may not have run the app's init-db command.
+    private.remote_python(f"""import sqlite3
+c=sqlite3.connect({data + '/accounts.sqlite'!r},timeout=30)
+c.execute('PRAGMA foreign_keys=ON')
+c.execute('BEGIN IMMEDIATE')
+c.execute('CREATE TABLE IF NOT EXISTS pupil_preferences (school_number TEXT NOT NULL REFERENCES accounts(school_number) ON DELETE CASCADE, module TEXT NOT NULL, state TEXT NOT NULL, PRIMARY KEY(school_number, module))')
+c.execute('CREATE TABLE IF NOT EXISTS staff_preferences (username TEXT NOT NULL REFERENCES staff_accounts(username) ON DELETE CASCADE, module TEXT NOT NULL, state TEXT NOT NULL, PRIMARY KEY(username, module))')
+c.commit()
+assert c.execute('PRAGMA integrity_check').fetchone()==('ok',)
+c.close()
+""")
     start = private.layout('startScript')
     restart = private.layout('supervisorCommand') + ' restart ' + q(private.layout('serviceName'))
     private.remote(f'cmp {q(start)} {q(old + "/start")} && install -m 700 {q(new + "/start")} {q(start + ".luisa-next")} && mv {q(start + ".luisa-next")} {q(start)} && {restart}')

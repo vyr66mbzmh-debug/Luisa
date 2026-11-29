@@ -1,0 +1,59 @@
+[
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-1/q1",
+    "question": "<p>Find the 10th term of the geometric sequence <span data-math=\"20,16,12.8,\\ldots\"></span></p>",
+    "steps": [
+      "<p>First term <span data-math=\"a=20\"></span>, common ratio <span data-math=\"r=16/20=0.8\"></span>.</p>",
+      "<p>10th term <span data-math=\"ar^9=20(0.8)^9=2.68\"></span> (3 s.f.).</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-1/q2",
+    "question": "<p>The first term of a geometric sequence is 1 and the common ratio is 3.<br>(a) Find the 7th term.<br>(b) Find the sum of the first 8 terms.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"ar^6=1(3)^6=729\"></span>.</p>",
+      "<p>(b) <span data-math=\"S_8=\\frac{a(r^8-1)}{r-1}=\\frac{3^8-1}{3-1}=3280\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-1/q3",
+    "question": "<p>A geometric sequence has first term 2 and common ratio 0.75.<br>(a) Find the 4th term.<br>(b) Find the sum of the first 5 terms.<br>(c) Find the sum to infinity of the sequence.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"ar^3=2(0.75)^3=0.84375\"></span>.</p>",
+      "<p>(b) <span data-math=\"S_5=\\frac{a(1-r^5)}{1-r}=\\frac{2(1-0.75^5)}{1-0.75}=6.10\"></span> (3 s.f.).</p>",
+      "<p>(c) <span data-math=\"S_\\infty=\\frac{a}{1-r}=\\frac{2}{1-0.75}=8\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-1/q4",
+    "question": "<p>A geometric sequence has 3rd term 18 and 6th term <span data-math=\"-60.75\"></span>. Find the first term and the common ratio.</p>",
+    "steps": [
+      "<p>The third term gives <span data-math=\"ar^2=18\"></span> and the sixth <span data-math=\"ar^5=-60.75\"></span>.</p>",
+      "<p>Dividing, <span data-math=\"r^3=-60.75/18=-3.375\"></span> so <span data-math=\"r=-1.5\"></span>. Substituting, <span data-math=\"a(-1.5)^2=18\"></span>, hence <span data-math=\"a=8\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-1/q5",
+    "question": "<p>A geometric series has first term 2 and sum to infinity 5.<br>(a) Find the common ratio.<br>(b) Find the sum of the first 10 terms of the series.<br>(c) How many terms are needed for the sum of the series to exceed 4.99?</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"5=\\frac{2}{1-r}\\Rightarrow 1-r=0.4\\Rightarrow r=0.6\"></span>.</p>",
+      "<p>(b) <span data-math=\"S_{10}=\\frac{2(1-0.6^{10})}{1-0.6}=4.97\"></span> (3 s.f.).</p>",
+      "<p>(c) <span data-math=\"\\frac{2(1-0.6^n)}{1-0.6}&gt;4.99\\Rightarrow1-0.6^n&gt;0.998\\Rightarrow0.6^n&lt;0.002\"></span>. Taking logarithms gives <span data-math=\"n\\log0.6&lt;\\log0.002\"></span>. Since <span data-math=\"\\log0.6&lt;0\"></span>, reversing the inequality gives <span data-math=\"n&gt;\\frac{\\log0.002}{\\log0.6}\\approx12.2\"></span>. Thus 13 terms are needed.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-1/q6",
+    "question": "<p>A geometric sequence has first term 12, and common ratio 1.5<br>(a) Find the fifth term.<br>(b) Find the sum of the first 10 terms, to the nearest whole number.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"u_5=12(1.5)^4=60.75\"></span>.</p>",
+      "<p>(b) <span data-math=\"S_{10}=\\frac{12(1.5^{10}-1)}{1.5-1}=1360\"></span> to the nearest whole number.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/sequences/geometric/level-1/q7",
+    "question": "<p>A series is <span data-math=\"28+7+1.75+\\cdots\"></span><br>Find the sum to infinity of the series.</p>",
+    "steps": [
+      "<p>Here <span data-math=\"a=28\"></span> and <span data-math=\"r=1/4\"></span>. Hence <span data-math=\"S_\\infty=\\frac{28}{1-1/4}=\\frac{112}{3}\"></span>.</p>"
+    ]
+  }
+]

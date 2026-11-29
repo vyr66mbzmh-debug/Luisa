@@ -1,0 +1,16 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{calc}
+\begin{document}
+\begin{tikzpicture}[scale=.47]
+\coordinate (L) at (0,0);\coordinate (M) at (5.9051,0);\coordinate (R) at (12.8317,0);
+\draw[blue!70] (L) circle (2) (M) circle (4) (R) circle (3);
+\draw[dashed] (1.9365,-.5)--(1.9365,.5) (9.8737,-.5)--(9.8737,.5);
+\draw (L)--(1.9365,-.5) (L)--(1.9365,.5) (M)--(1.9365,-.5) (M)--(1.9365,.5) (M)--(9.8737,-.5) (M)--(9.8737,.5) (R)--(9.8737,-.5) (R)--(9.8737,.5);
+\node[below] at (1.9365,-.5) {$A$};\node[above] at (1.9365,.5) {$B$};\node[below] at (9.8737,-.5) {$P$};\node[above] at (9.8737,.5) {$Q$};
+\draw[green!60!black] ($(L)+( -14.48:.7)$) arc (-14.48:14.48:.7);
+\draw[green!60!black] ($(M)+(172.82:.9)$) arc (172.82:187.18:.9);
+\draw[green!60!black] ($(M)+(-7.18:.9)$) arc (-7.18:7.18:.9);
+\draw[green!60!black] ($(R)+(170.41:.7)$) arc (170.41:189.59:.7);
+\node[right] at ($(L)+(.8,0)$) {$\alpha$};\node[left,fill=white,inner sep=1pt] at ($(M)+(-.9,0)$) {$\beta$};\node[right,fill=white,inner sep=1pt] at ($(M)+(.9,0)$) {$\beta$};\node[left,fill=white,inner sep=1pt] at ($(R)+(-.7,0)$) {$\gamma$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,6 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=1.3cm,y=1cm,>=stealth]
+\draw[->] (-2.1,0)--(2.1,0) node[right] {$x$};\draw[->] (0,-.5)--(0,2.6) node[above] {$y$};
+\draw[green!50!black,thick,domain=-1.8:1.8,samples=100] plot (\x,{1+cos(2*\x r)});
+\node[below] at (-1.5708,0) {$-\frac\pi2$};\node[below] at (1.5708,0) {$\frac\pi2$};\node[left] at (0,2) {$2$};\node[below left] at (0,0) {$0$};
+\end{tikzpicture}\end{document}

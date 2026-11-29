@@ -1,0 +1,43 @@
+[
+  {
+    "id": "im/year-2-pure/trigonometric-identities/compound-angles/level-2/q1",
+    "question": "<p>Simplify <span data-math=\"\\cos A\\cos(A-B)+\\sin A\\sin(A-B)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\cos A\\cos(A-B)+\\sin A\\sin(A-B)=\\cos[A-(A-B)]=\\cos B\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-identities/compound-angles/level-2/q2",
+    "question": "<p>Solve the following equations in the range <span data-math=\"0^\\circ\\le x\\le360^\\circ\"></span>.<br>(a) <span data-math=\"1-2\\sin x-4\\cos2x=0\"></span><br>(b) <span data-math=\"\\sin2x-\\tan x=0\"></span><br>(c) <span data-math=\"\\tan2x+\\tan x=0\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"1-2\\sin x-4\\cos2x=0\"></span>. Substitute <span data-math=\"\\cos2x=1-2\\sin^2x\"></span> to get <span data-math=\"1-2\\sin x-4(1-2\\sin^2x)=0\"></span>.</p>",
+      "<p><span data-math=\"1-2\\sin x-4+8\\sin^2x=0\"></span>, hence <span data-math=\"8\\sin^2x-2\\sin x-3=0\"></span> and <span data-math=\"(4\\sin x-3)(2\\sin x+1)=0\"></span>.</p>",
+      "<p><span data-math=\"\\sin x=3/4\"></span> gives <span data-math=\"x\\approx48.6^\\circ,131.4^\\circ\"></span>; <span data-math=\"\\sin x=-1/2\"></span> gives <span data-math=\"x=210^\\circ,330^\\circ\"></span>.</p>",
+      "<p>(b) Where <span data-math=\"\\cos x\\ne0\"></span>, <span data-math=\"2\\sin x\\cos x-\\frac{\\sin x}{\\cos x}=0\"></span>. Multiply by <span data-math=\"\\cos x\"></span> to get <span data-math=\"2\\sin x\\cos^2x-\\sin x=0\"></span> and <span data-math=\"\\sin x(2\\cos^2x-1)=0\"></span>.</p>",
+      "<p>Thus <span data-math=\"\\sin x=0\"></span> gives <span data-math=\"0^\\circ,180^\\circ,360^\\circ\"></span>, and <span data-math=\"\\cos x=\\pm1/\\sqrt2\"></span> gives <span data-math=\"45^\\circ,135^\\circ,225^\\circ,315^\\circ\"></span>.</p>",
+      "<p>(c) For defined tangents, <span data-math=\"\\frac{2\\tan x}{1-\\tan^2x}+\\tan x=0\"></span>. Multiplying by the nonzero denominator gives <span data-math=\"2\\tan x+\\tan x(1-\\tan^2x)=0\"></span>.</p>",
+      "<p>Then <span data-math=\"\\tan x(2+1-\\tan^2x)=\\tan x(3-\\tan^2x)=-\\tan x(\\tan x+\\sqrt3)(\\tan x-\\sqrt3)=0\"></span>.</p>",
+      "<p>For <span data-math=\"\\tan x=0\"></span>, <span data-math=\"x=0^\\circ,180^\\circ,360^\\circ\"></span>; for <span data-math=\"\\tan x=-\\sqrt3\"></span>, <span data-math=\"x=120^\\circ,300^\\circ\"></span>; for <span data-math=\"\\tan x=\\sqrt3\"></span>, <span data-math=\"x=60^\\circ,240^\\circ\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-identities/compound-angles/level-2/q3",
+    "question": "<p>Prove that:<br>(a) <span data-math=\"\\cos^4x-\\sin^4x\\equiv\\cos2x\"></span><br>(b) <span data-math=\"(\\cos x-\\sin x)/(\\cos x+\\sin x)\\equiv\\cos2x/(1+\\sin2x)\"></span><br>(c) <span data-math=\"(\\cot^2x-1)/(\\cot^2x+1)\\equiv\\cos2x\"></span><br>(d) <span data-math=\"\\sin x/(1+\\cos x)+(1-\\cos x)/\\sin x\\equiv2\\tan(x/2)\"></span>.</p>",
+    "steps": [
+      "<p>(a) Factor the difference of squares: <span data-math=\"(\\cos^2x+\\sin^2x)(\\cos^2x-\\sin^2x)=1\\cdot\\cos2x\"></span>.</p>",
+      "<p>(b) Multiply numerator and denominator by <span data-math=\"\\cos x+\\sin x\"></span>: <span data-math=\"(\\cos^2x-\\sin^2x)/(\\cos^2x+2\\sin x\\cos x+\\sin^2x)=\\cos2x/(1+\\sin2x)\"></span>.</p>",
+      "<p>(c) Substitute <span data-math=\"(\\cot^2x-1)/(\\cot^2x+1)=(\\cos^2x/\\sin^2x-1)/(\\cos^2x/\\sin^2x+1)\"></span>. Multiply numerator and denominator by <span data-math=\"\\sin^2x\"></span>: <span data-math=\"(\\cos^2x-\\sin^2x)/(\\cos^2x+\\sin^2x)=\\cos2x\"></span>.</p>",
+      "<p>(d) A common denominator gives <span data-math=\"[\\sin^2x+(1-\\cos x)(1+\\cos x)]/[(1+\\cos x)\\sin x]=(\\sin^2x+1-\\cos^2x)/[(1+\\cos x)\\sin x]=2\\sin^2x/[(1+\\cos x)\\sin x]=2\\sin x/(1+\\cos x)\"></span>. Using <span data-math=\"\\sin x=2\\sin(x/2)\\cos(x/2)\"></span> and <span data-math=\"1+\\cos x=2\\cos^2(x/2)\"></span> gives <span data-math=\"[4\\sin(x/2)\\cos(x/2)]/[2\\cos^2(x/2)]=2\\sin(x/2)/\\cos(x/2)=2\\tan(x/2)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-identities/compound-angles/level-2/q4",
+    "question": "<p>Solve <span data-math=\"\\sin3x=\\sin x\"></span> for <span data-math=\"0\\le x\\le\\pi\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\sin3x=\\sin x\"></span> gives <span data-math=\"\\sin(2x+x)=\\sin x\"></span>. Expand to get <span data-math=\"\\sin2x\\cos x+\\cos2x\\sin x=\\sin x\"></span>.</p>",
+      "<p>Substitute the double-angle identities: <span data-math=\"2\\sin x\\cos x\\cos x+(2\\cos^2x-1)\\sin x=\\sin x\"></span>.</p>",
+      "<p>Therefore <span data-math=\"2\\sin x\\cos^2x+2\\sin x\\cos^2x-\\sin x=\\sin x\"></span>, so <span data-math=\"4\\sin x\\cos^2x-2\\sin x=0\"></span> and <span data-math=\"2\\sin x(2\\cos^2x-1)=0\"></span>.</p>",
+      "<p>Thus <span data-math=\"\\sin x=0\"></span> gives <span data-math=\"x=0,\\pi\"></span>, or <span data-math=\"\\cos x=\\pm1/\\sqrt2\"></span> gives <span data-math=\"x=\\pi/4,3\\pi/4\"></span>. The solutions are <span data-math=\"0,\\pi/4,3\\pi/4,\\pi\"></span>.</p>"
+    ]
+  }
+]

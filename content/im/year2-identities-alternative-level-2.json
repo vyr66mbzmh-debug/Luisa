@@ -1,0 +1,36 @@
+[
+  {
+    "id": "im/year-2-pure/trigonometric-identities/alternative-forms/level-2/q1",
+    "question": "<p>(a) Express <span data-math=\"3\\cos\\theta+4\\sin\\theta=R\\cos(\\theta-\\alpha)\"></span> where <span data-math=\"R&gt;0\"></span> and <span data-math=\"0^\\circ\\le\\alpha\\le90^\\circ\"></span>.<br>(b) Hence find the maximum and minimum values of <span data-math=\"3\\cos\\theta+4\\sin\\theta\"></span>.</p>",
+    "steps": [
+      "<p>(a) Expand <span data-math=\"R\\cos(\\theta-\\alpha)=R\\cos\\alpha\\cos\\theta+R\\sin\\alpha\\sin\\theta\"></span>. Comparing coefficients gives <span data-math=\"R\\cos\\alpha=3,\\ R\\sin\\alpha=4\"></span>.</p><img src=\"resources/im/y2-alt-l2-q1.svg\" alt=\"Right triangle used to calculate R and alpha\">",
+      "<p>Thus <span data-math=\"R=\\sqrt{3^2+4^2}=5\"></span> and <span data-math=\"\\tan\\alpha=4/3\"></span>, so <span data-math=\"\\alpha\\approx53.1^\\circ\"></span>. The form is <span data-math=\"5\\cos(\\theta-53.1^\\circ)\"></span>.</p>",
+      "<p>(b) Maximum 5; minimum −5.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-identities/alternative-forms/level-2/q2",
+    "question": "<p>Write each of the following functions in the form <span data-math=\"R\\cos(\\theta\\pm\\alpha)\"></span>, where <span data-math=\"R&gt;0\"></span> and <span data-math=\"0^\\circ\\le\\alpha\\le90^\\circ\"></span>.<br>(a) <span data-math=\"\\cos\\theta+\\sin\\theta\"></span><br>(b) <span data-math=\"2\\cos\\theta-\\sin\\theta\"></span><br>(c) <span data-math=\"\\sqrt3\\sin\\theta+\\cos\\theta\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"R\\cos\\alpha=1,R\\sin\\alpha=1\"></span>, so <span data-math=\"R^2=(1)^2+(1)^2,\\quad\\tan\\alpha=(1)/(1)\"></span> and <span data-math=\"R=\\sqrt2,\\alpha=45^\\circ\"></span>. Thus <span data-math=\"\\sqrt2\\cos(\\theta-45^\\circ)\"></span>.</p><img src=\"resources/im/y2-alt-l2-q2a.svg\" alt=\"Right triangle used to calculate R and alpha\">",
+      "<p>(b) <span data-math=\"R\\cos\\alpha=2,R\\sin\\alpha=1\"></span>, so <span data-math=\"R^2=(2)^2+(1)^2,\\quad\\tan\\alpha=(1)/(2)\"></span> and <span data-math=\"R=\\sqrt5,\\alpha=\\arctan(1/2)\\approx26.6^\\circ\"></span>. Thus <span data-math=\"\\sqrt5\\cos(\\theta+26.6^\\circ)\"></span>.</p><img src=\"resources/im/y2-alt-l2-q2b.svg\" alt=\"Right triangle used to calculate R and alpha\">",
+      "<p>(c) <span data-math=\"R\\cos\\alpha=1,R\\sin\\alpha=\\sqrt3\"></span>, so <span data-math=\"R^2=(1)^2+(\\sqrt3)^2,\\quad\\tan\\alpha=(\\sqrt3)/(1)\"></span> and <span data-math=\"R=2,\\alpha=60^\\circ\"></span>. Thus <span data-math=\"2\\cos(\\theta-60^\\circ)\"></span>.</p><img src=\"resources/im/y2-alt-l2-q2c.svg\" alt=\"Right triangle used to calculate R and alpha\">"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-identities/alternative-forms/level-2/q3",
+    "question": "<p>(a) Express <span data-math=\"5\\sin\\theta-8\\cos\\theta\"></span> in the form <span data-math=\"r\\sin(\\theta-\\alpha)\"></span> given that <span data-math=\"r&gt;0\"></span> and <span data-math=\"0^\\circ\\le\\alpha\\le90^\\circ\"></span>.<br>(b) Hence solve the equation <span data-math=\"5\\sin\\theta-8\\cos\\theta=6\"></span> for <span data-math=\"0^\\circ\\le\\theta\\le360^\\circ\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"r\\cos\\alpha=5,\\ r\\sin\\alpha=8\"></span> imply <span data-math=\"r^2=5^2+8^2=89,\\quad\\tan\\alpha=8/5\"></span>, giving <span data-math=\"r=\\sqrt{89}\"></span> and <span data-math=\"\\alpha=\\arctan(8/5)\\approx58.0^\\circ\"></span>. Thus <span data-math=\"\\sqrt{89}\\sin(\\theta-58.0^\\circ)\"></span>.</p><img src=\"resources/im/y2-alt-l2-q3.svg\" alt=\"Right triangle used to calculate R and alpha\">",
+      "<p>(b) <span data-math=\"\\sqrt{89}\\sin(\\theta-\\alpha)=6,\\quad\\alpha\\approx58.0^\\circ\\Rightarrow\\sin(\\theta-\\alpha)=6/\\sqrt{89}\"></span>. The shifted solutions are approximately 39.5° and 140.5°; adding α gives <span data-math=\"\\theta\\approx97.5^\\circ,198.5^\\circ\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/trigonometric-identities/alternative-forms/level-2/q4",
+    "question": "<p>(a) Express <span data-math=\"7\\sin x+24\\cos x\"></span> in the form <span data-math=\"r\\sin(x+\\alpha)\"></span> given that <span data-math=\"0\\le\\alpha\\le\\pi/2\"></span> and <span data-math=\"r&gt;0\"></span>.<br>(b) Hence find the maximum and minimum values of <span data-math=\"7\\sin x+24\\cos x\"></span> and the values of x where they occur, for <span data-math=\"0&lt;x&lt;2\\pi\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"r\\cos\\alpha=7,\\ r\\sin\\alpha=24\"></span>. Hence <span data-math=\"r^2=7^2+24^2=625,\\quad\\tan\\alpha=24/7\"></span>, so <span data-math=\"r=25\"></span> and <span data-math=\"\\alpha=\\arctan(24/7)\\approx1.287\"></span> radians. The expression is <span data-math=\"25\\sin(x+\\alpha)\"></span>.</p><img src=\"resources/im/y2-alt-l2-q4.svg\" alt=\"Right triangle used to calculate R and alpha\">",
+      "<p>(b) The extrema occur when <span data-math=\"x+1.287=\\pi/2\"></span> and <span data-math=\"x+1.287=3\\pi/2\"></span>. The maximum is 25 at <span data-math=\"x=\\pi/2-\\alpha\\approx0.284\"></span>; the minimum is −25 at <span data-math=\"x=3\\pi/2-\\alpha\\approx3.425\"></span>.</p>"
+    ]
+  }
+]

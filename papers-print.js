@@ -272,8 +272,10 @@
         const official = row.sourceKind === 'past-exam';
         const workedSteps = official ? row.workedSolutionSteps : row.sourceKind === 'im' ? row.workedSolutionSteps || row.steps : row.steps;
         const markingSteps = official ? row.steps : row.markSchemeSteps;
-        const solution = includeAnswers && workedSteps?.length ? answers(workedSteps) : null;
-        const markScheme = includeAnswers && markingSteps?.length ? answers(markingSteps) : null;
+        const combinedIM = row.sourceKind === 'im' && row.kind === 'assessment';
+        const combinedSteps = combinedIM ? row.combinedSolutionSteps || [...(workedSteps || []), ...(markingSteps || []).filter(step => !(workedSteps || []).includes(step))] : workedSteps;
+        const solution = includeAnswers && combinedSteps?.length ? answers(combinedSteps) : null;
+        const markScheme = !combinedIM && includeAnswers && markingSteps?.length ? answers(markingSteps) : null;
         const noteTarget = markScheme || solution;
         if (noteTarget && row.schemeNote) noteTarget.prepend(element(doc, 'p', 'exam-scheme-note', row.schemeNote));
         if (solution && row.sourceKind === 'madas') solution.querySelector('.madas-total').textContent = `Total mark for question ${index + 1} is ${row.marks} marks.`;

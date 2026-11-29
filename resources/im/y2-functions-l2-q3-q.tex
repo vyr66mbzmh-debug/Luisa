@@ -1,0 +1,10 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.65cm,y=.65cm]
+\draw[->] (-.6,0)--(7.8,0) node[right] {$x$}; \draw[->] (0,-3)--(0,6) node[above] {$y$};
+\draw[thick,red!70!black] (0,5) .. controls (1.4,5) and (2.4,2.2) .. (3.14159,0) .. controls (3.7,-1.4) and (4.05,-2) .. (4.5,-2) .. controls (5,-2) and (5.9,-.4) .. (6.28318,0) .. controls (6.6,.35) and (6.9,.55) .. (7,.55);
+\fill[red!70!black] (0,5) circle (2pt) node[above left] {$A$} (3.14159,0) circle (2pt) node[above right] {$B$} (6.28318,0) circle (2pt) node[above right] {$C$} (4.5,-2) circle (2pt) node[below] {$D$};
+\node[left] at (0,5) {$5$}; \node[above] at (3.14159,0) {$\pi$}; \node[above] at (6.28318,0) {$2\pi$}; \node[below] at (4.5,-2) {$(4.5,-2)$};
+\end{tikzpicture}
+\end{document}

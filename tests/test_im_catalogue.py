@@ -1,5 +1,6 @@
 """IM catalogue integrity, including the teacher-paper mark totals."""
 import json
+from collections import defaultdict
 import re
 import unittest
 from pathlib import Path
@@ -8,6 +9,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class IntegralCatalogue(unittest.TestCase):
+    def test_assessment_difficulty_follows_question_order(self):
+        catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())
+        assessments = defaultdict(list)
+        for question in catalogue['questions']:
+            if question['kind'] == 'assessment':
+                assessments[question['dataPath']].append(question)
+        for path, questions in assessments.items():
+            questions.sort(key=lambda question: question['questionNumber'])
+            with self.subTest(assessment=path):
+                self.assertGreaterEqual(len(questions), 3)
+                self.assertEqual([q['difficulty'] for q in questions],
+                                 ['easy', 'easy'] + ['medium'] * (len(questions) - 3) + ['difficult'])
+
     def test_tikz_even_powers_preserve_negative_input(self):
         # PGF math treats -3^2 as -(3^2); a plotted negative input must be parenthesised.
         for path in (ROOT / 'resources' / 'im').glob('*.tex'):
@@ -44,9 +58,20 @@ class IntegralCatalogue(unittest.TestCase):
                             self.assertGreater(float(bounds.group(1)), 35, src)
                             self.assertGreater(float(bounds.group(2)), 25, src)
                             self.assertLess(max(float(bounds.group(1)) / float(bounds.group(2)), float(bounds.group(2)) / float(bounds.group(1))), 10, src)
+                if 'combinedSolutionSteps' in row:
+                    self.assertEqual(descriptor['kind'], 'assessment')
+                    combined = row['combinedSolutionSteps']
+                    self.assertTrue(all(step in ''.join(combined) or descriptor['id'] == 'im/quadratics/assessment/q7' for step in row['workedSolutionSteps']))
+                    self.assertEqual(sorted(re.findall(r'\[[MAB]\d+\]', ''.join(re.findall(r'<summary>(.*?)</summary>', ''.join(combined))))),
+                                     sorted(re.findall(r'\[[MAB]\d+\]', ''.join(row['markSchemeSteps']))))
+                    self.assertTrue(all(step in ''.join(combined) for step in row['markSchemeSteps'] if re.search(r'\[[MAB]\d+\]', step)))
                 if descriptor['kind'] == 'exercise':
                     self.assertEqual(descriptor['markScheme'], 'none')
                     self.assertNotIn('marks', descriptor)
+                elif descriptor['markScheme'] == 'none':
+                    # A source assessment can contain an invalid question; retain it
+                    # for practice without inventing an exam mark scheme.
+                    self.assertNotIn('markSchemeSteps', row)
                 else:
                     self.assertEqual(descriptor['markScheme'], 'editorial')
                     self.assertEqual(row.get('schemeNote'), 'Suggested Edexcel-style allocation')

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "im/year-2-pure/parametric-equations/differentiation-and-integration/level-2/q1",
+    "question": "<p>The parametric equations of a curve are <span data-math=\"x=t(t^2+1),\\ y=t^2-1\"></span>. Find the equation of the tangents at the points at which the curve crosses the <span data-math=\"x\"></span>-axis.</p>",
+    "steps": [
+      "<p>Set <span data-math=\"y=t^2-1=(t+1)(t-1)=0\"></span>, giving <span data-math=\"t=\\pm1\"></span>.</p>",
+      "<p>Differentiate: <span data-math=\"dx/dt=3t^2+1\"></span> and <span data-math=\"dy/dt=2t\"></span>. Thus <span data-math=\"dy/dx=2t/(3t^2+1)\"></span>.</p>",
+      "<p>At <span data-math=\"t=1\"></span> the point is <span data-math=\"(2,0)\"></span> and gradient <span data-math=\"2(1)/(3(1)^2+1)=1/2\"></span>. The tangent is <span data-math=\"2y=x-2\"></span>.</p>",
+      "<p>At <span data-math=\"t=-1\"></span> the point is <span data-math=\"(-2,0)\"></span> and gradient <span data-math=\"2(-1)/(3(-1)^2+1)=-1/2\"></span>. The tangent is <span data-math=\"2y+x+2=0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/parametric-equations/differentiation-and-integration/level-2/q2",
+    "question": "<p>The tangent to the curve with parametric equations <span data-math=\"x=t^2,\\ y=2t\"></span> at the point <span data-math=\"(a^2,2a)\"></span> meets the <span data-math=\"x\"></span>-axis at A and the <span data-math=\"y\"></span>-axis at B. Find the coordinates of A and B in terms of <span data-math=\"a\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"dx/dt=2t,\\ dy/dt=2\"></span>, so the gradient at <span data-math=\"t=a\"></span> is <span data-math=\"1/a\"></span> when <span data-math=\"a\\ne0\"></span>.</p>",
+      "<p>The tangent is <span data-math=\"y-2a=(x-a^2)/a\"></span>, or <span data-math=\"ay=x+a^2\"></span>.</p>",
+      "<p>At <span data-math=\"y=0\"></span>, <span data-math=\"x=-a^2\"></span>; at <span data-math=\"x=0\"></span>, <span data-math=\"y=a\"></span>. Thus <span data-math=\"A=(-a^2,0),\\ B=(0,a)\"></span>.</p>",
+      "<p>When <span data-math=\"a=0\"></span> the tangent is the vertical line <span data-math=\"x=0\"></span>, which coincides with the <span data-math=\"y\"></span>-axis; B is therefore not a unique intersection.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/parametric-equations/differentiation-and-integration/level-2/q3",
+    "question": "<p>The parametric equations of a curve are <span data-math=\"x=4t,\\ y=4/t\"></span>. The normal at <span data-math=\"P(8,2)\"></span> meets the curve again at Q. Find the coordinates of Q.</p>",
+    "steps": [
+      "<p><span data-math=\"dx/dt=4,\\ dy/dt=-4/t^2\"></span>, so <span data-math=\"dy/dx=-1/t^2\"></span>. At P, <span data-math=\"t=2\"></span> and the tangent gradient is <span data-math=\"-1/4\"></span>.</p>",
+      "<p>The normal gradient is 4, so <span data-math=\"y-2=4(x-8)\"></span> or <span data-math=\"y=4x-30\"></span>.</p>",
+      "<p>Substitute: <span data-math=\"4/t=16t-30\"></span>, yielding <span data-math=\"8t^2-15t-2=(8t+1)(t-2)=0\"></span>.</p>",
+      "<p>The second intersection has <span data-math=\"t=-1/8\"></span>, so <span data-math=\"x=4(-1/8)=-1/2,\\quad y=4/(-1/8)=-32\"></span>, and <span data-math=\"Q=(-1/2,-32)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/parametric-equations/differentiation-and-integration/level-2/q4",
+    "question": "<p>The parametric equations of an ellipse are <span data-math=\"x=2\\cos\\theta,\\ y=3\\sin\\theta\"></span>.<br>(a) Find the points of intersections with the axes.<br>(b) Find the coordinates of the points for which the tangent to the curve cuts the <span data-math=\"x\"></span>-axis at <span data-math=\"(4,0)\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=0\"></span> gives <span data-math=\"\\theta=0,\\pi\"></span> and <span data-math=\"(2,0),(-2,0)\"></span>; <span data-math=\"x=0\"></span> gives <span data-math=\"\\theta=\\pi/2,3\\pi/2\"></span> and <span data-math=\"(0,3),(0,-3)\"></span>.</p>",
+      "<p>(b) <span data-math=\"dx/d\\theta=-2\\sin\\theta,\\ dy/d\\theta=3\\cos\\theta\"></span>, so <span data-math=\"dy/dx=-3\\cos\\theta/(2\\sin\\theta)\"></span>.</p>",
+      "<p>The tangent is <span data-math=\"y-3\\sin\\theta=-\\frac{3\\cos\\theta}{2\\sin\\theta}(x-2\\cos\\theta)\"></span>. Substituting <span data-math=\"(4,0)\"></span> gives <span data-math=\"2\\sin^2\\theta=4\\cos\\theta-2\\cos^2\\theta\"></span>.</p>",
+      "<p>Using <span data-math=\"\\sin^2\\theta+\\cos^2\\theta=1\"></span> gives <span data-math=\"\\cos\\theta=1/2\"></span>, so <span data-math=\"\\theta=\\pi/3\"></span> or <span data-math=\"5\\pi/3\"></span>. Then <span data-math=\"\\sin\\theta=\\pm\\sqrt3/2\"></span>; substitution into <span data-math=\"x=2\\cos\\theta,\\ y=3\\sin\\theta\"></span> gives the points <span data-math=\"(1,3\\sqrt3/2)\"></span> and <span data-math=\"(1,-3\\sqrt3/2)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/parametric-equations/differentiation-and-integration/level-2/q5",
+    "question": "<p>A curve has parametric equations <span data-math=\"x=2(\\theta-\\sin\\theta),\\ y=2(1-\\cos\\theta)\"></span> for <span data-math=\"0\\le\\theta\\le\\pi\"></span>.<br>(a) Show that <span data-math=\"\\frac{dy}{dx}=\\frac{\\sin\\theta}{1-\\cos\\theta}\"></span>.<br>(b) The normal at the point P, at which <span data-math=\"\\theta=\\pi/2\"></span>, meets the <span data-math=\"x\"></span>-axis at A. Find the exact coordinates of A.<br>(c) Write down the equation of the line through A which is parallel to the <span data-math=\"y\"></span>-axis. Find the point of intersection of this line with the tangent at P.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"dx/d\\theta=2-2\\cos\\theta,\\ dy/d\\theta=2\\sin\\theta\"></span>, giving <span data-math=\"dy/dx=\\sin\\theta/(1-\\cos\\theta)\"></span> where the denominator is nonzero.</p>",
+      "<p>(b) At <span data-math=\"\\theta=\\pi/2\"></span>, <span data-math=\"P=(\\pi-2,2)\"></span> and the tangent gradient is <span data-math=\"\\sin(\\pi/2)/(1-\\cos(\\pi/2))=1\"></span>. The normal has gradient −1 and equation <span data-math=\"y-2=-(x-(\\pi-2))\"></span>, or <span data-math=\"y=-x+\\pi\"></span>. At <span data-math=\"y=0\"></span>, <span data-math=\"A=(\\pi,0)\"></span>.</p>",
+      "<p>(c) The vertical line is <span data-math=\"x=\\pi\"></span>. The tangent is <span data-math=\"y-2=x-(\\pi-2)\"></span>, or <span data-math=\"y=x+4-\\pi\"></span>. Their intersection is <span data-math=\"(\\pi,4)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/parametric-equations/differentiation-and-integration/level-2/q6",
+    "question": "<p>The diagram shows the curve given by the parametric equations <span data-math=\"x=\\theta-\\sin\\theta,\\ y=1-\\cos\\theta\"></span>.</p><img src=\"resources/im/y2-param-calc-l2-q6.svg\" alt=\"Parametric curve for question 6\"><p>Find the area between the <span data-math=\"x\"></span>-axis and one loop of the curve.</p>",
+    "steps": [
+      "<p>The curve meets the axis when <span data-math=\"1-\\cos\\theta=0\"></span>, at <span data-math=\"\\theta=0,2\\pi,4\\pi,\\ldots\"></span>. One arch is from 0 to <span data-math=\"2\\pi\"></span>.</p>",
+      "<p>Since <span data-math=\"dx/d\\theta=1-\\cos\\theta\"></span>, area <span data-math=\"=\\int_0^{2\\pi}(1-\\cos\\theta)^2d\\theta\"></span>.</p>",
+      "<p>Expand and use <span data-math=\"\\cos^2\\theta=(1+\\cos2\\theta)/2\"></span>: <span data-math=\"\\int_0^{2\\pi}(\\frac32-2\\cos\\theta+\\frac12\\cos2\\theta)d\\theta\"></span>.</p>",
+      "<p>Thus area <span data-math=\"=[\\frac32\\theta-2\\sin\\theta+\\frac14\\sin2\\theta]_0^{2\\pi}=3\\pi\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/parametric-equations/differentiation-and-integration/level-2/q7",
+    "question": "<p>The curve shown below has parametric equations <span data-math=\"x=4t^2,\\ y=2t(1-t^2)\"></span>.</p><img src=\"resources/im/y2-param-calc-l2-q7.svg\" alt=\"Parametric curve for question 7\"><p>(a) Use the parametric equations to find the area within the loop of the curve.<br>(b) By eliminating <span data-math=\"t\"></span>, find the Cartesian equation of the curve.<br>(c) Use the Cartesian equation to find the area within the loop of the curve. Check that this is the same as your answer to part (a).</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=2t(1-t^2)=0\"></span> at <span data-math=\"t=0,1,-1\"></span>. At <span data-math=\"t=0\"></span> we have <span data-math=\"x=0\"></span>, and at <span data-math=\"t=\\pm1\"></span>, <span data-math=\"x=4\"></span>.</p>",
+      "<p>Since <span data-math=\"dx/dt=8t\"></span>, the area is twice the upper half: <span data-math=\"2\\int_0^1 2t(1-t^2)(8t)dt=32\\int_0^1(t^2-t^4)dt\"></span>.</p>",
+      "<p>This gives <span data-math=\"32[\\frac13t^3-\\frac15t^5]_0^1=\\frac{64}{15}\"></span>.</p>",
+      "<p>(b) <span data-math=\"x=4t^2\"></span> implies <span data-math=\"t^2=x/4\\Rightarrow t=\\pm\\sqrt{x}/2\"></span>. Therefore <span data-math=\"y=\\pm\\sqrt{x}(1-x/4)\"></span>, equivalently <span data-math=\"y^2=x(1-x/4)^2\"></span>.</p>",
+      "<p>(c) The area is <span data-math=\"2\\int_0^4(\\sqrt{x}-\\frac14x^{3/2})dx=2[\\frac23x^{3/2}-\\frac1{10}x^{5/2}]_0^4\"></span>.</p>",
+      "<p>This gives <span data-math=\"2[(2/3)\\cdot8-(1/10)\\cdot32]=2(\\frac{16}{3}-\\frac{16}{5})=\\frac{64}{15}\"></span>, agreeing with (a).</p>"
+    ]
+  }
+]

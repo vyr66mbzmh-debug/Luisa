@@ -1,0 +1,87 @@
+[
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-1/q1",
+    "question": "<p>Use the chain rule to differentiate the following functions.<br>(a) <span data-math=\"y=(5x-2)^5\"></span><br>(b) <span data-math=\"y=(2+5x)^{-1}\"></span><br>(c) <span data-math=\"y=(1-3x)^7\"></span><br>(d) <span data-math=\"y=(1-2x)^{-3}\"></span></p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"u=5x-2\"></span>. Then <span data-math=\"du/dx=5\"></span> and <span data-math=\"dy/du=5u^4\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(5u^4\\right)\\left(5\\right)=25u^4=25(5x-2)^4\"></span>.</p>",
+      "<p>(b) Let <span data-math=\"u=2+5x\"></span>. Then <span data-math=\"du/dx=5\"></span> and <span data-math=\"dy/du=-u^{-2}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(-u^{-2}\\right)\\left(5\\right)=-5u^{-2}=-5(2+5x)^{-2}\"></span>.</p>",
+      "<p>(c) Let <span data-math=\"u=1-3x\"></span>. Then <span data-math=\"du/dx=-3\"></span> and <span data-math=\"dy/du=7u^6\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(7u^6\\right)\\left(-3\\right)=-21u^6=-21(1-3x)^6\"></span>.</p>",
+      "<p>(d) Let <span data-math=\"u=1-2x\"></span>. Then <span data-math=\"du/dx=-2\"></span> and <span data-math=\"dy/du=-3u^{-4}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(-3u^{-4}\\right)\\left(-2\\right)=6u^{-4}=6(1-2x)^{-4}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-1/q2",
+    "question": "<p>Using the chain rule, differentiate with respect to x:<br>(a) <span data-math=\"(x^2+1)^4\"></span><br>(b) <span data-math=\"(3x^2+5)^{-3}\"></span><br>(c) <span data-math=\"(5-x^3)^4\"></span><br>(d) <span data-math=\"(7-4x^2)^{-1}\"></span></p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"u=x^2+1\"></span>. Then <span data-math=\"du/dx=2x\"></span> and <span data-math=\"dy/du=4u^3\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(4u^3\\right)\\left(2x\\right)=8xu^3=8x(x^2+1)^3\"></span>.</p>",
+      "<p>(b) Let <span data-math=\"u=3x^2+5\"></span>. Then <span data-math=\"du/dx=6x\"></span> and <span data-math=\"dy/du=-3u^{-4}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(-3u^{-4}\\right)\\left(6x\\right)=-18xu^{-4}=-18x(3x^2+5)^{-4}\"></span>.</p>",
+      "<p>(c) Let <span data-math=\"u=5-x^3\"></span>. Then <span data-math=\"du/dx=-3x^2\"></span> and <span data-math=\"dy/du=4u^3\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(4u^3\\right)\\left(-3x^2\\right)=-12x^2u^3=-12x^2(5-x^3)^3\"></span>.</p>",
+      "<p>(d) Let <span data-math=\"u=7-4x^2\"></span>. Then <span data-math=\"du/dx=-8x\"></span> and <span data-math=\"dy/du=-u^{-2}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(-u^{-2}\\right)\\left(-8x\\right)=8xu^{-2}=8x(7-4x^2)^{-2}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-1/q3",
+    "question": "<p>Differentiate the following functions.<br>(a) <span data-math=\"y=(5x-2)^{1/2}\"></span><br>(b) <span data-math=\"y=(2-5x)^{-1/3}\"></span><br>(c) <span data-math=\"y=(2+3x)^{-2/3}\"></span><br>(d) <span data-math=\"y=(1-2x)^{3/2}\"></span></p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"u=5x-2\"></span>. Then <span data-math=\"du/dx=5\"></span> and <span data-math=\"dy/du=\\frac12u^{-1/2}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(\\frac12u^{-1/2}\\right)\\left(5\\right)=\\frac52u^{-1/2}=\\frac52(5x-2)^{-1/2}\"></span>.</p>",
+      "<p>(b) Let <span data-math=\"u=2-5x\"></span>. Then <span data-math=\"du/dx=-5\"></span> and <span data-math=\"dy/du=-\\frac13u^{-4/3}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(-\\frac13u^{-4/3}\\right)\\left(-5\\right)=\\frac53u^{-4/3}=\\frac53(2-5x)^{-4/3}\"></span>.</p>",
+      "<p>(c) Let <span data-math=\"u=2+3x\"></span>. Then <span data-math=\"du/dx=3\"></span> and <span data-math=\"dy/du=-\\frac23u^{-5/3}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(-\\frac23u^{-5/3}\\right)\\left(3\\right)=-2u^{-5/3}=-2(2+3x)^{-5/3}\"></span>.</p>",
+      "<p>(d) Let <span data-math=\"u=1-2x\"></span>. Then <span data-math=\"du/dx=-2\"></span> and <span data-math=\"dy/du=\\frac32u^{1/2}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(\\frac32u^{1/2}\\right)\\left(-2\\right)=-3u^{1/2}=-3(1-2x)^{1/2}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-1/q4",
+    "question": "<p>Using the chain rule, differentiate with respect to x:<br>(a) <span data-math=\"(3x^2+1)^{4/3}\"></span><br>(b) <span data-math=\"(3-2x^2)^{3/5}\"></span><br>(c) <span data-math=\"(5+2x^3)^{-3/2}\"></span><br>(d) <span data-math=\"(5-2x^2)^{-2/5}\"></span></p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"u=3x^2+1\"></span>. Then <span data-math=\"du/dx=6x\"></span> and <span data-math=\"dy/du=\\frac43u^{1/3}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(\\frac43u^{1/3}\\right)\\left(6x\\right)=8xu^{1/3}=8x(3x^2+1)^{1/3}\"></span>.</p>",
+      "<p>(b) Let <span data-math=\"u=3-2x^2\"></span>. Then <span data-math=\"du/dx=-4x\"></span> and <span data-math=\"dy/du=\\frac35u^{-2/5}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(\\frac35u^{-2/5}\\right)\\left(-4x\\right)=-\\frac{12}5xu^{-2/5}=-\\frac{12}{5}x(3-2x^2)^{-2/5}\"></span>.</p>",
+      "<p>(c) Let <span data-math=\"u=5+2x^3\"></span>. Then <span data-math=\"du/dx=6x^2\"></span> and <span data-math=\"dy/du=-\\frac32u^{-5/2}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(-\\frac32u^{-5/2}\\right)\\left(6x^2\\right)=-9x^2u^{-5/2}=-9x^2(5+2x^3)^{-5/2}\"></span>.</p>",
+      "<p>(d) Let <span data-math=\"u=5-2x^2\"></span>. Then <span data-math=\"du/dx=-4x\"></span> and <span data-math=\"dy/du=-\\frac25u^{-7/5}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(-\\frac25u^{-7/5}\\right)\\left(-4x\\right)=\\frac85xu^{-7/5}=\\frac85x(5-2x^2)^{-7/5}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-1/q5",
+    "question": "<p>Differentiate with respect to x:<br>(a) <span data-math=\"\\sqrt{6x-5}\"></span><br>(b) <span data-math=\"\\sqrt[3]{x^2-2}\"></span></p>",
+    "steps": [
+      "<p>(a) Write <span data-math=\"y=(6x-5)^{1/2}\"></span>. Let <span data-math=\"u=6x-5\"></span>. Then <span data-math=\"du/dx=6\"></span> and <span data-math=\"dy/du=\\frac12u^{-1/2}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(\\frac12u^{-1/2}\\right)\\left(6\\right)=3u^{-1/2}=3/\\sqrt{6x-5}\"></span>.</p>",
+      "<p>(b) Write <span data-math=\"y=(x^2-2)^{1/3}\"></span>. Let <span data-math=\"u=x^2-2\"></span>. Then <span data-math=\"du/dx=2x\"></span> and <span data-math=\"dy/du=\\frac13u^{-2/3}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(\\frac13u^{-2/3}\\right)\\left(2x\\right)=\\frac{2x}{3}u^{-2/3}=\\frac{2x}{3(x^2-2)^{2/3}}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-1/q6",
+    "question": "<p>Differentiate with respect to x:<br>(a) <span data-math=\"\\frac1{3x-2}\"></span><br>(b) <span data-math=\"\\frac5{x^2-4x-3}\"></span></p>",
+    "steps": [
+      "<p>(a) Write <span data-math=\"y=(3x-2)^{-1}\"></span>. Let <span data-math=\"u=3x-2\"></span>. Then <span data-math=\"du/dx=3\"></span> and <span data-math=\"dy/du=-u^{-2}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(-u^{-2}\\right)\\left(3\\right)=-3u^{-2}=-3/(3x-2)^2\"></span>.</p>",
+      "<p>(b) Write <span data-math=\"y=5(x^2-4x-3)^{-1}\"></span>. Let <span data-math=\"u=x^2-4x-3\"></span>. Then <span data-math=\"du/dx=2x-4\"></span> and <span data-math=\"dy/du=-5u^{-2}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(-5u^{-2}\\right)\\left(2x-4\\right)=-5(2x-4)u^{-2}=-10(x-2)/(x^2-4x-3)^2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-1/q7",
+    "question": "<p>Differentiate with respect to x:<br>(a) <span data-math=\"\\frac1{\\sqrt{x^3+3x}}\"></span><br>(b) <span data-math=\"\\frac3{\\sqrt[3]{x^2+1}}\"></span></p>",
+    "steps": [
+      "<p>(a) Write <span data-math=\"y=(x^3+3x)^{-1/2}\"></span>. Let <span data-math=\"u=x^3+3x\"></span>. Then <span data-math=\"du/dx=3x^2+3\"></span> and <span data-math=\"dy/du=-\\frac12u^{-3/2}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(-\\frac12u^{-3/2}\\right)\\left(3x^2+3\\right)=-\\frac12(3x^2+3)u^{-3/2}=-3(x^2+1)/[2(x^3+3x)^{3/2}]\"></span>.</p>",
+      "<p>(b) Write <span data-math=\"y=3(x^2+1)^{-1/3}\"></span>. Let <span data-math=\"u=x^2+1\"></span>. Then <span data-math=\"du/dx=2x\"></span> and <span data-math=\"dy/du=-u^{-4/3}\"></span>. By the chain rule <span data-math=\"dy/dx=(dy/du)(du/dx)=\\left(-u^{-4/3}\\right)\\left(2x\\right)=-2xu^{-4/3}=-2x/(x^2+1)^{4/3}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-1/q8",
+    "question": "<p>Find the gradient of the curve <span data-math=\"y=\\frac1{2x-1}\"></span> at the point (1, 1).</p>",
+    "steps": [
+      "<p><span data-math=\"y=(2x-1)^{-1}\\Rightarrow dy/dx=-2(2x-1)^{-2}=-2/(2x-1)^2\"></span>. At <span data-math=\"x=1\"></span>, the gradient is <span data-math=\"-2/(2\\times1-1)^2=-2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-1/q9",
+    "question": "<p>Find the gradient of the curve <span data-math=\"y=\\sqrt{3x^2-3x-2}\"></span> at the point (2, 2).</p>",
+    "steps": [
+      "<p><span data-math=\"dy/dx=\\frac12(3x^2-3x-2)^{-1/2}(6x-3)=(6x-3)/(2\\sqrt{3x^2-3x-2})\"></span>. At <span data-math=\"x=2\"></span>, the gradient is <span data-math=\"\\frac12(3\\cdot2^2-3\\cdot2-2)^{-1/2}(6\\cdot2-3)=9/4=2.25\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differentiation/chain-rule/level-1/q10",
+    "question": "<p>Find the gradient of the curve <span data-math=\"y=\\frac1{\\sqrt{2x-1}}\"></span> at the point (1, 1).</p>",
+    "steps": [
+      "<p><span data-math=\"y=(2x-1)^{-1/2}\\Rightarrow dy/dx=-\\frac12(2x-1)^{-3/2}(2)=-(2x-1)^{-3/2}\"></span>. At <span data-math=\"x=1\"></span>, the gradient is <span data-math=\"-(2\\cdot1-1)^{-3/2}=-1\"></span>.</p>"
+    ]
+  }
+]

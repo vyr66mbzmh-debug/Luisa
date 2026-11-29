@@ -1,0 +1,48 @@
+[
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-1/q1",
+    "question": "<p>Differentiate with respect to <span data-math=\"x\"></span>:<br>(a) <span data-math=\"x^3\"></span><br>(b) <span data-math=\"y^3\"></span><br>(c) <span data-math=\"x^3+y^3\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{d}{dx}\\left(x^3\\right)=3x^2\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac{d}{dx}\\left(y^3\\right)=3y^2\\frac{dy}{dx}\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\frac{d}{dx}\\left(x^3+y^3\\right)=3x^2+3y^2\\frac{dy}{dx}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-1/q2",
+    "question": "<p>Differentiate with respect to <span data-math=\"x\"></span>:<br>(a) <span data-math=\"2x\"></span><br>(b) <span data-math=\"y^2\"></span><br>(c) <span data-math=\"2xy^2\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{d}{dx}\\left(2x\\right)=2\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac{d}{dx}\\left(y^2\\right)=2y\\frac{dy}{dx}\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\frac{d}{dx}\\left(2xy^2\\right)=2\\cdot y^2+2x\\cdot2y\\frac{dy}{dx}=2y^2+4xy\\frac{dy}{dx}\"></span>. Use the product rule.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-1/q3",
+    "question": "<p>Differentiate with respect to <span data-math=\"x\"></span>:<br>(a) <span data-math=\"\\sin y\"></span><br>(b) <span data-math=\"\\cos y\"></span><br>(c) <span data-math=\"\\tan y\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{d}{dx}\\left(\\sin y\\right)=\\cos y\\frac{dy}{dx}\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac{d}{dx}\\left(\\cos y\\right)=-\\sin y\\frac{dy}{dx}\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\frac{d}{dx}\\left(\\tan y\\right)=\\sec^2 y\\frac{dy}{dx}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-1/q4",
+    "question": "<p>Differentiate with respect to <span data-math=\"x\"></span>:<br>(a) <span data-math=\"e^y\"></span><br>(b) <span data-math=\"\\ln y\"></span><br>(c) <span data-math=\"e^{x+y}+x\\ln y\"></span><br>Hint: <span data-math=\"e^{x+y}=e^xe^y\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{d}{dx}(e^y)=e^y\\frac{dy}{dx}\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac{d}{dx}(\\ln y)=\\frac1y\\frac{dy}{dx}\"></span>.</p>",
+      "<p>(c) Write <span data-math=\"e^{x+y}+x\\ln y=e^xe^y+x\\ln y\"></span>.</p>",
+      "<p>Apply the product rule to both terms: <span data-math=\"e^xe^y+e^xe^y\\frac{dy}{dx}+\\ln y+\\frac{x}{y}\\frac{dy}{dx}=e^{x+y}+e^{x+y}\\frac{dy}{dx}+\\ln y+\\frac{x}{y}\\frac{dy}{dx}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/further-differentiation/implicit-differentiation/level-1/q5",
+    "question": "<p>Given that <span data-math=\"y^4+2xy=x^2\"></span>, find <span data-math=\"\\frac{dy}{dx}\"></span> in terms of <span data-math=\"x\"></span> and <span data-math=\"y\"></span>.</p>",
+    "steps": [
+      "<p>Differentiating implicitly: <span data-math=\"4y^3\\frac{dy}{dx}+2x\\frac{dy}{dx}+2y=2x\"></span>.</p>",
+      "<p>Collect the terms containing the derivative: <span data-math=\"(4y^3+2x)\\frac{dy}{dx}=2x-2y\"></span>.</p>",
+      "<p>Hence <span data-math=\"\\frac{dy}{dx}=\\frac{x-y}{2y^3+x}\"></span>.</p>"
+    ]
+  }
+]

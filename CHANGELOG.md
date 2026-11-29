@@ -1,3 +1,10 @@
+## Luisa v0.95
+
+- Integral Maths Year 2 Pure adds 491 exercise and assessment questions, with worked solutions and linked diagrams.
+- The IM difficulty filter maps exercise levels and classifies topic-assessment questions by their order.
+- Teacher Exam paper mode disables the ordinary practice generator; IM assessment workings and marking guidance appear together.
+- Four assessment questions with source errors or ambiguity remain available for practice but are excluded from teacher exam papers.
+
 ## Luisa v0.94
 
 - Integral Maths Year 1 Pure exercises and topic assessments are available through one IM source, with complete worked solutions and suggested Edexcel-style mark allocations for assessments.

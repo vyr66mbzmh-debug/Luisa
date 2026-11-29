@@ -1,0 +1,7 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=1.5cm,y=.55cm,>=stealth]
+\fill[gray!20] (1,0)--(2.71828,0)--(2.71828,7.389) plot[domain=2.71828:1,samples=100] (\x,{(\x)^2*ln(\x)})--cycle;
+\draw[->,gray] (-.5,0)--(3.3,0) node[right] {$x$};\draw[->,gray] (0,-1)--(0,9) node[above] {$y$};
+\draw[thick,domain=.04:2.95,samples=150] plot (\x,{(\x)^2*ln(\x)});\draw (2.71828,0)--(2.71828,9) node[right] {$x=e$};
+\node at (2.4,2) {$R$};\node at (1.1,-.65) {$y=x^2\ln x$};
+\end{tikzpicture}\end{document}

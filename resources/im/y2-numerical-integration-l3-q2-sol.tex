@@ -1,0 +1,5 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=8cm,y=4cm,>=stealth]
+\foreach \i in {0,1,2,3}{\pgfmathsetmacro{\a}{\i/8}\pgfmathsetmacro{\b}{(\i+1)/8}\pgfmathsetmacro{\ya}{(\a)^.25}\pgfmathsetmacro{\yb}{(\b)^.25}\filldraw[fill=blue!10,draw=blue!60] (\a,0)--(\a,\ya)--(\b,\yb)--(\b,0)--cycle;}
+\draw[->] (-.03,0)--(.57,0) node[right] {$x$};\draw[->] (0,-.04)--(0,1) node[above] {$y$};\draw[red!70,thick,domain=0:.5,samples=120] plot (\x,{(\x)^.25});
+\end{tikzpicture}\end{document}

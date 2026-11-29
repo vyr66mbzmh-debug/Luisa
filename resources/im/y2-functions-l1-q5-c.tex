@@ -1,0 +1,9 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.7cm,y=.7cm]
+\draw[->] (-1,0)--(7,0) node[right] {$x$}; \draw[->] (0,-1)--(0,5) node[above] {$y$};
+\draw[very thick,green!50!black,domain=.7:6.8,samples=140] plot (\x,{2*(\x-1)*exp(1-(\x-1))+2});
+\fill (2,4) circle (2pt) node[above right] {$(2,4)$};
+\end{tikzpicture}
+\end{document}

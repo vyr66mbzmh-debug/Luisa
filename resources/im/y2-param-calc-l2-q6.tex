@@ -1,0 +1,5 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=.42cm,y=1.2cm,>=stealth]
+\draw[->] (-.6,0)--(20.5,0) node[right] {$x$};\draw[->] (0,-.4)--(0,2.8) node[above] {$y$};
+\draw[blue!65!black,thick,domain=0:19.4,samples=300,variable=\t] plot ({\t-sin(\t r)},{1-cos(\t r)});
+\end{tikzpicture}\end{document}
