@@ -1,0 +1,199 @@
+[
+  {
+    "id": "im/logarithms/assessment/q1",
+    "question": "<p>Write <span data-math=\"\\log x-3\\log2y+4\\log z\"></span> as a single logarithm.</p><p><span class=\"marks\">(2)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\log x-3\\log2y+4\\log z=\\log x+\\log z^4-\\log(2y)^3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\log\\left(\\frac{xz^4}{8y^3}\\right)\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\log x-3\\log2y+4\\log z=\\log x+\\log z^4-\\log(2y)^3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\log\\left(\\frac{xz^4}{8y^3}\\right)\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\log x-3\\log2y+4\\log z=\\log x+\\log z^4-\\log(2y)^3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\log\\left(\\frac{xz^4}{8y^3}\\right)\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/logarithms/assessment/q2",
+    "question": "<p>Express <span data-math=\"\\log\\frac{\\sqrt p}{qr^2}\"></span> in terms of <span data-math=\"\\log p,\\ \\log q\"></span> and <span data-math=\"\\log r\"></span>.</p><p><span class=\"marks\">(2)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\log\\frac{\\sqrt p}{qr^2}=\\log p^{1/2}-\\log q-\\log r^2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac12\\log p-\\log q-2\\log r\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\log\\frac{\\sqrt p}{qr^2}=\\log p^{1/2}-\\log q-\\log r^2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac12\\log p-\\log q-2\\log r\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\log\\frac{\\sqrt p}{qr^2}=\\log p^{1/2}-\\log q-\\log r^2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac12\\log p-\\log q-2\\log r\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/logarithms/assessment/q3",
+    "question": "<p>Solve the following equations;</p><p>(a) <span data-math=\"3^{2x}=5\"></span> [2]</p><p>(b) <span data-math=\"2e^x=3e^{-x}+5\"></span> [3]</p><p>(c) <span data-math=\"\\ln(2x+1)=\\ln x+2\"></span> [3]</p><p>giving your answers in exact form.</p><p><span class=\"marks\">(8)</span></p>",
+    "steps": [
+      "<p><span data-math=\"3^{2x}=5\\Rightarrow2x=\\log_3 5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=\\frac12\\log_3 5\\approx0.732\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"2e^x=3e^{-x}+5;\\quad u=e^x\\Rightarrow 2u^2-5u-3=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(2u+1)(u-3)=0\\Rightarrow u=-\\frac12\\text{ or }3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"e^x&gt;0\\Rightarrow e^x=3\\Rightarrow x=\\ln3\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\ln(2x+1)-\\ln x=2\\Rightarrow\\ln\\frac{2x+1}{x}=2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac{2x+1}{x}=e^2\\Rightarrow1=x(e^2-2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=\\frac1{e^2-2}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"3^{2x}=5\\Rightarrow2x=\\log_3 5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=\\frac12\\log_3 5\\approx0.732\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"2e^x=3e^{-x}+5;\\quad u=e^x\\Rightarrow 2u^2-5u-3=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(2u+1)(u-3)=0\\Rightarrow u=-\\frac12\\text{ or }3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"e^x&gt;0\\Rightarrow e^x=3\\Rightarrow x=\\ln3\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\ln(2x+1)-\\ln x=2\\Rightarrow\\ln\\frac{2x+1}{x}=2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac{2x+1}{x}=e^2\\Rightarrow1=x(e^2-2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=\\frac1{e^2-2}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"3^{2x}=5\\Rightarrow2x=\\log_3 5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=\\frac12\\log_3 5\\approx0.732\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"2e^x=3e^{-x}+5;\\quad u=e^x\\Rightarrow 2u^2-5u-3=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(2u+1)(u-3)=0\\Rightarrow u=-\\frac12\\text{ or }3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"e^x&gt;0\\Rightarrow e^x=3\\Rightarrow x=\\ln3\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\ln(2x+1)-\\ln x=2\\Rightarrow\\ln\\frac{2x+1}{x}=2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\frac{2x+1}{x}=e^2\\Rightarrow1=x(e^2-2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x=\\frac1{e^2-2}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/logarithms/assessment/q4",
+    "question": "<p>The temperature <span data-math=\"T\"></span>°C of the water in a kettle <span data-math=\"t\"></span> minutes after boiling is modelled by the equation <span data-math=\"T=20+80e^{-0.5t}\"></span>.</p><p>(a) What is the initial temperature of the water? [1]</p><p>(b) Find the temperature of the water after 5 minutes. [2]</p><p>(c) Find the time at which the temperature of the water is 30°C. [3]</p><p>(d) Find the initial rate of cooling, and the rate of cooling after 2 minutes. [3]</p><p>(e) What will the long-term temperature of the water be? [1]</p><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<p><span data-math=\"t=0\\Rightarrow T=100^\\circ\\mathrm C\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"t=5\\Rightarrow T=20+80e^{-2.5}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"T\\approx26.6^\\circ\\mathrm C\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"30=20+80e^{-0.5t}\\Rightarrow e^{-0.5t}=\\frac18\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-0.5t=\\ln\\frac18\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"t\\approx4.16\\text{ minutes}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm dT}{\\mathrm dt}=-40e^{-0.5t}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"t=0:\\quad\\frac{\\mathrm dT}{\\mathrm dt}=-40\\Rightarrow\\text{cooling rate }40^\\circ/\\mathrm{min}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"t=2:\\quad\\frac{\\mathrm dT}{\\mathrm dt}=-40e^{-1}\\approx-14.7\\Rightarrow\\text{rate }14.7^\\circ/\\mathrm{min}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\lim_{t\\to\\infty}T=20^\\circ\\mathrm C\"></span> <strong>[B1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"t=0\\Rightarrow T=100^\\circ\\mathrm C\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"t=5\\Rightarrow T=20+80e^{-2.5}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"T\\approx26.6^\\circ\\mathrm C\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"30=20+80e^{-0.5t}\\Rightarrow e^{-0.5t}=\\frac18\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-0.5t=\\ln\\frac18\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"t\\approx4.16\\text{ minutes}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm dT}{\\mathrm dt}=-40e^{-0.5t}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"t=0:\\quad\\frac{\\mathrm dT}{\\mathrm dt}=-40\\Rightarrow\\text{cooling rate }40^\\circ/\\mathrm{min}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"t=2:\\quad\\frac{\\mathrm dT}{\\mathrm dt}=-40e^{-1}\\approx-14.7\\Rightarrow\\text{rate }14.7^\\circ/\\mathrm{min}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\lim_{t\\to\\infty}T=20^\\circ\\mathrm C\"></span> <strong>[B1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"t=0\\Rightarrow T=100^\\circ\\mathrm C\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"t=5\\Rightarrow T=20+80e^{-2.5}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"T\\approx26.6^\\circ\\mathrm C\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"30=20+80e^{-0.5t}\\Rightarrow e^{-0.5t}=\\frac18\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-0.5t=\\ln\\frac18\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"t\\approx4.16\\text{ minutes}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\frac{\\mathrm dT}{\\mathrm dt}=-40e^{-0.5t}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"t=0:\\quad\\frac{\\mathrm dT}{\\mathrm dt}=-40\\Rightarrow\\text{cooling rate }40^\\circ/\\mathrm{min}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"t=2:\\quad\\frac{\\mathrm dT}{\\mathrm dt}=-40e^{-1}\\approx-14.7\\Rightarrow\\text{rate }14.7^\\circ/\\mathrm{min}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\lim_{t\\to\\infty}T=20^\\circ\\mathrm C\"></span> <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/logarithms/assessment/q5",
+    "question": "<p>In an experiment, the number of bacteria, <span data-math=\"N\"></span>, in a culture was estimated at time <span data-math=\"t\"></span> days after the experiment started. The results were as follows:</p><table><tr><td>t</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>N</td><td>120</td><td>170</td><td>250</td><td>400</td><td>620</td><td>910</td></tr></table><p>It is believed that the relationship between <span data-math=\"N\"></span> and <span data-math=\"t\"></span> can be expressed in the form <span data-math=\"N=ab^t\"></span> where <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are constants.</p><p>(a) Use logarithms to draw a linear graph. [3]</p><p>(b) Use your graph to estimate the values of <span data-math=\"a\"></span> and <span data-math=\"b\"></span>. [3]</p><p>(c) Estimate the number of bacteria present after 20 days. State, with a reason, whether your estimate is likely to be a good one. [2]</p><p><span class=\"marks\">(8)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\log N=\\log a+t\\log b\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\log N\\approx2.08,2.23,2.40,2.60,2.79,2.96\"></span> <strong>[A1]</strong></p>",
+      "<p>Plot <span data-math=\"\\log N\"></span> against <span data-math=\"t\"></span> and draw a line of best fit. <strong>[A1]</strong></p><img src=\"resources/im/logta-fit.svg\" alt=\"Linear fit of log N against time\">",
+      "<p><span data-math=\"\\log b=\\frac{0.72}{4}=0.18\\Rightarrow b=10^{0.18}\\approx1.5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\log a\\approx1.88\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=10^{1.88}\\approx76\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"N\\approx76(1.5)^{20}\\approx250000\"></span> <strong>[M1]</strong></p>",
+      "<p>This extrapolation depends on the conditions remaining similar; resource limits could slow growth. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\log N=\\log a+t\\log b\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\log N\\approx2.08,2.23,2.40,2.60,2.79,2.96\"></span> <strong>[A1]</strong></p>",
+      "<p>Plot <span data-math=\"\\log N\"></span> against <span data-math=\"t\"></span> and draw a line of best fit. <strong>[A1]</strong></p><img src=\"resources/im/logta-fit.svg\" alt=\"Linear fit of log N against time\">",
+      "<p><span data-math=\"\\log b=\\frac{0.72}{4}=0.18\\Rightarrow b=10^{0.18}\\approx1.5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\log a\\approx1.88\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=10^{1.88}\\approx76\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"N\\approx76(1.5)^{20}\\approx250000\"></span> <strong>[M1]</strong></p>",
+      "<p>This extrapolation depends on the conditions remaining similar; resource limits could slow growth. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\log N=\\log a+t\\log b\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\log N\\approx2.08,2.23,2.40,2.60,2.79,2.96\"></span> <strong>[A1]</strong></p>",
+      "<p>Plot <span data-math=\"\\log N\"></span> against <span data-math=\"t\"></span> and draw a line of best fit. <strong>[A1]</strong></p><img src=\"resources/im/logta-fit.svg\" alt=\"Linear fit of log N against time\">",
+      "<p><span data-math=\"\\log b=\\frac{0.72}{4}=0.18\\Rightarrow b=10^{0.18}\\approx1.5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\log a\\approx1.88\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=10^{1.88}\\approx76\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"N\\approx76(1.5)^{20}\\approx250000\"></span> <strong>[M1]</strong></p>",
+      "<p>This extrapolation depends on the conditions remaining similar; resource limits could slow growth. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/logarithms/assessment/q6",
+    "question": "<p>The equation <span data-math=\"\\log_3(2x+p)=2\\log_3(2x)-1\"></span> has one real root. What is the value of <span data-math=\"p\"></span>?</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"1=2\\log_3(2x)-\\log_3(2x+p)=\\log_3\\frac{4x^2}{2x+p}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3=\\frac{4x^2}{2x+p}\\Rightarrow4x^2-6x-3p=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\Delta=(-6)^2-4(4)(-3p)=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"36+48p=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"p=-\\frac34\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"1=2\\log_3(2x)-\\log_3(2x+p)=\\log_3\\frac{4x^2}{2x+p}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3=\\frac{4x^2}{2x+p}\\Rightarrow4x^2-6x-3p=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\Delta=(-6)^2-4(4)(-3p)=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"36+48p=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"p=-\\frac34\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"1=2\\log_3(2x)-\\log_3(2x+p)=\\log_3\\frac{4x^2}{2x+p}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3=\\frac{4x^2}{2x+p}\\Rightarrow4x^2-6x-3p=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\Delta=(-6)^2-4(4)(-3p)=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"36+48p=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"p=-\\frac34\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/logarithms/assessment/q7",
+    "question": "<p>It is believed that two quantities, <span data-math=\"x\"></span> and <span data-math=\"y\"></span>, are connected by a relationship of the form <span data-math=\"y=kx^n\"></span>, where <span data-math=\"k\"></span> and <span data-math=\"n\"></span> are constants. In an experiment, the following data were produced.</p><table><tr><td>x</td><td>5</td><td>10</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td></tr><tr><td>y</td><td>9</td><td>24</td><td>48</td><td>69</td><td>102</td><td>131</td><td>166</td></tr></table><p>To test the relationship Allegra has plotted the points on the graph below and drawn on a line of best fit:</p><img src=\"resources/im/logta-graph.svg\" alt=\"Plot of log y against log x with fitted straight line\"><p>(a) Use Allegra’s graph to estimate the values of <span data-math=\"k\"></span> and <span data-math=\"n\"></span>. [3]</p><p>(b) Use Allegra’s model to estimate the value of <span data-math=\"y\"></span> when <span data-math=\"x=60\"></span>. Comment upon the reliability of this estimate. [2]</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\log y=\\log k+n\\log x\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"n\\approx\\frac{2.1}{1.4}=1.5\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\log k\\approx-0.12\\Rightarrow k=10^{-0.12}\\approx0.8\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y\\approx0.8(60)^{3/2}\\approx371.8\"></span> <strong>[M1]</strong></p>",
+      "<p>The value <span data-math=\"x=60\"></span> lies outside the observed range, so the extrapolation is not very reliable. <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\log y=\\log k+n\\log x\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"n\\approx\\frac{2.1}{1.4}=1.5\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\log k\\approx-0.12\\Rightarrow k=10^{-0.12}\\approx0.8\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y\\approx0.8(60)^{3/2}\\approx371.8\"></span> <strong>[M1]</strong></p>",
+      "<p>The value <span data-math=\"x=60\"></span> lies outside the observed range, so the extrapolation is not very reliable. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\log y=\\log k+n\\log x\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"n\\approx\\frac{2.1}{1.4}=1.5\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\log k\\approx-0.12\\Rightarrow k=10^{-0.12}\\approx0.8\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"y\\approx0.8(60)^{3/2}\\approx371.8\"></span> <strong>[M1]</strong></p>",
+      "<p>The value <span data-math=\"x=60\"></span> lies outside the observed range, so the extrapolation is not very reliable. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "im/surds/level-3/q1",
+    "question": "<p>When a simple pendulum swings gently, the period in seconds of the swing is given by the formula</p><p><span data-math=\"T=2\\pi\\sqrt{\\frac Lg}\"></span></p><p>where <span data-math=\"L\"></span> is the length of the pendulum in metres, and <span data-math=\"g\"></span> is a constant which is the acceleration due to gravity.</p><p>(Throughout this question, it is sufficiently accurate to use the approximation <span data-math=\"g=10\\,\\mathrm{m\\,s^{-2}}\"></span>.)</p><figure><img src=\"resources/im/surds-pendulum.svg\" alt=\"A pendulum has bob Q vertically below P, with A on PQ three metres below P. Point B is on horizontal AC, with AB equal to x metres. A string travels from Q over P and B to A.\"></figure><p>The diagram shows an experiment in which PQ is a simple pendulum, with a pendulum bob at Q, and the pendulum swinging <span data-math=\"L\"></span> metres below the point P. The end of a string of length 20 metres is fixed to the bob Q and passes over a peg at the fixed point P, around another peg at point B, with the other end fixed at A. Point A is 3 metres below point P, so that ABP is a right-angled triangle.</p><p>The length <span data-math=\"L\"></span> can be changed by sliding the point B along the horizontal line AC. The length of AB is <span data-math=\"x\"></span> metres as in the diagram.</p><ol type=\"a\"><li>Write down a formula for <span data-math=\"L\"></span>, the length of the pendulum PQ, in terms of <span data-math=\"x\"></span>.</li><li>Find the period of the pendulum when AB = 4 metres. Give your answer in surd form.</li><li>Write down a general formula for the period in terms of <span data-math=\"x\"></span>.</li><li>Find the period of the pendulum when AB = 8 metres. Give your answer in surd form.</li><li>If the period of the pendulum is <span data-math=\"T_1\"></span> when the length is <span data-math=\"L_1\"></span> and the period is <span data-math=\"T_2\"></span> when the length is <span data-math=\"L_2\"></span> then find a formula in terms of the lengths for the ratio of the time periods.</li><li>Check that your answers to parts (b) and (d) above are consistent with your formula found in part (e).</li></ol>",
+    "steps": [
+      "<p>Since ABP is a right-angled triangle you can use Pythagoras’ theorem.</p>",
+      "<p><span data-math=\"(a)\\;h^2=3^2+x^2,\\qquad L=20-h-x\\implies L=20-x-\\sqrt{x^2+9}\"></span></p>",
+      "<p><span data-math=\"(b)\\;T=2\\pi\\sqrt{\\frac{20-4-\\sqrt{4^2+9}}{10}}=2\\pi\\sqrt{\\frac{11}{10}}=\\frac{\\pi\\sqrt2\\sqrt{11}}{\\sqrt5}\"></span></p>",
+      "<p><span data-math=\"(c)\\;T=2\\pi\\sqrt{\\frac{20-x-\\sqrt{x^2+9}}{10}}=\\frac{\\pi\\sqrt2\\sqrt{20-x-\\sqrt{x^2+9}}}{\\sqrt5}\"></span></p>",
+      "<p><span data-math=\"(d)\\;x=8\\implies T=\\frac{\\pi\\sqrt2\\sqrt{12-\\sqrt{73}}}{\\sqrt5}\"></span></p>",
+      "<p><span data-math=\"(e)\\;T_1=2\\pi\\sqrt{\\frac{L_1}g},\\quad T_2=2\\pi\\sqrt{\\frac{L_2}g}\\implies\\frac{T_2}{T_1}=\\sqrt{\\frac{L_2}{L_1}}\"></span></p>",
+      "<p><span data-math=\"x_1=4\\implies T_1=\\frac{\\pi\\sqrt2\\sqrt{11}}{\\sqrt5}\\approx6.5898,\\quad L_1=11\"></span></p>",
+      "<p><span data-math=\"x_2=8\\implies T_2=\\frac{\\pi\\sqrt2\\sqrt{12-\\sqrt{73}}}{\\sqrt5}\\approx3.6937,\\quad L_2=20-8-\\sqrt{73}\\approx3.4559\"></span></p>",
+      "<p><span data-math=\"(f)\\;\\frac{T_2}{T_1}\\approx0.560,\\qquad\\sqrt{\\frac{L_2}{L_1}}\\approx\\sqrt{0.314}\\approx0.560\"></span></p>"
+    ]
+  }
+]

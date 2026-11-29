@@ -1,0 +1,38 @@
+[
+  {
+    "id": "im/polynomials/functions-level-2/q1",
+    "question": "<p>Expand the brackets and simplify the following as far as possible:</p><p>(a) <span data-math=\"(3x^2-x+2)(2x^2+5x-1)\"></span></p><p>(b) <span data-math=\"(2x+3)(x-2)(x^2+1)\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\begin{aligned}(3x^2-x+2)(2x^2+5x-1)&amp;=3x^2(2x^2+5x-1)-x(2x^2+5x-1)+2(2x^2+5x-1)\\\\&amp;=6x^4+15x^3-3x^2-2x^3-5x^2+x+4x^2+10x-2\\\\&amp;=6x^4+13x^3-4x^2+11x-2\\end{aligned}\"></span></p>",
+      "<p>(b) <span data-math=\"\\begin{aligned}(2x+3)(x-2)(x^2+1)&amp;=(2x+3)(x^3-2x^2+x-2)\\\\&amp;=2x(x^3-2x^2+x-2)+3(x^3-2x^2+x-2)\\\\&amp;=2x^4-4x^3+2x^2-4x+3x^3-6x^2+3x-6\\\\&amp;=2x^4-x^3-4x^2-x-6\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/polynomials/functions-level-2/q2",
+    "question": "<p>Without using a graphical calculator or graphing software, sketch the following graphs:</p><p>(a) <span data-math=\"y=x(3-x)(2x+3)\"></span></p><p>(b) <span data-math=\"y=x^2(x-2)(x+3)\"></span></p><p>(c) <span data-math=\"y=(x-2)^2(3x+4)^2\"></span></p>",
+    "steps": [
+      "<p>(a) Cubic crossing the <span data-math=\"x\"></span>-axis at <span data-math=\"(0,0),(3,0),(-\\frac32,0)\"></span>. For large positive <span data-math=\"x\"></span>, <span data-math=\"y\"></span> is negative; for large negative <span data-math=\"x\"></span>, <span data-math=\"y\"></span> is positive.</p><img src=\"resources/im/polyfunc2-1.svg\" alt=\"Polynomial sketch\">",
+      "<p>(b) Quartic touching the <span data-math=\"x\"></span>-axis at <span data-math=\"(0,0)\"></span> and crossing at <span data-math=\"(2,0),(-3,0)\"></span>. <span data-math=\"y\"></span> is positive for large positive or negative <span data-math=\"x\"></span>.</p><img src=\"resources/im/polyfunc2-2.svg\" alt=\"Polynomial sketch\">",
+      "<p>(c) Quartic touching the <span data-math=\"x\"></span>-axis at <span data-math=\"(2,0),(-\\frac43,0)\"></span>; when <span data-math=\"x=0\"></span>, <span data-math=\"y=2^2\\times4^2=64\"></span>. Both ends rise.</p><img src=\"resources/im/polyfunc2-3.svg\" alt=\"Polynomial sketch\">"
+    ]
+  },
+  {
+    "id": "im/polynomials/functions-level-2/q3",
+    "question": "<p>Given that <span data-math=\"f(x)=x^2+x+1\"></span> and <span data-math=\"g(x)=2x^4-x^3+2\"></span> find</p><p>(a) <span data-math=\"[f(x)]^2\"></span></p><p>(b) <span data-math=\"g(x)-f(x)\"></span></p><p>(c) <span data-math=\"f(x)g(x)\"></span></p><p>(d) <span data-math=\"f(x)(g(x)-f(x))\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"[f(x)]^2=(x^2+x+1)(x^2+x+1)=x^4+2x^3+3x^2+2x+1\"></span></p>",
+      "<p>(b) <span data-math=\"g(x)-f(x)=2x^4-x^3+2-(x^2+x+1)=2x^4-x^3-x^2-x+1\"></span></p>",
+      "<p>(c) <span data-math=\"f(x)g(x)=(x^2+x+1)(2x^4-x^3+2)=2x^6+x^5+x^4-x^3+2x^2+2x+2\"></span></p>",
+      "<p>(d) <span data-math=\"\\begin{aligned}f(x)(g(x)-f(x))&amp;=f(x)g(x)-[f(x)]^2\\\\&amp;=(2x^6+x^5+x^4-x^3+2x^2+2x+2)-(x^4+2x^3+3x^2+2x+1)\\\\&amp;=2x^6+x^5-3x^3-x^2+1\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/polynomials/functions-level-2/q4",
+    "question": "<p>Sketch a possible graph of <span data-math=\"y=f(x)\"></span> where <span data-math=\"f(x)\"></span> is a degree 4 polynomial and the equation <span data-math=\"f(x)=0\"></span> has</p><p>(a) exactly 4 real roots</p><p>(b) exactly 1 real root and two local minimum points</p><p>(c) exactly 2 real roots and two local maximum points</p>",
+    "steps": [
+      "<p>(a) Four distinct real roots require four crossings, with three turning points between them. For example:</p><img src=\"resources/im/polyfunc2-4.svg\" alt=\"Polynomial sketch\">",
+      "<p>(b) One real root and two local minima can be achieved by touching the <span data-math=\"x\"></span>-axis at one minimum while the rest of the graph remains above it. For example:</p><img src=\"resources/im/polyfunc2-5.svg\" alt=\"Polynomial sketch\">",
+      "<p>(c) Two local maxima imply a local minimum between them. Either the three turning points are above the axis, or one maximum is above and the other two turning points are below it. Examples:</p><img src=\"resources/im/polyfunc2-6.svg\" alt=\"Polynomial sketch\"><img src=\"resources/im/polyfunc2-7.svg\" alt=\"Polynomial sketch\">"
+    ]
+  }
+]

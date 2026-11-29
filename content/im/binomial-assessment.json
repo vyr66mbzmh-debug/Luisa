@@ -1,0 +1,169 @@
+[
+  {
+    "id": "im/binomial/assessment/q1",
+    "question": "<p>Expand <span data-math=\"(2-3x)^5\"></span>.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"(2-3x)^5=2^5+5\\cdot2^4(-3x)+\\binom52 2^3(-3x)^2+\\binom53 2^2(-3x)^3+\\binom54 2(-3x)^4+(-3x)^5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2^5=32,\\quad5\\cdot2^4(-3x)=-240x\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\binom52 2^3(-3x)^2=720x^2,\\quad\\binom53 2^2(-3x)^3=-1080x^3\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"(2-3x)^5=32-240x+720x^2-1080x^3+810x^4-243x^5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"(2-3x)^5=2^5+5\\cdot2^4(-3x)+\\binom52 2^3(-3x)^2+\\binom53 2^2(-3x)^3+\\binom54 2(-3x)^4+(-3x)^5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2^5=32,\\quad5\\cdot2^4(-3x)=-240x\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\binom52 2^3(-3x)^2=720x^2,\\quad\\binom53 2^2(-3x)^3=-1080x^3\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"(2-3x)^5=32-240x+720x^2-1080x^3+810x^4-243x^5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"(2-3x)^5=2^5+5\\cdot2^4(-3x)+\\binom52 2^3(-3x)^2+\\binom53 2^2(-3x)^3+\\binom54 2(-3x)^4+(-3x)^5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2^5=32,\\quad5\\cdot2^4(-3x)=-240x\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\binom52 2^3(-3x)^2=720x^2,\\quad\\binom53 2^2(-3x)^3=-1080x^3\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"(2-3x)^5=32-240x+720x^2-1080x^3+810x^4-243x^5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/binomial/assessment/q2",
+    "question": "<p>Find the constant term in the expansion of <span data-math=\"(3x-\\frac1{2x})^6\"></span>.</p><p><span class=\"marks\">(3)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\text{Constant term}=\\binom63(3x)^3(-\\frac1{2x})^3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"20\\times27x^3\\times(-\\frac1{8x^3})\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-67.5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\text{Constant term}=\\binom63(3x)^3(-\\frac1{2x})^3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"20\\times27x^3\\times(-\\frac1{8x^3})\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-67.5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\text{Constant term}=\\binom63(3x)^3(-\\frac1{2x})^3\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"20\\times27x^3\\times(-\\frac1{8x^3})\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-67.5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/binomial/assessment/q3",
+    "question": "<p>(a) Find the first three terms in the expansion of <span data-math=\"(1+2x)^{10}\"></span>. [3]</p><p>(b) Use your expansion to approximate <span data-math=\"1.02^{10}\"></span>. Give your answer to an appropriate number of decimal places. [2]</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"(1+2x)^{10}=1+10(2x)+\\frac{10\\times9}{2!}(2x)^2+\\cdots\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1+20x+45\\times4x^2+\\cdots\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"1+20x+180x^2+\\cdots\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"x=0.01:\\quad(1.02)^{10}\\approx1+20(0.01)+180(0.0001)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1+0.2+0.018=1.218\\approx1.22\\quad(2\\ \\mathrm{d.p.})\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"(1+2x)^{10}=1+10(2x)+\\frac{10\\times9}{2!}(2x)^2+\\cdots\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1+20x+45\\times4x^2+\\cdots\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"1+20x+180x^2+\\cdots\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"x=0.01:\\quad(1.02)^{10}\\approx1+20(0.01)+180(0.0001)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1+0.2+0.018=1.218\\approx1.22\\quad(2\\ \\mathrm{d.p.})\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"(1+2x)^{10}=1+10(2x)+\\frac{10\\times9}{2!}(2x)^2+\\cdots\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1+20x+45\\times4x^2+\\cdots\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"1+20x+180x^2+\\cdots\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"x=0.01:\\quad(1.02)^{10}\\approx1+20(0.01)+180(0.0001)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1+0.2+0.018=1.218\\approx1.22\\quad(2\\ \\mathrm{d.p.})\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/binomial/assessment/q4",
+    "question": "<p>Find an expression in terms of <span data-math=\"a\"></span> for the coefficient of <span data-math=\"t^7\"></span> in the expansion of <span data-math=\"(at-\\sqrt t)^9\"></span>.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"(at-\\sqrt t)^9=(at)^9+9(at)^8(-t^{1/2})+36(at)^7(-t^{1/2})^2+\\cdots\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{For }t^7:\\quad9-r+\\frac r2=7\\Rightarrow r=4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\binom94(at)^5(-t^{1/2})^4=126a^5t^7\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\text{Coefficient}=126a^5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"(at-\\sqrt t)^9=(at)^9+9(at)^8(-t^{1/2})+36(at)^7(-t^{1/2})^2+\\cdots=a^9t^9-9a^8t^{17/2}+36a^7t^8+\\cdots\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{For }t^7:\\quad9-r+\\frac r2=7\\Rightarrow r=4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\binom94(at)^5(-t^{1/2})^4=126a^5t^7\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\text{Coefficient}=126a^5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"(at-\\sqrt t)^9=(at)^9+9(at)^8(-t^{1/2})+36(at)^7(-t^{1/2})^2+\\cdots=a^9t^9-9a^8t^{17/2}+36a^7t^8+\\cdots\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\text{For }t^7:\\quad9-r+\\frac r2=7\\Rightarrow r=4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\binom94(at)^5(-t^{1/2})^4=126a^5t^7\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\text{Coefficient}=126a^5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/binomial/assessment/q5",
+    "question": "<p>The first two terms in the expansion of <span data-math=\"(3+px)^q,\\ q\\in\\mathbb N,\\ q\\geq5\"></span> are <span data-math=\"2187-10206x+\\ldots\"></span>. Find the coefficient of the <span data-math=\"x^5\"></span> term.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"3^q=2187\\Rightarrow q=\\log_3 2187=7\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"-10206=7(3)^6p\\Rightarrow p=-2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"[x^5]=\\binom75(3)^2(-2)^5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"[x^5]=-6048\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"3^q=2187\\Rightarrow q=\\log_3 2187=7\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"-10206=7(3)^6p\\Rightarrow p=-2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"[x^5]=\\binom75(3)^2(-2)^5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"[x^5]=-6048\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"3^q=2187\\Rightarrow q=\\log_3 2187=7\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"-10206=7(3)^6p\\Rightarrow p=-2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"[x^5]=\\binom75(3)^2(-2)^5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"[x^5]=-6048\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/binomial/assessment/q6",
+    "question": "<p>In the expansion of <span data-math=\"(a+x)^2(3-2x)^7\"></span>, the coefficient of the <span data-math=\"x^8\"></span> is −320. Find the value of <span data-math=\"a\"></span>.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"x^2\\cdot7\\cdot3\\cdot(-2x)^6=1344x^8\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2ax\\cdot(-2x)^7=-256ax^8\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-320=-256a+1344\\Rightarrow256a=1664\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=6.5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"x^2\\cdot7\\cdot3\\cdot(-2x)^6=1344x^8\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2ax\\cdot(-2x)^7=-256ax^8\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-320=-256a+1344\\Rightarrow256a=1664\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=6.5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"x^2\\cdot7\\cdot3\\cdot(-2x)^6=1344x^8\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2ax\\cdot(-2x)^7=-256ax^8\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-320=-256a+1344\\Rightarrow256a=1664\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=6.5\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  },
+  {
+    "id": "im/binomial/assessment/q7",
+    "question": "<p>You are given that <span data-math=\"(a-kx^m)^n=\\frac{243}{32}-\\frac{405}{4}x^{3/2}+540x^3-1440x^{9/2}+px^6-qx^{15/2}\"></span> where <span data-math=\"a,k,m,n,p\"></span> and <span data-math=\"q\"></span> are constants. Find the value of <span data-math=\"p\"></span>.</p><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\text{Six terms imply }n=5\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"a^5=\\frac{243}{32}\\Rightarrow a=\\frac32\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"5(\\frac32)^4(-kx^m)=-\\frac{405}{4}x^{3/2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"kx^m=4x^{3/2}\\Rightarrow k=4,\\quad m=\\frac32\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"px^6=5a(kx^m)^4=5\\cdot\\frac32(4x^{3/2})^4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"px^6=\\frac{15}2\\cdot256x^6\\Rightarrow p=1920\"></span> <strong>[A1]</strong></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\text{Six terms imply }n=5\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"a^5=\\frac{243}{32}\\Rightarrow a=\\frac32\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"5(\\frac32)^4(-kx^m)=-\\frac{405}{4}x^{3/2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-5kx^m=-\\frac{405}{4}\\times\\frac{16}{81}x^{3/2}\\Rightarrow kx^m=4x^{3/2}\\Rightarrow k=4,\\quad m=\\frac32\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"px^6=5a(kx^m)^4=5\\cdot\\frac32(4x^{3/2})^4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"px^6=\\frac{15}2\\cdot256x^6\\Rightarrow p=1920\"></span> <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\text{Six terms imply }n=5\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"a^5=\\frac{243}{32}\\Rightarrow a=\\frac32\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"5(\\frac32)^4(-kx^m)=-\\frac{405}{4}x^{3/2}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-5kx^m=-\\frac{405}{4}\\times\\frac{16}{81}x^{3/2}\\Rightarrow kx^m=4x^{3/2}\\Rightarrow k=4,\\quad m=\\frac32\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"px^6=5a(kx^m)^4=5\\cdot\\frac32(4x^{3/2})^4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"px^6=\\frac{15}2\\cdot256x^6\\Rightarrow p=1920\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "im/integration/further-level-3/q1",
+    "question": "<p>A curve has gradient function <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=x-\\frac8{\\sqrt x}\"></span>.</p><p>(a) Check that <span data-math=\"x=4\"></span> gives a turning point, and determine whether it is a maximum or minimum point.</p><p>(b) The curve passes through <span data-math=\"(16,88)\"></span>. Find the equation of the curve.</p><p>(c) State any values of <span data-math=\"x\"></span> for which the gradient function is not defined, and make a rough sketch of the curve.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=x-\\frac8{\\sqrt x}\"></span>. At <span data-math=\"x=4\"></span>, <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=4-\\frac82=0\"></span>, so there is a turning point.</p><p><span data-math=\"\\frac{\\mathrm d^2y}{\\mathrm dx^2}=1+\\frac4{x^{3/2}}\"></span>, so at <span data-math=\"x=4\"></span> the second derivative is positive and this is a minimum.</p>",
+      "<p>(b) <span data-math=\"y=\\frac12x^2-16\\sqrt x+k\"></span>. The curve passes through <span data-math=\"(16,88)\"></span>, so <span data-math=\"128-64+k=88\\Rightarrow k=24\"></span> and <span data-math=\"y=\\frac12x^2-16\\sqrt x+24\"></span>.</p>",
+      "<p>(c) The gradient function is not defined for <span data-math=\"x\\leq0\"></span>. At the minimum point, <span data-math=\"x=4\\Rightarrow y=8-32+24=0\"></span>, so the minimum is <span data-math=\"(4,0)\"></span>. As <span data-math=\"x\"></span> approaches 0, <span data-math=\"y\"></span> approaches 24.</p><img src=\"resources/im/integration-further3-1.svg\" alt=\"Curve with minimum at four zero\">"
+    ]
+  },
+  {
+    "id": "im/integration/further-level-3/q2",
+    "question": "<p>The value of <span data-math=\"\\int_1^a(x-\\frac{k^3}{x^2})\\,\\mathrm dx=1.5\"></span>, and the total area between the curve <span data-math=\"y=x-\\frac{k^3}{x^2}\"></span> and the <span data-math=\"x\"></span>-axis is 6.5 square units. Both <span data-math=\"k\"></span> and <span data-math=\"a\"></span> are integers greater than 1. Find the values of <span data-math=\"k\"></span> and <span data-math=\"a\"></span>.</p>",
+    "steps": [
+      "<p>The curve <span data-math=\"y=x-\\frac{k^3}{x^2}\"></span> crosses the <span data-math=\"x\"></span>-axis at <span data-math=\"x=k\"></span>.</p><img src=\"resources/im/integration-further3-2.svg\" alt=\"Curve with areas A1 and A2 between bounds 1 and a\">",
+      "<p>The total area is 6.5, and the value of the integral is 1.5, so <span data-math=\"A_1+A_2=6.5\"></span> and <span data-math=\"A_2-A_1=1.5\"></span>, which gives <span data-math=\"A_2=4\"></span> and <span data-math=\"A_1=2.5\"></span>.</p>",
+      "<p>For <span data-math=\"A_1\"></span> below the axis: <span data-math=\"\\int_1^k(x-\\frac{k^3}{x^2})\\,\\mathrm dx=-2.5\"></span>. <span data-math=\"\\left[\\frac{x^2}{2}+\\frac{k^3}{x}\\right]_1^k=-2.5\\Rightarrow\\frac12k^2+k^2-\\frac12-k^3=-2.5\"></span>. <span data-math=\"k^3-\\frac32k^2-2=0\\Rightarrow2k^3-3k^2-4=0\"></span>. By inspection or equation solver, <span data-math=\"k=2\"></span>.</p>",
+      "<p>For the whole integral, <span data-math=\"\\int_1^a(x-\\frac8{x^2})\\,\\mathrm dx=1.5\"></span>. <span data-math=\"\\left[\\frac{x^2}{2}+\\frac8x\\right]_1^a=1.5\\Rightarrow\\frac12a^2+\\frac8a-\\frac12-8=1.5\"></span>. <span data-math=\"a^3-20a+16=0\"></span>. By inspection or equation solver, <span data-math=\"a=4\"></span>.</p>"
+    ]
+  }
+]

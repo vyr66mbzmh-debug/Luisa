@@ -1,0 +1,57 @@
+[
+  {
+    "id": "im/circles/level-1/q1",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Find, in the form <span data-math=\"x^2+y^2+px+qy=c\"></span>, the equation for each of the following circles.</p><p>(a) centre (0, 0), radius 6</p><p>(b) centre (3, 1), radius 6</p><p>(c) centre (−2, 5), radius 6</p><p>(d) centre (0, −4), radius 6</p>",
+    "steps": [
+      "<p>Remember the equation of a circle with radius <span data-math=\"r\"></span> and centre <span data-math=\"(a,b)\"></span> is <span data-math=\"(x-a)^2+(y-b)^2=r^2\"></span>.</p><p>(a) <span data-math=\"(x-0)^2+(y-0)^2=6^2\\Rightarrow x^2+y^2=36\"></span></p>",
+      "<p>(b) <span data-math=\"(x-3)^2+(y-1)^2=6^2\\Rightarrow x^2-6x+9+y^2-2y+1=36\\Rightarrow x^2+y^2-6x-2y=26\"></span></p>",
+      "<p>(c) <span data-math=\"(x+2)^2+(y-5)^2=6^2\\Rightarrow x^2+4x+4+y^2-10y+25=36\\Rightarrow x^2+y^2+4x-10y=7\"></span></p>",
+      "<p>(d) <span data-math=\"(x-0)^2+(y+4)^2=6^2\\Rightarrow x^2+y^2+8y+16=36\\Rightarrow x^2+y^2+8y=20\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/circles/level-1/q2",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>For each circle, find (i) the coordinates of the centre, (ii) the radius.</p><p>(a) <span data-math=\"x^2+y^2=100\"></span></p><p>(b) <span data-math=\"(x-2)^2+(y-7)^2=16\"></span></p><p>(c) <span data-math=\"(x+3)^2+(y-4)^2=4\"></span></p><p>(d) <span data-math=\"(x+4)^2+(y+5)^2=20\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2+y^2=100=10^2\"></span>: centre <span data-math=\"(0,0)\"></span>, radius 10.</p>",
+      "<p>(b) <span data-math=\"(x-2)^2+(y-7)^2=16=4^2\"></span>: centre <span data-math=\"(2,7)\"></span>, radius 4.</p>",
+      "<p>(c) <span data-math=\"(x+3)^2+(y-4)^2=4=2^2\"></span>: centre <span data-math=\"(-3,4)\"></span>, radius 2.</p>",
+      "<p>(d) <span data-math=\"(x+4)^2+(y+5)^2=20\"></span>: centre <span data-math=\"(-4,-5)\"></span>, radius <span data-math=\"\\sqrt{20}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/circles/level-1/q3",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>For each circle, find (i) the coordinates of the centre, (ii) the radius.</p><p>(a) <span data-math=\"x^2+y^2+4x-5=0\"></span></p><p>(b) <span data-math=\"x^2+y^2-6x+10y+20=0\"></span></p><p>(c) <span data-math=\"x^2+y^2-4x+12y=0\"></span></p><p>(d) <span data-math=\"x^2+y^2-2x-3y+3=0\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2+4x+y^2-5=0\\Rightarrow(x+2)^2-4+y^2-5=0\\Rightarrow(x+2)^2+y^2=9\"></span>. Centre <span data-math=\"(-2,0)\"></span>, radius 3.</p>",
+      "<p>(b) <span data-math=\"x^2-6x+y^2+10y+20=0\\Rightarrow(x-3)^2-9+(y+5)^2-25+20=0\\Rightarrow(x-3)^2+(y+5)^2=14\"></span>. Centre <span data-math=\"(3,-5)\"></span>, radius <span data-math=\"\\sqrt{14}\"></span>.</p>",
+      "<p>(c) <span data-math=\"x^2-4x+y^2+12y=0\\Rightarrow(x-2)^2-4+(y+6)^2-36=0\\Rightarrow(x-2)^2+(y+6)^2=40\"></span>. Centre <span data-math=\"(2,-6)\"></span>, radius <span data-math=\"\\sqrt{40}\"></span>.</p>",
+      "<p>(d) <span data-math=\"x^2-2x+y^2-3y+3=0\\Rightarrow(x-1)^2-1+(y-\\frac32)^2-\\frac94+3=0\\Rightarrow(x-1)^2+(y-\\frac32)^2=1+\\frac94-3\\Rightarrow(x-1)^2+(y-\\frac32)^2=\\frac14\"></span>. Centre <span data-math=\"(1,\\frac32)\"></span>, radius <span data-math=\"\\frac12\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/circles/level-1/q4",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>The point C is (4, −2) and the point A is (6, 3). Find the equation of the circle centre C and radius CA.</p>",
+    "steps": [
+      "<p>Radius <span data-math=\"=\\sqrt{(6-4)^2+(3-(-2))^2}=\\sqrt{4+25}=\\sqrt{29}\"></span>. <span data-math=\"(x-4)^2+(y+2)^2=29\\Rightarrow x^2-8x+16+y^2+4y+4=29\\Rightarrow x^2+y^2-8x+4y=9\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/circles/level-1/q5",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>The points A (2, 0) and B (6, 4) form the diameter of a circle. Find the equation of the circle.</p>",
+    "steps": [
+      "<p>The centre is the midpoint <span data-math=\"C=(\\frac{2+6}2,\\frac{0+4}2)=(4,2)\"></span>. Radius <span data-math=\"CA=\\sqrt{(2-4)^2+(0-2)^2}=\\sqrt{4+4}=\\sqrt8\"></span>.</p>",
+      "<p><span data-math=\"(x-4)^2+(y-2)^2=8\\Rightarrow x^2-8x+16+y^2-4y+4=8\\Rightarrow x^2+y^2-8x-4y+12=0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/circles/level-1/q6",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Which of the following equations represent the Cartesian equation of a circle? For each circle, find the coordinates of the centre and the radius.</p><p>(a) <span data-math=\"x^2+y^2-4x+6y=51\"></span></p><p>(b) <span data-math=\"x^2+2y^2-3x=11\"></span></p><p>(c) <span data-math=\"4x^2+4y^2=65\"></span></p><p>(d) <span data-math=\"8x^2+8y^2-48x-16y=-104\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2+y^2-4x+6y=51\\Rightarrow(x-2)^2+(y+3)^2=64\"></span>. Circle centre <span data-math=\"(2,-3)\"></span>, radius 8.</p>",
+      "<p>(b) <span data-math=\"x^2+2y^2-3x=11\"></span>. The coefficients of <span data-math=\"x^2\"></span> and <span data-math=\"y^2\"></span> differ, so this is not a circle.</p>",
+      "<p>(c) <span data-math=\"4x^2+4y^2=65\\Rightarrow x^2+y^2=\\frac{65}4\"></span>. Circle centre <span data-math=\"(0,0)\"></span>, radius <span data-math=\"\\frac{\\sqrt5\\sqrt{13}}2=\\frac{\\sqrt{65}}2\"></span>.</p>",
+      "<p>(d) <span data-math=\"8x^2+8y^2-48x-16y=-104\\Rightarrow x^2+y^2-6x-2y=-13\\Rightarrow(x-3)^2+(y-1)^2=-3\"></span>. No real points satisfy this, so it is not a real circle.</p>"
+    ]
+  }
+]

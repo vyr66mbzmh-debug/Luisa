@@ -369,13 +369,12 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     p.locator('#papers-difficulty').select_option('very-difficult')
     assert p.evaluate("LUISA_PAPERS_BUILDER.pool().every(r=>r.difficulty==='very-difficult')") and len(p.evaluate("LUISA_PAPERS_BUILDER.pool()")) == 289
     p.locator('#papers-difficulty').select_option('')
-    if p.locator('#papers-exam-madas').count():
+    if p.locator('#papers-exam').count():
         exam_open = p.locator('#papers-exam').evaluate('node => node.open')
         if not exam_open:
             p.locator('#papers-exam > summary').click()
-        p.locator('#papers-exam-madas').check()
-        expect(p.locator('#papers-exam-eligible')).to_contain_text('MADAS editorial marks')
-        p.locator('#papers-exam-madas').uncheck()
+        assert p.locator('#papers-exam-madas').count() == 0
+        expect(p.locator('#papers-exam-eligible')).to_contain_text('eligible mark scheme')
         if not exam_open:
             p.locator('#papers-exam > summary').click()
     p.locator('#papers-source-madas').uncheck()
@@ -586,7 +585,7 @@ def exam_checks(p, role, out, expected24):
     # PAP-074-2: timed generation uses only questions with an official mark scheme; the count is shown.
     assert set(p.evaluate('LUISA_PAPERS_BUILDER.snapshot().map(r=>r.markScheme)')) == {'official'}
     pool = p.evaluate("[LUISA_PAPERS_BUILDER.pool().filter(r=>r.markScheme==='official'||r.markScheme==='source').length, LUISA_PAPERS_BUILDER.pool().length]")
-    expect(p.locator('#papers-exam-eligible')).to_have_text(f'{pool[0]:,} of {pool[1]:,} questions in the chosen sources and topics have an official mark scheme and can go in an exam paper.')
+    expect(p.locator('#papers-exam-eligible')).to_have_text(f'{pool[0]:,} of {pool[1]:,} questions in the chosen sources and topics have an eligible mark scheme and can go in an exam paper.')
     ex = popup()
     expect(ex.locator('.exam-time')).to_have_text(f'Time: {minutes} minutes (+{extra} minutes extra time)')
     expect(ex.locator('.paper-total')).to_have_text(f'TOTAL FOR PAPER IS {marks} MARKS')

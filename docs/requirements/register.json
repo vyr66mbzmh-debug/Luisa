@@ -6954,6 +6954,49 @@
         "GitHub issue #176",
         "scripts/release/qa_live.py"
       ]
+    },
+    {
+      "id": "PAP-093",
+      "requirement": "Make Integral Year 1 Pure exercises and topic assessments available through the IM source.",
+      "scope": "Papers, owner and Ada editions",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 29 November 2026, GitHub issue #178",
+      "acceptance": [
+        "Transcribe all available Level 1, 2 and 3 exercise questions and solutions faithfully using LaTeX, mapped to Pearson chapters.",
+        "Include all topic assessments with original marks and suggested Edexcel-style allocations.",
+        "A single IM checkbox controls exercises and assessments. Only assessment questions with complete detailed allocations are eligible for teacher papers.",
+        "Preserve the IM book, topic, subtopic and exercise-level hierarchy in a selectable filter."
+      ],
+      "evidence": [
+        "GitHub issue #178",
+        "tests/test_im_catalogue.py",
+        "tests/test_papers_selection.py",
+        "tests/test_student_auth.py",
+        "tests/papers_print_browser.py"
+      ]
+    },
+    {
+      "id": "NAV-095",
+      "requirement": "Fit the course entrance on laptop screens and retain each pupil’s saved Ada destination.",
+      "scope": "Course entrance, Shell Graphs and Ada",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 29 November 2026, GitHub issue #178",
+      "acceptance": [
+        "Show the complete footer on common laptop screens and run its tracer at twice the previous speed.",
+        "Reduce large I DO and WE DO diagrams and avoid scrolling where possible.",
+        "Provide course entrance on Ada while returning pupils to their saved last page and selection at sign-in."
+      ],
+      "evidence": [
+        "GitHub issue #178",
+        "tests/test_im_catalogue.py",
+        "tests/test_papers_selection.py",
+        "tests/test_student_auth.py",
+        "tests/papers_print_browser.py"
+      ]
     }
   ]
 }

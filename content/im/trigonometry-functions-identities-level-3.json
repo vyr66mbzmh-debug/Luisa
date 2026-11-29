@@ -1,0 +1,20 @@
+[
+  {
+    "id": "im/trigonometry/functions-identities-level-3/q1",
+    "question": "<p>In the following diagrams, find the sine, cosine and tangent of the marked angles <span data-math=\"\\alpha,\\ \\beta\"></span> and <span data-math=\"\\delta\"></span>.</p><img src=\"resources/im/trig13-1.svg\" alt=\"Three triangles with marked angles alpha, beta and delta\">",
+    "steps": [
+      "<img src=\"resources/im/trig13-solutions.svg\" alt=\"Reference triangles for alpha, beta and delta\"><p>(a) The third side is <span data-math=\"\\sqrt{49-9}=2\\sqrt{10}\"></span>. Thus <span data-math=\"\\sin\\alpha=\\frac37,\\ \\cos\\alpha=\\frac{2\\sqrt{10}}7,\\ \\tan\\alpha=\\frac3{2\\sqrt{10}}\"></span>.</p>",
+      "<p>(b) The horizontal extension is <span data-math=\"11-6=5\"></span> and the hypotenuse of the reference triangle is <span data-math=\"\\sqrt{74}\"></span>. Since <span data-math=\"\\beta\"></span> is obtuse, <span data-math=\"\\sin\\beta=\\frac7{\\sqrt{74}},\\ \\cos\\beta=-\\frac5{\\sqrt{74}},\\ \\tan\\beta=-\\frac75\"></span>.</p>",
+      "<p>(c) The altitude bisects the base and has length <span data-math=\"\\sqrt{81-9}=6\\sqrt2\"></span>. Therefore <span data-math=\"\\sin\\delta=\\frac{6\\sqrt2}9=\\frac{2\\sqrt2}3,\\ \\cos\\delta=\\frac39=\\frac13,\\ \\tan\\delta=\\frac{6\\sqrt2}3=2\\sqrt2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/functions-identities-level-3/q2",
+    "question": "<p>An engineer is testing a new design of spring component to be fitted in a sports car, in order to find its ability to withstand vibration. The component is fixed vertically so that the end A of the spring is at a point where <span data-math=\"y=0\"></span>.</p><p>(a) Initially, the end A of the spring is forced to oscillate according to a function <span data-math=\"y=3\\sin(10\\theta)^\\circ-1\"></span>, where <span data-math=\"\\theta\"></span> is measured in seconds, and <span data-math=\"y\"></span> is measured in millimetres. Use graphing software to sketch the graph of the position of end A during the first 50 seconds of the test.</p><p>(b) Calculate the times during the first 50 seconds of the test when the end A is exactly 1 mm away from the original point where <span data-math=\"y=0\"></span>.</p><p>(c) In a second test, the engineer forces end A to oscillate according to the function <span data-math=\"y=2\\sin^2(10\\theta)^\\circ\"></span>. Again, use graphing software to sketch the graph of the position of end A during the first 50 seconds of the test.</p><p>(d) Calculate the times during the first 50 seconds of each test when the position of end A is exactly the same for both tests.</p>",
+    "steps": [
+      "<p>(a), (c) and (d): the original, second and combined graphs are shown.</p><img src=\"resources/im/trig13-2.svg\" alt=\"Original and second oscillations, separately and together\">",
+      "<p>(b) For <span data-math=\"y=1\"></span>, <span data-math=\"3\\sin(10\\theta)^\\circ-1=1\\Rightarrow\\sin(10\\theta)^\\circ=\\frac23\\approx\\sin41.8^\\circ\"></span>, giving <span data-math=\"\\theta\\approx4.18,13.82,40.18,49.82\"></span> seconds. For <span data-math=\"y=-1\"></span>, <span data-math=\"3\\sin(10\\theta)^\\circ-1=-1\\Rightarrow\\sin(10\\theta)^\\circ=0\"></span>, giving <span data-math=\"\\theta=0,18,36\"></span> seconds.</p>",
+      "<p>(d) <span data-math=\"3\\sin(10\\theta)^\\circ-1=2\\sin^2(10\\theta)^\\circ\"></span>. Let <span data-math=\"s=\\sin(10\\theta)^\\circ\"></span>; then <span data-math=\"2s^2-3s+1=(2s-1)(s-1)=0\"></span>. Hence <span data-math=\"\\sin(10\\theta)^\\circ=\\frac12\\text{ or }1\"></span>, so <span data-math=\"10\\theta=30^\\circ,90^\\circ,150^\\circ,390^\\circ,450^\\circ\"></span> and <span data-math=\"\\theta=3,9,15,39,45\"></span> seconds.</p>"
+    ]
+  }
+]

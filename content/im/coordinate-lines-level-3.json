@@ -1,0 +1,66 @@
+[
+  {
+    "id": "im/coordinates/lines-level-3/q1",
+    "question": "<p>A triangle has vertices E(2, 5), F(4, 1) and G(−2, −3).</p><p>(a) Find the midpoint of each side and hence find the equations of the three medians. (Medians are the lines from the midpoint of each side to the opposite vertex).</p><p>(b) Show that the point <span data-math=\"(\\frac43,1)\"></span> lies on each median.</p>",
+    "steps": [
+      "<p>(a) Midpoints: <span data-math=\"EF=(\\frac{2+4}2,\\frac{5+1}2)=(3,3),\\quad FG=(\\frac{4+(-2)}2,\\frac{1+(-3)}2)=(1,-1),\\quad EG=(\\frac{2+(-2)}2,\\frac{5+(-3)}2)=(0,1)\"></span>.</p>",
+      "<p>Median from EF to G: <span data-math=\"m=\\frac{-3-3}{-2-3}=\\frac{-6}{-5}=\\frac65,\\quad y-3=\\frac65(x-3)\\Rightarrow5(y-3)=6(x-3)\\Rightarrow5y-15=6x-18\\Rightarrow5y=6x-3\"></span>.</p>",
+      "<p>Median from FG to E: <span data-math=\"m=\\frac{5-(-1)}{2-1}=6,\\quad y+1=6(x-1)\\Rightarrow y+1=6x-6\\Rightarrow y=6x-7\"></span>. Median from EG to F: <span data-math=\"y=1\"></span>.</p>",
+      "<p>(b) At <span data-math=\"x=\\frac43\"></span>, the first equation gives <span data-math=\"5y=6(\\frac43)-3=5\"></span>; the second gives <span data-math=\"y=6(\\frac43)-7=1\"></span>; the third is <span data-math=\"y=1\"></span>. Thus <span data-math=\"(\\frac43,1)\"></span> lies on each.</p>"
+    ]
+  },
+  {
+    "id": "im/coordinates/lines-level-3/q2",
+    "question": "<p>The sides of a triangle are formed by parts of the lines <span data-math=\"y+3x=11,\\ 3y=x+3\"></span> and <span data-math=\"7y+x=37\"></span>.</p><p>(a) Find the coordinates of the vertices of the triangle.</p><p>(b) Show that the triangle is right-angled.</p><p>(c) Work out the area of the triangle.</p>",
+    "steps": [
+      "<p>(a) Intersections: <span data-math=\"3(11-3x)=x+3\\Rightarrow33-9x=x+3\\Rightarrow30=10x\\Rightarrow x=3,\\ y=11-3(3)=2\"></span>; <span data-math=\"7y+(3y-3)=37\\Rightarrow10y=40\\Rightarrow y=4,\\ x=3(4)-3=9\"></span>; <span data-math=\"7(11-3x)+x=37\\Rightarrow77-21x+x=37\\Rightarrow40=20x\\Rightarrow x=2,\\ y=11-3(2)=5\"></span>. Vertices are <span data-math=\"(3,2),(9,4),(2,5)\"></span>.</p>",
+      "<p>(b) The lines through the first vertex have gradients −3 and <span data-math=\"\\frac13\"></span>. Their product is −1, so the triangle is right-angled.</p>",
+      "<p>(c)</p><img src=\"resources/im/coord3-1.svg\" alt=\"Coordinate geometry diagram\"><p><span data-math=\"AB=\\sqrt{(3-9)^2+(2-4)^2}=\\sqrt{36+4}=\\sqrt{40},\\quad AC=\\sqrt{(3-2)^2+(2-5)^2}=\\sqrt{1+9}=\\sqrt{10}\"></span>. Area <span data-math=\"=\\frac12\\sqrt{40}\\sqrt{10}=\\frac12\\sqrt4\\sqrt{10}\\sqrt{10}=\\frac12\\times2\\times10=10\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/coordinates/lines-level-3/q3",
+    "question": "<p>ABCD is a parallelogram. A is the point (3, 9) and C is the point (7, 15). The equation of AB is <span data-math=\"y=4x-3\"></span> and the equation of BC is <span data-math=\"y=2x+1\"></span>.</p><p>(a) Find the coordinates of B.</p><p>(b) Find the equation of AD.</p><p>(c) Find the equation of CD.</p><p>(d) Find the coordinates of D.</p>",
+    "steps": [
+      "<img src=\"resources/im/coord3-2.svg\" alt=\"Coordinate geometry diagram\"><p>(a) <span data-math=\"4x-3=2x+1\\Rightarrow2x=4\\Rightarrow x=2,\\ y=4(2)-3=5\"></span>, so <span data-math=\"B=(2,5)\"></span>.</p>",
+      "<p>(b) AD is parallel to BC, gradient 2, through A: <span data-math=\"y-9=2(x-3)\\Rightarrow y-9=2x-6\\Rightarrow y=2x+3\"></span>.</p>",
+      "<p>(c) CD is parallel to AB, gradient 4, through C: <span data-math=\"y-15=4(x-7)\\Rightarrow y-15=4x-28\\Rightarrow y=4x-13\"></span>.</p>",
+      "<p>(d) <span data-math=\"2x+3=4x-13\\Rightarrow16=2x\\Rightarrow x=8,\\ y=2(8)+3=19\"></span>, so <span data-math=\"D=(8,19)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/coordinates/lines-level-3/q4",
+    "question": "<p>The perpendicular bisector of AB, where A is (4, 2) and B is (10, 12), crosses the axes at points P and Q. Find the area of triangle OPQ.</p>",
+    "steps": [
+      "<img src=\"resources/im/coord3-3.svg\" alt=\"Coordinate geometry diagram\"><p>Midpoint <span data-math=\"(\\frac{4+10}2,\\frac{2+12}2)=(7,7)\"></span>; <span data-math=\"m_{AB}=\\frac{10}6=\\frac53\"></span>, so the perpendicular gradient is <span data-math=\"-\\frac35\"></span>. <span data-math=\"y-7=-\\frac35(x-7)\\Rightarrow5y+3x=56\"></span>.</p>",
+      "<p>Thus <span data-math=\"P=(\\frac{56}3,0),\\quad Q=(0,\\frac{56}5)\"></span>. Area <span data-math=\"=\\frac12(\\frac{56}3)(\\frac{56}5)=\\frac{1568}{15}\\approx104.53\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/coordinates/lines-level-3/q5",
+    "question": "<p>Point A is (4, 5), B is (2, 1), C is (7, 1), and D is (−1, 5).</p><p>(a) Find the midpoint of AB and CD.</p><p>(b) Find the gradients of AB and CD.</p><p>(c) What shape is the figure ACBD?</p><p>(d) Find the area of figure ACBD.</p>",
+    "steps": [
+      "<p>(a) Midpoints: AB <span data-math=\"(\\frac{4+2}2,\\frac{5+1}2)=(3,3)\"></span>; CD <span data-math=\"(\\frac{7+(-1)}2,\\frac{1+5}2)=(3,3)\"></span>.</p>",
+      "<p>(b) <span data-math=\"m_{AB}=\\frac{5-1}{4-2}=2,\\quad m_{CD}=\\frac{1-5}{7-(-1)}=-\\frac12\"></span>.</p>",
+      "<p>(c) The diagonals bisect one another at right angles, so ACBD is a rhombus.</p>",
+      "<p>(d) <span data-math=\"AB=\\sqrt{(4-2)^2+(5-1)^2}=\\sqrt{4+16}=\\sqrt{20},\\quad CD=\\sqrt{(7-(-1))^2+(1-5)^2}=\\sqrt{64+16}=\\sqrt{80}\"></span>. Area <span data-math=\"=\\frac12\\sqrt{20}\\sqrt{80}=20\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/coordinates/lines-level-3/q6",
+    "question": "<p>Point A is (5, 2), B is (1, 5), and C is (6, 6). Point D lies on AB, with CD perpendicular to AB. Find the coordinates of D.</p>",
+    "steps": [
+      "<p><span data-math=\"m_{AB}=-\\frac34\\Rightarrow y-2=-\\frac34(x-5)\\Rightarrow4y=-3x+23\"></span>. The perpendicular line CD has gradient <span data-math=\"\\frac43\"></span> and equation <span data-math=\"y-6=\\frac43(x-6)\\Rightarrow3y=4x-6\"></span>.</p>",
+      "<p>Solving <span data-math=\"4y=-3x+23,\\ 3y=4x-6\"></span> gives <span data-math=\"12y=-9x+69,\\ 12y=16x-24\\Rightarrow25x=93\\Rightarrow x=\\frac{93}{25},\\ y=\\frac{74}{25}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/coordinates/lines-level-3/q7",
+    "question": "<p>Point A is (3, 1) and B is (8, 4). A line passes through B perpendicular to AB, and meets the axes at points P and Q. A second line through A perpendicular to AB meets the axes at R and S. Find the area of PQRS. Name the shape PQRS.</p>",
+    "steps": [
+      "<img src=\"resources/im/coord3-4.svg\" alt=\"Coordinate geometry diagram\"><p>Gradient AB is <span data-math=\"\\frac35\"></span>. Through B, <span data-math=\"y-4=-\\frac53(x-8)\\Rightarrow3y=-5x+52\"></span> giving <span data-math=\"P=(\\frac{52}5,0),\\ Q=(0,\\frac{52}3)\"></span>.</p>",
+      "<p>Through A, <span data-math=\"y-1=-\\frac53(x-3)\\Rightarrow3y=-5x+18\"></span> giving <span data-math=\"R=(\\frac{18}5,0),\\ S=(0,6)\"></span>.</p>",
+      "<p>Area PQSR is the difference of the axis triangles: <span data-math=\"\\frac12(\\frac{52}5)(\\frac{52}3)-\\frac12(\\frac{18}5)(6)=\\frac{238}3=79\\frac13\"></span>. PQ and RS are parallel, so the shape is a trapezium.</p>"
+    ]
+  }
+]

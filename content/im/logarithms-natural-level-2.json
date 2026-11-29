@@ -1,0 +1,42 @@
+[
+  {
+    "id": "im/logarithms/natural-level-2/q1",
+    "question": "<p>Make <span data-math=\"x\"></span> the subject of <span data-math=\"\\ln x=a\"></span></p>",
+    "steps": [
+      "<p><span data-math=\"\\ln x=a\\Rightarrow x=e^a\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/logarithms/natural-level-2/q2",
+    "question": "<p>Make <span data-math=\"x\"></span> the subject of <span data-math=\"a=be^{-kx}\"></span></p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}a&amp;=be^{-kx}\\\\\\frac ab&amp;=e^{-kx}\\\\\\ln(\\frac ab)&amp;=-kx\\\\x&amp;=-\\frac1k\\ln(\\frac ab)=\\frac1k\\ln(\\frac ba)\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/logarithms/natural-level-2/q3",
+    "question": "<p>Make <span data-math=\"x\"></span> the subject of <span data-math=\"\\ln y-\\ln x=t\"></span></p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\ln y-\\ln x&amp;=t\\\\\\ln(\\frac yx)&amp;=t\\\\\\frac yx&amp;=e^t\\\\y&amp;=xe^t\\\\x&amp;=ye^{-t}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/logarithms/natural-level-2/q4",
+    "question": "<p>The mass <span data-math=\"m\"></span> of a radioactive substance after <span data-math=\"t\"></span> seconds is modelled by <span data-math=\"m=m_0e^{-kt}\"></span>. The time taken for the mass of the substance to halve is 2 minutes.</p><p>(a) Find the value of <span data-math=\"k\"></span> to 3 significant figures.</p><p>(b) How long does it take, to the nearest 10 seconds, for the substance to decay to 5% of its original mass?</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"m=m_0e^{-kt}\"></span>. When <span data-math=\"t=120\"></span>, <span data-math=\"m=\\frac12m_0\"></span>. <span data-math=\"\\frac12m_0=m_0e^{-120k}\\Rightarrow e^{-120k}=\\frac12\\Rightarrow-120k=\\ln\\frac12\\Rightarrow k=0.00578\"></span>.</p>",
+      "<p>(b) <span data-math=\"m=m_0e^{-0.00578t}\"></span>. When <span data-math=\"m=0.05m_0\"></span>, <span data-math=\"0.05m_0=m_0e^{-0.00578t}\\Rightarrow e^{-0.00578t}=0.05\\Rightarrow-0.00578t=\\ln0.05\\Rightarrow t=520\"></span> seconds (to nearest 10 seconds).</p>"
+    ]
+  },
+  {
+    "id": "im/logarithms/natural-level-2/q5",
+    "question": "<p>The growth of a population of mice is modelled by <span data-math=\"N=50e^{0.1t}\"></span>, where <span data-math=\"N\"></span> is the number of mice and <span data-math=\"t\"></span> is measured in weeks.</p><p>(a) After how many weeks is the number of mice greater than 200?</p><p>(b) What is the rate of increase in the population after 5 weeks?</p><p>(c) Show that <span data-math=\"\\frac{\\mathrm dN}{\\mathrm dt}=kN\"></span>, giving the value of <span data-math=\"k\"></span>.</p><p>(d) What is the rate of increase in the population when there are 200 mice?</p><p>(e) Explain why this model is unlikely to be appropriate as <span data-math=\"N\"></span> becomes very large.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"N=50e^{0.1t}\"></span>. When <span data-math=\"N=200\"></span>, <span data-math=\"200=50e^{0.1t}\\Rightarrow e^{0.1t}=4\\Rightarrow0.1t=\\ln4\\Rightarrow t=13.86\"></span>. The population is greater than 200 after 14 weeks.</p>",
+      "<p>(b) <span data-math=\"\\frac{\\mathrm dN}{\\mathrm dt}=50\\times0.1e^{0.1t}=5e^{0.1t}\"></span>. When <span data-math=\"t=5\"></span>, <span data-math=\"\\frac{\\mathrm dN}{\\mathrm dt}=5e^{0.5}=8.24\"></span>. Rate of increase after 5 weeks is 8.24 mice / week.</p>",
+      "<p>(c) <span data-math=\"N=50e^{0.1t}\\Rightarrow e^{0.1t}=\\frac N{50}\"></span>, and <span data-math=\"\\frac{\\mathrm dN}{\\mathrm dt}=5\\times\\frac N{50}=\\frac N{10}\"></span>. The value of <span data-math=\"k\"></span> is 0.1.</p>",
+      "<p>(d) When <span data-math=\"N=200\"></span>, <span data-math=\"\\frac{\\mathrm dN}{\\mathrm dt}=\\frac{200}{10}=20\"></span>. The rate of increase is 20 mice / week.</p>",
+      "<p>(e) Resources such as food and space are unlikely to be able to sustain the population as it becomes very large. Also, the model takes no account of mice dying.</p>"
+    ]
+  }
+]

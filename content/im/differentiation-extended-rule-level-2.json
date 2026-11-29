@@ -1,0 +1,39 @@
+[
+  {
+    "id": "im/differentiation/extended-rule-level-2/q1",
+    "question": "<p>Differentiate the following functions with respect to <span data-math=\"x\"></span>:</p><p>(a) <span data-math=\"y=x^{-1/2}\"></span></p><p>(b) <span data-math=\"y=-\\frac1{x^4}\"></span></p><p>(c) <span data-math=\"y=(x-2)^2\\sqrt{x}\"></span></p><p>(d) <span data-math=\"y=\\frac{(x+1)^2}{\\sqrt{x}}\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y\\prime=-\\frac12x^{-3/2}=-\\frac1{2x^{3/2}}\"></span>.</p>",
+      "<p>(b) <span data-math=\"y\\prime=4x^{-5}=\\frac4{x^5}\"></span>.</p>",
+      "<p>(c) <span data-math=\"y=x^{5/2}-4x^{3/2}+4x^{1/2},\\quad y\\prime=\\frac52x^{3/2}-6x^{1/2}+2x^{-1/2}=\\frac12x^{1/2}(5x-12+\\frac4x)\"></span>.</p>",
+      "<p>(d) <span data-math=\"y=x^{3/2}+2x^{1/2}+x^{-1/2},\\quad y\\prime=\\frac32x^{1/2}+x^{-1/2}-\\frac12x^{-3/2}=\\frac12x^{1/2}(3+\\frac2x-\\frac1{x^2})\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/extended-rule-level-2/q2",
+    "question": "<p>(a) Find the coordinates of the point P where the graph of <span data-math=\"y=x^2+\\frac1x\"></span> crosses the <span data-math=\"x\"></span>-axis.</p><p>(b) Find the equations of the tangent and normal through the point P.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"0=x^2+\\frac1x\\Rightarrow x^3=-1\\Rightarrow x=-1\"></span>, so <span data-math=\"P=(-1,0)\"></span>.</p>",
+      "<p>(b) <span data-math=\"y\\prime=2x-\\frac1{x^2},\\quad y\\prime(-1)=-3\"></span>. Tangent: <span data-math=\"y-0=-3(x-(-1))\\Rightarrow y=-3x-3\"></span>. Normal gradient <span data-math=\"\\frac13\"></span>, giving <span data-math=\"y-0=\\frac13(x-(-1))\\Rightarrow3y=x+1\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/extended-rule-level-2/q3",
+    "question": "<p>Find any stationary points on the following curves and determine their nature</p><p>(a) <span data-math=\"y=x-\\frac4{x^2}\"></span></p><p>(b) <span data-math=\"y=\\sqrt{x}+\\frac1{\\sqrt{x}}\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=x-4x^{-2},\\quad y\\prime=1+8x^{-3}=0\\Rightarrow-1=8x^{-3}\\Rightarrow x^3=-8\\Rightarrow x=-2\"></span>. The derivative changes from positive to negative and <span data-math=\"y=-3\"></span>, so <span data-math=\"(-2,-3)\"></span> is a local maximum.</p>",
+      "<p>(b) <span data-math=\"y=x^{1/2}+x^{-1/2},\\quad y\\prime=\\frac12x^{-1/2}-\\frac12x^{-3/2}=0\\Rightarrow x^{-1/2}=x^{-3/2}\\Rightarrow1=x^{-1}\\Rightarrow x=1\"></span>. The derivative changes from negative to positive and <span data-math=\"y=2\"></span>, so <span data-math=\"(1,2)\"></span> is a local minimum.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/extended-rule-level-2/q4",
+    "question": "<p>The point P with <span data-math=\"x\"></span>-coordinate 1 lies on the curve <span data-math=\"y=\\frac2x\"></span>.</p><p>Q is the point where the normal at P meets the curve again.</p><p>R is the point where the tangents at P and Q meet.</p><p>Find the area of triangle PQR. Give your answer in exact form.</p>",
+    "steps": [
+      "<p><span data-math=\"P=(1,2),\\quad y\\prime=-\\frac2{x^2}\"></span>. At P the tangent gradient is −2 and the normal gradient is <span data-math=\"\\frac12\"></span>. The normal is <span data-math=\"y-2=\\frac12(x-1)\\Rightarrow y=\\frac12x+\\frac32\"></span>.</p>",
+      "<p>At Q: <span data-math=\"\\frac12x+\\frac32=\\frac2x\\Rightarrow x^2+3x-4=0\\Rightarrow (x-1)(x+4)=0\"></span>. The second intersection is <span data-math=\"Q=(-4,-\\frac12)\"></span>.</p>",
+      "<p>The tangent at P is <span data-math=\"y=-2x+4\"></span>; at Q its gradient is <span data-math=\"-\\frac18\"></span> and its equation is <span data-math=\"y=-\\frac18x-1\"></span>. Solving <span data-math=\"-2x+4=-\\frac18x-1\\Rightarrow5=\\frac{15}8x\\Rightarrow x=\\frac83,\\ y=-\\frac43\"></span> gives <span data-math=\"R=(\\frac83,-\\frac43)\"></span>.</p>",
+      "<img src=\"resources/im/diff32-q4.svg\" alt=\"Triangle PQR formed by the normal at P and tangents to the curve\">",
+      "<p><span data-math=\"PQ=\\sqrt{(1+4)^2+(2+\\frac12)^2}=\\sqrt{25+\\frac{25}4}=\\frac52\\sqrt5,\\qquad PR=\\sqrt{(1-\\frac83)^2+(2+\\frac43)^2}=\\sqrt{\\frac{25}9+\\frac{100}9}=\\frac53\\sqrt5\"></span>. The triangle is right-angled at P, so its area is <span data-math=\"\\frac12\\cdot\\frac52\\sqrt5\\cdot\\frac53\\sqrt5=\\frac{125}{12}\"></span>.</p>"
+    ]
+  }
+]

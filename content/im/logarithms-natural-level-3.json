@@ -1,0 +1,36 @@
+[
+  {
+    "id": "im/logarithms/natural-level-3/q1",
+    "question": "<p>(a) Sketch <span data-math=\"y=e^x\"></span> and <span data-math=\"y=4e^{-x}\"></span> on the same graph.</p><p>(b) Find the exact coordinates of their point of intersection.</p><p>(c) Repeat parts (a) and (b) for <span data-math=\"y=\\ln x\"></span> and <span data-math=\"y=2\\ln(x-1)\"></span>.</p>",
+    "steps": [
+      "<p>(a) Sketch the curves through <span data-math=\"(0,1)\"></span> and <span data-math=\"(0,4)\"></span>.</p><img src=\"resources/im/natural3-1.svg\" alt=\"Exponential and decaying exponential curves\">",
+      "<p>(b) At the intersection, <span data-math=\"e^x=4e^{-x}\\Rightarrow e^{2x}=4\\Rightarrow2x=\\ln4=2\\ln2\\Rightarrow x=\\ln2\"></span>. When <span data-math=\"x=\\ln2\"></span>, <span data-math=\"y=e^{\\ln2}=2\"></span>. The intersection is <span data-math=\"(\\ln2,2)\"></span>.</p>",
+      "<p>(c) Sketch the two logarithmic curves.</p><img src=\"resources/im/natural3-2.svg\" alt=\"Logarithmic curves with different vertical asymptotes\"><p>At intersection, <span data-math=\"\\ln x=2\\ln(x-1)=\\ln(x-1)^2\\Rightarrow x=(x-1)^2\\Rightarrow x^2-3x+1=0\"></span>. <span data-math=\"x=\\frac{3\\pm\\sqrt5}{2}\"></span>. The smaller solution makes <span data-math=\"x-1&lt;0\"></span> and is inadmissible. The intersection is <span data-math=\"\\left(\\frac{3+\\sqrt5}{2},\\ln\\frac{3+\\sqrt5}{2}\\right)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/logarithms/natural-level-3/q2",
+    "question": "<p>(a) Express <span data-math=\"10^x\"></span> in the form <span data-math=\"e^{x\\ln a}\"></span>, for a suitable constant <span data-math=\"a\"></span>.</p><p>(b) Prove that <span data-math=\"\\ln x=\\frac{\\log_{10}x}{\\log_{10}e}\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"10^x=(e^{\\ln10})^x=e^{x\\ln10}\"></span>; hence <span data-math=\"a=10\"></span>.</p>",
+      "<p>(b) Let <span data-math=\"y=\\ln x\"></span>. Then <span data-math=\"x=e^y\\Rightarrow\\log_{10}x=\\log_{10}e^y=y\\log_{10}e\"></span>. So <span data-math=\"\\ln x=y=\\frac{\\log_{10}x}{\\log_{10}e}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/logarithms/natural-level-3/q3",
+    "question": "<p>(a) Simplify <span data-math=\"\\ln(\\ln x^e)-\\ln(\\ln x)\"></span>.</p><p>(b) Solve the equation <span data-math=\"e^{\\ln x}+\\ln e^x=3\"></span>.</p><p>(c) Solve the equation <span data-math=\"e^{2\\ln x}+2\\ln e^x=3\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\ln(\\ln x^e)-\\ln(\\ln x)=\\ln(e\\ln x)-\\ln(\\ln x)=\\ln e+\\ln(\\ln x)-\\ln(\\ln x)=1\"></span> for <span data-math=\"x&gt;1\"></span>.</p>",
+      "<p>(b) <span data-math=\"e^{\\ln x}+\\ln e^x=3\\Rightarrow x+x=3\\Rightarrow x=\\frac32\"></span>.</p>",
+      "<p>(c) <span data-math=\"e^{2\\ln x}+2\\ln e^x=3\\Rightarrow x^2+2x=3\\Rightarrow(x+3)(x-1)=0\"></span>. <span data-math=\"x&gt;0\"></span>, so <span data-math=\"x=1\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/logarithms/natural-level-3/q4",
+    "question": "<p>(a) Show that <span data-math=\"2x-1\"></span> is a factor of <span data-math=\"2x^3-x^2-8x+4\"></span>.</p><p>(b) Hence, or otherwise, solve the equation <span data-math=\"2e^{3x}-e^{2x}-8e^x+4=0\"></span>, giving each root as a multiple of <span data-math=\"\\ln2\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"f(x)=2x^3-x^2-8x+4\"></span>; <span data-math=\"f(\\frac12)=2(\\frac12)^3-(\\frac12)^2-8(\\frac12)+4=\\frac14-\\frac14-4+4=0\"></span>. Hence <span data-math=\"2x-1\"></span> is a factor.</p>",
+      "<p>(b) Let <span data-math=\"y=e^x\"></span>. <span data-math=\"2y^3-y^2-8y+4=0\\Rightarrow(2y-1)(y^2-4)=0\\Rightarrow(2y-1)(y-2)(y+2)=0\"></span>. <span data-math=\"y=\\frac12,2,-2\"></span>. <span data-math=\"e^x&gt;0\"></span>, so <span data-math=\"e^x=\\frac12\\Rightarrow x=-\\ln2\"></span> or <span data-math=\"e^x=2\\Rightarrow x=\\ln2\"></span>.</p>"
+    ]
+  }
+]

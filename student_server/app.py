@@ -25,7 +25,7 @@ from .admin_view import ADMIN_PAGE
 
 _PH = PasswordHasher()
 # NAV-091: one last module and one latest selection per module for each signed-in account.
-PREFERENCE_PAGES = {'skill': '', 'textbook': 'textbook-view.html', 'resources': 'teaching-chapters.html', 'papers': 'papers.html'}
+PREFERENCE_PAGES = {'courses': '', 'skill': 'by-skill.html', 'textbook': 'textbook-view.html', 'resources': 'teaching-chapters.html', 'papers': 'papers.html'}
 PREFERENCE_MODULES = {'student': frozenset(PREFERENCE_PAGES), 'staff': frozenset(PREFERENCE_PAGES) | {'exam'}}
 PREFERENCE_STATE_LIMIT = 12000
 # Pupils in these classes default to Further Maths A level; every other pupil to Maths A level.
@@ -422,7 +422,13 @@ def create_app(overrides: dict | None = None) -> Flask:
         target = safe_next(next_value)
         if target or fragment:
             return (target or url_for('index')) + fragment
-        last = read_preferences(session_row).get('last')
+        preferences = read_preferences(session_row)
+        last = preferences.get('last')
+        if last == 'courses':
+            course = preferences.get('modules', {}).get('courses', {})
+            route = course.get('route', '') if isinstance(course, dict) else ''
+            if isinstance(route, str) and re.fullmatch(r'#(?:home|year(?:9|10|11)|teach/(?:Core|Higher|Advanced)|graphs)', route):
+                return url_for('index') + route
         page = PREFERENCE_PAGES.get(last or '', '')
         return url_for('private_asset', asset=page) if page else url_for('index')
 

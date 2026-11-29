@@ -18,7 +18,7 @@ function mountFooterTracers(main) {
 
   function render() {
     if (!width || !height) return;
-    let local = (elapsed / 1000) % cycle;
+    let local = (elapsed / 500) % cycle;
     for (const [draw, seconds] of playlist) {
       const duration = seconds + hold + fade;
       if (local >= duration) {

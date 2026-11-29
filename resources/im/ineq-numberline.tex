@@ -1,0 +1,7 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}
+\begin{tikzpicture}[x=.65cm,y=.55cm]
+\draw[->] (-4,3)--(5,3);\foreach \x in {-3,-2,-1,0,1,2,3,4} \draw (\x,3.1)--(\x,2.9) node[above] {\scriptsize $\x$};
+\draw[blue,->] (-1,2.2)--(-4,2.2);\draw[blue,->] (1.5,2.2)--(5,2.2);\fill[blue] (-1,2.2) circle (2pt) (1.5,2.2) circle (2pt);
+\draw[blue,->] (4,1.4)--(-4,1.4);\fill[white,draw=blue] (4,1.4) circle (2pt);
+\draw[red,->] (-1,.6)--(-4,.6);\draw[red] (1.5,.6)--(4,.6);\fill[red] (-1,.6) circle (2pt) (1.5,.6) circle (2pt);\fill[white,draw=red] (4,.6) circle (2pt);
+\end{tikzpicture}\end{document}

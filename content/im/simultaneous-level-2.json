@@ -1,0 +1,46 @@
+[
+  {
+    "id": "im/simultaneous/level-2/q1",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Solve the following simultaneous equations.</p><p>(a) <span data-math=\"\\begin{aligned}7x^2+y^2=64\\\\x+y=4\\end{aligned}\"></span></p><p>(b) <span data-math=\"\\begin{aligned}3x^2-2y^2=-5\\\\y-x=1\\end{aligned}\"></span></p><p>(c) <span data-math=\"\\begin{aligned}p^2+pq=2\\\\q-p=3\\end{aligned}\"></span></p><p>(d) <span data-math=\"\\begin{aligned}8a^2-b^2=2\\\\2a+b=1\\end{aligned}\"></span></p>",
+    "steps": [
+      "<p>Make sure you know how to use your calculator to check you have the right solution to each question.</p><p>(a) <span data-math=\"y=4-x\\Rightarrow7x^2+(4-x)^2=64\\Rightarrow7x^2+16-8x+x^2=64\\Rightarrow8x^2-8x-48=0\\Rightarrow x^2-x-6=0\\Rightarrow(x-3)(x+2)=0\"></span>. When <span data-math=\"x=3,\\ y=4-3=1\"></span>; when <span data-math=\"x=-2,\\ y=4-(-2)=6\"></span>. Solutions <span data-math=\"(3,1)\"></span> and <span data-math=\"(-2,6)\"></span>. Checks: <span data-math=\"7(3)^2+1^2=63+1=64,\\quad7(-2)^2+6^2=28+36=64\"></span>.</p>",
+      "<p>(b) <span data-math=\"y=1+x\\Rightarrow3x^2-2(1+x)^2=-5\\Rightarrow3x^2-2(1+2x+x^2)=-5\\Rightarrow3x^2-2-4x-2x^2=-5\\Rightarrow x^2-4x+3=0\\Rightarrow(x-1)(x-3)=0\"></span>. When <span data-math=\"x=1,\\ y=1+1=2\"></span>; when <span data-math=\"x=3,\\ y=1+3=4\"></span>. Solutions <span data-math=\"(1,2)\"></span> and <span data-math=\"(3,4)\"></span>. Checks: <span data-math=\"3(1)^2-2(2)^2=3-8=-5,\\quad3(3)^2-2(4)^2=27-32=-5\"></span>.</p>",
+      "<p>(c) <span data-math=\"q=3+p\\Rightarrow p^2+p(3+p)=2\\Rightarrow p^2+3p+p^2=2\\Rightarrow2p^2+3p-2=0\\Rightarrow(2p-1)(p+2)=0\"></span>. When <span data-math=\"p=\\frac12,\\ q=3+\\frac12=\\frac72\"></span>; when <span data-math=\"p=-2,\\ q=3-2=1\"></span>. Solutions <span data-math=\"(p,q)=(\\frac12,\\frac72),(-2,1)\"></span>. Checks: <span data-math=\"\\frac14+\\frac74=2,\\quad4-2=2\"></span>.</p>",
+      "<p>(d) <span data-math=\"b=1-2a\\Rightarrow8a^2-(1-2a)^2=2\\Rightarrow8a^2-(1-4a+4a^2)=2\\Rightarrow8a^2-1+4a-4a^2=2\\Rightarrow4a^2+4a-3=0\\Rightarrow(2a+3)(2a-1)=0\"></span>. When <span data-math=\"a=-\\frac32,\\ b=1-2\\times(-\\frac32)=4\"></span>; when <span data-math=\"a=\\frac12,\\ b=1-2\\times\\frac12=0\"></span>. Solutions <span data-math=\"(a,b)=(-\\frac32,4),(\\frac12,0)\"></span>. Checks: <span data-math=\"8\\times\\frac94-16=2,\\quad8\\times\\frac14-0=2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/simultaneous/level-2/q2",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Solve the following simultaneous equations.</p><p>(a) <span data-math=\"\\begin{aligned}x+y=9\\\\x^2-3xy+2y^2=0\\end{aligned}\"></span></p><p>(b) <span data-math=\"\\begin{aligned}y=4x\\\\3y^2-2xy=160\\end{aligned}\"></span></p><p>(c) <span data-math=\"\\begin{aligned}xy=8\\\\3x-y=10\\end{aligned}\"></span></p><p>(d) <span data-math=\"\\begin{aligned}x(y-1)=9\\\\2x+y=20\\end{aligned}\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=9-x\\Rightarrow x^2-3x(9-x)+2(9-x)^2=0\\Rightarrow2x^2-21x+54=0\\Rightarrow(2x-9)(x-6)=0\"></span>. <span data-math=\"(x,y)=(\\frac92,\\frac92),(6,3)\"></span>.</p>",
+      "<p>(b) <span data-math=\"y=4x\\Rightarrow3(4x)^2-2x(4x)=160\\Rightarrow40x^2=160\"></span>. <span data-math=\"(x,y)=(2,8),(-2,-8)\"></span>.</p>",
+      "<p>(c) <span data-math=\"y=\\frac8x\\Rightarrow3x-\\frac8x=10\\Rightarrow3x^2-8=10x\\Rightarrow3x^2-10x-8=0\\Rightarrow(x-4)(3x+2)=0\"></span>. <span data-math=\"(x,y)=(4,2),(-\\frac23,-12)\"></span>.</p>",
+      "<p>(d) <span data-math=\"x=\\frac9{y-1}\\Rightarrow2\\frac9{y-1}+y=20\\Rightarrow18+y(y-1)=20(y-1)\\Rightarrow y^2-21y+38=0\\Rightarrow(y-2)(y-19)=0\"></span>. <span data-math=\"(x,y)=(9,2),(\\frac12,19)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/simultaneous/level-2/q3",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>In each of the following questions, find where the two curves cross, and show the crossing points on a sketch.</p><p>(a) <span data-math=\"\\begin{aligned}y=3x-2\\\\y=x^2-3x-9\\end{aligned}\"></span></p><p>(b) <span data-math=\"\\begin{aligned}y+2x=3\\\\y=6+4x-x^2\\end{aligned}\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"3x-2=x^2-3x-9\\Rightarrow x^2-6x-7=0\\Rightarrow(x-7)(x+1)=0\"></span>. Intersections <span data-math=\"(7,19)\"></span> and <span data-math=\"(-1,-5)\"></span>.</p><img src=\"resources/im/sim2-1.svg\" alt=\"Line and quadratic crossing twice\">",
+      "<p>(b) <span data-math=\"-2x+3=6+4x-x^2\\Rightarrow x^2-6x-3=0\\Rightarrow x=\\frac{6\\pm\\sqrt{36+12}}2=3\\pm2\\sqrt3\"></span>. Intersections <span data-math=\"(3+2\\sqrt3,-3-4\\sqrt3)\\approx(6.46,-9.93)\"></span> and <span data-math=\"(3-2\\sqrt3,-3+4\\sqrt3)\\approx(-0.46,3.93)\"></span>.</p><img src=\"resources/im/sim2-2.svg\" alt=\"Line and quadratic crossing twice\">"
+    ]
+  },
+  {
+    "id": "im/simultaneous/level-2/q4",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>(a) By completing the square, find the coordinates of the vertex of the curve with equation <span data-math=\"y=x^2+x+1\"></span>.</p><p>(b) Find the coordinates of the point where the line <span data-math=\"y=5x-3\"></span> intersects the curve <span data-math=\"y=x^2+x+1\"></span>.</p><p>(c) Interpret your result by sketching the graph of the line and the curve.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2+x+1=(x+\\frac12)^2+\\frac34\"></span>. Vertex <span data-math=\"(-\\frac12,\\frac34)\"></span>.</p>",
+      "<p>(b) <span data-math=\"x^2+x+1=5x-3\\Rightarrow x^2-4x+4=0\\Rightarrow(x-2)^2=0\"></span>. <span data-math=\"x=2,\\ y=7\"></span> gives <span data-math=\"(2,7)\"></span>.</p>",
+      "<p>(c) The graph has exactly one crossing point, so the line is tangent.</p><img src=\"resources/im/sim2-3.svg\" alt=\"Line tangent to quadratic at two seven\">"
+    ]
+  },
+  {
+    "id": "im/simultaneous/level-2/q5",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>The line <span data-math=\"y=2x-3\"></span> meets the curve <span data-math=\"y=x^2+kx+6\"></span> at exactly one point. Find the possible values of <span data-math=\"k\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"x^2+kx+6=2x-3\\Rightarrow x^2+(k-2)x+9=0\"></span>. Here <span data-math=\"a=1,\\ b=k-2,\\ c=9\"></span>. The line touches the curve when <span data-math=\"\\Delta=(k-2)^2-4(1)(9)=0\"></span>. <span data-math=\"(k-2)^2=36\\Rightarrow k-2=\\pm6\\Rightarrow k=2\\pm6\\Rightarrow k=-4\\text{ or }8\"></span>.</p>"
+    ]
+  }
+]

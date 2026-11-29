@@ -55,6 +55,7 @@ class PapersSelection(unittest.TestCase):
         self.context = self.browser.new_context(service_workers='block')
         self.page = self.context.new_page()
         self.page.route('**/papers-print.js', lambda route: route.fulfill(content_type='text/javascript', body='window.LUISA_PAPERS_PRINT={create:async (rows,opts)=>{window.testPaperSnapshot=rows;window.testPrintOptions=opts;return {warnings:[]}}};'))
+        self.page.route('**/im-catalogue.json', lambda route: route.fulfill(json={'version': 1, 'questions': []}))
         self.page.route('**/practice-catalogue.json', lambda route: route.fulfill(content_type='application/json', body=json.dumps({'version':1,'questions':[]})))
         self.page.route('**/exam-catalogue.json', lambda route: route.fulfill(content_type='application/json', body=json.dumps({'version':1,'questions':[]})))
         self.page.route('**/madas-catalogue.json', lambda route: route.fulfill(content_type='application/json', body=json.dumps({'version': 1, 'questions': []})))
@@ -96,7 +97,7 @@ class PapersSelection(unittest.TestCase):
         self.assertIn(['old-spec/rev11-01', 'exam/edexcel-9fm0-01-2019-june/q2'], pairs)
         self.assertIn(['old-spec/rev10-04', 'pmt/pure-core-2/ch3/q3'], pairs)
 
-    def test_madas_and_teacher_options_are_independent(self):
+    def test_madas_source_controls_both_practice_and_exam(self):
         self.page.unroute('**/madas-catalogue.json')
         self.page.unroute('**/papers-print.js')
         self.page.reload()
@@ -104,27 +105,53 @@ class PapersSelection(unittest.TestCase):
         for source in ('practice', 'exam-style', 'past-papers'):
             self.page.locator('#papers-source-' + source).uncheck()
         self.page.locator('#papers-exam > summary').click()
-        self.page.locator('#papers-exam-madas').check()
-        self.assertEqual(self.page.evaluate('LUISA_PAPERS_BUILDER.pool().length'), 0)
-        self.assertTrue(self.page.locator('#papers-exam-generate').is_enabled())
-        self.page.locator('#papers-source-madas').check()
-        self.page.locator('#papers-exam-madas').uncheck()
         self.assertTrue(self.page.locator('#papers-exam-generate').is_disabled())
-        self.assertEqual(self.page.evaluate('LUISA_PAPERS_BUILDER.withoutDuplicateCopies(LUISA_PAPERS_BUILDER.pool()).length'), 1018)
-        self.page.locator('#papers-exam > summary').click()  # Ordinary paper keeps its independent MADAS setting.
-        for band, count in [('medium', 366), ('difficult', 363), ('very-difficult', 289)]:
-            self.page.locator('#papers-difficulty').select_option(band)
-            self.assertEqual(self.page.evaluate('LUISA_PAPERS_BUILDER.pool().length'), count)
-        self.page.locator('#papers-browse').click()
-        self.page.wait_for_selector('[data-add]')
-        self.assertRegex(self.page.locator('.question-card').first.inner_text(), r'MADAS (?:A-level|AS) (?:Applied|Pure) Paper')
-        self.assertEqual(self.page.locator('.question-card .question-context').count(), 0)
-        self.page.locator('#papers-exam > summary').click()
-        self.page.locator('#papers-exam-madas').check()
+        self.page.locator('#papers-source-madas').check()
+        self.assertEqual(self.page.evaluate('LUISA_PAPERS_BUILDER.pool().length'), 1018)
+        self.assertTrue(self.page.locator('#papers-exam-generate').is_enabled())
+        self.assertEqual(self.page.locator('#papers-exam-madas').count(), 0)
         self.page.reload()
         self.page.wait_for_selector('#papers-source-madas:enabled')
-        self.assertTrue(self.page.locator('#papers-exam-madas').is_checked())
-        self.assertEqual(self.page.locator('#papers-difficulty').input_value(), 'very-difficult')
+        self.assertTrue(self.page.locator('#papers-source-madas').is_checked())
+        self.page.locator('#papers-source-madas').uncheck()
+        self.assertTrue(self.page.locator('#papers-exam-generate').is_disabled())
+
+    def test_im_hierarchy_filter_and_restore(self):
+        self.page.unroute('**/im-catalogue.json')
+        self.page.reload()
+        self.page.wait_for_selector('#papers-source-im:enabled')
+        self.assertTrue(self.page.locator('#papers-im-section-field').is_hidden())
+        for source in ('practice', 'exam-style', 'past-papers'):
+            self.page.locator('#papers-source-' + source).uncheck()
+        self.page.locator('#papers-source-im').check()
+        section = 'Surds and indices · surds · Level 1'
+        self.page.locator('#papers-im-section').select_option(label='Year 1 Pure · ' + section)
+        saved_section = self.page.locator('#papers-im-section').input_value()
+        rows = self.page.evaluate('LUISA_PAPERS_BUILDER.pool().map(q => [q.sourceKind, q.topicSummary])')
+        self.assertTrue(rows)
+        self.assertTrue(all(row == ['im', section] for row in rows))
+        self.page.reload()
+        self.page.wait_for_selector('#papers-source-im:enabled')
+        self.assertEqual(self.page.locator('#papers-im-section').input_value(), saved_section)
+        self.page.locator('#papers-source-im').uncheck()
+        self.assertTrue(self.page.locator('#papers-im-section-field').is_hidden())
+
+    def test_im_exercises_are_excluded_from_teacher_exam(self):
+        self.page.unroute('**/papers-print.js')
+        self.page.unroute('**/im-catalogue.json')
+        self.page.reload()
+        self.page.wait_for_selector('#papers-source-im:enabled')
+        for source in ('practice', 'exam-style', 'past-papers'):
+            self.page.locator('#papers-source-' + source).uncheck()
+        self.page.locator('#papers-source-im').check()
+        self.assertGreater(self.page.evaluate('LUISA_PAPERS_BUILDER.pool().length'), 4)
+        self.page.locator('#papers-exam > summary').click()
+        self.page.locator('#papers-browse').click()
+        self.page.wait_for_selector('.question-card')
+        self.assertGreater(self.page.locator('.question-card').count(), 0)
+        self.assertTrue(all('topic assessment' in text for text in self.page.locator('.question-card .source-label').all_text_contents()))
+        self.page.locator('.question-card button[data-add]').first.click()
+        self.assertIn('10 marks', self.page.locator('#papers-exam-summary').inner_text())
 
     def test_old_madas_copies_and_difficulty_restore_to_their_survivors(self):
         self.page.unroute('**/madas-catalogue.json')
@@ -142,7 +169,7 @@ class PapersSelection(unittest.TestCase):
             self.assertEqual(self.page.evaluate('LUISA_PAPERS_BUILDER.snapshot().map(q=>q.id)'), list(moves.values()))
             self.assertNotIn('skips', self.page.locator('#filter-title').inner_text())
 
-    def test_exam_order_preserves_excluded_madas_positions(self):
+    def test_exam_order_includes_selected_madas(self):
         for url in ('**/madas-catalogue.json', '**/exam-catalogue.json', '**/papers-print.js'):
             self.page.unroute(url)
         self.page.reload()
@@ -157,7 +184,7 @@ class PapersSelection(unittest.TestCase):
             builder.arrange(await builder.load(ids.map(id => builder.pool().find(row => row.id === id))));
         }""", ids)
         self.page.locator('#papers-exam-order').click()
-        self.assertEqual(self.page.evaluate('LUISA_PAPERS_BUILDER.snapshot().at(-1).id'), ids[-1])
+        self.assertCountEqual(self.page.evaluate('LUISA_PAPERS_BUILDER.snapshot().map(row => row.id)'), ids)
         self.assertTrue(self.page.locator('#papers-exam-order-warning').is_hidden())
 
     def generate(self, count):
@@ -809,7 +836,7 @@ class PapersSelection(unittest.TestCase):
         eligible = self.page.locator('#papers-exam-eligible').inner_text()
         pool = self.page.evaluate('LUISA_PAPERS_BUILDER.pool().length')
         self.assertGreater(pool, 500)
-        self.assertEqual(eligible, f'0 of {pool:,} questions in the chosen sources and topics have an official mark scheme and can go in an exam paper.')
+        self.assertEqual(eligible, f'0 of {pool:,} questions in the chosen sources and topics have an eligible mark scheme and can go in an exam paper.')
         self.assertTrue(self.page.locator('#papers-exam-generate').is_disabled())
         self.page.locator('#papers-source-practice').check()
         self.assertTrue(self.page.locator('#papers-exam-generate').is_disabled())
@@ -820,7 +847,7 @@ class PapersSelection(unittest.TestCase):
         self.page.locator('#papers-source-past-papers').check()
         counts = self.page.evaluate("[LUISA_PAPERS_BUILDER.pool().length, LUISA_PAPERS_BUILDER.pool().filter(r => r.markScheme === 'official').length, LUISA_PAPERS_BUILDER.pool().filter(r => r.sourceKind === 'past-exam').length]")
         self.assertEqual(counts[1], counts[2])
-        self.assertEqual(self.page.locator('#papers-exam-eligible').inner_text(), f'{counts[1]:,} of {counts[0]:,} questions in the chosen sources and topics have an official mark scheme and can go in an exam paper.')
+        self.assertEqual(self.page.locator('#papers-exam-eligible').inner_text(), f'{counts[1]:,} of {counts[0]:,} questions in the chosen sources and topics have an eligible mark scheme and can go in an exam paper.')
         for seed in range(3):
             with self.subTest(mixed_seed=seed):
                 report = self.timed(32)
@@ -867,7 +894,7 @@ class PapersSelection(unittest.TestCase):
         self.assertEqual(self.page.locator('#papers-source-pmt').count(), 0)
         self.assertNotIn('PMT', self.page.locator('.source-fieldset').inner_text())
         self.assertEqual(self.page.locator('.source-fieldset input[type=checkbox]').evaluate_all('n => n.map(x => x.id)'),
-                         ['papers-source-practice', 'papers-source-exam-style', 'papers-source-madas', 'papers-source-past-papers', 'papers-source-old-spec'])
+                         ['papers-source-practice', 'papers-source-exam-style', 'papers-source-im', 'papers-source-madas', 'papers-source-past-papers', 'papers-source-old-spec'])
         for source in ('practice', 'past-papers'):
             self.page.locator('#papers-source-' + source).uncheck()
         pool = self.page.evaluate("(() => { const p = LUISA_PAPERS_BUILDER.pool(); return [p.length, p.filter(r => r.sourceKind === 'pmt').length, p.filter(r => r.sourceKind === 'pmt' && r.bank !== 'exam-style').length]; })()")
@@ -876,7 +903,7 @@ class PapersSelection(unittest.TestCase):
         self.assertEqual(self.page.locator('#papers-count').get_attribute('max'), str(pool[0]))
         self.page.locator('#papers-exam summary').click()
         self.assertEqual(self.page.locator('#papers-exam-eligible').inner_text(),
-                         f'{len(rows)} of {pool[0]:,} questions in the chosen sources and topics have an official mark scheme and can go in an exam paper.')
+                         f'{len(rows)} of {pool[0]:,} questions in the chosen sources and topics have an eligible mark scheme and can go in an exam paper.')
         # Drawn from the selected course, book and chapters: Core Pure 1 alone holds the 58 Core Pure 1 questions and any
         # Core Pure 2 question that also carries a Core Pure 1 chapter.
         self.page.locator('#papers-course').select_option('further-maths-a-level')

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "im/differentiation/maxmin-level-1/q1",
+    "question": "<p>Find the range of values of <span data-math=\"x\"></span> for which <span data-math=\"f(x)=2x^2-3x+1\"></span> is an increasing function.</p>",
+    "steps": [
+      "<p><span data-math=\"f(x)=2x^2-3x+1,\\quad f&#x27;(x)=4x-3\"></span>. When <span data-math=\"f(x)\"></span> is increasing, <span data-math=\"f&#x27;(x)&gt;0\\Rightarrow4x-3&gt;0\\Rightarrow4x&gt;3\\Rightarrow x&gt;\\frac34\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/maxmin-level-1/q2",
+    "question": "<p>Find the range of values of <span data-math=\"x\"></span> for which <span data-math=\"f(x)=4+7x-3x^2\"></span> is a decreasing function.</p>",
+    "steps": [
+      "<p><span data-math=\"f(x)=4+7x-3x^2,\\quad f&#x27;(x)=7-6x\"></span>. When <span data-math=\"f(x)\"></span> is decreasing, <span data-math=\"f&#x27;(x)&lt;0\\Rightarrow7-6x&lt;0\\Rightarrow7&lt;6x\\Rightarrow x&gt;\\frac76\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/maxmin-level-1/q3",
+    "question": "<p>The diagrams below show the graphs of four functions: <span data-math=\"f(x),\\ g(x),\\ p(x)\"></span> and <span data-math=\"q(x)\"></span>.</p><img src=\"resources/im/maxmin-match.svg\" alt=\"Graphs of four functions f, g, p and q, and four candidate gradient functions A, B, C and D\"><p>The diagrams below show the gradient functions of <span data-math=\"f(x),\\ g(x),\\ p(x)\"></span> and <span data-math=\"q(x)\"></span>. Match the diagrams A, B, C and D to the equations <span data-math=\"y=f&#x27;(x),\\ y=g&#x27;(x),\\ y=p&#x27;(x)\"></span> and <span data-math=\"y=q&#x27;(x)\"></span>.</p>",
+    "steps": [
+      "<p>The gradient of <span data-math=\"f(x)\"></span> starts as negative, becomes zero and then becomes positive. This could be either C or D, but in C the gradient is zero when <span data-math=\"x=0\"></span>, so it must be D.</p>",
+      "<p>The gradient of <span data-math=\"g(x)\"></span> starts as positive, is zero when <span data-math=\"x=0\"></span> and then becomes negative. This is graph B.</p>",
+      "<p>The gradient of <span data-math=\"p(x)\"></span> is a constant positive value. This is graph A.</p>",
+      "<p>The gradient of <span data-math=\"q(x)\"></span> starts as negative, becomes zero when <span data-math=\"x=0\"></span>, and then becomes positive. This is graph C.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/maxmin-level-1/q4",
+    "question": "<p>A curve has equation <span data-math=\"y=x^3+6x^2+9x\"></span>.</p><p>(a) Differentiate the function to obtain <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}\"></span>.</p><p>(b) Find the <span data-math=\"x\"></span>-coordinates of the points where <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=0\"></span> and hence the coordinates of the turning points on the curve.</p><p>(c) By considering the sign of <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}\"></span> on either side of the turning points, determine whether the turning points are maximum or minimum points.</p><p>(d) Sketch the curve showing the turning points and points of intersection with the axes.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=x^3+6x^2+9x\\Rightarrow\\frac{\\mathrm dy}{\\mathrm dx}=3x^2+12x+9\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=0\\Rightarrow3x^2+12x+9=0\\Rightarrow x^2+4x+3=0\\Rightarrow(x+1)(x+3)=0\\Rightarrow x=-1\\ \\text{or}\\ -3\"></span>.</p><p>When <span data-math=\"x=-1\"></span>, <span data-math=\"y=(-1)^3+6(-1)^2+9(-1)=-1+6-9=-4\"></span>. When <span data-math=\"x=-3\"></span>, <span data-math=\"y=(-3)^3+6(-3)^2+9(-3)=-27+54-27=0\"></span>. The turning points are <span data-math=\"(-1,-4)\"></span> and <span data-math=\"(-3,0)\"></span>.</p>",
+      "<p>(c) The gradient is positive for <span data-math=\"x&lt;-3\"></span>, zero at <span data-math=\"x=-3\"></span>, negative for <span data-math=\"-3&lt;x&lt;-1\"></span>, zero at <span data-math=\"x=-1\"></span>, and positive for <span data-math=\"x&gt;-1\"></span>. The point <span data-math=\"(-3,0)\"></span> is a maximum and <span data-math=\"(-1,-4)\"></span> is a minimum.</p>",
+      "<p>(d) <span data-math=\"y=x^3+6x^2+9x=x(x^2+6x+9)=x(x+3)^2\"></span>. The graph cuts the <span data-math=\"x\"></span>-axis at <span data-math=\"x=0\"></span> and <span data-math=\"x=-3\"></span> (repeated). The graph cuts the <span data-math=\"y\"></span>-axis at <span data-math=\"y=0\"></span>.</p><img src=\"resources/im/maxmin-cubic.svg\" alt=\"Cubic curve with turning points\">"
+    ]
+  }
+]

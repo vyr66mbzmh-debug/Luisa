@@ -1,0 +1,26 @@
+[
+  {
+    "id": "im/inequalities/level-3/q1",
+    "question": "<p>Daniel is less than half his mother’s age, though the sum of their ages is greater than sixty. Daniel was born on his mother’s twenty-sixth birthday. By expressing these facts as two inequalities and one equation, find the range of possible ages for Daniel.</p>",
+    "steps": [
+      "<p>If Daniel’s age is <span data-math=\"x\"></span> years, and his mother’s age is <span data-math=\"y\"></span> years, then <span data-math=\"x&lt;\\frac12y,\\quad x+y&gt;60,\\quad y=26+x\"></span>.</p>",
+      "<p>Substituting gives <span data-math=\"2x&lt;26+x\\Rightarrow x&lt;26\"></span> and <span data-math=\"x+(26+x)&gt;60\\Rightarrow2x&gt;34\\Rightarrow x&gt;17\"></span>. So <span data-math=\"17&lt;x&lt;26\"></span>. If ages are recorded in completed whole years, Daniel’s age is between 18 and 25 inclusive.</p>"
+    ]
+  },
+  {
+    "id": "im/inequalities/level-3/q2",
+    "question": "<p>A room in a new hotel is designed so that its length <span data-math=\"x\"></span> metres is 3 metres greater than its width. Because of the budget for carpet, the area is to be no more than 88 square metres, while for display purposes the perimeter of the room must be at least 30 metres. Write down two inequalities, and find the possible values for <span data-math=\"x\"></span>.</p>",
+    "steps": [
+      "<img src=\"resources/im/ineq3-1.svg\" alt=\"Rectangle with length x and width x minus 3\"><p>Area: <span data-math=\"x(x-3)\\leq88\"></span>. Perimeter: <span data-math=\"2x+2(x-3)\\geq30\"></span>.</p><p><span data-math=\"x^2-3x-88\\leq0\\Rightarrow(x-11)(x+8)\\leq0\\Rightarrow-8\\leq x\\leq11\"></span>. Since <span data-math=\"x-3\"></span> is a length, <span data-math=\"x&gt;3\"></span>.</p>",
+      "<p>The perimeter condition gives <span data-math=\"4x-6\\geq30\\Rightarrow x\\geq9\"></span>. Combining the inequalities gives <span data-math=\"9\\leq x\\leq11\"></span> metres.</p>"
+    ]
+  },
+  {
+    "id": "im/inequalities/level-3/q3",
+    "question": "<p>A work of art includes a large cone. The volume of the cone is to be at most 25 cubic metres, and the length of the slant height of the cone is to be less than twice the radius. Write down two inequalities, and find the maximum height of the cone, to 3 significant figures.</p>",
+    "steps": [
+      "<img src=\"resources/im/ineq3-2.svg\" alt=\"Cone with height h, radius r and slant height l\"><p>Volume of cone <span data-math=\"=\\frac13\\pi r^2h\\Rightarrow\\frac13\\pi r^2h\\leq25\"></span>. For the slant height, <span data-math=\"l&lt;2r\"></span> and <span data-math=\"l^2=r^2+h^2\"></span>, so <span data-math=\"r^2+h^2&lt;4r^2\\Rightarrow r^2&gt;\\frac13h^2\"></span>.</p>",
+      "<p>Thus <span data-math=\"\\frac19\\pi h^3&lt;25\\Rightarrow h^3&lt;\\frac{225}{\\pi}\\Rightarrow h&lt;\\sqrt[3]{225/\\pi}\\approx4.15\\ \\mathrm m\"></span> (3 s.f.). The strict slant-height condition means this is an upper bound, not an attained maximum.</p>"
+    ]
+  }
+]

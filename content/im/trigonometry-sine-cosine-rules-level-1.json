@@ -1,0 +1,62 @@
+[
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-1/q1",
+    "question": "<p>Solve the triangle ABC in which A = 66°, B = 42° and <span data-math=\"c=12\"></span> cm.</p>",
+    "steps": [
+      "<img src=\"resources/im/trig31-2.svg\" alt=\"Triangle ABC\"><p><span data-math=\"C=180^\\circ-66^\\circ-42^\\circ=72^\\circ\"></span>. By the sine rule <span data-math=\"\\frac a{\\sin A}=\\frac c{\\sin C},\\quad\\frac b{\\sin B}=\\frac c{\\sin C}\"></span>, so <span data-math=\"a=\\frac{12\\sin66^\\circ}{\\sin72^\\circ}=11.53\\text{ cm},\\quad b=\\frac{12\\sin42^\\circ}{\\sin72^\\circ}=8.44\\text{ cm}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-1/q2",
+    "question": "<p>Find two possible values of <span data-math=\"c\"></span> in triangle ABC given that <span data-math=\"a=16\"></span> cm, <span data-math=\"b=10\"></span> cm, and B = 30°.</p>",
+    "steps": [
+      "<p><span data-math=\"\\sin A=\\frac{16\\sin30^\\circ}{10}=0.8\\Rightarrow A=53.1^\\circ\\text{ or }126.9^\\circ\"></span>. Thus <span data-math=\"C=96.9^\\circ\\text{ or }23.1^\\circ\"></span> and <span data-math=\"c=\\frac{10\\sin C}{\\sin30^\\circ}=19.9\\text{ cm or }7.9\\text{ cm}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-1/q3",
+    "question": "<p>Solve the triangle ABC in which <span data-math=\"a=6\"></span> cm, <span data-math=\"b=9\"></span> cm and C = 97°.</p>",
+    "steps": [
+      "<img src=\"resources/im/trig31-sol-3.svg\" alt=\"Triangle for question 3\"><p><span data-math=\"c^2=9^2+6^2-2(9)(6)\\cos97^\\circ\\Rightarrow c=11.4\\text{ cm}\"></span>. <span data-math=\"\\frac{\\sin A}{6}=\\frac{\\sin97^\\circ}{11.4}\\Rightarrow\\sin A=\\frac{6\\sin97^\\circ}{11.4}\\Rightarrow A=31.5^\\circ,\\quad B=180^\\circ-97^\\circ-31.5^\\circ=51.5^\\circ\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-1/q4",
+    "question": "<p>Solve the triangle PQR in which <span data-math=\"p=8\"></span> cm, <span data-math=\"q=9\"></span> cm and <span data-math=\"r=10\"></span> cm.</p>",
+    "steps": [
+      "<img src=\"resources/im/trig31-sol-4.svg\" alt=\"Triangle for question 4\"><p><span data-math=\"\\cos P=\\frac{9^2+10^2-8^2}{2(9)(10)}\\Rightarrow P=49.5^\\circ\"></span>. <span data-math=\"\\cos Q=\\frac{8^2+10^2-9^2}{2(8)(10)}\\Rightarrow Q=58.8^\\circ\"></span>. Hence <span data-math=\"R=180^\\circ-49.46^\\circ-58.75^\\circ=71.8^\\circ\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-1/q5",
+    "question": "<p>In triangle XYZ, X = 100°, Y = 30° and XY = 10 cm. Calculate the area of the triangle.</p>",
+    "steps": [
+      "<img src=\"resources/im/trig31-sol-5.svg\" alt=\"Triangle for question 5\"><p><span data-math=\"Z=180^\\circ-100^\\circ-30^\\circ=50^\\circ,\\quad x=\\frac{10\\sin100^\\circ}{\\sin50^\\circ}=12.86\"></span>. Area <span data-math=\"=\\frac12(12.86)(10)\\sin30^\\circ=32.1\\text{ cm}^2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-1/q6",
+    "question": "<p>The area of a triangle is 12 cm². Two of the sides are of lengths 6 cm and 7 cm. Calculate possible lengths for the third side.</p>",
+    "steps": [
+      "<img src=\"resources/im/trig31-sol-6.svg\" alt=\"Triangle for question 6\"><p><span data-math=\"12=\\frac12(6)(7)\\sin C\\Rightarrow C=34.85^\\circ\\text{ or }145.15^\\circ\"></span>. <span data-math=\"c^2=6^2+7^2-2(6)(7)\\cos C=85-84\\cos C\"></span> gives <span data-math=\"c=4.01\\text{ cm or }12.41\\text{ cm}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-1/q7",
+    "question": "<p>A ship S is 6.8 km from a lighthouse on a bearing of 310°. A second ship T is 8.4 km from the lighthouse on a bearing 075°. Calculate ST and the bearing of T from S correct to the nearest degree.</p>",
+    "steps": [
+      "<img src=\"resources/im/trig31-3.svg\" alt=\"Ships S and T and lighthouse L\"><p>The included angle at L is 125°. <span data-math=\"ST^2=6.8^2+8.4^2-2(6.8)(8.4)\\cos125^\\circ\\Rightarrow ST=13.5\\text{ km}\"></span>.</p>",
+      "<p><span data-math=\"\\sin S=\\frac{8.4\\sin125^\\circ}{13.5}\\Rightarrow S=30.6^\\circ\"></span>. The bearing of T from S is <span data-math=\"180^\\circ-50^\\circ-30.6^\\circ=099.4^\\circ\"></span>, or 099° to the nearest degree.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/sine-cosine-rules-level-1/q8",
+    "question": "<p>Find all the lettered edges and angles in the figures in the following diagrams.</p><img src=\"resources/im/trig31-1.svg\" alt=\"Four triangles with labelled sides and angles\">",
+    "steps": [
+      "<p>(a) <span data-math=\"\\sin\\theta/5=\\sin110^\\circ/10\\Rightarrow\\theta=28.0^\\circ\"></span>; <span data-math=\"\\phi=180^\\circ-110^\\circ-28^\\circ=42.0^\\circ,\\quad x=10\\sin42^\\circ/\\sin110^\\circ=7.12\"></span>.</p>",
+      "<p>(b) Let the top angle be <span data-math=\"\\beta\"></span>. <span data-math=\"\\sin\\beta/6=\\sin10^\\circ/8\\Rightarrow\\beta=7.48^\\circ\"></span>; <span data-math=\"\\alpha=180^\\circ-10^\\circ-7.48^\\circ=162.52^\\circ\"></span>. <span data-math=\"a^2=6^2+8^2-2(6)(8)\\cos162.52^\\circ\\Rightarrow a=13.8\"></span>.</p>",
+      "<p>(c) <span data-math=\"b^2=6^2+7^2-2(6)(7)\\cos50^\\circ\\Rightarrow b=5.57\"></span>; <span data-math=\"\\sin\\beta/7=\\sin50^\\circ/b\\Rightarrow\\beta=74.4^\\circ\"></span>.</p>",
+      "<p>(d) <span data-math=\"c^2=20^2+15^2-2(20)(15)\\cos20^\\circ\\Rightarrow c=7.82\"></span>; <span data-math=\"d^2=20^2+10^2-2(20)(10)\\cos20^\\circ\\Rightarrow d=11.1\"></span>. <span data-math=\"\\sin\\delta/10=\\sin20^\\circ/d\\Rightarrow\\delta=17.9^\\circ\"></span>, <span data-math=\"\\epsilon=180^\\circ-20^\\circ-17.9^\\circ=142.1^\\circ,\\ \\eta=180^\\circ-142.1^\\circ=37.9^\\circ\"></span>.</p>"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[scale=.75,thick]
+\coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (3.7,5); \coordinate (D) at (0,5); \coordinate (E) at (3.7,0);
+\draw (A)--(B)--(C)--(D)--cycle; \draw[dashed] (C)--(E);
+\draw (0,.3)--(.3,.3)--(.3,0) (0,4.7)--(.3,4.7)--(.3,5) (3.4,5)--(3.4,4.7)--(3.7,4.7);
+\node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+\node[left] at (0,2.5) {$4\sqrt3$}; \node[below] at (1.85,0) {$6-\sqrt2$}; \node[below] at (4.85,0) {$\sqrt2$};
+\end{tikzpicture}
+\end{document}

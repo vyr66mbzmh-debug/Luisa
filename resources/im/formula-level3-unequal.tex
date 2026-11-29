@@ -1,0 +1,1 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}\begin{tikzpicture}[x=.45cm,y=.45cm]\clip (-9,-5) rectangle (2,6);\draw[->,gray] (-9,0)--(2,0);\draw[->,gray] (0,-5)--(0,6);\draw[red,thick,domain=-9:2,samples=100] plot(\x,{(\x+4)^2-2});\fill[blue] (-4,-2) circle (1.4pt);\node[below right,blue] at (-4,-2) {$(-4,-2)$};\end{tikzpicture}\end{document}

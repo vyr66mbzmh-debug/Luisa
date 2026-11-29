@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[x=1.4cm,y=1.4cm]
+\draw[->,gray](-.2,0)--(4.2,0)node[right]{$x$};
+\draw[->,gray](0,-1.6)--(0,1.2)node[above]{$y$};
+\begin{scope}\clip(-.1,-1.5)rectangle(4.1,1.1);
+\draw[blue,thick,domain=1:4,samples=120]plot(\x,{-pow(\x,2)+5*\x-6});
+\end{scope}
+\draw[orange!80!black] (2,0)--(2.5,.5)--(3,0)--(2.5,-.5)--cycle;
+\fill (2,0)circle(1pt)node[above left]{$P(2,0)$};
+\fill (3,0)circle(1pt)node[above right]{$Q(3,0)$};
+\fill (2.5,.5)circle(1pt)node[above]{$A$};
+\fill (2.5,-.5)circle(1pt)node[below]{$B$};
+\end{tikzpicture}\end{document}

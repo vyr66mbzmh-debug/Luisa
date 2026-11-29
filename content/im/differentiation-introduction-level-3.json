@@ -1,0 +1,43 @@
+[
+  {
+    "id": "im/differentiation/introduction-level-3/q1",
+    "question": "<p>(a) Sketch the curve <span data-math=\"y=-x^2+5x-6\"></span>, and find the coordinates of points P and Q where the curve crosses the <span data-math=\"x\"></span>-axis.</p><p>(b) Find the gradients of the tangents at P and Q, and hence find the coordinates of the points A and B where the tangents and normals at P and Q intersect.</p><p>(c) Find the area of quadrilateral PAQB.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2-5x+6=(x-2)(x-3)=0\"></span> so <span data-math=\"P=(2,0),\\ Q=(3,0)\"></span>.</p>",
+      "<img src=\"resources/im/diff13-q1.svg\" alt=\"Parabola and tangents and normals forming the square PAQB\">",
+      "<p>(b) <span data-math=\"y\\prime=-2x+5\"></span> gives gradients 1 at P and −1 at Q. The tangents and normals form a square with intersections <span data-math=\"A=(2.5,0.5),\\ B=(2.5,-0.5)\"></span>.</p>",
+      "<p>(c) Area <span data-math=\"=2\\times\\frac12\\times1\\times0.5=0.5\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/introduction-level-3/q2",
+    "question": "<p>(a) Sketch the curve <span data-math=\"y=\\frac18x^2\"></span>, and find the equation of the line through F (0, 2) with gradient <span data-math=\"-\\frac12\"></span>. Add this line to your sketch.</p><p>(b) Find the <span data-math=\"x\"></span>-coordinates of the points P and Q where the straight line and the curve in part (a) intersect.</p><p>(c) Find the gradients of the tangents to the curve at P and Q.</p><p>(d) Show that the tangents at P and Q are perpendicular.</p><p>(e) Find the <span data-math=\"x\"></span>-coordinates of points R and S, where the line <span data-math=\"y=ax+2\"></span> intersects the curve.</p><p>(f) Find the gradients of the tangents to the curve at R and S.</p><p>(g) Show that the tangents at R and S are perpendicular.</p><p>(h) By considering your results, make a general statement about lines through the point F, and tangents to the curve.</p>",
+    "steps": [
+      "<p>(a) The line is <span data-math=\"y=-\\frac12x+2\"></span>.</p><img src=\"resources/im/diff13-1.svg\" alt=\"Parabola and line through the focus\">",
+      "<p>(b) <span data-math=\"2-\\frac12x=\\frac18x^2\\Rightarrow x^2+4x-16=0\\Rightarrow x=\\frac{-4\\pm\\sqrt{16+64}}2=\\frac{-4\\pm4\\sqrt5}2=-2\\pm2\\sqrt5\"></span>.</p>",
+      "<p>(c) <span data-math=\"y\\prime=\\frac14x\"></span> so the gradients are <span data-math=\"\\frac12(-1+\\sqrt5)\"></span> and <span data-math=\"\\frac12(-1-\\sqrt5)\"></span>.</p>",
+      "<p>(d) Their product is <span data-math=\"\\frac14(1-5)=-1\"></span>.</p>",
+      "<p>(e) <span data-math=\"ax+2=\\frac18x^2\\Rightarrow x^2-8ax-16=0\\Rightarrow x=\\frac{8a\\pm\\sqrt{64a^2+64}}2=4a\\pm4\\sqrt{a^2+1}\"></span>.</p>",
+      "<p>(f) The gradients are <span data-math=\"a\\pm\\sqrt{a^2+1}\"></span>.</p>",
+      "<p>(g) Their product is <span data-math=\"a^2-(a^2+1)=-1\"></span>.</p>",
+      "<p>(h) For any straight line through F meeting the parabola twice, the tangents at those intersections are perpendicular. F is the focus of the parabola.</p><img src=\"resources/im/diff13-focus.svg\" alt=\"Perpendicular tangents at intersections of parabola and a line through the focus\">"
+    ]
+  },
+  {
+    "id": "im/differentiation/introduction-level-3/q3",
+    "question": "<p>(a) Find the gradients of each of the following curves, at the points where they cross: <span data-math=\"y=x^2-2\"></span> and <span data-math=\"y=-x+4\"></span>.</p><p>(b) Find the acute angle between the two curves at the crossing point with the larger <span data-math=\"x\"></span>-coordinate.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2-2=-x+4\\Rightarrow x^2+x-6=0\\Rightarrow(x-2)(x+3)=0\"></span> so the intersections are <span data-math=\"(2,2)\"></span> and <span data-math=\"(-3,7)\"></span>. The line has gradient −1 at each; the curve has gradient <span data-math=\"2x\"></span>, giving 4 and −6 respectively.</p>",
+      "<img src=\"resources/im/diff13-2.svg\" alt=\"Line and parabola crossing at P\"><img src=\"resources/im/diff13-5.svg\" alt=\"Angle between tangents\"><p>(b) <span data-math=\"\\alpha=\\tan^{-1}4\\approx76.0^\\circ,\\ \\beta=45^\\circ\"></span>. Their sum is approximately <span data-math=\"121.0^\\circ\"></span>, so the acute angle is <span data-math=\"59.0^\\circ\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/introduction-level-3/q4",
+    "question": "<p>The ‘fringe’ at the top of a wooden fence is cut by a computer-controlled machine, as in the diagram.</p><img src=\"resources/im/diff13-3.svg\" alt=\"Three curved sections of a fence fringe with vertices A, B, C and D\"><p>The curved sections of the fringe are given by the three quadratic equations <span data-math=\"y=(x-2)^2+2\"></span>, <span data-math=\"y=\\frac12x^2-6x+22\"></span>, <span data-math=\"y=(x-10)^2+2\"></span> between <span data-math=\"x=0\"></span> and <span data-math=\"x=12\"></span>.</p><p>(a) Find the angles at the vertices A, B, C, and D.</p><p>After customer complaints about the sharp points, the manufacturer decides to ‘smooth’ the points. Considering point B, she decides to add a cubic curve from the point where <span data-math=\"x=3.5\"></span> to the point where <span data-math=\"x=4.5\"></span>, as in the diagram. She can make the gradients fit at the left hand point. She chooses the curve <span data-math=\"y=-0.25x^3+0.75x^2+6.938x-18.5\"></span>.</p><img src=\"resources/im/diff13-4.svg\" alt=\"The same fence with a cubic curve smoothing point B\"><p>(b) Check that the new curve which the computer-controlled machine will cut meets the requirement to fit the old curve fairly accurately.</p><p>(c) Find the gradients of the old curves and that of the new curve at <span data-math=\"x=3.5\"></span> and <span data-math=\"x=4.5\"></span>, and comment on the results.</p>",
+    "steps": [
+      "<p>(a) At A the gradient is −4, giving <span data-math=\"\\tan^{-1}(1/4)=14.1^\\circ\"></span>; by symmetry D is also <span data-math=\"14.1^\\circ\"></span>. At B the gradients are 4 and −2, so the angle is <span data-math=\"\\tan^{-1}(1/4)+\\tan^{-1}(1/2)=40.7^\\circ\"></span>; C is the same by symmetry.</p><img src=\"resources/im/diff13-geometry.svg\" alt=\"Angle diagrams for the fence vertices\">",
+      "<p>(b) At <span data-math=\"x=3.5\"></span> the old curve gives 4.25 and the cubic approximately 4.252; at <span data-math=\"x=4.5\"></span> the old curve gives 5.125 and the cubic approximately 5.127. They fit fairly accurately.</p>",
+      "<p>(c) The old gradients are <span data-math=\"2x-4=3\"></span> at 3.5 and <span data-math=\"x-6=-1.5\"></span> at 4.5. The cubic gradient is <span data-math=\"-0.75x^2+1.5x+6.938\"></span>, approximately 3 and −1.50 at the respective points. The gradients fit, allowing a smooth cut.</p>"
+    ]
+  }
+]

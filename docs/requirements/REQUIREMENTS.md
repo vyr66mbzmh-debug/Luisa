@@ -348,3 +348,5 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-nav-092'></a>NAV-092 | Default a pupil’s course by class when they have no saved course for a module. | By skill, By textbook and Papers on ADA | implemented | agent_checked |
 | <a name='req-nav-093'></a>NAV-093 | Publish the course entrance and Shell Graphs on the Cloudflare owner site. | Cloudflare owner edition | implemented | agent_checked |
 | <a name='req-nav-094'></a>NAV-094 | The Cloudflare course home opens with Compass Point and displays one automatic mathematical construction at a time below the course links. | Cloudflare owner edition | implemented | agent_checked |
+| <a name='req-pap-093'></a>PAP-093 | Make Integral Year 1 Pure exercises and topic assessments available through the IM source. | Papers, owner and Ada editions | implemented | agent_checked |
+| <a name='req-nav-095'></a>NAV-095 | Fit the course entrance on laptop screens and retain each pupil’s saved Ada destination. | Course entrance, Shell Graphs and Ada | implemented | agent_checked |

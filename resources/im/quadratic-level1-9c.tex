@@ -1,0 +1,8 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}\begin{document}
+\begin{tikzpicture}[x=.45cm,y=.30cm]
+\begin{scope}\clip (-3.5,-2.25) rectangle (2.5,3.75);
+\draw[->,gray] (-3.5,0)--(2.5,0);\draw[->,gray] (0,-2.25)--(0,3.75);
+\draw[red!75,thick,domain=-3.5:2.5,samples=90] plot (\x,{(\x)^2+\x+1});
+\end{scope}\fill[blue] (-0.5,0.75) circle (2pt);\node[below right,blue] at (-0.5,0.75) {$(-1/2,3/4)$};
+\end{tikzpicture}\end{document}

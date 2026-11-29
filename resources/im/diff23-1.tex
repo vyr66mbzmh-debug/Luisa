@@ -1,0 +1,1 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}\begin{tikzpicture}\draw[->,gray](-.7,0)--(6.7,0)node[right]{$x$};\draw[->,gray](0,-.4)--(0,4.2)node[above]{$y$};\draw[blue,domain=-.5:0]plot(\x,{(5*\x+3)/2});\draw[red,domain=0:6,samples=150]plot(\x,{(-.25*pow(\x,4)+3*pow(\x,3)-11.5*\x*\x+15*\x+9)/6});\end{tikzpicture}\end{document}

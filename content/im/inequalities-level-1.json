@@ -1,0 +1,48 @@
+[
+  {
+    "id": "im/inequalities/level-1/q1",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Solve the following linear inequalities.</p><p>(a) <span data-math=\"2x+3&lt;10\"></span></p><p>(b) <span data-math=\"5x+3\\geq2x-9\"></span></p><p>(c) <span data-math=\"3x-1&gt;7-x\"></span></p><p>(d) <span data-math=\"4x+1\\leq6x-7\"></span></p><p>(e) <span data-math=\"5x+2&gt;-7\"></span></p><p>(f) <span data-math=\"3x-11\\leq5+4x\"></span></p><p>(g) <span data-math=\"3(2-3x)\\geq5x+1\"></span></p><p>(h) <span data-math=\"\\frac13(7+6x)&lt;2-x\"></span></p>",
+    "steps": [
+      "<p>Make sure you know how to use your calculator to check you have the right solution to each question.</p>",
+      "<p>(a) <span data-math=\"2x+3&lt;10\\Rightarrow2x&lt;7\\Rightarrow x&lt;\\frac72\"></span></p><p>Remember that the inequality sign can be treated in the same way as an equals sign.</p>",
+      "<p>(b) <span data-math=\"5x+3\\geq2x-9\\Rightarrow3x+3\\geq-9\\Rightarrow3x\\geq-12\\Rightarrow x\\geq-4\"></span></p>",
+      "<p>(c) <span data-math=\"3x-1&gt;7-x\\Rightarrow4x-1&gt;7\\Rightarrow4x&gt;8\\Rightarrow x&gt;2\"></span></p>",
+      "<p>(d) <span data-math=\"4x+1\\leq6x-7\\Rightarrow1\\leq2x-7\\Rightarrow4\\leq x\\Rightarrow x\\geq4\"></span></p><p>It is convention to write the variable on the left-hand side.</p>",
+      "<p>(e) <span data-math=\"5x+2&gt;-7\\Rightarrow5x&gt;-9\\Rightarrow x&gt;-\\frac95\"></span></p>",
+      "<p>(f) <span data-math=\"3x-11\\leq5+4x\\Rightarrow-x\\leq16\\Rightarrow x\\geq-16\"></span></p><p>Remember to reverse the inequality sign when multiplying or dividing by a negative number.</p>",
+      "<p>(g) <span data-math=\"3(2-3x)\\geq5x+1\\Rightarrow6-9x\\geq5x+1\\Rightarrow5\\geq14x\\Rightarrow x\\leq\\frac5{14}\"></span></p>",
+      "<p>(h) <span data-math=\"\\frac13(7+6x)&lt;2-x\\Rightarrow7+6x&lt;6-3x\\Rightarrow9x&lt;-1\\Rightarrow x&lt;-\\frac19\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/inequalities/level-1/q2",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>(a) Write <span data-math=\"x^2-11x+24\"></span> in factorised form.</p><p>(b) Sketch the graph of <span data-math=\"y=x^2-11x+24\"></span>, labelling the values of <span data-math=\"x\"></span> where the graph crosses the <span data-math=\"x\"></span>-axis.</p><p>(c) Use your graph to write down the solution of <span data-math=\"x^2-11x+24\\geq0\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2-11x+24=(x-8)(x-3)\"></span>.</p>",
+      "<p>(b) The quadratic crosses at <span data-math=\"x=3\"></span> and <span data-math=\"x=8\"></span>.</p><img src=\"resources/im/ineq1-quad-1.svg\" alt=\"Quadratic crossing at three and eight\">",
+      "<p>(c) <span data-math=\"x^2-11x+24\\geq0\\Rightarrow x\\leq3\\text{ or }x\\geq8\"></span>.</p><p>There are two regions, so two separate inequalities are needed.</p>"
+    ]
+  },
+  {
+    "id": "im/inequalities/level-1/q3",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>For each of the following quadratic inequalities: (i) factorise the quadratic inequality, (ii) illustrate the inequality using a quadratic graph, (iii) solve the inequality, giving the solution using set notation.</p><p>(a) <span data-math=\"x^2-4x-12\\leq0\"></span></p><p>(b) <span data-math=\"x^2-7x+6&gt;0\"></span></p><p>(c) <span data-math=\"x^2+2x-15\\geq0\"></span></p><p>(d) <span data-math=\"2x^2-5x-3\\leq0\"></span></p><p>(e) <span data-math=\"3x^2+5x+2&lt;0\"></span></p><p>(f) <span data-math=\"4x^2-4x-3&gt;0\"></span></p>",
+    "steps": [
+      "<p>(a) (i) <span data-math=\"(x-6)(x+2)\\leq0\"></span>. (ii) Quadratic graph:</p><img src=\"resources/im/ineq1-quad-2.svg\" alt=\"Quadratic graph for inequality\"><p>(iii) From the graph, <span data-math=\"-2\\leq x\\leq6\"></span>. In set notation: <span data-math=\"\\{x:x\\geq-2\\}\\cap\\{x:x\\leq6\\}\"></span>.</p><p>The intersection symbol means a value must belong to both sets to be a valid solution.</p>",
+      "<p>(b) (i) <span data-math=\"(x-1)(x-6)&gt;0\"></span>. (ii) Quadratic graph:</p><img src=\"resources/im/ineq1-quad-3.svg\" alt=\"Quadratic graph for inequality\"><p>(iii) From the graph, <span data-math=\"x&lt;1\\text{ or }x&gt;6\"></span>. In set notation: <span data-math=\"\\{x:x&lt;1\\}\\cup\\{x:x&gt;6\\}\"></span>.</p><p>The union symbol means a value may belong to either set to be a valid solution.</p>",
+      "<p>(c) (i) <span data-math=\"(x+5)(x-3)\\geq0\"></span>. (ii) Quadratic graph:</p><img src=\"resources/im/ineq1-quad-4.svg\" alt=\"Quadratic graph for inequality\"><p>(iii) From the graph, <span data-math=\"x\\leq-5\\text{ or }x\\geq3\"></span>. In set notation: <span data-math=\"\\{x:x\\leq-5\\}\\cup\\{x:x\\geq3\\}\"></span>.</p>",
+      "<p>(d) (i) <span data-math=\"(2x+1)(x-3)\\leq0\"></span>. (ii) Quadratic graph:</p><img src=\"resources/im/ineq1-quad-5.svg\" alt=\"Quadratic graph for inequality\"><p>(iii) From the graph, <span data-math=\"-\\frac12\\leq x\\leq3\"></span>. In set notation: <span data-math=\"\\{x:x\\geq-\\frac12\\}\\cap\\{x:x\\leq3\\}\"></span>.</p>",
+      "<p>(e) (i) <span data-math=\"(3x+2)(x+1)&lt;0\"></span>. (ii) Quadratic graph:</p><img src=\"resources/im/ineq1-quad-6.svg\" alt=\"Quadratic graph for inequality\"><p>(iii) From the graph, <span data-math=\"-1&lt;x&lt;-\\frac23\"></span>. In set notation: <span data-math=\"\\{x:x&gt;-1\\}\\cap\\{x:x&lt;-\\frac23\\}\"></span>.</p>",
+      "<p>(f) (i) <span data-math=\"(2x-3)(2x+1)&gt;0\"></span>. (ii) Quadratic graph:</p><img src=\"resources/im/ineq1-quad-7.svg\" alt=\"Quadratic graph for inequality\"><p>(iii) From the graph, <span data-math=\"x&lt;-\\frac12\\text{ or }x&gt;\\frac32\"></span>. In set notation: <span data-math=\"\\{x:x&lt;-\\frac12\\}\\cup\\{x:x&gt;\\frac32\\}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/inequalities/level-1/q4",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Write down an inequality to describe the shaded area in each of these diagrams.</p><img src=\"resources/im/ineq1-regions.svg\" alt=\"Four shaded coordinate regions\">",
+    "steps": [
+      "<p>(a) <span data-math=\"x&gt;2\"></span>. The dotted line is excluded.</p>",
+      "<p>(b) <span data-math=\"y\\geq1\"></span>. The solid line is included.</p>",
+      "<p>(c) <span data-math=\"y&gt;x\"></span>.</p>",
+      "<p>(d) <span data-math=\"y\\leq-x+1\"></span>.</p>"
+    ]
+  }
+]

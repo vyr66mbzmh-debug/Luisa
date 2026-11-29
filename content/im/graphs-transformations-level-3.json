@@ -1,0 +1,29 @@
+[
+  {
+    "id": "im/graphs/transformations-level-3/q1",
+    "question": "<p>Do not use a graphical calculator or graphing software for this exercise.</p><p>The diagram shows the graph of <span data-math=\"y=f(x)\"></span>, and the lines <span data-math=\"x=-1\"></span> and <span data-math=\"y=2\"></span> which are asymptotes.</p><img src=\"resources/im/trans3-1.svg\" alt=\"Graph f with asymptotes x = −1 and y = 2\"><p>Sketch the following curves, and in each case sketch and label the asymptotes.</p><p>(a) <span data-math=\"y=f(x)+3\"></span></p><p>(b) <span data-math=\"y=2f(x)\"></span></p><p>(c) <span data-math=\"y=-f(x)-2\"></span></p><p>(d) <span data-math=\"y=2f(x-3)\"></span></p><p>(e) <span data-math=\"y=f(\\frac12x)-1\"></span></p>",
+    "steps": [
+      "<p>The transformed asymptotes are (a) <span data-math=\"x=-1,y=5\"></span>; (b) <span data-math=\"x=-1,y=4\"></span>; (c) <span data-math=\"x=-1,y=-4\"></span>; (d) <span data-math=\"x=2,y=4\"></span>; (e) <span data-math=\"x=-2,y=1\"></span>.</p><img src=\"resources/im/trans3-2.svg\" alt=\"Five transformed graphs and their asymptotes\">"
+    ]
+  },
+  {
+    "id": "im/graphs/transformations-level-3/q2",
+    "question": "<p>Do not use a graphical calculator or graphing software for this exercise.</p><p>(a) Sketch the graphs of <span data-math=\"y=p(x)\"></span> and <span data-math=\"y=q(x)\"></span> where <span data-math=\"p(x)=x^3\"></span> and <span data-math=\"q(x)=x^2+4\"></span> and find the coordinates of their point of intersection.</p><p>(b) Write the expression <span data-math=\"f(x)=x^3-9x^2+27x-30\"></span> in the form <span data-math=\"(x-a)^3+b\"></span> and hence sketch the graph <span data-math=\"y=f(x)\"></span>.</p><p>(c) Write the expression <span data-math=\"g(x)=x^2-6x+10\"></span> in the form <span data-math=\"(x-c)^2+d\"></span> and hence sketch the graph <span data-math=\"y=g(x)\"></span>.</p><p>(d) Explain how your solutions in parts (b) and (c) enable you to write down the intersection of the graphs <span data-math=\"y=f(x)\"></span> and <span data-math=\"y=g(x)\"></span> without needing to solve the two equations simultaneously.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^3=x^2+4\\Rightarrow(x-2)(x^2+x+2)=0\"></span>, giving intersection <span data-math=\"(2,8)\"></span>.</p><img src=\"resources/im/trans3-3.svg\" alt=\"Original cubic and quadratic intersect at (2,8)\">",
+      "<p>(b) <span data-math=\"f(x)=(x-3)^3-3=p(x-3)-3\"></span>. (c) <span data-math=\"g(x)=(x-3)^2+1=q(x-3)-3\"></span>.</p>",
+      "<p>(d) Both graphs are translated by <span data-math=\"\\binom3{-3}\"></span>, so their intersection is <span data-math=\"(5,5)\"></span>.</p><img src=\"resources/im/trans3-4.svg\" alt=\"Translated cubic and quadratic intersect at (5,5)\">"
+    ]
+  },
+  {
+    "id": "im/graphs/transformations-level-3/q3",
+    "question": "<p>Do not use a graphical calculator or graphing software for this exercise.</p><p>The function <span data-math=\"y=f(t)\"></span> below is a repeated signal generated in a laboratory experiment:</p><img src=\"resources/im/trans3-5.svg\" alt=\"Repeated signal with peaks a and b, plateau from p to q, and period c\"><p>Write in terms of <span data-math=\"f(t)\"></span> an equation for the signal if</p><p>(a) she wishes to multiply the amplitude (‘height’) of the signal by 3.</p><p>(b) she wishes the ‘zero time’ of the signal to occur at the middle of the “dip”.</p><p>(c) she wishes the signal to recur twice as quickly (double the frequency).</p><p>(d) she wishes to combine all three changes into a new signal.</p><p>(e) Sketch a graph of the new signal in part (d), showing 2 complete cycles beginning at time <span data-math=\"t=0\"></span>, carefully labelling the values of the important points of one cycle.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=3f(t)\"></span>. (b) The midpoint of the dip is <span data-math=\"(p+q)/2\"></span>. Putting this at time zero gives <span data-math=\"y=f(t+\\frac{p+q}2)\"></span>. (c) <span data-math=\"y=f(2t)\"></span>.</p>",
+      "<p>(d) With the time origin shifted first and the frequency then doubled, <span data-math=\"y=3f(2t+\\frac{p+q}2)\"></span>.</p>",
+      "<p>The supplied solution instead gives <span data-math=\"f(t-\\frac{a-b}2)\"></span> in (b) and <span data-math=\"3f(2(t-\\frac{a+b}2))\"></span> in (d); these use different points and do not generally put the midpoint of the dip at zero.</p>",
+      "<p>(e) Starting at <span data-math=\"t=0\"></span>, the signal is at <span data-math=\"3d\"></span> in the centre of the flat dip. It repeats with period <span data-math=\"c/2\"></span>; peaks have height <span data-math=\"3e\"></span>.</p><img src=\"resources/im/trans3-6.svg\" alt=\"Two cycles of the combined transformed signal\">",
+      "<p>For the first cycle, the end of the initial flat portion, first peak, trough and second peak occur at <span data-math=\"\\frac{q-p}{4},\\quad\\frac{2b-p-q}{4},\\quad\\frac{2c-p-q}{4},\\quad\\frac{2a+2c-p-q}{4}\"></span> respectively. The next cycle begins at <span data-math=\"t=\\frac c2\"></span>.</p>"
+    ]
+  }
+]

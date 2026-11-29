@@ -1,0 +1,6 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath,pgfplots}\pgfplotsset{compat=1.18,sketch/.style={axis lines=middle,width=7cm,height=5.5cm,xtick=\empty,ytick=\empty,xlabel={$x$},ylabel={$y$},samples=200,clip=true}}\begin{document}\begin{tikzpicture}
+\begin{axis}[sketch, xmin=-4, xmax=4, ymin=-4, ymax=4]
+  \addplot[red, thick, domain=0.25:4]{1/x};
+  \addplot[red, thick, domain=-4:-0.25]{1/x};
+\end{axis}
+\end{tikzpicture}\end{document}

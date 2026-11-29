@@ -1,0 +1,60 @@
+[
+  {
+    "id": "im/logarithms/intro-level-2/q1",
+    "question": "<p>Write the following in terms of <span data-math=\"\\log2\"></span> and <span data-math=\"\\log3\"></span>:</p><p>(a) <span data-math=\"\\log12\"></span></p><p>(b) <span data-math=\"\\log(\\frac{16}{27})\"></span></p><p>(c) <span data-math=\"\\log\\sqrt{54}\"></span></p><p>(d) <span data-math=\"\\log\\frac{\\sqrt3}{16}\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\log12=\\log(2^2\\times3)=\\log2^2+\\log3=2\\log2+\\log3\"></span></p>",
+      "<p>(b) <span data-math=\"\\log(\\frac{16}{27})=\\log(\\frac{2^4}{3^3})=\\log2^4-\\log3^3=4\\log2-3\\log3\"></span></p>",
+      "<p>(c) <span data-math=\"\\log\\sqrt{54}=\\log(2\\times3^3)^{1/2}=\\log2^{1/2}+\\log3^{3/2}=\\frac12\\log2+\\frac32\\log3\"></span></p>",
+      "<p>(d) <span data-math=\"\\log\\frac{\\sqrt3}{16}=\\log\\frac{3^{1/2}}{2^4}=\\log3^{1/2}-\\log2^4=\\frac12\\log3-4\\log2\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/logarithms/intro-level-2/q2",
+    "question": "<p>Solve the following equations:</p><p>(a) <span data-math=\"2^x=18\"></span></p><p>(b) <span data-math=\"5^x=100\"></span></p><p>(c) <span data-math=\"1.5^x=0.001\"></span></p><p>(d) <span data-math=\"10^x=2\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"2^x=18\\Rightarrow x\\log2=\\log18\\Rightarrow x=\\frac{\\log18}{\\log2}=4.17\"></span> (3 s.f.)</p>",
+      "<p>(b) <span data-math=\"5^x=100\\Rightarrow x\\log5=\\log100\\Rightarrow x=\\frac{\\log100}{\\log5}=2.86\"></span> (3 s.f.)</p>",
+      "<p>(c) <span data-math=\"1.5^x=0.001\\Rightarrow x\\log1.5=\\log0.001\\Rightarrow x=\\frac{\\log0.001}{\\log1.5}=-17.0\"></span> (3 s.f.)</p>",
+      "<p>(d) <span data-math=\"10^x=2\\Rightarrow x\\log10=\\log2\\Rightarrow x=\\frac{\\log2}{\\log10}=0.301\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/logarithms/intro-level-2/q3",
+    "question": "<p>Solve the equations:</p><p>(a) <span data-math=\"\\log_3x=-\\frac12\"></span></p><p>(b) <span data-math=\"2\\log x+\\log10=\\log90\"></span></p><p>(c) <span data-math=\"\\log_{10}(\\frac1x)=-3\"></span></p><p>(d) <span data-math=\"\\log x+\\log y=\\frac12\\log(9y^2)\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\log_3x=-\\frac12\\Rightarrow x=3^{-1/2}=\\frac1{\\sqrt3}\"></span></p>",
+      "<p>(b) <span data-math=\"2\\log x+\\log10=\\log90\\Rightarrow\\log x^2+\\log10=\\log90\\Rightarrow10x^2=90\\Rightarrow x^2=9\\Rightarrow x=3\"></span>. <span data-math=\"x=-3\"></span> is not valid because <span data-math=\"\\log(-3)\"></span> is undefined.</p>",
+      "<p>(c) <span data-math=\"\\log_{10}(\\frac1x)=-3\\Rightarrow\\frac1x=10^{-3}=\\frac1{1000}\\Rightarrow x=1000\"></span></p>",
+      "<p>(d) <span data-math=\"\\log x+\\log y=\\frac12\\log(9y^2)\\Rightarrow\\log(xy)=\\log(3y)\\Rightarrow xy=3y\\Rightarrow x=3\"></span> (the logarithms require <span data-math=\"x&gt;0,\\ y&gt;0\"></span>).</p>"
+    ]
+  },
+  {
+    "id": "im/logarithms/intro-level-2/q4",
+    "question": "<p>Money in a savings account earns 4% interest per year. The amount of money in Claire’s savings account is modelled as <span data-math=\"P=500\\times1.04^t\"></span>, where <span data-math=\"t\"></span> is the number of years. Interest is paid at the end of each month.</p><p>(a) Work out the total amount, to the nearest penny, in Claire’s account after (i) 1 month, (ii) 6 months, (iii) 1 year, (iv) 5 years.</p><p>(b) After how long (in years and months) will the amount in the account first exceed £800?</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"P=500\\times1.04^t\"></span>. (i) <span data-math=\"t=\\frac1{12}:\\ P=500\\times1.04^{1/12}=501.64\"></span>; amount £501.64.</p>",
+      "<p>(ii) <span data-math=\"t=0.5: P=500\\times1.04^{0.5}=509.90\"></span>; amount £509.90.</p>",
+      "<p>(iii) <span data-math=\"t=1: P=500\\times1.04=520\"></span>; amount £520.00.</p>",
+      "<p>(iv) <span data-math=\"t=5: P=500\\times1.04^5=608.33\"></span>; amount £608.33.</p>",
+      "<p>(b) <span data-math=\"500\\times1.04^t&gt;800\\Rightarrow1.04^t&gt;1.6\\Rightarrow t\\log1.04&gt;\\log1.6\\Rightarrow t&gt;11.98\"></span>. This is 11 years 11.76 months; at the next monthly payment it first exceeds £800 after 12 years 0 months.</p>"
+    ]
+  },
+  {
+    "id": "im/logarithms/intro-level-2/q5",
+    "question": "<p>Solve the equations:</p><p>(a) <span data-math=\"3^a=21\"></span></p><p>(b) <span data-math=\"(1.005)^x=1.1\"></span></p><p>(c) <span data-math=\"50^{1/a}=10\"></span></p><p>(d) <span data-math=\"(1+\\frac x{100})^{12}=1.25\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"3^a=21\\Rightarrow a\\log3=\\log21\\Rightarrow a=\\frac{\\log21}{\\log3}=2.77\"></span> (3 s.f.)</p>",
+      "<p>(b) <span data-math=\"(1.005)^x=1.1\\Rightarrow x\\log1.005=\\log1.1\\Rightarrow x=\\frac{\\log1.1}{\\log1.005}=19.1\"></span> (3 s.f.)</p>",
+      "<p>(c) <span data-math=\"50^{1/a}=10\\Rightarrow\\frac1a\\log50=\\log10\\Rightarrow a=\\frac{\\log50}{\\log10}\\approx1.699\"></span> (3 d.p.)</p>",
+      "<p>(d) <span data-math=\"(1+\\frac x{100})^{12}=1.25\\Rightarrow 1+\\frac x{100}=\\pm1.25^{1/12}\"></span>. Hence <span data-math=\"x=100(1.25^{1/12}-1)\\approx1.877\"></span> or <span data-math=\"x=100(-1.25^{1/12}-1)\\approx-201.877\"></span>. For a positive monthly growth factor, the logarithmic method gives <span data-math=\"12\\log(1+\\frac x{100})=\\log1.25\\Rightarrow\\log(1+\\frac x{100})=\\frac1{12}\\log1.25=0.0080758\\ldots\\Rightarrow1+\\frac x{100}=10^{0.0080758\\ldots}\\approx1.018769\\Rightarrow x\\approx1.877\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/logarithms/intro-level-2/q6",
+    "question": "<p>Interpret the question and answer to 5(d) above, in the context of the monthly interest rate charged for a debt on a credit card.</p>",
+    "steps": [
+      "<p>The positive solution to 5(d) shows that a monthly interest rate of approximately 1.877% is equivalent to an annual rate of 25% on a debt.</p>"
+    ]
+  }
+]

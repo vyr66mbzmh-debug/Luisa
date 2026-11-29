@@ -1,0 +1,36 @@
+[
+  {
+    "id": "im/differentiation/more-level-3/q1",
+    "question": "<p>In a right-angled triangle, the two sides adjacent to the right angle have a fixed total length of <span data-math=\"k\"></span>. Show that the largest possible area occurs when the triangle is isosceles, and find its area.</p>",
+    "steps": [
+      "<img src=\"resources/im/diff43-1.svg\" alt=\"Right triangle with perpendicular sides x and y\"><p><span data-math=\"x+y=k\\Rightarrow y=k-x,\\quad A=\\frac12xy=\\frac12x(k-x)=\\frac12kx-\\frac12x^2\"></span>.</p>",
+      "<p><span data-math=\"\\frac{\\mathrm dA}{\\mathrm dx}=\\frac12k-x,\\quad\\frac{\\mathrm d^2A}{\\mathrm dx^2}=-1\"></span>. Setting the first derivative to zero gives <span data-math=\"x=\\frac12k,\\ y=\\frac12k\"></span>. Since the second derivative is negative this is a maximum. The triangle is isosceles with area <span data-math=\"\\frac18k^2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/more-level-3/q2",
+    "question": "<p>A grain hopper, as shown in the diagram below, consists of a cylinder of radius <span data-math=\"\\frac12h\"></span> and height <span data-math=\"h\"></span>, fixed above an inverted square-based pyramid forming a ‘funnel’ where the square base has side equal to the diameter of the cylinder, and depth <span data-math=\"d\"></span>, with all dimensions in metres.</p><img src=\"resources/im/diff43-2.svg\" alt=\"Cylinder above inverted square pyramid\"><p>In order that the grain flows out freely from the hopper, the total height of the structure must equal 15 metres less the square of the edge of the base of the pyramid.</p><p>(a) Find an expression for <span data-math=\"V\"></span> m³, the volume of the hopper and funnel together.</p><p>(b) Find the dimensions to give the maximum volume of the hopper and funnel together.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"V=\\pi(\\frac12h)^2h+\\frac13h^2d=\\frac14\\pi h^3+\\frac13h^2d\"></span>. The condition <span data-math=\"d+h=15-h^2\"></span> gives <span data-math=\"d=15-h-h^2\"></span>. Thus <span data-math=\"V=\\frac14\\pi h^3+5h^2-\\frac13h^3-\\frac13h^4=5h^2+(\\frac14\\pi-\\frac13)h^3-\\frac13h^4\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac{\\mathrm dV}{\\mathrm dh}=10h+3(\\frac14\\pi-\\frac13)h^2-\\frac43h^3,\\quad\\frac{\\mathrm d^2V}{\\mathrm dh^2}=10+6(\\frac14\\pi-\\frac13)h-4h^2\"></span>. Setting the first derivative to zero gives <span data-math=\"h=0,-2.277\\ldots,3.294\\ldots\"></span>. The admissible maximum has <span data-math=\"h\\approx3.294\\ \\mathrm m,\\ d\\approx0.855\\ \\mathrm m,\\ r=h/2\\approx1.647\\ \\mathrm m\"></span> and <span data-math=\"V\\approx31.17\\ \\mathrm m^3\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/more-level-3/q3",
+    "question": "<p>One statement of differentiation from first principles is <span data-math=\"y=f(x)\\Rightarrow\\frac{\\mathrm dy}{\\mathrm dx}=f\\prime(x)=\\lim_{h\\to0}\\frac{f(x+h)-f(x)}h\"></span>. Find from first principles, <span data-math=\"f\\prime(x)\"></span> if</p><p>(a) <span data-math=\"f(x)=x^2\"></span></p><p>(b) <span data-math=\"f(x)=\\frac1{x^2}\"></span>, carefully explaining your reasoning.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\begin{aligned}f\\prime(x)&amp;=\\lim_{h\\to0}\\frac{(x+h)^2-x^2}{h}=\\lim_{h\\to0}\\frac{2xh+h^2}h\\\\&amp;=\\lim_{h\\to0}(2x+h)=2x\\end{aligned}\"></span>.</p>",
+      "<p>(b) For <span data-math=\"x\ne0\"></span>, <span data-math=\"\\begin{aligned}f\\prime(x)&amp;=\\lim_{h\\to0}\\frac{\\frac1{(x+h)^2}-\\frac1{x^2}}h=\\lim_{h\\to0}\\frac{x^2-(x+h)^2}{hx^2(x+h)^2}\\\\&amp;=\\lim_{h\\to0}\\frac{-2xh-h^2}{hx^2(x+h)^2}=\\lim_{h\\to0}\\frac{-2x-h}{x^2(x+h)^2}=-\\frac2{x^3}\\end{aligned}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/differentiation/more-level-3/q4",
+    "question": "<p>In a chemical process, a holding tank fills with liquid, while simultaneously the liquid flows out again. Initially (at time <span data-math=\"t=0\"></span>, measured in minutes), the tank is empty. The rate at which the liquid flows into the tank is modelled by <span data-math=\"y=-t^2+10t\"></span> where <span data-math=\"y\"></span> is measured in litres/minute while the rate at which the liquid flows out of the tank is modelled by <span data-math=\"y=-\\frac1{10}t^3+\\frac65t^2\"></span>. For the first 10 minutes of operation, find:</p><p>(a) the time at which the tank is filling at its quickest rate, and find the rate</p><p>(b) the time at which the tank stops filling and begins to empty</p><p>(c) the rate at which the tank is filling or emptying at the end of the 10 minute operation.</p>",
+    "steps": [
+      "<p>(a) Net filling rate <span data-math=\"R=(-t^2+10t)-(-\\frac1{10}t^3+\\frac65t^2)=\\frac1{10}t^3-\\frac{11}5t^2+10t\"></span>. <span data-math=\"\\frac{\\mathrm dR}{\\mathrm dt}=\\frac3{10}t^2-\\frac{22}5t+10\"></span>.</p>",
+      "<p>For the maximum rate, <span data-math=\"3t^2-44t+100=0\\Rightarrow t\\approx2.812\\text{ or }11.85\"></span>. Only the first is within the first 10 minutes; the rate then is approximately 12.95 litres/minute.</p>",
+      "<p>(b) Set inflow equal to outflow: <span data-math=\"-t^2+10t=-\\frac1{10}t^3+\\frac65t^2\\Rightarrow t(t^2-22t+100)=0\"></span>. The relevant positive root is <span data-math=\"t\\approx6.417\"></span> minutes; the other positive root is outside the interval.</p>",
+      "<p>(c) <span data-math=\"R(10)=\\frac1{10}(10)^3-\\frac{11}5(10)^2+10(10)=-20\"></span>. The tank is emptying at 20 litres/minute.</p>"
+    ]
+  }
+]

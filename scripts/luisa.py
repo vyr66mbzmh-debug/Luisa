@@ -18,7 +18,7 @@ import urllib.parse
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_DIRS = {'courses', 'assets', 'content', 'printouts', 'resources', 'vendor'}
 PUBLIC_SUFFIXES = {'.html', '.js', '.css', '.svg', '.webmanifest'}
-PUBLIC_JSON = {'exam-catalogue.json', 'pmt-catalogue.json', 'madas-catalogue.json', 'old-spec-catalogue.json', 'practice-catalogue.json', 'textbook-catalogue.json', 'version-history.json', 'release.json'}
+PUBLIC_JSON = {'im-catalogue.json', 'exam-catalogue.json', 'pmt-catalogue.json', 'madas-catalogue.json', 'old-spec-catalogue.json', 'practice-catalogue.json', 'textbook-catalogue.json', 'version-history.json', 'release.json'}
 
 
 def emit(event, **data):
@@ -415,20 +415,19 @@ def build(root=ROOT, output=None, profile='owner'):
                                      lambda match: match[1] + version.encode() + match[2] + version.encode(), content)
             if count != 1:
                 raise ValueError('Missing or ambiguous library version link: ' + name)
-        if profile == 'owner':
-            from course_entrance import owner_page
-            name, content = owner_page(name, content)
-        elif name.startswith('courses/'):
-            continue
         if profile != 'owner':
             path = Path(name)
             if name in restricted_urls or (path.suffix.lower() == '.pdf' and hashlib.sha256(content).hexdigest() in restricted_hashes):
                 continue
             if path.name == 'offline.html' or path.name.startswith('offline') or path.name == 'manifest.webmanifest':
                 continue
-            if profile == 'student' and name in TEACHER_ONLY_FILES:
+            if profile == 'student' and (name in TEACHER_ONLY_FILES or name == 'courses/booklets/Teacher-answer-key.pdf'):
                 continue
             content = student_content(name, content, restricted_urls, restricted_hashes, root, staff=profile == 'staff')
+            if profile == 'student' and name == 'courses/app.js':
+                content = content.replace(b'<a href="courses/booklets/Teacher-answer-key.pdf" target="_blank" rel="noopener">Answers</a>', b'')
+        from course_entrance import owner_page
+        name, content = owner_page(name, content)
         target = output / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
@@ -456,10 +455,10 @@ def check_artifact(directory, profile, root=ROOT):
     if manifest.get('edition') != profile:
         raise ValueError(f'Expected {profile} artifact, got {manifest.get("edition")}')
     files = set(manifest.get('files', {}))
-    skill_page = 'by-skill.html' if profile == 'owner' else 'index.html'
+    skill_page = 'by-skill.html'
     library_pages = (LIBRARY_PAGES - {'index.html'}) | {skill_page}
     has_entrance = 'courses/logo-formation.js' in files and 'by-skill.html' in files
-    if (profile == 'owner') != has_entrance or (profile != 'owner' and any(n.startswith('courses/') for n in files)):
+    if not has_entrance:
         raise ValueError('Course entrance packaged for the wrong edition')
     for name in library_pages | TEACHING_VIEWERS:
         page = (directory / name).read_text()
@@ -477,6 +476,11 @@ def check_artifact(directory, profile, root=ROOT):
         wanted = '<meta name="luisa-preferences" content="local">' if profile == 'owner' else PREFERENCES_META
         if page.count(f'<script src="luisa-resume.js" data-module="{module}"></script>') != 1 or page.count(wanted) != 1:
             raise ValueError('Missing return-to-last-page support: ' + name)
+    if has_entrance:
+        page = (directory / 'index.html').read_text()
+        wanted = '<meta name="luisa-preferences" content="local">' if profile == 'owner' else PREFERENCES_META
+        if page.count('<script src="luisa-resume.js" data-module="courses"></script>') != 1 or page.count(wanted) != 1:
+            raise ValueError('Missing return-to-course-page support')
     if not {'luisa-resume.js', 'papers-timing.js'} <= files:
         raise ValueError('Artifact lacks the shared resume or timing script')
     papers_page = (directory / 'papers.html').read_text()
@@ -539,7 +543,7 @@ def check_artifact(directory, profile, root=ROOT):
             text = (directory / name).read_text()
             if 'id="book-chapter"' in text or "['Book chapter','pdf']" in text:
                 raise ValueError('Student interface exposes a textbook chapter control: ' + name)
-        index = (directory / 'index.html').read_text()
+        index = (directory / 'by-skill.html').read_text()
         for control in ('id="textbook-view-link"', 'id="print-topic"', 'id="print-skill"', 'id="skill-solutions"'):
             if control not in index:
                 raise ValueError('Student interface is missing a retained control: ' + control)

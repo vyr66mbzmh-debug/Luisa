@@ -1,0 +1,21 @@
+[
+  {
+    "id": "im/polynomials/dividing-level-3/q1",
+    "question": "<p>(a) Show that <span data-math=\"x=a\"></span> and <span data-math=\"x=a+2\"></span> are roots of the equation <span data-math=\"x^3-(2a+1)x^2+(a^2-2)x+a(a+2)=0\"></span> and write the equation in fully factorised form.</p><p>(b) Write down in polynomial form an equation of a graph with intercepts given by <span data-math=\"x=-1,\\frac23,\\frac83\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"f(x)=x^3-(2a+1)x^2+(a^2-2)x+a(a+2)\"></span>. <span data-math=\"\\begin{aligned}f(a)&amp;=a^3-(2a+1)a^2+(a^2-2)a+a(a+2)\\\\&amp;=a^3-2a^3-a^2+a^3-2a+a^2+2a=0\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}f(a+2)&amp;=(a+2)^3-(2a+1)(a+2)^2+(a^2-2)(a+2)+a(a+2)\\\\&amp;=(a^3+6a^2+12a+8)+(-2a^3-8a^2-8a-a^2-4a-4)\\\\&amp;\\quad +(a^3+2a^2-2a-4)+(a^2+2a)=0\\end{aligned}\"></span>. So <span data-math=\"f(x)=(x+1)(x-a)(x-(a+2))\"></span>.</p>",
+      "<p>(b) <span data-math=\"a=\\frac23\\Rightarrow y=f(x)=x^3-\\frac73x^2-\\frac{14}9x+\\frac{16}9\"></span>. Equivalently, <span data-math=\"y=9x^3-21x^2-14x+16\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/polynomials/dividing-level-3/q2",
+    "question": "<p>The diagram shows the curve <span data-math=\"y=f(x)\"></span> where <span data-math=\"f(x)\"></span> is a cubic polynomial.</p><img src=\"resources/im/polydivide3-1.svg\" alt=\"Cubic crossing at a and touching at three\"><p>(a) Write down a factorised expression for <span data-math=\"f(x)\"></span>, with the coefficient of the term in <span data-math=\"x^3\"></span> equal to 1.</p><p>(b) Suppose <span data-math=\"f(2)=(a-2)^2\"></span>. Find the possible values of <span data-math=\"a\"></span>, sketch both curves on the same axes, and label the points with <span data-math=\"x\"></span>-coordinate 2.</p><p>(c) Now suppose <span data-math=\"f(1)=a^2-10a+12\"></span>. Again, find the possible values of <span data-math=\"a\"></span>, sketch both curves on the same axes, and write down the points with <span data-math=\"x\"></span>-coordinate 1.</p><p>(d) Both conditions in (b) and (c) apply. Write down the equation of the graph.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"f(x)=(x-a)(x-3)^2\"></span>.</p>",
+      "<p>(b) <span data-math=\"f(2)=(2-a)(-1)^2=2-a\"></span>. Hence <span data-math=\"2-a=a^2-4a+4\\Rightarrow a^2-3a+2=0\\Rightarrow(a-1)(a-2)=0\\Rightarrow a=1,2\"></span>. When <span data-math=\"x=2\"></span>, the points are <span data-math=\"(2,1)\"></span> and <span data-math=\"(2,0)\"></span>.</p><img src=\"resources/im/polydivide3-2.svg\" alt=\"Two possible cubic curves through marked points\">",
+      "<p>(c) <span data-math=\"f(1)=(1-a)(-2)^2=4-4a\"></span>. <span data-math=\"4-4a=a^2-10a+12\\Rightarrow a^2-6a+8=0\\Rightarrow(a-2)(a-4)=0\\Rightarrow a=2,4\"></span>. When <span data-math=\"x=1\"></span>, the points are <span data-math=\"(1,-4)\"></span> and <span data-math=\"(1,-12)\"></span>.</p><img src=\"resources/im/polydivide3-3.svg\" alt=\"Two possible cubic curves through marked points\">",
+      "<p>(d) Both conditions give <span data-math=\"a=2\"></span>, so <span data-math=\"y=(x-2)(x-3)^2\"></span>.</p>"
+    ]
+  }
+]

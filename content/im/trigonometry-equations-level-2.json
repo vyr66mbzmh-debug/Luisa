@@ -1,0 +1,39 @@
+[
+  {
+    "id": "im/trigonometry/equations-level-2/q1",
+    "question": "<p>Solve the following equations for <span data-math=\"0^\\circ\\le x\\le360^\\circ\"></span>.</p><p>(a) <span data-math=\"\\sin2x=1\"></span></p><p>(b) <span data-math=\"\\cos\\frac12x=0.5\"></span></p><p>(c) <span data-math=\"\\tan3x=\\sqrt3\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"2x=90^\\circ,450^\\circ\\Rightarrow x=45^\\circ,225^\\circ\"></span>. (b) <span data-math=\"\\frac12x=60^\\circ\\Rightarrow x=120^\\circ\"></span>.</p>",
+      "<p>(c) <span data-math=\"3x=60^\\circ,240^\\circ,420^\\circ,600^\\circ,780^\\circ,960^\\circ\"></span>, so <span data-math=\"x=20^\\circ,80^\\circ,140^\\circ,200^\\circ,260^\\circ,320^\\circ\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/equations-level-2/q2",
+    "question": "<p>Solve the following equations for <span data-math=\"x\"></span> between -180° and 180°.</p><p>(a) <span data-math=\"3\\sin x=4\\cos x\"></span></p><p>(b) <span data-math=\"2\\cos x=-3\\sin x\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\tan x=\\frac43\\Rightarrow x=53.1^\\circ,-126.9^\\circ\"></span>. (b) <span data-math=\"\\tan x=-\\frac23\\Rightarrow x=-33.7^\\circ,146.3^\\circ\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/equations-level-2/q3",
+    "question": "<p>Solve the following equations for <span data-math=\"\\theta\"></span> in the range from 0° to 360°.</p><p>(a) <span data-math=\"4\\cos^2\\theta=3\"></span></p><p>(b) <span data-math=\"2\\cos^2\\theta=\\cos\\theta\"></span></p><p>(c) <span data-math=\"4\\sin\\theta\\cos\\theta=\\sin\\theta\"></span></p><p>(d) <span data-math=\"\\cos^2\\theta-\\cos\\theta-2=0\"></span></p><p>(e) <span data-math=\"3\\sin^2\\theta+5\\cos\\theta-1=0\"></span></p><p>(f) <span data-math=\"3\\tan\\theta-2\\cos\\theta=0\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"4\\cos^2\\theta=3\\Rightarrow\\cos^2\\theta=\\frac34\\Rightarrow\\cos\\theta=\\pm\\frac{\\sqrt3}2\\Rightarrow\\theta=30^\\circ,150^\\circ,210^\\circ,330^\\circ\"></span>.</p>",
+      "<p>(b) <span data-math=\"2\\cos^2\\theta-\\cos\\theta=0\\Rightarrow\\cos\\theta(2\\cos\\theta-1)=0\\Rightarrow\\cos\\theta=0\\text{ or }\\frac12\\Rightarrow\\theta=60^\\circ,90^\\circ,270^\\circ,300^\\circ\"></span>.</p>",
+      "<p>(c) <span data-math=\"4\\sin\\theta\\cos\\theta-\\sin\\theta=0\\Rightarrow\\sin\\theta(4\\cos\\theta-1)=0\\Rightarrow\\sin\\theta=0\\text{ or }\\cos\\theta=\\frac14\\Rightarrow\\theta=0^\\circ,75.5^\\circ,180^\\circ,284.5^\\circ,360^\\circ\"></span>.</p>",
+      "<p>(d) <span data-math=\"\\cos^2\\theta-\\cos\\theta-2=0\\Rightarrow(\\cos\\theta-2)(\\cos\\theta+1)=0\\Rightarrow\\cos\\theta=2\\text{ or }-1\"></span>; only <span data-math=\"\\cos\\theta=-1\"></span> is possible, giving <span data-math=\"\\theta=180^\\circ\"></span>.</p>",
+      "<p>(e) <span data-math=\"3(1-\\cos^2\\theta)+5\\cos\\theta-1=0\\Rightarrow3-3\\cos^2\\theta+5\\cos\\theta-1=0\\Rightarrow3\\cos^2\\theta-5\\cos\\theta-2=(3\\cos\\theta+1)(\\cos\\theta-2)=0\"></span>; <span data-math=\"\\cos\\theta=-\\frac13\\text{ or }2\"></span>; the latter is impossible, so <span data-math=\"\\cos\\theta=-\\frac13\\Rightarrow\\theta=109.5^\\circ,250.5^\\circ\"></span>.</p>",
+      "<p>(f) <span data-math=\"\\frac{3\\sin\\theta}{\\cos\\theta}-2\\cos\\theta=0\\Rightarrow3\\sin\\theta-2\\cos^2\\theta=0\\Rightarrow3\\sin\\theta-2(1-\\sin^2\\theta)=0\\Rightarrow2\\sin^2\\theta+3\\sin\\theta-2=0\\Rightarrow(2\\sin\\theta-1)(\\sin\\theta+2)=0\\Rightarrow\\sin\\theta=\\frac12\\text{ or }-2\"></span>, and <span data-math=\"\\sin\\theta=-2\"></span> is impossible, so <span data-math=\"\\theta=30^\\circ,150^\\circ\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/trigonometry/equations-level-2/q4",
+    "question": "<p>Solve the following equations, giving all solutions such that <span data-math=\"0^\\circ\\le x\\le360^\\circ\"></span>.</p><p>(a) <span data-math=\"2\\sin^22x=\\sqrt2\\sin2x\"></span></p><p>(b) <span data-math=\"3\\tan x=\\frac1{\\cos x}\"></span></p><p>(c) <span data-math=\"6\\sin^2x-7\\sin x=-2\"></span></p><p>(d) <span data-math=\"3\\tan2x=\\frac1{\\tan2x}\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"2\\sin^22x=\\sqrt2\\sin2x\\Rightarrow\\sin2x(2\\sin2x-\\sqrt2)=0\\Rightarrow\\sin2x=0\\text{ or }\\sin2x=\\frac1{\\sqrt2}\"></span>, giving <span data-math=\"x=0^\\circ,22.5^\\circ,67.5^\\circ,90^\\circ,180^\\circ,202.5^\\circ,247.5^\\circ,270^\\circ,360^\\circ\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac{3\\sin x}{\\cos x}=\\frac1{\\cos x}\\Rightarrow3\\sin x=1\\Rightarrow\\sin x=\\frac13\\Rightarrow x=19.5^\\circ,160.5^\\circ\"></span>.</p>",
+      "<p>(c) <span data-math=\"6\\sin^2x-7\\sin x+2=0\\Rightarrow(3\\sin x-2)(2\\sin x-1)=0\\Rightarrow\\sin x=\\frac23\\text{ or }\\frac12\\Rightarrow x=30^\\circ,41.8^\\circ,138.2^\\circ,150^\\circ\"></span>.</p>",
+      "<p>(d) <span data-math=\"3\\tan2x=\\frac1{\\tan2x}\\Rightarrow\\tan^22x=\\frac13\\Rightarrow\\tan2x=\\pm\\frac1{\\sqrt3}\\Rightarrow x=15^\\circ,75^\\circ,105^\\circ,165^\\circ,195^\\circ,255^\\circ,285^\\circ,345^\\circ\"></span>.</p>"
+    ]
+  }
+]

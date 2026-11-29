@@ -1,0 +1,39 @@
+[
+  {
+    "id": "im/integration/area-level-1/q1",
+    "question": "<p>Without using a calculator, evaluate the following definite integrals.</p><p>(a) <span data-math=\"\\int_{-1}^1(4x+5)\\,\\mathrm dx\"></span></p><p>(b) <span data-math=\"\\int_{-1}^0(6x^2-2x)\\,\\mathrm dx\"></span></p><p>(c) <span data-math=\"\\int_2^4(x^2-x+3)\\,\\mathrm dx\"></span></p><p>(d) <span data-math=\"\\int_{-1}^2(2+x-x^2)\\,\\mathrm dx\"></span></p><p>(e) <span data-math=\"\\int_{-1}^2(x^3-x+4)\\,\\mathrm dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\int_{-1}^1(4x+5)\\,\\mathrm dx=[2x^2+5x]_{-1}^1=2+5-(2-5)=10\"></span></p>",
+      "<p>(b) <span data-math=\"\\int_{-1}^0(6x^2-2x)\\,\\mathrm dx=[2x^3-x^2]_{-1}^0=0-(-2-1)=3\"></span></p>",
+      "<p>(c) <span data-math=\"\\int_2^4(x^2-x+3)\\,\\mathrm dx=[\\frac13x^3-\\frac12x^2+3x]_2^4=(\\frac{64}3-8+12)-(\\frac83-2+6)=\\frac{56}3\"></span></p>",
+      "<p>(d) <span data-math=\"\\int_{-1}^2(2+x-x^2)\\,\\mathrm dx=[2x+\\frac12x^2-\\frac13x^3]_{-1}^2=(4+2-\\frac83)-(-2+\\frac12+\\frac13)=\\frac92\"></span></p>",
+      "<p>(e) <span data-math=\"\\int_{-1}^2(x^3-x+4)\\,\\mathrm dx=[\\frac14x^4-\\frac12x^2+4x]_{-1}^2=(4-2+8)-(\\frac14-\\frac12-4)=14.25\"></span></p>",
+      "<p>You could check these answers using a calculator’s definite integral function.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/area-level-1/q2",
+    "question": "<p>Find the areas enclosed by the <span data-math=\"x\"></span>-axis and the following curves.</p><p>(a) <span data-math=\"y=(1-x)(x+2)\"></span></p><p>(b) <span data-math=\"y=3x^2-x^3\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=(1-x)(x+2)\"></span> crosses the axis at −2 and 1 and opens downwards.</p><img src=\"resources/im/area1-1.svg\" alt=\"Curve and shaded area\"><p><span data-math=\"\\text{Area}=\\int_{-2}^1(2-x-x^2)\\,\\mathrm dx=[2x-\\frac12x^2-\\frac13x^3]_{-2}^1=(2-\\frac12-\\frac13)-(-4-2+\\frac83)=\\frac92\"></span> square units.</p>",
+      "<p>(b) <span data-math=\"y=3x^2-x^3=x^2(3-x)\"></span> touches at the origin and crosses at (3, 0).</p><img src=\"resources/im/area1-2.svg\" alt=\"Curve and shaded area\"><p><span data-math=\"\\text{Area}=\\int_0^3(3x^2-x^3)\\,\\mathrm dx=[x^3-\\frac14x^4]_0^3=27-\\frac{81}4=6.75\"></span> square units.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/area-level-1/q3",
+    "question": "<p>The diagram shows the curve <span data-math=\"y=x^2-2x+2\"></span> and the line <span data-math=\"y=5\"></span>.</p><img src=\"resources/im/area1-3.svg\" alt=\"Curve and shaded area\"><p>(a) Find the points of intersection of the line and the curve.</p><p>(b) Find the area of the shaded region.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2-2x+2=5\\Rightarrow x^2-2x-3=0\\Rightarrow(x+1)(x-3)=0\"></span>. The intersections are <span data-math=\"(-1,5)\"></span> and <span data-math=\"(3,5)\"></span>.</p>",
+      "<p>(b) The rectangle under <span data-math=\"y=5\"></span> has area <span data-math=\"5\\times4=20\"></span>. The area under the curve is <span data-math=\"\\int_{-1}^3(x^2-2x+2)\\,\\mathrm dx=\\frac{28}3\"></span>. Hence the shaded area is <span data-math=\"20-\\frac{28}3=\\frac{32}3\"></span> square units. Alternatively evaluate <span data-math=\"\\int_{-1}^3[5-(x^2-2x+2)]\\,\\mathrm dx\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/area-level-1/q4",
+    "question": "<p>(a) Sketch the curves <span data-math=\"y=x^2+1\"></span> and <span data-math=\"y=2x+1\"></span> on the same axes.</p><p>(b) Find the points of intersection of the line and the curve.</p><p>(c) Find the area enclosed between the line and the curve.</p>",
+    "steps": [
+      "<p>(a) Sketch:</p><img src=\"resources/im/area1-4.svg\" alt=\"Curve and shaded area\">",
+      "<p>(b) <span data-math=\"x^2+1=2x+1\\Rightarrow x^2-2x=0\\Rightarrow x(x-2)=0\"></span>. Intersections <span data-math=\"(0,1)\"></span> and <span data-math=\"(2,5)\"></span>.</p>",
+      "<p>(c) The trapezium under the line has area <span data-math=\"\\frac12\\times2\\times(1+5)=6\"></span>. The area under the curve is <span data-math=\"\\int_0^2(x^2+1)\\,\\mathrm dx=\\frac{14}3\"></span>. Between them the area is <span data-math=\"6-\\frac{14}3=\\frac43\"></span> square units. Alternatively evaluate <span data-math=\"\\int_0^2[2x+1-(x^2+1)]\\,\\mathrm dx\"></span>.</p>"
+    ]
+  }
+]

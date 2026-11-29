@@ -895,7 +895,7 @@ class StudentAuthAcceptance(unittest.TestCase):
                         'data-modules="__LUISA_PREFERENCE_MODULES__" data-state="__LUISA_PREFERENCES__">')
 
     def preference_build(self):
-        names = ['index.html', 'papers.html', 'textbook-view.html', 'teaching-chapters.html']
+        names = ['index.html', 'by-skill.html', 'papers.html', 'textbook-view.html', 'teaching-chapters.html']
         for name in names:
             (self.build / name).write_text(f"<!doctype html>{self.PREFERENCES_META}<form><input type=hidden name=_csrf value='__LUISA_SESSION_CSRF__'></form>{name}")
         manifest = json.loads((self.build / 'build-manifest.json').read_text())
@@ -941,7 +941,7 @@ class StudentAuthAcceptance(unittest.TestCase):
         further = self.pupil('02340', 'U6Y', 'Synthetic further pupil password')
         other = self.pupil('02341', '', 'Synthetic other pupil password')
         prefs = self.page_preferences(further)
-        self.assertEqual((prefs['course'], prefs['modules'], prefs['state']), ('further-maths-a-level', 'papers,resources,skill,textbook', {'last': None, 'modules': {}}))
+        self.assertEqual((prefs['course'], prefs['modules'], prefs['state']), ('further-maths-a-level', 'courses,papers,resources,skill,textbook', {'last': None, 'modules': {}}))
         self.assertEqual(self.page_preferences(other)['course'], 'maths-a-level')
         draft = {'version': 4, 'course': 'further-maths-a-level', 'chapters': ['a', 'b'], 'sources': {'old-spec': True},
                  'mode': 'time', 'minutes': '45', 'selected': [], 'note': '__LUISA_SESSION_CSRF__'}
@@ -961,6 +961,13 @@ class StudentAuthAcceptance(unittest.TestCase):
         restored = self.page_preferences(second)
         self.assertEqual(restored['state'], {'last': 'papers', 'modules': {'papers': draft}})
         self.assertNotEqual(restored['scope'], prefs['scope'])
+        # The course entrance now occupies the root; an account that last used
+        # By skill must resume its saved module rather than the entrance.
+        self.assertEqual(self.save_preference(second, restored['csrf'], last='skill').status_code, 204)
+        skill_client, skill_signin = self.sign_in('02340@marlboroughcollege.org', 'Synthetic further pupil password')
+        self.assertEqual(skill_signin.location, '/by-skill.html')
+        skill_prefs = self.page_preferences(skill_client)
+        self.assertEqual(self.save_preference(skill_client, skill_prefs['csrf'], last='papers').status_code, 204)
         # Another pupil sees only their own (empty) preferences.
         self.assertEqual(self.page_preferences(other)['state'], {'last': None, 'modules': {}})
         # A shared link survives sign-in, including its fragment; unsafe destinations are ignored.
@@ -978,6 +985,21 @@ class StudentAuthAcceptance(unittest.TestCase):
         with closing(sqlite3.connect(self.db_path)) as conn:
             columns = {row[1] for row in conn.execute('PRAGMA table_info(pupil_preferences)')}
             self.assertEqual(columns, {'school_number', 'module', 'state'})
+
+    def test_pupil_resumes_saved_course_route_after_sign_in(self):
+        self.preference_build()
+        pupil = self.pupil('02342', '', 'Synthetic course pupil password')
+        csrf = self.page_preferences(pupil, '/')['csrf']
+        self.assertEqual(self.save_preference(pupil, csrf, module='courses', state='{"route":"#teach/Higher"}').status_code, 204)
+        self.assertEqual(self.save_preference(pupil, csrf, last='courses').status_code, 204)
+        second, response = self.sign_in('02342@marlboroughcollege.org', 'Synthetic course pupil password')
+        self.assertEqual(response.location, '/#teach/Higher')
+        state = self.page_preferences(second, '/')['state']
+        self.assertEqual(state['modules']['courses'], {'route': '#teach/Higher'})
+        csrf = self.page_preferences(second, '/')['csrf']
+        self.assertEqual(self.save_preference(second, csrf, module='courses', state='{"route":"#evil"}').status_code, 204)
+        _, response = self.sign_in('02342@marlboroughcollege.org', 'Synthetic course pupil password')
+        self.assertEqual(response.location, '/')
 
     def test_teacher_preferences_keep_exam_settings_and_last_module_NAV_091(self):
         self.preference_build()

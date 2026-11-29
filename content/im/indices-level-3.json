@@ -1,0 +1,43 @@
+[
+  {
+    "id": "im/indices/level-3/q1",
+    "question": "<p>Kepler’s third law of planetary motion states that the square of the period <span data-math=\"T\"></span> of an orbit is proportional to the cube of the radius <span data-math=\"r\"></span>. (The exact law is slightly differently stated, but this version is correct for circular orbits.)</p><ol type=\"a\"><li>Write down a formula for this law, in terms of <span data-math=\"T\"></span>, <span data-math=\"r\"></span>, and <span data-math=\"k\"></span>, the constant of proportionality.</li><li>Using your formula, express <ol type=\"i\"><li><span data-math=\"T\"></span> in terms of <span data-math=\"r\"></span> and <span data-math=\"k\"></span>,</li><li><span data-math=\"r\"></span> in terms of <span data-math=\"T\"></span> and <span data-math=\"k\"></span>.</li></ol></li></ol><p>In the rest of this question, <span data-math=\"T\"></span> is measured in days and <span data-math=\"r\"></span> in kilometres.</p><ol type=\"a\" start=\"3\"><li>The Moon orbits the Earth in 27.3 days, on a path which is nearly circular, with a radius of 382 300 km. Find the value of <span data-math=\"k\"></span>.</li><li>A geostationary satellite is one which orbits in exactly one day. What is the radius of the satellites orbit?</li><li>A circumpolar research satellite is in a circular orbit with a radius of 110000 km. What is the period of its orbit?</li><li>A permanent Space Station orbits the Earth in a circular orbit taking just one and a half hours. How high above the ground does it orbit? (The Earth’s radius is 6371 km.)</li></ol>",
+    "steps": [
+      "<p><span data-math=\"(a)\\quad T^2=kr^3\"></span></p>",
+      "<p><span data-math=\"(b)\\quad T=\\sqrt{k}r^{3/2},\\qquad r=\\frac{T^{2/3}}{k^{1/3}}\"></span></p>",
+      "<p><span data-math=\"(c)\\quad T^2=kr^3\\implies k=\\frac{T^2}{r^3}=\\frac{27.3^2}{382300^3}=1.334\\times10^{-14}\"></span></p>",
+      "<p><span data-math=\"(d)\\quad T=1\\implies r=42200\\text{ km (3 s.f.)}\"></span></p>",
+      "<p><span data-math=\"(e)\\quad r=110000\\implies T=4.21\\text{ days}\"></span></p>",
+      "<p><span data-math=\"(f)\\quad T=1.5\\text{ hours}=0.0625\\text{ days}\"></span></p>",
+      "<p><span data-math=\"r=\\frac{(0.0625)^{2/3}}{(1.334\\times10^{-14})^{1/3}}=6640\\text{ km}\"></span></p>",
+      "<p><span data-math=\"6640-6371\\approx270\\text{ km above the ground}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/indices/level-3/q2",
+    "question": "<p>An old copy of “The Young Person’s Guide to the Coast” states that for an observer looking out to sea from a height of <span data-math=\"h\"></span> metres above sea level, the horizon at sea is at a distance of approximately <span data-math=\"3.57\\sqrt h\"></span> kilometres.</p><figure><img src=\"resources/im/horizon.svg\" alt=\"Earth shown as a circle. Two radii R reach the horizon and sea level below an observer; the observer is at height h above sea level and the tangent distance to the horizon is d.\"></figure><p>In the diagram, <span data-math=\"R\"></span> is the radius of the Earth, <span data-math=\"h\"></span> is the height above sea level of the observer, and <span data-math=\"d\"></span> is the distance to the horizon.</p><ol type=\"a\"><li>Show that this leads to the formula <span data-math=\"d=\\sqrt h\\sqrt{2R+h}\"></span>.</li><li>Explain how, if <span data-math=\"h\"></span> is very small in comparison to the radius of the Earth <span data-math=\"R\"></span>, then this formula can be approximated by <span data-math=\"d=\\sqrt{2Rh}\"></span>.</li><li>The radius of the Earth is 6371 kilometres. Show that if <span data-math=\"h\"></span> is measured in metres, and <span data-math=\"d\"></span> in kilometres, then this formula gives <span data-math=\"d\\approx3.57\\sqrt h\"></span>.</li><li>Find the approximate distance to the horizon for <ol type=\"i\"><li>an observer with eye-level 2 m, standing on the beach,</li><li>the view from the edge of a 100 m high cliff,</li><li>the view from the top of a 1000 m mountain on the coast,</li><li>the view from the cabin of an aircraft at altitude 10000 m.</li></ol></li></ol><p>The “Young Person’s Guide” tells the tale of two Cornish lighthouses at Penvose and Tredeen, which are built many kilometres apart, but from which, by coincidence, each can see the other’s light at low tide. However, at high tide the light from each lighthouse is obscured from the other lighthouse by the curve of the Earth.</p><figure><img src=\"resources/im/lighthouses.svg\" alt=\"Two lighthouses are on opposite sides of the curved Earth. Distances to the horizon are d1 and d2.\"></figure><p>The Penvose light is 59 m above the high tide, and the Tredeen light is 62 m above the high tide. At low tide, each light is a further 6 m above the sea.</p><ol type=\"a\" start=\"5\"><li>What is the greatest and least distance apart for the two lighthouses for this tidal anomaly to be true?</li></ol>",
+    "steps": [
+      "<p><span data-math=\"(a)\\quad(R+h)^2=R^2+d^2\\implies R^2+2Rh+h^2=R^2+d^2\\implies d^2=h(2R+h)\\implies d=\\sqrt h\\sqrt{2R+h}\"></span></p>",
+      "<p><span data-math=\"(b)\\quad h^2\\ll Rh\\implies d\\approx\\sqrt{2Rh}\"></span></p>",
+      "<p><span data-math=\"(c)\\quad h\\text{ metres}=\\frac h{1000}\\text{ kilometres},\\quad d=\\sqrt{2(6371)\\frac h{1000}}\\approx3.57\\sqrt h\"></span></p>",
+      "<p><span data-math=\"(d)(i)\\quad h=2\\implies d=5.048\\approx5.05\\text{ km (3 s.f.)}\"></span></p>",
+      "<p><span data-math=\"(ii)\\quad h=100\\implies d=35.71\\approx35.7\\text{ km (3 s.f.)}\"></span></p>",
+      "<p><span data-math=\"(iii)\\quad h=1000\\implies d=112.9\\approx113\\text{ km (3 s.f.)}\"></span></p>",
+      "<p><span data-math=\"(iv)\\quad h=10000\\implies d=357.1\\approx357\\text{ km (3 s.f.)}\"></span></p>",
+      "<table><thead><tr><th></th><th colspan=\"2\">Penvose</th><th colspan=\"2\">Tredeen</th></tr><tr><th></th><th>High tide</th><th>Low tide</th><th>High tide</th><th>Low tide</th></tr></thead><tbody><tr><th>height (m)</th><td>59</td><td>65</td><td>62</td><td>68</td></tr><tr><th>distance (km)</th><td>27.42</td><td>28.78</td><td>28.11</td><td>29.43</td></tr></tbody></table>",
+      "<p><span data-math=\"27.42+28.11&lt;\\text{distance apart}&lt;28.78+29.43\"></span></p>",
+      "<p><span data-math=\"55.53\\text{ km}&lt;\\text{distance apart}&lt;58.22\\text{ km}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/indices/level-3/q3",
+    "question": "<p>The ‘fast chiller’ in an industrial kitchen can cool hot food so that the change in temperature <span data-math=\"\\theta^\\circ\"></span> in a minute is given by the formula</p><p><span data-math=\"k(\\theta+10)^{5/3}\"></span></p><ol type=\"a\"><li>When the chef places food at 30° in the chiller, it cools by 2° during the first minute. Find the approximate value of <span data-math=\"k\"></span>.</li></ol><p>A food scientist converts the formula above for the rate into a new formula linking time, <span data-math=\"t\"></span> minutes, and temperature <span data-math=\"\\theta^\\circ\"></span>, which is</p><p><span data-math=\"t=C-\\frac3{2k}(\\theta+10)^{-2/3}\"></span></p><p>where <span data-math=\"C\"></span> is a constant depending on the initial temperature of the food. Initially, when <span data-math=\"t=0\"></span>, the food has temperature 30°.</p><ol type=\"a\" start=\"2\"><li>Use the formula to find the value of the constant <span data-math=\"C\"></span>.</li><li>Determine how long it will take the food to be chilled to freezing point at zero degrees.</li></ol>",
+    "steps": [
+      "<p><span data-math=\"(a)\\quad -2=k(30+10)^{5/3}\\implies k=\\frac{-2}{40^{5/3}}\\approx-0.004275\"></span></p>",
+      "<p><span data-math=\"(b)\\quad t=0,\\;\\theta=30\\implies0=-\\frac3{2k}(40)^{-2/3}+C\"></span></p>",
+      "<p><span data-math=\"C=\\frac3{2k}(40)^{-2/3}=-\\frac{3(40)^{5/3}}4(40)^{-2/3}=-\\frac34(40)\"></span></p>",
+      "<p><span data-math=\"(c)\\quad t=\\frac34(40)^{5/3}(\\theta+10)^{-2/3}-\\frac34(40)\"></span></p>",
+      "<p><span data-math=\"\\theta=0\\implies t=\\frac34(40)\\left(\\frac{40^{2/3}}{10^{2/3}}-1\\right)=30(4^{2/3}-1)=45.6\\text{ minutes}\"></span></p>"
+    ]
+  }
+]

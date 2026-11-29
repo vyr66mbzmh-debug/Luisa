@@ -1,0 +1,1 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}\begin{tikzpicture}[x=1cm,y=.25cm]\clip(-4,-10)rectangle(1.5,10);\draw[gray,->](-4,0)--(1.5,0);\draw[gray,->](0,-10)--(0,10);\draw[green!50!black,thick,domain=-4:1.5,samples=100]plot(\x,{3*\x*\x+8*\x-3});\node[below]at(-3,0){$-3$};\node[above]at(.333,0){$\frac13$};\end{tikzpicture}\end{document}

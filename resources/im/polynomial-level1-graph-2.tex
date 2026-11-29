@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath,pgfplots}\pgfplotsset{compat=1.18}\begin{document}\begin{tikzpicture}
+\begin{axis}[
+  width=9cm, height=7cm,
+  axis lines=middle,
+  axis line style={->},
+  xmin=-4, xmax=1.8, ymin=-11, ymax=5.5,
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={anchor=south},
+  ylabel style={anchor=west},
+  clip=true]
+\addplot[blue!70!violet, very thick, samples=200, domain=-3.35:0.95]
+  {(x+2)^2*(2*x-1)};
+\node[anchor=south] at (axis cs:-2,0) {$-2$};
+\node[anchor=north west] at (axis cs:0.5,0) {$\tfrac12$};
+\node[anchor=north west] at (axis cs:0,-4) {$-4$};
+\end{axis}
+\end{tikzpicture}\end{document}

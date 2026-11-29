@@ -1,0 +1,69 @@
+[
+  {
+    "id": "im/quadratics/graphs-level-2/q1",
+    "question": "<p>Factorise:</p><ol type=\"a\"><li><span data-math=\"3x^2-11x+6\"></span></li><li><span data-math=\"x^2+4(x+1)\"></span></li><li><span data-math=\"ax^2-2ax-3a\"></span></li><li><span data-math=\"2cx^2+c(6a+b)x+3abc\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"3x^2-11x+6=(3x-2)(x-3)\"></span></p>",
+      "<p>(b) <span data-math=\"x^2+4(x+1)=x^2+4x+4=(x+2)^2\"></span></p>",
+      "<p>(c) <span data-math=\"ax^2-2ax-3a=a(x^2-2x-3)=a(x-3)(x+1)\"></span></p>",
+      "<p>(d) <span data-math=\"2cx^2+c(6a+b)x+3abc=c[2x^2+(6a+b)x+3ab]=c(x+3a)(2x+b)\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-2/q2",
+    "question": "<p>Simplify these expressions where possible.</p><ol type=\"a\"><li><span data-math=\"\\frac{x^2+x-6}{x^2-x-2}\"></span></li><li><span data-math=\"\\frac{x^2-4x+4}{x^2+x-6}\"></span></li><li><span data-math=\"\\frac{x^2+x-2}{x^2+4x+3}\"></span></li><li><span data-math=\"\\frac{4x^2-1}{4x^2-4x-3}\"></span></li><li><span data-math=\"\\frac{2x+3}{3x+1}\\times(3x^2-2x-1)\"></span></li><li><span data-math=\"\\frac{x+2}{2x^2-x-1}\\div\\frac{x^2-x-6}{2x+1}\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{(x+3)(x-2)}{(x-2)(x+1)}=\\frac{x+3}{x+1}\"></span></p>",
+      "<p>(b) <span data-math=\"\\frac{(x-2)^2}{(x+3)(x-2)}=\\frac{x-2}{x+3}\"></span></p>",
+      "<p>(c) <span data-math=\"\\frac{(x+2)(x-1)}{(x+3)(x+1)}\\quad\\text{cannot be simplified}\"></span></p>",
+      "<p>(d) <span data-math=\"\\frac{(2x+1)(2x-1)}{(2x+1)(2x-3)}=\\frac{2x-1}{2x-3}\"></span></p>",
+      "<p>(e) <span data-math=\"\\frac{2x+3}{3x+1}(3x+1)(x-1)=(2x+3)(x-1)\"></span></p>",
+      "<p>(f) <span data-math=\"\\frac{x+2}{(2x+1)(x-1)}\\div\\frac{(x-3)(x+2)}{2x+1}=\\frac{x+2}{(2x+1)(x-1)}\\times\\frac{2x+1}{(x-3)(x+2)}=\\frac1{(x-1)(x-3)}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-2/q3",
+    "question": "<p>Solve these quadratic equations by factorising.</p><ol type=\"a\"><li><span data-math=\"4x^2-3x-10=0\"></span></li><li><span data-math=\"6x^2-19x+10=0\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"(4x+5)(x-2)=0\\implies x=-\\frac54\\text{ or }x=2\"></span></p>",
+      "<p>(b) <span data-math=\"(3x-2)(2x-5)=0\\implies x=\\frac23\\text{ or }x=\\frac52\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-2/q4",
+    "question": "<p>The length of a rectangle is 3 cm greater than its width. The area of the rectangle is 40 cm². Find the length and width of the rectangle.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"x\"></span> be the width of the rectangle, so the length is <span data-math=\"x+3\"></span>.</p>",
+      "<p><span data-math=\"\\text{Area}=x(x+3)\"></span></p>",
+      "<p><span data-math=\"x(x+3)=40\\implies x^2+3x=40\\implies x^2+3x-40=0\\implies(x+8)(x-5)=0\"></span></p>",
+      "<p><span data-math=\"x=-8\\text{ or }5\"></span></p>",
+      "<p>Dimensions must be positive, so width is 5 cm and length is 8 cm.</p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-2/q5",
+    "question": "<p>Solve the following equations.</p><ol type=\"a\"><li><span data-math=\"x^4-5x^2+4=0\"></span></li><li><span data-math=\"4x^4+11x^2-3=0\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\text{Let }y=x^2.\\quad y^2-5y+4=0\\implies(y-1)(y-4)=0\\implies y=1\\text{ or }4\\implies x^2=1\\text{ or }4\\implies x=\\pm1\\text{ or }\\pm2\"></span></p>",
+      "<p>(b) <span data-math=\"\\text{Let }y=x^2.\\quad4y^2+11y-3=0\\implies(4y-1)(y+3)=0\\implies y=\\frac14\\text{ or }-3\\implies x^2=\\frac14\\text{ or }-3\\implies x=\\pm\\frac12\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-2/q6",
+    "question": "<ol type=\"a\"><li>Write <span data-math=\"x^2+4x+1\"></span> in the completed square form.</li><li>Hence write down the equation of the line of symmetry and the coordinates of the vertex of the graph <span data-math=\"y=x^2+4x+1\"></span>.</li><li>Sketch the graph.</li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2+4x+1=(x+2)^2-4+1=(x+2)^2-3\"></span></p>",
+      "<p>(b) Line of symmetry <span data-math=\"x=-2\"></span>. Vertex (minimum point) <span data-math=\"(-2,-3)\"></span>.</p>",
+      "<p>(c)</p><figure><img src=\"resources/im/quadratic-level2-6.svg\" alt=\"Quadratic curve with minimum at (-2,-3) and y-intercept 1.\"></figure>"
+    ]
+  },
+  {
+    "id": "im/quadratics/graphs-level-2/q7",
+    "question": "<ol type=\"a\"><li>Write <span data-math=\"x^2-3x+1\"></span> in the completed square form.</li><li>Hence write down the equation of the line of symmetry and the coordinates of the vertex of the graph <span data-math=\"y=x^2-3x+1\"></span>.</li><li>Sketch the graph.</li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"x^2-3x+1=(x-\\frac32)^2-\\frac94+1=(x-\\frac32)^2-\\frac54\"></span></p>",
+      "<p>(b) Line of symmetry <span data-math=\"x=\\frac32\"></span>. Vertex (minimum point) <span data-math=\"(\\frac32,-\\frac54)\"></span>.</p>",
+      "<p>(c)</p><figure><img src=\"resources/im/quadratic-level2-7.svg\" alt=\"Quadratic curve with minimum at (\\frac32,-\\frac54) and y-intercept 1.\"></figure>"
+    ]
+  }
+]

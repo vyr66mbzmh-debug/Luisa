@@ -1,0 +1,62 @@
+[
+  {
+    "id": "im/coordinates/lines-level-2/q1",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Given the points A(3, 1), B(6, y) and C(12, −2) find the value(s) of <span data-math=\"y\"></span> for which</p><p>(a) the line AB has gradient 2,</p><p>(b) the distance AB is 5,</p><p>(c) A, B and C are collinear,</p><p>(d) AB is perpendicular to BC,</p><p>(e) the lengths AB and BC are equal.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"m_{AB}=\\frac{1-y}{3-6}=\\frac{1-y}{-3}=2\\Rightarrow1-y=-6\\Rightarrow y=7\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\sqrt{(3-6)^2+(1-y)^2}=5\\Rightarrow9+(1-y)^2=25\\Rightarrow(1-y)^2=16\\Rightarrow1-y=\\pm4\\Rightarrow y=1-4\\text{ or }1+4\\Rightarrow y=-3\\text{ or }5\"></span>.</p>",
+      "<p>(c) <span data-math=\"m_{AC}=\\frac{1-(-2)}{3-12}=\\frac3{-9}=-\\frac13\"></span>. Collinearity requires <span data-math=\"\\frac{1-y}{-3}=-\\frac13\\Rightarrow1-y=1\\Rightarrow y=0\"></span>.</p>",
+      "<p>(d) <span data-math=\"m_{BC}=\\frac{y+2}{-6}\"></span>. Perpendicularity gives <span data-math=\"\\frac{1-y}{-3}\\frac{y+2}{-6}=-1\\Rightarrow(1-y)(y+2)=-18\\Rightarrow2-y-y^2=-18\\Rightarrow y^2+y-20=0\\Rightarrow(y+5)(y-4)=0\"></span>. Thus <span data-math=\"y=-5\"></span> or <span data-math=\"y=4\"></span>.</p>",
+      "<p>(e) <span data-math=\"\\sqrt{(3-6)^2+(1-y)^2}=\\sqrt{(6-12)^2+(y+2)^2}\\Rightarrow9+(1-y)^2=36+(y+2)^2\\Rightarrow1-2y+y^2=27+y^2+4y+4\\Rightarrow0=6y+30\\Rightarrow-6y=30\\Rightarrow y=-5\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/coordinates/lines-level-2/q2",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Find the equations of the following lines.</p><p>(a) parallel to <span data-math=\"y=4x-1\"></span> and passing through (2, 3)</p><p>(b) perpendicular to <span data-math=\"y=2x+7\"></span> and passing through (1, 2)</p><p>(c) parallel to <span data-math=\"3y+x=10\"></span> and passing through (4, −1)</p><p>(d) perpendicular to <span data-math=\"3x+4y=12\"></span> and passing through (−3, 0)</p><p>(e) parallel to <span data-math=\"x+5y+8=0\"></span> and passing through (−1, −6)</p>",
+    "steps": [
+      "<p>(a) Parallel gradient 4: <span data-math=\"y-3=4(x-2)\\Rightarrow y-3=4x-8\\Rightarrow y=4x-5\"></span>.</p>",
+      "<p>(b) Perpendicular gradient <span data-math=\"-\\frac12\"></span>: <span data-math=\"y-2=-\\frac12(x-1)\\Rightarrow2(y-2)=-(x-1)\\Rightarrow2y-4=-x+1\\Rightarrow2y+x=5\"></span>.</p>",
+      "<p>(c) Parallel gradient <span data-math=\"-\\frac13\"></span>: <span data-math=\"y+1=-\\frac13(x-4)\\Rightarrow3(y+1)=-(x-4)\\Rightarrow3y+3=-x+4\\Rightarrow3y+x=1\"></span>.</p>",
+      "<p>(d) Perpendicular gradient <span data-math=\"\\frac43\"></span>: <span data-math=\"y=\\frac43(x+3)\\Rightarrow3y=4(x+3)\\Rightarrow3y=4x+12\"></span>.</p>",
+      "<p>(e) Parallel gradient <span data-math=\"-\\frac15\"></span>: <span data-math=\"y+6=-\\frac15(x+1)\\Rightarrow5(y+6)=-(x+1)\\Rightarrow5y+30=-x-1\\Rightarrow5y+x+31=0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/coordinates/lines-level-2/q3",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Find the equation of the line AB in each of the following cases.</p><p>(a) A(1, 6), B(3, 2)</p><p>(b) A(8, −1), B(−2, 3)</p><p>(c) A(−5, 2), B(7, −4)</p><p>(d) A(−3, −5), B(5, 1)</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"m=\\frac{6-2}{1-3}=-2,\\quad y-6=-2(x-1)\\Rightarrow y-6=-2x+2\\Rightarrow y+2x=8\"></span>.</p>",
+      "<p>(b) <span data-math=\"m=\\frac{-1-3}{8-(-2)}=-\\frac25,\\quad y+1=-\\frac25(x-8)\\Rightarrow5(y+1)=-2(x-8)\\Rightarrow5y+5=-2x+16\\Rightarrow5y+2x=11\"></span>.</p>",
+      "<p>(c) <span data-math=\"m=\\frac{2-(-4)}{-5-7}=-\\frac12,\\quad y-2=-\\frac12(x+5)\\Rightarrow2(y-2)=-(x+5)\\Rightarrow2y-4=-x-5\\Rightarrow2y+x+1=0\"></span>.</p>",
+      "<p>(d) <span data-math=\"m=\\frac{-5-1}{-3-5}=\\frac34,\\quad y+5=\\frac34(x+3)\\Rightarrow4(y+5)=3(x+3)\\Rightarrow4y+20=3x+9\\Rightarrow4y=3x-11\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/coordinates/lines-level-2/q4",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>The point E is (2, −1), F is (1, 3), G is (3, 5) and H is (4, 1).</p><p>(a) Show, by calculation that EFGH is a parallelogram.</p><p>(b) Is EFGH also a rhombus? Explain your answer.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"m_{EF}=\\frac{3-(-1)}{1-2}=-4,\\quad m_{FG}=\\frac{5-3}{3-1}=1,\\quad m_{GH}=\\frac{1-5}{4-3}=-4,\\quad m_{EH}=\\frac{1-(-1)}{4-2}=1\"></span>. Opposite sides are parallel, so EFGH is a parallelogram.</p>",
+      "<p>(b) <span data-math=\"EF^2=(2-1)^2+(-1-3)^2=17,\\quad FG^2=(1-3)^2+(3-5)^2=8\"></span>. Adjacent sides are unequal, so it is not a rhombus.</p>"
+    ]
+  },
+  {
+    "id": "im/coordinates/lines-level-2/q5",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>P is the point (2, 1), Q is (6, 9) and R is (10, 2).</p><p>(a) Sketch the triangle PQR.</p><p>(b) Prove that triangle PQR is isosceles.</p><p>(c) Calculate the area of triangle PQR.</p>",
+    "steps": [
+      "<p>(a)</p><img src=\"resources/im/coord2-triangle.svg\" alt=\"Triangle PQR plotted on grid\">",
+      "<p>(b) <span data-math=\"PQ=\\sqrt{(6-2)^2+(9-1)^2}=\\sqrt{16+64}=\\sqrt{80},\\quad PR=\\sqrt{(10-2)^2+(2-1)^2}=\\sqrt{64+1}=\\sqrt{65},\\quad QR=\\sqrt{(10-6)^2+(2-9)^2}=\\sqrt{16+49}=\\sqrt{65}\"></span>. Thus PR = QR and the triangle is isosceles.</p>",
+      "<p>(c) Taking PQ as base, its midpoint is <span data-math=\"M=(\\frac{2+6}2,\\frac{1+9}2)=(4,5)\"></span>. The height is <span data-math=\"MR=\\sqrt{(10-4)^2+(2-5)^2}=\\sqrt{36+9}=\\sqrt{45}\"></span>. Area <span data-math=\"=\\frac12\\sqrt{80}\\sqrt{45}=\\frac12\\sqrt{16\\times5}\\sqrt{9\\times5}=\\frac12(4\\sqrt5)(3\\sqrt5)=30\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/coordinates/lines-level-2/q6",
+    "question": "<p>Do not use a calculator in this exercise.</p><p>Three points are A (−1, 5), B (1, 0), and C (11, 4).</p><p>(a) Find the gradient of BA.</p><p>(b) Find the gradient of BC, and show that BA is perpendicular to BC.</p><p>(c) Find the equation of the line through C, parallel to BA.</p><p>(d) Find the equation of the line through A, parallel to BC.</p><p>(e) Find the coordinates of point D, the remaining vertex of the rectangle ABCD.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"m_{BA}=\\frac{5-0}{-1-1}=-\\frac52\"></span>.</p>",
+      "<p>(b) <span data-math=\"m_{BC}=\\frac{4-0}{11-1}=\\frac25\"></span> and their product is −1, so BA and BC are perpendicular.</p>",
+      "<p>(c) <span data-math=\"y-4=-\\frac52(x-11)\\Rightarrow2y+5x=63\"></span>.</p>",
+      "<p>(d) <span data-math=\"y-5=\\frac25(x+1)\\Rightarrow5y-2x=27\"></span>.</p>",
+      "<p>(e) Solve <span data-math=\"2y+5x=63,\\quad5y-2x=27\"></span>: <span data-math=\"10y+25x=315,\\quad10y-4x=54\\Rightarrow29x=261\\Rightarrow x=9,\\ y=9\"></span>. Thus <span data-math=\"D=(9,9)\"></span>.</p>"
+    ]
+  }
+]

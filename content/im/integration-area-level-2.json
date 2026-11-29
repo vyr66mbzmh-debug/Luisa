@@ -1,0 +1,84 @@
+[
+  {
+    "id": "im/integration/area-level-2/q1",
+    "question": "<p>Without using a calculator, evaluate:</p><p>(a) <span data-math=\"\\int_{-2}^2(x+3)(x-2)\\,\\mathrm dx\"></span></p><p>(b) <span data-math=\"\\int_0^2x(x^2+1)\\,\\mathrm dx\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\int_{-2}^2(x+3)(x-2)\\,\\mathrm dx=\\int_{-2}^2(x^2+x-6)\\,\\mathrm dx=[\\frac13x^3+\\frac12x^2-6x]_{-2}^2=(\\frac83+2-12)-(-\\frac83+2+12)=-\\frac{56}3\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\int_0^2x(x^2+1)\\,\\mathrm dx=[\\frac14x^4+\\frac12x^2]_0^2=4+2=6\"></span>. Although a calculator was prohibited for answering, it may be used for checking.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/area-level-2/q2",
+    "question": "<p>A curve has equation <span data-math=\"y=x(x-k)\"></span>, where <span data-math=\"k\"></span> is a positive constant. Find, in terms of <span data-math=\"k\"></span>, the area enclosed by the curve and the <span data-math=\"x\"></span>-axis.</p>",
+    "steps": [
+      "<p>The curve cuts the axis at 0 and <span data-math=\"k\"></span>.</p><img src=\"resources/im/area2-1.svg\" alt=\"Graph used to find an enclosed area\"><p><span data-math=\"\\int_0^kx(x-k)\\,\\mathrm dx=[\\frac13x^3-\\frac12kx^2]_0^k=\\frac13k^3-\\frac12k^3=-\\frac16k^3\"></span>. The integral is negative because the curve is below the axis; the area is <span data-math=\"\\frac16k^3\"></span> square units.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/area-level-2/q3",
+    "question": "<p>(a) Find the total area enclosed by <span data-math=\"y=x^2-2x-3\"></span>, the <span data-math=\"x\"></span>-axis, and the lines <span data-math=\"x=-3\"></span> and <span data-math=\"x=3\"></span>.</p><p>(b) Find the value of <span data-math=\"\\int_{-3}^3(x^2-2x-3)\\,\\mathrm dx\"></span> and explain why this is not the same as your answer for (a).</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=x^2-2x-3=(x-3)(x+1)\"></span>.</p><img src=\"resources/im/area2-2.svg\" alt=\"Graph used to find an enclosed area\"><p>The area above the axis is <span data-math=\"\\int_{-3}^{-1}(x^2-2x-3)\\,\\mathrm dx=\\frac{32}3\"></span>; the signed integral below is <span data-math=\"\\int_{-1}^3(x^2-2x-3)\\,\\mathrm dx=-\\frac{32}3\"></span>. Total area <span data-math=\"\\frac{64}3\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\int_{-3}^3(x^2-2x-3)\\,\\mathrm dx=0\"></span>. The positive and negative signed integrals cancel, whereas both regions count positively in (a).</p>"
+    ]
+  },
+  {
+    "id": "im/integration/area-level-2/q4",
+    "question": "<p>(a) Sketch the curve <span data-math=\"y=x^3-x\"></span>.</p><p>(b) Find the area bounded by the curve, the <span data-math=\"x\"></span> axis and the lines <span data-math=\"x=1\"></span> and <span data-math=\"x=2\"></span>.</p><p>(c) Find the area bounded by the curve and the lines <span data-math=\"x=-1\"></span>, <span data-math=\"x=0\"></span> and the <span data-math=\"x\"></span>-axis.</p><p>(d) From your answers to (b) and (c) and your sketch deduce the total area enclosed by the curve <span data-math=\"y=x^3-x\"></span> and the <span data-math=\"x\"></span>-axis between <span data-math=\"x=0\"></span> and <span data-math=\"x=2\"></span>. Explain your reasoning.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"y=x^3-x=x(x+1)(x-1)\"></span>.</p><img src=\"resources/im/area2-3.svg\" alt=\"Graph used to find an enclosed area\">",
+      "<p>(b) <span data-math=\"\\int_1^2(x^3-x)\\,\\mathrm dx=2.25\"></span> square units.</p>",
+      "<p>(c) <span data-math=\"\\int_{-1}^0(x^3-x)\\,\\mathrm dx=0.25\"></span> square units.</p>",
+      "<p>(d) By symmetry, the area between 0 and 1 equals the area between −1 and 0, but lies below the axis. The area between 0 and 2 is <span data-math=\"2.25+0.25=2.5\"></span> square units.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/area-level-2/q5",
+    "question": "<p>(a) Sketch the general shape of the curve <span data-math=\"y=x(x+2)(x-3)\"></span> showing where it crosses the <span data-math=\"x\"></span>-axis.</p><p>(b) Showing all your working, find the total area enclosed between the curve and the <span data-math=\"x\"></span>-axis.</p>",
+    "steps": [
+      "<p>(a) Roots <span data-math=\"x=-2,0,3\"></span>.</p><img src=\"resources/im/area2-4.svg\" alt=\"Graph used to find an enclosed area\">",
+      "<p>(b) <span data-math=\"\\int_{-2}^0x(x+2)(x-3)\\,\\mathrm dx=[\\frac14x^4-\\frac13x^3-3x^2]_{-2}^0=0-(4+\\frac83-12)=\\frac{16}3\"></span>.</p>",
+      "<p><span data-math=\"\\int_0^3x(x+2)(x-3)\\,\\mathrm dx=[\\frac14x^4-\\frac13x^3-3x^2]_0^3=\\frac{81}4-9-27=-\\frac{63}4\"></span>. Total area <span data-math=\"\\frac{16}3+\\frac{63}4=\\frac{253}{12}\\approx21.1\"></span> square units.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/area-level-2/q6",
+    "question": "<p>Find the area enclosed by the coordinate axes, the curve <span data-math=\"y=(x-3)^2\"></span> and the line <span data-math=\"y=4\"></span>. Show all your working.</p>",
+    "steps": [
+      "<img src=\"resources/im/area2-5.svg\" alt=\"Graph used to find an enclosed area\"><p>The curve touches the axis at <span data-math=\"x=3\"></span>. <span data-math=\"4=(x-3)^2\\Rightarrow x=1\\text{ or }5\"></span>, so the relevant intersection is <span data-math=\"(1,4)\"></span>. The enclosed area is the rectangle of area 4 plus <span data-math=\"\\int_1^3(x-3)^2\\,\\mathrm dx\"></span>.</p>",
+      "<p><span data-math=\"\\int_1^3(x^2-6x+9)\\,\\mathrm dx=[\\frac13x^3-3x^2+9x]_1^3=(9-27+27)-(\\frac13-3+9)=\\frac83\"></span>. Total area <span data-math=\"4+\\frac83=\\frac{20}3\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/area-level-2/q7",
+    "question": "<p>Find, in exact form, the total area enclosed by the curve <span data-math=\"y=x^3+2x^2-x-2\"></span> and the <span data-math=\"x\"></span>-axis.</p>",
+    "steps": [
+      "<p>By inspection <span data-math=\"x=1\"></span> is a root, and <span data-math=\"x^3+2x^2-x-2=(x-1)(x^2+3x+2)=(x-1)(x+1)(x+2)\"></span>.</p><img src=\"resources/im/area2-6.svg\" alt=\"Graph used to find an enclosed area\">",
+      "<p>Above the axis <span data-math=\"\\int_{-2}^{-1}(x^3+2x^2-x-2)\\,\\mathrm dx=\\frac5{12}\"></span>; below the axis <span data-math=\"\\int_{-1}^1(x^3+2x^2-x-2)\\,\\mathrm dx=-\\frac83\"></span>. Total area <span data-math=\"\\frac5{12}+\\frac83=\\frac{37}{12}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/area-level-2/q8",
+    "question": "<p>A curve has equation <span data-math=\"y=x^3-a^2x\"></span> where <span data-math=\"a\"></span> is a positive constant. The area between the curve and the <span data-math=\"x\"></span>-axis is 2 square units. Find the value of <span data-math=\"a\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"y=x^3-a^2x=x(x+a)(x-a)\"></span>.</p><img src=\"resources/im/area2-7.svg\" alt=\"Graph used to find an enclosed area\"><p>Area below axis <span data-math=\"\\int_0^a(x^3-a^2x)\\,\\mathrm dx=[\\frac14x^4-\\frac12a^2x^2]_0^a=-\\frac14a^4\"></span>. By symmetry the total area is <span data-math=\"\\frac12a^4\"></span>. <span data-math=\"\\frac12a^4=2\\Rightarrow a^4=4\\Rightarrow a=\\sqrt2\"></span> since <span data-math=\"a&gt;0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/area-level-2/q9",
+    "question": "<p>The diagram below shows the curve <span data-math=\"y=x^3+2x^2-4x+1\"></span> and the line <span data-math=\"y=k\"></span>.</p><img src=\"resources/im/area2-8.svg\" alt=\"Graph used to find an enclosed area\"><p>(a) Find the coordinates of the point where the line touches the curve, and hence state the value of <span data-math=\"k\"></span>.</p><p>(b) Find the coordinates of the other point where the line crosses the curve.</p><p>(c) Find the area of the shaded region.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{\\mathrm dy}{\\mathrm dx}=3x^2+4x-4=0\\Rightarrow(x+2)(3x-2)=0\\Rightarrow x=-2\\text{ or }\\frac23\"></span>. The maximum is at <span data-math=\"x=-2,\\ y=-8+8+8+1=9\"></span>. Thus the line touches at <span data-math=\"(-2,9)\"></span> and <span data-math=\"k=9\"></span>.</p>",
+      "<p>(b) <span data-math=\"x^3+2x^2-4x+1=9\\Rightarrow(x+2)(x^2-4)=0\\Rightarrow(x+2)^2(x-2)=0\"></span>. The other crossing is <span data-math=\"(2,9)\"></span>.</p>",
+      "<p>(c) Subtract the curve from the line: <span data-math=\"\\text{Area}=\\int_{-2}^2[9-(x^3+2x^2-4x+1)]\\,\\mathrm dx=\\int_{-2}^2(8-x^3-2x^2+4x)\\,\\mathrm dx=\\frac{64}3\"></span> square units.</p>"
+    ]
+  },
+  {
+    "id": "im/integration/area-level-2/q10",
+    "question": "<p>Find the area between the curve <span data-math=\"y=(x-1)^2-4\"></span> and the line <span data-math=\"y=x+7\"></span>.</p>",
+    "steps": [
+      "<img src=\"resources/im/area2-9.svg\" alt=\"Graph used to find an enclosed area\"><p>At intersections, <span data-math=\"x+7=(x-1)^2-4\\Rightarrow x^2-3x-10=0\\Rightarrow(x-5)(x+2)=0\"></span>. Intersections are <span data-math=\"(-2,5)\"></span> and <span data-math=\"(5,12)\"></span>.</p>",
+      "<p><span data-math=\"\\text{Area}=\\int_{-2}^5[x+7-(x^2-2x-3)]\\,\\mathrm dx=\\int_{-2}^5(-x^2+3x+10)\\,\\mathrm dx=\\frac{343}6\"></span> square units.</p>"
+    ]
+  }
+]

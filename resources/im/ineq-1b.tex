@@ -1,0 +1,2 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}
+\begin{tikzpicture}[x=.65cm,y=.35cm]\clip (-6,-25.6) rectangle (4,3);\draw[gray,->] (-6,0)--(4,0);\draw[gray,->] (0,-25.6)--(0,3);\draw[red,thick,domain=-6:4,samples=100] plot(\x,{\x*\x+2*\x-15});\node[above] at (-5,0) {$-5$};\node[above] at (3,0) {$3$};\end{tikzpicture}\end{document}

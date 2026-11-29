@@ -32,9 +32,11 @@
 <fieldset class="source-fieldset"><legend>Question sources</legend><button id="papers-reset" type="button" class="quiet reset-filters" aria-label="Reset question filters" disabled>Reset</button>
 <label class="source-choice"><input id="papers-source-practice" type="checkbox" checked disabled> Practice questions</label>
 <label class="source-choice"><input id="papers-source-exam-style" type="checkbox" checked disabled> Exam style</label>
+<label class="source-choice"><input id="papers-source-im" type="checkbox" disabled> IM</label>
 <label class="source-choice"><input id="papers-source-madas" type="checkbox" disabled> Madas</label>
 <div class="past-paper-source"><label class="source-choice"><input id="papers-source-past-papers" type="checkbox" checked disabled> Past Papers</label><label class="source-choice"><input id="papers-source-old-spec" type="checkbox" disabled> Old Spec</label><select id="papers-past-paper" aria-label="Past paper" disabled><option value="">All past papers</option></select></div>
 </fieldset>
+<label class="field" id="papers-im-section-field" for="papers-im-section" hidden>IM section<select id="papers-im-section"><option value="">All IM resources</option></select></label>
 <label class="field" for="papers-difficulty">Difficulty<select id="papers-difficulty" disabled><option value="">All difficulties</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="difficult">Difficult</option><option value="very-difficult">Very difficult</option><option value="unclassified">Unclassified</option></select></label>
 <p class="help">Difficulty is a guide. Bronze, Silver and Gold correspond to Easy, Medium and Difficult; modern past papers use their original question order. For Old Spec, Easy means a direct application of a familiar method, Medium requires linked steps or a choice of method, and Difficult requires a substantial proof, a non-obvious construction or several techniques used together.</p>
 <label class="field" for="papers-course">Course<select id="papers-course" disabled><option value="">All courses</option></select></label>
@@ -82,7 +84,7 @@
 <label class="field" for="papers-exam-date">Date (optional)<input id="papers-exam-date" type="text" autocomplete="off" placeholder="e.g. Friday 20th November P4 &amp; P5"></label>
 </div>
 <label class="field" for="papers-exam-instructions">Instructions (leave a blank line between paragraphs)<textarea id="papers-exam-instructions" rows="7"></textarea></label>
-<label><input id="papers-exam-madas" type="checkbox"> Include MADAS questions</label>
+
 <p id="papers-exam-eligible" class="help" aria-live="polite"></p>
 <fieldset class="exam-timed"><legend>Timed paper from the chosen topics</legend>
 <p class="help">Uses the sources, difficulty and topics chosen above, and questions with a mark scheme. MADAS questions use editorial mark allocations. Time is 6 minutes per 5 marks, rounded down; the paper is chosen to within ±2 minutes and ordered easy (first 20% of marks) to difficult (last 20%).</p>

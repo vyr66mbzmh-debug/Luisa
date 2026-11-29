@@ -1,0 +1,45 @@
+[
+  {
+    "id": "im/graphs/sketch-level-2/q1",
+    "question": "<p>Do not use a graphical calculator or graphing software for this exercise.</p><p>(a) On the same axes, sketch the graphs of <span data-math=\"y=x(x-1)(x-3)\"></span> and <span data-math=\"y=x(x+2)(x-2)\"></span>.</p><p>(b) Find the coordinates of the points of intersection of the curves.</p>",
+    "steps": [
+      "<p>(a) The first cubic crosses at 0, 1 and 3; the second at −2, 0 and 2.</p><img src=\"resources/im/graphsl2-1.svg\" alt=\"Graphs on common coordinate axes\">",
+      "<p>(b) <span data-math=\"x(x-1)(x-3)=x(x+2)(x-2)\\Rightarrow x(x^2-4x+3)=x(x^2-4)\\Rightarrow x^3-4x^2+3x=x^3-4x\\Rightarrow-4x^2+7x=0\\Rightarrow4x^2-7x=0\\Rightarrow x(4x-7)=0\"></span>. Thus <span data-math=\"x=0\\text{ or }\\frac74\"></span>. When <span data-math=\"x=\\frac74\"></span>, <span data-math=\"y=\\frac74(\\frac74-1)(\\frac74-3)=\\frac74\\times\\frac34\\times(-\\frac54)=-\\frac{105}{64}\"></span>. Intersections are <span data-math=\"(0,0),(\\frac74,-\\frac{105}{64})\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/graphs/sketch-level-2/q2",
+    "question": "<p>Do not use a graphical calculator or graphing software for this exercise.</p><p>(a) On the same axes, sketch the graphs of <span data-math=\"y=\\frac1x\"></span> and <span data-math=\"y=2x+1\"></span>.</p><p>(b) Find the coordinates of the points of intersection of the curves.</p>",
+    "steps": [
+      "<p>(a)</p><img src=\"resources/im/graphsl2-2.svg\" alt=\"Graphs on common coordinate axes\">",
+      "<p>(b) <span data-math=\"\\frac1x=2x+1\\Rightarrow1=x(2x+1)\\Rightarrow1=2x^2+x\\Rightarrow2x^2+x-1=0\\Rightarrow(2x-1)(x+1)=0\"></span>. Intersections <span data-math=\"(\\frac12,2),(-1,-1)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/graphs/sketch-level-2/q3",
+    "question": "<p>Do not use a graphical calculator or graphing software for this exercise.</p><p>(a) Find the coordinates of the points of intersection of the graphs of <span data-math=\"y=\\frac4x\"></span> and <span data-math=\"y=5-x\"></span>, and illustrate them on a sketch.</p><p>(b) Show that the graphs of <span data-math=\"y=\\frac4x\"></span> and <span data-math=\"y=1-x\"></span> do not intersect, and illustrate this on a sketch.</p><p>(c) Find the range of values of <span data-math=\"k\"></span> for which the graphs of <span data-math=\"y=\\frac4x\"></span> and <span data-math=\"y=k-x\"></span> do not intersect.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac4x=5-x\\Rightarrow4=5x-x^2\\Rightarrow x^2-5x+4=0\\Rightarrow(x-1)(x-4)=0\"></span>. Intersections <span data-math=\"(1,4),(4,1)\"></span>.</p><img src=\"resources/im/graphsl2-3.svg\" alt=\"Graphs on common coordinate axes\">",
+      "<p>(b) <span data-math=\"\\frac4x=1-x\\Rightarrow4=x-x^2\\Rightarrow x^2-x+4=0\"></span>. The discriminant is <span data-math=\"(-1)^2-4(1)(4)=-15&lt;0\"></span>, so there are no intersections.</p><img src=\"resources/im/graphsl2-4.svg\" alt=\"Graphs on common coordinate axes\">",
+      "<p>(c) <span data-math=\"\\frac4x=k-x\\Rightarrow4=kx-x^2\\Rightarrow x^2-kx+4=0\"></span>. No real intersections require <span data-math=\"k^2-16&lt;0\\Rightarrow-4&lt;k&lt;4\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/graphs/sketch-level-2/q4",
+    "question": "<p>Do not use a graphical calculator or graphing software for this exercise.</p><p>The force of attraction between two electrically charged particles is inversely proportional to the square of the distance between them. Two particles are separated by 1 cm and the force of attraction between them is 90 N.</p><p>(a) What is the force of attraction between the same particles when they are 5 cm apart?</p><p>(b) How far apart must the particles be if the force of attraction between them is to be no more than 2 N?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"F\"></span> be the force and <span data-math=\"d\"></span> the distance. <span data-math=\"F=\\frac{k}{d^2}\"></span>. Given <span data-math=\"F=90,d=1\"></span>, <span data-math=\"k=90\"></span>.</p>",
+      "<p>(a) <span data-math=\"d=5\\Rightarrow F=\\frac{90}{5^2}=3.6\"></span> N.</p>",
+      "<p>(b) <span data-math=\"2=\\frac{90}{d^2}\\Rightarrow d^2=45\\Rightarrow d=\\sqrt{45}\\approx6.71\"></span> cm. The distance must be at least this value.</p>"
+    ]
+  },
+  {
+    "id": "im/graphs/sketch-level-2/q5",
+    "question": "<p>Do not use a graphical calculator or graphing software for this exercise.</p><p>When an object moves with constant acceleration starting from rest, its speed is directly proportional to the square root of the distance travelled. When it has travelled 4 metres, its speed is 10 ms⁻¹.</p><p>(a) What is its speed after it has travelled 30 metres?</p><p>(b) How far has it travelled when its speed reaches 50 ms⁻¹?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"v=k\\sqrt d\"></span>. When <span data-math=\"d=4,v=10\"></span>, <span data-math=\"10=k\\sqrt4\\Rightarrow k=5\"></span>, so <span data-math=\"v=5\\sqrt d\"></span>.</p>",
+      "<p>(a) <span data-math=\"d=30\\Rightarrow v=5\\sqrt{30}=27.4\"></span> ms⁻¹ (3 s.f.).</p>",
+      "<p>(b) <span data-math=\"v=50\\Rightarrow50=5\\sqrt d\\Rightarrow\\sqrt d=10\\Rightarrow d=100\"></span> m.</p>"
+    ]
+  }
+]
