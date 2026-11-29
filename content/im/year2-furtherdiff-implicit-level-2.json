@@ -23,7 +23,7 @@
     "question": "<p>(a) Given that <span data-math=\"y^2=\\frac{x^2}{1+2x}\"></span>, show that <span data-math=\"\\frac{dy}{dx}=\\frac{x(1+x)}{y(1+2x)^2}\"></span>.<br>(b) Hence find <span data-math=\"\\frac{dy}{dx}\"></span> in terms of <span data-math=\"x\"></span>.</p>",
     "steps": [
       "<p>(a) Differentiate using the quotient rule: <span data-math=\"2y\\frac{dy}{dx}=\\frac{2x(1+2x)-2x^2}{(1+2x)^2}=\\frac{2x+2x^2}{(1+2x)^2}=\\frac{2x(1+x)}{(1+2x)^2}\"></span>. Hence <span data-math=\"y\\,dy/dx=(x+x^2)/(1+2x)^2\"></span>. Divide by <span data-math=\"2y\"></span> to obtain the stated result.</p>",
-      "<p>(b) For the branch <span data-math=\"y=x/\\sqrt{1+2x}\"></span> used in the supplied solution, substitution gives <span data-math=\"\\frac{dy}{dx}=\\frac{x(1+x)}{[x/\\sqrt{1+2x}](1+2x)^2}=\\frac{1+x}{(1+2x)^{3/2}}\"></span>. The other branch has the negative of this derivative; valid real branches require <span data-math=\"1+2x&gt;0\"></span>.</p>"
+      "<p>(b) For the branch <span data-math=\"y=x/\\sqrt{1+2x}\"></span> used in the supplied solution, for <span data-math=\"x\\ne0\"></span>, substitution gives <span data-math=\"\\frac{dy}{dx}=\\frac{x(1+x)}{[x/\\sqrt{1+2x}](1+2x)^2}=\\frac{1+x}{(1+2x)^{3/2}}\"></span>. At <span data-math=\"x=0\"></span>, differentiating the explicit branch gives the same derivative by continuity. The other branch has the negative of this derivative; valid real branches require <span data-math=\"1+2x&gt;0\"></span>.</p>"
     ]
   },
   {
