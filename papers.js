@@ -111,8 +111,8 @@
     const imNote = $('papers-im-difficulty-note');
     imNote.hidden = !$('papers-source-im').checked;
     imNote.textContent = examFilter
-      ? 'IM assessments are unclassified. Close Exam paper to select Level 1–3 exercises.'
-      : 'IM: Level 1 = Easy, Level 2 = Medium, Level 3 = Difficult.';
+      ? 'IM topic assessments: first two questions Easy, last Difficult, others Medium.'
+      : 'IM exercises: Level 1 = Easy, Level 2 = Medium, Level 3 = Difficult.';
     const topics = [...chapters.values()].filter(inHierarchy);
     const idsByChapter = new Map();
     for (const row of catalogue) if ((!examFilter || examFilter(row)) && sourceMatches(row, examFilter ? examMadas : undefined)) for (const key of row.chapterKeys) {
@@ -264,8 +264,13 @@
   });
   function updateControls() {
     const busy = Boolean(operation) || printing;
-    $('papers-generate').disabled = busy || !visiblePool().length;
-    $('papers-regenerate').disabled = busy || !selected.length || !visiblePool().length;
+    const examMode = Boolean(examFilter);
+    const generator = document.querySelector('.generate-panel');
+    generator.inert = examMode;
+    generator.classList.toggle('exam-disabled', examMode);
+    generator.setAttribute('aria-disabled', String(examMode));
+    $('papers-generate').disabled = examMode || busy || !visiblePool().length;
+    $('papers-regenerate').disabled = examMode || busy || !selected.length || !visiblePool().length;
     $('papers-clear').disabled = busy || !selected.length;
     $('papers-print').disabled = busy || !selected.length || !window.LUISA_PAPERS_PRINT;
     $('papers-cancel').hidden = !operation;
