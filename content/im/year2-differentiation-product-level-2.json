@@ -3,7 +3,7 @@
     "id": "im/year-2-pure/differentiation/product-quotient/level-2/q1",
     "question": "<p>(a) Using the product rule, differentiate <span data-math=\"x(2x-1)^2\"></span>.<br>(b) Expand <span data-math=\"x(2x-1)^2\"></span>. Then find the derivative of the resulting expression.<br>(c) Verify that your answers for parts (a) and (b) are algebraically equivalent.</p>",
     "steps": [
-      "<p>(a) <span data-math=\"y&#x27;=4x(2x-1)+(2x-1)^2=(2x-1)(6x-1)\"></span>.</p>",
+      "<p>Let <span data-math=\"u=x,\\ u\\prime=1,\\ v=(2x-1)^2,\\ v\\prime=4(2x-1)\"></span>.</p><p>(a) <span data-math=\"y&#x27;=4x(2x-1)+(2x-1)^2=(2x-1)(6x-1)\"></span>.</p>",
       "<p>(b) <span data-math=\"y=x(4x^2-4x+1)=4x^3-4x^2+x\"></span>, so <span data-math=\"y&#x27;=12x^2-8x+1\"></span>.</p>",
       "<p>(c) <span data-math=\"(2x-1)(6x-1)=12x^2-8x+1\"></span>.</p>"
     ]
@@ -12,9 +12,9 @@
     "id": "im/year-2-pure/differentiation/product-quotient/level-2/q2",
     "question": "<p>(a) Using the quotient rule, differentiate <span data-math=\"5x^2/\\sqrt{x+3}\"></span>.<br>(b) Rewrite <span data-math=\"5x^2/\\sqrt{x+3}\"></span> as <span data-math=\"5x^2(x+3)^{-1/2}\"></span> and differentiate it using the product rule.<br>(c) Show your answers are algebraically equivalent.<br>(d) Explain why the function is not defined for <span data-math=\"x\\le-3\"></span>.</p>",
     "steps": [
-      "<p>(a) With numerator <span data-math=\"u=5x^2\"></span> and denominator <span data-math=\"v=(x+3)^{1/2}\"></span>, <span data-math=\"u&#x27;=10x,\\ v&#x27;=\\frac12(x+3)^{-1/2}\"></span>. The quotient rule gives <span data-math=\"y&#x27;=\\frac{10x(x+3)^{1/2}-(5/2)x^2(x+3)^{-1/2}}{x+3}=\\frac{15x(x+4)}{2(x+3)^{3/2}}\"></span>.</p>",
+      "<p>(a) With numerator <span data-math=\"u=5x^2\"></span> and denominator <span data-math=\"v=(x+3)^{1/2}\"></span>, <span data-math=\"u&#x27;=10x,\\ v&#x27;=\\frac12(x+3)^{-1/2}\"></span>. The quotient rule gives <span data-math=\"y&#x27;=\\frac{10x(x+3)^{1/2}-(5/2)x^2(x+3)^{-1/2}}{x+3}=\\frac{20x(x+3)-5x^2}{2(x+3)^{3/2}}=\\frac{15x^2+60x}{2(x+3)^{3/2}}=\\frac{15x(x+4)}{2(x+3)^{3/2}}\"></span>.</p>",
       "<p>(b) The product rule gives <span data-math=\"y&#x27;=10x(x+3)^{-1/2}-(5/2)x^2(x+3)^{-3/2}\"></span>.</p>",
-      "<p>(c) A common denominator gives <span data-math=\"[20x(x+3)-5x^2]/[2(x+3)^{3/2}]=15x(x+4)/[2(x+3)^{3/2}]\"></span>, as in (a).</p>",
+      "<p>(c) A common denominator gives <span data-math=\"[20x(x+3)-5x^2]/[2(x+3)^{3/2}]=(15x^2+60x)/[2(x+3)^{3/2}]=15x(x+4)/[2(x+3)^{3/2}]\"></span>, as in (a).</p>",
       "<p>(d) At <span data-math=\"x=-3\"></span> the denominator is zero; for <span data-math=\"x&lt;-3\"></span> its square root is not real.</p>"
     ]
   },
@@ -22,21 +22,21 @@
     "id": "im/year-2-pure/differentiation/product-quotient/level-2/q3",
     "question": "<p><span data-math=\"y=x\\sqrt{2x+5}\"></span> for <span data-math=\"x\\ge-2.5\"></span>. Show that <span data-math=\"dy/dx\"></span> is of the form <span data-math=\"(ax+b)/\\sqrt{2x+5}\"></span>, where a and b are integers.</p>",
     "steps": [
-      "<p>The product rule gives <span data-math=\"y&#x27;=\\sqrt{2x+5}+x(2x+5)^{-1/2}=\\frac{2x+5+x}{\\sqrt{2x+5}}=\\frac{3x+5}{\\sqrt{2x+5}}\"></span>. Thus <span data-math=\"a=3,b=5\"></span> where the derivative exists.</p>"
+      "<p>Let <span data-math=\"u=x,\\ u\\prime=1,\\ v=(2x+5)^{1/2},\\ v\\prime=(2x+5)^{-1/2}\"></span>.</p><p>The product rule gives <span data-math=\"y&#x27;=\\sqrt{2x+5}+x(2x+5)^{-1/2}=\\frac{2x+5+x}{\\sqrt{2x+5}}=\\frac{3x+5}{\\sqrt{2x+5}}\"></span>. Thus <span data-math=\"a=3,b=5\"></span> where the derivative exists.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/differentiation/product-quotient/level-2/q4",
     "question": "<p><span data-math=\"y=x/\\sqrt{3x-2}\"></span> for <span data-math=\"x&gt;2/3\"></span>. Show that <span data-math=\"dy/dx\"></span> is of the form <span data-math=\"(ax+b)/(3x-2)^{3/2}\"></span>, where a and b are rational numbers.</p>",
     "steps": [
-      "<p>By the quotient rule <span data-math=\"y&#x27;=\\frac{(3x-2)^{1/2}-\\frac32x(3x-2)^{-1/2}}{3x-2}=\\frac{(3/2)x-2}{(3x-2)^{3/2}}\"></span>. Hence <span data-math=\"a=3/2,b=-2\"></span>.</p>"
+      "<p>Let <span data-math=\"u=x,\\ u\\prime=1,\\ v=(3x-2)^{1/2},\\ v\\prime=\\frac32(3x-2)^{-1/2}\"></span>.</p><p>By the quotient rule <span data-math=\"y&#x27;=\\frac{(3x-2)^{1/2}-\\frac32x(3x-2)^{-1/2}}{3x-2}=\\frac{(3/2)x-2}{(3x-2)^{3/2}}\"></span>. Hence <span data-math=\"a=3/2,b=-2\"></span>.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/differentiation/product-quotient/level-2/q5",
     "question": "<p>Find the exact coordinates of the turning point of the curve <span data-math=\"y=x\\sqrt{1-x}\"></span>.</p>",
     "steps": [
-      "<p>The product rule gives <span data-math=\"y&#x27;=\\sqrt{1-x}-\\frac{x}{2\\sqrt{1-x}}\"></span>. Setting this to zero gives <span data-math=\"2(1-x)-x=0\"></span> and <span data-math=\"x=2/3\"></span>.</p>",
+      "<p>Let <span data-math=\"u=x,\\ u\\prime=1,\\ v=(1-x)^{1/2},\\ v\\prime=-\\frac12(1-x)^{-1/2}\"></span>.</p><p>The product rule gives <span data-math=\"y&#x27;=\\sqrt{1-x}-\\frac{x}{2\\sqrt{1-x}}\"></span>. Setting this to zero gives <span data-math=\"2(1-x)-x=0\\Rightarrow x=2(1-x)\\Rightarrow2-2x=x\\Rightarrow2=3x\"></span> and <span data-math=\"x=2/3\"></span>.</p>",
       "<p>Then <span data-math=\"y=(2/3)\\sqrt{1/3}=2/(3\\sqrt3)\"></span>. The turning point is <span data-math=\"(2/3,2/(3\\sqrt3))\"></span>.</p>"
     ]
   },
@@ -44,36 +44,36 @@
     "id": "im/year-2-pure/differentiation/product-quotient/level-2/q6",
     "question": "<p>Given that <span data-math=\"y=x/(2x-1)\"></span> for <span data-math=\"x\\ne1/2\"></span>, show that <span data-math=\"dy/dx=-1/(2x-1)^2\"></span>. Deduce that the gradient of the curve is always negative for <span data-math=\"x\\ne1/2\"></span>.</p>",
     "steps": [
-      "<p>The quotient rule gives <span data-math=\"y&#x27;=\\frac{(2x-1)-2x}{(2x-1)^2}=-\\frac1{(2x-1)^2}\"></span>. The denominator is positive throughout the domain, so the gradient is always negative.</p>"
+      "<p>Let <span data-math=\"u=x,\\ u\\prime=1,\\ v=2x-1,\\ v\\prime=2\"></span>.</p><p>The quotient rule gives <span data-math=\"y&#x27;=\\frac{(2x-1)-2x}{(2x-1)^2}=-\\frac1{(2x-1)^2}\"></span>. The denominator is positive throughout the domain, so the gradient is always negative.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/differentiation/product-quotient/level-2/q7",
     "question": "<p>Find the equation of the tangent to <span data-math=\"y=x^2\\sqrt{2x-1},\\ x&gt;1/2\"></span>, at the point where <span data-math=\"x=1\"></span>.</p>",
     "steps": [
-      "<p><span data-math=\"y&#x27;=x^2(2x-1)^{-1/2}+2x(2x-1)^{1/2}\"></span>. At <span data-math=\"x=1\"></span>, <span data-math=\"y=1\"></span> and the gradient is 3. The tangent <span data-math=\"y-1=3(x-1)\"></span> is <span data-math=\"y=3x-2\"></span>.</p>"
+      "<p>Let <span data-math=\"u=x^2,\\ u\\prime=2x,\\ v=(2x-1)^{1/2},\\ v\\prime=(2x-1)^{-1/2}\"></span>.</p><p><span data-math=\"y&#x27;=x^2(2x-1)^{-1/2}+2x(2x-1)^{1/2}\"></span>. At <span data-math=\"x=1\"></span>, <span data-math=\"y=1\"></span> and the gradient is <span data-math=\"1\\times1+2\\times1=3\"></span>. The tangent <span data-math=\"y-1=3(x-1)\"></span> is <span data-math=\"y=3x-2\"></span>.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/differentiation/product-quotient/level-2/q8",
     "question": "<p>Find the coordinates of the turning points of the curve <span data-math=\"y=x^2/(x-1)\"></span>.</p>",
     "steps": [
-      "<p><span data-math=\"y&#x27;=\\frac{2x(x-1)-x^2}{(x-1)^2}=\\frac{x(x-2)}{(x-1)^2}\"></span>. The numerator vanishes at <span data-math=\"x=0\"></span> and <span data-math=\"x=2\"></span>, giving <span data-math=\"(0,0)\"></span> and <span data-math=\"(2,4)\"></span>.</p>"
+      "<p>Let <span data-math=\"u=x^2,\\ u\\prime=2x,\\ v=x-1,\\ v\\prime=1\"></span>.</p><p><span data-math=\"y&#x27;=\\frac{2x(x-1)-x^2}{(x-1)^2}=\\frac{x(x-2)}{(x-1)^2}\"></span>. The numerator vanishes at <span data-math=\"x=0\"></span> and <span data-math=\"x=2\"></span>, with <span data-math=\"y(2)=2^2/(2-1)=4\"></span>, giving <span data-math=\"(0,0)\"></span> and <span data-math=\"(2,4)\"></span>.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/differentiation/product-quotient/level-2/q9",
     "question": "<p>Find the gradient of the curve <span data-math=\"y=\\sqrt{2x-1}/x,\\ x&gt;1/2\"></span>, at the point where <span data-math=\"x=2\"></span>.</p>",
     "steps": [
-      "<p><span data-math=\"y&#x27;=\\frac{x(2x-1)^{-1/2}-(2x-1)^{1/2}}{x^2}\"></span>. At <span data-math=\"x=2\"></span> this is <span data-math=\"(2/\\sqrt3-\\sqrt3)/4=-1/(4\\sqrt3)=-\\sqrt3/12\"></span>.</p>"
+      "<p>Let <span data-math=\"u=(2x-1)^{1/2},\\ u\\prime=(2x-1)^{-1/2},\\ v=x,\\ v\\prime=1\"></span>.</p><p><span data-math=\"y&#x27;=\\frac{x(2x-1)^{-1/2}-(2x-1)^{1/2}}{x^2}\"></span>. At <span data-math=\"x=2\"></span> this is <span data-math=\"(2/\\sqrt3-\\sqrt3)/4=-1/(4\\sqrt3)=-\\sqrt3/12\"></span>.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/differentiation/product-quotient/level-2/q10",
     "question": "<p>(i) Given that <span data-math=\"w=(1+x)/(1-x)\"></span>, find <span data-math=\"dw/dx\"></span>.<br>(ii) Using this result, and the chain rule, show that if <span data-math=\"y=((1+x)/(1-x))^3\"></span>, then <span data-math=\"dy/dx=6(1+x)^2/(1-x)^4\"></span>.</p>",
     "steps": [
-      "<p>(i) <span data-math=\"dw/dx=[(1-x)-(1+x)(-1)]/(1-x)^2=2/(1-x)^2\"></span>.</p>",
-      "<p>(ii) <span data-math=\"y=w^3\"></span> gives <span data-math=\"dy/dw=3w^2\"></span>. Thus <span data-math=\"dy/dx=3w^2\\cdot2/(1-x)^2=6(1+x)^2/(1-x)^4\"></span>.</p>"
+      "<p>Let <span data-math=\"u=1+x,\\ u\\prime=1,\\ v=1-x,\\ v\\prime=-1\"></span>.</p><p>(i) <span data-math=\"dw/dx=[(1-x)-(1+x)(-1)]/(1-x)^2=2/(1-x)^2\"></span>.</p>",
+      "<p>(ii) <span data-math=\"y=w^3\"></span> gives <span data-math=\"dy/dw=3w^2\"></span>. Thus <span data-math=\"dy/dx=3w^2\\cdot2/(1-x)^2=3((1+x)/(1-x))^2\\cdot2/(1-x)^2=6(1+x)^2/(1-x)^4\"></span>.</p>"
     ]
   }
 ]
