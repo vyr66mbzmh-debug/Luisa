@@ -1,0 +1,28 @@
+[
+  {
+    "id": "im/year-2-pure/differential-equations/forming-and-solving/level-1/q1",
+    "question": "<p>Formulate a first order differential equation between the variables <span data-math=\"x\"></span> and <span data-math=\"t\"></span> (time) from the following information:<br>(a) The rate of change of <span data-math=\"x\"></span> is inversely proportional to the cube of the time <span data-math=\"t\"></span>.<br>(b) The rate of decrease of <span data-math=\"x\"></span> is directly proportional to the square root of <span data-math=\"x\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\frac{dx}{dt}=\\frac{k}{t^3}\"></span> for a constant <span data-math=\"k\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\frac{dx}{dt}=-k\\sqrt{x}\"></span> where <span data-math=\"k&gt;0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differential-equations/forming-and-solving/level-1/q2",
+    "question": "<p>Find the general solution for each of the following differential equations.<br>(a) <span data-math=\"\\frac{dy}{dx}=3x^2+2\"></span><br>(b) <span data-math=\"2\\frac{dy}{dx}-x=10\"></span><br>(c) <span data-math=\"x^2\\frac{dy}{dx}=3+x\"></span></p>",
+    "steps": [
+      "<p>(a) Integrating <span data-math=\"dy=(3x^2+2)dx\"></span> gives <span data-math=\"y=x^3+2x+C\"></span>.</p>",
+      "<p>(b) Rearrange <span data-math=\"dy/dx=5+x/2\"></span>. Integration gives <span data-math=\"y=5x+x^2/4+C\"></span>.</p>",
+      "<p>(c) For <span data-math=\"x\\ne0\"></span>, <span data-math=\"dy/dx=3/x^2+1/x\"></span>. Integration gives <span data-math=\"y=-3/x+\\ln|x|+C\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/differential-equations/forming-and-solving/level-1/q3",
+    "question": "<p>By separating the variables, find the general solution of each of the following differential equations, giving <span data-math=\"y\"></span> in terms of <span data-math=\"x\"></span>.<br>(a) <span data-math=\"\\frac{dy}{dx}=y^2\"></span><br>(b) <span data-math=\"\\frac{dy}{dx}=2xy^2\"></span><br>(c) <span data-math=\"\\frac{dy}{dx}=2xy\"></span></p>",
+    "steps": [
+      "<p>(a) For <span data-math=\"y\\ne0\"></span>, <span data-math=\"\\int y^{-2}dy=\\int dx\"></span>, giving <span data-math=\"-1/y=x+C\"></span> and <span data-math=\"y=1/(K-x)\"></span>. The constant solution <span data-math=\"y=0\"></span> also satisfies the equation.</p>",
+      "<p>(b) For <span data-math=\"y\\ne0\"></span>, <span data-math=\"\\int y^{-2}dy=\\int2x\\,dx\"></span> gives <span data-math=\"-1/y=x^2+C\"></span>, so <span data-math=\"y=1/(K-x^2)\"></span>. The constant solution <span data-math=\"y=0\"></span> also satisfies the equation.</p>",
+      "<p>(c) For <span data-math=\"y\\ne0\"></span>, <span data-math=\"\\int y^{-1}dy=\\int2x\\,dx\"></span> gives <span data-math=\"\\ln|y|=x^2+C\"></span>. Hence <span data-math=\"y=Ae^{x^2}\"></span>, where <span data-math=\"A\"></span> is any real constant; <span data-math=\"A=0\"></span> includes <span data-math=\"y=0\"></span>.</p>"
+    ]
+  }
+]
