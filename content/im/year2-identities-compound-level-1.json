@@ -3,10 +3,10 @@
     "id": "im/year-2-pure/trigonometric-identities/compound-angles/level-1/q1",
     "question": "<p>Given that x is an acute angle and that <span data-math=\"\\cos x=0.6\"></span>, find, without using a calculator:<br>(a) <span data-math=\"\\sin2x\"></span> (b) <span data-math=\"\\cos2x\"></span> (c) <span data-math=\"\\tan2x\"></span> (d) <span data-math=\"\\sin3x\"></span>.</p>",
     "steps": [
-      "<p>Since <span data-math=\"\\cos x=3/5\"></span> and x is acute, <span data-math=\"\\sin x=\\sqrt{1-9/25}=4/5\"></span> and <span data-math=\"\\tan x=4/3\"></span>.</p>",
+      "<p>Since <span data-math=\"\\cos x=3/5\"></span> and x is acute, <span data-math=\"\\sin x=\\sqrt{1-9/25}=\\sqrt{16/25}=4/5\"></span> and <span data-math=\"\\tan x=(4/5)/(3/5)=4/3\"></span>.</p>",
       "<p>(a) <span data-math=\"\\sin2x=2\\sin x\\cos x=2(4/5)(3/5)=24/25\"></span>.</p>",
-      "<p>(b) <span data-math=\"\\cos2x=2\\cos^2x-1=18/25-1=-7/25\"></span>.</p>",
-      "<p>(c) <span data-math=\"\\tan2x=2\\tan x/(1-\\tan^2x)=(8/3)/(1-16/9)=-24/7\"></span>.</p>",
+      "<p>(b) <span data-math=\"\\cos2x=2\\cos^2x-1=2(3/5)^2-1=18/25-1=-7/25\"></span>.</p>",
+      "<p>(c) <span data-math=\"\\tan2x=2\\tan x/(1-\\tan^2x)=(8/3)/(1-16/9)=(8/3)/(-7/9)=-24/7\"></span>.</p>",
       "<p>(d) <span data-math=\"\\sin3x=\\sin2x\\cos x+\\cos2x\\sin x=(24/25)(3/5)+(-7/25)(4/5)=44/125\"></span>.</p>"
     ]
   },
@@ -17,14 +17,14 @@
       "<p>The right triangles give <span data-math=\"\\sin x=4/5,\\ \\tan x=4/3,\\ \\cos y=5/13,\\ \\tan y=12/5\"></span>.</p><img src=\"resources/im/y2-identities-l1-triangles.svg\" alt=\"Right triangles with side lengths three four five and five twelve thirteen\">",
       "<p>(a) <span data-math=\"\\sin(x+y)=\\sin x\\cos y+\\cos x\\sin y=(4/5)(5/13)+(3/5)(12/13)=56/65\"></span>.</p>",
       "<p>(b) <span data-math=\"\\cos(x-y)=\\cos x\\cos y+\\sin x\\sin y=(3/5)(5/13)+(4/5)(12/13)=63/65\"></span>.</p>",
-      "<p>(c) <span data-math=\"\\tan(x+y)=\\frac{4/3+12/5}{1-(4/3)(12/5)}=(56/15)/(-33/15)=-56/33\"></span>.</p>"
+      "<p>(c) <span data-math=\"\\tan(x+y)=\\frac{\\tan x+\\tan y}{1-\\tan x\\tan y}=\\frac{4/3+12/5}{1-(4/3)(12/5)}=(56/15)/(-33/15)=-56/33\"></span>.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/trigonometric-identities/compound-angles/level-1/q3",
     "question": "<p>Solve the equations to find values for x in the range <span data-math=\"0\\le x\\le\\pi\"></span>.<br>(a) <span data-math=\"\\cos3x\\cos2x-\\sin3x\\sin2x=0.5\"></span><br>(b) <span data-math=\"\\sin5x\\cos x+\\cos5x\\sin x=1\"></span>.</p>",
     "steps": [
-      "<p>(a) The left side is <span data-math=\"\\cos(3x+2x)=\\cos5x\"></span>. For <span data-math=\"0\\le5x\\le5\\pi\"></span>, <span data-math=\"5x=\\pi/3,5\\pi/3,7\\pi/3,11\\pi/3,13\\pi/3\"></span>. Divide by 5: <span data-math=\"x=\\pi/15,\\pi/3,7\\pi/15,11\\pi/15,13\\pi/15\"></span>.</p>",
+      "<p>(a) The left side is <span data-math=\"\\cos(3x+2x)=\\cos5x\"></span>. Cosine is positive in quadrants I and IV. For <span data-math=\"0\\le5x\\le5\\pi\"></span>, <span data-math=\"5x=\\pi/3,5\\pi/3,7\\pi/3,11\\pi/3,13\\pi/3\"></span>. Divide by 5: <span data-math=\"x=\\pi/15,\\pi/3,7\\pi/15,11\\pi/15,13\\pi/15\"></span>.</p>",
       "<p>(b) The left side is <span data-math=\"\\sin(5x+x)=\\sin6x\"></span>. For <span data-math=\"0\\le6x\\le6\\pi\"></span>, <span data-math=\"6x=\\pi/2,5\\pi/2,9\\pi/2\"></span>. Hence <span data-math=\"x=\\pi/12,5\\pi/12,3\\pi/4\"></span>.</p>"
     ]
   }
