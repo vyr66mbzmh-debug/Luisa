@@ -1,0 +1,11 @@
+\documentclass[tikz,border=5pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[>=stealth,x=.65cm,y=.55cm]
+\draw[->] (-5,0)--(5,0) node[right] {$x$}; \draw[->] (0,-2.7)--(0,9) node[above] {$y$};
+\begin{scope}\clip (-5,-2.5) rectangle (5,8.7);
+\draw[blue!70!black,thick,domain=-5:5,samples=100] plot (\x,{abs(2*\x+1)});
+\draw[red!75!black,thick,domain=-5:5] plot (\x,{3-\x});
+\end{scope}
+\fill (-4,7) circle (2pt) (0.6667,2.3333) circle (2pt); \node[above right] at (-4,7) {$x=-4$}; \node[above right] at (.6667,2.3333) {$x=\frac23$}; \node[right] at (2,5) {$y=|2x+1|$}; \node[above] at (2,1) {$y=3-x$};
+\end{tikzpicture}
+\end{document}
