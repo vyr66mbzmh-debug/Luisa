@@ -1,0 +1,37 @@
+[
+  {
+    "id": "im/year-2-pure/integration/integration-by-parts/level-1/q1",
+    "question": "<p>Use integration by parts to find <span data-math=\"\\int xe^{2x}\\,dx\"></span>.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"u=x,\\ du/dx=1\"></span> and <span data-math=\"dv/dx=e^{2x},\\ v=\\frac12e^{2x}\"></span>.</p>",
+      "<p>Using <span data-math=\"\\int u\\frac{dv}{dx}dx=uv-\\int v\\frac{du}{dx}dx\"></span>, <span data-math=\"\\int xe^{2x}dx=\\frac12xe^{2x}-\\frac12\\int e^{2x}dx=\\frac12xe^{2x}-\\frac14e^{2x}+C\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/integration-by-parts/level-1/q2",
+    "question": "<p>Use integration by parts to find <span data-math=\"\\int(1-2x)\\sin x\\,dx\"></span>.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"u=1-2x,\\ du/dx=-2\"></span> and <span data-math=\"dv/dx=\\sin x,\\ v=-\\cos x\"></span>.</p>",
+      "<p>Then <span data-math=\"\\int(1-2x)\\sin x\\,dx=(1-2x)(-\\cos x)-\\int(-\\cos x)(-2)dx\"></span>.</p>",
+      "<p>Thus <span data-math=\"-(1-2x)\\cos x-2\\int\\cos x\\,dx=-(1-2x)\\cos x-2\\sin x+C\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/integration-by-parts/level-1/q3",
+    "question": "<p>Without using a calculator, evaluate <span data-math=\"\\int_0^1 2xe^{-3x}\\,dx\"></span>.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"u=2x,\\ du/dx=2\"></span> and <span data-math=\"dv/dx=e^{-3x},\\ v=-\\frac13e^{-3x}\"></span>.</p>",
+      "<p>By parts, <span data-math=\"\\int_0^1 2xe^{-3x}dx=[-\\frac23xe^{-3x}]_0^1+\\frac23\\int_0^1e^{-3x}dx\"></span>.</p>",
+      "<p>This is <span data-math=\"[-\\frac23xe^{-3x}]_0^1+[-\\frac29e^{-3x}]_0^1=-\\frac23e^{-3}-\\frac29e^{-3}+\\frac29=\\frac29-\\frac89e^{-3}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year-2-pure/integration/integration-by-parts/level-1/q4",
+    "question": "<p>Without using a calculator, evaluate <span data-math=\"\\int_0^{\\pi/2}(2x+1)\\cos x\\,dx\"></span>.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"u=2x+1,\\ du/dx=2\"></span> and <span data-math=\"dv/dx=\\cos x,\\ v=\\sin x\"></span>.</p>",
+      "<p>By parts, <span data-math=\"\\int_0^{\\pi/2}(2x+1)\\cos x\\,dx=[(2x+1)\\sin x]_0^{\\pi/2}-2\\int_0^{\\pi/2}\\sin x\\,dx\"></span>.</p>",
+      "<p>Therefore <span data-math=\"[(2x+1)\\sin x+2\\cos x]_0^{\\pi/2}=\\pi+1-2=\\pi-1\"></span>.</p>"
+    ]
+  }
+]
