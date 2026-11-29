@@ -4,7 +4,7 @@
     "question": "<p>Do not use a calculator to evaluate definite integrals in this exercise.<br>Evaluate <span data-math=\"\\int_0^3\\frac{x}{\\sqrt{1+x}}\\,dx\"></span><br>(a) using integration by parts with <span data-math=\"u=x\"></span> and <span data-math=\"\\frac{dv}{dx}=(1+x)^{-1/2}\"></span><br>(b) using the substitution <span data-math=\"u=1+x\"></span>.</p>",
     "steps": [
       "<p>(a) <span data-math=\"u=x,\\ du/dx=1,\\ v=2\\sqrt{1+x}\"></span>. By parts, <span data-math=\"\\int_0^3\\frac{x}{\\sqrt{1+x}}dx=[2x\\sqrt{1+x}]_0^3-2\\int_0^3\\sqrt{1+x}\\,dx\"></span>.</p>",
-      "<p>Therefore <span data-math=\"[2x\\sqrt{1+x}-\\frac43(1+x)^{3/2}]_0^3=12-\\frac{32}{3}+\\frac43=\\frac83\"></span>.</p>",
+      "<p>Therefore <span data-math=\"[2x\\sqrt{1+x}-\\frac43(1+x)^{3/2}]_0^3=6\\sqrt4-\\frac43 4^{3/2}+\\frac43\\cdot1=12-\\frac{32}{3}+\\frac43=\\frac83\"></span>.</p>",
       "<p>(b) With <span data-math=\"u=1+x\"></span>, <span data-math=\"du=dx\"></span> and <span data-math=\"x=u-1\"></span>. The bounds become 1 and 4.</p>",
       "<p>Thus <span data-math=\"\\int_1^4(u-1)u^{-1/2}du=[\\frac23u^{3/2}-2u^{1/2}]_1^4=(\\frac{16}{3}-4)-(\\frac23-2)=\\frac83\"></span>.</p>"
     ]
@@ -15,8 +15,8 @@
     "steps": [
       "<p>(a) Choose <span data-math=\"u=\\ln(2x),\\ du/dx=1/x,\\ dv/dx=x^3,\\ v=x^4/4\"></span>.</p>",
       "<p>Then <span data-math=\"\\int_1^2x^3\\ln(2x)dx=[\\frac14x^4\\ln(2x)]_1^2-\\frac14\\int_1^2x^3dx=[\\frac14x^4\\ln(2x)-\\frac1{16}x^4]_1^2\"></span>.</p>",
-      "<p>This equals <span data-math=\"(4\\ln4-1)-(\\frac14\\ln2-\\frac1{16})=\\frac{31}{4}\\ln2-\\frac{15}{16}\"></span>.</p>",
-      "<p>(b) Let <span data-math=\"u=\\ln x,\\ dv/dx=1\"></span>. Then <span data-math=\"\\int_1^2\\ln x\\,dx=[x\\ln x]_1^2-\\int_1^2 1\\,dx=[x\\ln x-x]_1^2=2\\ln2-1\"></span>.</p>"
+      "<p>This equals <span data-math=\"8\\ln2-1-\\frac14\\ln2+\\frac1{16}=\\frac{31}{4}\\ln2-\\frac{15}{16}\"></span>.</p>",
+      "<p>(b) Let <span data-math=\"u=\\ln x,\\ dv/dx=1\"></span>. Then <span data-math=\"\\int_1^2\\ln x\\,dx=[x\\ln x]_1^2-\\int_1^2 1\\,dx=[x\\ln x-x]_1^2=(2\\ln2-2)-(\\ln1-1)=2\\ln2-1\"></span>.</p>"
     ]
   },
   {
@@ -33,7 +33,7 @@
     "question": "<p>Do not use a calculator to evaluate definite integrals in this exercise.<br>Find the area of the region between the <span data-math=\"x\"></span>-axis and the curve <span data-math=\"y=xe^{-x}\"></span> between <span data-math=\"x=0\"></span> and <span data-math=\"x=1\"></span>.</p>",
     "steps": [
       "<p>The curve is nonnegative on the interval. Let <span data-math=\"u=x,\\ v=-e^{-x}\"></span>.</p>",
-      "<p>Area <span data-math=\"=\\int_0^1xe^{-x}dx=[-xe^{-x}]_0^1+\\int_0^1e^{-x}dx=[-xe^{-x}-e^{-x}]_0^1=1-2e^{-1}\"></span>.</p>"
+      "<p>Area <span data-math=\"=\\int_0^1xe^{-x}dx=[-xe^{-x}]_0^1+\\int_0^1e^{-x}dx=[-xe^{-x}-e^{-x}]_0^1=(-e^{-1}-e^{-1})-(-1)=1-2e^{-1}\"></span>.</p>"
     ]
   },
   {
@@ -42,17 +42,17 @@
     "steps": [
       "<p>The curve is nonnegative on the interval. Let <span data-math=\"u=x,\\ v=-\\frac12\\cos2x\"></span>.</p>",
       "<p>Area <span data-math=\"=\\int_0^{\\pi/2}x\\sin2x\\,dx=[-\\frac12x\\cos2x]_0^{\\pi/2}+\\frac12\\int_0^{\\pi/2}\\cos2x\\,dx\"></span>.</p>",
-      "<p>Thus <span data-math=\"[-\\frac12x\\cos2x+\\frac14\\sin2x]_0^{\\pi/2}=\\frac\\pi4\"></span>.</p>"
+      "<p>Thus <span data-math=\"[-\\frac12x\\cos2x+\\frac14\\sin2x]_0^{\\pi/2}=(-\\pi/4\\cos\\pi+\\frac14\\sin\\pi)-(0+\\frac14\\sin0)=\\frac\\pi4\"></span>.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/integration/integration-by-parts/level-2/q6",
     "question": "<p>Do not use a calculator to evaluate definite integrals in this exercise.<br>Use appropriate methods to find<br>(a) <span data-math=\"\\int xe^{3x}\\,dx\"></span><br>(b) <span data-math=\"\\int x^2e^{x^3}\\,dx\"></span><br>(c) <span data-math=\"\\int x^2e^{3x}\\,dx\"></span></p>",
     "steps": [
-      "<p>(a) With <span data-math=\"u=x,\\ v=\\frac13e^{3x}\"></span>, <span data-math=\"\\int xe^{3x}dx=\\frac13xe^{3x}-\\frac13\\int e^{3x}dx=\\frac13xe^{3x}-\\frac19e^{3x}+C\"></span>.</p>",
+      "<p>(a) With <span data-math=\"u=x,\\ du/dx=1,\\ dv/dx=e^{3x},\\ v=\\frac13e^{3x}\"></span>, <span data-math=\"\\int xe^{3x}dx=\\frac13xe^{3x}-\\frac13\\int e^{3x}dx=\\frac13xe^{3x}-\\frac19e^{3x}+C\"></span>.</p>",
       "<p>(b) Since <span data-math=\"\\frac d{dx}e^{x^3}=3x^2e^{x^3}\"></span>, inspection gives <span data-math=\"\\frac13e^{x^3}+C\"></span>.</p>",
-      "<p>(c) With <span data-math=\"u=x^2,\\ v=\\frac13e^{3x}\"></span>, <span data-math=\"\\int x^2e^{3x}dx=\\frac13x^2e^{3x}-\\frac23\\int xe^{3x}dx\"></span>.</p>",
-      "<p>From (a), <span data-math=\"\\int xe^{3x}dx=\\frac13xe^{3x}-\\frac19e^{3x}\"></span> up to a constant. Substitution gives <span data-math=\"\\frac13x^2e^{3x}-\\frac29xe^{3x}+\\frac2{27}e^{3x}+C\"></span>.</p>"
+      "<p>(c) With <span data-math=\"u=x^2,\\ du/dx=2x,\\ dv/dx=e^{3x},\\ v=\\frac13e^{3x}\"></span>, <span data-math=\"\\int x^2e^{3x}dx=\\frac13x^2e^{3x}-\\frac23\\int xe^{3x}dx\"></span>.</p>",
+      "<p>From (a), <span data-math=\"\\int xe^{3x}dx=\\frac13xe^{3x}-\\frac19e^{3x}\"></span> up to a constant. Substitution gives <span data-math=\"\\frac13x^2e^{3x}-\\frac23[\\frac13xe^{3x}-\\frac19e^{3x}]=\\frac13x^2e^{3x}-\\frac29xe^{3x}+\\frac2{27}e^{3x}+C\"></span>.</p>"
     ]
   }
 ]
