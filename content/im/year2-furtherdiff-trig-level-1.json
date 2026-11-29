@@ -12,9 +12,9 @@
     "id": "im/year-2-pure/further-differentiation/trigonometric-functions/level-1/q2",
     "question": "<p>Differentiate:<br>(a) <span data-math=\"\\cos(3x)\"></span><br>(b) <span data-math=\"\\cos(x^2)\"></span><br>(c) <span data-math=\"\\cos(x^2+3x)\"></span></p>",
     "steps": [
-      "<p>(a) With <span data-math=\"u=3x\"></span>, <span data-math=\"du/dx=3\"></span>. The chain rule gives <span data-math=\"dy/dx=(3)-\\sin(3x)\"></span>.</p>",
-      "<p>(b) With <span data-math=\"u=x^2\"></span>, <span data-math=\"du/dx=2x\"></span>. The chain rule gives <span data-math=\"dy/dx=(2x)-\\sin(x^2)\"></span>.</p>",
-      "<p>(c) With <span data-math=\"u=x^2+3x\"></span>, <span data-math=\"du/dx=2x+3\"></span>. The chain rule gives <span data-math=\"dy/dx=(2x+3)-\\sin(x^2+3x)\"></span>.</p>"
+      "<p>(a) With <span data-math=\"u=3x\"></span>, <span data-math=\"du/dx=3\"></span>. The chain rule gives <span data-math=\"dy/dx=-3\\sin(3x)\"></span>.</p>",
+      "<p>(b) With <span data-math=\"u=x^2\"></span>, <span data-math=\"du/dx=2x\"></span>. The chain rule gives <span data-math=\"dy/dx=-2x\\sin(x^2)\"></span>.</p>",
+      "<p>(c) With <span data-math=\"u=x^2+3x\"></span>, <span data-math=\"du/dx=2x+3\"></span>. The chain rule gives <span data-math=\"dy/dx=-(2x+3)\\sin(x^2+3x)\"></span>.</p>"
     ]
   },
   {
@@ -30,15 +30,15 @@
     "id": "im/year-2-pure/further-differentiation/trigonometric-functions/level-1/q4",
     "question": "<p>Differentiate:<br>(a) <span data-math=\"x^2\\sin x\"></span> (b) <span data-math=\"\\cos x/(1+x)\"></span> (c) <span data-math=\"\\sin(1+x^2)\"></span><br>(d) <span data-math=\"\\sin^2x\"></span> (e) <span data-math=\"\\cos^3(4x)\"></span> (f) <span data-math=\"e^{\\tan x}\"></span><br>(g) <span data-math=\"e^{2x}\\sin x\"></span> (h) <span data-math=\"\\ln(\\cos x)\"></span> (i) <span data-math=\"\\cos(\\ln x)\"></span>.</p>",
     "steps": [
-      "<p>(a) The product rule gives <span data-math=\"y&#x27;=x^2\\cos x+2x\\sin x\"></span>.</p>",
-      "<p>(b) The quotient rule gives <span data-math=\"y&#x27;=[-(1+x)\\sin x-\\cos x]/(1+x)^2\"></span>.</p>",
+      "<p>(a) With <span data-math=\"u=x^2,\\ u\\prime=2x,\\ v=\\sin x,\\ v\\prime=\\cos x\"></span>, the product rule gives <span data-math=\"y&#x27;=x^2\\cos x+2x\\sin x\"></span>.</p>",
+      "<p>(b) With <span data-math=\"u=\\cos x,\\ u\\prime=-\\sin x,\\ v=1+x,\\ v\\prime=1\"></span>, the quotient rule gives <span data-math=\"y&#x27;=[-(1+x)\\sin x-\\cos x]/(1+x)^2\"></span>.</p>",
       "<p>(c) With <span data-math=\"u=1+x^2\"></span>, <span data-math=\"du/dx=2x\"></span> and <span data-math=\"dy/du=\\cos u\"></span>, so <span data-math=\"y&#x27;=2x\\cos(1+x^2)\"></span>.</p>",
       "<p>(d) With <span data-math=\"u=\\sin x\"></span>, <span data-math=\"dy/du=2u\"></span> and <span data-math=\"du/dx=\\cos x\"></span>, so <span data-math=\"y&#x27;=2\\sin x\\cos x\"></span>.</p>",
       "<p>(e) With <span data-math=\"u=\\cos4x\"></span>, <span data-math=\"du/dx=-4\\sin4x\"></span> and <span data-math=\"dy/du=3u^2\"></span>, so <span data-math=\"y&#x27;=-12\\cos^2(4x)\\sin4x\"></span>.</p>",
-      "<p>(f) Let <span data-math=\"u=\\tan x\"></span>. Then <span data-math=\"y&#x27;=e^{\\tan x}\\sec^2x\"></span>.</p>",
-      "<p>(g) The product rule gives <span data-math=\"y&#x27;=2e^{2x}\\sin x+e^{2x}\\cos x=e^{2x}(2\\sin x+\\cos x)\"></span>.</p>",
-      "<p>(h) Let <span data-math=\"u=\\cos x\"></span>. Then <span data-math=\"y&#x27;=-\\sin x/\\cos x=-\\tan x\"></span> where the logarithm is defined.</p>",
-      "<p>(i) Let <span data-math=\"u=\\ln x\"></span>. Then <span data-math=\"y&#x27;=-\\sin(\\ln x)/x\"></span>.</p>"
+      "<p>(f) Let <span data-math=\"u=\\tan x\"></span>. Here <span data-math=\"du/dx=\\sec^2x,\\ dy/du=e^u\"></span>, so <span data-math=\"y&#x27;=e^{\\tan x}\\sec^2x\"></span>.</p>",
+      "<p>(g) With <span data-math=\"u=e^{2x},\\ u\\prime=2e^{2x},\\ v=\\sin x,\\ v\\prime=\\cos x\"></span>, the product rule gives <span data-math=\"y&#x27;=2e^{2x}\\sin x+e^{2x}\\cos x=e^{2x}(2\\sin x+\\cos x)\"></span>.</p>",
+      "<p>(h) Let <span data-math=\"u=\\cos x\"></span>. Here <span data-math=\"du/dx=-\\sin x,\\ dy/du=1/u\"></span>, so <span data-math=\"y&#x27;=-\\sin x/\\cos x=-\\tan x\"></span> where the logarithm is defined.</p>",
+      "<p>(i) Let <span data-math=\"u=\\ln x\"></span>. Here <span data-math=\"du/dx=1/x,\\ dy/du=-\\sin u\"></span>, so <span data-math=\"y\\prime=-\\sin u\\cdot1/x\"></span> and <span data-math=\"y&#x27;=-\\sin(\\ln x)/x\"></span>.</p>"
     ]
   },
   {
