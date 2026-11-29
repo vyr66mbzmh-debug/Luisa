@@ -61,7 +61,7 @@ class IntegralCatalogue(unittest.TestCase):
                 if 'combinedSolutionSteps' in row:
                     self.assertEqual(descriptor['kind'], 'assessment')
                     combined = row['combinedSolutionSteps']
-                    self.assertTrue(all(step in combined or descriptor['id'] == 'im/quadratics/assessment/q7' for step in row['workedSolutionSteps']))
+                    self.assertTrue(all(step in ''.join(combined) or descriptor['id'] == 'im/quadratics/assessment/q7' for step in row['workedSolutionSteps']))
                     self.assertEqual(sorted(re.findall(r'\[[MAB]\d+\]', ''.join(re.findall(r'<summary>(.*?)</summary>', ''.join(combined))))),
                                      sorted(re.findall(r'\[[MAB]\d+\]', ''.join(row['markSchemeSteps']))))
                     self.assertTrue(all(step in ''.join(combined) for step in row['markSchemeSteps'] if re.search(r'\[[MAB]\d+\]', step)))
