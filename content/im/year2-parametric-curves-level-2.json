@@ -21,7 +21,7 @@
       "<p>When <span data-math=\"y=0\"></span>, <span data-math=\"t+1/t=0\"></span> implies <span data-math=\"t^2=-1\"></span>, so there is no real intercept on the <span data-math=\"x\"></span>-axis.</p>",
       "<p>(c) <span data-math=\"2x=2t-2/t\"></span> and <span data-math=\"y=2t+2/t\"></span>. Adding gives <span data-math=\"2x+y=4t\"></span>.</p>",
       "<p>Substitute <span data-math=\"t=(2x+y)/4\"></span> into <span data-math=\"x=t-1/t\"></span> and multiply through: <span data-math=\"4x(2x+y)=(2x+y)^2-16\"></span>.</p>",
-      "<p>Expand and simplify to get <span data-math=\"y^2-4x^2=16\"></span>.</p>"
+      "<p>Expand to <span data-math=\"(2x+y)^2=8x^2+4xy+16\\Rightarrow4x^2-y^2+16=0\"></span> and simplify to get <span data-math=\"y^2-4x^2=16\"></span>.</p>"
     ]
   },
   {
@@ -29,7 +29,7 @@
     "question": "<p>(a) Sketch the curve with parametric equations <span data-math=\"x=2t(t^2-1),\\ y=4t^2\"></span>, using <span data-math=\"\\frac12\"></span> unit values for <span data-math=\"t\"></span> between –2 and +2.<br>(b) By eliminating <span data-math=\"t\"></span>, find the Cartesian equation of the curve.</p>",
     "steps": [
       "<p>(a) The values are:</p>",
-      "<table><tbody><tr><th>t</th><td>-2</td><td>-1.5</td><td>-1</td><td>-0.5</td><td>0</td><td>0.5</td><td>1</td><td>1.5</td><td>2</td></tr><tr><th>x</th><td>-12</td><td>-3.8</td><td>0</td><td>0.8</td><td>0</td><td>-0.8</td><td>0</td><td>3.8</td><td>12</td></tr><tr><th>y</th><td>16</td><td>9</td><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td><td>9</td><td>16</td></tr></tbody></table>",
+      "<table><tbody><tr><th>t</th><td>-2</td><td>-1.5</td><td>-1</td><td>-0.5</td><td>0</td><td>0.5</td><td>1</td><td>1.5</td><td>2</td></tr><tr><th>x</th><td>-12</td><td>-3.75</td><td>0</td><td>0.75</td><td>0</td><td>-0.75</td><td>0</td><td>3.75</td><td>12</td></tr><tr><th>y</th><td>16</td><td>9</td><td>4</td><td>1</td><td>0</td><td>1</td><td>4</td><td>9</td><td>16</td></tr></tbody></table>",
       "<p><img src=\"resources/im/y2-param-curves-l2-q3-sol.svg\" alt=\"Solution curve for question 3\"></p>",
       "<p>(b) Squaring gives <span data-math=\"x^2=4t^2(t^2-1)^2\"></span>. Since <span data-math=\"y=4t^2\"></span>, <span data-math=\"t^2=y/4\"></span> and <span data-math=\"x^2=y(y/4-1)^2\"></span> with <span data-math=\"y\\ge0\"></span>.</p>"
     ]
@@ -39,9 +39,9 @@
     "question": "<p>A ball is struck at ground level and projected with a speed of <span data-math=\"16\\,\\mathrm{m\\,s^{-1}}\"></span> at an angle <span data-math=\"\\theta\"></span> to the horizontal. The parametric equations of the path of the ball are given by: <span data-math=\"x=16t\\cos\\theta,\\ y=16t\\sin\\theta-5t^2\"></span>.<br>(a) By eliminating <span data-math=\"t\"></span> show that the Cartesian equation of the path can be written as a quadratic in <span data-math=\"\\tan\\theta\"></span>.<br>You are given that <span data-math=\"\\theta=30^\\circ\"></span>.<br>(b) How far does the ball travel horizontally before bouncing?<br>(c) What is the maximum height attained by the ball?</p>",
     "steps": [
       "<p>(a) <span data-math=\"t=x/(16\\cos\\theta)\"></span> for <span data-math=\"\\cos\\theta\\ne0\"></span>. Substitute to obtain <span data-math=\"y=x\\tan\\theta-\\frac{5x^2}{256}\\sec^2\\theta=x\\tan\\theta-\\frac{5x^2}{256}(1+\\tan^2\\theta)\"></span>.</p>",
-      "<p>(b) At the bounce <span data-math=\"y=8t-5t^2=t(8-5t)=0\"></span>. The nonzero solution is <span data-math=\"t=1.6\"></span>.</p>",
+      "<p>(b) At the bounce <span data-math=\"y=16t\\sin30^\\circ-5t^2=8t-5t^2=t(8-5t)=0\"></span>. The nonzero solution is <span data-math=\"t=1.6\"></span>.</p>",
       "<p>The horizontal distance is <span data-math=\"x=16(1.6)\\cos30^\\circ\\approx22.2\\text{ m}\"></span>.</p>",
-      "<p>(c) <span data-math=\"dy/dt=8-10t=0\"></span> at <span data-math=\"t=0.8\"></span>. The maximum height is <span data-math=\"8(0.8)-5(0.8)^2=3.2\\text{ m}\"></span>.</p>"
+      "<p>(c) <span data-math=\"dy/dt=8-10t=0\"></span> at <span data-math=\"t=0.8\"></span>. The maximum height is <span data-math=\"16(0.8)\\sin30^\\circ-5(0.8)^2=8(0.8)-5(0.8)^2=3.2\\text{ m}\"></span>.</p>"
     ]
   }
 ]
