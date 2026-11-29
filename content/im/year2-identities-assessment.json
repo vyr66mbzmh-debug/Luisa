@@ -3,21 +3,22 @@
     "id": "im/year-2-pure/trigonometric-identities/assessment/q1",
     "question": "<p>Solve the equation <span data-math=\"\\sin(x+30^\\circ)=\\cos x\"></span> for <span data-math=\"0^\\circ\\le x\\le360^\\circ\"></span>. [3]</p>",
     "steps": [
-      "<p>Expand <span data-math=\"\\sin x\\cos30^\\circ+\\cos x\\sin30^\\circ=\\cos x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"\\sin x\\cos30^\\circ+\\cos x\\sin30^\\circ=(\\sqrt3/2)\\sin x+(1/2)\\cos x=\\cos x\"></span>. <strong>[M1]</strong></p>",
       "<p>Rearrange to <span data-math=\"\\sqrt3\\sin x=\\cos x\"></span>, giving <span data-math=\"\\tan x=1/\\sqrt3\"></span>. <strong>[M1]</strong></p>",
       "<p>The solutions are <span data-math=\"x=30^\\circ,210^\\circ\"></span>. <strong>[A1]</strong></p>",
-      "<p>Alternatively, write <span data-math=\"\\cos x=\\sin(90^\\circ-x)\"></span> and solve the two sine-angle cases: <span data-math=\"x+30^\\circ=90^\\circ-x\"></span> or <span data-math=\"x+30^\\circ=450^\\circ-x\"></span>.</p>"
+      "<p>Alternatively, write <span data-math=\"\\cos x=\\sin(90^\\circ-x)\"></span> and solve the two sine-angle cases: <span data-math=\"x+30^\\circ=90^\\circ-x\"></span> or <span data-math=\"x+30^\\circ=450^\\circ-x\\Rightarrow2x=60^\\circ\\text{ or }420^\\circ\"></span>.</p>"
     ],
     "workedSolutionSteps": [
-      "<p>Expand <span data-math=\"\\sin x\\cos30^\\circ+\\cos x\\sin30^\\circ=\\cos x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"\\sin x\\cos30^\\circ+\\cos x\\sin30^\\circ=(\\sqrt3/2)\\sin x+(1/2)\\cos x=\\cos x\"></span>. <strong>[M1]</strong></p>",
       "<p>Rearrange to <span data-math=\"\\sqrt3\\sin x=\\cos x\"></span>, giving <span data-math=\"\\tan x=1/\\sqrt3\"></span>. <strong>[M1]</strong></p>",
       "<p>The solutions are <span data-math=\"x=30^\\circ,210^\\circ\"></span>. <strong>[A1]</strong></p>",
-      "<p>Alternatively, write <span data-math=\"\\cos x=\\sin(90^\\circ-x)\"></span> and solve the two sine-angle cases: <span data-math=\"x+30^\\circ=90^\\circ-x\"></span> or <span data-math=\"x+30^\\circ=450^\\circ-x\"></span>.</p>"
+      "<p>Alternatively, write <span data-math=\"\\cos x=\\sin(90^\\circ-x)\"></span> and solve the two sine-angle cases: <span data-math=\"x+30^\\circ=90^\\circ-x\"></span> or <span data-math=\"x+30^\\circ=450^\\circ-x\\Rightarrow2x=60^\\circ\\text{ or }420^\\circ\"></span>.</p>"
     ],
     "markSchemeSteps": [
-      "<p>Expand <span data-math=\"\\sin x\\cos30^\\circ+\\cos x\\sin30^\\circ=\\cos x\"></span>. <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"\\sin x\\cos30^\\circ+\\cos x\\sin30^\\circ=(\\sqrt3/2)\\sin x+(1/2)\\cos x=\\cos x\"></span>. <strong>[M1]</strong></p>",
       "<p>Rearrange to <span data-math=\"\\sqrt3\\sin x=\\cos x\"></span>, giving <span data-math=\"\\tan x=1/\\sqrt3\"></span>. <strong>[M1]</strong></p>",
-      "<p>The solutions are <span data-math=\"x=30^\\circ,210^\\circ\"></span>. <strong>[A1]</strong></p>"
+      "<p>The solutions are <span data-math=\"x=30^\\circ,210^\\circ\"></span>. <strong>[A1]</strong></p>",
+      "<p>Alternative: award the two method marks for expressing cosine as a sine and forming both valid sine-angle cases, and the accuracy mark for both solutions. No extra marks.</p>"
     ],
     "schemeNote": "Suggested Edexcel-style allocation"
   },
@@ -26,23 +27,24 @@
     "question": "<p>The curves <span data-math=\"y=\\cos x\"></span> and <span data-math=\"y=\\sin(x/2)\"></span>, <span data-math=\"0\\le x\\le\\pi\"></span>, meet at the point P, as shown below.</p><img src=\"resources/im/y2-identities-ta-q2.svg\" alt=\"Cosine and sine half angle curves meeting at P\"><p>Find the coordinates of the point P. Solutions based entirely on graphical or numerical methods are not acceptable. [4]</p>",
     "steps": [
       "<p>Set <span data-math=\"\\sin(x/2)=\\cos x=1-2\\sin^2(x/2)\"></span>. <strong>[M1]</strong></p>",
-      "<p>Rearrange and factor <span data-math=\"(2\\sin(x/2)-1)(\\sin(x/2)+1)=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rearrange and factor <span data-math=\"2\\sin^2(x/2)+\\sin(x/2)-1=0\\Rightarrow(2\\sin(x/2)-1)(\\sin(x/2)+1)=0\"></span>. <strong>[M1]</strong></p>",
       "<p>The interval gives <span data-math=\"\\sin(x/2)=1/2\"></span>, hence <span data-math=\"x=\\pi/3\"></span>. <strong>[A1]</strong></p>",
       "<p>Then <span data-math=\"y=\\cos(\\pi/3)=1/2\"></span>, so <span data-math=\"P=(\\pi/3,1/2)\"></span>. <strong>[A1]</strong></p>",
-      "<p>Alternatively, <span data-math=\"\\cos x=\\sin(\\pi/2-x)\"></span> and the given interval gives <span data-math=\"x/2=\\pi/2-x\"></span>, again yielding <span data-math=\"x=\\pi/3\"></span>.</p>"
+      "<p>Alternatively, <span data-math=\"\\cos x=\\sin(\\pi/2-x)\"></span> and the given interval gives <span data-math=\"x/2=\\pi/2-x\\Rightarrow3x/2=\\pi/2\"></span>, again yielding <span data-math=\"x=\\pi/3\"></span>.</p>"
     ],
     "workedSolutionSteps": [
       "<p>Set <span data-math=\"\\sin(x/2)=\\cos x=1-2\\sin^2(x/2)\"></span>. <strong>[M1]</strong></p>",
-      "<p>Rearrange and factor <span data-math=\"(2\\sin(x/2)-1)(\\sin(x/2)+1)=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rearrange and factor <span data-math=\"2\\sin^2(x/2)+\\sin(x/2)-1=0\\Rightarrow(2\\sin(x/2)-1)(\\sin(x/2)+1)=0\"></span>. <strong>[M1]</strong></p>",
       "<p>The interval gives <span data-math=\"\\sin(x/2)=1/2\"></span>, hence <span data-math=\"x=\\pi/3\"></span>. <strong>[A1]</strong></p>",
       "<p>Then <span data-math=\"y=\\cos(\\pi/3)=1/2\"></span>, so <span data-math=\"P=(\\pi/3,1/2)\"></span>. <strong>[A1]</strong></p>",
-      "<p>Alternatively, <span data-math=\"\\cos x=\\sin(\\pi/2-x)\"></span> and the given interval gives <span data-math=\"x/2=\\pi/2-x\"></span>, again yielding <span data-math=\"x=\\pi/3\"></span>.</p>"
+      "<p>Alternatively, <span data-math=\"\\cos x=\\sin(\\pi/2-x)\"></span> and the given interval gives <span data-math=\"x/2=\\pi/2-x\\Rightarrow3x/2=\\pi/2\"></span>, again yielding <span data-math=\"x=\\pi/3\"></span>.</p>"
     ],
     "markSchemeSteps": [
       "<p>Set <span data-math=\"\\sin(x/2)=\\cos x=1-2\\sin^2(x/2)\"></span>. <strong>[M1]</strong></p>",
-      "<p>Rearrange and factor <span data-math=\"(2\\sin(x/2)-1)(\\sin(x/2)+1)=0\"></span>. <strong>[M1]</strong></p>",
+      "<p>Rearrange and factor <span data-math=\"2\\sin^2(x/2)+\\sin(x/2)-1=0\\Rightarrow(2\\sin(x/2)-1)(\\sin(x/2)+1)=0\"></span>. <strong>[M1]</strong></p>",
       "<p>The interval gives <span data-math=\"\\sin(x/2)=1/2\"></span>, hence <span data-math=\"x=\\pi/3\"></span>. <strong>[A1]</strong></p>",
-      "<p>Then <span data-math=\"y=\\cos(\\pi/3)=1/2\"></span>, so <span data-math=\"P=(\\pi/3,1/2)\"></span>. <strong>[A1]</strong></p>"
+      "<p>Then <span data-math=\"y=\\cos(\\pi/3)=1/2\"></span>, so <span data-math=\"P=(\\pi/3,1/2)\"></span>. <strong>[A1]</strong></p>",
+      "<p>Alternative: award the two method marks for expressing cosine as a sine and solving the valid angle equality, with the accuracy marks for x and P. No extra marks.</p>"
     ],
     "schemeNote": "Suggested Edexcel-style allocation"
   },
@@ -53,22 +55,22 @@
       "<p>Substitute <span data-math=\"\\sin2x=2\\sin x\\cos x\"></span>. <strong>[M1]</strong></p>",
       "<p>Use <span data-math=\"\\cos2x=1-2\\sin^2x\"></span> in the numerator. <strong>[M1]</strong></p>",
       "<p>Use <span data-math=\"\\cos2x=2\\cos^2x-1\"></span> in the denominator. <strong>[M1]</strong></p>",
-      "<p>The fraction becomes <span data-math=\"[2\\sin x\\cos x+2\\sin^2x]/[2\\sin x\\cos x+2\\cos^2x]\"></span>. <strong>[A1]</strong></p>",
-      "<p>Factor and cancel the common term to obtain <span data-math=\"\\sin x/\\cos x=\\tan x\"></span> wherever the original expression is defined. <strong>[A1]</strong></p>"
+      "<p>The fraction becomes <span data-math=\"[2\\sin x\\cos x+1-(1-2\\sin^2x)]/[2\\sin x\\cos x+1+(2\\cos^2x-1)]=[2\\sin x\\cos x+2\\sin^2x]/[2\\sin x\\cos x+2\\cos^2x]\"></span>. <strong>[A1]</strong></p>",
+      "<p>Factor and cancel the common term to obtain <span data-math=\"[\\sin x(\\cos x+\\sin x)]/[\\cos x(\\sin x+\\cos x)]=\\sin x/\\cos x=\\tan x\"></span> wherever the original expression is defined. <strong>[A1]</strong></p>"
     ],
     "workedSolutionSteps": [
       "<p>Substitute <span data-math=\"\\sin2x=2\\sin x\\cos x\"></span>. <strong>[M1]</strong></p>",
       "<p>Use <span data-math=\"\\cos2x=1-2\\sin^2x\"></span> in the numerator. <strong>[M1]</strong></p>",
       "<p>Use <span data-math=\"\\cos2x=2\\cos^2x-1\"></span> in the denominator. <strong>[M1]</strong></p>",
-      "<p>The fraction becomes <span data-math=\"[2\\sin x\\cos x+2\\sin^2x]/[2\\sin x\\cos x+2\\cos^2x]\"></span>. <strong>[A1]</strong></p>",
-      "<p>Factor and cancel the common term to obtain <span data-math=\"\\sin x/\\cos x=\\tan x\"></span> wherever the original expression is defined. <strong>[A1]</strong></p>"
+      "<p>The fraction becomes <span data-math=\"[2\\sin x\\cos x+1-(1-2\\sin^2x)]/[2\\sin x\\cos x+1+(2\\cos^2x-1)]=[2\\sin x\\cos x+2\\sin^2x]/[2\\sin x\\cos x+2\\cos^2x]\"></span>. <strong>[A1]</strong></p>",
+      "<p>Factor and cancel the common term to obtain <span data-math=\"[\\sin x(\\cos x+\\sin x)]/[\\cos x(\\sin x+\\cos x)]=\\sin x/\\cos x=\\tan x\"></span> wherever the original expression is defined. <strong>[A1]</strong></p>"
     ],
     "markSchemeSteps": [
       "<p>Substitute <span data-math=\"\\sin2x=2\\sin x\\cos x\"></span>. <strong>[M1]</strong></p>",
       "<p>Use <span data-math=\"\\cos2x=1-2\\sin^2x\"></span> in the numerator. <strong>[M1]</strong></p>",
       "<p>Use <span data-math=\"\\cos2x=2\\cos^2x-1\"></span> in the denominator. <strong>[M1]</strong></p>",
-      "<p>The fraction becomes <span data-math=\"[2\\sin x\\cos x+2\\sin^2x]/[2\\sin x\\cos x+2\\cos^2x]\"></span>. <strong>[A1]</strong></p>",
-      "<p>Factor and cancel the common term to obtain <span data-math=\"\\sin x/\\cos x=\\tan x\"></span> wherever the original expression is defined. <strong>[A1]</strong></p>"
+      "<p>The fraction becomes <span data-math=\"[2\\sin x\\cos x+1-(1-2\\sin^2x)]/[2\\sin x\\cos x+1+(2\\cos^2x-1)]=[2\\sin x\\cos x+2\\sin^2x]/[2\\sin x\\cos x+2\\cos^2x]\"></span>. <strong>[A1]</strong></p>",
+      "<p>Factor and cancel the common term to obtain <span data-math=\"[\\sin x(\\cos x+\\sin x)]/[\\cos x(\\sin x+\\cos x)]=\\sin x/\\cos x=\\tan x\"></span> wherever the original expression is defined. <strong>[A1]</strong></p>"
     ],
     "schemeNote": "Suggested Edexcel-style allocation"
   },
@@ -78,9 +80,9 @@
     "steps": [
       "<p>(a) Write the expression as <span data-math=\"R\\sin(2x+\\alpha)\"></span>. <strong>[M1]</strong></p>",
       "<p>Comparing coefficients gives <span data-math=\"R\\cos\\alpha=3,\\ R\\sin\\alpha=4\"></span>. <strong>[M1]</strong></p>",
-      "<p>Hence <span data-math=\"R=5\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"R^2=3^2+4^2=25\\Rightarrow R=5\"></span>. <strong>[A1]</strong></p>",
       "<p>Also <span data-math=\"\\alpha=\\arctan(4/3)\\approx0.927\"></span>. <strong>[A1]</strong></p>",
-      "<p>Translate the sine graph left by α. <strong>[M1]</strong></p>",
+      "<p>Translate the sine graph left by α; alternatively, after the horizontal stretch translate left by <span data-math=\"\\alpha/2\"></span>. <strong>[M1]</strong></p>",
       "<p>Stretch parallel to the x-axis by factor <span data-math=\"1/2\"></span>. <strong>[M1]</strong></p>",
       "<p>Stretch parallel to the y-axis by factor 5; the result is <span data-math=\"5\\sin(2x+\\alpha)\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) <span data-math=\"f(x)=\\frac15\\operatorname{cosec}(2x+\\alpha)\"></span>. <strong>[M1]</strong></p>",
@@ -91,9 +93,9 @@
     "workedSolutionSteps": [
       "<p>(a) Write the expression as <span data-math=\"R\\sin(2x+\\alpha)\"></span>. <strong>[M1]</strong></p>",
       "<p>Comparing coefficients gives <span data-math=\"R\\cos\\alpha=3,\\ R\\sin\\alpha=4\"></span>. <strong>[M1]</strong></p>",
-      "<p>Hence <span data-math=\"R=5\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"R^2=3^2+4^2=25\\Rightarrow R=5\"></span>. <strong>[A1]</strong></p>",
       "<p>Also <span data-math=\"\\alpha=\\arctan(4/3)\\approx0.927\"></span>. <strong>[A1]</strong></p>",
-      "<p>Translate the sine graph left by α. <strong>[M1]</strong></p>",
+      "<p>Translate the sine graph left by α; alternatively, after the horizontal stretch translate left by <span data-math=\"\\alpha/2\"></span>. <strong>[M1]</strong></p>",
       "<p>Stretch parallel to the x-axis by factor <span data-math=\"1/2\"></span>. <strong>[M1]</strong></p>",
       "<p>Stretch parallel to the y-axis by factor 5; the result is <span data-math=\"5\\sin(2x+\\alpha)\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) <span data-math=\"f(x)=\\frac15\\operatorname{cosec}(2x+\\alpha)\"></span>. <strong>[M1]</strong></p>",
@@ -104,15 +106,16 @@
     "markSchemeSteps": [
       "<p>(a) Write the expression as <span data-math=\"R\\sin(2x+\\alpha)\"></span>. <strong>[M1]</strong></p>",
       "<p>Comparing coefficients gives <span data-math=\"R\\cos\\alpha=3,\\ R\\sin\\alpha=4\"></span>. <strong>[M1]</strong></p>",
-      "<p>Hence <span data-math=\"R=5\"></span>. <strong>[A1]</strong></p>",
+      "<p>Hence <span data-math=\"R^2=3^2+4^2=25\\Rightarrow R=5\"></span>. <strong>[A1]</strong></p>",
       "<p>Also <span data-math=\"\\alpha=\\arctan(4/3)\\approx0.927\"></span>. <strong>[A1]</strong></p>",
-      "<p>Translate the sine graph left by α. <strong>[M1]</strong></p>",
+      "<p>Translate the sine graph left by α; alternatively, after the horizontal stretch translate left by <span data-math=\"\\alpha/2\"></span>. <strong>[M1]</strong></p>",
       "<p>Stretch parallel to the x-axis by factor <span data-math=\"1/2\"></span>. <strong>[M1]</strong></p>",
       "<p>Stretch parallel to the y-axis by factor 5; the result is <span data-math=\"5\\sin(2x+\\alpha)\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) <span data-math=\"f(x)=\\frac15\\operatorname{cosec}(2x+\\alpha)\"></span>. <strong>[M1]</strong></p>",
       "<p>For defined values, <span data-math=\"|\\operatorname{cosec}(2x+\\alpha)|\\ge1\"></span>. <strong>[M1]</strong></p>",
       "<p>The positive branch has <span data-math=\"f(x)\\ge1/5\"></span>. <strong>[A1]</strong></p>",
-      "<p>The negative branch has <span data-math=\"f(x)\\le-1/5\"></span>. <strong>[A1]</strong></p>"
+      "<p>The negative branch has <span data-math=\"f(x)\\le-1/5\"></span>. <strong>[A1]</strong></p>",
+      "<p>For (a), accept horizontal stretch first followed by translation left α/2; the vertical stretch may be applied at any stage. Award the corresponding transformation marks without adding marks.</p>"
     ],
     "schemeNote": "Suggested Edexcel-style allocation"
   },
@@ -123,7 +126,7 @@
       "<p>(a) <span data-math=\"4(\\sin^4x+\\cos^4x)=(2\\sin^2x)^2+(2\\cos^2x)^2\"></span>. <strong>[M1]</strong></p>",
       "<p>Use <span data-math=\"2\\sin^2x=1-\\cos2x\"></span>. <strong>[M1]</strong></p>",
       "<p>Use <span data-math=\"2\\cos^2x=1+\\cos2x\"></span>. <strong>[M1]</strong></p>",
-      "<p>Adding squares gives <span data-math=\"2+2\\cos^22x\"></span>. <strong>[A1]</strong></p>",
+      "<p>Adding squares gives <span data-math=\"(1-\\cos2x)^2+(1+\\cos2x)^2=1-2\\cos2x+\\cos^22x+1+2\\cos2x+\\cos^22x=2+2\\cos^22x\"></span>. <strong>[A1]</strong></p>",
       "<p>Use <span data-math=\"2\\cos^22x=1+\\cos4x\"></span>. <strong>[M1]</strong></p>",
       "<p>Thus the expression is <span data-math=\"\\cos4x+3\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) Substitution gives <span data-math=\"\\cos4x+3=2\"></span>. <strong>[M1]</strong></p>",
@@ -135,7 +138,7 @@
       "<p>(a) <span data-math=\"4(\\sin^4x+\\cos^4x)=(2\\sin^2x)^2+(2\\cos^2x)^2\"></span>. <strong>[M1]</strong></p>",
       "<p>Use <span data-math=\"2\\sin^2x=1-\\cos2x\"></span>. <strong>[M1]</strong></p>",
       "<p>Use <span data-math=\"2\\cos^2x=1+\\cos2x\"></span>. <strong>[M1]</strong></p>",
-      "<p>Adding squares gives <span data-math=\"2+2\\cos^22x\"></span>. <strong>[A1]</strong></p>",
+      "<p>Adding squares gives <span data-math=\"(1-\\cos2x)^2+(1+\\cos2x)^2=1-2\\cos2x+\\cos^22x+1+2\\cos2x+\\cos^22x=2+2\\cos^22x\"></span>. <strong>[A1]</strong></p>",
       "<p>Use <span data-math=\"2\\cos^22x=1+\\cos4x\"></span>. <strong>[M1]</strong></p>",
       "<p>Thus the expression is <span data-math=\"\\cos4x+3\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) Substitution gives <span data-math=\"\\cos4x+3=2\"></span>. <strong>[M1]</strong></p>",
@@ -147,13 +150,14 @@
       "<p>(a) <span data-math=\"4(\\sin^4x+\\cos^4x)=(2\\sin^2x)^2+(2\\cos^2x)^2\"></span>. <strong>[M1]</strong></p>",
       "<p>Use <span data-math=\"2\\sin^2x=1-\\cos2x\"></span>. <strong>[M1]</strong></p>",
       "<p>Use <span data-math=\"2\\cos^2x=1+\\cos2x\"></span>. <strong>[M1]</strong></p>",
-      "<p>Adding squares gives <span data-math=\"2+2\\cos^22x\"></span>. <strong>[A1]</strong></p>",
+      "<p>Adding squares gives <span data-math=\"(1-\\cos2x)^2+(1+\\cos2x)^2=1-2\\cos2x+\\cos^22x+1+2\\cos2x+\\cos^22x=2+2\\cos^22x\"></span>. <strong>[A1]</strong></p>",
       "<p>Use <span data-math=\"2\\cos^22x=1+\\cos4x\"></span>. <strong>[M1]</strong></p>",
       "<p>Thus the expression is <span data-math=\"\\cos4x+3\"></span>. <strong>[A1]</strong></p>",
       "<p>(b) Substitution gives <span data-math=\"\\cos4x+3=2\"></span>. <strong>[M1]</strong></p>",
       "<p>Therefore <span data-math=\"\\cos4x=-1\"></span>. <strong>[A1]</strong></p>",
       "<p>In <span data-math=\"0\\le4x\\le8\\pi\"></span>, <span data-math=\"4x=\\pi,3\\pi,5\\pi,7\\pi\"></span>. <strong>[M1]</strong></p>",
-      "<p>Hence <span data-math=\"x=\\pi/4,3\\pi/4,5\\pi/4,7\\pi/4\"></span>. <strong>[A1]</strong></p>"
+      "<p>Hence <span data-math=\"x=\\pi/4,3\\pi/4,5\\pi/4,7\\pi/4\"></span>. <strong>[A1]</strong></p>",
+      "<p>For (a), accept another valid identity proof for equivalent method and accuracy marks. No extra marks.</p>"
     ],
     "schemeNote": "Suggested Edexcel-style allocation"
   },
@@ -171,7 +175,7 @@
       "<p>The distance is <span data-math=\"0.34-R\\approx0.05\"></span> m to 1 significant figure. <strong>[A1]</strong></p>",
       "<p>(c) The period is <span data-math=\"T=2\\pi/14.5\"></span>. <strong>[M1]</strong></p>",
       "<p>Thus <span data-math=\"T\\approx0.43\"></span> s. <strong>[A1]</strong></p>",
-      "<p>(d) For rolling without slipping, speed is circumference divided by period: <span data-math=\"2\\pi(0.34)/T\"></span>. <strong>[M1]</strong></p>",
+      "<p>(d) For rolling without slipping, speed is circumference divided by period: <span data-math=\"\\text{diameter}=0.68,\\quad\\text{circumference}=2.136,\\quad v=2.136/0.433\\approx2\\pi(0.34)/T\"></span>. <strong>[M1]</strong></p>",
       "<p>This gives <span data-math=\"v\\approx4.9\"></span> m/s. <strong>[A1]</strong></p>"
     ],
     "workedSolutionSteps": [
@@ -185,7 +189,7 @@
       "<p>The distance is <span data-math=\"0.34-R\\approx0.05\"></span> m to 1 significant figure. <strong>[A1]</strong></p>",
       "<p>(c) The period is <span data-math=\"T=2\\pi/14.5\"></span>. <strong>[M1]</strong></p>",
       "<p>Thus <span data-math=\"T\\approx0.43\"></span> s. <strong>[A1]</strong></p>",
-      "<p>(d) For rolling without slipping, speed is circumference divided by period: <span data-math=\"2\\pi(0.34)/T\"></span>. <strong>[M1]</strong></p>",
+      "<p>(d) For rolling without slipping, speed is circumference divided by period: <span data-math=\"\\text{diameter}=0.68,\\quad\\text{circumference}=2.136,\\quad v=2.136/0.433\\approx2\\pi(0.34)/T\"></span>. <strong>[M1]</strong></p>",
       "<p>This gives <span data-math=\"v\\approx4.9\"></span> m/s. <strong>[A1]</strong></p>"
     ],
     "markSchemeSteps": [
@@ -199,8 +203,9 @@
       "<p>The distance is <span data-math=\"0.34-R\\approx0.05\"></span> m to 1 significant figure. <strong>[A1]</strong></p>",
       "<p>(c) The period is <span data-math=\"T=2\\pi/14.5\"></span>. <strong>[M1]</strong></p>",
       "<p>Thus <span data-math=\"T\\approx0.43\"></span> s. <strong>[A1]</strong></p>",
-      "<p>(d) For rolling without slipping, speed is circumference divided by period: <span data-math=\"2\\pi(0.34)/T\"></span>. <strong>[M1]</strong></p>",
-      "<p>This gives <span data-math=\"v\\approx4.9\"></span> m/s. <strong>[A1]</strong></p>"
+      "<p>(d) For rolling without slipping, speed is circumference divided by period: <span data-math=\"\\text{diameter}=0.68,\\quad\\text{circumference}=2.136,\\quad v=2.136/0.433\\approx2\\pi(0.34)/T\"></span>. <strong>[M1]</strong></p>",
+      "<p>This gives <span data-math=\"v\\approx4.9\"></span> m/s. <strong>[A1]</strong></p>",
+      "<p>For (a), equivalent phase or differentiation methods earn the corresponding marks; for (d), v=14.5×0.34 is equivalent. No extra marks.</p>"
     ],
     "schemeNote": "Suggested Edexcel-style allocation"
   }
