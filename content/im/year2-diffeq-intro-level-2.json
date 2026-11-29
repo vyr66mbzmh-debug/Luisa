@@ -29,7 +29,7 @@
     "question": "<p>During a fermentation process, the rate of decomposition of fermenting mass <span data-math=\"m\"></span> kg at time <span data-math=\"t\"></span> hours after the start of the process is given by <span data-math=\"\\frac{dm}{dt}=-\\frac{m}{(1+t)^2}\"></span>. Show that if the initial mass to be fermented is 10 kg, after a very long time there will be about 3.7 kg of the fermenting mass left.</p>",
     "steps": [
       "<p>Separate and integrate: <span data-math=\"\\int\\frac1m\\,dm=-\\int(1+t)^{-2}dt\"></span>, giving <span data-math=\"\\ln m=1/(1+t)+C\"></span> for positive mass.</p>",
-      "<p>At <span data-math=\"t=0,m=10\"></span>, <span data-math=\"C=\\ln10-1\"></span>. Therefore <span data-math=\"\\ln m=\\ln10-1+1/(1+t)=t/(1+t)+\\ln10-1=\\ln10-t/(1+t)\"></span>.</p>",
+      "<p>At <span data-math=\"t=0,m=10\"></span>, <span data-math=\"C=\\ln10-1\"></span>. Therefore <span data-math=\"\\ln m=\\ln10-1+1/(1+t)=\\ln10-t/(1+t)\"></span>.</p>",
       "<p>Hence <span data-math=\"m=e^{\\ln10-t/(1+t)}=10e^{-t/(1+t)}\"></span>. As <span data-math=\"t\\to\\infty\"></span>, <span data-math=\"m\\to10e^{-1}\\approx3.7\"></span> kg.</p>"
     ]
   },
