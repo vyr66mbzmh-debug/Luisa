@@ -31,7 +31,7 @@
     "steps": [
       "<p>Let <span data-math=\"u=2x+1,\\ du/dx=2\"></span> and <span data-math=\"dv/dx=\\cos x,\\ v=\\sin x\"></span>.</p>",
       "<p>By parts, <span data-math=\"\\int_0^{\\pi/2}(2x+1)\\cos x\\,dx=[(2x+1)\\sin x]_0^{\\pi/2}-2\\int_0^{\\pi/2}\\sin x\\,dx\"></span>.</p>",
-      "<p>Therefore <span data-math=\"[(2x+1)\\sin x+2\\cos x]_0^{\\pi/2}=\\pi+1-2=\\pi-1\"></span>.</p>"
+      "<p>Therefore <span data-math=\"[(2x+1)\\sin x+2\\cos x]_0^{\\pi/2}=(\\pi+1)\\sin(\\pi/2)+2\\cos(\\pi/2)-\\sin0-2\\cos0=\\pi+1-2=\\pi-1\"></span>.</p>"
     ]
   }
 ]

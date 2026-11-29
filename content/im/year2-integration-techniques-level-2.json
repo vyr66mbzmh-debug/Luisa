@@ -22,18 +22,18 @@
     "question": "<p>Show that <span data-math=\"\\int_1^2\\frac1{x^2(x+1)}\\,dx=\\frac12+\\ln\\left(\\frac34\\right)\"></span>.</p>",
     "steps": [
       "<p>Let <span data-math=\"\\frac1{x^2(x+1)}=\\frac A{x+1}+\\frac B{x^2}+\\frac Cx\"></span>. Thus <span data-math=\"1=Ax^2+B(x+1)+Cx(x+1)\"></span>.</p>",
-      "<p>At <span data-math=\"x=0\"></span>, <span data-math=\"B=1\"></span>; at <span data-math=\"x=-1\"></span>, <span data-math=\"A=1\"></span>; comparing <span data-math=\"x^2\"></span> coefficients gives <span data-math=\"C=-1\"></span>.</p>",
+      "<p>At <span data-math=\"x=0\"></span>, <span data-math=\"B=1\"></span>; at <span data-math=\"x=-1\"></span>, <span data-math=\"A=1\"></span>; comparing <span data-math=\"x^2\"></span> coefficients gives <span data-math=\"0=C+A\\Rightarrow C=-1\"></span>.</p>",
       "<p>Hence <span data-math=\"\\int_1^2(\\frac1{x+1}+\\frac1{x^2}-\\frac1x)dx=[\\ln|x+1|-\\frac1x-\\ln|x|]_1^2\"></span>.</p>",
-      "<p>This is <span data-math=\"(\\ln3-\\frac12-\\ln2)-(\\ln2-1-\\ln1)=\\frac12+\\ln\\frac34\"></span>.</p>"
+      "<p>This is <span data-math=\"(-\\ln2-\\frac12+\\ln3)-(0-1+\\ln2)=\\frac12+\\ln\\frac34\"></span>.</p>"
     ]
   },
   {
     "id": "im/year-2-pure/integration/further-techniques/level-2/q4",
     "question": "<p>Find<br>(a) <span data-math=\"\\int\\frac{x}{\\sqrt{x^2-4}}\\,dx\"></span>.<br>(b) <span data-math=\"\\int\\frac{x^3}{\\sqrt{x^2-4}}\\,dx\"></span>.</p>",
     "steps": [
-      "<p>(a) The derivative of <span data-math=\"x^2-4\"></span> is <span data-math=\"2x\"></span>. By inspection, <span data-math=\"\\int x(x^2-4)^{-1/2}dx=\\sqrt{x^2-4}+C\"></span>.</p>",
+      "<p>(a) The derivative of <span data-math=\"x^2-4\"></span> is <span data-math=\"2x\"></span>. By inspection, <span data-math=\"\\int x(x^2-4)^{-1/2}dx=\\frac12\\int2x(x^2-4)^{-1/2}dx=\\sqrt{x^2-4}+C\"></span>.</p>",
       "<p>(b) Let <span data-math=\"u=x^2-4\"></span>. Then <span data-math=\"du=2x\\,dx\"></span> and <span data-math=\"x^2=u+4\"></span>.</p>",
-      "<p>Therefore <span data-math=\"\\int\\frac{x^3}{\\sqrt{x^2-4}}dx=\\frac12\\int(u+4)u^{-1/2}du=\\frac12\\int(u^{1/2}+4u^{-1/2})du\"></span>.</p>",
+      "<p>Therefore <span data-math=\"\\int\\frac{x^3}{\\sqrt{x^2-4}}dx=\\int\\frac{x^3}{\\sqrt{x^2-4}}\\frac{du}{2x}=\\int\\frac{x^2}{2\\sqrt{x^2-4}}du=\\int\\frac{u+4}{2\\sqrt u}du=\\frac12\\int(u+4)u^{-1/2}du=\\frac12\\int(u^{1/2}+4u^{-1/2})du\"></span>.</p>",
       "<p>The result is <span data-math=\"\\frac13u^{3/2}+4u^{1/2}+C=\\frac13(x^2-4)^{3/2}+4\\sqrt{x^2-4}+C\"></span>.</p>"
     ]
   },
@@ -43,7 +43,7 @@
     "steps": [
       "<p>Let <span data-math=\"u=1+x\"></span>, so <span data-math=\"x=u-1\"></span> and <span data-math=\"du=dx\"></span>. The bounds become <span data-math=\"u=1,2\"></span>.</p>",
       "<p>Then <span data-math=\"\\int_0^1x\\sqrt{1+x}dx=\\int_1^2(u-1)u^{1/2}du=\\int_1^2(u^{3/2}-u^{1/2})du\"></span>.</p>",
-      "<p>Evaluate <span data-math=\"[\\frac25u^{5/2}-\\frac23u^{3/2}]_1^2=(\\frac85\\sqrt2-\\frac43\\sqrt2)-(\\frac25-\\frac23)=\\frac4{15}(1+\\sqrt2)\"></span>.</p>"
+      "<p>Evaluate <span data-math=\"[\\frac25u^{5/2}-\\frac23u^{3/2}]_1^2=(\\frac85\\sqrt2-\\frac43\\sqrt2)-(\\frac25-\\frac23)=\\frac{4\\sqrt2}{15}+\\frac4{15}=\\frac4{15}(1+\\sqrt2)\"></span>.</p>"
     ]
   },
   {
