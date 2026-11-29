@@ -1,0 +1,5 @@
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}\begin{tikzpicture}[x=.38cm,y=.34cm,>=stealth]
+\draw[->,gray] (-13,0)--(13,0) node[right] {$x$};\draw[->,gray] (0,-1)--(0,17) node[above] {$y$};
+\draw[blue!65!black,thick,domain=-2:2,samples=200,variable=\t] plot ({2*\t*((\t)^2-1)},{4*(\t)^2});\node[left] at (0,4) {$4$};
+\end{tikzpicture}\end{document}
