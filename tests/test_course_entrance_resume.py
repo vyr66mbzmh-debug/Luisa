@@ -29,6 +29,24 @@ class CourseEntrance(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.browser.close(); cls.playwright.stop(); cls.server.shutdown(); cls.server.server_close()
+    def test_a_level_fallback_respects_account_access(self):
+        html = (ROOT / 'courses/index.html').read_text()
+        for modules, expected in [('skill', 'by-skill.html'), ('courses', None)]:
+            context = self.browser.new_context(service_workers='block')
+            page = context.new_page()
+            content = html.replace('<meta name="luisa-preferences" content="local">',
+                                   f'<meta name="luisa-preferences" content="ada" data-scope="test" data-modules="{modules}" data-state="{{}}">')
+            page.route('**/course-home', lambda route: route.fulfill(content_type='text/html', body=content))
+            page.goto(self.base + 'course-home#home')
+            page.wait_for_selector('.quadrants')
+            link = page.locator('.quadrants a').last
+            if expected:
+                self.assertTrue(link.is_visible())
+                self.assertTrue(link.get_attribute('href').endswith(expected))
+            else:
+                self.assertTrue(link.is_hidden())
+            context.close()
+
     def test_phone_entrance_and_last_a_level_page(self):
         context = self.browser.new_context(viewport={'width':393,'height':720}, service_workers='block')
         page = context.new_page()

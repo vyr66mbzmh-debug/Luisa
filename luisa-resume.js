@@ -150,8 +150,10 @@
     defaultCourse: ada && meta.dataset.defaultCourse ? meta.dataset.defaultCourse : null,
     lastModule: () => last,
     aLevelUrl: () => {
-      const name = modules.courses?.lastALevel;
-      return new URL(name && name !== 'courses' && allowed.has(name) ? PAGES[name] : PAGES.resources, base).href;
+      const lastA = modules.courses?.lastALevel;
+      const name = lastA && lastA !== 'courses' && allowed.has(lastA) ? lastA :
+        ['resources', 'skill', 'textbook', 'papers'].find(candidate => allowed.has(candidate));
+      return name ? new URL(PAGES[name], base).href : null;
     }
   });
 })();
