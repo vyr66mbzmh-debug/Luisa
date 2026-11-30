@@ -251,13 +251,13 @@ class PapersSelection(unittest.TestCase):
         self.assertTrue(any('IM Proof topic assessment Q1' in label for label in labels))
         self.assertTrue(any('IM Proof topic assessment Q4' in label for label in labels))
 
-    def test_integral_year_1_mechanics_sections_and_teacher_exam_assessments(self):
+    def check_integral_mechanics_book(self, book, sections, assessments, level3_section, exam_topic, exam_label, question_count, third_marks):
         catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())['questions']
-        mechanics = [q for q in catalogue if q['imBook'] == 'Year 1 Mechanics']
-        label = lambda q: 'Year 1 Mechanics · ' + (q['topicSummary'] + ' · Topic assessment' if q['kind'] == 'assessment' else q['topicSummary'])
+        mechanics = [q for q in catalogue if q['imBook'] == book]
+        label = lambda q: book + ' · ' + (q['topicSummary'] + ' · Topic assessment' if q['kind'] == 'assessment' else q['topicSummary'])
         practice_labels = {label(q) for q in mechanics}
         exam_labels = {label(q) for q in mechanics if q['kind'] == 'assessment'}
-        self.assertEqual((len(practice_labels), len(exam_labels)), (24, 3))
+        self.assertEqual((len(practice_labels), len(exam_labels)), (sections, assessments))
         self.assertTrue(all(q['markScheme'] == 'editorial' for q in mechanics if q['kind'] == 'assessment'))
         self.page.unroute('**/papers-print.js')
         self.page.unroute('**/im-catalogue.json')
@@ -268,29 +268,43 @@ class PapersSelection(unittest.TestCase):
         self.page.locator('#papers-source-im').check()
         options = lambda: self.page.locator('#papers-im-section option').all_text_contents()
         self.assertEqual(self.page.locator('#papers-source-im').locator('xpath=..').inner_text().strip(), 'Integral')
-        self.assertEqual({o for o in options() if o.startswith('Year 1 Mechanics')}, practice_labels)
-        self.page.locator('#papers-im-section').select_option(label='Year 1 Mechanics · Kinematics · displacement and distance · Level 3')
+        self.assertEqual({o for o in options() if o.startswith(book)}, practice_labels)
+        self.page.locator('#papers-im-section').select_option(label=level3_section)
         rows = self.page.evaluate('LUISA_PAPERS_BUILDER.pool().map(q => [q.sourceKind, q.imBook, q.difficulty])')
         self.assertTrue(rows)
-        self.assertTrue(all(row == ['im', 'Year 1 Mechanics', 'difficult'] for row in rows))
+        self.assertTrue(all(row == ['im', book, 'difficult'] for row in rows))
         self.page.locator('#papers-im-section').select_option('')
         # Teacher Exam mode lists only the marked topic assessments.
         self.page.locator('#papers-exam > summary').click()
         self.page.wait_for_function("document.querySelector('.generate-panel').inert")
-        self.assertEqual({o for o in options() if o.startswith('Year 1 Mechanics')}, exam_labels)
-        self.page.locator('#papers-im-section').select_option(label='Year 1 Mechanics · Variable acceleration · Topic assessment')
+        self.assertEqual({o for o in options() if o.startswith(book)}, exam_labels)
+        self.page.locator('#papers-im-section').select_option(label=exam_topic)
         self.page.locator('#papers-browse').click()
         self.page.wait_for_selector('.question-card details summary')
         self.page.wait_for_function("document.querySelector('#papers-questions').getAttribute('aria-busy') === 'false'")
         cards = self.page.locator('.question-card')
-        self.assertEqual(cards.count(), 5)
-        self.assertTrue(all('Variable acceleration topic assessment' in text for text in cards.locator('.source-label').all_text_contents()))
-        for index in range(5):
+        self.assertEqual(cards.count(), question_count)
+        self.assertTrue(all(exam_label in text for text in cards.locator('.source-label').all_text_contents()))
+        for index in range(question_count):
             # The solution and its mark scheme are one combined disclosure, not two.
             self.assertEqual(cards.nth(index).locator('details summary').all_text_contents()[:1], ['Worked solution / Mark scheme'])
             self.assertEqual(cards.nth(index).locator('details').count(), 1 + cards.nth(index).locator('details details').count())
         cards.filter(has_text='Q3').locator('button[data-add]').click()
-        self.assertIn('7 marks', self.page.locator('#papers-exam-summary').inner_text())
+        self.assertIn(third_marks, self.page.locator('#papers-exam-summary').inner_text())
+
+    def test_integral_year_1_mechanics_sections_and_teacher_exam_assessments(self):
+        self.check_integral_mechanics_book(
+            'Year 1 Mechanics', 24, 3,
+            'Year 1 Mechanics · Kinematics · displacement and distance · Level 3',
+            'Year 1 Mechanics · Variable acceleration · Topic assessment',
+            'Variable acceleration topic assessment', 5, '7 marks')
+
+    def test_integral_year_2_mechanics_sections_and_teacher_exam_assessments(self):
+        self.check_integral_mechanics_book(
+            'Year 2 Mechanics', 29, 5,
+            'Year 2 Mechanics · Kinematics · motion in two dimensions · Level 3',
+            'Year 2 Mechanics · Projectiles · Topic assessment',
+            'Projectiles topic assessment', 5, '9 marks')
 
     def test_old_madas_copies_and_difficulty_restore_to_their_survivors(self):
         self.page.unroute('**/madas-catalogue.json')
