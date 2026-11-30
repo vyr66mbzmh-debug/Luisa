@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thin] plot[smooth cycle,tension=0.7] coordinates {(-2.400,1.000) (-1.500,1.450) (-0.200,1.350) (1.000,1.500) (2.300,1.100) (2.900,-0.100) (2.600,-1.300) (1.000,-1.600) (-0.800,-1.700) (-2.300,-1.400) (-2.700,-0.200)};
+\fill (0.000,0.000) circle (2.2pt);
+\node[anchor=north west,inner sep=2.5pt] at (0.000,0.000){O};
+\draw[thick,dashed] (0.000,0.000)--(-0.965,0.810);
+\draw[F] (-0.676,1.155)--(-1.447,0.235) node[anchor=north east,inner sep=2pt]{$5\ \mathrm{N}$};
+\node[anchor=south west,inner sep=3pt] at (-0.483,0.405){$3\ \mathrm{m}$};
+\draw[thick,dashed] (0.000,0.000)--(2.100,0.000);
+\draw[F] (2.100,-0.500)--(2.100,0.700) node[anchor=south,inner sep=2pt]{$3\ \mathrm{N}$};
+\node[anchor=south,inner sep=3pt] at (1.050,0.000){$5\ \mathrm{m}$};
+\draw[thick,dashed] (0.000,0.000)--(-0.537,-1.206);
+\draw[F] (0.194,-1.531)--(-1.222,-0.901) node[anchor=south east,inner sep=2pt]{$7\ \mathrm{N}$};
+\node[anchor=west,inner sep=3pt] at (-0.268,-0.603){$4\ \mathrm{m}$};
+\end{tikzpicture}
+\end{document}

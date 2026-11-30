@@ -1,0 +1,61 @@
+[
+  {
+    "id": "im/year2-mech-rigid-bodies/level-2/q1",
+    "question": "<p>A pole vaulter uses a uniform pole of length 4 m and mass 5 kg. He holds the pole horizontally by placing one hand at the end of the pole and the other 75 cm from that end. Find the vertical forces exerted by his hands.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2mech-rigid-bodies-l2-q1-s.svg\" alt=\"The pole with the downward force P of one hand at the left end, the upward force Q of the other hand 0.75 m from that end and the weight 5g at the midpoint, 2 m from the end.\"><p>Taking moments about left-hand end: <span data-math=\"0.75Q-5g\\times2=0\"></span><br><span data-math=\"0.75Q=10g\"></span><br><span data-math=\"Q=\\dfrac{40}{3}g\"></span> N upwards<br>Resolving vertically: <span data-math=\"Q-P-5g=0\"></span><br><span data-math=\"P=\\dfrac{40}{3}g-5g=\\dfrac{25}{3}g\"></span> N downwards</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-rigid-bodies/level-2/q2",
+    "question": "<p>A uniform plank AB of length 120 cm and weight 50 N rests on a fulcrum at its midpoint M. A force of 20 N acts downwards at B and a force of 30 N acts downwards at the point C situated 30 cm from A. A force of magnitude <span data-math=\"P\"></span> is placed at A in order to keep the plank in equilibrium. Find <span data-math=\"P\"></span> and the reaction at the fulcrum.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2mech-rigid-bodies-l2-q2-s.svg\" alt=\"The plank AB on a fulcrum at its midpoint M: P down at A, 30 down at C (0.3 from A), the weight 50 and the reaction R at M (0.3 from C), and 20 down at B (0.6 from M).\"><p>Taking moments about M: <span data-math=\"0.6P+30\\times0.3-20\\times0.6=0\"></span><br><span data-math=\"0.6P+9-12=0\"></span><br><span data-math=\"0.6P=3\"></span><br><span data-math=\"P=5\"></span><br>The magnitude of P is 5 N.</p><p>Resolving vertically: <span data-math=\"R-P-30-50-20=0\"></span><br><span data-math=\"R=100+P=105\"></span><br>The reaction at the fulcrum is 105 N.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-rigid-bodies/level-2/q3",
+    "question": "<p>A uniform bar AB of length 80 cm and weight 20 N is supported in a horizontal position by two vertical strings, one at point C such that AC = 20 cm, and one at B. The bar carries loads of 5 N suspended at A and 10 N suspended at D where DB = 30 cm. Find the tensions in the strings.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2mech-rigid-bodies-l2-q3-s.svg\" alt=\"The bar AB: 5 down at A, T1 up at C (0.2 from A), the weight 20 at the midpoint (0.2 from C), 10 down at D (0.1 from the midpoint) and T2 up at B (0.3 from D).\"><p>Taking moments about B: <span data-math=\"(5\\times0.8)+(20\\times0.4)+(10\\times0.3)-0.6T_1=0\"></span><br><span data-math=\"0.6T_1=15\"></span><br><span data-math=\"T_1=25\"></span><br><span data-math=\"T_1+T_2-5-20-10=0\"></span><br><span data-math=\"T_2=35-25=10\"></span><br>The tensions in the strings are 25 N and 10 N.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-rigid-bodies/level-2/q4",
+    "question": "<p>A horizontal beam AB 4.5 m in length is supported by two vertical cables attached at the ends. The tensions in the cables at A and B are 160 N and 200 N respectively. Find the weight of the beam and the distance of its centre of mass from A.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2mech-rigid-bodies-l2-q4-s.svg\" alt=\"The beam AB with tensions 160 at A and 200 at B upwards and the weight W downwards at distance x from A, 4.5 - x from B.\"><p>Resolving vertically: <span data-math=\"160+200-W=0\"></span><br><span data-math=\"W=360\"></span><br>Taking moments about A: <span data-math=\"(200\\times4.5)-Wx=0\"></span><br><span data-math=\"360x=900\"></span><br><span data-math=\"x=2.5\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-rigid-bodies/level-2/q5",
+    "question": "<p>A uniform plank ABC of weight 400 N is held in a horizontal position by a smooth support at B and a vertical rope at C. AB = 1 m and BC = 4 m. The rope is likely to break if the tension exceeds 750 N.</p><ol type=\"i\"><li>Find the maximum weight that can be placed at the mid point of BC</li><li>Find the maximum distance that a man of weight 800 N can safely walk from B towards C.</li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/y2mech-rigid-bodies-l2-q5i-s.svg\" alt=\"(i) The plank ABC on a support at B (1 from A) with reaction R and the rope at C with tension 750; the weight 400 acts 1.5 from B and the load W 0.5 further on, 2 from C.\"><p>Taking moments about B: <span data-math=\"(4\\times750)-(1.5\\times400)-2W=0\"></span><br><span data-math=\"2W=3000-600\"></span><br><span data-math=\"W=1200\"></span><br>The maximum weight is 1200 N.</p>",
+      "<p>(ii)</p><img src=\"resources/im/y2mech-rigid-bodies-l2-q5ii-s.svg\" alt=\"(ii) The plank ABC on the support at B with reaction R and tension 750 at C; the weight 400 acts 1.5 from B, 2.5 from C, and the man&#x27;s weight 800 acts at distance x from B.\"><p>Taking moments about B: <span data-math=\"(4\\times750)-(1.5\\times400)-800x=0\"></span><br><span data-math=\"800x=2400\"></span><br><span data-math=\"x=3\"></span><br>He can walk 3 m from B towards C.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-rigid-bodies/level-2/q6",
+    "question": "<p>A see-saw consists of a uniform beam of length 4 m supported at its midpoint. Abi of mass 27 kg sits on one end of the see-saw. Where must her brother Benjy of mass 42 kg sit if the see-saw is to balance horizontally?</p>",
+    "steps": [
+      "<img src=\"resources/im/y2mech-rigid-bodies-l2-q6-s.svg\" alt=\"The see-saw with Abi&#x27;s weight 27g at the end A, the support at the midpoint M (2 m from A) with reaction R, and Benjy&#x27;s weight 42g at B, a distance x beyond M.\"><p>Taking moments about M: <span data-math=\"(27g\\times2)-42gx=0\"></span><br><span data-math=\"x=\\dfrac{27\\times2}{42}=\\dfrac{9}{7}\"></span><br>He must sit <span data-math=\"\\frac{5}{7}\"></span> m from the other end.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-rigid-bodies/level-2/q7",
+    "question": "<p>The plank of a pirate ship is 4 m long, uniform and of weight <span data-math=\"25g\"></span> N. It is held horizontally by a cable at one end and is balanced on the side of the ship at a distance of 1.5 m from that end. The cable can sustain a maximum tension of <span data-math=\"100g\"></span> N downwards before snapping.</p><ol type=\"i\"><li>Find the maximum weight that a miscreant can have if he is to successfully reach the seaward end of the plank without being tipped into the water.</li><li>How far from the side of the ship can a man of mass 75 kg walk before the plank starts to tip?</li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/y2mech-rigid-bodies-l2-q7i-s.svg\" alt=\"(i) The plank with the cable force 100g down at the inboard end, the ship&#x27;s side P 1.5 m along with reaction R, the weight 25g 0.5 m beyond P and the miscreant&#x27;s weight mg at the seaward end, 2 m beyond the centre.\"><p>Taking moments about P: <span data-math=\"100g\\times1.5-25g\\times0.5-2.5mg=0\"></span><br><span data-math=\"2.5m=150-12.5\"></span><br><span data-math=\"m=55\"></span><br>The maximum mass is 55 kg.</p>",
+      "<p>(ii)</p><img src=\"resources/im/y2mech-rigid-bodies-l2-q7ii-s.svg\" alt=\"(ii) The plank with 100g down at the inboard end, the reaction R at P, the weight 25g 0.5 m beyond P and the man&#x27;s weight 75g at distance x from P.\"><p>Taking moments about P: <span data-math=\"100g\\times1.5-25g\\times0.5-75gx=0\"></span><br><span data-math=\"75x=150-12.5\"></span><br><span data-math=\"x=1.83\"></span><br>He can walk 1.83 m from the side of the ship.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-rigid-bodies/level-2/q8",
+    "question": "<p>A non-uniform beam PQ of length 4 m and weight 400 N is held horizontally by smooth supports at R and S where PR = SQ = 1 m. A boy of weight 500 N can just stand at end P without the beam overturning.</p><ol type=\"i\"><li>Find the position of the centre of mass of the beam.</li><li>The boy walks towards Q. Find his distance from Q when the beam is about to tip.</li></ol>",
+    "steps": [
+      "<p>(i) If the beam is just about to tip about R, the reaction force at S is zero.</p><img src=\"resources/im/y2mech-rigid-bodies-l2-q8i-s.svg\" alt=\"(i) The beam PQ on supports R and S (1 m from each end): the boy&#x27;s weight 500 at P, reaction X at R, reaction 0 at S, and the beam&#x27;s weight 400 at distance x from R, 2 - x from S.\"><p>Taking moments about R: <span data-math=\"500\\times1-400x=0\"></span><br><span data-math=\"x=1.25\"></span><br>The centre of mass of the beam is 2.25 m from P.</p>",
+      "<p>(ii) The beam will tip about S when the reaction force at R = 0.</p><img src=\"resources/im/y2mech-rigid-bodies-l2-q8ii-s.svg\" alt=\"(ii) The beam PQ: reaction 0 at R, reaction Y at S, the beam&#x27;s weight 400 at 1.25 m from R (0.75 m from S) and the boy&#x27;s weight 500 at distance y beyond S.\"><p>Taking moments about S: <span data-math=\"400\\times0.75-500y=0\"></span><br><span data-math=\"y=0.6\"></span><br>He is 0.4 m from Q when the beam is about to tip.</p>"
+    ]
+  }
+]

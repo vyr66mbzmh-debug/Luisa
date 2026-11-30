@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick] (0.000,0.000)--(4.400,0.000);
+\draw[thick,fill=white] (1.650,0.000)--(1.480,-0.272)--(1.820,-0.272)--cycle;
+\draw[F] (1.650,0.000)--(1.650,0.750) node[anchor=south,inner sep=2pt]{$R$};
+\draw[F] (0.000,0.000)--(-0.000,-0.900) node[anchor=north,inner sep=2pt]{$100g$};
+\draw[F] (2.200,0.000)--(2.200,-0.600) node[anchor=north,inner sep=2pt]{$25g$};
+\draw[F] (3.410,0.000)--(3.410,-0.600) node[anchor=north,inner sep=2pt]{$75g$};
+\node[anchor=north,inner sep=1.5pt] at (1.650,-0.300){P};
+\node[anchor=south,inner sep=2.5pt] at (0.825,0.000){1.5};
+\node[anchor=south west,inner sep=2.5pt] at (1.720,0.000){0.5};
+\draw[thin,{Stealth[length=1.7mm,width=1.4mm]}-{Stealth[length=1.7mm,width=1.4mm]}] (1.670,0.500)--(3.410,0.500);
+\node[anchor=south,inner sep=1.5pt] at (2.540,0.500){$x$};
+\end{tikzpicture}
+\end{document}

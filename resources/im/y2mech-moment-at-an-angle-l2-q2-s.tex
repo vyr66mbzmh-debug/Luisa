@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[blue!70!black,fill=blue!10] (5.250,0.060)--(4.363,0.572) arc[start angle=150.00,end angle=180.00,radius=1.024]--cycle;
+\draw[thick,fill=white] (-0.100,0.060) circle (0.08);
+\draw[thick,fill=white] (0.000,-0.060) rectangle (5.250,0.060);
+\draw[F] (1.500,0.060)--(1.500,0.660) node[anchor=south,inner sep=2pt]{10 N};
+\draw[F] (2.625,-0.060)--(2.625,-0.610) node[anchor=north,inner sep=2pt]{$4g$};
+\draw[F] (5.250,0.060)--(4.384,0.560) node[anchor=south east,inner sep=4pt]{$T$};
+\node[anchor=east,inner sep=1pt] at (-0.180,0.060){A};
+\node[anchor=west,inner sep=2.5pt] at (5.250,0.000){B};
+\node[anchor=south,inner sep=3pt] at (0.750,0.060){1 m};
+\draw[F] (0,0)--(0.75,0);
+\node[anchor=north,inner sep=3pt] at (0.420,-0.060){$X$};
+\draw[F] (-0.100,-0.020)--(-0.100,-0.820) node[anchor=north,inner sep=4pt]{$Y$};
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (4.512,0.258){\scriptsize $30^\circ$};
+\node[anchor=north,inner sep=3pt] at (1.613,-0.060){1.75 m};
+\node[anchor=north,inner sep=3pt] at (3.938,-0.060){1.75 m};
+\end{tikzpicture}
+\end{document}

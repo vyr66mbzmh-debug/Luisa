@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick,fill=gray!30] (0,0) rectangle (3.520,-3.520);
+\draw[thick] (0.000,0.000)--(0.000,1.600);
+\draw[thick] (0.000,1.600)--(3.520,0.000);
+\draw[thick,fill=gray!60] (0,0) circle (0.09);
+\draw[thin,dashed,{Stealth[length=1.7mm,width=1.4mm]}-{Stealth[length=1.7mm,width=1.4mm]}] (-0.450,0.000)--(-0.450,1.600);
+\node[anchor=east,inner sep=3pt] at (-0.450,0.800){0.5 m};
+\node[anchor=north east,inner sep=2pt] at (-0.040,-0.030){A};
+\node[anchor=west,inner sep=3pt] at (3.520,0.000){B};
+\node[anchor=east,inner sep=2pt] at (0.000,-3.520){D};
+\node[anchor=south west,inner sep=2pt] at (3.520,-3.520){C};
+\draw[thin,dashed,{Stealth[length=1.7mm,width=1.4mm]}-{Stealth[length=1.7mm,width=1.4mm]}] (0,-3.720)--(3.020,-3.720);
+\node[anchor=north,inner sep=2pt] at (1.760,-3.720){1.1 m};
+\draw[thick] (3.520,-3.520)--(3.520,-3.970);
+\draw[thick,fill=white] (3.120,-3.970) rectangle (3.920,-4.470);
+\node[anchor=center,inner sep=1.5pt] at (3.520,-4.220){2 kg};
+\end{tikzpicture}
+\end{document}

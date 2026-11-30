@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[line width=2pt] (0,0)--(6.00,0);
+\draw[thick] (0.750,0.000)--(0.750,1.600);
+\draw[thick] (4.500,0.000)--(4.500,1.600);
+\node[anchor=center,inner sep=1pt] at (2.625,1.300){wires};
+\draw[thin,-{Stealth[length=1.8mm]}] (2.08,1.25)--(0.85,1.0);
+\draw[thin,-{Stealth[length=1.8mm]}] (3.17,1.25)--(4.40,1.0);
+\node[anchor=east,inner sep=3pt] at (0.000,0.000){A};
+\node[anchor=west,inner sep=3pt] at (6.000,0.000){B};
+\node[anchor=south,inner sep=2.5pt] at (0.375,0.000){1 m};
+\node[anchor=south,inner sep=2.5pt] at (5.250,0.000){2 m};
+\draw[thin,{Stealth[length=1.7mm,width=1.4mm]}-{Stealth[length=1.7mm,width=1.4mm]}] (0.000,-0.300)--(6.000,-0.300);
+\node[anchor=north,inner sep=1.5pt] at (3.000,-0.300){8 m};
+\end{tikzpicture}
+\end{document}

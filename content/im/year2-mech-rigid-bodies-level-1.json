@@ -1,0 +1,37 @@
+[
+  {
+    "id": "im/year2-mech-rigid-bodies/level-1/q1",
+    "question": "<p>For each diagram below, find the total moment about O and state whether it is anticlockwise or clockwise.</p><p>(i)</p><img src=\"resources/im/y2mech-rigid-bodies-l1-q1i.svg\" alt=\"(i) A point O and a force of 4 N whose line of action is 2 m from O, measured along a dashed perpendicular; the force acts up and to the left, at right angles to the dashed line.\"><p>(ii)</p><img src=\"resources/im/y2mech-rigid-bodies-l1-q1ii.svg\" alt=\"(ii) A point O and a force of 8 N whose line of action is 3 m from O, measured along a dashed perpendicular going down to the right; the force acts down and to the left, at right angles to the dashed line.\"><p>(iii)</p><img src=\"resources/im/y2mech-rigid-bodies-l1-q1iii.svg\" alt=\"(iii) A lamina containing the point O. A force of 5 N acts on a line 3 m from O (dashed perpendicular to the left of O), up the page and slightly to the left; a force of 2 N acts on a line 1 m from O (dashed perpendicular down to the right of O), up and to the right.\"><p>(iv)</p><img src=\"resources/im/y2mech-rigid-bodies-l1-q1iv.svg\" alt=\"(iv) A lamina containing the point O. A force of 5 N acts down and to the left on a line 3 m from O (dashed perpendicular up and to the left of O); a force of 3 N acts vertically upwards on a line 5 m to the right of O; a force of 7 N acts up and to the left on a line 4 m from O (dashed perpendicular below O).\">",
+    "steps": [
+      "<p>(i) Moment <span data-math=\"=4\\times2=8\"></span> Nm anticlockwise</p>",
+      "<p>(ii) Moment <span data-math=\"=8\\times3=24\"></span> Nm clockwise</p>",
+      "<p>(iii) Measuring clockwise, total moment <span data-math=\"=5\\times3-2\\times1=15-2=13\"></span><br>so moment = 13 Nm clockwise</p>",
+      "<p>(iv) Measuring clockwise, total moment <span data-math=\"=7\\times4-5\\times3-3\\times5\"></span><br><span data-math=\"=28-15-15=-2\"></span><br>so moment = 2 Nm anticlockwise.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-rigid-bodies/level-1/q2",
+    "question": "<p>Each of the diagrams below shows a uniform beam held in equilibrium by two inextensible cables.<br>Find the tension in each cable.</p><p>(i)</p><img src=\"resources/im/y2mech-rigid-bodies-l1-q2i.svg\" alt=\"(i) A uniform beam held horizontal by two vertical cables: tension T1 at the left end and T2 at 3 m from the left end; the weight 40 N acts 2 m from the left end; the right end is 1 m beyond T2.\"><p>(ii)</p><img src=\"resources/im/y2mech-rigid-bodies-l1-q2ii.svg\" alt=\"(ii) A uniform beam of length 4 m held by vertical cables T1 at the left end and T2 at the right end; the weight 40 N acts 2 m from the left end and a load of 20 N rests 3 m from the left end, 1 m from the right end.\"><p>(iii)</p><img src=\"resources/im/y2mech-rigid-bodies-l1-q2iii.svg\" alt=\"(iii) A uniform beam with a load of 80 N near its left end, a vertical cable T1 2 m to the right of the load, the weight 40 N half a metre further right, and a vertical cable T2 at the right end, 3 m from the weight.\"><p>(iv)</p><img src=\"resources/im/y2mech-rigid-bodies-l1-q2iv.svg\" alt=\"(iv) A uniform beam with an upright post at its left end carrying 50 N vertically down at the end, a vertical cable T1 0.4 m from the end, the weight 40 N 1.8 m further on, a load of 30 N 1 m further on, and a vertical cable T2 at the right end 1.2 m beyond the load.\">",
+    "steps": [
+      "<p>(i) Taking moments about left end: <span data-math=\"40\\times2-T_2\\times3=0\"></span><br><span data-math=\"3T_2=80\"></span><br><span data-math=\"T_2=\\dfrac{80}{3}\"></span> N<br>Resolving vertically: <span data-math=\"T_1+\\frac{80}{3}=40\"></span><br><span data-math=\"T_1=\\dfrac{40}{3}\"></span> N</p>",
+      "<p>(ii) Taking moments about left end: <span data-math=\"40\\times2+20\\times3-T_2\\times4=0\"></span><br><span data-math=\"4T_2=140\"></span><br><span data-math=\"T_2=35\"></span> N<br>Resolving vertically: <span data-math=\"T_1+35=40+20\"></span><br><span data-math=\"T_1=25\"></span> N</p>",
+      "<p>(iii) Taking moments about right end: <span data-math=\"80\\times5.5+40\\times3-T_1\\times3.5=0\"></span><br><span data-math=\"3.5T_1=560\"></span><br><span data-math=\"T_1=160\"></span> N<br>Resolving vertically: <span data-math=\"T_2+160=80+40\"></span><br><span data-math=\"T_2=-40\"></span> N<br>This means that the tension would have to act downwards, so the cable would need to be attached below the beam.</p>",
+      "<p>(iv) Taking moments about right end: <span data-math=\"50\\times4.4+40\\times2.2+30\\times1.2-T_1\\times4=0\"></span><br><span data-math=\"4T_1=344\"></span><br><span data-math=\"T_1=86\"></span> N<br>Resolving vertically: <span data-math=\"T_2+86=50+40+30\"></span><br><span data-math=\"T_2=34\"></span> N</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-rigid-bodies/level-1/q3",
+    "question": "<p>The diagrams below show a light horizontal rod of length 60 cm resting in equilibrium. Find the forces and distances marked with letters.</p><p>(i)</p><img src=\"resources/im/y2mech-rigid-bodies-l1-q3i.svg\" alt=\"(i) A light horizontal rod with upward forces of 10 N at the left end and 20 N at the right end and a downward force P at a distance x from the left end.\"><p>(ii)</p><img src=\"resources/im/y2mech-rigid-bodies-l1-q3ii.svg\" alt=\"(ii) A light horizontal rod with upward forces P at the left end and Q at the right end and a downward force of 30 N which is 40 cm from the right end.\">",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/y2mech-rigid-bodies-l1-q3i-s.svg\" alt=\"(i) The rod of length 0.6 m with 10 N up at the left end, 20 N up at the right end and P down at distance x from the left end.\"><p>Resolving vertically: <span data-math=\"10+20-P=0\"></span><br><span data-math=\"P=30\"></span> N<br>Taking moments about left-hand end: <span data-math=\"20\\times0.6-Px=0\"></span><br><span data-math=\"30x=12\"></span><br><span data-math=\"x=0.4\"></span> m</p>",
+      "<p>(ii)</p><img src=\"resources/im/y2mech-rigid-bodies-l1-q3ii-s.svg\" alt=\"(ii) The rod with P up at the left end, Q up at the right end and 30 N down 0.2 m from the left end and 0.4 m from the right end.\"><p>Taking moments about left-hand end: <span data-math=\"0.6Q-0.2\\times30=0\"></span><br><span data-math=\"0.6Q=6\"></span><br><span data-math=\"Q=10\"></span> N<br>Resolving vertically: <span data-math=\"P+Q-30=0\"></span><br><span data-math=\"P+10=30\"></span><br><span data-math=\"P=20\"></span> N</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-rigid-bodies/level-1/q4",
+    "question": "<p>A uniform bar AB of length 2.8 m and weight 80 N has loads of 20 N and 40 N attached at A and B respectively. If the bar balances in a horizontal position when smoothly supported at C, find the distance of C from A.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2mech-rigid-bodies-l1-q4-s.svg\" alt=\"The bar AB with loads 20 at A and 40 at B, its weight 80 at the midpoint (1.4 from A, dashed vertical), and the support C at distance x beyond the midpoint, 1.4 - x from B, with reaction R upwards.\"><p>Taking moments about C: <span data-math=\"20(1.4+x)+80x-40(1.4-x)=0\"></span><br><span data-math=\"28+20x+80x-56+40x=0\"></span><br><span data-math=\"140x=28\"></span><br><span data-math=\"x=0.2\"></span><br>Distance of C from A = 1.6 m.</p>"
+    ]
+  }
+]
