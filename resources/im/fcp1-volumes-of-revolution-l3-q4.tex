@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.835cm,y=0.835cm,font=\small\sffamily]
+\draw[-{Straight Barb[length=2mm,width=2.2mm]}] (-2.5,0)--(5.0,0);
+\draw[-{Straight Barb[length=2mm,width=2.2mm]}] (0,-1.9)--(0,4.35);
+\draw[blue,very thick,domain=-2.5:4.3,samples=60,smooth,variable=\t] plot ({\t},{(\t)^2/8+2});
+\draw[red,very thick] (2,-1.9)--(2,4.35);
+\draw (0,2.5)--(2,2.5);
+\fill (0,2.5) circle (1.4pt);
+\fill (2,2.5) circle (1.4pt);
+\node[text=blue,font=\Large,inner sep=1pt] at (-0.33,2.65){B};
+\node[text=blue,font=\Large,inner sep=1pt] at (2.36,2.3){A};
+\node[font=\large\bfseries,inner sep=1pt] at (-0.33,1.5){2};
+\node[font=\large\bfseries,inner sep=1pt] at (2.2,-0.45){2};
+\end{tikzpicture}
+\end{document}

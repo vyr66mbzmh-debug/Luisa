@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=3.07cm,y=2.46cm,font=\small]
+\foreach \t in {0.2,0.4,0.6,0.8}{\draw[gray!55,thin] (\t,{(\t)^3})--(\t,\t);}
+\draw[gray!70] (0,0)--(1.5,0);
+\draw[gray!70] (0,0)--(0,1.48);
+\draw[blue,very thick] (0,0)--(1.48,1.48);
+\draw[red,very thick,domain=0:1.14,samples=70,smooth,variable=\t] plot ({\t},{(\t)^3});
+\foreach \t in {0.1,0.3,0.5,0.7,0.9}{\draw[very thick,dash pattern=on 3pt off 2pt] (\t,{(\t)^3})--(\t,\t);}
+\node[inner sep=1pt] at (0.64,0.44){\Large R};
+\node[anchor=west,inner sep=1pt,font=\footnotesize] at (0.03,1.43){$y$};
+\node[anchor=south east,inner sep=1pt,font=\footnotesize] at (1.5,0.03){$x$};
+\end{tikzpicture}
+\end{document}
