@@ -1,3 +1,10 @@
+## Luisa v0.98
+
+- Teacher timed exam papers prefer a balanced selection but can use any one difficulty.
+- Mixed questions are ordered from easy to difficult; unclassified questions retain their positions.
+- Practice and Exam style are unavailable in teacher Exam mode and are restored on return to practice.
+- PMT and other Exam style questions remain available in ordinary practice.
+
 ## Luisa v0.97
 
 - The mobile course entrance is compact enough to show its animation without scrolling on typical phones.

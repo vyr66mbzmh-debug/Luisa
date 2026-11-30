@@ -69,6 +69,29 @@ class PapersSelection(unittest.TestCase):
     def tearDown(self):
         self.context.close()
 
+    def test_teacher_timed_exam_accepts_each_single_difficulty(self):
+        self.page.unroute('**/papers-print.js')
+        self.page.unroute('**/exam-catalogue.json')
+        self.page.reload()
+        self.page.wait_for_selector('#papers-source-past-papers:enabled')
+        for source in ('practice', 'exam-style', 'im', 'madas', 'old-spec'):
+            self.page.locator('#papers-source-' + source).uncheck()
+        self.page.locator('#papers-source-past-papers').check()
+        self.page.locator('#papers-exam > summary').click()
+        for difficulty in ('easy', 'medium', 'difficult'):
+            self.page.locator('#papers-difficulty').select_option(difficulty)
+            self.page.locator('#papers-exam-minutes').fill('32')
+            self.page.locator('#papers-exam-generate').click()
+            self.page.wait_for_function("document.querySelector('#papers-exam-target-report').textContent.includes('Target 32 minutes met')", timeout=120000)
+            rows = self.page.evaluate('LUISA_PAPERS_BUILDER.snapshot().map(row => row.difficulty)')
+            self.assertTrue(rows)
+            self.assertTrue(all(row == difficulty for row in rows), (difficulty, rows))
+            self.assertTrue(self.page.locator('#papers-source-exam-style').is_disabled())
+            self.assertFalse(self.page.locator('#papers-source-exam-style').is_checked())
+            self.assertTrue(self.page.locator('#papers-exam-order-warning').is_hidden())
+            self.assertTrue(self.page.locator('#papers-exam-print').is_enabled())
+            self.page.locator('#papers-clear').click()
+
     def test_source_defaults_and_exam_availability_restore(self):
         self.page.unroute('**/papers-print.js')
         self.page.evaluate("sessionStorage.clear(); localStorage.clear()")
@@ -84,7 +107,9 @@ class PapersSelection(unittest.TestCase):
         self.page.locator('#papers-exam > summary').click()
         self.page.wait_for_function("document.querySelector('#papers-source-practice').disabled")
         self.assertFalse(self.page.locator('#papers-source-practice').is_checked())
-        for source in ('exam-style', 'madas', 'im', 'past-papers', 'old-spec'):
+        self.assertTrue(self.page.locator('#papers-source-exam-style').is_disabled())
+        self.assertFalse(self.page.locator('#papers-source-exam-style').is_checked())
+        for source in ('madas', 'im', 'past-papers', 'old-spec'):
             self.assertTrue(self.page.locator('#papers-source-' + source).is_enabled())
             self.assertTrue(self.page.locator('#papers-source-' + source).is_checked())
         self.page.reload()
@@ -945,8 +970,7 @@ class PapersSelection(unittest.TestCase):
         self.assertEqual(self.page.locator('#papers-exam-minutes').input_value(), '32')
 
     def test_pmt_questions_are_exam_style_with_no_tickbox_PAP_077(self):
-        # PAP-077-1/3/4: no PMT tickbox in any edition; the 83 remaining PMT questions are exam-style questions, count
-        # exactly, can go in a timed exam paper (they have their source schemes), and no copies are skipped.
+        # PMT remains in Exam style for practice, while the whole source is excluded from teacher Exam mode.
         pmt = json.loads((ROOT / 'pmt-catalogue.json').read_text())
         rows, migrations = pmt['questions'], pmt['migrations']
         self.assertEqual(len(rows) + len(migrations), 134)
@@ -967,26 +991,21 @@ class PapersSelection(unittest.TestCase):
         self.assertEqual(pool[1:], [len(rows), 0])
         self.assertEqual(self.page.locator('#filter-title').inner_text(), f'{pool[0]:,} questions in the selection')
         self.assertEqual(self.page.locator('#papers-count').get_attribute('max'), str(pool[0]))
+        retained = self.page.evaluate("""async () => {
+          const b = LUISA_PAPERS_BUILDER;
+          const [q] = await b.load(b.pool().filter(row => row.sourceKind === 'pmt').slice(0, 1));
+          b.arrange([q]); return q.id;
+        }""")
         self.page.locator('#papers-exam summary').click()
-        self.assertEqual(self.page.locator('#papers-exam-eligible').inner_text(),
-                         f'{len(rows)} of {pool[0]:,} questions in the chosen sources and topics have an eligible mark scheme and can go in an exam paper.')
-        # Drawn from the selected course, book and chapters: Core Pure 1 alone holds the 58 Core Pure 1 questions and any
-        # Core Pure 2 question that also carries a Core Pure 1 chapter.
-        self.page.locator('#papers-course').select_option('further-maths-a-level')
-        self.page.locator('#papers-book').select_option('further-maths-a-level/pure-core-1')
-        cp1 = [r for r in rows if any('/pure-core-1/' in k for k in r['chapterKeys'])]
-        self.assertEqual(sum('/pure-core-1/' in r['id'] for r in cp1), sum('/pure-core-1/' in r['id'] for r in rows))
-        self.assertEqual(self.page.evaluate("LUISA_PAPERS_BUILDER.pool().filter(r => r.sourceKind === 'pmt').length"), len(cp1))
-        self.page.locator('#papers-source-past-papers').check()
-        for seed in range(3):
-            with self.subTest(seed=seed):
-                self.assertIn('minutes', self.timed(60))
-                picked = self.page.evaluate('LUISA_PAPERS_BUILDER.snapshot().map(r => [r.id, r.markScheme])')
-                self.assertTrue(picked and all(scheme in ('official', 'source') for _, scheme in picked), picked)
-                self.assertEqual(len({i for i, _ in picked}), len(picked))
-        self.assertNotIn('skips', self.page.locator('#filter-title').inner_text())
-        self.assertEqual(self.page.evaluate('LUISA_PAPERS_BUILDER.withoutDuplicateCopies(LUISA_PAPERS_BUILDER.pool()).length'),
-                         self.page.evaluate('LUISA_PAPERS_BUILDER.pool().length'))
+        self.page.wait_for_function("document.querySelector('#papers-source-exam-style').disabled")
+        self.page.wait_for_function("LUISA_PAPERS_BUILDER.mode() === 'exam'")
+        self.assertNotIn(retained, self.selection_ids())
+        self.assertFalse(self.page.locator('#papers-source-exam-style').is_checked())
+        self.assertEqual(self.page.evaluate("LUISA_PAPERS_BUILDER.pool().filter(r => r.sourceKind === 'pmt').length"), 0)
+        self.page.locator('#papers-exam summary').click()
+        self.page.wait_for_function("!document.querySelector('#papers-source-exam-style').disabled && LUISA_PAPERS_BUILDER.mode() === 'practice'")
+        self.assertTrue(self.page.locator('#papers-source-exam-style').is_checked())
+        self.assertEqual(self.selection_ids(), [retained])
         # PAP-077-1: a saved selection holding removed copies is migrated once (positions kept, a question chosen twice
         # kept once), and an old saved 'pmt' source box is ignored without error.
         official = 'exam/edexcel-9fm0-01-2019-june/q1'

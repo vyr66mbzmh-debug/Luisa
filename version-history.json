@@ -1,6 +1,27 @@
 {
-  "current": "0.97",
+  "current": "0.98",
   "releases": [
+    {
+      "version": "0.98",
+      "previous": "0.97",
+      "date": "2026-11-30",
+      "issue": 185,
+      "changes": [
+        "Teacher timed exam papers prefer a balanced selection but can use any one difficulty.",
+        "Mixed questions are ordered from easy to difficult; unclassified questions retain their positions.",
+        "Practice and Exam style are unavailable in teacher Exam mode and are restored on return to practice.",
+        "PMT and other Exam style questions remain available in ordinary practice."
+      ],
+      "reportIntro": [
+        "Teacher timed exam papers prefer a balanced selection but can use any one difficulty.",
+        "Mixed questions are ordered from easy to difficult; unclassified questions retain their positions.",
+        "Practice and Exam style are unavailable in teacher Exam mode and are restored on return to practice.",
+        "PMT and other Exam style questions remain available in ordinary practice."
+      ],
+      "requirements": [
+        "PAP-098"
+      ]
+    },
     {
       "version": "0.97",
       "previous": "0.96",

@@ -233,7 +233,7 @@
       examFilter = filter; examMadas = includeMadas; examRowCheck = filter ? rowCheck : null;
       for (const source of sources) {
         const input = $('papers-source-' + source);
-        const unavailable = Boolean(filter) && !catalogue.some(row => row.bank === source && filter(row));
+        const unavailable = Boolean(filter) && (['practice', 'exam-style'].includes(source) || !catalogue.some(row => row.bank === source && filter(row)));
         input.disabled = unavailable;
         if (unavailable) input.checked = false;
       }
