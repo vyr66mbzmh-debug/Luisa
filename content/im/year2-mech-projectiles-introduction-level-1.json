@@ -1,0 +1,54 @@
+[
+  {
+    "id": "im/year2-mech-projectiles-introduction/level-1/q1",
+    "question": "<p><em>In this exercise take upwards as positive and use <span data-math=\"9.8\\ \\mathrm{m\\,s^{-2}}\"></span> for <span data-math=\"g\"></span>.</em></p><p>In each case</p><ol type=\"a\"><li>Draw a diagram showing the initial velocity with its horizontal and vertical components,</li><li>Write the velocity after time <span data-math=\"t\"></span> seconds in vector form,</li><li>Write the position after time <span data-math=\"t\"></span> seconds in vector form.</li></ol><ol type=\"i\"><li>Initial position 5 m above ground; initial velocity <span data-math=\"5\\ \\mathrm{m\\,s^{-1}}\"></span> horizontally,</li><li>Initial position ground level; initial velocity <span data-math=\"8\\ \\mathrm{m\\,s^{-1}}\"></span> at an angle of <span data-math=\"30^\\circ\"></span> above the horizontal,</li><li>Initial position 10 m above ground; initial velocity <span data-math=\"\\begin{pmatrix}3\\\\4\\end{pmatrix}\\ \\mathrm{m\\,s^{-1}}\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) (a)</p><img src=\"resources/im/y2mech-projectiles-introduction-l1-q1i-s.svg\" alt=\"Trajectory starting 5 m above O with horizontal velocity 5 and vertical component 0, landing on the dashed ground line.\">",
+      "<p>(b) <span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t\"></span><br><span data-math=\"\\mathbf{v}=\\begin{pmatrix}5\\\\0\\end{pmatrix}+\\begin{pmatrix}0\\\\-9.8\\end{pmatrix}t=\\begin{pmatrix}5\\\\-9.8t\\end{pmatrix}\"></span></p>",
+      "<p>(c) From starting point <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac{1}{2}\\mathbf{a}t^2\"></span><br>Using <span data-math=\"\\mathbf{r}\"></span> for the position of the projectile:<br><span data-math=\"\\mathbf{r}=\\begin{pmatrix}0\\\\5\\end{pmatrix}+\\begin{pmatrix}5\\\\0\\end{pmatrix}t+\\tfrac{1}{2}\\begin{pmatrix}0\\\\-9.8\\end{pmatrix}t^2\"></span><br><span data-math=\"=\\begin{pmatrix}5t\\\\5-4.9t^2\\end{pmatrix}\"></span></p>",
+      "<p>(ii) (a)</p><img src=\"resources/im/y2mech-projectiles-introduction-l1-q1ii-s.svg\" alt=\"Velocity 8 at 30 degrees above the horizontal from the origin with components 8 sin 30 = 4 and 8 cos 30 = 4 root 3, and the trajectory returning to ground level.\">",
+      "<p>(b) <span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t\"></span><br><span data-math=\"\\mathbf{v}=\\begin{pmatrix}4\\sqrt{3}\\\\4\\end{pmatrix}+\\begin{pmatrix}0\\\\-9.8\\end{pmatrix}t=\\begin{pmatrix}4\\sqrt{3}\\\\4-9.8t\\end{pmatrix}\"></span></p>",
+      "<p>(c) <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac{1}{2}\\mathbf{a}t^2\"></span><br>Since it starts at the origin, <span data-math=\"\\mathbf{s}\"></span> gives the position:<br><span data-math=\"\\mathbf{s}=\\begin{pmatrix}4\\sqrt{3}\\\\4\\end{pmatrix}t+\\tfrac{1}{2}\\begin{pmatrix}0\\\\-9.8\\end{pmatrix}t^2\"></span><br><span data-math=\"=\\begin{pmatrix}4\\sqrt{3}t\\\\4t-4.9t^2\\end{pmatrix}\"></span></p>",
+      "<p>(iii) (a)</p><img src=\"resources/im/y2mech-projectiles-introduction-l1-q1iii-s.svg\" alt=\"Trajectory starting 10 m above O with velocity components 3 horizontally and 4 vertically, speed root(3 squared + 4 squared) = 5, landing on the dashed ground line.\">",
+      "<p>(b) <span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t\"></span><br><span data-math=\"\\mathbf{v}=\\begin{pmatrix}3\\\\4\\end{pmatrix}+\\begin{pmatrix}0\\\\-9.8\\end{pmatrix}t=\\begin{pmatrix}3\\\\4-9.8t\\end{pmatrix}\"></span></p>",
+      "<p>(c) From starting point <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac{1}{2}\\mathbf{a}t^2\"></span><br>Using <span data-math=\"\\mathbf{r}\"></span> for the position of the projectile:<br><span data-math=\"\\mathbf{r}=\\begin{pmatrix}0\\\\10\\end{pmatrix}+\\begin{pmatrix}3\\\\4\\end{pmatrix}t+\\tfrac{1}{2}\\begin{pmatrix}0\\\\-9.8\\end{pmatrix}t^2\"></span><br><span data-math=\"=\\begin{pmatrix}3t\\\\10+4t-4.9t^2\\end{pmatrix}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-introduction/level-1/q2",
+    "question": "<p><em>In this exercise take upwards as positive and use <span data-math=\"9.8\\ \\mathrm{m\\,s^{-2}}\"></span> for <span data-math=\"g\"></span>.</em></p><p>In each case find</p><ol type=\"a\"><li>The time for the projectile to reach its highest point</li><li>The maximum height above the origin</li></ol><ol type=\"i\"><li>Initial position 15 m above ground; initial velocity <span data-math=\"5\\ \\mathrm{m\\,s^{-1}}\"></span> an angle of <span data-math=\"60^\\circ\"></span> above the horizontal,</li><li>Initial position 3 m above ground; initial velocity <span data-math=\"\\begin{pmatrix}3\\\\4\\end{pmatrix}\\ \\mathrm{m\\,s^{-1}}\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) (a) Looking at vertical motion: <span data-math=\"u=5\\sin60^\\circ,\\ v=0,\\ a=-9.8,\\ t=?\"></span><br><span data-math=\"v=u+at\"></span><br><span data-math=\"0=5\\sin60^\\circ-9.8t\"></span><br><span data-math=\"t=\\dfrac{5\\sin60^\\circ}{9.8}=0.442\"></span> s (3 s.f.)</p>",
+      "<p>(b) <span data-math=\"v^2=u^2+2as\"></span><br><span data-math=\"0=\\left(5\\sin60^\\circ\\right)^2-19.6s\"></span><br><span data-math=\"s=\\dfrac{\\left(5\\sin60^\\circ\\right)^2}{19.6}=0.957\"></span> m (3 s.f.)<br>Maximum height <span data-math=\"=15+s=16.0\"></span> m (3 s.f.)</p>",
+      "<p>(ii) (a) Looking at vertical motion: <span data-math=\"u=4,\\ v=0,\\ a=-9.8,\\ t=?\"></span><br><span data-math=\"v=u+at\"></span><br><span data-math=\"0=4-9.8t\"></span><br><span data-math=\"t=\\dfrac{4}{9.8}=0.408\"></span> s (3 s.f.)</p>",
+      "<p>(b) <span data-math=\"v^2=u^2+2as\"></span><br><span data-math=\"0=4^2-19.6s\"></span><br><span data-math=\"s=\\dfrac{16}{19.6}=0.816\"></span> m (3 s.f.)<br>Maximum height <span data-math=\"=3+s=3.82\"></span> m (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-introduction/level-1/q3",
+    "question": "<p><em>In this exercise take upwards as positive and use <span data-math=\"9.8\\ \\mathrm{m\\,s^{-2}}\"></span> for <span data-math=\"g\"></span>.</em></p><p>Find the horizontal range for these projectiles which start from the origin.</p><ol type=\"i\"><li>Initial velocity <span data-math=\"\\begin{pmatrix}3\\\\4\\end{pmatrix}\\ \\mathrm{m\\,s^{-1}}\"></span>,</li><li>Initial velocity <span data-math=\"\\begin{pmatrix}5\\\\1\\end{pmatrix}\\ \\mathrm{m\\,s^{-1}}\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) Looking at vertical motion to calculate the time of flight:<br><span data-math=\"s=0,\\ u=4,\\ a=-9.8,\\ t=?\"></span><br><span data-math=\"s=ut+\\tfrac{1}{2}at^2\"></span><br><span data-math=\"0=4t-4.9t^2\"></span><br><span data-math=\"t(4.9t-4)=0\"></span><br><span data-math=\"t=0\"></span> initially or <span data-math=\"t=\\dfrac{4}{4.9}=0.816\"></span> s (3 s.f.)<br>Looking at horizontal motion:<br>Horizontal velocity is constant, so <span data-math=\"s=ut\"></span><br><span data-math=\"=3\\times\\dfrac{4}{4.9}\"></span><br><span data-math=\"=2.45\"></span> m (3 s.f.)</p>",
+      "<p>(ii) Looking at vertical motion to calculate the time of flight:<br><span data-math=\"s=0,\\ u=1,\\ a=-9.8,\\ t=?\"></span><br><span data-math=\"s=ut+\\tfrac{1}{2}at^2\"></span><br><span data-math=\"0=t-4.9t^2\"></span><br><span data-math=\"t(4.9t-1)=0\"></span><br><span data-math=\"t=0\"></span> initially or <span data-math=\"t=\\dfrac{1}{4.9}=0.204\"></span> s (3 s.f.)<br>Looking at horizontal motion:<br>Horizontal velocity is constant, so <span data-math=\"s=ut\"></span><br><span data-math=\"=5\\times\\dfrac{1}{4.9}\"></span><br><span data-math=\"=1.02\"></span> m (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-introduction/level-1/q4",
+    "question": "<p><em>In this exercise take upwards as positive and use <span data-math=\"9.8\\ \\mathrm{m\\,s^{-2}}\"></span> for <span data-math=\"g\"></span>.</em></p><p>A particle is projected from point O on horizontal ground at a speed of <span data-math=\"25\\ \\mathrm{m\\,s^{-1}}\"></span> and at an angle of <span data-math=\"30^\\circ\"></span> to the horizontal.</p><ol type=\"i\"><li>Draw a diagram showing the path of the projectile.</li><li>Write down the initial components of the velocity in the horizontal and vertical directions.</li><li>Write down equations for the velocity of the projectile at time <span data-math=\"t\"></span>.</li><li>Write down equations for the position at time <span data-math=\"t\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/y2mech-projectiles-introduction-l1-q4i-s.svg\" alt=\"Path of the projectile from O on horizontal ground, projected at 25 m/s at 30 degrees to the horizontal.\">",
+      "<p>(ii) <span data-math=\"u_x=25\\cos30^\\circ=12.5\\sqrt{3}\"></span><br><span data-math=\"u_y=25\\sin30^\\circ=12.5\"></span></p>",
+      "<p>(iii) <span data-math=\"v_x=12.5\\sqrt{3}\"></span> (horizontal speed is constant)<br><span data-math=\"v_y=u_y-gt\"></span><br><span data-math=\"=12.5-9.8t\"></span></p>",
+      "<p>(iv) <span data-math=\"x=u_xt\"></span><br><span data-math=\"=12.5\\sqrt{3}t\"></span><br><span data-math=\"y=u_yt-\\tfrac{1}{2}gt^2\"></span><br><span data-math=\"=12.5t-4.9t^2\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-introduction/level-1/q5",
+    "question": "<p><em>In this exercise take upwards as positive and use <span data-math=\"9.8\\ \\mathrm{m\\,s^{-2}}\"></span> for <span data-math=\"g\"></span>.</em></p><p>For the particle in question 4 find</p><ol type=\"i\"><li>The maximum height reached,</li><li>The time that it takes to return to the same level as the point of projection,</li><li>The horizontal range.</li></ol>",
+    "steps": [
+      "<p>(i) At maximum height <span data-math=\"v_y=0\"></span><br>Vertically: <span data-math=\"v_y^2=u_y^2-2gh\"></span><br><span data-math=\"0=12.5^2-2\\times9.8h\"></span><br><span data-math=\"h=\\dfrac{12.5^2}{19.6}=7.97\"></span><br>Greatest height reached = 7.97 m.</p>",
+      "<p>(ii) The particle hits the ground when <span data-math=\"y=0\"></span>:<br>Vertically: <span data-math=\"y=12.5t-4.9t^2\"></span><br><span data-math=\"0=t(12.5-4.9t)\"></span><br><span data-math=\"t=0\"></span> or <span data-math=\"t=\\dfrac{12.5}{4.9}\"></span><br>Time taken = 2.55 seconds.</p>",
+      "<p>(iii) Range = horizontal distance covered during time of flight<br>Horizontally: <span data-math=\"x=12.5\\sqrt{3}t\"></span><br><span data-math=\"=12.5\\sqrt{3}\\times\\dfrac{12.5}{4.9}\"></span><br><span data-math=\"=55.2\"></span><br>Horizontal range = 55.2 m.</p>"
+    ]
+  }
+]

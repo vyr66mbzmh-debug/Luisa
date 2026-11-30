@@ -1,0 +1,21 @@
+[
+  {
+    "id": "im/year2-mech-projectiles-general/level-1/q1",
+    "question": "<p>Find the Cartesian equation of the path of these projectiles by eliminating the parameter <span data-math=\"t\"></span>:</p><ol type=\"i\"><li><span data-math=\"x=3t,\\ y=4t^2\"></span></li><li><span data-math=\"x=7t,\\ y=8t-5t^2\"></span></li><li><span data-math=\"x=5t,\\ y=3+2t-4t^2\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"x=3t,\\ y=4t^2\"></span><br><span data-math=\"t=\\dfrac{x}{3}\"></span><br><span data-math=\"y=4t^2=4\\left(\\dfrac{x}{3}\\right)^2=\\dfrac{4}{9}x^2\"></span></p>",
+      "<p>(ii) <span data-math=\"x=7t,\\ y=8t-5t^2\"></span><br><span data-math=\"t=\\dfrac{x}{7}\"></span><br><span data-math=\"y=8\\left(\\dfrac{x}{7}\\right)-5\\left(\\dfrac{x}{7}\\right)^2=\\dfrac{8}{7}x-\\dfrac{5}{49}x^2\"></span></p>",
+      "<p>(iii) <span data-math=\"x=5t,\\ y=3+2t-4t^2\"></span><br><span data-math=\"t=\\dfrac{x}{5}\"></span><br><span data-math=\"y=3+2t-4t^2=3+2\\left(\\dfrac{x}{5}\\right)-4\\left(\\dfrac{x}{5}\\right)^2=3+\\dfrac{2}{5}x-\\dfrac{4}{25}x^2\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-general/level-1/q2",
+    "question": "<p><em>Use <span data-math=\"10\\ \\mathrm{m\\,s^{-2}}\"></span> for g in this question</em><br>A projectile is launched from the origin at an angle of <span data-math=\"60^\\circ\"></span> to the horizontal with an initial velocity of <span data-math=\"40\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><ol type=\"i\"><li>Write down the <span data-math=\"x\"></span> and <span data-math=\"y\"></span> coordinates of the projectile after time <span data-math=\"t\"></span>.</li><li>Show that the equation of trajectory of the projectile is <span data-math=\"y=x\\sqrt{3}-\\tfrac{1}{80}x^2\"></span>.</li><li>Find <span data-math=\"y\"></span> when <span data-math=\"x=5\"></span>.</li><li>Find <span data-math=\"x\"></span> when <span data-math=\"y=20\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"x=40t\\cos60^\\circ=20t\"></span><br><span data-math=\"y=40t\\sin60^\\circ-\\tfrac{1}{2}\\times10t^2=20t\\sqrt{3}-5t^2\"></span></p>",
+      "<p>(ii) <span data-math=\"t=\\dfrac{x}{20}\"></span><br><span data-math=\"y=20\\left(\\dfrac{x}{20}\\right)\\sqrt{3}-5\\left(\\dfrac{x}{20}\\right)^2\"></span><br><span data-math=\"=x\\sqrt{3}-\\dfrac{5}{400}x^2\"></span><br><span data-math=\"=x\\sqrt{3}-\\dfrac{1}{80}x^2\"></span></p>",
+      "<p>(iii) When <span data-math=\"x=5\"></span>, <span data-math=\"y=5\\sqrt{3}-\\dfrac{1}{80}\\times5^2=8.35\"></span> m (3 s.f.)</p>",
+      "<p>(iv) When <span data-math=\"y=20\"></span>, <span data-math=\"20=x\\sqrt{3}-\\dfrac{1}{80}x^2\"></span><br><span data-math=\"x^2-80x\\sqrt{3}+1600=0\"></span><br><span data-math=\"x=\\dfrac{80\\sqrt{3}\\pm\\sqrt{19200-4\\times1600}}{2}\"></span><br><span data-math=\"=\\dfrac{80\\sqrt{3}\\pm80\\sqrt{2}}{2}\"></span><br><span data-math=\"=40\\sqrt{3}\\pm40\\sqrt{2}\"></span><br><span data-math=\"=12.7\"></span> or <span data-math=\"125.9\"></span> (1 d.p.)</p>"
+    ]
+  }
+]
