@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[D] (0.000,0.000)--(4.600,0.000);
+\draw[D] (4.600,0.000)--(4.600,2.656);
+\draw[thick,blue!70!black] (0.000,0.000)--(4.600,2.656);
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(1.000,0.000) arc[start angle=0.00,end angle=30.00,radius=1.000]--cycle;
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (1.352,0.362){$30^\circ$};
+\draw[F] (2.165,1.250)--(3.377,1.950) node[anchor=south,inner sep=3pt]{25 N};
+\draw[F] (2.165,1.250)--(1.415,2.549) node[anchor=south east,inner sep=3pt]{$25\sqrt{3}$ N};
+\draw[F] (2.165,1.250)--(2.165,-0.150) node[anchor=north,inner sep=3pt]{50 N};
+\fill (2.165,1.250) circle (3pt);
+\draw[UV] (-1.800,1.600)--(-1.021,2.050) node[anchor=south west,inner sep=2pt,text=blue!70!black]{$\mathbf{i}$};
+\draw[UV] (-1.800,1.600)--(-2.250,2.379) node[anchor=south east,inner sep=2pt,text=blue!70!black]{$\mathbf{j}$};
+\end{tikzpicture}
+\end{document}

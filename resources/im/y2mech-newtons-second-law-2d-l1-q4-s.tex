@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick] (-1.800,0.000)--(2.800,0.000);
+\draw[blue!60!black,thin] (-1.620,0.000)--(-1.800,-0.180);
+\draw[blue!60!black,thin] (-1.460,0.000)--(-1.640,-0.180);
+\draw[blue!60!black,thin] (-1.300,0.000)--(-1.480,-0.180);
+\draw[blue!60!black,thin] (-1.140,0.000)--(-1.320,-0.180);
+\draw[blue!60!black,thin] (-0.980,0.000)--(-1.160,-0.180);
+\draw[blue!60!black,thin] (-0.820,0.000)--(-1.000,-0.180);
+\draw[blue!60!black,thin] (-0.660,0.000)--(-0.840,-0.180);
+\draw[blue!60!black,thin] (-0.500,0.000)--(-0.680,-0.180);
+\draw[blue!60!black,thin] (-0.340,0.000)--(-0.520,-0.180);
+\draw[blue!60!black,thin] (-0.180,0.000)--(-0.360,-0.180);
+\draw[blue!60!black,thin] (-0.020,0.000)--(-0.200,-0.180);
+\draw[blue!60!black,thin] (0.140,0.000)--(-0.040,-0.180);
+\draw[blue!60!black,thin] (0.300,0.000)--(0.120,-0.180);
+\draw[blue!60!black,thin] (0.460,0.000)--(0.280,-0.180);
+\draw[blue!60!black,thin] (0.620,0.000)--(0.440,-0.180);
+\draw[blue!60!black,thin] (0.780,0.000)--(0.600,-0.180);
+\draw[blue!60!black,thin] (0.940,0.000)--(0.760,-0.180);
+\draw[blue!60!black,thin] (1.100,0.000)--(0.920,-0.180);
+\draw[blue!60!black,thin] (1.260,0.000)--(1.080,-0.180);
+\draw[blue!60!black,thin] (1.420,0.000)--(1.240,-0.180);
+\draw[blue!60!black,thin] (1.580,0.000)--(1.400,-0.180);
+\draw[blue!60!black,thin] (1.740,0.000)--(1.560,-0.180);
+\draw[blue!60!black,thin] (1.900,0.000)--(1.720,-0.180);
+\draw[blue!60!black,thin] (2.060,0.000)--(1.880,-0.180);
+\draw[blue!60!black,thin] (2.220,0.000)--(2.040,-0.180);
+\draw[blue!60!black,thin] (2.380,0.000)--(2.200,-0.180);
+\draw[blue!60!black,thin] (2.540,0.000)--(2.360,-0.180);
+\draw[blue!60!black,thin] (2.700,0.000)--(2.520,-0.180);
+\draw[thick,fill=gray!15] (-0.7,0) rectangle (0.7,0.5);
+\draw[D] (0.000,0.250)--(2.600,0.250);
+\draw[F] (0.000,0.250)--(0.000,1.750) node[anchor=south,inner sep=3pt]{$R$};
+\draw[F] (0.000,0.250)--(-0.000,-1.550) node[anchor=north,inner sep=3pt]{$8g$};
+\draw[F] (0.000,0.250)--(1.286,1.782) node[anchor=south west,inner sep=3pt]{45 N};
+\draw[F] (0.000,0.250)--(-1.600,0.250) node[anchor=east,inner sep=3pt]{8 N};
+\draw[blue!70!black,fill=blue!10] (0.000,0.250)--(0.900,0.250) arc[start angle=0.00,end angle=50.00,radius=0.900]--cycle;
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (1.178,0.799){$50^\circ$};
+\draw[A] (2.000,1.400)--(3.000,1.400) node[midway,above,inner sep=2pt,text=blue!70!black]{$a$};
+\end{tikzpicture}
+\end{document}

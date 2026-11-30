@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick] (-0.200,0.000)--(4.600,0.000);
+\draw[thick] (0.000,0.000)--(4.041,1.471);
+\draw[F] (3.195,1.163)--(2.682,2.572) node[anchor=south,inner sep=3pt]{$R$};
+\draw[F] (3.195,1.163)--(3.825,2.633) node[anchor=south west,inner sep=3pt]{10 N};
+\draw[F] (3.195,1.163)--(3.195,0.113) node[anchor=east,inner sep=3pt]{20 N};
+\fill (3.195,1.163) circle (3pt);
+\draw[RD] (3.195,1.163)--(3.605,0.035);
+\draw[blue!70!black,fill=blue!10] (3.195,1.163)--(3.806,1.385) arc[start angle=20.00,end angle=66.80,radius=0.650]--cycle;
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (3.885,1.816){$\alpha$};
+\draw[blue!70!black,fill=blue!10] (3.195,1.163)--(3.195,0.063) arc[start angle=270.00,end angle=290.00,radius=1.100]--cycle;
+\node[text=blue!70!black,anchor=west,inner sep=0pt] at (3.438,-0.216){\scriptsize $20^\circ$};
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(1.000,0.000) arc[start angle=0.00,end angle=20.00,radius=1.000]--cycle;
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (1.477,0.260){$20^\circ$};
+\end{tikzpicture}
+\end{document}

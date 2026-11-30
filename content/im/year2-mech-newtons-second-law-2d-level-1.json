@@ -1,0 +1,51 @@
+[
+  {
+    "id": "im/year2-mech-newtons-second-law-2d/level-1/q1",
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p>A box of mass 60 kg is pulled across a rough floor by an inextensible rope inclined at <span data-math=\"30^\\circ\"></span> to the horizontal.<br>Given that the frictional force is 100 N and the tension in the rope is 150 N, calculate:</p><ol type=\"a\"><li>the acceleration of the box,</li><li>the normal reaction of the floor on the box.</li></ol><img src=\"resources/im/y2mech-newtons-second-law-2d-l1-q1.svg\" alt=\"A box of mass 60 kg on a rough floor pulled by a rope with tension 150 N inclined at 30 degrees above the horizontal (dashed).\">",
+    "steps": [
+      "<p>(a) Resolving horizontally and using Newton's 2<span data-math=\"^{\\text{nd}}\"></span> law gives<br><span data-math=\"150\\cos30^\\circ-100=60a\"></span><br><span data-math=\"a=0.498\\ \\mathrm{m\\,s^{-2}}\"></span> (3 s.f.)</p>",
+      "<p>(b) Resolving vertically gives<br><span data-math=\"R+150\\sin30^\\circ=60g\"></span><br><span data-math=\"R=60\\times9.8-75\"></span><br><span data-math=\"R=513\"></span> N</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-newtons-second-law-2d/level-1/q2",
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p>A crate of mass 120 kg is being pulled up a smooth slope inclined at <span data-math=\"10^\\circ\"></span> to the horizontal by a cable that is parallel to the slope. The crate has acceleration <span data-math=\"0.25\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><ol type=\"a\"><li>Draw a diagram of the forces acting on the crate and the direction of its acceleration.</li><li>Resolve the forces parallel to the slope and use Newton's 2<span data-math=\"^{\\text{nd}}\"></span> Law to find the tension in the cable.</li></ol>",
+    "steps": [
+      "<p>(a)</p><img src=\"resources/im/y2mech-newtons-second-law-2d-l1-q2-s.svg\" alt=\"Forces on the crate on a smooth slope at 10 degrees: normal reaction R perpendicular to the slope, tension T up the slope and the weight 120g downwards; the acceleration of 0.25 up the slope is shown, and the angle between the weight and the normal is 10 degrees.\">",
+      "<p>(b) <span data-math=\"T-120g\\sin10^\\circ=120\\times0.25\"></span><br><span data-math=\"T=30+120\\times9.8\\times\\sin10^\\circ\"></span><br><span data-math=\"T=234\"></span> N (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-newtons-second-law-2d/level-1/q3",
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p>A block of mass 2 kg rests on a horizontal plane. It is being pulled by a force of 10 N at an angle of <span data-math=\"60^\\circ\"></span> to the horizontal, as shown in the diagram. A horizontal frictional force of 4 N is opposing the motion.</p><img src=\"resources/im/y2mech-newtons-second-law-2d-l1-q3.svg\" alt=\"A block of mass 2 kg on a horizontal plane pulled by a force of 10 N at 60 degrees above the horizontal (dashed), with a horizontal friction force of 4 N opposing the motion, a normal reaction R upwards and the weight downwards.\"><p>Find:</p><ol type=\"a\"><li>the horizontal component of the 10 N force,</li><li>the resultant force horizontally on the block,</li><li>the acceleration of the block,</li><li>the distance <span data-math=\"s\"></span>, travelled in time <span data-math=\"t\"></span>,</li><li>the reaction force <span data-math=\"R\"></span>.</li></ol>",
+    "steps": [
+      "<p>(a) Horizontal component of 10 N force <span data-math=\"=10\\cos60^\\circ=5\"></span> N</p>",
+      "<p>(b) Resultant horizontal force <span data-math=\"=10\\cos60^\\circ-4\"></span><br><span data-math=\"=1\"></span> N</p>",
+      "<p>(c) Horizontal motion: <span data-math=\"F=ma\"></span><br><span data-math=\"1=2a\"></span><br><span data-math=\"a=0.5\\ \\mathrm{m\\,s^{-2}}\"></span></p>",
+      "<p>(d) <span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"s=0+\\tfrac12\\times0.5t^2\"></span><br><span data-math=\"s=\\tfrac14t^2\"></span></p>",
+      "<p>(e) Resolving vertically: <span data-math=\"R+10\\sin60^\\circ-2g=0\"></span><br><span data-math=\"R=2g-10\\times\\tfrac12\\sqrt3\"></span><br><span data-math=\"R=10.9\"></span> N (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-newtons-second-law-2d/level-1/q4",
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p>A body of mass 8 kg is initially at rest on a rough horizontal table. It is pulled along the table by a constant force of 45 N inclined at <span data-math=\"50^\\circ\"></span> to the horizontal. The resistance to motion from friction is 8 N. Find the acceleration of the body and the distance travelled in the first 5 seconds.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2mech-newtons-second-law-2d-l1-q4-s.svg\" alt=\"A body on a rough horizontal table with four forces: the normal reaction R upwards, the weight 8g downwards, a force of 45 N at 50 degrees above the horizontal and friction of 8 N to the left; the acceleration a to the right is shown.\"><p>Horizontally: <span data-math=\"F=ma\"></span><br><span data-math=\"45\\cos50^\\circ-8=8a\"></span><br><span data-math=\"a=2.62\\ \\mathrm{m\\,s^{-2}}\"></span> (3 s.f.)<br><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"s=0+\\tfrac12\\times2.616\\times25\"></span><br><span data-math=\"=32.7\"></span> m</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-newtons-second-law-2d/level-1/q5",
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p>A body of mass 50 kg is released from rest at the top of a smooth slope inclined at <span data-math=\"25^\\circ\"></span> to the horizontal. Find the acceleration and the velocity of the body when it has travelled 20 m down the slope.</p>",
+    "steps": [
+      "<img src=\"resources/im/y2mech-newtons-second-law-2d-l1-q5-s.svg\" alt=\"Forces on the body on a smooth slope at 25 degrees: normal reaction R perpendicular to the slope and the weight 50g downwards; the acceleration a down the slope is shown.\"><p>Resolving down the plane: <span data-math=\"F=ma\"></span><br><span data-math=\"50g\\sin25^\\circ=50a\"></span><br><span data-math=\"a=g\\sin25^\\circ\"></span><br><span data-math=\"a=4.14\\ \\mathrm{m\\,s^{-2}}\"></span> (3 s.f.)<br><span data-math=\"u=0,\\ a=4.141,\\ s=20,\\ v=\\,?\"></span><br><span data-math=\"v^2=u^2+2as\"></span><br><span data-math=\"=0+2\\times4.141\\times20\"></span><br><span data-math=\"v=12.9\\ \\mathrm{m\\,s^{-1}}\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-newtons-second-law-2d/level-1/q6",
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p>A girl slides on her sledge down a hill inclined at <span data-math=\"20^\\circ\"></span> to the horizontal. Resistances to motion total 30 N, and the total mass of girl and the sledge is 55 kg.<br>Calculate:</p><ol type=\"a\"><li>the acceleration of the girl and the sledge,</li><li>the speed of the girl after 5 seconds, given that she starts from rest.</li></ol>",
+    "steps": [
+      "<img src=\"resources/im/y2mech-newtons-second-law-2d-l1-q6-s.svg\" alt=\"Forces on the girl and sledge on a hill at 20 degrees: normal reaction R, the resistance 30 N up the slope and the weight 55g downwards; the acceleration a down the slope is shown.\"><p>(a) Resolving down the slope: <span data-math=\"F=ma\"></span><br><span data-math=\"55g\\sin20^\\circ-30=55a\"></span><br><span data-math=\"55\\times9.8\\sin20^\\circ-30=55a\"></span><br><span data-math=\"a=2.81\\ \\mathrm{m\\,s^{-2}}\"></span> (3 s.f.)</p>",
+      "<p>(b) <span data-math=\"u=0,\\ a=2.806,\\ t=5,\\ v=\\,?\"></span><br><span data-math=\"v=u+at\"></span><br><span data-math=\"=0+2.806\\times5\"></span><br><span data-math=\"=14.0\\ \\mathrm{m\\,s^{-1}}\"></span></p>"
+    ]
+  }
+]

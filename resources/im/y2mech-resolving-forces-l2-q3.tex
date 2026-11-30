@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick] (0.000,0.000)--(-1.992,1.671);
+\draw[thick] (0.000,0.000)--(0.992,2.725);
+\draw[RD] (0.000,0.000)--(0.000,3.000);
+\fill (0.000,0.000) circle (3pt);
+\node[anchor=south east,inner sep=3pt] at (-1.992,1.671){P};
+\node[anchor=south west,inner sep=3pt] at (0.992,2.725){Q};
+\node[anchor=north,inner sep=3pt] at (0.1,-0.35){M};
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(0.000,1.300) arc[start angle=90.00,end angle=140.00,radius=1.300]--cycle;
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (-0.401,0.861){\scriptsize $50^\circ$};
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(0.752,2.067) arc[start angle=70.00,end angle=90.00,radius=2.200]--cycle;
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (0.339,1.920){\scriptsize $20^\circ$};
+\end{tikzpicture}
+\end{document}
