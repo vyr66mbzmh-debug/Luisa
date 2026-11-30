@@ -1,0 +1,11 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.115cm,y=0.0013cm,font=\small]
+\draw[gray!45,dashed,very thin] (0,-500) grid[xstep=5,ystep=500] (42,2000);
+\draw[-{Stealth[length=2mm]}] (-2,0)--(45,0) node[right,align=center]{Time\\(minutes)};
+\draw[-{Stealth[length=2mm]}] (0,-650)--(0,2300) node[above,align=center]{Position (metres)};
+\foreach \zz in {-500,0,500,1000,1500,2000}{\node[left,font=\scriptsize] at (0,\zz){$\zz$};}
+\foreach \zz in {5,10,...,40}{\node[above,font=\scriptsize] at (\zz,0){$\zz$};}
+\draw[ultra thick,blue!70!black] (0,0)--(6,-500)--(11,-500)--(41,2000);
+\end{tikzpicture}
+\end{document}

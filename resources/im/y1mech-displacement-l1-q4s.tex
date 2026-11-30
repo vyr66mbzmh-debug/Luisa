@@ -1,0 +1,8 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.28cm,y=0.28cm,font=\small]
+\draw[-{Stealth[length=2mm]}] (0,0)--(8,0) node[below]{$t$}; \draw[-{Stealth[length=2mm]}] (0,0)--(0,4.5) node[left]{$v$};
+\draw[thick] plot[smooth] coordinates {(0,0) (0.6,2.2) (1.2,2.6) (2,1.8) (2.7,0)} -- (3.9,0);
+\draw[thick] plot[smooth] coordinates {(3.9,0) (4.5,1.5) (5.4,1.9) (6.3,1.8) (7,0)} -- (7.6,0);
+\end{tikzpicture}
+\end{document}

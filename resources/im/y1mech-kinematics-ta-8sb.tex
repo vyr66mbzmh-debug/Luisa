@@ -1,0 +1,11 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.062cm,y=0.075cm,font=\small]
+\draw[-{Stealth[length=2mm]}] (0,-2)--(0,33) node[above]{$v$};
+\draw[-{Stealth[length=2mm]}] (-3,0)--(92,0) node[right]{$t$};
+\draw[thick] (0,15)--(30,15)--(40,25)--(80,25);
+\draw[dashed] (0,25)--(40,25) (30,0)--(30,15) (40,0)--(40,25) (80,0)--(80,25);
+\node[left] at (0,25){$25$}; \node[left] at (0,15){$15$};
+\node[below] at (30,-1){$30$}; \node[below] at (40,-1){$40$}; \node[below] at (80,-1){$80$};
+\end{tikzpicture}
+\end{document}

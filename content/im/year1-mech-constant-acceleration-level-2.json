@@ -1,0 +1,111 @@
+[
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q1",
+    "question": "<p>A cyclist travels 1.3 km as he accelerates at a rate of <span data-math=\"k\\ \\mathrm{m\\,s^{-2}}\"></span> from <span data-math=\"15\\ \\mathrm{km\\,h^{-1}}\"></span> to <span data-math=\"30\\ \\mathrm{km\\,h^{-1}}\"></span>. Find a value for <span data-math=\"k\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"15\\ \\mathrm{km\\,h^{-1}}=\\dfrac{15000}{3600}\\ \\mathrm{m\\,s^{-1}}=\\dfrac{25}{6}\\ \\mathrm{m\\,s^{-1}}\"></span><br><span data-math=\"30\\ \\mathrm{km\\,h^{-1}}=\\dfrac{30000}{3600}\\ \\mathrm{m\\,s^{-1}}=\\dfrac{25}{3}\\ \\mathrm{m\\,s^{-1}}\"></span></p><p><span data-math=\"s=1300\"></span><br><span data-math=\"u=\\dfrac{25}{6}\"></span><br><span data-math=\"v=\\dfrac{25}{3}\"></span><br><span data-math=\"a=k\"></span></p><p><span data-math=\"v^2=u^2+2as\"></span><br><span data-math=\"\\left(\\dfrac{25}{3}\\right)^2=\\left(\\dfrac{25}{6}\\right)^2+2k\\times1300\"></span><br><span data-math=\"\\dfrac{625}{9}=\\dfrac{625}{36}+2600k\"></span><br><span data-math=\"\\dfrac{1875}{36}=2600k\"></span><br><span data-math=\"k=\\dfrac{25}{1248}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q2",
+    "question": "<p>A cheetah has the ability to accelerate from rest to <span data-math=\"108\\ \\mathrm{km\\,h^{-1}}\"></span> in 25 metres. Find the acceleration. What assumption have you made?</p>",
+    "steps": [
+      "<p><span data-math=\"108\\ \\mathrm{km\\,h^{-1}}=\\dfrac{108000}{3600}\\ \\mathrm{m\\,s^{-1}}=30\\ \\mathrm{m\\,s^{-1}}\"></span></p><p><span data-math=\"u=0\"></span><br><span data-math=\"v=30\"></span><br><span data-math=\"s=25\"></span><br><span data-math=\"a=\\,?\"></span></p><p><span data-math=\"v^2=u^2+2as\"></span><br><span data-math=\"30^2=0^2+2a\\times25\"></span><br><span data-math=\"900=50a\"></span><br><span data-math=\"a=18\"></span></p><p>The acceleration is <span data-math=\"18\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p>Assumption: that the acceleration is constant.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q3",
+    "question": "<p>A train starts from rest and after 20 seconds is travelling at <span data-math=\"30\\ \\mathrm{m\\,s^{-1}}\"></span>. It travels at this speed for 1 minute. Find the acceleration in the first 20 s and the total distance travelled. What assumptions are inherent in the question?</p>",
+    "steps": [
+      "<p>While accelerating:<br><span data-math=\"u=0\"></span><br><span data-math=\"t=20\"></span><br><span data-math=\"v=30\"></span><br><span data-math=\"a=\\,?\"></span></p><p><span data-math=\"v=u+at\"></span><br><span data-math=\"30=0+20a\"></span><br><span data-math=\"a=1.5\"></span></p><p>The acceleration in the first 20 seconds is <span data-math=\"1.5\\ \\mathrm{m\\,s^{-2}}\"></span></p><p>In the first 20 seconds<br><span data-math=\"u=0\"></span><br><span data-math=\"t=20\"></span><br><span data-math=\"v=30\"></span><br><span data-math=\"s=\\,?\"></span></p><p><span data-math=\"s=\\tfrac12(u+v)t\"></span><br><span data-math=\"=\\tfrac12(0+30)\\times20\"></span><br><span data-math=\"=300\"></span></p><p>In the minute at constant speed of <span data-math=\"30\\ \\mathrm{m\\,s^{-1}}\"></span>, distance <span data-math=\"=30\\times60=1800\"></span> m<br>Total distance travelled <span data-math=\"=2100\"></span> m.</p><p>Assumption: that the acceleration is constant during the first 20 seconds.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q4",
+    "question": "<p>A driver is keeping to a steady <span data-math=\"70\\ \\mathrm{km\\,h^{-1}}\"></span> when she sees that 60 m ahead the road is blocked because of an accident. She immediately applies her brakes to produce a deceleration of <span data-math=\"5\\ \\mathrm{m\\,s^{-2}}\"></span>. Does she come to rest before the accident and if so by how much?</p>",
+    "steps": [
+      "<p><span data-math=\"70\\ \\mathrm{km\\,h^{-1}}=\\dfrac{70000}{3600}\\ \\mathrm{m\\,s^{-1}}=\\dfrac{175}{9}\\ \\mathrm{m\\,s^{-1}}\"></span></p><p><span data-math=\"u=\\dfrac{175}{9}\"></span><br><span data-math=\"v=0\"></span><br><span data-math=\"a=-5\"></span><br><span data-math=\"s=\\,?\"></span></p><p><span data-math=\"v^2=u^2+2as\"></span><br><span data-math=\"0=\\left(\\dfrac{175}{9}\\right)^2+2\\times(-5)s\"></span><br><span data-math=\"s=37.8\"></span> (3 s.f.)</p><p>Yes, she comes to a stop 22.2 m before the accident.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q5",
+    "question": "<p>The Highway Code states that a car travelling at <span data-math=\"20\\ \\mathrm{m\\,s^{-1}}\"></span> requires a minimum braking distance of 30 m. What deceleration is this and how long will it take for the car to come to rest?</p>",
+    "steps": [
+      "<p><span data-math=\"u=20\"></span><br><span data-math=\"v=0\"></span><br><span data-math=\"s=30\"></span><br><span data-math=\"a=\\,?\"></span></p><p><span data-math=\"v^2=u^2+2as\"></span><br><span data-math=\"0=20^2+2a\\times30\"></span><br><span data-math=\"60a=-400\"></span><br><span data-math=\"a=-6.67\"></span></p><p>This is a deceleration of <span data-math=\"6.67\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p><span data-math=\"u=20\"></span><br><span data-math=\"v=0\"></span><br><span data-math=\"s=30\"></span><br><span data-math=\"t=\\,?\"></span></p><p><span data-math=\"s=\\tfrac12(u+v)t\"></span><br><span data-math=\"30=\\tfrac12(0+20)t\"></span><br><span data-math=\"30=10t\"></span><br><span data-math=\"t=3\"></span></p><p>It takes 3 seconds to come to rest.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q6",
+    "question": "<p>A particle moves in a straight line increasing its velocity from <span data-math=\"2\\ \\mathrm{m\\,s^{-1}}\"></span> to <span data-math=\"16\\ \\mathrm{m\\,s^{-1}}\"></span> in 10 seconds. Find the acceleration of the particle in this time and the distance that it travels.</p>",
+    "steps": [
+      "<p><span data-math=\"u=2\"></span><br><span data-math=\"v=16\"></span><br><span data-math=\"t=10\"></span><br><span data-math=\"a=\\,?\"></span></p><p><span data-math=\"v=u+at\"></span><br><span data-math=\"16=2+10a\"></span><br><span data-math=\"14=10a\"></span><br><span data-math=\"a=1.4\"></span></p><p>The acceleration is <span data-math=\"1.4\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p><span data-math=\"u=2\"></span><br><span data-math=\"v=16\"></span><br><span data-math=\"t=10\"></span><br><span data-math=\"s=\\,?\"></span></p><p><span data-math=\"s=\\tfrac12(u+v)t\"></span><br><span data-math=\"=\\tfrac12(2+16)\\times10\"></span><br><span data-math=\"=90\"></span></p><p>It travels 90 m.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q7",
+    "question": "<p>A girl standing on a bridge throws a stone vertically upwards at <span data-math=\"6\\ \\mathrm{m\\,s^{-1}}\"></span>. It hits the water below the bridge after 2 seconds. Find the speed at which the stone hits the water and the initial height of the stone.</p>",
+    "steps": [
+      "<p>Taking positive to be upwards:<br><span data-math=\"u=6\"></span><br><span data-math=\"a=-9.8\"></span><br><span data-math=\"t=2\"></span><br><span data-math=\"v=\\,?\"></span></p><p><span data-math=\"v=u+at\"></span><br><span data-math=\"=6-9.8\\times2\"></span><br><span data-math=\"=-13.6\"></span></p><p>The stone hits the water at a speed of <span data-math=\"13.6\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p><span data-math=\"u=6\"></span><br><span data-math=\"a=-9.8\"></span><br><span data-math=\"t=2\"></span><br><span data-math=\"s=\\,?\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"=6\\times2+\\tfrac12\\times(-9.8)\\times2^2\"></span><br><span data-math=\"=-7.6\"></span></p><p>The initial height of the stone is 7.6 m.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q8",
+    "question": "<p>A ball is thrown vertically upwards at <span data-math=\"25\\ \\mathrm{m\\,s^{-1}}\"></span>. Find the length of time for which the ball is above 3 m from the point of projection.</p>",
+    "steps": [
+      "<p>Taking upwards to be positive:<br><span data-math=\"u=25\"></span><br><span data-math=\"s=3\"></span><br><span data-math=\"a=-9.8\"></span><br><span data-math=\"t=\\,?\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"3=25t+\\tfrac12\\times(-9.8)t^2\"></span><br><span data-math=\"4.9t^2-25t+3=0\"></span></p><p>Using the quadratic formula:<br><span data-math=\"t=\\dfrac{25\\pm\\sqrt{25^2-4\\times4.9\\times3}}{2\\times4.9}\"></span><br><span data-math=\"t=0.123\"></span> or <span data-math=\"4.979\"></span></p><p>The ball is above 3 metres between these two times, so the length of time for which the ball is above 3 m is <span data-math=\"4.979-0.123=4.856\"></span> seconds.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q9",
+    "question": "<p>A train stops at two stations A and B. It accelerates from rest from station A to a speed of <span data-math=\"144\\ \\mathrm{km\\,h^{-1}}\"></span> in 3 minutes and maintains this speed for 10 minutes. It then decelerates for 2 minutes and comes to rest at station B. Find the total distance between A and B.</p>",
+    "steps": [
+      "<p><span data-math=\"144\\ \\mathrm{km\\,h^{-1}}=\\dfrac{144000}{60\\times60}=40\\ \\mathrm{m\\,s^{-1}}\"></span></p><img src=\"resources/im/y1mech-constant-acceleration-l2-q9s.svg\" alt=\"Velocity-time graph for the train: rises linearly to 40 m/s over 180 s, constant for 600 s, then falls linearly to zero over 120 s\"><p>Total distance = area under graph<br><span data-math=\"=\\left(\\tfrac12\\times180\\times40\\right)+(600\\times40)+\\left(\\tfrac12\\times120\\times40\\right)\"></span><br><span data-math=\"=30000\"></span> m</p><p>Distance between A and B = 30 km.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q10",
+    "question": "<p>A particle moving in a straight line with a constant acceleration covers 10 m in 2 seconds and 22 m in a further 2 seconds. How much further does it travel in the next two seconds?</p>",
+    "steps": [
+      "<p>In the first two seconds:<br><span data-math=\"t=2\"></span><br><span data-math=\"s=10\"></span><br><span data-math=\"u=\\,?\"></span><br><span data-math=\"a=\\,?\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"10=2u+\\tfrac12a\\times2^2\"></span><br><span data-math=\"5=u+a\"></span> (1)</p><p>In the first four seconds:<br><span data-math=\"t=4\"></span><br><span data-math=\"s=32\"></span><br><span data-math=\"u=\\,?\"></span><br><span data-math=\"a=\\,?\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"32=4u+\\tfrac12a\\times4^2\"></span><br><span data-math=\"32=4u+8a\"></span><br><span data-math=\"8=u+2a\"></span> (2)</p><p>(2) <span data-math=\"-\"></span> (1): <span data-math=\"3=a\"></span><br><span data-math=\"u=2\"></span></p><p>In the first six seconds:<br><span data-math=\"t=6\"></span><br><span data-math=\"u=2\"></span><br><span data-math=\"a=3\"></span><br><span data-math=\"s=\\,?\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"=2\\times6+\\tfrac12\\times3\\times6^2\"></span><br><span data-math=\"=66\"></span></p><p>The distance moved in the last 2 seconds is <span data-math=\"66-32=34\"></span> metres.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q11",
+    "question": "<p>A train is brought to rest with uniform deceleration. It travels 30 m in the first 2 seconds, and a further 30 m in the next 4 seconds. Find</p><ol type=\"i\"><li>the initial velocity,</li><li>the deceleration,</li><li>total time to come to rest.</li></ol>",
+    "steps": [
+      "<p>(i) For first 2 seconds:<br><span data-math=\"t=2\"></span><br><span data-math=\"s=30\"></span><br><span data-math=\"u=\\,?\"></span><br><span data-math=\"a=\\,?\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"30=2u+\\tfrac12a\\times2^2\"></span><br><span data-math=\"30=2u+2a\"></span><br><span data-math=\"15=u+a\"></span> (1)</p><p>For first 6 seconds:<br><span data-math=\"t=6\"></span><br><span data-math=\"s=60\"></span><br><span data-math=\"u=\\,?\"></span><br><span data-math=\"a=\\,?\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"60=6u+\\tfrac12a\\times6^2\"></span><br><span data-math=\"60=6u+18a\"></span><br><span data-math=\"10=u+3a\"></span> (2)</p><p>Substituting (1) into (2):<br><span data-math=\"10=u+3(15-u)\"></span><br><span data-math=\"10=u+45-3u\"></span><br><span data-math=\"2u=35\"></span><br><span data-math=\"u=17.5\"></span></p><p>The initial velocity is <span data-math=\"17.5\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p>(ii) From (1), <span data-math=\"a=15-u=15-17.5=-2.5\"></span></p><p>Deceleration <span data-math=\"=2.5\\ \\mathrm{m\\,s^{-2}}\"></span>.</p>",
+      "<p>(iii) For the complete time to come to rest:<br><span data-math=\"u=17.5\"></span><br><span data-math=\"a=-2.5\"></span><br><span data-math=\"v=0\"></span><br><span data-math=\"t=\\,?\"></span></p><p><span data-math=\"v=u+at\"></span><br><span data-math=\"0=17.5-2.5t\"></span><br><span data-math=\"t=7\"></span></p><p>The total time is 7 seconds.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q12",
+    "question": "<p>A particle accelerates from rest with an acceleration of <span data-math=\"3\\ \\mathrm{m\\,s^{-2}}\"></span> to a speed <span data-math=\"V\"></span>. It continues at this speed for time <span data-math=\"T\"></span> and then decelerates to rest at <span data-math=\"1.5\\ \\mathrm{m\\,s^{-2}}\"></span>. The total time for the motion is 1 minute, and the total distance travelled is 1 km. Find a value for <span data-math=\"V\"></span>.</p>",
+    "steps": [
+      "<img src=\"resources/im/y1mech-constant-acceleration-l2-q12s.svg\" alt=\"Velocity-time graph: rises to V over time t1, constant speed V for time T, then falls to zero over time t2\"><p>During the acceleration: <span data-math=\"3=\\dfrac{V}{t_1}\\ \\Rightarrow t_1=\\dfrac{V}{3}\"></span></p><p>During the deceleration: <span data-math=\"1.5=\\dfrac{V}{t_2}\\ \\Rightarrow t_2=\\dfrac{2V}{3}\"></span></p><p>Total time <span data-math=\"=60\"></span> seconds: <span data-math=\"\\dfrac{V}{3}+\\dfrac{2V}{3}+T=60\"></span><br><span data-math=\"V+T=60\"></span></p><p>Distance travelled during acceleration <span data-math=\"=\\tfrac12Vt_1=\\tfrac12V\\times\\tfrac13V=\\tfrac16V^2\"></span><br>Distance travelled during constant speed <span data-math=\"=VT\"></span><br>Distance travelled during deceleration <span data-math=\"=\\tfrac12Vt_2=\\tfrac12V\\times\\tfrac23V=\\tfrac13V^2\"></span></p><p>Total distance <span data-math=\"=1000\"></span> m: <span data-math=\"\\tfrac16V^2+VT+\\tfrac13V^2=1000\"></span><br><span data-math=\"\\tfrac12V^2+V(60-V)=1000\"></span><br><span data-math=\"\\tfrac12V^2+60V-V^2=1000\"></span><br><span data-math=\"\\tfrac12V^2-60V+1000=0\"></span><br><span data-math=\"V^2-120V+2000=0\"></span><br><span data-math=\"(V-100)(V-20)=0\"></span><br><span data-math=\"V=100\"></span> or <span data-math=\"V=20\"></span></p><p>Since <span data-math=\"V+T=60\"></span>, <span data-math=\"V\"></span> must be less than 60, so <span data-math=\"V=20\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q13",
+    "question": "<p>A ball is thrown vertically upwards at <span data-math=\"25\\ \\mathrm{m\\,s^{-1}}\"></span> at the same time as another is thrown vertically downwards, from the same point, at <span data-math=\"25\\ \\mathrm{m\\,s^{-1}}\"></span>. How far apart are the balls after 2 seconds?</p>",
+    "steps": [
+      "<p>Taking upwards as positive:<br>For first ball:<br><span data-math=\"u=25\"></span><br><span data-math=\"a=-9.8\"></span><br><span data-math=\"t=2\"></span><br><span data-math=\"s=\\,?\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"=25\\times2+\\tfrac12\\times(-9.8)\\times2^2\"></span><br><span data-math=\"=30.4\"></span></p><p>For second ball:<br><span data-math=\"u=-25\"></span><br><span data-math=\"a=-9.8\"></span><br><span data-math=\"t=2\"></span><br><span data-math=\"s=\\,?\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"=-25\\times2+\\tfrac12\\times(-9.8)\\times2^2\"></span><br><span data-math=\"=-69.6\"></span></p><p>Distance between balls <span data-math=\"=30.4+69.6=100\"></span> m.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q14",
+    "question": "<p>A bus sets off from stop A and accelerates uniformly for <span data-math=\"t_1\"></span> seconds covering 300 m. It then travels at a constant speed <span data-math=\"v\"></span> for <span data-math=\"t_2\"></span> seconds covering another 1250 m. It decelerates for <span data-math=\"t_3\"></span> seconds to come to rest at stop B. Given that the total time for the journey is 3 minutes and that <span data-math=\"2t_1=3t_3\"></span>, find <span data-math=\"t_1\"></span>, <span data-math=\"t_2\"></span>, <span data-math=\"t_3\"></span>, <span data-math=\"v\"></span>, and the distance AB.</p>",
+    "steps": [
+      "<img src=\"resources/im/y1mech-constant-acceleration-l2-q14s.svg\" alt=\"Velocity-time graph of the bus: rises to v over time t1 (area 300), constant speed v for time t2 (area 1250), then falls to zero over time t3\"><p>For acceleration: <span data-math=\"\\tfrac12vt_1=300\\ \\Rightarrow t_1=\\dfrac{600}{v}\"></span></p><p>For constant speed: <span data-math=\"vt_2=1250\\ \\Rightarrow t_2=\\dfrac{1250}{v}\"></span></p><p><span data-math=\"t_3=\\tfrac23t_1=\\dfrac{400}{v}\"></span></p><p>Total time <span data-math=\"=3\"></span> minutes <span data-math=\"=180\"></span> seconds<br><span data-math=\"\\dfrac{600}{v}+\\dfrac{1250}{v}+\\dfrac{400}{v}=180\"></span><br><span data-math=\"\\dfrac{2250}{v}=180\"></span><br><span data-math=\"v=12.5\"></span></p><p><span data-math=\"t_1=\\dfrac{600}{12.5}=48\"></span><br><span data-math=\"t_2=\\dfrac{1250}{12.5}=100\"></span><br><span data-math=\"t_3=\\dfrac{400}{12.5}=32\"></span></p><p>Distance during deceleration <span data-math=\"=\\tfrac12vt_3=\\tfrac12\\times12.5\\times32=200\"></span></p><p>Total distance AB <span data-math=\"=300+1250+200=1750\"></span> m.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-2/q15",
+    "question": "<p>A particle <span data-math=\"P_1\"></span> is projected vertically upwards, from horizontal ground, with a speed of <span data-math=\"30\\ \\mathrm{m\\,s^{-1}}\"></span>. At the same instant another particle <span data-math=\"P_2\"></span> is projected vertically upwards from the top of a tower of height 25 m, with a speed of <span data-math=\"10\\ \\mathrm{m\\,s^{-1}}\"></span>. Find</p><ol type=\"i\"><li>The time for which <span data-math=\"P_1\"></span> is higher than the top of the tower,</li><li>The velocities of the particles at the instant when the particles are at the same height,</li><li>The time for which <span data-math=\"P_1\"></span> is higher than <span data-math=\"P_2\"></span> and is moving upwards.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"u=30\"></span><br><span data-math=\"a=-9.8\"></span><br><span data-math=\"s=25\"></span><br><span data-math=\"t=\\,?\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"25=30t-4.9t^2\"></span><br><span data-math=\"4.9t^2-30t+25=0\"></span><br><span data-math=\"t=\\dfrac{30\\pm\\sqrt{30^2-4\\times4.9\\times25}}{2\\times4.9}\"></span><br><span data-math=\"t=0.9950\"></span> or <span data-math=\"5.1274\"></span></p><p>Time it is above tower is <span data-math=\"5.1274-0.9950=4.132\"></span> s</p>",
+      "<p>(ii) Let <span data-math=\"h\"></span> be the height above the top of the tower when they are at the same height:</p><p>For <span data-math=\"P_1\"></span>: <span data-math=\"u=30\"></span>, <span data-math=\"a=-9.8\"></span>, <span data-math=\"s=25+h\"></span>, <span data-math=\"t=\\,?\"></span><br><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"25+h=30t-4.9t^2\"></span><br><span data-math=\"h=30t-4.9t^2-25\"></span></p><p>For <span data-math=\"P_2\"></span>: <span data-math=\"u=10\"></span>, <span data-math=\"a=-9.8\"></span>, <span data-math=\"s=h\"></span>, <span data-math=\"t=\\,?\"></span><br><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"h=10t-4.9t^2\"></span></p><p>So <span data-math=\"30t-4.9t^2-25=10t-4.9t^2\"></span><br><span data-math=\"20t=25\"></span><br><span data-math=\"t=1.25\"></span></p><p>For <span data-math=\"P_1\"></span>: <span data-math=\"v=u+at\"></span><br><span data-math=\"=30-9.8\\times1.25\"></span><br><span data-math=\"=17.75\"></span></p><p>For <span data-math=\"P_2\"></span>: <span data-math=\"v=u+at\"></span><br><span data-math=\"=10-9.8\\times1.25\"></span><br><span data-math=\"=-2.25\"></span></p><p>So the velocity of <span data-math=\"P_1\"></span> is <span data-math=\"17.75\\ \\mathrm{m\\,s^{-1}}\"></span> and the velocity of <span data-math=\"P_2\"></span> is <span data-math=\"-2.25\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p>(iii) When <span data-math=\"P_1\"></span> is level with <span data-math=\"P_2\"></span>, <span data-math=\"t=1.25\"></span>, and <span data-math=\"P_1\"></span> is moving upwards with speed <span data-math=\"17.75\\ \\mathrm{m\\,s^{-1}}\"></span>, and <span data-math=\"P_2\"></span> is moving downwards.</p><p>At the point where <span data-math=\"P_1\"></span> stops moving upwards, measuring from the time when they are level:<br><span data-math=\"u=17.75\"></span><br><span data-math=\"a=-9.8\"></span><br><span data-math=\"v=0\"></span><br><span data-math=\"t=\\,?\"></span></p><p><span data-math=\"v=u+at\"></span><br><span data-math=\"0=17.75-9.8t\"></span><br><span data-math=\"t=1.81\"></span></p><p>So the time for which <span data-math=\"P_1\"></span> is higher than <span data-math=\"P_2\"></span> and is moving upwards is 1.81 s.</p>"
+    ]
+  }
+]

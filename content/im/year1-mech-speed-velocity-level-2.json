@@ -1,0 +1,50 @@
+[
+  {
+    "id": "im/year1-mech-speed-velocity/level-2/q1",
+    "question": "<p>A and B are two stations on a line. An express train passes through A at <span data-math=\"t=0\"></span> and, maintains a constant speed of 120 <span data-math=\"\\mathrm{km\\,h^{-1}}\"></span> for 45 minutes. In this time it covers <span data-math=\"\\frac{6}{7}\"></span> of the distance from A to B. The train then decelerates uniformly to rest at B.</p><ol type=\"i\"><li>Draw a velocity–time graph for the motion from A to B.</li><li>Find the distance from A to B.</li><li>Find the final deceleration in <span data-math=\"\\mathrm{m\\,s^{-2}}\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/y1mech-speed-velocity-l2-q1s.svg\" alt=\"Velocity-time graph: constant 120 km/h until 0.75 hours, then decreasing linearly to zero at time T\">",
+      "<p>(ii) Distance = area under graph<br>Distance covered at constant speed <span data-math=\"=120\\times0.75=90\"></span><br>This is <span data-math=\"\\frac67\"></span> of the distance from A to B<br>so the distance from A to B <span data-math=\"=\\tfrac76\\times90=105\"></span> km.</p>",
+      "<p>(iii) Distance travelled during deceleration <span data-math=\"=15\"></span> km<br><span data-math=\"15=\\tfrac12(T-0.75)\\times120\"></span><br><span data-math=\"0.25=T-0.75\"></span><br><span data-math=\"T=1\"></span><br>Final deceleration <span data-math=\"=\\dfrac{120}{0.25}=480\\ \\mathrm{km\\,h^{-2}}\"></span><br><span data-math=\"=\\dfrac{480000}{3600^2}=\\dfrac{1}{27}\\ \\mathrm{m\\,s^{-2}}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-speed-velocity/level-2/q2",
+    "question": "<p>From the graph below find</p><ol type=\"i\"><li>the distance travelled in the first 10 seconds,</li><li>the acceleration when <span data-math=\"t=20\"></span>,</li><li>the total distance travelled.</li></ol><img src=\"resources/im/y1mech-speed-velocity-l2-q2.svg\" alt=\"Velocity-time graph: 0 to 30 m/s at 5 s, constant until 15 s, then decreasing linearly to 0 at 30 s\">",
+    "steps": [
+      "<p>(i) Distance travelled in first 5 seconds <span data-math=\"=\\tfrac12\\times5\\times30=75\"></span> m.<br>Distance travelled in next 5 seconds <span data-math=\"=5\\times30=150\"></span> m<br>Distance travelled in first 10 seconds <span data-math=\"=225\"></span> m.</p>",
+      "<p>(ii) Acceleration during last part of journey <span data-math=\"=\\dfrac{-30}{15}=-2\\ \\mathrm{m\\,s^{-2}}\"></span>.</p>",
+      "<p>(iii) Distance travelled in first 5 seconds <span data-math=\"=75\"></span> m (from (a))<br>Distance travelled in next 10 seconds <span data-math=\"=10\\times30=300\"></span> m<br>Distance travelled in final 15 seconds <span data-math=\"=\\tfrac12\\times15\\times30=225\"></span> m<br>Total distance travelled <span data-math=\"=600\"></span> m.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-speed-velocity/level-2/q3",
+    "question": "<p>The total distance travelled during the motion modelled by the velocity-time graph below is 900 m. Use this information and the graph to find <span data-math=\"V\"></span>.</p><img src=\"resources/im/y1mech-speed-velocity-l2-q3.svg\" alt=\"Velocity-time graph: rises linearly from 0 to V at 30 s then falls linearly to 0 at 90 s\">",
+    "steps": [
+      "<p>Area under graph <span data-math=\"=\\tfrac12\\times90\\times V\"></span><br><span data-math=\"45V=900\"></span><br><span data-math=\"V=20\\ \\mathrm{m\\,s^{-1}}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-speed-velocity/level-2/q4",
+    "question": "<p>In the motion modelled by in the graph below, the initial acceleration is 2 <span data-math=\"\\mathrm{m\\,s^{-2}}\"></span>.</p><img src=\"resources/im/y1mech-speed-velocity-l2-q4.svg\" alt=\"Velocity-time graph: rises from 0 to 16 m/s at time T, constant until 30 s, then decreases linearly to 0 at 40 s\"><ol type=\"i\"><li>Find <span data-math=\"T\"></span>.</li><li>Find the total distance travelled.</li><li>Find the average speed for the whole journey.</li></ol>",
+    "steps": [
+      "<p>(i) Initial acceleration <span data-math=\"=2\\ \\Rightarrow\\dfrac{16}{T}=2\\ \\Rightarrow T=8\"></span></p>",
+      "<p>(ii) [Using area of a trapezium]<br>Area under graph <span data-math=\"=\\tfrac12(40+22)\\times16\"></span><br><span data-math=\"=496\"></span><br>Distance travelled <span data-math=\"=496\"></span> m.</p>",
+      "<p>(iii) Average speed <span data-math=\"=\\dfrac{\\text{distance travelled}}{\\text{time}}\"></span><br><span data-math=\"=\\dfrac{496}{40}\"></span><br><span data-math=\"=12.4\\ \\mathrm{m\\,s^{-1}}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-speed-velocity/level-2/q5",
+    "question": "<p>A train takes 12 minutes to travel the 12 km between Parkway and Haymarket. It starts from rest at Parkway and accelerates uniformly to a speed of <span data-math=\"V\"></span> <span data-math=\"\\mathrm{km\\,h^{-1}}\"></span> in 5 minutes. It then decelerates uniformly to come to rest at Haymarket. Draw a velocity–time graph to represent this motion and use this to find a value for <span data-math=\"V\"></span>. Are the assumptions made in this question realistic?</p>",
+    "steps": [
+      "<img src=\"resources/im/y1mech-speed-velocity-l2-q5s.svg\" alt=\"Velocity-time graph: rises linearly from 0 to V km per minute, then falls linearly to zero at 12 minutes\"><p>Area under graph <span data-math=\"=\\tfrac12\\times12V=6V\"></span><br>Distance travelled <span data-math=\"=12\"></span> km <span data-math=\"\\Rightarrow6V=12\"></span><br><span data-math=\"\\Rightarrow V=2\"></span> km/min <span data-math=\"=120\\ \\mathrm{km\\,h^{-1}}\"></span></p><p>The assumptions that the acceleration and deceleration are uniform are probably not realistic.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-speed-velocity/level-2/q6",
+    "question": "<p>A train stops at both Newcastle and Durham, 30 km apart. Starting from Newcastle it takes 4 minutes to accelerate uniformly to 40 <span data-math=\"\\mathrm{m\\,s^{-1}}\"></span>, maintaining this speed until, with uniform deceleration over 1500 m, it comes to rest in Durham. Find the total time for the journey.</p>",
+    "steps": [
+      "<img src=\"resources/im/y1mech-speed-velocity-l2-q6s.svg\" alt=\"Velocity-time graph of a train: rises linearly to 40 m/s at 240 s, constant, then falls linearly to rest\"><p>Area under graph during acceleration <span data-math=\"=\\tfrac12\\times240\\times40=4800\"></span></p><p>Area under graph during deceleration <span data-math=\"=1500\"></span><br><span data-math=\"1500=\\tfrac12\\times t\\times40\"></span><br><span data-math=\"t=75\"></span><br>Time spent decelerating <span data-math=\"=75\"></span> s</p><p>Total area under graph <span data-math=\"=30000\"></span>, so area under graph at constant speed <span data-math=\"=30000-4800-1500=23700\"></span>.<br>Time spent at constant speed <span data-math=\"=\\dfrac{23700}{40}=592.5\"></span> s</p><p>Total time for journey <span data-math=\"=240+75+592.5=907.5\"></span> s<br><span data-math=\"=15.125\"></span> minutes.</p>"
+    ]
+  }
+]

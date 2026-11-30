@@ -1,0 +1,11 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.5cm,y=0.28cm,font=\small]
+\draw[gray!45,dashed,very thin] (0,0) grid[xstep=1,ystep=1] (16.5,20.8);
+\draw[-{Stealth[length=2mm]}] (-0.3,0)--(17.5,0) node[right,align=center]{time (s)};
+\draw[-{Stealth[length=2mm]}] (0,-0.6)--(0,22) node[above,align=center]{speed ($\mathrm{m\,s^{-1}}$)};
+\foreach \zz in {0,5,10,15,20}{\node[left,font=\scriptsize] at (0,\zz){$\zz$};}
+\foreach \zz in {0,5,10,15}{\node[below,font=\scriptsize,inner sep=1.5pt] at (\zz,0){$\zz$};}
+\draw[thick] (0,20)--(5,14)--(9,13)--(12,1)--(16,0);
+\end{tikzpicture}
+\end{document}

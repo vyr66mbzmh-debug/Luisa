@@ -1,0 +1,56 @@
+[
+  {
+    "id": "im/year1-mech-speed-velocity/level-1/q1",
+    "question": "<p>From the velocity-time graph shown find</p><img src=\"resources/im/y1mech-speed-velocity-l1-q1.svg\" alt=\"Velocity-time graph: rises linearly from 0 to 30 m/s at 10 s, constant until 15 s, then falls linearly to 0 at 20 s\"><ol type=\"i\"><li>The acceleration in the first 10 seconds,</li><li>The deceleration in the last 5 seconds,</li><li>The total distance travelled.</li></ol>",
+    "steps": [
+      "<p>(i) Acceleration is the gradient of the graph in the first 10 seconds.<br>Gradient <span data-math=\"=\\dfrac{30}{10}=3\"></span><br>Acceleration <span data-math=\"=3\\ \\mathrm{m\\,s^{-2}}\"></span>.</p>",
+      "<p>(ii) Gradient of graph in last 5 seconds <span data-math=\"=-\\dfrac{30}{5}=-6\"></span><br>Deceleration <span data-math=\"=6\\ \\mathrm{m\\,s^{-2}}\"></span>.</p>",
+      "<p>(iii) Total distance travelled = area under graph<br>Area A <span data-math=\"=\\tfrac12\\times10\\times30=150\"></span><br>Area B <span data-math=\"=5\\times30=150\"></span><br>Area C <span data-math=\"=\\tfrac12\\times5\\times30=75\"></span><br>Total distance travelled <span data-math=\"=375\"></span> m.</p><img src=\"resources/im/y1mech-speed-velocity-l1-q1s.svg\" alt=\"The same velocity-time graph with the triangle under the rising section labelled A, the rectangle B and the triangle under the falling section C\">"
+    ]
+  },
+  {
+    "id": "im/year1-mech-speed-velocity/level-1/q2",
+    "question": "<p>(i) Calculate the acceleration for each part of the journey shown by this graph:</p><img src=\"resources/im/y1mech-speed-velocity-l1-q2.svg\" alt=\"Velocity-time graph: 0 to 2 m/s at 5 s, down to -4 m/s at 7 s, up to -1 m/s at 10 s, constant until 16 s, then up to 0 at 20 s\"><p>(ii) Sketch an acceleration-time graph for the journey.</p>",
+    "steps": [
+      "<p>[Added note: O, A, B, C, D, E denote the points of the graph at <span data-math=\"t=0, 5, 7, 10, 16, 20\"></span> respectively; the source does not label them.]</p><p>(i) OA <span data-math=\"=\\dfrac{2}{5}=0.4\\ \\mathrm{m\\,s^{-2}}\"></span><br>AB <span data-math=\"=\\dfrac{-6}{2}=-3\\ \\mathrm{m\\,s^{-2}}\"></span><br>BC <span data-math=\"=\\dfrac{3}{3}=1\\ \\mathrm{m\\,s^{-2}}\"></span><br>CD <span data-math=\"=0\\ \\mathrm{m\\,s^{-2}}\"></span><br>DE <span data-math=\"=\\dfrac{1}{4}=0.25\\ \\mathrm{m\\,s^{-2}}\"></span></p>",
+      "<p>(ii)</p><img src=\"resources/im/y1mech-speed-velocity-l1-q2s.svg\" alt=\"Acceleration-time graph: 0.4 for 0 to 5 s, -3 from 5 to 7 s, 1 from 7 to 10 s, 0 from 10 to 16 s, 0.25 from 16 to 20 s\">"
+    ]
+  },
+  {
+    "id": "im/year1-mech-speed-velocity/level-1/q3",
+    "question": "<img src=\"resources/im/y1mech-speed-velocity-l1-q3.svg\" alt=\"Velocity-time graph: constant velocity V from 0 to time T, then falling linearly to zero at time 3T\"><p>For the graph above, the time for the whole journey is 45 seconds. The acceleration between <span data-math=\"T\"></span> and <span data-math=\"3T\"></span> is <span data-math=\"-1.5\\ \\mathrm{m\\,s^{-2}}\"></span>. Find</p><ol type=\"i\"><li>the value of <span data-math=\"T\"></span>,</li><li>the value of <span data-math=\"V\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) The time for the whole journey is <span data-math=\"3T\"></span> seconds, so <span data-math=\"T=15\"></span> seconds.</p>",
+      "<p>(ii) Acceleration <span data-math=\"=\\dfrac{-V}{2T}=-\\dfrac{V}{30}\"></span><br><span data-math=\"-\\dfrac{V}{30}=-1.5\\ \\Rightarrow V=45\\ \\mathrm{m\\,s^{-1}}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-speed-velocity/level-1/q4",
+    "question": "<p>A, B, C, and D lie in a straight line. A particle starts from rest at A and moves from A to B with a uniform acceleration for 2 seconds reaching a speed of 12 <span data-math=\"\\mathrm{m\\,s^{-1}}\"></span>. The acceleration then halves and the particle takes 10 seconds to reach C. The particle then decelerates uniformly for a further 10 seconds before coming to rest at D.</p><ol type=\"i\"><li>Draw a velocity-time graph for the motion.</li><li>Find the acceleration from A to B and from B to C.</li><li>Find the speed of the particle at C.</li><li>Find the deceleration from C to D.</li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/y1mech-speed-velocity-l1-q4s.svg\" alt=\"Velocity-time graph for A to D: A at the origin, B at (2, 12), C at t = 12 with a higher speed, D at t = 22 on the time axis\">",
+      "<p>(ii) Acceleration from A to B <span data-math=\"=\\dfrac{12}{2}=6\\ \\mathrm{m\\,s^{-2}}\"></span>.<br>Acceleration from B to C <span data-math=\"=3\\ \\mathrm{m\\,s^{-2}}\"></span></p>",
+      "<p>(iii) From B to C, <span data-math=\"3=\\dfrac{v-12}{10}\"></span><br><span data-math=\"30=v-12\"></span><br><span data-math=\"v=42\"></span><br>The speed at C is <span data-math=\"42\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p>(iv) Deceleration <span data-math=\"=\\dfrac{42}{10}=4.2\\ \\mathrm{m\\,s^{-2}}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-speed-velocity/level-1/q5",
+    "question": "<p>This graph shows the speed of a car travelling along in a traffic queue.</p><img src=\"resources/im/y1mech-speed-velocity-l1-q5.svg\" alt=\"Speed-time graph of a car: 0 to 7 m/s at 5 s, up to 10 m/s at 15 s, constant until 18 s, then down to 0 at 20 s\"><p>Find:</p><ol type=\"i\"><li>the acceleration for each part of the motion</li><li>the total distance it travels in the 20s shown</li><li>the average speed of the car.</li></ol><p>Is this graph a realistic model for the situation?</p>",
+    "steps": [
+      "<p>(i) 0 s to 5 s: <span data-math=\"a=\\dfrac{7}{5}=1.4\\ \\mathrm{m\\,s^{-2}}\"></span><br>5 s to 15 s: <span data-math=\"a=\\dfrac{3}{10}=0.3\\ \\mathrm{m\\,s^{-2}}\"></span><br>15 s to 18 s: <span data-math=\"a=0\\ \\mathrm{m\\,s^{-2}}\"></span><br>18 s to 20 s: <span data-math=\"a=\\dfrac{-10}{2}=-5\\ \\mathrm{m\\,s^{-2}}\"></span></p>",
+      "<p>(ii) 0 s to 5 s: <span data-math=\"s=\\tfrac12\\times5\\times7=17.5\"></span> m<br>5 s to 15 s: <span data-math=\"s=\\tfrac12\\times10\\times(7+10)=85\"></span> m<br>15 s to 18 s: <span data-math=\"s=10\\times3=30\"></span> m<br>18 s to 20 s: <span data-math=\"s=\\tfrac12\\times2\\times10=10\"></span> m<br>Total dist <span data-math=\"=17.5+85+30+10=142.5\"></span> m</p>",
+      "<p>(iii) Average speed <span data-math=\"=\\dfrac{142.5}{20}=7.125\\ \\mathrm{m\\,s^{-1}}\"></span></p>",
+      "<p>It is not a realistic model, as cars do not usually suddenly change from one constant acceleration to another constant acceleration.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-speed-velocity/level-1/q6",
+    "question": "<p>This graph shows the speed of a car as it gradually slows down.</p><img src=\"resources/im/y1mech-speed-velocity-l1-q6.svg\" alt=\"Speed-time graph of a slowing car: 20 m/s at 0 s, 14 m/s at 5 s, 13 m/s at 9 s, 1 m/s at 12 s and 0 at 16 s\"><p>Find:</p><ol type=\"i\"><li>the acceleration for each part of the motion</li><li>the total distance it travels in the 16s shown</li><li>the average speed of the car</li></ol>",
+    "steps": [
+      "<p>(i) 0 s to 5 s: <span data-math=\"a=\\dfrac{-6}{5}=-1.2\\ \\mathrm{m\\,s^{-2}}\"></span><br>5 s to 9 s: <span data-math=\"a=\\dfrac{-1}{4}=-0.25\\ \\mathrm{m\\,s^{-2}}\"></span><br>9 s to 12 s: <span data-math=\"a=\\dfrac{-12}{3}=-4\\ \\mathrm{m\\,s^{-2}}\"></span><br>12 s to 16 s: <span data-math=\"a=\\dfrac{-1}{4}=-0.25\\ \\mathrm{m\\,s^{-2}}\"></span></p>",
+      "<p>(ii) 0 s to 5 s: <span data-math=\"s=\\tfrac12\\times5\\times(20+14)=85\"></span> m<br>5 s to 9 s: <span data-math=\"s=\\tfrac12\\times4\\times(14+13)=54\"></span> m<br>9 s to 12 s: <span data-math=\"s=\\tfrac12\\times3\\times(13+1)=21\"></span> m<br>12 s to 16 s: <span data-math=\"s=\\tfrac12\\times4\\times1=2\"></span> m<br>Total dist <span data-math=\"=85+54+21+2=162\"></span> m</p>",
+      "<p>(iii) Average speed <span data-math=\"=\\dfrac{162}{16}=10.125\\ \\mathrm{m\\,s^{-1}}\"></span></p>"
+    ]
+  }
+]

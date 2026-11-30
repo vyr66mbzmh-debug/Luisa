@@ -1,0 +1,12 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1.55cm,y=0.38cm,font=\small]
+\draw[gray!45,dashed,very thin] (0,0) grid[xstep=0.2,ystep=0.5] (3.05,11.6);
+\draw[-{Stealth[length=2mm]}] (-0.12,0)--(3.15,0) node[right,align=center]{$t$};
+\draw[-{Stealth[length=2mm]}] (0,-0.5)--(0,12.2) node[above,align=center]{$y$};
+\foreach \zz in {0,1,2,3,4,5,6,7,8,9,10,11}{\node[left,font=\scriptsize] at (0,\zz){$\zz$};}
+\foreach \zz in {0,1,2,3}{\node[below,font=\scriptsize] at (\zz,0){$\zz$};}
+\node[left,align=center] at (-0.22,11.5){position\\(m)}; \node[below] at (2.75,-0.55){time (s)};
+\draw[thick,gray!70!black,domain=0:2.82,samples=60,variable=\u] plot ({\u},{3+12.7*\u-4.9*(\u)*(\u)});
+\end{tikzpicture}
+\end{document}

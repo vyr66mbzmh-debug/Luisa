@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.9cm,y=0.115cm,font=\small]
+\draw[black!80,very thin] (0,-10) grid[xstep=1,ystep=5] (8,20);
+\draw[-{Stealth[length=2mm]}] (0,-13)--(0,25) node[above]{$v$};
+\draw[-{Stealth[length=2mm]}] (-0.1,0)--(8.9,0) node[above right]{$t$};
+\node[left,font=\scriptsize] at (0,0){$0$};
+\foreach \zz in {1,2,3,4,5,6,7,8}{\node[below,font=\scriptsize] at (\zz,0){$\zz$};}
+\foreach \zz in {-10,10,20}{\node[left,font=\scriptsize] at (0,\zz){$\zz$};}
+\node[left,align=left,font=\scriptsize] at (-0.55,21){velocity in\\metres per\\second};
+\node[right,align=left,font=\scriptsize] at (8.1,-3){time in\\seconds};
+\draw[blue,thick] (0,0)--(1,10)--(4,20)--(6,0)--(7,-10);
+\end{tikzpicture}
+\end{document}
