@@ -1,6 +1,29 @@
 {
-  "current": "0.96",
+  "current": "0.97",
   "releases": [
+    {
+      "version": "0.97",
+      "previous": "0.96",
+      "date": "2026-11-30",
+      "issue": 183,
+      "changes": [
+        "The mobile course entrance is compact enough to show its animation without scrolling on typical phones.",
+        "A Level opens the last visited A Level module.",
+        "Paper sources are displayed in pairs, Integral is named in full and all sources are selected by default.",
+        "Teacher Exam mode disables sources without marked questions and restores practice selections when closed.",
+        "Selecting a specific past paper limits the question pool to that paper even when other sources are enabled."
+      ],
+      "reportIntro": [
+        "The mobile course entrance is compact enough to show its animation without scrolling on typical phones.",
+        "A Level opens the last visited A Level module.",
+        "Paper sources are displayed in pairs, Integral is named in full and all sources are selected by default.",
+        "Teacher Exam mode disables sources without marked questions and restores practice selections when closed.",
+        "Selecting a specific past paper limits the question pool to that paper even when other sources are enabled."
+      ],
+      "requirements": [
+        "NAV-097"
+      ]
+    },
     {
       "version": "0.96",
       "previous": "0.95",

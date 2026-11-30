@@ -37,3 +37,7 @@ body[data-view="entrance"]>header{display:none}
 .model-table button{min-width:32px;min-height:32px;padding:1px 8px;font:600 18px/1.1 Lesson,Georgia,serif;background:#e4f0fa;color:#173b58;border:1px solid #a8c6dc;border-radius:4px;box-shadow:0 1px 1px #16364b22}
 .model-table button[aria-current=true]{border-color:#39617b}
 .table-working{min-height:1.55em;margin:.4em 0;font:clamp(20px,1.5vw,28px)/1.4 Lesson,Georgia,serif}
+
+@media(max-width:640px){.entrance{padding-top:0}#course-plane{height:clamp(260px,43dvh,400px)}.tracer-footer{margin-top:12px;padding-bottom:8px}.footer-trace{height:clamp(68px,11dvh,90px)}}
+
+.quadrants a[hidden]{display:none}

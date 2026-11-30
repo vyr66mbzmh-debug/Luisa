@@ -97,7 +97,8 @@ def live_get(p, url, **options):
 def old_spec(p, role, out):
     opt = p.locator('#papers-source-old-spec')
     expect(opt).to_be_enabled()
-    expect(opt).not_to_be_checked()
+    expect(opt).to_be_checked()
+    opt.uncheck()
     expect(p.locator('#papers-past-paper option[value="old-spec-revision"]')).to_have_count(0)
     # Keep the normal sources ticked. Naming this group must isolate its graded exercises.
     opt.check()
@@ -153,17 +154,18 @@ def old_spec(p, role, out):
     p.reload(wait_until='domcontentloaded')
     expect(opt).to_be_checked()
     expect(p.locator('#papers-selected-count')).to_have_text('1')
-    # PAP-092: Reset restores the standard sources, switches Old Spec off and keeps the paper.
+    # Reset selects all sources and keeps the paper.
     expect(p.locator('#papers-reset')).to_be_enabled()
     p.get_by_role('button', name='Reset question filters').click()
     expect(opt).to_be_enabled()
-    expect(opt).not_to_be_checked()
+    expect(opt).to_be_checked()
     expect(p.locator('#papers-selected-count')).to_have_text('1')
     expect(p.locator('#papers-difficulty')).to_have_value('')
     if role != 'student':
         expect(p.locator('#papers-course')).to_have_value('further-maths-a-level')  # teachers and the owner keep their course
     # Return to the unfiltered start for the checks that follow.
     p.locator('#papers-course').select_option('')
+    opt.uncheck()
     p.locator('#papers-clear').click()
     expect(p.locator('#papers-selected-count')).to_have_text('0')
     ok(f'{role} Old Spec chapters, three difficulty bands, distinct worked solution and source mark scheme, selection and restore passed')
@@ -283,11 +285,13 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     p.locator('#papers-source-past-papers').uncheck()
     g = look('#papers-past-paper')
     assert g[:3] == [False, True, 'rgb(236, 238, 239)'] and p.locator('#papers-past-paper').input_value() == '', g
-    expect(p.locator('#filter-title')).to_have_text(no_past_text)
+    without_past = len(p.evaluate('LUISA_PAPERS_BUILDER.pool()'))
+    expect(p.locator('#filter-title')).to_have_text(f'{without_past:,} questions in the selection')
     shot('disabled')
     p.locator('#papers-source-past-papers').check()
     assert look('#papers-past-paper') == white
-    expect(p.locator('#filter-title')).to_have_text(total_text)
+    with_past = len(p.evaluate('LUISA_PAPERS_BUILDER.pool()'))
+    expect(p.locator('#filter-title')).to_have_text(f'{with_past:,} questions in the selection')
     ok(f'{role} PAP-068 dropdown order, Course/Book filtering, active, disabled and reset passed')
     p.locator('#papers-course').select_option('maths-a-level')
     p.locator('#papers-book').select_option('maths-a-level/maths-pure-year-1')
@@ -350,8 +354,8 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
         return exp
 
     p.locator('#papers-course').select_option('')
-    p.locator('#papers-source-practice').uncheck()
-    p.locator('#papers-source-exam-style').uncheck()
+    for source in ('practice', 'exam-style', 'madas', 'im', 'old-spec'):
+        p.locator('#papers-source-' + source).uncheck()
     expect(p.locator('#filter-title')).to_have_text(f'{len(cat):,} questions in the selection')
     options = p.locator('#papers-past-paper option').evaluate_all('ns=>ns.map(n=>[n.value,n.textContent])')
     for (value, label), x in zip(options[1:], order):
@@ -626,18 +630,12 @@ def exam_checks(p, role, out, expected24):
     past = p.evaluate("LUISA_PAPERS_BUILDER.pool().filter(r=>r.sourceKind==='past-exam').slice(0,1).map(r=>r.id)")
     assert len(pmt) == 3 and len(past) == 1, (pmt, past)
     p.evaluate("async ids => LUISA_PAPERS_BUILDER.arrange(await LUISA_PAPERS_BUILDER.load(LUISA_PAPERS_BUILDER.pool().filter(r=>ids.includes(r.id))))", past + pmt)
-    p.locator('#papers-source-practice').check()
-    ordinary = p.evaluate("""async () => {
-      const b = LUISA_PAPERS_BUILDER;
-      const [practice] = await b.load(b.pool().filter(r => r.bank === 'practice').slice(0, 1));
-      b.arrange([...b.snapshot(), practice]);
-      return practice.id;
-    }""")
-    expect(p.locator('#papers-exam-summary')).to_contain_text('1 practice-paper question excluded')
+    expect(p.locator('#papers-source-practice')).to_be_disabled()
+    expect(p.locator('#papers-source-practice')).not_to_be_checked()
     ex = popup()
     for section in ('.exam-page .exam-question', '.exam-scheme'):
         ids = ex.locator(section).evaluate_all('ns => [...new Set(ns.map(n => n.dataset.questionId))]')
-        assert set(ids) == set(past + pmt) and ordinary not in ids, ids
+        assert set(ids) == set(past + pmt), ids
     shown = ' '.join(ex.locator('.exam-front-page, .exam-page').all_inner_texts())
     for leak in ('Source', 'PMT', 'Physics', 'Core Pure', 'Edexcel', 'pmt/', 'exam/'):
         assert leak not in shown, leak
@@ -646,11 +644,7 @@ def exam_checks(p, role, out, expected24):
     assert ex.locator('.exam-scheme img').evaluate_all('ns=>ns.length>0&&ns.every(n=>n.complete&&n.naturalWidth>0)')
     ex.pdf(path=str(out / f'live-{role}-pmt.pdf'), prefer_css_page_size=True)
     ex.close()
-    practice_only = p.evaluate('async id => { const b = LUISA_PAPERS_BUILDER; b.arrange(b.snapshot().filter(r => r.id === id)); return b.snapshot().length; }', ordinary)
-    assert practice_only == 1
-    expect(p.locator('#papers-exam-print')).to_be_disabled()
     p.locator('#papers-source-exam-style').uncheck()
-    p.locator('#papers-source-practice').uncheck()
     p.locator('#papers-exam summary').click()
     ok(f'{role} past paper and PMT exam passed, worked-only practice excluded from questions and scheme')
 

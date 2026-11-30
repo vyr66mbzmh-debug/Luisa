@@ -7037,6 +7037,25 @@
         "tests/test_im_catalogue.py",
         "tests/papers_print_browser.py"
       ]
+    },
+    {
+      "id": "NAV-097",
+      "requirement": "Fit the course entrance on phones and reopen the last A Level module; improve source controls and defaults.",
+      "scope": "Course entrance and Papers, owner and ADA editions",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, GitHub issue #183",
+      "acceptance": [
+        "Show the complete entrance animation and course links on a typical phone without scrolling.",
+        "Remember the most recently visited accessible A Level module from the course entrance.",
+        "Show the sources in requested pairs, call Integral by name and default all sources to selected.",
+        "In teacher Exam mode disable and untick sources without eligible schemes; restore practice source choices on return."
+      ],
+      "evidence": [
+        "GitHub issue #183",
+        "tests/test_papers_selection.py"
+      ]
     }
   ]
 }

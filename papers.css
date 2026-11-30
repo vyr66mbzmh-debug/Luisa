@@ -52,3 +52,5 @@
 @media(max-width:700px){.generate-mode{display:flex}.mode-choice{flex:1 1 auto;justify-content:center}.time-fields,.generate-actions{width:100%}.minutes-field{width:100%}.generate-actions>button{flex:1 1 auto}.time-presets button{flex:1 1 64px}}
 
 .generate-panel.exam-disabled{opacity:.48}
+
+.source-grid{clear:both;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px}.source-grid .source-choice{font-size:.84rem;line-height:1.25}.source-grid .source-choice:has(input:disabled){opacity:.48}.source-fieldset>select{width:100%}

@@ -51,6 +51,7 @@
       mode: generateMode, minutes: $('papers-minutes').value, draft: activeDraft
     };
     // The inactive teacher draft is kept beside the active one, never merged into it.
+    if (practiceSources) state.practiceSources = {...practiceSources};
     const other = activeDraft === 'exam' ? 'practice' : 'exam';
     if (drafts[other]) state.drafts = {[other]: drafts[other]};
     return state;
@@ -71,7 +72,7 @@
   function sourceMatches(row, includeMadas) {
     const difficulty = $('papers-difficulty').value;
     const paper = $('papers-past-paper').disabled ? '' : $('papers-past-paper').value;
-    if (paper === 'old-spec-revision' && row.bank !== 'old-spec') return false;
+    if (paper && (!['past-papers', 'old-spec'].includes(row.bank) || row.paperId !== paper)) return false;
     return (row.bank === 'madas' && includeMadas !== undefined ? includeMadas : $('papers-source-' + row.bank).checked) &&
       (row.bank !== 'im' || !$('papers-im-section').value || imSection(row) === $('papers-im-section').value) &&
       (!difficulty || (row.difficulty || 'unclassified') === difficulty) &&
@@ -84,7 +85,7 @@
   function matchingChapters(row) {
     return row.chapterKeys.filter(key => inHierarchy(chapters.get(key)) && (!chosenTopics.size || chosenTopics.has(key)));
   }
-  let examFilter = null, examMadas = false, examRowCheck = null;
+  let examFilter = null, examMadas = false, examRowCheck = null, practiceSources = null;
   function pool(includeMadas, filter = null) {
     const eligible = catalogue.filter(row => (!filter || filter(row)) && sourceMatches(row, includeMadas) && matchingChapters(row).length);
     return preferOldSpec(eligible);
@@ -104,15 +105,15 @@
     const field = $('papers-im-section-field');
     field.hidden = !$('papers-source-im').checked;
     const values = new Map(catalogue.filter(row => row.bank === 'im' && (!examFilter || examFilter(row)) && matchingChapters(row).length).map(row => [imSection(row), `${row.imBook || row.bookTitle} · ${imSectionTitle(row)}`]));
-    options('papers-im-section', 'All IM resources', [...values].sort((a, b) => a[1].localeCompare(b[1])), wanted);
+    options('papers-im-section', 'All Integral resources', [...values].sort((a, b) => a[1].localeCompare(b[1])), wanted);
   }
   function refreshFilters() {
     refreshImSections();
     const imNote = $('papers-im-difficulty-note');
     imNote.hidden = !$('papers-source-im').checked;
     imNote.textContent = examFilter
-      ? 'IM topic assessments: first two questions Easy, last Difficult, others Medium.'
-      : 'IM exercises: Level 1 = Easy, Level 2 = Medium, Level 3 = Difficult.';
+      ? 'Integral topic assessments: first two questions Easy, last Difficult, others Medium.'
+      : 'Integral exercises: Level 1 = Easy, Level 2 = Medium, Level 3 = Difficult.';
     const topics = [...chapters.values()].filter(inHierarchy);
     const idsByChapter = new Map();
     for (const row of catalogue) if ((!examFilter || examFilter(row)) && sourceMatches(row, examFilter ? examMadas : undefined)) for (const key of row.chapterKeys) {
@@ -224,8 +225,19 @@
     // PAP-066: the timed exam generator draws from exactly the generator's pool.
     pool: includeMadas => pool(includeMadas),
     setExamFilter(filter, includeMadas, rowCheck = null) {
+      if (filter && !examFilter && !practiceSources) practiceSources = Object.fromEntries(sources.map(source => [source, $('papers-source-' + source).checked]));
+      if (!filter && examFilter && practiceSources) {
+        for (const source of sources) $('papers-source-' + source).checked = Boolean(practiceSources[source]);
+        practiceSources = null;
+      }
       examFilter = filter; examMadas = includeMadas; examRowCheck = filter ? rowCheck : null;
-      refreshFilters();
+      for (const source of sources) {
+        const input = $('papers-source-' + source);
+        const unavailable = Boolean(filter) && !catalogue.some(row => row.bank === source && filter(row));
+        input.disabled = unavailable;
+        if (unavailable) input.checked = false;
+      }
+      refreshPapers(); refreshFilters();
     },
     // NAV-091: teacher practice and exam drafts are separate. Switching saves the current draft and opens
     // the other one; `validate` keeps only questions that are still usable there, in their order.
@@ -614,7 +626,7 @@
   function resetFilters() {
     // A pupil returns to the course of their current class; teachers and the owner keep their course scope.
     const course = resume?.defaultCourse || $('papers-course').value;
-    for (const source of sources) $('papers-source-' + source).checked = ['practice', 'exam-style', 'past-papers'].includes(source);
+    for (const source of sources) $('papers-source-' + source).checked = !$('papers-source-' + source).disabled;
     $('papers-difficulty').value = '';
     $('papers-im-section').value = '';
     if ([...$('papers-course').options].some(option => option.value === course)) $('papers-course').value = course;
@@ -845,7 +857,7 @@
     // NAV-091: this tab's own state wins; a new sign-in or another device starts from the account's latest Papers state.
     if (![1, 2, 3, 4].includes(saved?.version)) saved = resume?.get('papers') || null;
     if (![1, 2, 3, 4].includes(saved?.version)) saved = null;
-    if (saved?.version === 4 && saved.draft === 'exam' && document.getElementById('papers-exam')) activeDraft = 'exam';
+    if (saved?.version === 4 && saved.draft === 'exam' && document.getElementById('papers-exam')) { activeDraft = 'exam'; if (saved.practiceSources && typeof saved.practiceSources === 'object') practiceSources = saved.practiceSources; }
     if (saved?.version === 4 && saved.drafts && typeof saved.drafts === 'object') for (const name of ['practice', 'exam']) {
       const draft = saved.drafts[name];
       if (name !== activeDraft && draft && Array.isArray(draft.selected)) drafts[name] = draft;
@@ -853,7 +865,7 @@
     for (const source of sources) {
       // A version-2 session had one 'exam' box for exam-style and past papers. A saved 'pmt' box (v0.75-v0.76) is ignored (PAP-077-3).
       const key = saved?.version === 2 && ['exam-style', 'past-papers'].includes(source) ? 'exam' : source;
-      $('papers-source-' + source).checked = saved?.sources?.[key] ?? (!['im', 'madas', 'old-spec'].includes(source));
+      $('papers-source-' + source).checked = saved?.sources?.[key] ?? !saved;
     }
     paperChoices = [...papers].sort(([,a],[,b]) => b.date.localeCompare(a.date) || a.code.localeCompare(b.code))
       .map(([id, paper]) => {

@@ -67,7 +67,7 @@ class TimedPapers(unittest.TestCase):
         self.page.locator('label.mode-choice:has-text("By time")').click()
 
     def only(self, sources, chapter=None, difficulty=''):
-        for source in ('practice', 'exam-style', 'madas', 'past-papers', 'old-spec'):
+        for source in ('practice', 'exam-style', 'madas', 'im', 'past-papers', 'old-spec'):
             self.page.locator('#papers-source-' + source).set_checked(source in sources)
         self.page.locator('#papers-difficulty').select_option(difficulty)
         if chapter:
@@ -221,11 +221,11 @@ class TimedPapers(unittest.TestCase):
         self.page.locator('#papers-topics input').first.check()
         self.page.locator('#papers-source-madas').check(); self.page.locator('#papers-source-old-spec').check()
         self.page.locator('#papers-difficulty').select_option('medium')
-        self.page.locator('#papers-past-paper').select_option(index=1)
         self.time_mode(); self.page.locator('[data-minutes="45"]').click()
         self.page.locator('#papers-answers').uncheck()
         self.generate()
         draft = self.paper()
+        self.page.locator('#papers-past-paper').select_option(index=1)
         reset = self.page.get_by_role('button', name='Reset question filters')
         self.assertEqual((reset.inner_text(), reset.get_attribute('type')), ('Reset', 'button'))
         # Immediately to the right of the Question sources legend.
@@ -239,12 +239,12 @@ class TimedPapers(unittest.TestCase):
           paper: document.querySelector('#papers-past-paper').value, minutes: document.querySelector('#papers-minutes').value,
           mode: document.querySelector('input[name="papers-generate-mode"]:checked').value, answers: document.querySelector('#papers-answers').checked,
           offer: document.querySelector('#papers-time-accept').hidden})""")
-        self.assertEqual(state, {'sources': [True, True, False, True, False], 'course': 'maths-a-level', 'book': '', 'topics': 0,
+        self.assertEqual(state, {'sources': [True, True, True, True, True], 'course': 'maths-a-level', 'book': '', 'topics': 0,
                                  'difficulty': '', 'paper': '', 'minutes': '45', 'mode': 'time', 'answers': False, 'offer': True})
         self.assertEqual(self.paper(), draft)
         self.assertIn('questions in the selection', self.page.locator('#filter-title').inner_text())
         stored = self.page.evaluate("JSON.parse(localStorage.getItem('luisa-preferences-v1:/')).modules.papers")
-        self.assertEqual((stored['course'], stored['chapters'], stored['sources']['old-spec'], stored['selected']), ('maths-a-level', [], False, [i for i, _ in draft]))
+        self.assertEqual((stored['course'], stored['chapters'], stored['sources']['old-spec'], stored['selected']), ('maths-a-level', [], True, [i for i, _ in draft]))
 
     def test_new_tab_restores_draft_without_generating_and_explicit_clear(self):
         self.page.locator('#papers-topics input[value="maths-a-level/maths-pure-year-1/2"]').check()

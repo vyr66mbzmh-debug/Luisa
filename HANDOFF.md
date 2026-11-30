@@ -1,13 +1,19 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v0.96 -->
-**Release 0.96 · GitHub #181.**
+<!-- LUISA-REPORT-HANDOFF v0.97 -->
+**Release 0.97 · GitHub #183.**
 
-The Year 2 Pure proof assessment now specifies a nonzero rational factor and includes a four-mark scheme.
+The mobile course entrance is compact enough to show its animation without scrolling on typical phones.
 
-The corrected question is available in teacher papers; three source items remain excluded because their intended correction is ambiguous.
+A Level opens the last visited A Level module.
 
-Cloudflare and ADA carry the release. See issue #181 for production verification.
+Paper sources are displayed in pairs, Integral is named in full and all sources are selected by default.
+
+Teacher Exam mode disables sources without marked questions and restores practice selections when closed.
+
+Selecting a specific past paper limits the question pool to that paper even when other sources are enabled.
+
+Cloudflare and ADA carry the release. See issue #183 for production verification.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
