@@ -180,7 +180,7 @@ class PapersSelection(unittest.TestCase):
         self.assertFalse(self.page.locator('.generate-panel').evaluate('(panel) => panel.inert'))
         self.assertTrue(self.page.locator('#papers-generate').is_enabled())
 
-    def test_invalid_im_assessment_is_not_available_in_teacher_papers(self):
+    def test_corrected_im_proof_assessment_is_available_in_teacher_papers(self):
         self.page.unroute('**/papers-print.js')
         self.page.unroute('**/im-catalogue.json')
         self.page.reload()
@@ -194,7 +194,7 @@ class PapersSelection(unittest.TestCase):
         self.page.wait_for_selector('.question-card')
         labels = self.page.locator('.question-card .source-label').all_text_contents()
         self.assertTrue(any('IM Proof topic assessment Q1' in label for label in labels))
-        self.assertFalse(any('IM Proof topic assessment Q4' in label for label in labels))
+        self.assertTrue(any('IM Proof topic assessment Q4' in label for label in labels))
 
     def test_old_madas_copies_and_difficulty_restore_to_their_survivors(self):
         self.page.unroute('**/madas-catalogue.json')

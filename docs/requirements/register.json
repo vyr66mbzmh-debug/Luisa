@@ -7018,6 +7018,25 @@
         "tests/test_papers_selection.py",
         "tests/papers_print_browser.py"
       ]
+    },
+    {
+      "id": "PAP-096-IM",
+      "requirement": "Correct the Year 2 Pure proof assessment and make the corrected marked question available in teacher papers.",
+      "scope": "Papers, Cloudflare and ADA editions",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 30 November 2026, GitHub issue #181",
+      "acceptance": [
+        "Add the nonzero condition required by the source proof and document the source correction.",
+        "Supply a complete four-mark Edexcel-style scheme and include the question in teacher exam papers.",
+        "Preserve ambiguous source items and exclude them from teacher exams until a reliable marked scheme is possible."
+      ],
+      "evidence": [
+        "GitHub issue #181",
+        "tests/test_im_catalogue.py",
+        "tests/papers_print_browser.py"
+      ]
     }
   ]
 }

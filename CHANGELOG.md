@@ -1,3 +1,8 @@
+## Luisa v0.96
+
+- The Year 2 Pure proof assessment now specifies a nonzero rational factor and includes a four-mark scheme.
+- The corrected question is available in teacher papers; three source items remain excluded because their intended correction is ambiguous.
+
 ## Luisa v0.95
 
 - Integral Maths Year 2 Pure adds 491 exercise and assessment questions, with worked solutions and linked diagrams.

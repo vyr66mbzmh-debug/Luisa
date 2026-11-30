@@ -1141,7 +1141,7 @@ class PapersPrintTests(unittest.TestCase):
             if meta['kind'] == 'assessment' and meta['markScheme'] == 'editorial':
                 by_path.setdefault(meta['dataPath'], []).append(meta)
         self.assertEqual(len(by_path), 26)
-        self.assertEqual(sum(q['kind'] == 'assessment' and q['markScheme'] == 'none' for q in catalogue), 4)
+        self.assertEqual(sum(q['kind'] == 'assessment' and q['markScheme'] == 'none' for q in catalogue), 3)
         for path, metas in sorted(by_path.items()):
             payload = {row['id']: row for row in json.loads((ROOT / path).read_text())}
             rows = [dict(meta, **{k:v for k,v in payload[meta['id']].items() if k != 'id'},
