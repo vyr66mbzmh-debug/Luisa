@@ -1,0 +1,80 @@
+[
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-2/q1",
+    "question": "<p>Plot the object and image for each of the following on the same diagram and describe each as a single transformation.</p><table><thead><tr><th>Object</th><th>Matrix</th></tr></thead><tbody><tr><td>(i) P(4, 2) Q(4, 4) R(0, 4)</td><td><span data-math=\"\\begin{pmatrix}-0.5&amp;0\\\\0&amp;-0.5\\end{pmatrix}\"></span></td></tr><tr><td>(ii) P(-6, 8) Q(-2, 8) R(-2, 6)</td><td><span data-math=\"\\begin{pmatrix}0&amp;-1\\\\-1&amp;0\\end{pmatrix}\"></span></td></tr></tbody></table>",
+    "steps": [
+      "<p>(i) The image of P (4, 2) is P′ (-2, -1)<br>The image of Q (4, 4) is Q′ (-2, -2)<br>The image of R (0, 4) is R′ (0, -2)</p><img src=\"resources/im/fcp1-matrices-and-transformations-l2-q1a.svg\" alt=\"Grid with triangle PQR, P(4, 2), Q(4, 4), R(0, 4), and its image P&#x27;Q&#x27;R&#x27;, P&#x27;(-2, -1), Q&#x27;(-2, -2), R&#x27;(0, -2).\"><p>The transformation is an enlargement, scale factor -0.5, centre the origin.</p>",
+      "<p>(ii) The image of P (-6, 8) is P′ (-8, 6)<br>The image of Q (-2, 8) is Q′ (-8, 2)<br>The image of R (-2, 6) is R′ (-6, 2)</p><img src=\"resources/im/fcp1-matrices-and-transformations-l2-q1b.svg\" alt=\"Grid with triangle PQR, P(-6, 8), Q(-2, 8), R(-2, 6), and its image P&#x27;Q&#x27;R&#x27;, P&#x27;(-8, 6), Q&#x27;(-8, 2), R&#x27;(-6, 2).\"><p>The transformation is a reflection in the line <span data-math=\"y=-x\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-2/q2",
+    "question": "<p>Draw a quadrilateral with vertices A(3, 4) B(4, 0) C(3, 1) D (0, 0) and find its image under the transformation <span data-math=\"\\begin{pmatrix}-2&amp;0\\\\0&amp;-2\\end{pmatrix}\"></span>. Describe the transformation, and find the ratio of the image area to object area.</p>",
+    "steps": [
+      "<p>The image of the quadrilateral is A′ (-6, -8), B′ (-8, 0), C′(-6, -2), D′(0, 0).</p><img src=\"resources/im/fcp1-matrices-and-transformations-l2-q2.svg\" alt=\"Grid with quadrilateral ABCD, A(3, 4), B(4, 0), C(3, 1), D(0, 0), and its image A&#x27;B&#x27;C&#x27;D&#x27;, A&#x27;(-6, -8), B&#x27;(-8, 0), C&#x27;(-6, -2), D&#x27;(0, 0).\"><p>The transformation is an enlargement, scale factor -2, centre the origin.</p>",
+      "<p>The area of the object <span data-math=\"=16-6-2-2=6\"></span>.<br>The area of the image <span data-math=\"=64-24-8-8=24\"></span>.<br>The ratio of the image area to the object area is 4 : 1.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-2/q3",
+    "question": "<p>Find the images of A(3, 1) B(3, 3) C(6, 3) D(6, 1) under the transformation <span data-math=\"\\begin{pmatrix}1&amp;0\\\\-2&amp;1\\end{pmatrix}\"></span>. Show ABCD and its image on a diagram.</p>",
+    "steps": [
+      "<p>The image of A (3, 1) is A′ (3, -5)<br>The image of B (3, 3) is B′ (3, -3)<br>The image of C (6, 3) is C′ (6, -9)<br>The image of D (6, 1) is D′ (6, -11).</p><img src=\"resources/im/fcp1-matrices-and-transformations-l2-q3.svg\" alt=\"Grid with rectangle ABCD, A(3, 1), B(3, 3), C(6, 3), D(6, 1), and its image A&#x27;B&#x27;C&#x27;D&#x27;, A&#x27;(3, -5), B&#x27;(3, -3), C&#x27;(6, -9), D&#x27;(6, -11).\">"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-2/q4",
+    "question": "<p>The transformation R is an anticlockwise rotation about the origin through an angle of <span data-math=\"60^\\circ\"></span>. Find the matrix <span data-math=\"\\mathbf{R}\"></span> using exact values only.</p>",
+    "steps": [
+      "<p>The matrix for an anticlockwise rotation through angle <span data-math=\"\\theta\"></span> is <span data-math=\"\\begin{pmatrix}\\cos\\theta&amp;-\\sin\\theta\\\\\\sin\\theta&amp;\\cos\\theta\\end{pmatrix}\"></span></p><p>so <span data-math=\"\\mathbf{R}=\\begin{pmatrix}\\cos60^\\circ&amp;-\\sin60^\\circ\\\\\\sin60^\\circ&amp;\\cos60^\\circ\\end{pmatrix}=\\begin{pmatrix}\\dfrac12&amp;-\\dfrac{\\sqrt3}{2}\\\\\\dfrac{\\sqrt3}{2}&amp;\\dfrac12\\end{pmatrix}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-2/q5",
+    "question": "<p>Find the matrices which represent the following transformations in three dimensions.</p><ol type=\"i\"><li>rotation of <span data-math=\"90^\\circ\"></span> about the <span data-math=\"z\"></span>-axis</li><li>reflection in <span data-math=\"y=0\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\begin{pmatrix}0&amp;-1&amp;0\\\\1&amp;0&amp;0\\\\0&amp;0&amp;1\\end{pmatrix}\"></span></p><p>(ii) <span data-math=\"\\begin{pmatrix}1&amp;0&amp;0\\\\0&amp;-1&amp;0\\\\0&amp;0&amp;1\\end{pmatrix}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-2/q6",
+    "question": "<p>The following matrices represent a rotation about the origin. Find the angle and direction of rotation in each case</p><ol type=\"i\"><li><span data-math=\"\\begin{pmatrix}-\\dfrac{\\sqrt3}{2}&amp;\\dfrac12\\\\-\\dfrac12&amp;-\\dfrac{\\sqrt3}{2}\\end{pmatrix}\"></span></li><li><span data-math=\"\\begin{pmatrix}-0.8&amp;-0.6\\\\0.6&amp;-0.8\\end{pmatrix}\"></span></li></ol>",
+    "steps": [
+      "<p>(i) Comparing <span data-math=\"\\begin{pmatrix}-\\dfrac{\\sqrt3}{2}&amp;\\dfrac12\\\\-\\dfrac12&amp;-\\dfrac{\\sqrt3}{2}\\end{pmatrix}\"></span> with <span data-math=\"\\begin{pmatrix}\\cos\\theta&amp;-\\sin\\theta\\\\\\sin\\theta&amp;\\cos\\theta\\end{pmatrix}\"></span><br>gives <span data-math=\"\\cos\\theta=-\\dfrac{\\sqrt3}{2}\"></span> and <span data-math=\"\\sin\\theta=-\\dfrac12\"></span><br>Since both are negative, <span data-math=\"\\theta\"></span> must be in the 3rd quadrant<br>so <span data-math=\"\\theta=180^\\circ+30^\\circ=210^\\circ\"></span><br>Rotation through <span data-math=\"210^\\circ\"></span> anticlockwise (or <span data-math=\"150^\\circ\"></span> clockwise)</p>",
+      "<p>(ii) Comparing <span data-math=\"\\begin{pmatrix}-0.8&amp;-0.6\\\\0.6&amp;-0.8\\end{pmatrix}\"></span> with <span data-math=\"\\begin{pmatrix}\\cos\\theta&amp;-\\sin\\theta\\\\\\sin\\theta&amp;\\cos\\theta\\end{pmatrix}\"></span><br>gives <span data-math=\"\\cos\\theta=-0.8\"></span> and <span data-math=\"\\sin\\theta=0.6\"></span><br>Since cos is negative and sin positive, <span data-math=\"\\theta\"></span> must be in the 2nd quadrant<br>so <span data-math=\"\\theta=180^\\circ-36.9^\\circ=143.1^\\circ\"></span><br>Rotation through <span data-math=\"143.1^\\circ\"></span> anticlockwise.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-2/q7",
+    "question": "<p>Find <span data-math=\"2\\times2\"></span> matrices to represent the transformation P, which is a reflection in the <span data-math=\"y\"></span>-axis, and the transformation Q, which is a rotation of <span data-math=\"90^\\circ\"></span> clockwise about the origin. Hence find a single matrix to represent a reflection in the <span data-math=\"y\"></span>-axis followed by a rotation of <span data-math=\"90^\\circ\"></span> clockwise about the origin. Describe this as a single transformation.</p>",
+    "steps": [
+      "<p>Under P, the point (1, 0) is mapped to the point (-1, 0) and the point (0, 1) is unchanged.<br>So P is represented by <span data-math=\"\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\"></span>.</p><p>Under Q, the point (1, 0) is mapped to the point (0, -1) and the point (0, 1) is mapped to the point (1, 0).<br>So Q is represented by <span data-math=\"\\begin{pmatrix}0&amp;1\\\\-1&amp;0\\end{pmatrix}\"></span>.</p><p>The single matrix is <span data-math=\"\\mathbf{QP}=\\begin{pmatrix}0&amp;1\\\\-1&amp;0\\end{pmatrix}\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}=\\begin{pmatrix}0&amp;1\\\\1&amp;0\\end{pmatrix}\"></span>.<br>This transformation is a reflection in the line <span data-math=\"y=x\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-2/q8",
+    "question": "<p>Draw diagrams to show the effect on the square with vertices O(0, 0) A(1, 0) B(1, 1) C(0, 1) of the matrices <span data-math=\"\\mathbf{R}\"></span>, <span data-math=\"\\mathbf{S}\"></span>, <span data-math=\"\\mathbf{RS}\"></span> and <span data-math=\"\\mathbf{SR}\"></span> given that <span data-math=\"\\mathbf{R}=\\begin{pmatrix}0&amp;1\\\\-1&amp;0\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{S}=\\begin{pmatrix}1&amp;-1\\\\0&amp;1\\end{pmatrix}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{pmatrix}0&amp;1\\\\-1&amp;0\\end{pmatrix}\\begin{pmatrix}0&amp;1&amp;1&amp;0\\\\0&amp;0&amp;1&amp;1\\end{pmatrix}=\\begin{pmatrix}0&amp;0&amp;1&amp;1\\\\0&amp;-1&amp;-1&amp;0\\end{pmatrix}\"></span></p><img src=\"resources/im/fcp1-matrices-and-transformations-l2-q8a.svg\" alt=\"Grid with the unit square O(0, 0), A(1, 0), B(1, 1), C(0, 1) and the image under R, with vertices (0, 0), (0, -1), (1, -1), (1, 0).\">",
+      "<p><span data-math=\"\\begin{pmatrix}1&amp;-1\\\\0&amp;1\\end{pmatrix}\\begin{pmatrix}0&amp;1&amp;1&amp;0\\\\0&amp;0&amp;1&amp;1\\end{pmatrix}=\\begin{pmatrix}0&amp;1&amp;0&amp;-1\\\\0&amp;0&amp;1&amp;1\\end{pmatrix}\"></span></p><img src=\"resources/im/fcp1-matrices-and-transformations-l2-q8b.svg\" alt=\"Grid with the unit square O(0, 0), A(1, 0), B(1, 1), C(0, 1) and the image under S, with vertices (0, 0), (1, 0), (0, 1), (-1, 1).\">",
+      "<p><span data-math=\"\\mathbf{RS}=\\begin{pmatrix}0&amp;1\\\\-1&amp;0\\end{pmatrix}\\begin{pmatrix}1&amp;-1\\\\0&amp;1\\end{pmatrix}=\\begin{pmatrix}0&amp;1\\\\-1&amp;1\\end{pmatrix}\"></span></p><img src=\"resources/im/fcp1-matrices-and-transformations-l2-q8c.svg\" alt=\"Grid with the unit square O(0, 0), A(1, 0), B(1, 1), C(0, 1) and the image under RS, with vertices (0, 0), (0, -1), (1, 0), (1, 1).\">",
+      "<p><span data-math=\"\\mathbf{SR}=\\begin{pmatrix}1&amp;-1\\\\0&amp;1\\end{pmatrix}\\begin{pmatrix}0&amp;1\\\\-1&amp;0\\end{pmatrix}=\\begin{pmatrix}1&amp;1\\\\-1&amp;0\\end{pmatrix}\"></span></p><img src=\"resources/im/fcp1-matrices-and-transformations-l2-q8d.svg\" alt=\"Grid with the unit square O(0, 0), A(1, 0), B(1, 1), C(0, 1) and the image under SR, with vertices (0, 0), (1, -1), (2, -1), (1, 0).\">"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-2/q9",
+    "question": "<p>(i) Draw triangle ABC such that A(2, 1) B(7, 1) and C(2, 4)</p><p>(ii) Find the image of ABC under the matrix <span data-math=\"\\begin{pmatrix}1&amp;-1\\\\1&amp;1\\end{pmatrix}\"></span> and plot the image on the same graph.</p><p>(iii) The transformation is a rotation followed by an enlargement. Calculate the angle of rotation and the scale factor of the enlargement.</p>",
+    "steps": [
+      "<p>(i), (ii) <span data-math=\"\\begin{pmatrix}1&amp;-1\\\\1&amp;1\\end{pmatrix}\\begin{pmatrix}2&amp;7&amp;2\\\\1&amp;1&amp;4\\end{pmatrix}=\\begin{pmatrix}1&amp;6&amp;-2\\\\3&amp;8&amp;6\\end{pmatrix}\"></span></p><img src=\"resources/im/fcp1-matrices-and-transformations-l2-q9.svg\" alt=\"Grid with triangle ABC, A(2, 1), B(7, 1), C(2, 4), and its image, the triangle with vertices (1, 3), (6, 8), (-2, 6).\">",
+      "<p>(iii) Rotation anticlockwise through <span data-math=\"\\theta\"></span> is represented by <span data-math=\"\\begin{pmatrix}\\cos\\theta&amp;-\\sin\\theta\\\\\\sin\\theta&amp;\\cos\\theta\\end{pmatrix}\"></span><br>Enlargement scale factor <span data-math=\"k\"></span> is represented by <span data-math=\"\\begin{pmatrix}k&amp;0\\\\0&amp;k\\end{pmatrix}\"></span><br>Rotation followed by enlargement is represented by</p><p><span data-math=\"\\begin{pmatrix}k&amp;0\\\\0&amp;k\\end{pmatrix}\\begin{pmatrix}\\cos\\theta&amp;-\\sin\\theta\\\\\\sin\\theta&amp;\\cos\\theta\\end{pmatrix}=\\begin{pmatrix}k\\cos\\theta&amp;-k\\sin\\theta\\\\k\\sin\\theta&amp;k\\cos\\theta\\end{pmatrix}\"></span><br>Comparing this with <span data-math=\"\\begin{pmatrix}1&amp;-1\\\\1&amp;1\\end{pmatrix}\"></span> gives:<br><span data-math=\"k\\cos\\theta=1\"></span>, <span data-math=\"k\\sin\\theta=1\\ \\Rightarrow\\ \\tan\\theta=1\\ \\Rightarrow\\ \\theta=45^\\circ\"></span><br><span data-math=\"\\cos\\theta=\\dfrac{1}{\\sqrt2}\\ \\Rightarrow\\ k=\\sqrt2\"></span><br>The angle of rotation is <span data-math=\"45^\\circ\"></span> anticlockwise and the scale factor of the enlargement is <span data-math=\"\\sqrt2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-2/q10",
+    "question": "<p>(i) Write down a matrix <span data-math=\"\\mathbf{S}\"></span> which represents a stretch, scale factor 3, in the <span data-math=\"x\"></span>-direction.</p><p>(ii) The matrix <span data-math=\"\\mathbf{T}\"></span> is given by <span data-math=\"\\begin{pmatrix}1&amp;2\\\\0&amp;1\\end{pmatrix}\"></span>. The matrix <span data-math=\"\\mathbf{M}\"></span> represents the combined effect of the transformation represented by <span data-math=\"\\mathbf{S}\"></span> followed by the transformation represented by <span data-math=\"\\mathbf{T}\"></span>. Find <span data-math=\"\\mathbf{M}\"></span>.</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathbf{S}=\\begin{pmatrix}3&amp;0\\\\0&amp;1\\end{pmatrix}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\mathbf{M}=\\mathbf{TS}=\\begin{pmatrix}1&amp;2\\\\0&amp;1\\end{pmatrix}\\begin{pmatrix}3&amp;0\\\\0&amp;1\\end{pmatrix}=\\begin{pmatrix}3&amp;2\\\\0&amp;1\\end{pmatrix}\"></span></p>"
+    ]
+  }
+]
