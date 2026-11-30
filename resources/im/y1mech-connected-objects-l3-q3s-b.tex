@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},A/.style={thin,-{Stealth[length=1.3mm,width=1.1mm]Stealth[length=1.3mm,width=1.1mm]}},PV/.style={very thick,red!65!black,-{Stealth[length=2.4mm,width=2.1mm]}},st/.style={line width=0.9pt},bx/.style={thick,fill=gray!12}]
+\draw[A] (-1.05,0.00)--(-1.05,0.55) node[midway,left,inner sep=4pt]{$a_1+0.05g$};
+\draw[bx] (-0.15,-0.3) rectangle (0.15,0.35);
+\draw[F] (0.0,0.35)--(0.0,1.05) node[right,inner sep=2pt]{$T_1$};
+\draw[F] (0.0,-0.3)--(0.0,-1.0) node[left,inner sep=3pt,xshift=-1mm]{$T_2+0.25g$};
+\fill (0.00,-2.20) circle (0.10);
+\draw[F] (0.0,-2.15)--(0.0,-1.4) node[left,pos=0.7,inner sep=2pt]{$T_2$};
+\draw[F] (0.0,-2.25)--(0.0,-3.0) node[right,inner sep=2pt]{$1g$};
+\draw[bx] (3.0,-0.3) rectangle (3.3,0.35);
+\draw[F] (3.15,0.35)--(3.15,1.05) node[left,inner sep=2pt]{$T_1$};
+\draw[A] (3.75,0.55)--(3.75,0.00) node[midway,right,inner sep=4pt]{$a_1-0.05g$};
+\draw[F] (3.15,-0.3)--(3.15,-1.0) node[right,inner sep=3pt]{$T_3+0.25g$};
+\fill (3.15,-2.20) circle (0.10);
+\draw[F] (3.15,-2.15)--(3.15,-1.4) node[right,pos=0.7,inner sep=2pt]{$T_3$};
+\draw[F] (3.15,-2.25)--(3.15,-3.0) node[right,inner sep=2pt]{$2g$};
+\end{tikzpicture}
+\end{document}

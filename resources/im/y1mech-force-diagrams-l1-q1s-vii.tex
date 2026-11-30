@@ -1,0 +1,53 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},f/.style={thick,-{Stealth[length=2mm,width=1.7mm]}}]
+\begin{scope}\clip (-0.3,-0.25) rectangle (3.8,0);
+\draw[thin] (-0.550,-0.250)--(-0.300,0.000);
+\draw[thin] (-0.430,-0.250)--(-0.180,0.000);
+\draw[thin] (-0.310,-0.250)--(-0.060,0.000);
+\draw[thin] (-0.190,-0.250)--(0.060,0.000);
+\draw[thin] (-0.070,-0.250)--(0.180,0.000);
+\draw[thin] (0.050,-0.250)--(0.300,0.000);
+\draw[thin] (0.170,-0.250)--(0.420,0.000);
+\draw[thin] (0.290,-0.250)--(0.540,0.000);
+\draw[thin] (0.410,-0.250)--(0.660,0.000);
+\draw[thin] (0.530,-0.250)--(0.780,0.000);
+\draw[thin] (0.650,-0.250)--(0.900,0.000);
+\draw[thin] (0.770,-0.250)--(1.020,0.000);
+\draw[thin] (0.890,-0.250)--(1.140,0.000);
+\draw[thin] (1.010,-0.250)--(1.260,0.000);
+\draw[thin] (1.130,-0.250)--(1.380,0.000);
+\draw[thin] (1.250,-0.250)--(1.500,0.000);
+\draw[thin] (1.370,-0.250)--(1.620,0.000);
+\draw[thin] (1.490,-0.250)--(1.740,0.000);
+\draw[thin] (1.610,-0.250)--(1.860,0.000);
+\draw[thin] (1.730,-0.250)--(1.980,0.000);
+\draw[thin] (1.850,-0.250)--(2.100,0.000);
+\draw[thin] (1.970,-0.250)--(2.220,0.000);
+\draw[thin] (2.090,-0.250)--(2.340,0.000);
+\draw[thin] (2.210,-0.250)--(2.460,0.000);
+\draw[thin] (2.330,-0.250)--(2.580,0.000);
+\draw[thin] (2.450,-0.250)--(2.700,0.000);
+\draw[thin] (2.570,-0.250)--(2.820,0.000);
+\draw[thin] (2.690,-0.250)--(2.940,0.000);
+\draw[thin] (2.810,-0.250)--(3.060,0.000);
+\draw[thin] (2.930,-0.250)--(3.180,0.000);
+\draw[thin] (3.050,-0.250)--(3.300,0.000);
+\draw[thin] (3.170,-0.250)--(3.420,0.000);
+\draw[thin] (3.290,-0.250)--(3.540,0.000);
+\draw[thin] (3.410,-0.250)--(3.660,0.000);
+\draw[thin] (3.530,-0.250)--(3.780,0.000);
+\draw[thin] (3.650,-0.250)--(3.900,0.000);
+\draw[thin] (3.770,-0.250)--(4.020,0.000);
+\end{scope}
+\draw[thick] (-0.3,-0.25) rectangle (3.8,0);
+\foreach \y in {0,0.2,...,3.8}{\draw[thin] (3.1,\y)--(3.6,\y);}
+\draw[thick] (3.1,0) rectangle (3.6,4.0);
+\draw[thick] (0,0)--(3.1,3.8); \draw[thick] (0.07,-0.057)--(3.17,3.743);
+\draw[F] (3.1,3.8)--(1.95,3.8) node[left,xshift=-1pt,yshift=3pt]{R$_{\mathrm B}$};
+\draw[F] (0,0)--(0,3.1) node[above left,xshift=2pt]{R$_{\mathrm A}$};
+\draw[F] (0.1,0.08)--(0.95,0.08) node[above right,xshift=-3pt]{F$_{\mathrm A}$};
+\draw[F] (1.62,1.99)--(1.62,-1.15) node[below right,xshift=-3pt]{W};
+\node[left] at (-0.2,0.18){A}; \node[above,yshift=1pt] at (3.1,3.9){B};
+\end{tikzpicture}
+\end{document}

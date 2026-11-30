@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},A/.style={thin,-{Stealth[length=1.3mm,width=1.1mm]Stealth[length=1.3mm,width=1.1mm]}},PV/.style={very thick,red!65!black,-{Stealth[length=2.4mm,width=2.1mm]}},st/.style={line width=0.9pt},bx/.style={thick,fill=gray!12}]
+\draw[thick,fill=blue!25!gray!60] (0,-0.14) rectangle (4.20,0);
+\draw[bx] (0.55,0) rectangle (1.45,0.55);
+\node at (1.00,0.28){4 kg};
+\draw[st] (1.45,0.28)--(4.20,0.28);
+\draw[thick,fill=gray!22] (4.20,0.13) circle (0.15);
+\draw[st] (4.20,0.28) arc[start angle=90,end angle=0,radius=0.15]--(4.35,-2.10);
+\draw[bx] (3.75,-2.65) rectangle (4.95,-2.10);
+\node at (4.35,-2.38){0.5 kg};
+\draw[F] (4.35,-2.10)--(4.35,-1.55) node[right,inner sep=2pt]{$T$};
+\draw[F] (4.35,-2.65)--(4.35,-3.60) node[below,inner sep=2pt]{$0.5g$};
+\draw[F] (1.00,0.55)--(1.00,1.35) node[above,inner sep=2pt]{$R$};
+\draw[F] (1.00,0)--(1.00,-0.95) node[below,inner sep=2pt]{$4g$};
+\draw[F] (1.45,0.28)--(2.30,0.28) node[above,pos=0.55,inner sep=3pt]{$T$};
+\draw[A] (1.70,1.15)--(2.50,1.15) node[midway,above,inner sep=3pt]{$a$};
+\draw[F] (0.55,0.12)--(-0.25,0.12) node[left,inner sep=2pt]{2};
+\draw[A] (5.30,-1.65)--(5.30,-2.15) node[midway,right,inner sep=4pt]{$a$};
+\end{tikzpicture}
+\end{document}

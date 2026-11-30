@@ -1,0 +1,13 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},A/.style={thin,-{Stealth[length=1.3mm,width=1.1mm]Stealth[length=1.3mm,width=1.1mm]}},PV/.style={very thick,red!65!black,-{Stealth[length=2.4mm,width=2.1mm]}},st/.style={line width=0.9pt},bx/.style={thick,fill=gray!12}]
+\fill (0.00,0.00) circle (0.10);
+\draw[F] (0,0.05)--(0,0.95) node[above,inner sep=2pt]{$T$};
+\draw[F] (0,-0.05)--(0,-0.9) node[below,inner sep=2pt]{$1g$};
+\draw[A] (-0.50,-0.25)--(-0.50,0.30) node[midway,left,inner sep=4pt]{$a+0.05g$};
+\fill (2.00,0.00) circle (0.10);
+\draw[F] (2.0,0.05)--(2.0,0.95) node[above,inner sep=2pt]{$T$};
+\draw[F] (2.0,-0.05)--(2.0,-0.9) node[below,inner sep=2pt]{$2g$};
+\draw[A] (2.50,0.30)--(2.50,-0.25) node[midway,right,inner sep=4pt]{$a-0.05g$};
+\end{tikzpicture}
+\end{document}

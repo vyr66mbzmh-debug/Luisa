@@ -1,0 +1,12 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},A/.style={thin,-{Stealth[length=1.3mm,width=1.1mm]Stealth[length=1.3mm,width=1.1mm]}},PV/.style={very thick,red!65!black,-{Stealth[length=2.4mm,width=2.1mm]}},st/.style={line width=0.9pt},bx/.style={thick,fill=gray!12}]
+\draw[st] (-0.5,0)--(-0.5,-1.9); \draw[st] (0.5,0)--(0.5,-2.28);
+\draw[st] (0.0,-2.78)--(0.0,-4.66); \draw[st] (1.0,-2.78)--(1.0,-3.8);
+\draw[thick,fill=gray!22] (0.00,0.00) circle (0.50);\node at (0.00,0.00){A};
+\draw[thick,fill=gray!22] (0.50,-2.78) circle (0.50);\node at (0.50,-2.78){B};
+\fill (-0.5,-1.9) circle (0.06); \node[left,inner sep=3pt] at (-0.55,-1.9){X};
+\fill (0.0,-4.66) circle (0.06); \node[left,inner sep=3pt] at (-0.05,-4.66){Y};
+\fill (1.0,-3.8) circle (0.06); \node[left,inner sep=3pt] at (0.95,-3.8){Z};
+\end{tikzpicture}
+\end{document}

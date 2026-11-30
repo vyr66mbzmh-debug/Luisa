@@ -1,0 +1,10 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},f/.style={thick,-{Stealth[length=2mm,width=1.7mm]}}]
+\draw[thick,fill=white] (0,0) circle (0.12);
+\draw[f] (-0.12,0.04)--(-2.0,0.04) node[left,xshift=2pt]{$Lt^2$};
+\draw[f] (-0.12,-0.1)--(-1.15,-0.1) node[below left,xshift=4pt,yshift=0pt]{$F$};
+\draw[f] (0.12,0)--(2.4,0) node[right,xshift=-1pt]{$Lkt$};
+\path (0,-0.6) (0,0.6);
+\end{tikzpicture}
+\end{document}

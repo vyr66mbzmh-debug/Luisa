@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},A/.style={thin,-{Stealth[length=1.3mm,width=1.1mm]Stealth[length=1.3mm,width=1.1mm]}},bx/.style={thick,fill=gray!12}]
+\draw[bx] (-0.750,-0.400) rectangle (0.750,0.400);
+\draw[F] (0.000,0.400)--(0.000,1.400) node[above]{$X$};
+\draw[F] (0.000,-0.400)--(0.000,-1.400) node[below]{$10g$};
+\draw[A] (-1.050,0.320)--(-1.050,-0.320);
+\node[left,inner sep=4pt] at (-1.100,0.000) {$4\,\mathrm{m\,s^{-2}}$};
+\draw[bx] (3.850,-0.400) rectangle (5.350,0.400);
+\draw[F] (4.600,0.400)--(4.600,1.400) node[above]{$X$};
+\draw[F] (4.600,-0.400)--(4.600,-1.400) node[below]{$10g$};
+\draw[A] (3.550,-0.320)--(3.550,0.320);
+\node[left,inner sep=4pt] at (3.500,0.000) {$4\,\mathrm{m\,s^{-2}}$};
+\draw[bx] (8.250,-0.400) rectangle (9.750,0.400);
+\draw[F] (9.000,0.400)--(9.000,1.400) node[above]{$X$};
+\draw[F] (9.000,-0.400)--(9.000,-1.400) node[below]{$10g$};
+\draw[F] (9.750,0.000)--(10.750,0.000) node[right]{$Y$};
+\draw[A] (9.95,-0.85)--(10.6,-0.85); \node[below,inner sep=4pt] at (10.3,-0.85){$4\,\mathrm{m\,s^{-2}}$};
+\draw[bx] (-0.750,-4.800) rectangle (0.750,-4.000);
+\draw[F] (0.000,-4.000)--(0.000,-3.000) node[above]{20\,N};
+\draw[F] (0.000,-4.800)--(0.000,-5.800) node[below]{$mg$};
+\draw[A] (-1.050,-4.080)--(-1.050,-4.720);
+\node[left,inner sep=4pt] at (-1.100,-4.400) {$4\,\mathrm{m\,s^{-2}}$};
+\draw[bx] (3.850,-4.800) rectangle (5.350,-4.000);
+\draw[F] (4.600,-4.000)--(4.600,-3.000) node[above]{196\,N};
+\draw[F] (4.600,-4.800)--(4.600,-5.800) node[below]{$mg$};
+\draw[A] (3.550,-4.720)--(3.550,-4.080);
+\node[left,inner sep=4pt] at (3.500,-4.400) {$4\,\mathrm{m\,s^{-2}}$};
+\node[anchor=west] at (-2.50,1.90){(a)};
+\node[anchor=west] at (2.10,1.90){(b)};
+\node[anchor=west] at (6.50,1.90){(c)};
+\node[anchor=west] at (-2.50,-2.50){(d)};
+\node[anchor=west] at (2.10,-2.50){(e)};
+\end{tikzpicture}
+\end{document}

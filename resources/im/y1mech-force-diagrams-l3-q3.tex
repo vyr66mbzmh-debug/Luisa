@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},f/.style={thick,-{Stealth[length=2mm,width=1.7mm]}}]
+\def\cw{1.0}\def\ch{0.62}
+\draw[thick] (0.00,0) rectangle (1.00,0.62); \node at (0.50,0.31){120};
+\draw[thick] (1.00,0.32)--(1.90,0.32);
+\draw[f] (1.00,0.52)--(1.85,0.52) node[above]{10};
+\draw[f] (0.00,0.12)--(-0.80,0.12);
+\node[below] at (-0.40,0.05){1};
+\draw[thick] (1.90,0) rectangle (2.90,0.62); \node at (2.40,0.31){80};
+\draw[thick] (2.90,0.32)--(3.80,0.32);
+\draw[f] (1.90,0.12)--(1.10,0.12);
+\node[below] at (1.50,0.05){1};
+\draw[thick] (3.80,0) rectangle (4.80,0.62); \node at (4.30,0.31){120};
+\draw[thick] (4.80,0.32)--(5.70,0.32);
+\draw[f] (4.80,0.52)--(5.65,0.52) node[above]{10};
+\draw[f] (3.80,0.12)--(3.00,0.12);
+\node[below] at (3.40,0.05){1};
+\draw[thick] (5.70,0) rectangle (6.70,0.62); \node at (6.20,0.31){80};
+\draw[thick] (6.70,0.32)--(7.60,0.32);
+\draw[f] (5.70,0.12)--(4.90,0.12);
+\node[below] at (5.30,0.05){1};
+\draw[thick] (7.60,0) rectangle (8.60,0.62); \node at (8.10,0.31){120};
+\draw[f] (8.60,0.52)--(9.45,0.52) node[above]{10};
+\draw[f] (7.60,0.12)--(6.80,0.12);
+\node[below] at (7.20,0.05){$R$};
+\end{tikzpicture}
+\end{document}

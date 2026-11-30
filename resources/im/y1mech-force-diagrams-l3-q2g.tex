@@ -1,0 +1,9 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},f/.style={thick,-{Stealth[length=2mm,width=1.7mm]}}]
+\draw[-{Stealth[length=1.8mm]},gray] (0,-1.5)--(0,1.5) node[above,black]{F};
+\draw[-{Stealth[length=1.8mm]},gray] (0,0)--(3.5,0) node[above,black]{t};
+\draw[very thick,domain=0:2.1,samples=60,smooth,variable=\t] plot ({\t},{1.25*\t*(1.6-\t)});
+\node[below left,font=\small\itshape,inner sep=1pt] at (1.6,-0.02){$k$};
+\end{tikzpicture}
+\end{document}

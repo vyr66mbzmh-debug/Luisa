@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},f/.style={thick,-{Stealth[length=2mm,width=1.7mm]}}]
+\draw[thick] (1.20,0.00) rectangle (2.60,0.60);
+\draw[f] (1.20,0.45)--(0.50,0.45) node[left]{26};
+\draw[f] (0.50,0.12)--(1.20,0.12) node[pos=0,left]{$T_1$};
+\draw[f] (2.60,0.45)--(3.40,0.45) node[right]{10};
+\draw[thick] (1.50,-1.45) rectangle (2.90,-0.85);
+\draw[f] (1.50,-1.00)--(0.80,-1.00) node[left]{1};
+\draw[f] (0.80,-1.33)--(1.50,-1.33) node[pos=0,left]{$T_2$};
+\draw[f] (3.70,-1.33)--(2.90,-1.33) node[pos=0,right]{16};
+\draw[thick] (1.65,-2.90) rectangle (3.05,-2.30);
+\draw[f] (1.65,-2.45)--(0.95,-2.45) node[left]{1};
+\draw[f] (0.95,-2.78)--(1.65,-2.78) node[pos=0,left]{$T_3$};
+\draw[f] (3.05,-2.45)--(3.85,-2.45) node[right]{10};
+\draw[f] (3.85,-2.78)--(3.05,-2.78) node[pos=0,right]{17};
+\draw[thick] (1.75,-4.35) rectangle (3.15,-3.75);
+\draw[f] (1.75,-3.90)--(1.05,-3.90) node[left]{1};
+\draw[f] (1.05,-4.23)--(1.75,-4.23) node[pos=0,left]{$T_4$};
+\draw[f] (3.95,-4.23)--(3.15,-4.23) node[pos=0,right]{8};
+\end{tikzpicture}
+\end{document}

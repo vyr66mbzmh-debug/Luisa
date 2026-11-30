@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},A/.style={thin,-{Stealth[length=1.3mm,width=1.1mm]Stealth[length=1.3mm,width=1.1mm]}},bx/.style={thick,fill=gray!12}]
+\draw[bx] (-0.750,-0.400) rectangle (0.750,0.400);
+\draw[F] (0.000,0.400)--(0.000,1.400) node[above]{4.9\,N};
+\draw[F] (0.000,-0.400)--(0.000,-1.400) node[below]{$10g$};
+\draw[A] (-1.050,0.320)--(-1.050,-0.320);
+\node[left,inner sep=4pt] at (-1.100,0.000) {$a$};
+\draw[bx] (3.850,-0.400) rectangle (5.350,0.400);
+\draw[F] (4.600,0.400)--(4.600,1.400) node[above]{90\,N};
+\draw[F] (4.600,-0.400)--(4.600,-1.400) node[below]{$8g$};
+\draw[A] (3.550,-0.320)--(3.550,0.320);
+\node[left,inner sep=4pt] at (3.500,0.000) {$a$};
+\node[anchor=west] at (-1.5,1.9){(a)}; \node[anchor=west] at (3.1,1.9){(b)};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,10 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},f/.style={thick,-{Stealth[length=2mm,width=1.7mm]}}]
+\draw[thick,fill=gray!15] (0,1.2) ellipse (0.3 and 0.55);
+\foreach \p in {{(0.054,1.200)},{(-0.069,1.315)},{(0.010,0.981)},{(0.086,1.407)},{(-0.159,1.149)},{(0.150,1.025)},{(-0.050,1.543)},{(-0.096,0.862)},{(0.208,1.339)},{(-0.216,1.364)}}{\fill \p circle (0.012);}
+\draw[F] (0,1.0)--(0,2.8) node[above right,xshift=-2pt]{R};
+\draw[F] (0,0.65)--(0,-0.6) node[below right,xshift=-1pt]{W};
+\path (-1.1,0) (1.1,0);
+\end{tikzpicture}
+\end{document}
