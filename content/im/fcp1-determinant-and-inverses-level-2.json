@@ -1,0 +1,76 @@
+[
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-2/q1",
+    "question": "<p>If <span data-math=\"\\mathbf{A}=\\begin{pmatrix}3&amp;1\\\\5&amp;2\\end{pmatrix}\"></span>, <span data-math=\"\\mathbf{B}=\\begin{pmatrix}6&amp;1\\\\11&amp;3\\end{pmatrix}\"></span>, <span data-math=\"\\mathbf{C}=\\begin{pmatrix}-4&amp;3\\\\-5&amp;2\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{D}=\\begin{pmatrix}4&amp;7\\\\-2&amp;7\\end{pmatrix}\"></span>, find matrices <span data-math=\"\\mathbf{X}\"></span>, <span data-math=\"\\mathbf{Y}\"></span> and <span data-math=\"\\mathbf{Z}\"></span> such that <span data-math=\"\\mathbf{AX}=\\mathbf{B}\"></span>, <span data-math=\"\\mathbf{BY}=\\mathbf{C}\"></span>, <span data-math=\"\\mathbf{CZ}=\\mathbf{D}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\mathbf{A}\\mathbf{X}&amp;=\\mathbf{B}\\ \\Rightarrow\\ \\mathbf{X}=\\mathbf{A}^{-1}\\mathbf{B}\\\\\\det\\mathbf{A}&amp;=\\det\\begin{pmatrix}3&amp;1\\\\5&amp;2\\end{pmatrix}=1\\\\\\mathbf{A}^{-1}&amp;=\\begin{pmatrix}2&amp;-1\\\\-5&amp;3\\end{pmatrix}\\\\\\mathbf{X}=\\mathbf{A}^{-1}\\mathbf{B}&amp;=\\begin{pmatrix}2&amp;-1\\\\-5&amp;3\\end{pmatrix}\\begin{pmatrix}6&amp;1\\\\11&amp;3\\end{pmatrix}=\\begin{pmatrix}1&amp;-1\\\\3&amp;4\\end{pmatrix}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\mathbf{B}\\mathbf{Y}&amp;=\\mathbf{C}\\ \\Rightarrow\\ \\mathbf{Y}=\\mathbf{B}^{-1}\\mathbf{C}\\\\\\det\\mathbf{B}&amp;=\\det\\begin{pmatrix}6&amp;1\\\\11&amp;3\\end{pmatrix}=7\\\\\\mathbf{B}^{-1}&amp;=\\dfrac17\\begin{pmatrix}3&amp;-1\\\\-11&amp;6\\end{pmatrix}\\\\\\mathbf{Y}=\\mathbf{B}^{-1}\\mathbf{C}&amp;=\\dfrac17\\begin{pmatrix}3&amp;-1\\\\-11&amp;6\\end{pmatrix}\\begin{pmatrix}-4&amp;3\\\\-5&amp;2\\end{pmatrix}=\\dfrac17\\begin{pmatrix}-7&amp;7\\\\14&amp;-21\\end{pmatrix}=\\begin{pmatrix}-1&amp;1\\\\2&amp;-3\\end{pmatrix}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\mathbf{C}\\mathbf{Z}&amp;=\\mathbf{D}\\ \\Rightarrow\\ \\mathbf{Z}=\\mathbf{C}^{-1}\\mathbf{D}\\\\\\det\\mathbf{C}&amp;=\\det\\begin{pmatrix}-4&amp;3\\\\-5&amp;2\\end{pmatrix}=7\\\\\\mathbf{C}^{-1}&amp;=\\dfrac17\\begin{pmatrix}2&amp;-3\\\\5&amp;-4\\end{pmatrix}\\\\\\mathbf{Z}=\\mathbf{C}^{-1}\\mathbf{D}&amp;=\\dfrac17\\begin{pmatrix}2&amp;-3\\\\5&amp;-4\\end{pmatrix}\\begin{pmatrix}4&amp;7\\\\-2&amp;7\\end{pmatrix}=\\dfrac17\\begin{pmatrix}14&amp;-7\\\\28&amp;7\\end{pmatrix}=\\begin{pmatrix}2&amp;-1\\\\4&amp;1\\end{pmatrix}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-2/q2",
+    "question": "<p>The matrix <span data-math=\"\\begin{pmatrix}a-3&amp;-2\\\\a&amp;2a-1\\end{pmatrix}\"></span> is singular. Find the possible values of <span data-math=\"a\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\det\\begin{pmatrix}a-3&amp;-2\\\\a&amp;2a-1\\end{pmatrix}&amp;=0\\\\(a-3)(2a-1)-(-2a)&amp;=0\\\\2a^2-7a+3+2a&amp;=0\\\\2a^2-5a+3&amp;=0\\\\(2a-3)(a-1)&amp;=0\\\\a=\\tfrac32\\ \\text{or}\\ 1&amp;\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-2/q3",
+    "question": "<p>The matrix <span data-math=\"\\mathbf{M}=\\begin{pmatrix}2&amp;2\\\\-3&amp;1\\end{pmatrix}\"></span> represents a transformation of the <span data-math=\"(x,y)\"></span> plane.</p><p>A trapezium <span data-math=\"T\"></span> with area 4 square units is transformed by <span data-math=\"\\mathbf{M}\"></span> into trapezium <span data-math=\"T&#x27;\"></span>.</p><ol type=\"i\"><li>Find the area of the new trapezium <span data-math=\"T&#x27;\"></span>.</li><li>Find the matrix which transforms <span data-math=\"T&#x27;\"></span> into <span data-math=\"T\"></span>.</li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\det\\mathbf{M}&amp;=(2\\times1)-(2\\times-3)=2+6=8\\end{aligned}\"></span><br>The area scale factor of the transformation is 8<br>so the area of <span data-math=\"T&#x27;\"></span> is <span data-math=\"4\\times8=32\"></span> square units</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\mathbf{M}^{-1}&amp;=\\dfrac18\\begin{pmatrix}1&amp;-2\\\\3&amp;2\\end{pmatrix}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-2/q4",
+    "question": "<p>The plane is transformed by means of the matrix <span data-math=\"\\mathbf{M}=\\begin{pmatrix}3&amp;6\\\\1&amp;2\\end{pmatrix}\"></span>.</p><p>Show that <span data-math=\"\\det\\mathbf{M}=0\"></span> and <span data-math=\"\\mathbf{M}\"></span> maps all points of the <span data-math=\"xy\"></span> plane onto a straight line. Give the equation of the line.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\det\\mathbf{M}&amp;=(3\\times2)-(6\\times1)=6-6=0\\\\\\mathbf{M}\\begin{pmatrix}x\\\\y\\end{pmatrix}&amp;=\\begin{pmatrix}3&amp;6\\\\1&amp;2\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}3x+6y\\\\x+2y\\end{pmatrix}=\\begin{pmatrix}3(x+2y)\\\\x+2y\\end{pmatrix}\\end{aligned}\"></span><br>Every image point satisfies <span data-math=\"x=3y\"></span>, so all points are mapped to the line <span data-math=\"x=3y\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-2/q5",
+    "question": "<p>Transformations <span data-math=\"S\"></span> and <span data-math=\"R\"></span> are represented by matrices <span data-math=\"\\mathbf{M}\"></span> and <span data-math=\"\\mathbf{N}\"></span> respectively, where <span data-math=\"\\mathbf{M}=\\begin{pmatrix}2&amp;0\\\\0&amp;3\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{N}=\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\"></span>.</p><ol type=\"i\"><li>Describe the transformations represented by <span data-math=\"S\"></span> and <span data-math=\"R\"></span>.</li><li>Find <span data-math=\"\\mathbf{M}^{-1}\"></span> and <span data-math=\"\\mathbf{N}^{-1}\"></span>.</li><li>Find <span data-math=\"\\mathbf{MN}\"></span> and <span data-math=\"(\\mathbf{MN})^{-1}\"></span>. Verify that <span data-math=\"(\\mathbf{MN})^{-1}=\\mathbf{N}^{-1}\\mathbf{M}^{-1}\"></span>.</li><li>Explain the result <span data-math=\"(\\mathbf{MN})^{-1}=\\mathbf{N}^{-1}\\mathbf{M}^{-1}\"></span> in terms of the transformations <span data-math=\"S\"></span> and <span data-math=\"R\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"S\"></span> is a two way stretch, with scale factor 2 in the <span data-math=\"x\"></span> direction and scale factor 3 in the <span data-math=\"y\"></span> direction,<br><span data-math=\"R\"></span> is a reflection in the <span data-math=\"y\"></span>-axis.</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\det\\mathbf{M}&amp;=6\\\\\\mathbf{M}^{-1}&amp;=\\dfrac16\\begin{pmatrix}3&amp;0\\\\0&amp;2\\end{pmatrix}\\\\\\det\\mathbf{N}&amp;=-1\\\\\\mathbf{N}^{-1}&amp;=-1\\begin{pmatrix}1&amp;0\\\\0&amp;-1\\end{pmatrix}=\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iii)}\\quad \\mathbf{MN}&amp;=\\begin{pmatrix}2&amp;0\\\\0&amp;3\\end{pmatrix}\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}=\\begin{pmatrix}-2&amp;0\\\\0&amp;3\\end{pmatrix}\\\\\\det\\mathbf{MN}&amp;=-6\\\\(\\mathbf{MN})^{-1}&amp;=-\\dfrac16\\begin{pmatrix}3&amp;0\\\\0&amp;-2\\end{pmatrix}=\\dfrac16\\begin{pmatrix}-3&amp;0\\\\0&amp;2\\end{pmatrix}\\\\\\mathbf{N}^{-1}\\mathbf{M}^{-1}&amp;=\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\\times\\dfrac16\\begin{pmatrix}3&amp;0\\\\0&amp;2\\end{pmatrix}\\\\&amp;=\\dfrac16\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\\begin{pmatrix}3&amp;0\\\\0&amp;2\\end{pmatrix}\\\\&amp;=\\dfrac16\\begin{pmatrix}-3&amp;0\\\\0&amp;2\\end{pmatrix}=(\\mathbf{MN})^{-1}\\end{aligned}\"></span></p>",
+      "<p>(iv) <span data-math=\"\\mathbf{MN}\"></span> represents the transformation <span data-math=\"R\"></span> (matrix <span data-math=\"\\mathbf{N}\"></span>) followed by transformation <span data-math=\"S\"></span> (matrix <span data-math=\"\\mathbf{M}\"></span>). So to reverse this you need to first reverse <span data-math=\"S\"></span>, using <span data-math=\"\\mathbf{M}^{-1}\"></span>, and then reverse <span data-math=\"R\"></span> using <span data-math=\"\\mathbf{N}^{-1}\"></span>. So <span data-math=\"\\mathbf{N}^{-1}\\mathbf{M}^{-1}\"></span> is the inverse of <span data-math=\"\\mathbf{MN}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-2/q6",
+    "question": "<p>Show that the matrix <span data-math=\"\\begin{pmatrix}3&amp;6\\\\-2&amp;-4\\end{pmatrix}\"></span> maps all points of the <span data-math=\"x\"></span>-<span data-math=\"y\"></span> plane onto a straight line and find the equation of that line.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\begin{pmatrix}3&amp;6\\\\-2&amp;-4\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}&amp;=\\begin{pmatrix}3x+6y\\\\-2x-4y\\end{pmatrix}=\\begin{pmatrix}3(x+2y)\\\\-2(x+2y)\\end{pmatrix}\\\\x&#x27;&amp;=3(x+2y)\\\\y&#x27;&amp;=-2(x+2y)\\\\\\dfrac{x&#x27;}{3}&amp;=\\dfrac{y&#x27;}{-2}\\\\-2x&#x27;&amp;=3y&#x27;\\end{aligned}\"></span><br>The matrix maps all points onto the straight line <span data-math=\"2x+3y=0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-2/q7",
+    "question": "<p>Matrix <span data-math=\"\\mathbf{A}\"></span> represents a transformation <span data-math=\"T\"></span> where <span data-math=\"\\mathbf{A}=\\begin{pmatrix}2&amp;-3\\\\4&amp;-4\\end{pmatrix}\"></span>.</p><ol type=\"i\"><li>Find the inverse of <span data-math=\"\\mathbf{A}\"></span>.</li><li>Find the coordinates of the point that is mapped to <span data-math=\"(9,16)\"></span> under transformation <span data-math=\"T\"></span>.</li><li>Find <span data-math=\"\\mathbf{A}^2\"></span>.</li><li>Show that <span data-math=\"\\mathbf{A}^3=\\begin{pmatrix}d&amp;0\\\\0&amp;d\\end{pmatrix}\"></span> stating the value of <span data-math=\"d\"></span>.</li><li>Give a geometrical description of the matrix <span data-math=\"\\mathbf{A}^3\"></span>.</li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\det\\begin{pmatrix}2&amp;-3\\\\4&amp;-4\\end{pmatrix}&amp;=-8+12=4\\\\\\mathbf{A}^{-1}&amp;=\\dfrac14\\begin{pmatrix}-4&amp;3\\\\-4&amp;2\\end{pmatrix}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\mathbf{A}\\begin{pmatrix}x\\\\y\\end{pmatrix}&amp;=\\begin{pmatrix}9\\\\16\\end{pmatrix}\\\\\\begin{pmatrix}x\\\\y\\end{pmatrix}&amp;=\\mathbf{A}^{-1}\\begin{pmatrix}9\\\\16\\end{pmatrix}=\\dfrac14\\begin{pmatrix}-4&amp;3\\\\-4&amp;2\\end{pmatrix}\\begin{pmatrix}9\\\\16\\end{pmatrix}=\\dfrac14\\begin{pmatrix}12\\\\-4\\end{pmatrix}=\\begin{pmatrix}3\\\\-1\\end{pmatrix}\\end{aligned}\"></span><br>The point <span data-math=\"(3,-1)\"></span> is mapped to <span data-math=\"(9,16)\"></span>.</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iii)}\\quad \\mathbf{A}^2&amp;=\\begin{pmatrix}2&amp;-3\\\\4&amp;-4\\end{pmatrix}\\begin{pmatrix}2&amp;-3\\\\4&amp;-4\\end{pmatrix}=\\begin{pmatrix}-8&amp;6\\\\-8&amp;4\\end{pmatrix}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iv)}\\quad \\mathbf{A}^3&amp;=\\begin{pmatrix}-8&amp;6\\\\-8&amp;4\\end{pmatrix}\\begin{pmatrix}2&amp;-3\\\\4&amp;-4\\end{pmatrix}=\\begin{pmatrix}8&amp;0\\\\0&amp;8\\end{pmatrix}\\\\\\text{so }d&amp;=8\\end{aligned}\"></span></p>",
+      "<p>(v) The matrix <span data-math=\"\\mathbf{A}^3\"></span> is an enlargement, centre the origin, scale factor 8.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-2/q8",
+    "question": "<p>The matrix <span data-math=\"\\mathbf{A}=\\begin{pmatrix}2&amp;-3\\\\-2&amp;4\\end{pmatrix}\"></span></p><ol type=\"i\"><li>Find <span data-math=\"\\mathbf{A}^{-1}\"></span>.</li><li>Given that <span data-math=\"\\mathbf{A}=\\mathbf{BC}\"></span>, where <span data-math=\"\\mathbf{B}=\\begin{pmatrix}1&amp;2\\\\2&amp;3\\end{pmatrix}\"></span>, find <span data-math=\"\\mathbf{C}^{-1}\"></span>.</li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\det\\mathbf{A}&amp;=8-6=2\\\\\\mathbf{A}^{-1}&amp;=\\dfrac12\\begin{pmatrix}4&amp;3\\\\2&amp;2\\end{pmatrix}=\\begin{pmatrix}2&amp;\\tfrac32\\\\1&amp;1\\end{pmatrix}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\mathbf{A}&amp;=\\mathbf{BC}\\\\\\mathbf{A}\\mathbf{C}^{-1}&amp;=\\mathbf{B}\\\\\\mathbf{C}^{-1}=\\mathbf{A}^{-1}\\mathbf{B}&amp;=\\dfrac12\\begin{pmatrix}4&amp;3\\\\2&amp;2\\end{pmatrix}\\begin{pmatrix}1&amp;2\\\\2&amp;3\\end{pmatrix}=\\dfrac12\\begin{pmatrix}10&amp;17\\\\6&amp;10\\end{pmatrix}=\\begin{pmatrix}5&amp;8.5\\\\3&amp;5\\end{pmatrix}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-2/q9",
+    "question": "<p>Find the value of <span data-math=\"x\"></span> given that <span data-math=\"\\mathbf{A}^2=\\mathbf{A}^{-1}\"></span> and</p><p><span data-math=\"\\mathbf{A}=\\begin{pmatrix}1&amp;x&amp;1\\\\-1&amp;-1&amp;0\\\\1&amp;0&amp;0\\end{pmatrix}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\mathbf{A}^2&amp;=\\mathbf{A}^{-1}\\ \\Rightarrow\\ \\mathbf{A}^3=\\mathbf{I}\\\\\\mathbf{A}^2&amp;=\\begin{pmatrix}1&amp;x&amp;1\\\\-1&amp;-1&amp;0\\\\1&amp;0&amp;0\\end{pmatrix}\\begin{pmatrix}1&amp;x&amp;1\\\\-1&amp;-1&amp;0\\\\1&amp;0&amp;0\\end{pmatrix}\\\\&amp;=\\begin{pmatrix}2-x&amp;0&amp;1\\\\0&amp;1-x&amp;-1\\\\1&amp;x&amp;1\\end{pmatrix}\\\\\\mathbf{A}^3&amp;=\\begin{pmatrix}2-x&amp;0&amp;1\\\\0&amp;1-x&amp;-1\\\\1&amp;x&amp;1\\end{pmatrix}\\begin{pmatrix}1&amp;x&amp;1\\\\-1&amp;-1&amp;0\\\\1&amp;0&amp;0\\end{pmatrix}\\\\&amp;=\\begin{pmatrix}3-x&amp;2x-x^2&amp;2-x\\\\-2+x&amp;-1+x&amp;0\\\\2-x&amp;0&amp;1\\end{pmatrix}\\end{aligned}\"></span><br>When <span data-math=\"x=2\"></span>, <span data-math=\"\\mathbf{A}^3=\\begin{pmatrix}1&amp;0&amp;0\\\\0&amp;1&amp;0\\\\0&amp;0&amp;1\\end{pmatrix}=\\mathbf{I}\"></span><br>so the value of <span data-math=\"x\"></span> is 2.</p>"
+    ]
+  }
+]
