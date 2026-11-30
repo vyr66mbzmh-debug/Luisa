@@ -1,24 +1,24 @@
 \documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
 \begin{document}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(1.400,0.000) arc[start angle=0.00,end angle=12.00,radius=1.400]--cycle;
 \draw[thick] (0.000,0.000)--(8.600,0.000);
 \draw[thick] (0.000,0.000)--(7.825,1.663);
 \draw[thick,fill=gray!15] (1.027,0.218)--(2.886,0.613)--(2.698,1.494)--(0.840,1.099) -- cycle;
-\node[rotate=12.00,font=\footnotesize] at (1.863,0.856){1200 kg};
 \draw[thick,fill=gray!15] (4.646,0.988)--(6.113,1.299)--(5.926,2.180)--(4.459,1.868) -- cycle;
-\node[rotate=12.00,font=\footnotesize] at (5.286,1.584){300 kg};
 \draw[thick] (2.792,1.054)--(4.553,1.428);
-\draw[F] (1.863,0.856)--(1.572,2.225) node[anchor=south,inner sep=3pt]{$R_2$};
-\draw[F] (1.863,0.856)--(1.863,-0.144) node[anchor=north west,inner sep=3pt]{$1200g$};
-\draw[F] (0.933,0.658)--(-0.240,0.409) node[anchor=east,inner sep=3pt]{$X$};
+\draw[F] (1.863,0.856)--(1.572,2.225) node[anchor=south,inner sep=4pt]{$R_2$};
+\draw[F] (1.863,0.856)--(1.863,-0.144) node[anchor=north west,inner sep=4pt]{$1200g$};
+\draw[F] (0.933,0.658)--(-0.240,0.409) node[anchor=east,inner sep=4pt]{$X$};
 \draw[F] (2.745,1.274)--(3.234,1.378) node[pos=0.5,above,inner sep=2pt]{$T$};
 \draw[F] (2.839,0.833)--(3.426,0.958) node[pos=0.5,below,inner sep=2pt]{400 N};
-\draw[F] (5.286,1.584)--(4.995,2.953) node[anchor=south,inner sep=3pt]{$R_1$};
-\draw[F] (5.286,1.584)--(5.286,0.584) node[anchor=north west,inner sep=3pt]{$300g$ N};
+\draw[F] (5.286,1.584)--(4.995,2.953) node[anchor=south,inner sep=4pt]{$R_1$};
+\draw[F] (5.286,1.584)--(5.286,0.584) node[anchor=north west,inner sep=4pt]{$300g$ N};
 \draw[F] (4.515,1.604)--(4.026,1.500) node[pos=0.5,above,inner sep=2pt]{$T$};
-\draw[F] (6.020,1.740)--(7.096,1.968) node[anchor=west,inner sep=3pt]{100 N};
-\draw[A] (4.315,3.269)--(3.337,3.061) node[midway,above,inner sep=2pt,text=blue!70!black]{$\tfrac43$};
-\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(1.400,0.000) arc[start angle=0.00,end angle=12.00,radius=1.400]--cycle;
+\draw[F] (6.020,1.740)--(7.096,1.968) node[anchor=west,inner sep=4pt]{100 N};
+\draw[A] (4.315,3.269)--(3.337,3.061) node[pos=0.4,above,inner sep=2pt,text=blue!70!black]{$\tfrac43$};
 \node[text=blue!70!black,anchor=center,inner sep=0pt] at (1.890,0.199){$2^\circ$};
+\node[fill=gray!15,inner sep=1pt,rotate=12.00,font=\footnotesize] at (1.863,0.856){1200 kg};
+\node[fill=gray!15,inner sep=1pt,rotate=12.00,font=\footnotesize] at (5.286,1.584){300 kg};
 \end{tikzpicture}
 \end{document}

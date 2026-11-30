@@ -1,6 +1,8 @@
 \documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
 \begin{document}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(0.000,1.100) arc[start angle=90.00,end angle=145.00,radius=1.100]--cycle;
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(0.860,1.229) arc[start angle=55.00,end angle=90.00,radius=1.500]--cycle;
 \draw[thick] (-2.600,1.800)--(0.000,0.000);
 \draw[thick] (1.260,1.800)--(0.000,0.000);
 \draw[RD] (0.000,0.000)--(0.000,2.400);
@@ -11,18 +13,16 @@
 \fill (-2.600,-1.550) circle (3pt);
 \fill (0.000,-1.550) circle (3pt);
 \fill (1.260,-1.550) circle (3pt);
-\draw[F] (-2.600,-1.550)--(-2.600,-2.250) node[anchor=north,inner sep=3pt]{$U$};
-\draw[F] (0.000,-1.550)--(-0.000,-2.250) node[anchor=north,inner sep=3pt]{$W$};
-\draw[F] (1.260,-1.550)--(1.260,-2.250) node[anchor=north,inner sep=3pt]{$V$};
+\draw[F] (-2.600,-1.550)--(-2.600,-2.250) node[anchor=north,inner sep=4pt]{$U$};
+\draw[F] (0.000,-1.550)--(-0.000,-2.250) node[anchor=north,inner sep=4pt]{$W$};
+\draw[F] (1.260,-1.550)--(1.260,-2.250) node[anchor=north,inner sep=4pt]{$V$};
 \node[anchor=south east,inner sep=3pt] at (-2.600,1.800){L};
 \node[anchor=south west,inner sep=3pt] at (1.260,1.800){M};
 \node[anchor=west,inner sep=4pt] at (0.15,-0.1){S};
 \node[anchor=east,xshift=-4pt,inner sep=4pt] at (-2.600,-1.550){H};
 \node[anchor=east,xshift=-4pt,inner sep=4pt] at (0.000,-1.550){P};
 \node[anchor=west,xshift=4pt,inner sep=4pt] at (1.260,-1.550){K};
-\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(0.000,1.100) arc[start angle=90.00,end angle=145.00,radius=1.100]--cycle;
 \node[text=blue!70!black,anchor=center,inner sep=0pt] at (-0.369,0.710){\scriptsize $a^\circ$};
-\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(0.860,1.229) arc[start angle=55.00,end angle=90.00,radius=1.500]--cycle;
 \node[text=blue!70!black,anchor=center,inner sep=0pt] at (0.376,1.192){\scriptsize $b^\circ$};
 \end{tikzpicture}
 \end{document}

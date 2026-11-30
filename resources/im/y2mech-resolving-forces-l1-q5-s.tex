@@ -1,16 +1,16 @@
 \documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
 \begin{document}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(1.200,0.000) arc[start angle=0.00,end angle=6.30,radius=1.200]--cycle;
 \draw[thick] (0.000,0.000)--(5.400,0.000);
 \draw[thick,-{Stealth[length=2mm,width=1.6mm]}] (2.700,0.000)--(2.710,0.000);
 \draw[thick] (5.400,0.000)--(5.400,0.600);
 \draw[thick,-{Stealth[length=2mm,width=1.6mm]}] (5.400,0.300)--(5.400,0.310);
 \draw[thick] (0.000,0.000)--(5.400,0.600);
 \draw[thick,-{Stealth[length=2mm,width=1.6mm]Stealth[length=2mm,width=1.6mm]}] (2.700,0.300)--(2.710,0.301);
-\node[anchor=north,inner sep=1.5pt] at (2.700,0.000){$5.429$};
+\node[anchor=north,inner sep=4pt] at (2.700,0.000){$5.429$};
 \node[anchor=west,inner sep=4pt] at (5.400,0.300){$0.06145$};
 \node[anchor=south,inner sep=3pt] at (2.700,0.300){$R$};
-\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(1.200,0.000) arc[start angle=0.00,end angle=6.30,radius=1.200]--cycle;
 \node[text=blue!70!black,anchor=center,inner sep=0pt] at (1.598,0.088){$\theta^\circ$};
 \end{tikzpicture}
 \end{document}
