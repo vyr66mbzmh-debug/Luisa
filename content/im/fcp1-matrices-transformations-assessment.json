@@ -1,0 +1,259 @@
+[
+  {
+    "id": "im/fcp1-matrices-transformations/assessment/q1",
+    "question": "<p>Describe fully the transformations represented by each of the following matrices.</p><p>(a) <span data-math=\"\\begin{pmatrix}1&amp;0\\\\0&amp;-1\\end{pmatrix}\"></span></p><p>(b) <span data-math=\"\\begin{pmatrix}\\frac{\\sqrt2}{2}&amp;-\\frac{\\sqrt2}{2}\\\\[1mm]\\frac{\\sqrt2}{2}&amp;\\frac{\\sqrt2}{2}\\end{pmatrix}\"></span></p><p>(c) <span data-math=\"\\begin{pmatrix}0&amp;1\\\\1&amp;0\\end{pmatrix}\"></span></p><p>(d) <span data-math=\"\\begin{pmatrix}1&amp;0&amp;0\\\\0&amp;0&amp;-1\\\\0&amp;1&amp;0\\end{pmatrix}\"></span></p><p><span class=\"marks\">(8)</span></p>",
+    "steps": [
+      "<p>(a) Reflection in the <span data-math=\"x\"></span>-axis.</p>",
+      "<p>(b) Rotation through <span data-math=\"45^\\circ\"></span> anticlockwise about the origin.</p>",
+      "<p>(c) Reflection in the line <span data-math=\"y=x\"></span>.</p>",
+      "<p>(d) Rotation through <span data-math=\"90^\\circ\"></span> (anticlockwise) about the <span data-math=\"x\"></span>-axis.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Reflection in the <span data-math=\"x\"></span>-axis.</p>",
+      "<p>(b) Rotation through <span data-math=\"45^\\circ\"></span> anticlockwise about the origin.</p>",
+      "<p>(c) Reflection in the line <span data-math=\"y=x\"></span>.</p>",
+      "<p>(d) Rotation through <span data-math=\"90^\\circ\"></span> (anticlockwise) about the <span data-math=\"x\"></span>-axis.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Reflection <strong>[B1]</strong></p>",
+      "<p>in the <span data-math=\"x\"></span>-axis <strong>[B1]</strong></p>",
+      "<p>Rotation about the origin <strong>[B1]</strong></p>",
+      "<p><span data-math=\"45^\\circ\"></span> anticlockwise <strong>[B1]</strong></p>",
+      "<p>Reflection <strong>[B1]</strong></p>",
+      "<p>in the line <span data-math=\"y=x\"></span> <strong>[B1]</strong></p>",
+      "<p>Rotation about the <span data-math=\"x\"></span>-axis <strong>[B1]</strong></p>",
+      "<p><span data-math=\"90^\\circ\"></span> (anticlockwise) <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) Reflection in the <span data-math=\"x\"></span>-axis.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1]</summary><p>Reflection <strong>[B1]</strong></p><p>in the <span data-math=\"x\"></span>-axis <strong>[B1]</strong></p></details>",
+      "<p>(b) Rotation through <span data-math=\"45^\\circ\"></span> anticlockwise about the origin.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1]</summary><p>Rotation about the origin <strong>[B1]</strong></p><p><span data-math=\"45^\\circ\"></span> anticlockwise <strong>[B1]</strong></p></details>",
+      "<p>(c) Reflection in the line <span data-math=\"y=x\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1]</summary><p>Reflection <strong>[B1]</strong></p><p>in the line <span data-math=\"y=x\"></span> <strong>[B1]</strong></p></details>",
+      "<p>(d) Rotation through <span data-math=\"90^\\circ\"></span> (anticlockwise) about the <span data-math=\"x\"></span>-axis.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1]</summary><p>Rotation about the <span data-math=\"x\"></span>-axis <strong>[B1]</strong></p><p><span data-math=\"90^\\circ\"></span> (anticlockwise) <strong>[B1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-transformations/assessment/q2",
+    "question": "<p>The matrix <span data-math=\"\\begin{pmatrix}0&amp;-1\\\\1&amp;0\\end{pmatrix}\"></span> represents a transformation S. The matrix <span data-math=\"\\begin{pmatrix}0&amp;-1\\\\-1&amp;0\\end{pmatrix}\"></span> represents a transformation T.</p><p>(a) Describe fully each of the transformations S and T. [2]</p><p>(b) Find the matrix of the transformation given by ‘S followed by T’. [2]</p><p>(c) Describe fully the transformation ‘S followed by T’. [2]</p><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\begin{pmatrix}0&amp;-1\\\\1&amp;0\\end{pmatrix}\"></span>, representing S, is a rotation through <span data-math=\"90^\\circ\"></span> anticlockwise about the origin.</p>",
+      "<p><span data-math=\"\\begin{pmatrix}0&amp;-1\\\\-1&amp;0\\end{pmatrix}\"></span>, representing T, is a reflection in the line <span data-math=\"y=-x\"></span>.</p>",
+      "<p>(b) ‘S followed by T’ corresponds to the matrix <span data-math=\"\\begin{pmatrix}0&amp;-1\\\\-1&amp;0\\end{pmatrix}\\begin{pmatrix}0&amp;-1\\\\1&amp;0\\end{pmatrix}=\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\"></span></p>",
+      "<p>(c) <span data-math=\"\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\"></span>, representing ‘S followed by T’, is a reflection in the <span data-math=\"y\"></span>-axis.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\begin{pmatrix}0&amp;-1\\\\1&amp;0\\end{pmatrix}\"></span>, representing S, is a rotation through <span data-math=\"90^\\circ\"></span> anticlockwise about the origin.</p>",
+      "<p><span data-math=\"\\begin{pmatrix}0&amp;-1\\\\-1&amp;0\\end{pmatrix}\"></span>, representing T, is a reflection in the line <span data-math=\"y=-x\"></span>.</p>",
+      "<p>(b) ‘S followed by T’ corresponds to the matrix <span data-math=\"\\begin{pmatrix}0&amp;-1\\\\-1&amp;0\\end{pmatrix}\\begin{pmatrix}0&amp;-1\\\\1&amp;0\\end{pmatrix}=\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\"></span></p>",
+      "<p>(c) <span data-math=\"\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\"></span>, representing ‘S followed by T’, is a reflection in the <span data-math=\"y\"></span>-axis.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>S: rotation through <span data-math=\"90^\\circ\"></span> anticlockwise about the origin <strong>[B1]</strong></p>",
+      "<p>T: reflection in the line <span data-math=\"y=-x\"></span> <strong>[B1]</strong></p>",
+      "<p>Product of the matrices of T and S in the correct order (TS) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\"></span> <strong>[A1]</strong></p>",
+      "<p>Reflection <strong>[B1]</strong></p>",
+      "<p>in the <span data-math=\"y\"></span>-axis (follow through their matrix from part (b) if it is a reflection) <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\begin{pmatrix}0&amp;-1\\\\1&amp;0\\end{pmatrix}\"></span>, representing S, is a rotation through <span data-math=\"90^\\circ\"></span> anticlockwise about the origin.</p>",
+      "<p><span data-math=\"\\begin{pmatrix}0&amp;-1\\\\-1&amp;0\\end{pmatrix}\"></span>, representing T, is a reflection in the line <span data-math=\"y=-x\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1]</summary><p>S: rotation through <span data-math=\"90^\\circ\"></span> anticlockwise about the origin <strong>[B1]</strong></p><p>T: reflection in the line <span data-math=\"y=-x\"></span> <strong>[B1]</strong></p></details>",
+      "<p>(b) ‘S followed by T’ corresponds to the matrix <span data-math=\"\\begin{pmatrix}0&amp;-1\\\\-1&amp;0\\end{pmatrix}\\begin{pmatrix}0&amp;-1\\\\1&amp;0\\end{pmatrix}=\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>Product of the matrices of T and S in the correct order (TS) <strong>[M1]</strong></p><p><span data-math=\"\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(c) <span data-math=\"\\begin{pmatrix}-1&amp;0\\\\0&amp;1\\end{pmatrix}\"></span>, representing ‘S followed by T’, is a reflection in the <span data-math=\"y\"></span>-axis.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1]</summary><p>Reflection <strong>[B1]</strong></p><p>in the <span data-math=\"y\"></span>-axis (follow through their matrix from part (b) if it is a reflection) <strong>[B1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-transformations/assessment/q3",
+    "question": "<p>Given that <span data-math=\"\\mathbf{A}=\\begin{pmatrix}2&amp;1&amp;0\\\\-1&amp;2&amp;-3\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{B}=\\begin{pmatrix}1&amp;-1\\\\2&amp;3\\\\4&amp;0\\end{pmatrix}\"></span>, find <span data-math=\"\\mathbf{AB}\"></span> and <span data-math=\"\\mathbf{BA}\"></span>.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\mathbf{AB}=\\begin{pmatrix}2&amp;1&amp;0\\\\-1&amp;2&amp;-3\\end{pmatrix}\\begin{pmatrix}1&amp;-1\\\\2&amp;3\\\\4&amp;0\\end{pmatrix}=\\begin{pmatrix}4&amp;1\\\\-9&amp;7\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{BA}=\\begin{pmatrix}1&amp;-1\\\\2&amp;3\\\\4&amp;0\\end{pmatrix}\\begin{pmatrix}2&amp;1&amp;0\\\\-1&amp;2&amp;-3\\end{pmatrix}=\\begin{pmatrix}3&amp;-1&amp;3\\\\1&amp;8&amp;-9\\\\8&amp;4&amp;0\\end{pmatrix}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\mathbf{AB}=\\begin{pmatrix}2&amp;1&amp;0\\\\-1&amp;2&amp;-3\\end{pmatrix}\\begin{pmatrix}1&amp;-1\\\\2&amp;3\\\\4&amp;0\\end{pmatrix}=\\begin{pmatrix}4&amp;1\\\\-9&amp;7\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{BA}=\\begin{pmatrix}1&amp;-1\\\\2&amp;3\\\\4&amp;0\\end{pmatrix}\\begin{pmatrix}2&amp;1&amp;0\\\\-1&amp;2&amp;-3\\end{pmatrix}=\\begin{pmatrix}3&amp;-1&amp;3\\\\1&amp;8&amp;-9\\\\8&amp;4&amp;0\\end{pmatrix}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Attempt to multiply <span data-math=\"\\mathbf{AB}\"></span> in the correct order (a <span data-math=\"2\\times2\"></span> result with at least two correct entries) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathbf{AB}=\\begin{pmatrix}4&amp;1\\\\-9&amp;7\\end{pmatrix}\"></span> <strong>[A1]</strong></p>",
+      "<p>Attempt to multiply <span data-math=\"\\mathbf{BA}\"></span> in the correct order (a <span data-math=\"3\\times3\"></span> result with at least four correct entries) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathbf{BA}=\\begin{pmatrix}3&amp;-1&amp;3\\\\1&amp;8&amp;-9\\\\8&amp;4&amp;0\\end{pmatrix}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\mathbf{AB}=\\begin{pmatrix}2&amp;1&amp;0\\\\-1&amp;2&amp;-3\\end{pmatrix}\\begin{pmatrix}1&amp;-1\\\\2&amp;3\\\\4&amp;0\\end{pmatrix}=\\begin{pmatrix}4&amp;1\\\\-9&amp;7\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{BA}=\\begin{pmatrix}1&amp;-1\\\\2&amp;3\\\\4&amp;0\\end{pmatrix}\\begin{pmatrix}2&amp;1&amp;0\\\\-1&amp;2&amp;-3\\end{pmatrix}=\\begin{pmatrix}3&amp;-1&amp;3\\\\1&amp;8&amp;-9\\\\8&amp;4&amp;0\\end{pmatrix}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Attempt to multiply <span data-math=\"\\mathbf{AB}\"></span> in the correct order (a <span data-math=\"2\\times2\"></span> result with at least two correct entries) <strong>[M1]</strong></p><p><span data-math=\"\\mathbf{AB}=\\begin{pmatrix}4&amp;1\\\\-9&amp;7\\end{pmatrix}\"></span> <strong>[A1]</strong></p><p>Attempt to multiply <span data-math=\"\\mathbf{BA}\"></span> in the correct order (a <span data-math=\"3\\times3\"></span> result with at least four correct entries) <strong>[M1]</strong></p><p><span data-math=\"\\mathbf{BA}=\\begin{pmatrix}3&amp;-1&amp;3\\\\1&amp;8&amp;-9\\\\8&amp;4&amp;0\\end{pmatrix}\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-transformations/assessment/q4",
+    "question": "<p>The matrix <span data-math=\"\\begin{pmatrix}3&amp;-2\\\\2&amp;-1\\end{pmatrix}\"></span> represents a transformation, T. Find the invariant points for the transformation T.</p><p><span class=\"marks\">(3)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{pmatrix}3&amp;-2\\\\2&amp;-1\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}3x-2y\\\\2x-y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}2x-2y\\\\2x-2y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}\"></span></p>",
+      "<p>The invariant points are all points on the line <span data-math=\"y=x\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\begin{pmatrix}3&amp;-2\\\\2&amp;-1\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}3x-2y\\\\2x-y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}2x-2y\\\\2x-2y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}\"></span></p>",
+      "<p>The invariant points are all points on the line <span data-math=\"y=x\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Set <span data-math=\"\\begin{pmatrix}3&amp;-2\\\\2&amp;-1\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span> and form the equations <strong>[M1]</strong></p>",
+      "<p>Both equations reduce to <span data-math=\"2x-2y=0\"></span> (or equivalent) <strong>[A1]</strong></p>",
+      "<p>All points on the line <span data-math=\"y=x\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\begin{pmatrix}3&amp;-2\\\\2&amp;-1\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}3x-2y\\\\2x-y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}2x-2y\\\\2x-2y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}\"></span></p>",
+      "<p>The invariant points are all points on the line <span data-math=\"y=x\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p>Set <span data-math=\"\\begin{pmatrix}3&amp;-2\\\\2&amp;-1\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span> and form the equations <strong>[M1]</strong></p><p>Both equations reduce to <span data-math=\"2x-2y=0\"></span> (or equivalent) <strong>[A1]</strong></p><p>All points on the line <span data-math=\"y=x\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-transformations/assessment/q5",
+    "question": "<p>The matrix <span data-math=\"\\begin{pmatrix}3&amp;-2\\\\4&amp;-6\\end{pmatrix}\"></span> defines a transformation <span data-math=\"\\mathbf{M}\"></span> of the <span data-math=\"(x,y)\"></span> plane.</p><p>(a) Show that the origin is the only invariant point of the transformation. [2]</p><p>(b) Find the two values of <span data-math=\"m\"></span> for which <span data-math=\"y=mx\"></span> is an invariant line under the transformation. [4]</p><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p>(a) At invariant points, <span data-math=\"\\begin{pmatrix}3&amp;-2\\\\4&amp;-6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}3x-2y\\\\4x-6y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}2x-2y\\\\4x-7y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}\"></span></p>",
+      "<p>This can only be true if <span data-math=\"x=y=0\"></span>, so the origin is the only invariant point.</p>",
+      "<p>Check: the first equation gives <span data-math=\"x=y\"></span>, and then the second gives <span data-math=\"4x-7x=-3x=0\"></span>, so <span data-math=\"x=y=0\"></span>.</p>",
+      "<p>(b) For a point on the line <span data-math=\"y=mx\"></span>, the image is <span data-math=\"\\begin{pmatrix}3&amp;-2\\\\4&amp;-6\\end{pmatrix}\\begin{pmatrix}x\\\\mx\\end{pmatrix}=\\begin{pmatrix}3x-2mx\\\\4x-6mx\\end{pmatrix}\"></span></p>",
+      "<p>For an invariant line, the image point must lie on the line<br>so <span data-math=\"4x-6mx=m(3x-2mx)\"></span><br><span data-math=\"4-6m=3m-2m^2\"></span><br><span data-math=\"2m^2-9m+4=0\"></span><br><span data-math=\"(2m-1)(m-4)=0\"></span><br><span data-math=\"m=\\tfrac12\"></span> or <span data-math=\"m=4\"></span></p>",
+      "<p>Check: for <span data-math=\"m=\\tfrac12\"></span>, <span data-math=\"(x,\\tfrac12x)\\mapsto(2x,x)\"></span>, which lies on <span data-math=\"y=\\tfrac12x\"></span>; for <span data-math=\"m=4\"></span>, <span data-math=\"(x,4x)\\mapsto(-5x,-20x)\"></span>, which lies on <span data-math=\"y=4x\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) At invariant points, <span data-math=\"\\begin{pmatrix}3&amp;-2\\\\4&amp;-6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}3x-2y\\\\4x-6y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}2x-2y\\\\4x-7y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}\"></span></p>",
+      "<p>This can only be true if <span data-math=\"x=y=0\"></span>, so the origin is the only invariant point.</p>",
+      "<p>Check: the first equation gives <span data-math=\"x=y\"></span>, and then the second gives <span data-math=\"4x-7x=-3x=0\"></span>, so <span data-math=\"x=y=0\"></span>.</p>",
+      "<p>(b) For a point on the line <span data-math=\"y=mx\"></span>, the image is <span data-math=\"\\begin{pmatrix}3&amp;-2\\\\4&amp;-6\\end{pmatrix}\\begin{pmatrix}x\\\\mx\\end{pmatrix}=\\begin{pmatrix}3x-2mx\\\\4x-6mx\\end{pmatrix}\"></span></p>",
+      "<p>For an invariant line, the image point must lie on the line<br>so <span data-math=\"4x-6mx=m(3x-2mx)\"></span><br><span data-math=\"4-6m=3m-2m^2\"></span><br><span data-math=\"2m^2-9m+4=0\"></span><br><span data-math=\"(2m-1)(m-4)=0\"></span><br><span data-math=\"m=\\tfrac12\"></span> or <span data-math=\"m=4\"></span></p>",
+      "<p>Check: for <span data-math=\"m=\\tfrac12\"></span>, <span data-math=\"(x,\\tfrac12x)\\mapsto(2x,x)\"></span>, which lies on <span data-math=\"y=\\tfrac12x\"></span>; for <span data-math=\"m=4\"></span>, <span data-math=\"(x,4x)\\mapsto(-5x,-20x)\"></span>, which lies on <span data-math=\"y=4x\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Set <span data-math=\"\\begin{pmatrix}3&amp;-2\\\\4&amp;-6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span> and form the equations <strong>[M1]</strong></p>",
+      "<p>Deduce that <span data-math=\"x=y=0\"></span> is the only solution, so the origin is the only invariant point <strong>[A1]</strong></p>",
+      "<p>Image of a point <span data-math=\"(x,mx)\"></span> on the line: <span data-math=\"(3x-2mx,\\ 4x-6mx)\"></span> <strong>[M1]</strong></p>",
+      "<p>Image lies on <span data-math=\"y=mx\"></span>: <span data-math=\"4x-6mx=m(3x-2mx)\"></span> (equivalently <span data-math=\"4-6m=3m-2m^2\"></span>) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"2m^2-9m+4=0\"></span> (or equivalent) <strong>[A1]</strong></p>",
+      "<p><span data-math=\"m=\\tfrac12\"></span> and <span data-math=\"m=4\"></span> (dependent on both method marks; the eigenvalue route, <span data-math=\"\\lambda^2+3\\lambda-10=0\"></span> with eigenvectors <span data-math=\"(1,\\tfrac12)\"></span> and <span data-math=\"(1,4)\"></span>, earns the same marks and is not double-counted) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) At invariant points, <span data-math=\"\\begin{pmatrix}3&amp;-2\\\\4&amp;-6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}3x-2y\\\\4x-6y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}2x-2y\\\\4x-7y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}\"></span></p>",
+      "<p>This can only be true if <span data-math=\"x=y=0\"></span>, so the origin is the only invariant point.</p>",
+      "<p>Check: the first equation gives <span data-math=\"x=y\"></span>, and then the second gives <span data-math=\"4x-7x=-3x=0\"></span>, so <span data-math=\"x=y=0\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>Set <span data-math=\"\\begin{pmatrix}3&amp;-2\\\\4&amp;-6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span> and form the equations <strong>[M1]</strong></p><p>Deduce that <span data-math=\"x=y=0\"></span> is the only solution, so the origin is the only invariant point <strong>[A1]</strong></p></details>",
+      "<p>(b) For a point on the line <span data-math=\"y=mx\"></span>, the image is <span data-math=\"\\begin{pmatrix}3&amp;-2\\\\4&amp;-6\\end{pmatrix}\\begin{pmatrix}x\\\\mx\\end{pmatrix}=\\begin{pmatrix}3x-2mx\\\\4x-6mx\\end{pmatrix}\"></span></p>",
+      "<p>For an invariant line, the image point must lie on the line<br>so <span data-math=\"4x-6mx=m(3x-2mx)\"></span><br><span data-math=\"4-6m=3m-2m^2\"></span><br><span data-math=\"2m^2-9m+4=0\"></span><br><span data-math=\"(2m-1)(m-4)=0\"></span><br><span data-math=\"m=\\tfrac12\"></span> or <span data-math=\"m=4\"></span></p>",
+      "<p>Check: for <span data-math=\"m=\\tfrac12\"></span>, <span data-math=\"(x,\\tfrac12x)\\mapsto(2x,x)\"></span>, which lies on <span data-math=\"y=\\tfrac12x\"></span>; for <span data-math=\"m=4\"></span>, <span data-math=\"(x,4x)\\mapsto(-5x,-20x)\"></span>, which lies on <span data-math=\"y=4x\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1] [A1]</summary><p>Image of a point <span data-math=\"(x,mx)\"></span> on the line: <span data-math=\"(3x-2mx,\\ 4x-6mx)\"></span> <strong>[M1]</strong></p><p>Image lies on <span data-math=\"y=mx\"></span>: <span data-math=\"4x-6mx=m(3x-2mx)\"></span> (equivalently <span data-math=\"4-6m=3m-2m^2\"></span>) <strong>[M1]</strong></p><p><span data-math=\"2m^2-9m+4=0\"></span> (or equivalent) <strong>[A1]</strong></p><p><span data-math=\"m=\\tfrac12\"></span> and <span data-math=\"m=4\"></span> (dependent on both method marks; the eigenvalue route, <span data-math=\"\\lambda^2+3\\lambda-10=0\"></span> with eigenvectors <span data-math=\"(1,\\tfrac12)\"></span> and <span data-math=\"(1,4)\"></span>, earns the same marks and is not double-counted) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-transformations/assessment/q6",
+    "question": "<p>The matrix <span data-math=\"\\begin{pmatrix}-a&amp;a\\\\2&amp;3\\end{pmatrix}\"></span> defines a transformation <span data-math=\"\\mathbf{M}\"></span> of the <span data-math=\"(x,y)\"></span> plane. The line <span data-math=\"y=2x\"></span> is an invariant line under the transformation <span data-math=\"\\mathbf{M}\"></span>. Find the value of <span data-math=\"a\"></span>.</p><p><span class=\"marks\">(3)</span></p>",
+    "steps": [
+      "<p>Since the line <span data-math=\"y=2x\"></span> is an invariant line, the image of <span data-math=\"(1,2)\"></span> will also be on the line <span data-math=\"y=2x\"></span>.</p>",
+      "<p><span data-math=\"\\begin{pmatrix}-a&amp;a\\\\2&amp;3\\end{pmatrix}\\begin{pmatrix}1\\\\2\\end{pmatrix}=\\begin{pmatrix}a\\\\8\\end{pmatrix}\"></span>.</p>",
+      "<p>If <span data-math=\"(a,8)\"></span> is on the line <span data-math=\"y=2x\"></span> then <span data-math=\"a\"></span> must be 4.</p>",
+      "<p>[As a check <span data-math=\"\\begin{pmatrix}-4&amp;4\\\\2&amp;3\\end{pmatrix}\\begin{pmatrix}x\\\\2x\\end{pmatrix}=\\begin{pmatrix}4x\\\\8x\\end{pmatrix}\"></span> and it’s clear that <span data-math=\"(4x,8x)\"></span> is always on the line <span data-math=\"y=2x\"></span>.]</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Since the line <span data-math=\"y=2x\"></span> is an invariant line, the image of <span data-math=\"(1,2)\"></span> will also be on the line <span data-math=\"y=2x\"></span>.</p>",
+      "<p><span data-math=\"\\begin{pmatrix}-a&amp;a\\\\2&amp;3\\end{pmatrix}\\begin{pmatrix}1\\\\2\\end{pmatrix}=\\begin{pmatrix}a\\\\8\\end{pmatrix}\"></span>.</p>",
+      "<p>If <span data-math=\"(a,8)\"></span> is on the line <span data-math=\"y=2x\"></span> then <span data-math=\"a\"></span> must be 4.</p>",
+      "<p>[As a check <span data-math=\"\\begin{pmatrix}-4&amp;4\\\\2&amp;3\\end{pmatrix}\\begin{pmatrix}x\\\\2x\\end{pmatrix}=\\begin{pmatrix}4x\\\\8x\\end{pmatrix}\"></span> and it’s clear that <span data-math=\"(4x,8x)\"></span> is always on the line <span data-math=\"y=2x\"></span>.]</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Image of a point on the line <span data-math=\"y=2x\"></span>, for example <span data-math=\"(1,2)\"></span> or <span data-math=\"(x,2x)\"></span> <strong>[M1]</strong></p>",
+      "<p>Image <span data-math=\"(a,8)\"></span> (or <span data-math=\"(ax,8x)\"></span>) <strong>[A1]</strong></p>",
+      "<p>This lies on <span data-math=\"y=2x\"></span>, so <span data-math=\"a=4\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>Since the line <span data-math=\"y=2x\"></span> is an invariant line, the image of <span data-math=\"(1,2)\"></span> will also be on the line <span data-math=\"y=2x\"></span>.</p>",
+      "<p><span data-math=\"\\begin{pmatrix}-a&amp;a\\\\2&amp;3\\end{pmatrix}\\begin{pmatrix}1\\\\2\\end{pmatrix}=\\begin{pmatrix}a\\\\8\\end{pmatrix}\"></span>.</p>",
+      "<p>If <span data-math=\"(a,8)\"></span> is on the line <span data-math=\"y=2x\"></span> then <span data-math=\"a\"></span> must be 4.</p>",
+      "<p>[As a check <span data-math=\"\\begin{pmatrix}-4&amp;4\\\\2&amp;3\\end{pmatrix}\\begin{pmatrix}x\\\\2x\\end{pmatrix}=\\begin{pmatrix}4x\\\\8x\\end{pmatrix}\"></span> and it’s clear that <span data-math=\"(4x,8x)\"></span> is always on the line <span data-math=\"y=2x\"></span>.]</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p>Image of a point on the line <span data-math=\"y=2x\"></span>, for example <span data-math=\"(1,2)\"></span> or <span data-math=\"(x,2x)\"></span> <strong>[M1]</strong></p><p>Image <span data-math=\"(a,8)\"></span> (or <span data-math=\"(ax,8x)\"></span>) <strong>[A1]</strong></p><p>This lies on <span data-math=\"y=2x\"></span>, so <span data-math=\"a=4\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-transformations/assessment/q7",
+    "question": "<p>The matrix <span data-math=\"\\begin{pmatrix}-0.28&amp;0.96\\\\-0.96&amp;-0.28\\end{pmatrix}\"></span> corresponds to a rotation R in the <span data-math=\"x\"></span>-<span data-math=\"y\"></span> plane.</p><p>(a) State the centre of the rotation R, and find the angle of rotation (stating whether it is clockwise or anticlockwise). [3]</p><p>The transformation S is the rotation R followed by reflection in the <span data-math=\"x\"></span>-axis.</p><p>(b) Write down the matrix corresponding to reflection in the <span data-math=\"x\"></span>-axis, and show that the matrix corresponding to the transformation S is <span data-math=\"\\begin{pmatrix}-0.28&amp;0.96\\\\0.96&amp;0.28\\end{pmatrix}\"></span>. [3]</p><p>(c) Show that the invariant points of the transformation S lie on a straight line, and find the equation of this line. [4]</p><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<p>(a) The centre of rotation is the origin.</p>",
+      "<p>Comparing with the general rotation matrix <span data-math=\"\\begin{pmatrix}\\cos\\theta&amp;-\\sin\\theta\\\\\\sin\\theta&amp;\\cos\\theta\\end{pmatrix}\"></span> for an anticlockwise rotation of <span data-math=\"\\theta\"></span> about the origin gives<br><span data-math=\"\\cos\\theta=-0.28\"></span><br><span data-math=\"\\sin\\theta=-0.96\"></span></p>",
+      "<p>So <span data-math=\"\\theta\"></span> is in the third quadrant, and therefore <span data-math=\"\\theta=-106.3^\\circ\"></span> (1 d.p.)<br>The angle of rotation is <span data-math=\"106.3^\\circ\"></span> clockwise.</p>",
+      "<p>Check: <span data-math=\"0.28^2+0.96^2=1\"></span>, and the acute angle with tangent <span data-math=\"\\dfrac{0.96}{0.28}\"></span> is <span data-math=\"73.7^\\circ\"></span>, so <span data-math=\"\\theta=-(180^\\circ-73.7^\\circ)=-106.3^\\circ\"></span>.</p>",
+      "<p>(b) For reflection in the <span data-math=\"x\"></span>-axis, the point <span data-math=\"(1,0)\"></span> is mapped to itself, and the point <span data-math=\"(0,1)\"></span> is mapped to the point <span data-math=\"(0,-1)\"></span>.</p>",
+      "<p>So the matrix corresponding to reflection in the <span data-math=\"x\"></span>-axis is <span data-math=\"\\begin{pmatrix}1&amp;0\\\\0&amp;-1\\end{pmatrix}\"></span>.</p>",
+      "<p><span data-math=\"\\mathbf{S}=\\begin{pmatrix}1&amp;0\\\\0&amp;-1\\end{pmatrix}\\begin{pmatrix}-0.28&amp;0.96\\\\-0.96&amp;-0.28\\end{pmatrix}=\\begin{pmatrix}-0.28&amp;0.96\\\\0.96&amp;0.28\\end{pmatrix}\"></span></p>",
+      "<p>(c) For invariant points, <span data-math=\"\\begin{pmatrix}-0.28&amp;0.96\\\\0.96&amp;0.28\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}-0.28x+0.96y\\\\0.96x+0.28y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}-1.28x+0.96y\\\\0.96x-0.72y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}\"></span></p>",
+      "<p>Both these equations simplify to <span data-math=\"4x=3y\"></span><br>so the invariant points all satisfy the equation <span data-math=\"4x=3y\"></span>, and so they all lie on a straight line with equation <span data-math=\"4x=3y\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) The centre of rotation is the origin.</p>",
+      "<p>Comparing with the general rotation matrix <span data-math=\"\\begin{pmatrix}\\cos\\theta&amp;-\\sin\\theta\\\\\\sin\\theta&amp;\\cos\\theta\\end{pmatrix}\"></span> for an anticlockwise rotation of <span data-math=\"\\theta\"></span> about the origin gives<br><span data-math=\"\\cos\\theta=-0.28\"></span><br><span data-math=\"\\sin\\theta=-0.96\"></span></p>",
+      "<p>So <span data-math=\"\\theta\"></span> is in the third quadrant, and therefore <span data-math=\"\\theta=-106.3^\\circ\"></span> (1 d.p.)<br>The angle of rotation is <span data-math=\"106.3^\\circ\"></span> clockwise.</p>",
+      "<p>Check: <span data-math=\"0.28^2+0.96^2=1\"></span>, and the acute angle with tangent <span data-math=\"\\dfrac{0.96}{0.28}\"></span> is <span data-math=\"73.7^\\circ\"></span>, so <span data-math=\"\\theta=-(180^\\circ-73.7^\\circ)=-106.3^\\circ\"></span>.</p>",
+      "<p>(b) For reflection in the <span data-math=\"x\"></span>-axis, the point <span data-math=\"(1,0)\"></span> is mapped to itself, and the point <span data-math=\"(0,1)\"></span> is mapped to the point <span data-math=\"(0,-1)\"></span>.</p>",
+      "<p>So the matrix corresponding to reflection in the <span data-math=\"x\"></span>-axis is <span data-math=\"\\begin{pmatrix}1&amp;0\\\\0&amp;-1\\end{pmatrix}\"></span>.</p>",
+      "<p><span data-math=\"\\mathbf{S}=\\begin{pmatrix}1&amp;0\\\\0&amp;-1\\end{pmatrix}\\begin{pmatrix}-0.28&amp;0.96\\\\-0.96&amp;-0.28\\end{pmatrix}=\\begin{pmatrix}-0.28&amp;0.96\\\\0.96&amp;0.28\\end{pmatrix}\"></span></p>",
+      "<p>(c) For invariant points, <span data-math=\"\\begin{pmatrix}-0.28&amp;0.96\\\\0.96&amp;0.28\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}-0.28x+0.96y\\\\0.96x+0.28y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}-1.28x+0.96y\\\\0.96x-0.72y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}\"></span></p>",
+      "<p>Both these equations simplify to <span data-math=\"4x=3y\"></span><br>so the invariant points all satisfy the equation <span data-math=\"4x=3y\"></span>, and so they all lie on a straight line with equation <span data-math=\"4x=3y\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>The centre of rotation is the origin <strong>[B1]</strong></p>",
+      "<p>Compare with <span data-math=\"\\begin{pmatrix}\\cos\\theta&amp;-\\sin\\theta\\\\\\sin\\theta&amp;\\cos\\theta\\end{pmatrix}\"></span> to obtain <span data-math=\"\\cos\\theta=-0.28\"></span> and <span data-math=\"\\sin\\theta=-0.96\"></span> (or an equivalent tangent form) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"106.3^\\circ\"></span> clockwise (or <span data-math=\"-106.3^\\circ\"></span>, or <span data-math=\"253.7^\\circ\"></span> anticlockwise) <strong>[A1]</strong></p>",
+      "<p>Reflection matrix <span data-math=\"\\begin{pmatrix}1&amp;0\\\\0&amp;-1\\end{pmatrix}\"></span> <strong>[B1]</strong></p>",
+      "<p>Multiply <span data-math=\"R\"></span> by the reflection matrix in the correct order (reflection matrix on the left) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\begin{pmatrix}-0.28&amp;0.96\\\\0.96&amp;0.28\\end{pmatrix}\"></span> shown (dependent on the method mark) <strong>[A1]</strong></p>",
+      "<p>Set <span data-math=\"\\begin{pmatrix}-0.28&amp;0.96\\\\0.96&amp;0.28\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span> and form the equations <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-1.28x+0.96y=0\"></span> and <span data-math=\"0.96x-0.72y=0\"></span> <strong>[A1]</strong></p>",
+      "<p>Simplify to a relation between <span data-math=\"x\"></span> and <span data-math=\"y\"></span> <strong>[M1]</strong></p>",
+      "<p>Both equations give <span data-math=\"4x=3y\"></span>, so the invariant points lie on the line <span data-math=\"4x=3y\"></span> (that is, <span data-math=\"y=\\tfrac43x\"></span>) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) The centre of rotation is the origin.</p>",
+      "<p>Comparing with the general rotation matrix <span data-math=\"\\begin{pmatrix}\\cos\\theta&amp;-\\sin\\theta\\\\\\sin\\theta&amp;\\cos\\theta\\end{pmatrix}\"></span> for an anticlockwise rotation of <span data-math=\"\\theta\"></span> about the origin gives<br><span data-math=\"\\cos\\theta=-0.28\"></span><br><span data-math=\"\\sin\\theta=-0.96\"></span></p>",
+      "<p>So <span data-math=\"\\theta\"></span> is in the third quadrant, and therefore <span data-math=\"\\theta=-106.3^\\circ\"></span> (1 d.p.)<br>The angle of rotation is <span data-math=\"106.3^\\circ\"></span> clockwise.</p>",
+      "<p>Check: <span data-math=\"0.28^2+0.96^2=1\"></span>, and the acute angle with tangent <span data-math=\"\\dfrac{0.96}{0.28}\"></span> is <span data-math=\"73.7^\\circ\"></span>, so <span data-math=\"\\theta=-(180^\\circ-73.7^\\circ)=-106.3^\\circ\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1]</summary><p>The centre of rotation is the origin <strong>[B1]</strong></p><p>Compare with <span data-math=\"\\begin{pmatrix}\\cos\\theta&amp;-\\sin\\theta\\\\\\sin\\theta&amp;\\cos\\theta\\end{pmatrix}\"></span> to obtain <span data-math=\"\\cos\\theta=-0.28\"></span> and <span data-math=\"\\sin\\theta=-0.96\"></span> (or an equivalent tangent form) <strong>[M1]</strong></p><p><span data-math=\"106.3^\\circ\"></span> clockwise (or <span data-math=\"-106.3^\\circ\"></span>, or <span data-math=\"253.7^\\circ\"></span> anticlockwise) <strong>[A1]</strong></p></details>",
+      "<p>(b) For reflection in the <span data-math=\"x\"></span>-axis, the point <span data-math=\"(1,0)\"></span> is mapped to itself, and the point <span data-math=\"(0,1)\"></span> is mapped to the point <span data-math=\"(0,-1)\"></span>.</p>",
+      "<p>So the matrix corresponding to reflection in the <span data-math=\"x\"></span>-axis is <span data-math=\"\\begin{pmatrix}1&amp;0\\\\0&amp;-1\\end{pmatrix}\"></span>.</p>",
+      "<p><span data-math=\"\\mathbf{S}=\\begin{pmatrix}1&amp;0\\\\0&amp;-1\\end{pmatrix}\\begin{pmatrix}-0.28&amp;0.96\\\\-0.96&amp;-0.28\\end{pmatrix}=\\begin{pmatrix}-0.28&amp;0.96\\\\0.96&amp;0.28\\end{pmatrix}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1]</summary><p>Reflection matrix <span data-math=\"\\begin{pmatrix}1&amp;0\\\\0&amp;-1\\end{pmatrix}\"></span> <strong>[B1]</strong></p><p>Multiply <span data-math=\"R\"></span> by the reflection matrix in the correct order (reflection matrix on the left) <strong>[M1]</strong></p><p><span data-math=\"\\begin{pmatrix}-0.28&amp;0.96\\\\0.96&amp;0.28\\end{pmatrix}\"></span> shown (dependent on the method mark) <strong>[A1]</strong></p></details>",
+      "<p>(c) For invariant points, <span data-math=\"\\begin{pmatrix}-0.28&amp;0.96\\\\0.96&amp;0.28\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}-0.28x+0.96y\\\\0.96x+0.28y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}-1.28x+0.96y\\\\0.96x-0.72y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}\"></span></p>",
+      "<p>Both these equations simplify to <span data-math=\"4x=3y\"></span><br>so the invariant points all satisfy the equation <span data-math=\"4x=3y\"></span>, and so they all lie on a straight line with equation <span data-math=\"4x=3y\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Set <span data-math=\"\\begin{pmatrix}-0.28&amp;0.96\\\\0.96&amp;0.28\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span> and form the equations <strong>[M1]</strong></p><p><span data-math=\"-1.28x+0.96y=0\"></span> and <span data-math=\"0.96x-0.72y=0\"></span> <strong>[A1]</strong></p><p>Simplify to a relation between <span data-math=\"x\"></span> and <span data-math=\"y\"></span> <strong>[M1]</strong></p><p>Both equations give <span data-math=\"4x=3y\"></span>, so the invariant points lie on the line <span data-math=\"4x=3y\"></span> (that is, <span data-math=\"y=\\tfrac43x\"></span>) <strong>[A1]</strong></p></details>"
+    ]
+  }
+]
