@@ -2,6 +2,21 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v0.97 -->
+**Release 0.97 · GitHub #183.**
+
+The mobile course entrance is compact enough to show its animation without scrolling on typical phones.
+
+A Level opens the last visited A Level module.
+
+Paper sources are displayed in pairs, Integral is named in full and all sources are selected by default.
+
+Teacher Exam mode disables sources without marked questions and restores practice selections when closed.
+
+Selecting a specific past paper limits the question pool to that paper even when other sources are enabled.
+
+Cloudflare and ADA carry the release. See issue #183 for production verification.
+
 <!-- LUISA-REPORT-HANDOFF v0.96 -->
 **Release 0.96 · GitHub #181.**
 

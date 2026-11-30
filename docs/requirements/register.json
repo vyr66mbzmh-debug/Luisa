@@ -7056,6 +7056,27 @@
         "GitHub issue #183",
         "tests/test_papers_selection.py"
       ]
+    },
+    {
+      "id": "PAP-098",
+      "requirement": "Make teacher exam difficulty balance flexible and disable practice and exam-style sources in teacher Exam mode.",
+      "scope": "Teacher exam papers; Cloudflare and ADA",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, GitHub issue #185",
+      "acceptance": [
+        "Prefer balanced difficulty without blocking a paper containing one difficulty.",
+        "Order classified questions from easy to difficult while retaining manual reordering and unknown classifications.",
+        "Disable and untick Practice and Exam style in teacher Exam mode; restore saved choices afterward.",
+        "Keep PMT and all Exam style resources intact and available in ordinary practice.",
+        "Keep eligible marking and time-target rules."
+      ],
+      "evidence": [
+        "GitHub issue #185",
+        "tests/test_papers_selection.py",
+        "tests/papers_print_browser.py"
+      ]
     }
   ]
 }

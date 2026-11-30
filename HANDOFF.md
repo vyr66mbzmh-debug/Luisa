@@ -1,19 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v0.97 -->
-**Release 0.97 · GitHub #183.**
+<!-- LUISA-REPORT-HANDOFF v0.98 -->
+**Release 0.98 · GitHub #185.**
 
-The mobile course entrance is compact enough to show its animation without scrolling on typical phones.
+Teacher timed exam papers prefer a balanced selection but can use any one difficulty.
 
-A Level opens the last visited A Level module.
+Mixed questions are ordered from easy to difficult; unclassified questions retain their positions.
 
-Paper sources are displayed in pairs, Integral is named in full and all sources are selected by default.
+Practice and Exam style are unavailable in teacher Exam mode and are restored on return to practice.
 
-Teacher Exam mode disables sources without marked questions and restores practice selections when closed.
+PMT and other Exam style questions remain available in ordinary practice.
 
-Selecting a specific past paper limits the question pool to that paper even when other sources are enabled.
-
-Cloudflare and ADA carry the release. See issue #183 for production verification.
+Cloudflare and ADA carry the release. See issue #185 for production verification.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

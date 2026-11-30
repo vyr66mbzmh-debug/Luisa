@@ -343,10 +343,28 @@
   // PAP-091: the scheduling is shared with the student generator (papers-timing.js). The teacher entry
   // point keeps its own rule: only questions with known marks AND an eligible mark scheme are used.
   const timing = window.LUISA_PAPERS_TIMING;
-  const {targetMarks, bandPositions, orderProblems, orderByBands} = timing;
+  const {targetMarks, bandPositions} = timing;
+  // Unknown difficulty stays in its original position and never counts as an inversion.
+  const difficultyRank = row => ({easy: 0, medium: 1, difficult: 2, 'very-difficult': 3})[row.difficulty] ?? null;
+  function orderByBands(rows) {
+    const ordered = rows.filter(row => difficultyRank(row) !== null).sort((a, b) => difficultyRank(a) - difficultyRank(b));
+    let i = 0;
+    return rows.map(row => difficultyRank(row) === null ? row : ordered[i++]);
+  }
+  function orderProblems(rows) {
+    const problems = []; let previous = null;
+    rows.forEach((row, index) => {
+      const rank = difficultyRank(row);
+      if (rank === null) return;
+      if (previous !== null && rank < previous) problems.push(`Question ${index + 1} is easier than an earlier classified question.`);
+      previous = Math.max(previous ?? rank, rank);
+    });
+    return problems;
+  }
+  const allowedExamSource = row => !['practice', 'exam-style'].includes(row.bank);
+  const includeInExam = row => allowedExamSource(row) && hasMarkScheme(row);
   function planTimedPaper(pool, minutes, options = {}) {
-    const plan = timing.plan(pool, minutes, {...options, eligible: hasMarkScheme});
-    const {counts, marksBy} = plan;
+    const plan = timing.plan(pool, minutes, {...options, eligible: includeInExam, preferDifficultyCoverage: true});
     const report = {...plan, extraTarget: extraMinutes(minutes)};
     if (!plan.available) return {...report, ok: false, rows: [], reasons: ['A timed exam needs questions with a mark scheme and known marks. Choose a past paper or change the selected topics.']};
     const reasons = [];
@@ -355,11 +373,8 @@
         ? `The chosen topics have ${plural(plan.available, 'question')} with known marks, ${plan.availableMarks} marks in all, which is only ${print.paperMinutes(plan.availableMarks)} minutes.`
         : `No combination of whole questions in the chosen topics gives ${minutes} ± ${TOLERANCE} minutes; the nearest is ${plan.minutes} minutes (${plan.marks} marks).`);
     }
-    if (plan.bandProblems) {
-      reasons.push(`The difficulty order cannot be met: the chosen topics have ${plural(counts.easy, 'easy question')} (${marksBy.easy} marks) and ${plural(counts.difficult + counts['very-difficult'], 'difficult or very difficult question')} (${marksBy.difficult + marksBy['very-difficult']} marks), and the paper needs about ${Math.ceil(plan.marks * 0.2)} marks of each.`);
-      reasons.push(...plan.problems);
-    }
-    return {...report, ok: !reasons.length, extra: extraMinutes(plan.minutes), reasons};
+    const rows = orderByBands(plan.rows);
+    return {...report, rows, bandProblems: orderProblems(rows).length, problems: orderProblems(rows), ok: !reasons.length, extra: extraMinutes(plan.minutes), reasons};
   }
 
   window.LUISA_PAPERS_EXAM = Object.freeze({create, hasMarkScheme, schemeSource, courseGroup, extraMinutes, defaultInstructions, todayLabel, tolerance: TOLERANCE, targetMarks, bandPositions, orderProblems, orderByBands, planTimedPaper});
@@ -382,7 +397,6 @@
   $('papers-exam-instructions').value = saved.instructions ?? defaultInstructions;
   $('papers-exam-minutes').value = saved.targetMinutes ?? '60';
   const examPool = () => builder.withoutDuplicateCopies(builder.pool());
-  const includeInExam = row => hasMarkScheme(row);
   const examSelection = () => builder.snapshot().filter(includeInExam);
   const syncExamBrowse = () => builder.setExamFilter($('papers-exam').open ? carriesScheme : null, undefined, includeInExam);
   // NAV-091: Exam paper is the teacher's exam mode, with its own draft. Opening it opens the exam draft
@@ -390,7 +404,7 @@
   $('papers-exam').addEventListener('toggle', async () => {
     syncExamBrowse();
     const wanted = $('papers-exam').open ? 'exam' : 'practice';
-    if (builder.mode() !== wanted && !(await builder.switchDraft(wanted, wanted === 'exam' ? hasMarkScheme : null))) {
+    if (builder.mode() !== wanted && !(await builder.switchDraft(wanted, wanted === 'exam' ? includeInExam : null))) {
       $('papers-exam').open = builder.mode() === 'exam';
     }
     refresh();
@@ -400,7 +414,7 @@
     $('papers-exam').open = true;
     syncExamBrowse();
     // Each restored exam question must still meet the current exam rules; the rest keep their order.
-    builder.validateDraft(hasMarkScheme);
+    builder.validateDraft(includeInExam);
     refresh();
   });
   const contentInputs = [...document.querySelectorAll('input[name="papers-exam-content"]')];
@@ -436,12 +450,12 @@
       : totals.unknown.length ? `${plural(totals.unknown.length, 'selected question')} without known marks cannot go in an exam paper.`
       : `${plural(rows.length, 'question')} · ${totals.marks} marks · Time: ${totals.minutes} minutes (+${totals.extra} minutes extra time)`;
     const selected = builder.snapshot();
-    const unmarked = selected.filter(row => !hasMarkScheme(row)).length;
-    if (unmarked) $('papers-exam-summary').textContent += ' ' + plural(unmarked, 'practice-paper question') + ' excluded from this exam because ' + (unmarked === 1 ? 'it has' : 'they have') + ' no mark scheme.';
+    const unmarked = selected.filter(row => !includeInExam(row)).length;
+    if (unmarked) $('papers-exam-summary').textContent += ' ' + plural(unmarked, 'practice-paper question') + ' excluded from this exam because of its source or marking status.';
     const problems = totals.unknown.length ? [] : orderProblems(rows);
     const warning = $('papers-exam-order-warning');
     warning.hidden = !problems.length;
-    warning.textContent = problems.length ? `This order does not follow the exam difficulty order (easy first 20% of marks, difficult last 20%). ${problems.join(' ')}` : '';
+    warning.textContent = problems.length ? `This order does not follow the exam difficulty order (easy to difficult). ${problems.join(' ')}` : '';
     decorate(builder.snapshot());
   }
   // Manual reordering: Move up/down on each selected question (teacher editions only).
@@ -452,7 +466,7 @@
       const id = rows[index]?.id; if (!id) return;
       const group = document.createElement('span'); group.className = 'exam-move';
       // Shown in the same grid cell as the move buttons so the selection layout is unchanged.
-      if (!hasMarkScheme(rows[index])) group.append(Object.assign(document.createElement('span'), {className: 'exam-no-scheme', textContent: 'No mark scheme'}));
+      if (!includeInExam(rows[index])) group.append(Object.assign(document.createElement('span'), {className: 'exam-no-scheme', textContent: 'Not available for exams'}));
       for (const [label, delta] of [['Move up', -1], ['Move down', 1]]) {
         const button = document.createElement('button'); button.type = 'button'; button.className = 'quiet'; button.textContent = label;
         button.dataset.examMove = String(delta); button.dataset.id = id; button.disabled = builder.busy() || (delta < 0 ? index === 0 : index === rows.length - 1);
@@ -481,7 +495,7 @@
   $('papers-exam-order').addEventListener('click', () => {
     const orderedExam = orderByBands(examSelection())[Symbol.iterator]();
     const rows = builder.snapshot().map(row => includeInExam(row) ? orderedExam.next().value : row);
-    builder.arrange(rows, 'Questions ordered for the exam: easy questions first, a varied mix in the middle and difficult questions last.');
+    builder.arrange(rows, 'Questions ordered for the exam: easy questions first and difficult questions last.');
   });
   $('papers-exam-generate').addEventListener('click', async () => {
     const minutes = Number($('papers-exam-minutes').value);

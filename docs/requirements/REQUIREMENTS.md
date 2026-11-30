@@ -353,3 +353,4 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-pap-095-im'></a>PAP-095-IM | Import Integral Maths Year 2 Pure and make IM difficulty and teacher-paper controls accurate. | Papers, owner and ADA editions | implemented | agent_checked |
 | <a name='req-pap-096-im'></a>PAP-096-IM | Correct the Year 2 Pure proof assessment and make the corrected marked question available in teacher papers. | Papers, Cloudflare and ADA editions | implemented | agent_checked |
 | <a name='req-nav-097'></a>NAV-097 | Fit the course entrance on phones and reopen the last A Level module; improve source controls and defaults. | Course entrance and Papers, owner and ADA editions | implemented | agent_checked |
+| <a name='req-pap-098'></a>PAP-098 | Make teacher exam difficulty balance flexible and disable practice and exam-style sources in teacher Exam mode. | Teacher exam papers; Cloudflare and ADA | implemented | agent_checked |

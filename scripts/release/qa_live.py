@@ -620,33 +620,14 @@ def exam_checks(p, role, out, expected24):
     ex.pdf(path=str(out / f'live-{role}-timed.pdf'), prefer_css_page_size=True)
     ex.close()
     ok(f'{role} timed exam paper with mark scheme passed ({len(diffs)} questions, {marks} marks, {minutes} minutes)')
-    # PAP-075/PAP-077-4: PMT questions (in Exam style) mix with past papers; question pages name no source, the scheme names each.
-    assert p.locator('#papers-source-pmt').count() == 0
-    p.locator('#papers-source-exam-style').check()
-    # Three PMT rows, drawn from both Core Pure books.
-    pmt = p.evaluate("""() => { const rows = LUISA_PAPERS_BUILDER.pool().filter(r=>r.sourceKind==='pmt');
-      const cp2 = rows.filter(r=>r.id.startsWith('pmt/pure-core-2/')).slice(0,1);
-      return [...rows.filter(r=>!cp2.includes(r)).slice(0, 3 - cp2.length), ...cp2].map(r=>r.id); }""")
-    past = p.evaluate("LUISA_PAPERS_BUILDER.pool().filter(r=>r.sourceKind==='past-exam').slice(0,1).map(r=>r.id)")
-    assert len(pmt) == 3 and len(past) == 1, (pmt, past)
-    p.evaluate("async ids => LUISA_PAPERS_BUILDER.arrange(await LUISA_PAPERS_BUILDER.load(LUISA_PAPERS_BUILDER.pool().filter(r=>ids.includes(r.id))))", past + pmt)
-    expect(p.locator('#papers-source-practice')).to_be_disabled()
-    expect(p.locator('#papers-source-practice')).not_to_be_checked()
-    ex = popup()
-    for section in ('.exam-page .exam-question', '.exam-scheme'):
-        ids = ex.locator(section).evaluate_all('ns => [...new Set(ns.map(n => n.dataset.questionId))]')
-        assert set(ids) == set(past + pmt), ids
-    shown = ' '.join(ex.locator('.exam-front-page, .exam-page').all_inner_texts())
-    for leak in ('Source', 'PMT', 'Physics', 'Core Pure', 'Edexcel', 'pmt/', 'exam/'):
-        assert leak not in shown, leak
-    sources = ex.locator('.exam-scheme-source').all_inner_texts()
-    assert len(sources) == 4 and sum(bool(re.match(r'Source: PMT Core Pure [12] Ch\.', x)) for x in sources) == 3, sources
-    assert ex.locator('.exam-scheme img').evaluate_all('ns=>ns.length>0&&ns.every(n=>n.complete&&n.naturalWidth>0)')
-    ex.pdf(path=str(out / f'live-{role}-pmt.pdf'), prefer_css_page_size=True)
-    ex.close()
-    p.locator('#papers-source-exam-style').uncheck()
+    # Exam style and practice are excluded from the teacher's exam sources.
+    for source in ('practice', 'exam-style'):
+        expect(p.locator('#papers-source-' + source)).to_be_disabled()
+        expect(p.locator('#papers-source-' + source)).not_to_be_checked()
+    assert not p.evaluate("LUISA_PAPERS_BUILDER.pool().some(r => ['practice','exam-style'].includes(r.bank))")
     p.locator('#papers-exam summary').click()
-    ok(f'{role} past paper and PMT exam passed, worked-only practice excluded from questions and scheme')
+    ok(f'{role} practice and exam-style sources excluded from teacher exam mode')
+
 
 
 def manifest_checks(p, url, role, rev, version):

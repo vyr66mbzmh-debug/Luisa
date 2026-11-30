@@ -897,12 +897,9 @@ class PapersPrintTests(unittest.TestCase):
                         self.assertEqual(plan['extra'], int(plan['minutes'] * 0.25 + 0.5))
                         self.assertEqual(plan['problems'], [])
                         self.assertEqual(len(set(plan['ids'])), len(plan['ids']))
-                        # Opening band (midpoint mark below 20%) is easy; closing band (above 80%) is difficult.
-                        for band, difficulty in zip(plan['bands'], plan['difficulties']):
-                            if band == 'opening': self.assertEqual(difficulty, 'easy')
-                            if band == 'closing': self.assertEqual(difficulty, 'difficult')
-                        self.assertEqual(plan['difficulties'][0], 'easy')
-                        self.assertEqual(plan['difficulties'][-1], 'difficult')
+                        ranks = {'easy': 0, 'medium': 1, 'difficult': 2, 'very-difficult': 3}
+                        classified = [ranks[x] for x in plan['difficulties'] if x in ranks]
+                        self.assertEqual(classified, sorted(classified))
         # Reference presets: one period 32 minutes (+8), two periods 60 minutes (+15).
         self.assertEqual(self.page.evaluate('[32, 60].map(LUISA_PAPERS_EXAM.extraMinutes)'), [8, 15])
         # PAP-067-1: every mark total within ±2 minutes, nearest first.
@@ -919,19 +916,63 @@ class PapersPrintTests(unittest.TestCase):
         self.assertFalse(plan['ok'])
         self.assertEqual(plan['marks'], total)  # closest achievable: every question
         self.assertIn(f'{total} marks in all, which is only {total * 6 // 5} minutes', ' '.join(plan['reasons']))
-        # Too few difficult questions for the closing band is reported, not silently ignored.
+        # No difficult questions is allowed when the target time can be met.
         no_difficult = [r for r in self.all_exam_rows() if r['difficulty'] != 'difficult']
         plan = self.plan(no_difficult, 32)
-        self.assertFalse(plan['ok'])
-        self.assertLessEqual(abs(plan['minutes'] - 32), 2)  # the time target still wins (priority a)
-        self.assertIn('difficulty order cannot be met', ' '.join(plan['reasons']))
+        self.assertTrue(plan['ok'], plan['reasons'])
+        self.assertLessEqual(abs(plan['minutes'] - 32), 2)
+        self.assertNotIn('difficult', plan['difficulties'])
         # A teacher's manual order that breaks the rule is flagged; automatic ordering keeps every question.
         rows = self.exam_rows('edexcel-9ma0-02-2025-june', list(range(1, 16)))
         self.page.add_script_tag(url='/papers-exam.js')
         problems = self.page.evaluate('rows => LUISA_PAPERS_EXAM.orderProblems([...rows].reverse())', rows)
-        self.assertTrue(problems and problems[0].startswith('Question 1 is in the first 20% of marks'), problems)
+        self.assertTrue(problems and 'easier than an earlier classified question' in problems[0], problems)
         ordered = self.page.evaluate('rows => LUISA_PAPERS_EXAM.orderByBands(rows).map(r => r.id)', rows)
         self.assertEqual(sorted(ordered), sorted(r['id'] for r in rows))
+
+    def test_single_difficulty_and_balanced_preference(self):
+        all_rows = self.all_exam_rows()
+        for level in ('easy', 'medium', 'difficult'):
+            pool = [row for row in all_rows if row['difficulty'] == level]
+            plan = self.plan(pool, 32)
+            self.assertTrue(plan['ok'], (level, plan['reasons']))
+            self.assertTrue(plan['ids'])
+            self.assertTrue(all(d == level for d in plan['difficulties']))
+        balanced = self.plan(all_rows, 32)
+        self.assertTrue(balanced['ok'], balanced['reasons'])
+        self.assertEqual(balanced['difficulties'][0], 'easy')
+        self.assertEqual(balanced['difficulties'][-1], 'difficult')
+        self.assertIn('medium', balanced['difficulties'])
+
+    def test_teacher_prefers_feasible_mix_but_keeps_time_first(self):
+        self.page.add_script_tag(url='/papers-exam.js')
+        result = self.page.evaluate("""() => {
+          const E = LUISA_PAPERS_EXAM;
+          const row = (id, difficulty, marks) => ({id, difficulty, marks, markScheme:'official', sourceKind:'past-exam', steps:['[M1]'], chapterKeys:[id]});
+          const pool = [row('e', 'easy', 4), row('m', 'medium', 4), row('d', 'difficult', 4), row('e2', 'easy', 6), row('d2', 'difficult', 6)];
+          const plan = E.planTimedPaper(pool, 14, {random:()=>0.5, attempts:1});
+          const impossible = E.planTimedPaper([...pool.filter(r => r.id !== 'm'), row('m-big','medium',99)], 14, {random:()=>0.5, attempts:1});
+          return [plan, impossible].map(p => ({ok:p.ok, minutes:p.minutes, ids:p.rows.map(r => r.id), levels:p.rows.map(r => r.difficulty)}));
+        }""")
+        mixed, impossible = result
+        self.assertTrue(mixed['ok'])
+        self.assertEqual(set(mixed['levels']), {'easy', 'medium', 'difficult'})
+        self.assertEqual(len(mixed['ids']), len(set(mixed['ids'])))
+        self.assertTrue(impossible['ok'])
+        self.assertLessEqual(abs(impossible['minutes'] - 14), 2)
+        self.assertNotIn('m-big', impossible['ids'])
+
+    def test_unknown_difficulty_does_not_create_false_order_warning(self):
+        self.page.add_script_tag(url='/papers-exam.js')
+        result = self.page.evaluate("""() => {
+          const E = LUISA_PAPERS_EXAM;
+          const rows = [{id:'d', difficulty:'difficult', marks:2}, {id:'u', difficulty:null, marks:2}, {id:'e', difficulty:'easy', marks:2}];
+          return {unknownOnly: E.orderProblems(rows.slice(0, 2)), reversed: E.orderProblems(rows),
+                  ordered: E.orderByBands(rows).map(row => row.id)};
+        }""")
+        self.assertEqual(result['unknownOnly'], [])
+        self.assertTrue(result['reversed'])
+        self.assertEqual(result['ordered'], ['e', 'u', 'd'])
 
     def test_order_by_difficulty_finds_a_valid_order_when_one_exists_PAP_066(self):
         self.page.add_script_tag(url='/papers-exam.js')

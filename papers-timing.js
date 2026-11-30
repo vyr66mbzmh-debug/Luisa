@@ -111,6 +111,28 @@
     const out = []; for (let sum = wanted; sum > 0; sum -= rows[parent[sum]].marks) out.push(rows[parent[sum]]);
     return out;
   }
+  // For teacher exams, find achievable totals and difficulty coverage across the full pool.
+  // A bitmask tracks easy, medium and difficult; immutable predecessor nodes avoid reusing a question.
+  function coverageSubsets(rows, goals) {
+    const maximum = Math.max(0, ...goals);
+    const states = Array.from({length: maximum + 1}, () => Array(8).fill(null));
+    states[0][0] = {root: true};
+    for (const row of rows) {
+      const bit = bandOf(row) === 'easy' ? 1 : bandOf(row) === 'medium' ? 2 : closingBand(row) ? 4 : 0;
+      for (let sum = maximum; sum >= row.marks; sum--) {
+        for (let mask = 0; mask < 8; mask++) {
+          const previous = states[sum - row.marks][mask], next = mask | bit;
+          if (previous && !states[sum][next]) states[sum][next] = {row, previous};
+        }
+      }
+    }
+    return goals.flatMap(total => states[total].map(node => {
+      if (!node) return null;
+      const picked = [];
+      while (node && !node.root) { picked.push(node.row); node = node.previous; }
+      return picked;
+    }).filter(Boolean));
+  }
   // Fill one band with whole questions whose midpoints stay inside its 20% of `marks`.
   function bandFill(rows, marks) { const out = []; let sum = 0; for (const row of rows) if (sum + row.marks / 2 < marks * 0.2 || !out.length) { if (sum + row.marks > marks * 0.45) continue; out.push(row); sum += row.marks; } return out; }
   function score(rows, minutes) {
@@ -119,16 +141,26 @@
   }
   // Priorities when constraints conflict: (a) time within ±2 minutes, (b) difficulty order, (c) variety, (d) exact time.
   const compare = (a, b) => a.timeMiss - b.timeMiss || a.bandProblems - b.bandProblems || b.variety - a.variety || a.offBy - b.offBy;
-  const better = (a, b) => !b || compare(a, b) < 0;
   // Whole questions only. `eligible` is the entry point's own rule; rows failing it, or without a
   // known positive mark total, are never used. The result reports time and order separately.
-  function plan(pool, minutes, {eligible = () => true, attempts = 240, random = Math.random} = {}) {
+  function plan(pool, minutes, {eligible = () => true, attempts = 240, random = Math.random, preferDifficultyCoverage = false} = {}) {
     if (!validMinutes(minutes)) throw Error('Choose a whole number of minutes from 2 to 600.');
     const rows = markedRows(pool.filter(eligible)), counts = {easy: 0, medium: 0, difficult: 0, 'very-difficult': 0, unclassified: 0}, marksBy = {...counts};
     for (const row of rows) { counts[bandOf(row)]++; marksBy[bandOf(row)] += row.marks; }
     const report = {target: minutes, available: rows.length, availableMarks: rows.reduce((sum, row) => sum + row.marks, 0), counts, marksBy, excluded: pool.length - rows.length};
     if (!rows.length) return {...report, rows: [], marks: 0, minutes: null, timeMet: false, bandProblems: 0, problems: [], variety: 0};
     const goals = targetMarks(minutes); let best = null;
+    const coverage = paper => new Set(paper.rows.map(bandOf).filter(level => ['easy', 'medium', 'difficult', 'very-difficult'].includes(level)).map(level => level === 'very-difficult' ? 'difficult' : level)).size;
+    const comparePlans = (a, b) => preferDifficultyCoverage
+      ? a.timeMiss - b.timeMiss || coverage(b) - coverage(a) || a.bandProblems - b.bandProblems || b.variety - a.variety || a.offBy - b.offBy
+      : compare(a, b);
+    const bestCoverage = new Set(rows.map(bandOf).filter(level => ['easy', 'medium', 'difficult', 'very-difficult'].includes(level)).map(level => level === 'very-difficult' ? 'difficult' : level)).size;
+    // Include every achievable coverage mask for each in-tolerance mark total, so a suitable
+    // mixed paper is not missed merely because the randomised variety search did not sample it.
+    if (preferDifficultyCoverage) for (const subset of coverageSubsets(rows, goals)) {
+      const candidate = score(orderByBands(subset, {repair: false}), minutes);
+      if (!best || comparePlans(candidate, best) < 0) best = candidate;
+    }
     for (let attempt = 0; attempt < attempts; attempt++) {
       const order = shuffle(rows, random);
       for (const marks of goals.slice(0, 5)) {
@@ -153,12 +185,12 @@
         }
         // Attempts use the fast greedy order; the order search runs once on the chosen paper.
         const candidate = score(orderByBands(paper, {repair: false}), minutes);
-        if (better(candidate, best)) best = candidate;
-        if (!best.timeMiss && !best.bandProblems && !best.offBy && best.variety === best.rows.length) break;
+        if (!best || comparePlans(candidate, best) < 0) best = candidate;
+        if (!best.timeMiss && !best.bandProblems && !best.offBy && best.variety === best.rows.length && (!preferDifficultyCoverage || coverage(best) === bestCoverage)) break;
       }
-      if (best && !best.timeMiss && !best.bandProblems && attempt > 24) break;
+      if (best && !best.timeMiss && !best.bandProblems && attempt > 24 && (!preferDifficultyCoverage || coverage(best) === bestCoverage)) break;
     }
-    if (best.bandProblems) { const repaired = score(orderByBands(best.rows), minutes); if (compare(repaired, best) < 0) best = repaired; }
+    if (best.bandProblems) { const repaired = score(orderByBands(best.rows), minutes); if (comparePlans(repaired, best) < 0) best = repaired; }
     return {...report, rows: best.rows, marks: best.marks, minutes: best.minutes, timeMet: !best.timeMiss,
       bandProblems: best.bandProblems, problems: orderProblems(best.rows), variety: best.variety};
   }
