@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.95cm,y=0.95cm,font=\small]
+\fill[green!18] (0.866,-1.5)--(0.791,-1.3701)--(0.6611,-1.4451)--(0.7361,-1.575)--cycle;
+\fill[green!18] (-0.866,-1.5)--(-0.791,-1.3701)--(-0.6611,-1.4451)--(-0.7361,-1.575)--cycle;
+\draw[black!55,-{Straight Barb[length=1.8mm,width=1.8mm]}] (-2.4,0)--(2.55,0) node[above,inner sep=2pt,text=black]{$x$};
+\draw[black!55,-{Straight Barb[length=1.8mm,width=1.8mm]}] (0,-4.2)--(0,1.55) node[right,inner sep=2pt,text=black]{$y$};
+\draw[black!55] (-2,0.06)--(-2,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-2$};
+\draw[black!55] (-1,0.06)--(-1,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-1$};
+\draw[black!55] (1,0.06)--(1,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$1$};
+\draw[black!55] (2,0.06)--(2,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$2$};
+\draw[black!55] (0.06,1)--(-0.06,1) node[left,inner sep=2pt,font=\scriptsize,text=black]{$1$};
+\draw[black!55] (0.06,-1)--(-0.06,-1) node[left,inner sep=2pt,font=\scriptsize,text=black]{$-1$};
+\draw[black!55] (0.06,-2)--(-0.06,-2) node[left,inner sep=2pt,font=\scriptsize,text=black]{$-2$};
+\draw[black!55] (0.06,-3)--(-0.06,-3) node[left,inner sep=2pt,font=\scriptsize,text=black]{$-3$};
+\draw[black!55] (0.06,-4)--(-0.06,-4) node[left,inner sep=2pt,font=\scriptsize,text=black]{$-4$};
+\begin{scope}\clip (-2.4,-4.2) rectangle (2.4,1.4);
+\draw[red!45,thick] (0,-2) circle (1);
+\draw[thick] (0,0)--(0.866,-1.5)--(0,-2)--(-0.866,-1.5)--cycle;
+\draw[green!45!black,thin] (0.791,-1.3701)--(0.6611,-1.4451)--(0.7361,-1.575);
+\draw[green!45!black,thin] (-0.791,-1.3701)--(-0.6611,-1.4451)--(-0.7361,-1.575);
+\end{scope}
+\node[anchor=center,inner sep=2pt,text=black] at (-0.27,-0.5){$\theta$};
+\node[anchor=center,inner sep=2pt,text=black] at (0.27,-0.5){$\theta$};
+\end{tikzpicture}
+\end{document}

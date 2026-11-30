@@ -1,0 +1,233 @@
+[
+  {
+    "id": "im/fcp1-complex-geometry/assessment/q1",
+    "question": "<p>In this question you must show detailed reasoning.</p><p>Given <span data-math=\"w=-2+2\\mathrm{i}\"></span> and <span data-math=\"z=1-\\sqrt3\\mathrm{i}\"></span></p><p>(a) Write <span data-math=\"w\"></span> and <span data-math=\"z\"></span> in modulus-argument form. [2]</p><p>(b) Hence express the following in modulus-argument form. [4]<br><span data-math=\"wz\"></span><br><span data-math=\"\\dfrac{w}{z}\"></span></p><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p>(a) Plot the points on an Argand diagram.</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-1.svg\" alt=\"Argand diagram showing w = -2 + 2i in the second quadrant and z = 1 - root 3 i in the fourth quadrant, each joined to the origin by a line segment. The real axis is marked from -2 to 3 and the imaginary axis from -2 to 2.\">",
+      "<p><span data-math=\"\\begin{aligned}w&amp;=-2+2\\mathrm{i}\\\\|w|&amp;=\\sqrt{(-2)^2+2^2}=2\\sqrt2\\\\\\arctan\\left(-\\dfrac22\\right)&amp;=-\\dfrac{\\pi}{4}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"w\"></span> is in the 2nd quadrant so <span data-math=\"\\arg(w)=-\\dfrac{\\pi}{4}+\\pi=\\dfrac34\\pi\"></span><br>So <span data-math=\"w=2\\sqrt2\\left(\\cos\\left(\\dfrac{3\\pi}{4}\\right)+\\mathrm{i}\\sin\\left(\\dfrac{3\\pi}{4}\\right)\\right)\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}z&amp;=1-\\sqrt3\\mathrm{i}\\\\|z|&amp;=\\sqrt{1^2+\\left(-\\sqrt3\\right)^2}=2\\\\\\arctan\\left(-\\sqrt3\\right)&amp;=-\\dfrac{\\pi}{3}\\end{aligned}\"></span></p>",
+      "<p>So <span data-math=\"z=2\\left(\\cos\\left(-\\dfrac{\\pi}{3}\\right)+\\mathrm{i}\\sin\\left(-\\dfrac{\\pi}{3}\\right)\\right)\"></span><br>You can use your calculator to check these.</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad |wz|&amp;=|w||z|=4\\sqrt2\\\\\\arg(wz)&amp;=\\arg w+\\arg z=\\dfrac{3\\pi}{4}+\\left(-\\dfrac{\\pi}{3}\\right)=\\dfrac{5\\pi}{12}\\end{aligned}\"></span></p>",
+      "<p>So <span data-math=\"wz=4\\sqrt2\\left(\\cos\\left(\\dfrac{5\\pi}{12}\\right)+\\mathrm{i}\\sin\\left(\\dfrac{5\\pi}{12}\\right)\\right)\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\left|\\dfrac{w}{z}\\right|&amp;=\\dfrac{|w|}{|z|}=\\dfrac{2\\sqrt2}{2}=\\sqrt2\\\\\\arg w-\\arg z&amp;=\\dfrac{3\\pi}{4}-\\left(-\\dfrac{\\pi}{3}\\right)=\\dfrac{13\\pi}{12}\\quad\\left(\\text{this is out of the range }-\\pi&lt;\\alpha\\le\\pi\\right)\\end{aligned}\"></span></p>",
+      "<p>So <span data-math=\"\\arg\\left(\\dfrac{w}{z}\\right)=\\dfrac{13\\pi}{12}-2\\pi=\\dfrac{-11\\pi}{12}\"></span><br>So <span data-math=\"\\dfrac{w}{z}=\\sqrt2\\left(\\cos\\left(\\dfrac{-11\\pi}{12}\\right)+\\mathrm{i}\\sin\\left(\\dfrac{-11\\pi}{12}\\right)\\right)\"></span><br>You can use your calculator to check these.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Plot the points on an Argand diagram.</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-1.svg\" alt=\"Argand diagram showing w = -2 + 2i in the second quadrant and z = 1 - root 3 i in the fourth quadrant, each joined to the origin by a line segment. The real axis is marked from -2 to 3 and the imaginary axis from -2 to 2.\">",
+      "<p><span data-math=\"\\begin{aligned}w&amp;=-2+2\\mathrm{i}\\\\|w|&amp;=\\sqrt{(-2)^2+2^2}=2\\sqrt2\\\\\\arctan\\left(-\\dfrac22\\right)&amp;=-\\dfrac{\\pi}{4}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"w\"></span> is in the 2nd quadrant so <span data-math=\"\\arg(w)=-\\dfrac{\\pi}{4}+\\pi=\\dfrac34\\pi\"></span><br>So <span data-math=\"w=2\\sqrt2\\left(\\cos\\left(\\dfrac{3\\pi}{4}\\right)+\\mathrm{i}\\sin\\left(\\dfrac{3\\pi}{4}\\right)\\right)\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}z&amp;=1-\\sqrt3\\mathrm{i}\\\\|z|&amp;=\\sqrt{1^2+\\left(-\\sqrt3\\right)^2}=2\\\\\\arctan\\left(-\\sqrt3\\right)&amp;=-\\dfrac{\\pi}{3}\\end{aligned}\"></span></p>",
+      "<p>So <span data-math=\"z=2\\left(\\cos\\left(-\\dfrac{\\pi}{3}\\right)+\\mathrm{i}\\sin\\left(-\\dfrac{\\pi}{3}\\right)\\right)\"></span><br>You can use your calculator to check these.</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad |wz|&amp;=|w||z|=4\\sqrt2\\\\\\arg(wz)&amp;=\\arg w+\\arg z=\\dfrac{3\\pi}{4}+\\left(-\\dfrac{\\pi}{3}\\right)=\\dfrac{5\\pi}{12}\\end{aligned}\"></span></p>",
+      "<p>So <span data-math=\"wz=4\\sqrt2\\left(\\cos\\left(\\dfrac{5\\pi}{12}\\right)+\\mathrm{i}\\sin\\left(\\dfrac{5\\pi}{12}\\right)\\right)\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\left|\\dfrac{w}{z}\\right|&amp;=\\dfrac{|w|}{|z|}=\\dfrac{2\\sqrt2}{2}=\\sqrt2\\\\\\arg w-\\arg z&amp;=\\dfrac{3\\pi}{4}-\\left(-\\dfrac{\\pi}{3}\\right)=\\dfrac{13\\pi}{12}\\quad\\left(\\text{this is out of the range }-\\pi&lt;\\alpha\\le\\pi\\right)\\end{aligned}\"></span></p>",
+      "<p>So <span data-math=\"\\arg\\left(\\dfrac{w}{z}\\right)=\\dfrac{13\\pi}{12}-2\\pi=\\dfrac{-11\\pi}{12}\"></span><br>So <span data-math=\"\\dfrac{w}{z}=\\sqrt2\\left(\\cos\\left(\\dfrac{-11\\pi}{12}\\right)+\\mathrm{i}\\sin\\left(\\dfrac{-11\\pi}{12}\\right)\\right)\"></span><br>You can use your calculator to check these.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Find the modulus and the argument of <span data-math=\"w\"></span> or of <span data-math=\"z\"></span> (arctan with the quadrant taken into account, or from the Argand diagram) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"w=2\\sqrt2\\left(\\cos\\tfrac{3\\pi}{4}+\\mathrm{i}\\sin\\tfrac{3\\pi}{4}\\right)\"></span> and <span data-math=\"z=2\\left(\\cos\\left(-\\tfrac{\\pi}{3}\\right)+\\mathrm{i}\\sin\\left(-\\tfrac{\\pi}{3}\\right)\\right)\"></span> <strong>[A1]</strong></p>",
+      "<p>For <span data-math=\"wz\"></span>: multiply the moduli and add the arguments, <span data-math=\"|wz|=4\\sqrt2\"></span> and <span data-math=\"\\arg(wz)=\\tfrac{5\\pi}{12}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"wz=4\\sqrt2\\left(\\cos\\tfrac{5\\pi}{12}+\\mathrm{i}\\sin\\tfrac{5\\pi}{12}\\right)\"></span> <strong>[A1]</strong></p>",
+      "<p>For <span data-math=\"\\dfrac{w}{z}\"></span>: divide the moduli and subtract the arguments, <span data-math=\"\\left|\\dfrac wz\\right|=\\sqrt2\"></span> and <span data-math=\"\\arg w-\\arg z=\\tfrac{13\\pi}{12}\"></span> <strong>[M1]</strong></p>",
+      "<p>Adjust the argument to the range <span data-math=\"-\\pi&lt;\\theta\\le\\pi\"></span>: <span data-math=\"\\dfrac wz=\\sqrt2\\left(\\cos\\left(-\\tfrac{11\\pi}{12}\\right)+\\mathrm{i}\\sin\\left(-\\tfrac{11\\pi}{12}\\right)\\right)\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) Plot the points on an Argand diagram.</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-1.svg\" alt=\"Argand diagram showing w = -2 + 2i in the second quadrant and z = 1 - root 3 i in the fourth quadrant, each joined to the origin by a line segment. The real axis is marked from -2 to 3 and the imaginary axis from -2 to 2.\">",
+      "<p><span data-math=\"\\begin{aligned}w&amp;=-2+2\\mathrm{i}\\\\|w|&amp;=\\sqrt{(-2)^2+2^2}=2\\sqrt2\\\\\\arctan\\left(-\\dfrac22\\right)&amp;=-\\dfrac{\\pi}{4}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"w\"></span> is in the 2nd quadrant so <span data-math=\"\\arg(w)=-\\dfrac{\\pi}{4}+\\pi=\\dfrac34\\pi\"></span><br>So <span data-math=\"w=2\\sqrt2\\left(\\cos\\left(\\dfrac{3\\pi}{4}\\right)+\\mathrm{i}\\sin\\left(\\dfrac{3\\pi}{4}\\right)\\right)\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}z&amp;=1-\\sqrt3\\mathrm{i}\\\\|z|&amp;=\\sqrt{1^2+\\left(-\\sqrt3\\right)^2}=2\\\\\\arctan\\left(-\\sqrt3\\right)&amp;=-\\dfrac{\\pi}{3}\\end{aligned}\"></span></p>",
+      "<p>So <span data-math=\"z=2\\left(\\cos\\left(-\\dfrac{\\pi}{3}\\right)+\\mathrm{i}\\sin\\left(-\\dfrac{\\pi}{3}\\right)\\right)\"></span><br>You can use your calculator to check these.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>Find the modulus and the argument of <span data-math=\"w\"></span> or of <span data-math=\"z\"></span> (arctan with the quadrant taken into account, or from the Argand diagram) <strong>[M1]</strong></p><p><span data-math=\"w=2\\sqrt2\\left(\\cos\\tfrac{3\\pi}{4}+\\mathrm{i}\\sin\\tfrac{3\\pi}{4}\\right)\"></span> and <span data-math=\"z=2\\left(\\cos\\left(-\\tfrac{\\pi}{3}\\right)+\\mathrm{i}\\sin\\left(-\\tfrac{\\pi}{3}\\right)\\right)\"></span> <strong>[A1]</strong></p></details>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad |wz|&amp;=|w||z|=4\\sqrt2\\\\\\arg(wz)&amp;=\\arg w+\\arg z=\\dfrac{3\\pi}{4}+\\left(-\\dfrac{\\pi}{3}\\right)=\\dfrac{5\\pi}{12}\\end{aligned}\"></span></p>",
+      "<p>So <span data-math=\"wz=4\\sqrt2\\left(\\cos\\left(\\dfrac{5\\pi}{12}\\right)+\\mathrm{i}\\sin\\left(\\dfrac{5\\pi}{12}\\right)\\right)\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\left|\\dfrac{w}{z}\\right|&amp;=\\dfrac{|w|}{|z|}=\\dfrac{2\\sqrt2}{2}=\\sqrt2\\\\\\arg w-\\arg z&amp;=\\dfrac{3\\pi}{4}-\\left(-\\dfrac{\\pi}{3}\\right)=\\dfrac{13\\pi}{12}\\quad\\left(\\text{this is out of the range }-\\pi&lt;\\alpha\\le\\pi\\right)\\end{aligned}\"></span></p>",
+      "<p>So <span data-math=\"\\arg\\left(\\dfrac{w}{z}\\right)=\\dfrac{13\\pi}{12}-2\\pi=\\dfrac{-11\\pi}{12}\"></span><br>So <span data-math=\"\\dfrac{w}{z}=\\sqrt2\\left(\\cos\\left(\\dfrac{-11\\pi}{12}\\right)+\\mathrm{i}\\sin\\left(\\dfrac{-11\\pi}{12}\\right)\\right)\"></span><br>You can use your calculator to check these.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>For <span data-math=\"wz\"></span>: multiply the moduli and add the arguments, <span data-math=\"|wz|=4\\sqrt2\"></span> and <span data-math=\"\\arg(wz)=\\tfrac{5\\pi}{12}\"></span> <strong>[M1]</strong></p><p><span data-math=\"wz=4\\sqrt2\\left(\\cos\\tfrac{5\\pi}{12}+\\mathrm{i}\\sin\\tfrac{5\\pi}{12}\\right)\"></span> <strong>[A1]</strong></p><p>For <span data-math=\"\\dfrac{w}{z}\"></span>: divide the moduli and subtract the arguments, <span data-math=\"\\left|\\dfrac wz\\right|=\\sqrt2\"></span> and <span data-math=\"\\arg w-\\arg z=\\tfrac{13\\pi}{12}\"></span> <strong>[M1]</strong></p><p>Adjust the argument to the range <span data-math=\"-\\pi&lt;\\theta\\le\\pi\"></span>: <span data-math=\"\\dfrac wz=\\sqrt2\\left(\\cos\\left(-\\tfrac{11\\pi}{12}\\right)+\\mathrm{i}\\sin\\left(-\\tfrac{11\\pi}{12}\\right)\\right)\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-geometry/assessment/q2",
+    "question": "<p>(a) Illustrate on the same Argand diagram the loci given by<br><span data-math=\"\\mathrm{L}_1=\\{z\\in\\mathbb{C}:|z|=2\\}\"></span><br><span data-math=\"\\mathrm{L}_2=\\left\\{z\\in\\mathbb{C}:\\arg(z+1+\\mathrm{i})=-\\dfrac{3\\pi}{4}\\right\\}\"></span> [3]</p><p>(b) Find, in the form <span data-math=\"x+\\mathrm{i}y\"></span>, the complex number <span data-math=\"z\"></span> which lies on the point of intersection of <span data-math=\"\\mathrm{L}_1\"></span> and <span data-math=\"\\mathrm{L}_2\"></span>. [2]</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\mathrm{L}_1=\\{z\\in\\mathbb{C}:|z|=2\\}\"></span> is a circle radius 2 centred on the origin.</p>",
+      "<p><span data-math=\"\\mathrm{L}_2=\\left\\{z\\in\\mathbb{C}:\\arg(z+1+\\mathrm{i})=-\\dfrac{3\\pi}{4}\\right\\}=\\left\\{z\\in\\mathbb{C}:\\arg(z-(-1-\\mathrm{i}))=-\\dfrac{3\\pi}{4}\\right\\}\"></span></p>",
+      "<p>So, <span data-math=\"\\mathrm{L}_2\"></span> is the half line starting from <span data-math=\"-1-\\mathrm{i}\"></span> at an angle <span data-math=\"-\\dfrac{3\\pi}{4}\"></span> to the positive real axis.</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-2.svg\" alt=\"Argand diagram with the circle with centre the origin and radius 2 marked 2 on the real axis, and a half-line starting at -1 - i (marked with a dot) and going down and to the left. A dashed horizontal line is drawn from -1 - i to the right, and the angle -3 pi/4 between the dashed line and the half-line is marked.\">",
+      "<p>(b) The two loci meet at the point with modulus 2 and argument <span data-math=\"-\\dfrac{3\\pi}{4}\"></span></p>",
+      "<p><span data-math=\"z=2\\cos\\left(-\\dfrac{3\\pi}{4}\\right)+2\\mathrm{i}\\sin\\left(-\\dfrac{3\\pi}{4}\\right)=-\\sqrt2-\\sqrt2\\mathrm{i}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mathrm{L}_1=\\{z\\in\\mathbb{C}:|z|=2\\}\"></span> is a circle radius 2 centred on the origin.</p>",
+      "<p><span data-math=\"\\mathrm{L}_2=\\left\\{z\\in\\mathbb{C}:\\arg(z+1+\\mathrm{i})=-\\dfrac{3\\pi}{4}\\right\\}=\\left\\{z\\in\\mathbb{C}:\\arg(z-(-1-\\mathrm{i}))=-\\dfrac{3\\pi}{4}\\right\\}\"></span></p>",
+      "<p>So, <span data-math=\"\\mathrm{L}_2\"></span> is the half line starting from <span data-math=\"-1-\\mathrm{i}\"></span> at an angle <span data-math=\"-\\dfrac{3\\pi}{4}\"></span> to the positive real axis.</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-2.svg\" alt=\"Argand diagram with the circle with centre the origin and radius 2 marked 2 on the real axis, and a half-line starting at -1 - i (marked with a dot) and going down and to the left. A dashed horizontal line is drawn from -1 - i to the right, and the angle -3 pi/4 between the dashed line and the half-line is marked.\">",
+      "<p>(b) The two loci meet at the point with modulus 2 and argument <span data-math=\"-\\dfrac{3\\pi}{4}\"></span></p>",
+      "<p><span data-math=\"z=2\\cos\\left(-\\dfrac{3\\pi}{4}\\right)+2\\mathrm{i}\\sin\\left(-\\dfrac{3\\pi}{4}\\right)=-\\sqrt2-\\sqrt2\\mathrm{i}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\mathrm{L}_1\"></span>: circle with centre the origin and radius 2 <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{L}_2\"></span>: half-line starting at <span data-math=\"-1-\\mathrm{i}\"></span> (not at the origin) and going down and to the left <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{L}_2\"></span> at the correct angle: <span data-math=\"-\\tfrac{3\\pi}{4}\"></span> to the positive real axis <strong>[B1]</strong></p>",
+      "<p>The intersection has modulus 2 and argument <span data-math=\"-\\tfrac{3\\pi}{4}\"></span> (or equivalent: solving <span data-math=\"y=x\"></span> with <span data-math=\"x^2+y^2=4\"></span> and <span data-math=\"x&lt;-1\"></span>) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"z=-\\sqrt2-\\sqrt2\\mathrm{i}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mathrm{L}_1=\\{z\\in\\mathbb{C}:|z|=2\\}\"></span> is a circle radius 2 centred on the origin.</p>",
+      "<p><span data-math=\"\\mathrm{L}_2=\\left\\{z\\in\\mathbb{C}:\\arg(z+1+\\mathrm{i})=-\\dfrac{3\\pi}{4}\\right\\}=\\left\\{z\\in\\mathbb{C}:\\arg(z-(-1-\\mathrm{i}))=-\\dfrac{3\\pi}{4}\\right\\}\"></span></p>",
+      "<p>So, <span data-math=\"\\mathrm{L}_2\"></span> is the half line starting from <span data-math=\"-1-\\mathrm{i}\"></span> at an angle <span data-math=\"-\\dfrac{3\\pi}{4}\"></span> to the positive real axis.</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-2.svg\" alt=\"Argand diagram with the circle with centre the origin and radius 2 marked 2 on the real axis, and a half-line starting at -1 - i (marked with a dot) and going down and to the left. A dashed horizontal line is drawn from -1 - i to the right, and the angle -3 pi/4 between the dashed line and the half-line is marked.\">",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p><span data-math=\"\\mathrm{L}_1\"></span>: circle with centre the origin and radius 2 <strong>[B1]</strong></p><p><span data-math=\"\\mathrm{L}_2\"></span>: half-line starting at <span data-math=\"-1-\\mathrm{i}\"></span> (not at the origin) and going down and to the left <strong>[B1]</strong></p><p><span data-math=\"\\mathrm{L}_2\"></span> at the correct angle: <span data-math=\"-\\tfrac{3\\pi}{4}\"></span> to the positive real axis <strong>[B1]</strong></p></details>",
+      "<p>(b) The two loci meet at the point with modulus 2 and argument <span data-math=\"-\\dfrac{3\\pi}{4}\"></span></p>",
+      "<p><span data-math=\"z=2\\cos\\left(-\\dfrac{3\\pi}{4}\\right)+2\\mathrm{i}\\sin\\left(-\\dfrac{3\\pi}{4}\\right)=-\\sqrt2-\\sqrt2\\mathrm{i}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>The intersection has modulus 2 and argument <span data-math=\"-\\tfrac{3\\pi}{4}\"></span> (or equivalent: solving <span data-math=\"y=x\"></span> with <span data-math=\"x^2+y^2=4\"></span> and <span data-math=\"x&lt;-1\"></span>) <strong>[M1]</strong></p><p><span data-math=\"z=-\\sqrt2-\\sqrt2\\mathrm{i}\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-geometry/assessment/q3",
+    "question": "<p>Complex numbers <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span> are given by<br><span data-math=\"\\alpha=2\\left(\\cos\\dfrac{\\pi}{8}+\\mathrm{i}\\sin\\dfrac{\\pi}{8}\\right),\\qquad\\beta=4\\sqrt2\\left(\\cos\\dfrac{5\\pi}{8}+\\mathrm{i}\\sin\\dfrac{5\\pi}{8}\\right).\"></span></p><p>(a) Write down the modulus and argument of each of the complex numbers <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span>. Illustrate these two complex numbers on an Argand diagram. [3]</p><p>(b) Indicate a length on your diagram which is equal to <span data-math=\"|\\beta-\\alpha|\"></span>, and show that <span data-math=\"|\\beta-\\alpha|=6\"></span>. [3]</p><p>(c) On your diagram, draw and label<br>(A) the locus L of points representing complex numbers <span data-math=\"z\"></span> such that <span data-math=\"|z-\\alpha|=6\"></span>,<br>(B) the locus M of points representing complex numbers <span data-math=\"z\"></span> such that <span data-math=\"\\arg(z-\\alpha)=\\dfrac{5\\pi}{8}\"></span>. [4]</p><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(a)}\\quad \\alpha&amp;=2\\left(\\cos\\dfrac{\\pi}{8}+\\mathrm{i}\\sin\\dfrac{\\pi}{8}\\right)\\\\|\\alpha|&amp;=2\\\\\\arg\\alpha&amp;=\\dfrac{\\pi}{8}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\beta&amp;=4\\sqrt2\\left(\\cos\\dfrac{5\\pi}{8}+\\mathrm{i}\\sin\\dfrac{5\\pi}{8}\\right)\\\\|\\beta|&amp;=4\\sqrt2\\\\\\arg\\beta&amp;=\\dfrac{5\\pi}{8}\\end{aligned}\"></span></p>",
+      "<p>(b) The triangle is a right-angled triangle</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-3b.svg\" alt=\"Argand diagram with the point alpha in the first quadrant at modulus 2 and argument pi/8, and the point beta in the second quadrant at modulus 4 root 2 and argument 5 pi/8. The triangle with vertices at the origin, alpha and beta is drawn with a right angle at the origin; the sides are labelled 2, 4 root 2 and the modulus of beta minus alpha, and the angle pi/8 between the real axis and the line to alpha is marked.\">",
+      "<p><span data-math=\"\\begin{aligned}\\text{so }|\\beta-\\alpha|^2&amp;=2^2+\\left(4\\sqrt2\\right)^2\\\\&amp;=4+32\\\\&amp;=36\\\\|\\beta-\\alpha|&amp;=6\\end{aligned}\"></span></p>",
+      "<p>(c)</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-3c.svg\" alt=\"Argand diagram with the points alpha and beta and the right-angled triangle with vertices at the origin, alpha and beta as in part (b). The circle L, centre alpha and passing through beta, is drawn in red. The half-line M, drawn in blue, starts at alpha and rises to the upper left at angle 5 pi/8 to a dashed horizontal line through alpha. The angles pi/8 and 5 pi/8 are marked.\">",
+      "<p>L is a circle, centre <span data-math=\"\\alpha\"></span> and radius 6.<br>M is a half-line starting from <span data-math=\"\\alpha\"></span> and at an angle <span data-math=\"\\tfrac{5\\pi}{8}\"></span> to a line parallel to the real axis.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(a)}\\quad \\alpha&amp;=2\\left(\\cos\\dfrac{\\pi}{8}+\\mathrm{i}\\sin\\dfrac{\\pi}{8}\\right)\\\\|\\alpha|&amp;=2\\\\\\arg\\alpha&amp;=\\dfrac{\\pi}{8}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\beta&amp;=4\\sqrt2\\left(\\cos\\dfrac{5\\pi}{8}+\\mathrm{i}\\sin\\dfrac{5\\pi}{8}\\right)\\\\|\\beta|&amp;=4\\sqrt2\\\\\\arg\\beta&amp;=\\dfrac{5\\pi}{8}\\end{aligned}\"></span></p>",
+      "<p>(b) The triangle is a right-angled triangle</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-3b.svg\" alt=\"Argand diagram with the point alpha in the first quadrant at modulus 2 and argument pi/8, and the point beta in the second quadrant at modulus 4 root 2 and argument 5 pi/8. The triangle with vertices at the origin, alpha and beta is drawn with a right angle at the origin; the sides are labelled 2, 4 root 2 and the modulus of beta minus alpha, and the angle pi/8 between the real axis and the line to alpha is marked.\">",
+      "<p><span data-math=\"\\begin{aligned}\\text{so }|\\beta-\\alpha|^2&amp;=2^2+\\left(4\\sqrt2\\right)^2\\\\&amp;=4+32\\\\&amp;=36\\\\|\\beta-\\alpha|&amp;=6\\end{aligned}\"></span></p>",
+      "<p>(c)</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-3c.svg\" alt=\"Argand diagram with the points alpha and beta and the right-angled triangle with vertices at the origin, alpha and beta as in part (b). The circle L, centre alpha and passing through beta, is drawn in red. The half-line M, drawn in blue, starts at alpha and rises to the upper left at angle 5 pi/8 to a dashed horizontal line through alpha. The angles pi/8 and 5 pi/8 are marked.\">",
+      "<p>L is a circle, centre <span data-math=\"\\alpha\"></span> and radius 6.<br>M is a half-line starting from <span data-math=\"\\alpha\"></span> and at an angle <span data-math=\"\\tfrac{5\\pi}{8}\"></span> to a line parallel to the real axis.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"|\\alpha|=2\"></span> and <span data-math=\"\\arg\\alpha=\\tfrac{\\pi}{8}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"|\\beta|=4\\sqrt2\"></span> and <span data-math=\"\\arg\\beta=\\tfrac{5\\pi}{8}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span> illustrated on an Argand diagram (in the first and second quadrants respectively) <strong>[B1]</strong></p>",
+      "<p>The length <span data-math=\"|\\beta-\\alpha|\"></span> indicated as the third side of the triangle with vertices O, <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span> <strong>[B1]</strong></p>",
+      "<p>The angle at O is <span data-math=\"\\tfrac{5\\pi}{8}-\\tfrac{\\pi}{8}=\\tfrac{\\pi}{2}\"></span> (right angle) and Pythagoras used: <span data-math=\"|\\beta-\\alpha|^2=2^2+\\left(4\\sqrt2\\right)^2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"|\\beta-\\alpha|^2=36\"></span>, so <span data-math=\"|\\beta-\\alpha|=6\"></span> <strong>[A1]</strong></p>",
+      "<p>L drawn as a circle with centre <span data-math=\"\\alpha\"></span> and radius 6 <strong>[B1]</strong></p>",
+      "<p>L passes through <span data-math=\"\\beta\"></span> (as <span data-math=\"|\\beta-\\alpha|=6\"></span>) and is labelled L <strong>[B1]</strong></p>",
+      "<p>M drawn as a half-line starting at <span data-math=\"\\alpha\"></span> (not including <span data-math=\"\\alpha\"></span>) <strong>[B1]</strong></p>",
+      "<p>M at angle <span data-math=\"\\tfrac{5\\pi}{8}\"></span> to a line parallel to the real axis, and labelled M <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(a)}\\quad \\alpha&amp;=2\\left(\\cos\\dfrac{\\pi}{8}+\\mathrm{i}\\sin\\dfrac{\\pi}{8}\\right)\\\\|\\alpha|&amp;=2\\\\\\arg\\alpha&amp;=\\dfrac{\\pi}{8}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\beta&amp;=4\\sqrt2\\left(\\cos\\dfrac{5\\pi}{8}+\\mathrm{i}\\sin\\dfrac{5\\pi}{8}\\right)\\\\|\\beta|&amp;=4\\sqrt2\\\\\\arg\\beta&amp;=\\dfrac{5\\pi}{8}\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p><span data-math=\"|\\alpha|=2\"></span> and <span data-math=\"\\arg\\alpha=\\tfrac{\\pi}{8}\"></span> <strong>[B1]</strong></p><p><span data-math=\"|\\beta|=4\\sqrt2\"></span> and <span data-math=\"\\arg\\beta=\\tfrac{5\\pi}{8}\"></span> <strong>[B1]</strong></p><p><span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span> illustrated on an Argand diagram (in the first and second quadrants respectively) <strong>[B1]</strong></p></details>",
+      "<p>(b) The triangle is a right-angled triangle</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-3b.svg\" alt=\"Argand diagram with the point alpha in the first quadrant at modulus 2 and argument pi/8, and the point beta in the second quadrant at modulus 4 root 2 and argument 5 pi/8. The triangle with vertices at the origin, alpha and beta is drawn with a right angle at the origin; the sides are labelled 2, 4 root 2 and the modulus of beta minus alpha, and the angle pi/8 between the real axis and the line to alpha is marked.\">",
+      "<p><span data-math=\"\\begin{aligned}\\text{so }|\\beta-\\alpha|^2&amp;=2^2+\\left(4\\sqrt2\\right)^2\\\\&amp;=4+32\\\\&amp;=36\\\\|\\beta-\\alpha|&amp;=6\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1]</summary><p>The length <span data-math=\"|\\beta-\\alpha|\"></span> indicated as the third side of the triangle with vertices O, <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span> <strong>[B1]</strong></p><p>The angle at O is <span data-math=\"\\tfrac{5\\pi}{8}-\\tfrac{\\pi}{8}=\\tfrac{\\pi}{2}\"></span> (right angle) and Pythagoras used: <span data-math=\"|\\beta-\\alpha|^2=2^2+\\left(4\\sqrt2\\right)^2\"></span> <strong>[M1]</strong></p><p><span data-math=\"|\\beta-\\alpha|^2=36\"></span>, so <span data-math=\"|\\beta-\\alpha|=6\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(c)</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-3c.svg\" alt=\"Argand diagram with the points alpha and beta and the right-angled triangle with vertices at the origin, alpha and beta as in part (b). The circle L, centre alpha and passing through beta, is drawn in red. The half-line M, drawn in blue, starts at alpha and rises to the upper left at angle 5 pi/8 to a dashed horizontal line through alpha. The angles pi/8 and 5 pi/8 are marked.\">",
+      "<p>L is a circle, centre <span data-math=\"\\alpha\"></span> and radius 6.<br>M is a half-line starting from <span data-math=\"\\alpha\"></span> and at an angle <span data-math=\"\\tfrac{5\\pi}{8}\"></span> to a line parallel to the real axis.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1] [B1]</summary><p>L drawn as a circle with centre <span data-math=\"\\alpha\"></span> and radius 6 <strong>[B1]</strong></p><p>L passes through <span data-math=\"\\beta\"></span> (as <span data-math=\"|\\beta-\\alpha|=6\"></span>) and is labelled L <strong>[B1]</strong></p><p>M drawn as a half-line starting at <span data-math=\"\\alpha\"></span> (not including <span data-math=\"\\alpha\"></span>) <strong>[B1]</strong></p><p>M at angle <span data-math=\"\\tfrac{5\\pi}{8}\"></span> to a line parallel to the real axis, and labelled M <strong>[B1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-geometry/assessment/q4",
+    "question": "<p>In this question you must show detailed reasoning.</p><p>(a) The region R is described by the set of points <span data-math=\"z\"></span> on an Argand diagram for which<br><span data-math=\"\\{z\\in\\mathbb{C}:1\\le|z-(4+\\mathrm{i})|\\le4\\}\\cap\\left\\{z\\in\\mathbb{C}:\\dfrac{\\pi}{6}\\le\\arg(z-(4+\\mathrm{i}))\\le\\dfrac{\\pi}{3}\\right\\}\"></span><br>Calculate the area of the region R. [6]</p><p>(b) Prove that the point <span data-math=\"6+4\\mathrm{i}\"></span> lies inside the region R. [3]</p><p><span class=\"marks\">(9)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\{z\\in\\mathbb{C}:1\\le|z-(4+\\mathrm{i})|\\le4\\}\"></span> is shown by two circles centred on <span data-math=\"4+\\mathrm{i}\"></span> with radii 1 and 4</p>",
+      "<p><span data-math=\"\\left\\{z\\in\\mathbb{C}:\\dfrac{\\pi}{6}\\le\\arg(z-(4+\\mathrm{i}))\\le\\dfrac{\\pi}{3}\\right\\}\"></span> are two half lines starting at <span data-math=\"4+\\mathrm{i}\"></span> (but not including <span data-math=\"4+\\mathrm{i}\"></span>) at angles <span data-math=\"\\dfrac{\\pi}{6}\"></span> and <span data-math=\"\\dfrac{\\pi}{3}\"></span> to the positive real axis.</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-4.svg\" alt=\"Argand diagram with two circles centred at 4 + i with radii 1 and 4, and two half-lines from 4 + i at angles pi/6 and pi/3 to the positive real axis. The region R between the two circles and between the two half-lines is shaded and labelled R.\">",
+      "<p><span data-math=\"\\begin{aligned}\\text{Area of shaded region R}&amp;=\\dfrac12\\left(4^2-1^2\\right)\\left(\\dfrac{\\pi}{3}-\\dfrac{\\pi}{6}\\right)\\\\&amp;=\\dfrac{5\\pi}{4}\\end{aligned}\"></span></p>",
+      "<p>(b) Let <span data-math=\"z=6+4\\mathrm{i}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}z-(4+\\mathrm{i})&amp;=6+4\\mathrm{i}-(4+\\mathrm{i})\\\\&amp;=2+3\\mathrm{i}\\\\\\left|z-(4+\\mathrm{i})\\right|&amp;=\\sqrt{2^2+3^2}=\\sqrt{13}\\end{aligned}\"></span></p>",
+      "<p>Since <span data-math=\"1=\\sqrt1\"></span> and <span data-math=\"4=\\sqrt{16}\"></span> then <span data-math=\"\\sqrt1&lt;\\sqrt{13}&lt;\\sqrt{16}\"></span> and so <span data-math=\"1\\le\\left|z-(4+\\mathrm{i})\\right|\\le4\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\mathrm{Arg}(z-(4+\\mathrm{i}))&amp;=\\mathrm{Arg}(2+3\\mathrm{i})\\\\&amp;=\\arctan\\left(\\dfrac32\\right)\\\\&amp;=0.983\\text{ rads to 3 s.f.}\\end{aligned}\"></span></p>",
+      "<p>Since <span data-math=\"\\dfrac{\\pi}{6}&lt;0.983&lt;\\dfrac{\\pi}{3}\"></span> then <span data-math=\"\\dfrac{\\pi}{6}\\le\\arg(z-(4+\\mathrm{i}))\\le\\dfrac{\\pi}{3}\"></span><br>Hence the point <span data-math=\"6+4\\mathrm{i}\"></span> lies within the region R.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\{z\\in\\mathbb{C}:1\\le|z-(4+\\mathrm{i})|\\le4\\}\"></span> is shown by two circles centred on <span data-math=\"4+\\mathrm{i}\"></span> with radii 1 and 4</p>",
+      "<p><span data-math=\"\\left\\{z\\in\\mathbb{C}:\\dfrac{\\pi}{6}\\le\\arg(z-(4+\\mathrm{i}))\\le\\dfrac{\\pi}{3}\\right\\}\"></span> are two half lines starting at <span data-math=\"4+\\mathrm{i}\"></span> (but not including <span data-math=\"4+\\mathrm{i}\"></span>) at angles <span data-math=\"\\dfrac{\\pi}{6}\"></span> and <span data-math=\"\\dfrac{\\pi}{3}\"></span> to the positive real axis.</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-4.svg\" alt=\"Argand diagram with two circles centred at 4 + i with radii 1 and 4, and two half-lines from 4 + i at angles pi/6 and pi/3 to the positive real axis. The region R between the two circles and between the two half-lines is shaded and labelled R.\">",
+      "<p><span data-math=\"\\begin{aligned}\\text{Area of shaded region R}&amp;=\\dfrac12\\left(4^2-1^2\\right)\\left(\\dfrac{\\pi}{3}-\\dfrac{\\pi}{6}\\right)\\\\&amp;=\\dfrac{5\\pi}{4}\\end{aligned}\"></span></p>",
+      "<p>(b) Let <span data-math=\"z=6+4\\mathrm{i}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}z-(4+\\mathrm{i})&amp;=6+4\\mathrm{i}-(4+\\mathrm{i})\\\\&amp;=2+3\\mathrm{i}\\\\\\left|z-(4+\\mathrm{i})\\right|&amp;=\\sqrt{2^2+3^2}=\\sqrt{13}\\end{aligned}\"></span></p>",
+      "<p>Since <span data-math=\"1=\\sqrt1\"></span> and <span data-math=\"4=\\sqrt{16}\"></span> then <span data-math=\"\\sqrt1&lt;\\sqrt{13}&lt;\\sqrt{16}\"></span> and so <span data-math=\"1\\le\\left|z-(4+\\mathrm{i})\\right|\\le4\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\mathrm{Arg}(z-(4+\\mathrm{i}))&amp;=\\mathrm{Arg}(2+3\\mathrm{i})\\\\&amp;=\\arctan\\left(\\dfrac32\\right)\\\\&amp;=0.983\\text{ rads to 3 s.f.}\\end{aligned}\"></span></p>",
+      "<p>Since <span data-math=\"\\dfrac{\\pi}{6}&lt;0.983&lt;\\dfrac{\\pi}{3}\"></span> then <span data-math=\"\\dfrac{\\pi}{6}\\le\\arg(z-(4+\\mathrm{i}))\\le\\dfrac{\\pi}{3}\"></span><br>Hence the point <span data-math=\"6+4\\mathrm{i}\"></span> lies within the region R.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Circles with centre <span data-math=\"4+\\mathrm{i}\"></span> and radii 1 and 4 identified <strong>[B1]</strong></p>",
+      "<p>Half-lines from <span data-math=\"4+\\mathrm{i}\"></span> at angles <span data-math=\"\\tfrac{\\pi}{6}\"></span> and <span data-math=\"\\tfrac{\\pi}{3}\"></span> identified, so the angle between them is <span data-math=\"\\tfrac{\\pi}{3}-\\tfrac{\\pi}{6}=\\tfrac{\\pi}{6}\"></span> <strong>[B1]</strong></p>",
+      "<p>Area of a sector <span data-math=\"\\tfrac12r^2\\theta\"></span> used for the outer circle <strong>[M1]</strong></p>",
+      "<p>Inner sector subtracted: <span data-math=\"\\tfrac12\\left(4^2-1^2\\right)\\theta\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\tfrac12\\left(4^2-1^2\\right)\\left(\\tfrac{\\pi}{3}-\\tfrac{\\pi}{6}\\right)\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\tfrac{5\\pi}{4}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"z-(4+\\mathrm{i})=2+3\\mathrm{i}\"></span> and its modulus <span data-math=\"\\sqrt{13}\"></span> <strong>[M1]</strong></p>",
+      "<p>Its argument <span data-math=\"\\arctan\\tfrac32=0.983\"></span> (3 s.f.) <strong>[M1]</strong></p>",
+      "<p>Both conditions verified: <span data-math=\"1&lt;\\sqrt{13}&lt;4\"></span> and <span data-math=\"\\tfrac{\\pi}{6}&lt;0.983&lt;\\tfrac{\\pi}{3}\"></span>, so <span data-math=\"6+4\\mathrm{i}\"></span> lies within R <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\{z\\in\\mathbb{C}:1\\le|z-(4+\\mathrm{i})|\\le4\\}\"></span> is shown by two circles centred on <span data-math=\"4+\\mathrm{i}\"></span> with radii 1 and 4</p>",
+      "<p><span data-math=\"\\left\\{z\\in\\mathbb{C}:\\dfrac{\\pi}{6}\\le\\arg(z-(4+\\mathrm{i}))\\le\\dfrac{\\pi}{3}\\right\\}\"></span> are two half lines starting at <span data-math=\"4+\\mathrm{i}\"></span> (but not including <span data-math=\"4+\\mathrm{i}\"></span>) at angles <span data-math=\"\\dfrac{\\pi}{6}\"></span> and <span data-math=\"\\dfrac{\\pi}{3}\"></span> to the positive real axis.</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-4.svg\" alt=\"Argand diagram with two circles centred at 4 + i with radii 1 and 4, and two half-lines from 4 + i at angles pi/6 and pi/3 to the positive real axis. The region R between the two circles and between the two half-lines is shaded and labelled R.\">",
+      "<p><span data-math=\"\\begin{aligned}\\text{Area of shaded region R}&amp;=\\dfrac12\\left(4^2-1^2\\right)\\left(\\dfrac{\\pi}{3}-\\dfrac{\\pi}{6}\\right)\\\\&amp;=\\dfrac{5\\pi}{4}\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [M1] [M1] [A1] [A1]</summary><p>Circles with centre <span data-math=\"4+\\mathrm{i}\"></span> and radii 1 and 4 identified <strong>[B1]</strong></p><p>Half-lines from <span data-math=\"4+\\mathrm{i}\"></span> at angles <span data-math=\"\\tfrac{\\pi}{6}\"></span> and <span data-math=\"\\tfrac{\\pi}{3}\"></span> identified, so the angle between them is <span data-math=\"\\tfrac{\\pi}{3}-\\tfrac{\\pi}{6}=\\tfrac{\\pi}{6}\"></span> <strong>[B1]</strong></p><p>Area of a sector <span data-math=\"\\tfrac12r^2\\theta\"></span> used for the outer circle <strong>[M1]</strong></p><p>Inner sector subtracted: <span data-math=\"\\tfrac12\\left(4^2-1^2\\right)\\theta\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\tfrac12\\left(4^2-1^2\\right)\\left(\\tfrac{\\pi}{3}-\\tfrac{\\pi}{6}\\right)\"></span> <strong>[A1]</strong></p><p><span data-math=\"\\tfrac{5\\pi}{4}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(b) Let <span data-math=\"z=6+4\\mathrm{i}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}z-(4+\\mathrm{i})&amp;=6+4\\mathrm{i}-(4+\\mathrm{i})\\\\&amp;=2+3\\mathrm{i}\\\\\\left|z-(4+\\mathrm{i})\\right|&amp;=\\sqrt{2^2+3^2}=\\sqrt{13}\\end{aligned}\"></span></p>",
+      "<p>Since <span data-math=\"1=\\sqrt1\"></span> and <span data-math=\"4=\\sqrt{16}\"></span> then <span data-math=\"\\sqrt1&lt;\\sqrt{13}&lt;\\sqrt{16}\"></span> and so <span data-math=\"1\\le\\left|z-(4+\\mathrm{i})\\right|\\le4\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\mathrm{Arg}(z-(4+\\mathrm{i}))&amp;=\\mathrm{Arg}(2+3\\mathrm{i})\\\\&amp;=\\arctan\\left(\\dfrac32\\right)\\\\&amp;=0.983\\text{ rads to 3 s.f.}\\end{aligned}\"></span></p>",
+      "<p>Since <span data-math=\"\\dfrac{\\pi}{6}&lt;0.983&lt;\\dfrac{\\pi}{3}\"></span> then <span data-math=\"\\dfrac{\\pi}{6}\\le\\arg(z-(4+\\mathrm{i}))\\le\\dfrac{\\pi}{3}\"></span><br>Hence the point <span data-math=\"6+4\\mathrm{i}\"></span> lies within the region R.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1]</summary><p><span data-math=\"z-(4+\\mathrm{i})=2+3\\mathrm{i}\"></span> and its modulus <span data-math=\"\\sqrt{13}\"></span> <strong>[M1]</strong></p><p>Its argument <span data-math=\"\\arctan\\tfrac32=0.983\"></span> (3 s.f.) <strong>[M1]</strong></p><p>Both conditions verified: <span data-math=\"1&lt;\\sqrt{13}&lt;4\"></span> and <span data-math=\"\\tfrac{\\pi}{6}&lt;0.983&lt;\\tfrac{\\pi}{3}\"></span>, so <span data-math=\"6+4\\mathrm{i}\"></span> lies within R <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-geometry/assessment/q5",
+    "question": "<p>(a) Describe in words the locus <span data-math=\"\\mathrm{L}_1\"></span> of points representing complex numbers <span data-math=\"w\"></span> which satisfy<br><span data-math=\"|w-9\\mathrm{i}|=|w-12|\"></span>.<br>Draw a diagram showing <span data-math=\"\\mathrm{L}_1\"></span>. [3]</p><p>The locus <span data-math=\"\\mathrm{L}_2\"></span> consists of the points representing complex numbers <span data-math=\"z\"></span> for which <span data-math=\"|z-9\\mathrm{i}|=2|z-12|\"></span>.</p><p>(b) By writing <span data-math=\"z=x+y\\mathrm{i}\"></span>, where <span data-math=\"x\"></span> and <span data-math=\"y\"></span> are real, obtain an equation relating <span data-math=\"x\"></span> and <span data-math=\"y\"></span>, and hence show that <span data-math=\"\\mathrm{L}_2\"></span> is a circle. Give the centre and radius of this circle. [5]</p><p>(c) Hence write down an equation for <span data-math=\"\\mathrm{L}_2\"></span> in which <span data-math=\"z\"></span> occurs only once. [2]</p><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\mathrm{L}_1\"></span> is the perpendicular bisector of a line joining the points <span data-math=\"z=12\"></span> and <span data-math=\"z=9\\mathrm{i}\"></span> on the Argand diagram.</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-5.svg\" alt=\"Argand diagram with the point A at 9i on the imaginary axis and the point B at 12 on the real axis, joined by a dotted line. The line L1, drawn in blue, passes through the midpoint of AB at right angles to it, and rises steeply to the right.\">",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad |z-9\\mathrm{i}|&amp;=2|z-12|\\\\|x+\\mathrm{i}y-9\\mathrm{i}|&amp;=2|x+\\mathrm{i}y-12|\\\\\\sqrt{x^2+(y-9)^2}&amp;=2\\sqrt{(x-12)^2+y^2}\\\\x^2+(y-9)^2&amp;=4\\left((x-12)^2+y^2\\right)\\\\x^2+y^2-18y+81&amp;=4x^2-96x+576+4y^2\\\\3x^2-96x+3y^2+18y+495&amp;=0\\\\x^2-32x+y^2+6y+165&amp;=0\\\\(x-16)^2-256+(y+3)^2-9+165&amp;=0\\\\(x-16)^2+(y+3)^2&amp;=100\\end{aligned}\"></span></p>",
+      "<p>This is a circle, centre <span data-math=\"(16,-3)\"></span>, radius 10.</p>",
+      "<p>(c) <span data-math=\"|z-16+3\\mathrm{i}|=10\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mathrm{L}_1\"></span> is the perpendicular bisector of a line joining the points <span data-math=\"z=12\"></span> and <span data-math=\"z=9\\mathrm{i}\"></span> on the Argand diagram.</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-5.svg\" alt=\"Argand diagram with the point A at 9i on the imaginary axis and the point B at 12 on the real axis, joined by a dotted line. The line L1, drawn in blue, passes through the midpoint of AB at right angles to it, and rises steeply to the right.\">",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad |z-9\\mathrm{i}|&amp;=2|z-12|\\\\|x+\\mathrm{i}y-9\\mathrm{i}|&amp;=2|x+\\mathrm{i}y-12|\\\\\\sqrt{x^2+(y-9)^2}&amp;=2\\sqrt{(x-12)^2+y^2}\\\\x^2+(y-9)^2&amp;=4\\left((x-12)^2+y^2\\right)\\\\x^2+y^2-18y+81&amp;=4x^2-96x+576+4y^2\\\\3x^2-96x+3y^2+18y+495&amp;=0\\\\x^2-32x+y^2+6y+165&amp;=0\\\\(x-16)^2-256+(y+3)^2-9+165&amp;=0\\\\(x-16)^2+(y+3)^2&amp;=100\\end{aligned}\"></span></p>",
+      "<p>This is a circle, centre <span data-math=\"(16,-3)\"></span>, radius 10.</p>",
+      "<p>(c) <span data-math=\"|z-16+3\\mathrm{i}|=10\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>The points <span data-math=\"9\\mathrm{i}\"></span> and <span data-math=\"12\"></span> (A and B) marked, or <span data-math=\"\\mathrm{L}_1\"></span> described as the perpendicular bisector of the line joining them <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{L}_1\"></span> drawn as a straight line through the midpoint of AB <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{L}_1\"></span> drawn perpendicular to AB (gradient <span data-math=\"\\tfrac43\"></span>) <strong>[B1]</strong></p>",
+      "<p>Substitute <span data-math=\"z=x+\\mathrm{i}y\"></span> and square both sides: <span data-math=\"x^2+(y-9)^2=4\\left((x-12)^2+y^2\\right)\"></span> <strong>[M1]</strong></p>",
+      "<p>Correct equation <span data-math=\"x^2+(y-9)^2=4\\left((x-12)^2+y^2\\right)\"></span> <strong>[A1]</strong></p>",
+      "<p>Expand and rearrange: <span data-math=\"x^2-32x+y^2+6y+165=0\"></span> <strong>[M1]</strong></p>",
+      "<p>Complete the square: <span data-math=\"(x-16)^2+(y+3)^2=100\"></span> <strong>[M1]</strong></p>",
+      "<p>Circle, centre <span data-math=\"(16,-3)\"></span>, radius 10 <strong>[A1]</strong></p>",
+      "<p>Centre <span data-math=\"16-3\\mathrm{i}\"></span> and radius 10 used in the form <span data-math=\"|z-c|=r\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"|z-16+3\\mathrm{i}|=10\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mathrm{L}_1\"></span> is the perpendicular bisector of a line joining the points <span data-math=\"z=12\"></span> and <span data-math=\"z=9\\mathrm{i}\"></span> on the Argand diagram.</p>",
+      "<img src=\"resources/im/fcp1-complex-geometry-ta-5.svg\" alt=\"Argand diagram with the point A at 9i on the imaginary axis and the point B at 12 on the real axis, joined by a dotted line. The line L1, drawn in blue, passes through the midpoint of AB at right angles to it, and rises steeply to the right.\">",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p>The points <span data-math=\"9\\mathrm{i}\"></span> and <span data-math=\"12\"></span> (A and B) marked, or <span data-math=\"\\mathrm{L}_1\"></span> described as the perpendicular bisector of the line joining them <strong>[B1]</strong></p><p><span data-math=\"\\mathrm{L}_1\"></span> drawn as a straight line through the midpoint of AB <strong>[B1]</strong></p><p><span data-math=\"\\mathrm{L}_1\"></span> drawn perpendicular to AB (gradient <span data-math=\"\\tfrac43\"></span>) <strong>[B1]</strong></p></details>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad |z-9\\mathrm{i}|&amp;=2|z-12|\\\\|x+\\mathrm{i}y-9\\mathrm{i}|&amp;=2|x+\\mathrm{i}y-12|\\\\\\sqrt{x^2+(y-9)^2}&amp;=2\\sqrt{(x-12)^2+y^2}\\\\x^2+(y-9)^2&amp;=4\\left((x-12)^2+y^2\\right)\\\\x^2+y^2-18y+81&amp;=4x^2-96x+576+4y^2\\\\3x^2-96x+3y^2+18y+495&amp;=0\\\\x^2-32x+y^2+6y+165&amp;=0\\\\(x-16)^2-256+(y+3)^2-9+165&amp;=0\\\\(x-16)^2+(y+3)^2&amp;=100\\end{aligned}\"></span></p>",
+      "<p>This is a circle, centre <span data-math=\"(16,-3)\"></span>, radius 10.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [M1] [A1]</summary><p>Substitute <span data-math=\"z=x+\\mathrm{i}y\"></span> and square both sides: <span data-math=\"x^2+(y-9)^2=4\\left((x-12)^2+y^2\\right)\"></span> <strong>[M1]</strong></p><p>Correct equation <span data-math=\"x^2+(y-9)^2=4\\left((x-12)^2+y^2\\right)\"></span> <strong>[A1]</strong></p><p>Expand and rearrange: <span data-math=\"x^2-32x+y^2+6y+165=0\"></span> <strong>[M1]</strong></p><p>Complete the square: <span data-math=\"(x-16)^2+(y+3)^2=100\"></span> <strong>[M1]</strong></p><p>Circle, centre <span data-math=\"(16,-3)\"></span>, radius 10 <strong>[A1]</strong></p></details>",
+      "<p>(c) <span data-math=\"|z-16+3\\mathrm{i}|=10\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>Centre <span data-math=\"16-3\\mathrm{i}\"></span> and radius 10 used in the form <span data-math=\"|z-c|=r\"></span> <strong>[M1]</strong></p><p><span data-math=\"|z-16+3\\mathrm{i}|=10\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  }
+]

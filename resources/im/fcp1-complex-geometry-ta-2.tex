@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.55cm,y=0.55cm,font=\small]
+\fill[green!18] (-1,-1)--(-0.4,-1) arc[start angle=0,end angle=-135,radius=0.6]--cycle;
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (-3.6,0)--(4.2,0) node[right,inner sep=2pt,text=black]{Re};
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (0,-3.3)--(0,2.8) node[above,inner sep=2pt,text=black]{Im};
+\begin{scope}\clip (-3.6,-3.3) rectangle (3.9,2.5);
+\draw[black!70,thick] (0,0) circle (2);
+\draw[black!70,thick,shorten <=1.8pt] (-1,-1)--(-3.3,-3.3);
+\draw[gray!70,dash pattern=on 3pt off 2.5pt] (-1,-1)--(3.9,-1);
+\draw[green!45!black,thin] (-0.4,-1) arc[start angle=0,end angle=-135,radius=0.6];
+\end{scope}
+\fill[blue!85!black] (-1,-1) circle (1.8pt);
+\node[anchor=south,inner sep=2pt,text=blue!85!black] at (-1,-0.78){$-1-\mathrm{i}$};
+\node[anchor=center,inner sep=2pt,text=black] at (2.25,0.22){$2$};
+\node[anchor=center,inner sep=2pt,text=black] at (-1,-2.6){$-\frac{3\pi}{4}$};
+\end{tikzpicture}
+\end{document}

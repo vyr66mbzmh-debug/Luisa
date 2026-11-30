@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.45cm,y=0.45cm,font=\small]
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (-7.7,0)--(5.9,0) node[right,inner sep=2pt,text=black]{Re};
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (0,-4.6)--(0,4.9) node[above,inner sep=2pt,text=black]{Im};
+\draw[black!75] (-7,0.06)--(-7,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-7$};
+\draw[black!75] (-6,0.06)--(-6,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-6$};
+\draw[black!75] (-5,0.06)--(-5,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-5$};
+\draw[black!75] (-4,0.06)--(-4,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-4$};
+\draw[black!75] (-3,0.06)--(-3,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-3$};
+\draw[black!75] (-2,0.06)--(-2,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-2$};
+\draw[black!75] (-1,0.06)--(-1,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-1$};
+\draw[black!75] (1,0.06)--(1,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$1$};
+\draw[black!75] (2,0.06)--(2,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$2$};
+\draw[black!75] (3,0.06)--(3,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$3$};
+\draw[black!75] (4,0.06)--(4,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$4$};
+\draw[black!75] (5,0.06)--(5,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$5$};
+\draw[black!75] (0.06,-4)--(-0.06,-4) node[left,inner sep=2pt,font=\scriptsize,text=black]{$-4$};
+\draw[black!75] (0.06,-3)--(-0.06,-3) node[left,inner sep=2pt,font=\scriptsize,text=black]{$-3$};
+\draw[black!75] (0.06,-2)--(-0.06,-2) node[left,inner sep=2pt,font=\scriptsize,text=black]{$-2$};
+\draw[black!75] (0.06,-1)--(-0.06,-1) node[left,inner sep=2pt,font=\scriptsize,text=black]{$-1$};
+\draw[black!75] (0.06,1)--(-0.06,1) node[left,inner sep=2pt,font=\scriptsize,text=black]{$1$};
+\draw[black!75] (0.06,2)--(-0.06,2) node[left,inner sep=2pt,font=\scriptsize,text=black]{$2$};
+\draw[black!75] (0.06,3)--(-0.06,3) node[left,inner sep=2pt,font=\scriptsize,text=black]{$3$};
+\draw[black!75] (0.06,4)--(-0.06,4) node[left,inner sep=2pt,font=\scriptsize,text=black]{$4$};
+\node[anchor=north east,inner sep=1.5pt,font=\scriptsize] at (0,0){$0$};
+\begin{scope}\clip (-7.7,-4.6) rectangle (5.6,4.6);
+\draw[blue!85!black,thick] (1,0) circle (3);
+\draw[blue!85!black,thick] (-3,0) circle (3);
+\end{scope}
+\node[rectangle,fill=red,minimum size=3.2pt,inner sep=0pt] at (-1,2.2361){};
+\node[rectangle,fill=red,minimum size=3.2pt,inner sep=0pt] at (-1,-2.2361){};
+\end{tikzpicture}
+\end{document}

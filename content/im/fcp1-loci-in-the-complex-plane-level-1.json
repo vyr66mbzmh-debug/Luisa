@@ -1,0 +1,46 @@
+[
+  {
+    "id": "im/fcp1-loci-in-the-complex-plane/level-1/q1",
+    "question": "<p>For each of the following draw an Argand diagram showing the points <span data-math=\"z\"></span> for which</p><ol type=\"i\"><li><span data-math=\"|z|=3\"></span></li><li><span data-math=\"|z-2|=5\"></span></li><li><span data-math=\"|z-1-2\\mathrm{i}|=3\"></span></li><li><span data-math=\"|z+1|=|z-3|\"></span></li></ol>",
+    "steps": [
+      "<p>(i) Circle, centre <span data-math=\"(0,0)\"></span>, radius 3</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q1i.svg\" alt=\"Argand diagram on a unit grid with the circle with centre the origin and radius 3. The real axis is marked from -5 to 6 and the imaginary axis from -3 to 4.\">",
+      "<p>(ii) Circle, centre <span data-math=\"(2,0)\"></span>, radius 5</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q1ii.svg\" alt=\"Argand diagram on a unit grid with the circle with centre 2 on the real axis (marked with a dot) and radius 5. The real axis is marked from -7 to 11 and the imaginary axis from -5 to 6.\">",
+      "<p>(iii) Circle, centre <span data-math=\"(1,2)\"></span>, radius 3</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q1iii.svg\" alt=\"Argand diagram on a unit grid with the circle with centre 1 + 2i (marked with a dot) and radius 3. The real axis is marked from -5 to 7 and the imaginary axis from -2 to 5.\">",
+      "<p>(iv) <span data-math=\"|z+1|=|z-3|\"></span><br>This is the perpendicular bisector of a line joining the points <span data-math=\"(3,0)\"></span> and <span data-math=\"(-1,0)\"></span>.</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q1iv.svg\" alt=\"Argand diagram on a unit grid with the points -1 and 3 on the real axis marked with dots and the vertical line through 1, the perpendicular bisector of the line joining them.\">"
+    ]
+  },
+  {
+    "id": "im/fcp1-loci-in-the-complex-plane/level-1/q2",
+    "question": "<p>Given that <span data-math=\"z_1=1+3\\mathrm{i}\"></span></p><ol type=\"i\"><li>Sketch on an Argand diagram the locus of <span data-math=\"|z-z_1|=3\"></span>.</li><li>Sketch on an Argand diagram the locus of <span data-math=\"\\arg(z-z_1)=\\dfrac{\\pi}{3}\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) The locus is the circle with centre <span data-math=\"z_1=1+3\\mathrm{i}\"></span> and radius 3.</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q2i.svg\" alt=\"Argand diagram on a grid with no numbers marked. The circle has centre z1 (marked with a dot, one unit right and three up from the origin) and radius 3, and touches the real axis.\">",
+      "<p>(ii) The locus is the half-line starting at <span data-math=\"z_1\"></span> at an angle <span data-math=\"\\dfrac{\\pi}{3}\"></span> to the positive real axis.</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q2ii.svg\" alt=\"Argand diagram on a grid with no numbers marked. A half-line starts at the point z1 (marked with a dot, one unit right and three up from the origin) and rises to the upper right. A dashed horizontal line from z1 is drawn and the angle between it and the half-line is marked pi/3.\">"
+    ]
+  },
+  {
+    "id": "im/fcp1-loci-in-the-complex-plane/level-1/q3",
+    "question": "<p>Draw an Argand diagram showing the set of points <span data-math=\"z\"></span> for which the following conditions are true:</p><ol type=\"i\"><li><span data-math=\"\\arg z=\\dfrac{\\pi}{4}\"></span></li><li><span data-math=\"\\arg(z-2)=\\dfrac{2\\pi}{3}\"></span></li><li><span data-math=\"\\dfrac{\\pi}{6}\\le\\arg(z-\\mathrm{i})\\le\\dfrac{\\pi}{2}\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\arg z=\\dfrac{\\pi}{4}\"></span> is the half-line starting at the origin at an angle <span data-math=\"\\dfrac{\\pi}{4}\"></span> to the positive real axis.</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q3i.svg\" alt=\"Argand diagram on a grid with no numbers marked. A half-line starts at the origin (open circle) and rises at an angle pi/4 to the positive real axis; the angle is marked pi/4.\">",
+      "<p>(ii) <span data-math=\"\\arg(z-2)=\\dfrac{2\\pi}{3}\"></span> is the half-line starting at 2 at an angle <span data-math=\"\\dfrac{2\\pi}{3}\"></span> to the positive real axis.</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q3ii.svg\" alt=\"Argand diagram on a grid with no numbers marked. A half-line starts at the point 2 on the real axis (open circle) and rises to the upper left at an angle 2 pi/3 to the positive real axis; the angle is marked 2 pi/3.\">",
+      "<p>(iii) The boundaries are the half-lines starting at <span data-math=\"\\mathrm{i}\"></span>, one at an angle <span data-math=\"\\dfrac{\\pi}{6}\"></span> to the positive real axis and the other along the positive imaginary axis; the region between them is shaded.</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q3iii.svg\" alt=\"Argand diagram on a grid with no numbers marked. The point i on the imaginary axis is shown as an open circle. The region between the vertical half-line going up from i and the half-line from i at angle pi/6 to the positive real axis is shaded; both half-lines are drawn as solid lines. A dashed horizontal line from i is drawn and the angle pi/6 is marked.\">"
+    ]
+  },
+  {
+    "id": "im/fcp1-loci-in-the-complex-plane/level-1/q4",
+    "question": "<p>Draw an Argand diagram to show the locus of <span data-math=\"z\"></span> in each of the following cases:</p><ol type=\"i\"><li><span data-math=\"|z-4|=|z-6|\"></span></li><li><span data-math=\"|z-2|=|z+4|\"></span></li><li><span data-math=\"|z-(2+2\\mathrm{i})|=|z+(2+2\\mathrm{i})|\"></span></li><li><span data-math=\"|z+4+\\mathrm{i}|=|z+4+6\\mathrm{i}|\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"|z-4|=|z-6|\"></span> is the perpendicular bisector of the line joining <span data-math=\"(4,0)\"></span> and <span data-math=\"(6,0)\"></span>, the line <span data-math=\"x=5\"></span>.</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q4i.svg\" alt=\"Argand diagram with the points 4 and 6 on the real axis marked with dots and labelled (4, 0) and (6, 0), and the vertical line through 5, the perpendicular bisector of the line joining them.\">",
+      "<p>(ii) <span data-math=\"|z-2|=|z+4|\"></span> is the perpendicular bisector of the line joining <span data-math=\"(2,0)\"></span> and <span data-math=\"(-4,0)\"></span>, the line <span data-math=\"x=-1\"></span>.</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q4ii.svg\" alt=\"Argand diagram with the points -4 and 2 on the real axis marked with dots and labelled (-4, 0) and (2, 0), and the vertical line through -1, the perpendicular bisector of the line joining them.\">",
+      "<p>(iii) <span data-math=\"|z-(2+2\\mathrm{i})|=|z+(2+2\\mathrm{i})|\"></span> is the perpendicular bisector of the line joining <span data-math=\"(2,2)\"></span> and <span data-math=\"(-2,-2)\"></span>, the line <span data-math=\"y=-x\"></span>.</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q4iii.svg\" alt=\"Argand diagram with the points 2 + 2i and -2 - 2i marked with dots and labelled (2, 2) and (-2, -2), and the line through the origin with gradient -1, the perpendicular bisector of the line joining them.\">",
+      "<p>(iv) <span data-math=\"|z+4+\\mathrm{i}|=|z+4+6\\mathrm{i}|\"></span> is the perpendicular bisector of the line joining <span data-math=\"(-4,-1)\"></span> and <span data-math=\"(-4,-6)\"></span>, the line <span data-math=\"y=-3.5\"></span>.</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q4iv.svg\" alt=\"Argand diagram with the points -4 - i and -4 - 6i marked with dots and labelled (-4, -1) and (-4, -6), and the horizontal line through -3.5i, the perpendicular bisector of the line joining them.\">"
+    ]
+  },
+  {
+    "id": "im/fcp1-loci-in-the-complex-plane/level-1/q5",
+    "question": "<p>On an Argand diagram shade the region representing the complex number <span data-math=\"z\"></span> which satisfies the inequalities:<br><span data-math=\"|z-2|\\le3\"></span> and <span data-math=\"0\\le\\arg z\\le\\dfrac{\\pi}{4}\"></span></p>",
+    "steps": [
+      "<p><span data-math=\"|z-2|\\le3\"></span> is the disc with centre <span data-math=\"(2,0)\"></span> and radius 3, including its boundary. <span data-math=\"0\\le\\arg z\\le\\dfrac{\\pi}{4}\"></span> is the region between the positive real axis and the half-line from the origin at angle <span data-math=\"\\dfrac{\\pi}{4}\"></span>. The required region is where they overlap.</p><img src=\"resources/im/fcp1-loci-in-the-complex-plane-l1-q5.svg\" alt=\"Argand diagram on a unit grid with the circle with centre 2 (marked with a dot) and radius 3, and the half-line from the origin at angle pi/4 to the real axis. The part of the disc between the positive real axis and the half-line is shaded and the angle pi/4 is marked.\">"
+    ]
+  }
+]
