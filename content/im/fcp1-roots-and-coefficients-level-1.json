@@ -1,0 +1,52 @@
+[
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-1/q1",
+    "question": "<p>Find the sum and product of the roots of the following quadratic equations.</p><ol type=\"i\"><li><span data-math=\"2x^2+9x-5=0\"></span></li><li><span data-math=\"5x^2-x+2=0\"></span></li><li><span data-math=\"3x(x+2)=4x-5\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"2x^2+9x-5=0\"></span><br>Sum of roots <span data-math=\"=-\\dfrac ba=-\\dfrac92\"></span><br>Product of roots <span data-math=\"=\\dfrac ca=\\dfrac{-5}{2}=-\\dfrac52\"></span></p>",
+      "<p>(ii) <span data-math=\"5x^2-x+2=0\"></span><br>Sum of roots <span data-math=\"=-\\dfrac ba=-\\dfrac{-1}{5}=\\dfrac15\"></span><br>Product of roots <span data-math=\"=\\dfrac ca=\\dfrac25\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iii)}\\quad 3x(x+2)&amp;=4x-5\\\\3x^2+6x&amp;=4x-5\\\\3x^2+2x+5&amp;=0\\end{aligned}\"></span><br>Sum of roots <span data-math=\"=-\\dfrac ba=-\\dfrac23\"></span><br>Product of roots <span data-math=\"=\\dfrac ca=\\dfrac53\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-1/q2",
+    "question": "<p>The roots of a cubic equation are <span data-math=\"\\alpha\"></span>, <span data-math=\"\\beta\"></span> and <span data-math=\"\\gamma\"></span>. For each of the following cubic equations, find the value of <span data-math=\"\\alpha+\\beta+\\gamma\"></span>, <span data-math=\"\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha\"></span> and <span data-math=\"\\alpha\\beta\\gamma\"></span>.</p><ol type=\"i\"><li><span data-math=\"x^3-3x^2+2x+4=0\"></span></li><li><span data-math=\"2x^3+5x-3=0\"></span></li><li><span data-math=\"3x^3+x^2-4x-1=0\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"x^3-3x^2+2x+4=0\"></span><br><span data-math=\"\\alpha+\\beta+\\gamma=-\\dfrac ba=-\\dfrac{-3}{1}=3\"></span><br><span data-math=\"\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=\\dfrac ca=\\dfrac21=2\"></span><br><span data-math=\"\\alpha\\beta\\gamma=-\\dfrac da=-\\dfrac41=-4\"></span></p>",
+      "<p>(ii) <span data-math=\"2x^3+5x-3=0\"></span><br><span data-math=\"\\alpha+\\beta+\\gamma=-\\dfrac ba=-\\dfrac02=0\"></span><br><span data-math=\"\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=\\dfrac ca=\\dfrac52\"></span><br><span data-math=\"\\alpha\\beta\\gamma=-\\dfrac da=-\\dfrac{-3}{2}=\\dfrac32\"></span></p>",
+      "<p>(iii) <span data-math=\"3x^3+x^2-4x-1=0\"></span><br><span data-math=\"\\alpha+\\beta+\\gamma=-\\dfrac ba=-\\dfrac13\"></span><br><span data-math=\"\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=\\dfrac ca=\\dfrac{-4}{3}=-\\dfrac43\"></span><br><span data-math=\"\\alpha\\beta\\gamma=-\\dfrac da=-\\dfrac{-1}{3}=\\dfrac13\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-1/q3",
+    "question": "<p>The roots of <span data-math=\"3x^2+11x-4=0\"></span> are <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span>.</p><p>Find the quadratic equation with roots</p><ol type=\"i\"><li><span data-math=\"\\alpha-2\"></span> and <span data-math=\"\\beta-2\"></span></li><li><span data-math=\"3\\alpha\"></span> and <span data-math=\"3\\beta\"></span>.</li></ol>",
+    "steps": [
+      "<p><span data-math=\"3x^2+11x-4=0\"></span><br><span data-math=\"\\alpha+\\beta=-\\dfrac{11}{3}\"></span><br><span data-math=\"\\alpha\\beta=-\\dfrac43\"></span></p>",
+      "<p>(i) For the new equation,<br>sum of roots <span data-math=\"=\\alpha-2+\\beta-2=(\\alpha+\\beta)-4\"></span><br><span data-math=\"=-\\tfrac{11}{3}-4=-\\tfrac{23}{3}\"></span><br>and product of roots <span data-math=\"=(\\alpha-2)(\\beta-2)=\\alpha\\beta-2(\\alpha+\\beta)+4\"></span><br><span data-math=\"=-\\tfrac43+\\tfrac{22}{3}+4=10\"></span><br>So for the new equation, <span data-math=\"-\\dfrac ba=-\\dfrac{23}{3}\"></span> and <span data-math=\"\\dfrac ca=10\"></span><br>Taking <span data-math=\"a=3\"></span> gives <span data-math=\"b=23\"></span> and <span data-math=\"c=30\"></span><br>The new equation is <span data-math=\"3x^2+23x+30=0\"></span></p>",
+      "<p>(ii) For the new equation,<br>sum of roots <span data-math=\"=3\\alpha+3\\beta=3(\\alpha+\\beta)\"></span><br><span data-math=\"=3\\times-\\tfrac{11}{3}=-11\"></span><br>and product of roots <span data-math=\"=3\\alpha\\times3\\beta=9\\alpha\\beta\"></span><br><span data-math=\"=9\\times-\\tfrac43=-12\"></span><br>So for the new equation, <span data-math=\"-\\dfrac ba=-11\"></span> and <span data-math=\"\\dfrac ca=-12\"></span><br>Taking <span data-math=\"a=1\"></span> gives <span data-math=\"b=11\"></span> and <span data-math=\"c=-12\"></span><br>The new equation is <span data-math=\"x^2+11x-12=0\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-1/q4",
+    "question": "<p>If <span data-math=\"p+q=5\"></span> and <span data-math=\"p^2+q^2=19\"></span> find the value of <span data-math=\"pq\"></span> and hence write down a quadratic equation with roots <span data-math=\"p\"></span> and <span data-math=\"q\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"p+q=5,\\quad p^2+q^2=19\"></span></p><p><span data-math=\"\\begin{aligned}(p+q)^2&amp;=p^2+q^2+2pq\\\\5^2&amp;=19+2pq\\\\6&amp;=2pq\\\\pq&amp;=3\\end{aligned}\"></span></p><p>Sum of roots <span data-math=\"=-\\dfrac ba\\ \\Rightarrow\\ 5=-\\dfrac ba\\ \\Rightarrow\\ b=-5a\"></span><br>Product of roots <span data-math=\"=\\dfrac ca\\ \\Rightarrow\\ 3=\\dfrac ca\\ \\Rightarrow\\ c=3a\"></span><br>Putting <span data-math=\"a=1\"></span> gives <span data-math=\"b=-5\"></span> and <span data-math=\"c=3\"></span><br>A quadratic equation with roots <span data-math=\"p\"></span> and <span data-math=\"q\"></span> is <span data-math=\"x^2-5x+3=0\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-1/q5",
+    "question": "<p>The roots of the quadratic equation <span data-math=\"x^2+x-6=0\"></span> are <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span>. Find the value of <span data-math=\"\\alpha+\\beta+\\dfrac1\\alpha+\\dfrac1\\beta\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"x^2+x-6=0\"></span><br><span data-math=\"\\alpha+\\beta=-1\"></span><br><span data-math=\"\\alpha\\beta=-6\"></span></p><p><span data-math=\"\\begin{aligned}\\alpha+\\beta+\\dfrac1\\alpha+\\dfrac1\\beta&amp;=\\alpha+\\beta+\\dfrac{\\beta+\\alpha}{\\alpha\\beta}\\\\&amp;=-1+\\dfrac{-1}{-6}\\\\&amp;=-1+\\tfrac16\\\\&amp;=-\\tfrac56\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-1/q6",
+    "question": "<p>Given that <span data-math=\"-1\"></span> and <span data-math=\"4\"></span> are two roots of <span data-math=\"x^3+5x^2+ax+b=0\"></span> find the third root and values for <span data-math=\"a\"></span> and <span data-math=\"b\"></span>.</p>",
+    "steps": [
+      "<p>Sum of roots <span data-math=\"=-5\"></span><br><span data-math=\"\\begin{aligned}-1+4+\\alpha&amp;=-5\\\\\\alpha&amp;=-8\\end{aligned}\"></span><br>The third root is <span data-math=\"-8\"></span>.</p>",
+      "<p><span data-math=\"\\sum\\alpha\\beta=a\"></span><br><span data-math=\"\\begin{aligned}(-1\\times4)+(4\\times-8)+(-8\\times-1)&amp;=a\\\\-4-32+8&amp;=a\\\\a&amp;=-28\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\alpha\\beta\\gamma=-b\"></span><br><span data-math=\"\\begin{aligned}-1\\times4\\times-8&amp;=-b\\\\b&amp;=-32\\end{aligned}\"></span></p>"
+    ]
+  }
+]

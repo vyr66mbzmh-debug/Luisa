@@ -1,0 +1,70 @@
+[
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-2/q1",
+    "question": "<p>One root of <span data-math=\"2x^2-kx+k=0\"></span> is twice the other. Find <span data-math=\"k\"></span>. You may assume that <span data-math=\"k\\neq0\"></span>.</p>",
+    "steps": [
+      "<p>Let the roots of the equation <span data-math=\"2x^2-kx+k=0\"></span> be <span data-math=\"\\alpha\"></span> and <span data-math=\"2\\alpha\"></span>.</p><p>Sum of roots: <span data-math=\"\\alpha+2\\alpha=\\dfrac k2\\ \\Rightarrow\\ \\alpha=\\dfrac k6\"></span></p><p>Product of roots: <span data-math=\"\\alpha\\times2\\alpha=\\dfrac k2\"></span><br><span data-math=\"\\begin{aligned}4\\alpha^2&amp;=k\\\\4\\left(\\dfrac k6\\right)^2&amp;=k\\\\k^2&amp;=9k\\\\k(k-9)&amp;=0\\end{aligned}\"></span><br>Since <span data-math=\"k\\neq0\"></span>, the value of <span data-math=\"k\"></span> must be 9.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-2/q2",
+    "question": "<p>The two roots of <span data-math=\"x^2+(7-p)x-p=0\"></span> differ by 5. Find the possible values for <span data-math=\"p\"></span>.</p>",
+    "steps": [
+      "<p>Let the roots of the equation <span data-math=\"x^2+(7-p)x-p=0\"></span> be <span data-math=\"\\alpha\"></span> and <span data-math=\"\\alpha+5\"></span>.</p><p>Sum of roots:<br><span data-math=\"\\begin{aligned}\\alpha+\\alpha+5&amp;=-(7-p)\\\\2\\alpha+5&amp;=-7+p\\\\2\\alpha&amp;=p-12\\end{aligned}\"></span></p><p>Product of roots: <span data-math=\"\\alpha(\\alpha+5)=-p\"></span><br><span data-math=\"\\begin{aligned}\\left(\\dfrac{p-12}{2}\\right)\\left(\\dfrac{p-12}{2}+5\\right)&amp;=-p\\\\(p-12)(p-12+10)&amp;=-4p\\\\(p-12)(p-2)&amp;=-4p\\\\p^2-14p+24&amp;=-4p\\\\p^2-10p+24&amp;=0\\\\(p-4)(p-6)&amp;=0\\end{aligned}\"></span><br><span data-math=\"p=4\"></span> or <span data-math=\"p=6\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-2/q3",
+    "question": "<p>If <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span> are the roots of <span data-math=\"ax^2+bx+c=0\"></span> prove that</p><ol type=\"i\"><li>if <span data-math=\"\\beta=4\\alpha\"></span> then <span data-math=\"4b^2=25ac\"></span></li><li>if <span data-math=\"\\beta=\\alpha+1\"></span> then <span data-math=\"a^2=b^2-4ac\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\beta=4\\alpha\"></span></p><p>Sum of roots: <span data-math=\"\\alpha+4\\alpha=-\\dfrac ba\\ \\Rightarrow\\ \\alpha=-\\dfrac{b}{5a}\"></span></p><p>Product of roots: <span data-math=\"\\alpha\\times4\\alpha=\\dfrac ca\"></span><br><span data-math=\"\\begin{aligned}4\\left(-\\dfrac{b}{5a}\\right)^2&amp;=\\dfrac ca\\\\\\dfrac{4b^2}{25a^2}&amp;=\\dfrac ca\\\\4b^2&amp;=25ac\\end{aligned}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\beta=\\alpha+1\"></span></p><p>Sum of roots: <span data-math=\"\\alpha+\\alpha+1=-\\dfrac ba\\ \\Rightarrow\\ 2\\alpha=-\\dfrac ba-1\"></span></p><p>Product of roots: <span data-math=\"\\alpha(\\alpha+1)=\\dfrac ca\"></span><br><span data-math=\"\\begin{aligned}\\left(-\\dfrac{b}{2a}-\\dfrac12\\right)\\left(-\\dfrac{b}{2a}-\\dfrac12+1\\right)&amp;=\\dfrac ca\\\\\\left(\\dfrac{b}{2a}+\\dfrac12\\right)\\left(\\dfrac{b}{2a}-\\dfrac12\\right)&amp;=\\dfrac ca\\\\\\dfrac{b^2}{4a^2}-\\dfrac14&amp;=\\dfrac ca\\\\b^2-a^2&amp;=4ac\\\\a^2&amp;=b^2-4ac\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-2/q4",
+    "question": "<p>The roots of the equation <span data-math=\"x^3-2x^2-4x+3=0\"></span> are <span data-math=\"\\alpha\"></span>, <span data-math=\"\\beta\"></span> and <span data-math=\"\\gamma\"></span>.</p><p>Without solving the equation, find the values of</p><ol type=\"i\"><li><span data-math=\"\\dfrac1\\alpha+\\dfrac1\\beta+\\dfrac1\\gamma\"></span></li><li><span data-math=\"(\\alpha+1)(\\beta+1)(\\gamma+1)\"></span></li><li><span data-math=\"\\alpha^2+\\beta^2+\\gamma^2\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\alpha+\\beta+\\gamma=-\\dfrac ba=2\"></span><br><span data-math=\"\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=\\dfrac ca=-4\"></span><br><span data-math=\"\\alpha\\beta\\gamma=-\\dfrac da=-3\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\dfrac1\\alpha+\\dfrac1\\beta+\\dfrac1\\gamma&amp;=\\dfrac{\\beta\\gamma+\\alpha\\gamma+\\alpha\\beta}{\\alpha\\beta\\gamma}\\\\&amp;=\\dfrac{-4}{-3}=\\dfrac43\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad (\\alpha+1)(\\beta+1)(\\gamma+1)&amp;=(\\alpha+1)(\\beta\\gamma+\\beta+\\gamma+1)\\\\&amp;=\\alpha\\beta\\gamma+\\alpha\\beta+\\alpha\\gamma+\\alpha+\\beta\\gamma+\\beta+\\gamma+1\\\\&amp;=-3-4+2+1=-4\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iii)}\\quad (\\alpha+\\beta+\\gamma)^2&amp;=(\\alpha+\\beta)^2+2(\\alpha+\\beta)\\gamma+\\gamma^2\\\\&amp;=\\alpha^2+2\\alpha\\beta+\\beta^2+2\\alpha\\gamma+2\\beta\\gamma+\\gamma^2\\end{aligned}\"></span><br><span data-math=\"\\begin{aligned}\\alpha^2+\\beta^2+\\gamma^2&amp;=(\\alpha+\\beta+\\gamma)^2-2(\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha)\\\\&amp;=2^2-2\\times-4\\\\&amp;=12\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-2/q5",
+    "question": "<p>If the roots of <span data-math=\"x^3+5x^2+hx+k=0\"></span> are <span data-math=\"\\alpha\"></span>, <span data-math=\"2\\alpha\"></span>, and <span data-math=\"\\alpha+3\"></span> find <span data-math=\"\\alpha\"></span>, <span data-math=\"h\"></span> and <span data-math=\"k\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\sum\\alpha=-5\"></span><br><span data-math=\"\\begin{aligned}\\alpha+2\\alpha+\\alpha+3&amp;=-5\\\\4\\alpha&amp;=-8\\\\\\alpha&amp;=-2\\end{aligned}\"></span></p><p>The roots of the equation are <span data-math=\"-2\"></span>, <span data-math=\"-4\"></span> and <span data-math=\"1\"></span>.</p><p><span data-math=\"\\sum\\alpha\\beta=h\"></span><br><span data-math=\"\\begin{aligned}(-2\\times-4)+(-4\\times1)+(1\\times-2)&amp;=h\\\\8-4-2&amp;=h\\\\h&amp;=2\\end{aligned}\"></span></p><p><span data-math=\"\\alpha\\beta\\gamma=-k\"></span><br><span data-math=\"\\begin{aligned}-2\\times-4\\times1&amp;=-k\\\\k&amp;=-8\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-2/q6",
+    "question": "<p>Solve the equation <span data-math=\"24x^3+28x^2-14x-3=0\"></span> given that the roots are of the form <span data-math=\"\\alpha\"></span>, <span data-math=\"\\dfrac{\\alpha}{r}\"></span> and <span data-math=\"\\alpha r\"></span>.</p>",
+    "steps": [
+      "<p>Let the roots be <span data-math=\"\\dfrac\\alpha r,\\ \\alpha,\\ \\alpha r\"></span></p><p><span data-math=\"\\alpha\\beta\\gamma=\\tfrac{3}{24}\"></span><br><span data-math=\"\\begin{aligned}\\dfrac\\alpha r\\times\\alpha\\times\\alpha r&amp;=\\tfrac18\\\\\\alpha^3&amp;=\\tfrac18\\\\\\alpha&amp;=\\tfrac12\\end{aligned}\"></span></p><p><span data-math=\"\\sum\\alpha=-\\dfrac{28}{24}\"></span><br><span data-math=\"\\begin{aligned}\\dfrac\\alpha r+\\alpha+\\alpha r&amp;=-\\dfrac76\\\\\\dfrac12\\left(\\dfrac1r+1+r\\right)&amp;=-\\dfrac76\\\\3+3r+3r^2&amp;=-7r\\\\3r^2+10r+3&amp;=0\\\\(3r+1)(r+3)&amp;=0\\\\r&amp;=-\\tfrac13\\ \\text{or}\\ -3\\end{aligned}\"></span></p><p>Roots are <span data-math=\"-\\tfrac16,\\ \\tfrac12\"></span> and <span data-math=\"-\\tfrac32\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-2/q7",
+    "question": "<p>The equation <span data-math=\"6x^3+11x^2+kx-9=0\"></span> has roots <span data-math=\"\\alpha\"></span>, <span data-math=\"\\dfrac1\\alpha\"></span> and <span data-math=\"\\beta\"></span>.</p><p>Find the value of <span data-math=\"k\"></span> and solve the equation.</p>",
+    "steps": [
+      "<p><span data-math=\"\\alpha\\beta\\gamma=-\\dfrac da\\ \\Rightarrow\\ \\alpha\\times\\dfrac1\\alpha\\times\\beta=\\dfrac96\\ \\Rightarrow\\ \\beta=\\dfrac32\"></span></p><p><span data-math=\"\\sum\\alpha=-\\dfrac ba\\ \\Rightarrow\\ \\alpha+\\dfrac1\\alpha+\\beta=-\\dfrac{11}{6}\"></span><br><span data-math=\"\\begin{aligned}\\Rightarrow\\ \\alpha+\\dfrac1\\alpha&amp;=-\\dfrac{11}{6}-\\dfrac32=-\\dfrac{10}{3}\\\\\\Rightarrow\\ 3\\alpha^2+10\\alpha+3&amp;=0\\\\\\Rightarrow\\ (3\\alpha+1)(\\alpha+3)&amp;=0\\\\\\Rightarrow\\ \\alpha&amp;=-\\tfrac13\\ \\text{or}\\ -3\\end{aligned}\"></span></p><p>The roots of the equation are <span data-math=\"-\\tfrac13\"></span>, <span data-math=\"-3\"></span> and <span data-math=\"\\tfrac32\"></span>.</p><p><span data-math=\"\\sum\\alpha\\beta=\\dfrac ca\\ \\Rightarrow\\ \\left(\\alpha\\times\\dfrac1\\alpha\\right)+\\left(\\dfrac1\\alpha\\times\\beta\\right)+\\alpha\\beta=\\dfrac k6\"></span><br><span data-math=\"\\begin{aligned}\\Rightarrow\\ \\left(-\\dfrac13\\times-3\\right)+\\left(-\\dfrac13\\times\\dfrac32\\right)+\\left(-3\\times\\dfrac32\\right)&amp;=\\dfrac k6\\\\\\Rightarrow\\ k&amp;=6\\left(1-\\dfrac12-\\dfrac92\\right)=-24\\end{aligned}\"></span></p><p>The value of <span data-math=\"k\"></span> is <span data-math=\"-24\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-2/q8",
+    "question": "<p>The roots of <span data-math=\"x^3-2x^2-x+2=0\"></span> are <span data-math=\"\\alpha\"></span>, <span data-math=\"\\beta\"></span>, and <span data-math=\"\\gamma\"></span>. Find equations which have roots</p><ol type=\"i\"><li><span data-math=\"2\\alpha,\\ 2\\beta,\\ 2\\gamma\"></span></li><li><span data-math=\"\\alpha-3,\\ \\beta-3,\\ \\gamma-3\"></span></li></ol>",
+    "steps": [
+      "<p>(i) Let <span data-math=\"y=2x\"></span> so <span data-math=\"x=\\dfrac y2\"></span>.<br>Substituting into <span data-math=\"x^3-2x^2-x+2=0\"></span>:<br><span data-math=\"\\begin{aligned}\\left(\\dfrac y2\\right)^3-2\\left(\\dfrac y2\\right)^2-\\left(\\dfrac y2\\right)+2&amp;=0\\\\\\dfrac{y^3}{8}-\\dfrac{2y^2}{4}-\\dfrac y2+2&amp;=0\\\\y^3-4y^2-4y+16&amp;=0\\end{aligned}\"></span></p>",
+      "<p>(ii) Let <span data-math=\"y=x-3\"></span> so <span data-math=\"x=y+3\"></span><br>Substituting into <span data-math=\"x^3-2x^2-x+2=0\"></span>:<br><span data-math=\"\\begin{aligned}(y+3)^3-2(y+3)^2-(y+3)+2&amp;=0\\\\y^3+9y^2+27y+27-2y^2-12y-18-y-3+2&amp;=0\\\\y^3+7y^2+14y+8&amp;=0\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-2/q9",
+    "question": "<p>The roots of <span data-math=\"x^4+ax^3+bx^2+cx+d=0\"></span> are <span data-math=\"\\alpha\"></span>, <span data-math=\"\\beta\"></span>, <span data-math=\"\\gamma\"></span>, and <span data-math=\"\\delta\"></span>. Given that <span data-math=\"\\alpha+\\beta=\\gamma+\\delta\"></span>, show that <span data-math=\"a^3+8c=4ab\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\sum\\alpha=-a\"></span><br><span data-math=\"\\begin{aligned}\\alpha+\\beta+\\gamma+\\delta&amp;=-a\\\\2(\\alpha+\\beta)&amp;=-a\\\\\\alpha+\\beta&amp;=-\\dfrac a2\\end{aligned}\"></span></p><p><span data-math=\"\\sum\\alpha\\beta=b\"></span><br><span data-math=\"\\begin{aligned}\\alpha\\beta+\\alpha\\gamma+\\alpha\\delta+\\beta\\gamma+\\beta\\delta+\\gamma\\delta&amp;=b\\\\\\alpha\\beta+(\\alpha+\\beta)(\\gamma+\\delta)+\\gamma\\delta&amp;=b\\\\\\alpha\\beta+\\gamma\\delta&amp;=b-(\\alpha+\\beta)^2=b-\\dfrac{a^2}{4}\\end{aligned}\"></span></p><p><span data-math=\"\\sum\\alpha\\beta\\gamma=-c\"></span><br><span data-math=\"\\begin{aligned}\\alpha\\beta\\gamma+\\beta\\gamma\\delta+\\gamma\\delta\\alpha+\\delta\\alpha\\beta&amp;=-c\\\\\\alpha\\beta(\\gamma+\\delta)+\\gamma\\delta(\\alpha+\\beta)&amp;=-c\\\\\\alpha\\beta(\\alpha+\\beta)+\\gamma\\delta(\\alpha+\\beta)&amp;=-c\\\\(\\alpha\\beta+\\gamma\\delta)(\\alpha+\\beta)&amp;=-c\\\\\\left(b-\\dfrac{a^2}{4}\\right)\\left(-\\dfrac a2\\right)&amp;=-c\\\\(4b-a^2)a&amp;=8c\\\\a^3+8c&amp;=4ab\\end{aligned}\"></span></p>"
+    ]
+  }
+]
