@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v0.95 -->
+**Release 0.95 · GitHub #178.**
+
+Integral Maths Year 2 Pure adds 491 exercise and assessment questions, with worked solutions and linked diagrams.
+
+The IM difficulty filter maps exercise levels and classifies topic-assessment questions by their order.
+
+Teacher Exam paper mode disables the ordinary practice generator; IM assessment workings and marking guidance appear together.
+
+Four assessment questions with source errors or ambiguity remain available for practice but are excluded from teacher exam papers.
+
+Cloudflare and ADA carry the release. See issue #178 for production verification.
+
 <!-- LUISA-REPORT-HANDOFF v0.94 -->
 **Release 0.94 · GitHub #178.**
 

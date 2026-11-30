@@ -1,17 +1,13 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v0.95 -->
-**Release 0.95 · GitHub #178.**
+<!-- LUISA-REPORT-HANDOFF v0.96 -->
+**Release 0.96 · GitHub #181.**
 
-Integral Maths Year 2 Pure adds 491 exercise and assessment questions, with worked solutions and linked diagrams.
+The Year 2 Pure proof assessment now specifies a nonzero rational factor and includes a four-mark scheme.
 
-The IM difficulty filter maps exercise levels and classifies topic-assessment questions by their order.
+The corrected question is available in teacher papers; three source items remain excluded because their intended correction is ambiguous.
 
-Teacher Exam paper mode disables the ordinary practice generator; IM assessment workings and marking guidance appear together.
-
-Four assessment questions with source errors or ambiguity remain available for practice but are excluded from teacher exam papers.
-
-Cloudflare and ADA carry the release. See issue #178 for production verification.
+Cloudflare and ADA carry the release. See issue #181 for production verification.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

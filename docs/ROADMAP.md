@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## IM proof correction v0.96
+
+The Year 2 proof assessment is corrected and available for teacher papers. [Issue #181](https://github.com/vyr66mbzmh-debug/Luisa/issues/181).
+
 ## Integral Year 2 Pure v0.95
 
 Year 2 Pure exercises and assessments join IM, with difficulty filters and safer teacher-paper selection. Four source items are withheld from teacher exam papers. [Issue #178](https://github.com/vyr66mbzmh-debug/Luisa/issues/178).

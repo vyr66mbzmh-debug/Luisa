@@ -69,16 +69,26 @@
   },
   {
     "id": "im/year-2-pure/proof/assessment/q4",
-    "question": "<p>Prove by contradiction that the product of a rational number and an irrational number is irrational. <span class=\"marks\">[4]</span></p>",
+    "question": "<p>Prove by contradiction that the product of a nonzero rational number and an irrational number is irrational. <span class=\"marks\">[4]</span></p>",
     "steps": [
-      "<p>The statement is false as printed. <span data-math=\"0\"></span> is rational, <span data-math=\"\\sqrt2\"></span> is irrational, and <span data-math=\"0\\cdot\\sqrt2=0\"></span> is rational.</p>",
-      "<p>The supplied argument assumes <span data-math=\"a=m/n\"></span> and <span data-math=\"ab=p/q\"></span> for integers with nonzero denominators, giving <span data-math=\"mb/n=p/q\"></span> and then <span data-math=\"b=np/(mq)\"></span>. The final division is invalid when <span data-math=\"m=0\"></span>, precisely the case omitted by the source.</p>",
-      "<p>The supplied argument divides by the rational factor without excluding zero. A nonzero rational factor is needed for the intended statement. No mark scheme is provided for an impossible proof.</p>"
+      "<p>Let <span data-math=\"r=\\frac mn\\ne0\"></span> be rational and <span data-math=\"x\"></span> irrational, with integers <span data-math=\"m,n\\ne0\"></span>. Assume for contradiction that <span data-math=\"rx\"></span> is rational. <strong>[M1]</strong></p>",
+      "<p>Write <span data-math=\"rx=\\frac pq\"></span>, where <span data-math=\"p,q\\in\\mathbb Z\"></span> and <span data-math=\"q\\ne0\"></span>. <strong>[B1]</strong></p>",
+      "<p>Then <span data-math=\"\\frac mn x=\\frac pq\\implies x=\\frac{np}{mq}\"></span>. Since <span data-math=\"m,q\\ne0\"></span>, this is a quotient of integers with nonzero denominator. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"x\"></span> is rational, contradicting that <span data-math=\"x\"></span> is irrational. Hence the product is irrational. <strong>[A1]</strong></p>"
     ],
     "workedSolutionSteps": [
-      "<p>The statement is false as printed. <span data-math=\"0\"></span> is rational, <span data-math=\"\\sqrt2\"></span> is irrational, and <span data-math=\"0\\cdot\\sqrt2=0\"></span> is rational.</p>",
-      "<p>The supplied argument divides by the rational factor without excluding zero. A nonzero rational factor is needed for the intended statement. No mark scheme is provided for an impossible proof.</p>"
-    ]
+      "<p>Let <span data-math=\"r=\\frac mn\\ne0\"></span> be rational and <span data-math=\"x\"></span> irrational, with integers <span data-math=\"m,n\\ne0\"></span>. Assume for contradiction that <span data-math=\"rx\"></span> is rational. <strong>[M1]</strong></p>",
+      "<p>Write <span data-math=\"rx=\\frac pq\"></span>, where <span data-math=\"p,q\\in\\mathbb Z\"></span> and <span data-math=\"q\\ne0\"></span>. <strong>[B1]</strong></p>",
+      "<p>Then <span data-math=\"\\frac mn x=\\frac pq\\implies x=\\frac{np}{mq}\"></span>. Since <span data-math=\"m,q\\ne0\"></span>, this is a quotient of integers with nonzero denominator. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"x\"></span> is rational, contradicting that <span data-math=\"x\"></span> is irrational. Hence the product is irrational. <strong>[A1]</strong></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Let <span data-math=\"r=\\frac mn\\ne0\"></span> be rational and <span data-math=\"x\"></span> irrational, with integers <span data-math=\"m,n\\ne0\"></span>. Assume for contradiction that <span data-math=\"rx\"></span> is rational. <strong>[M1]</strong></p>",
+      "<p>Write <span data-math=\"rx=\\frac pq\"></span>, where <span data-math=\"p,q\\in\\mathbb Z\"></span> and <span data-math=\"q\\ne0\"></span>. <strong>[B1]</strong></p>",
+      "<p>Then <span data-math=\"\\frac mn x=\\frac pq\\implies x=\\frac{np}{mq}\"></span>. Since <span data-math=\"m,q\\ne0\"></span>, this is a quotient of integers with nonzero denominator. <strong>[M1]</strong></p>",
+      "<p>Thus <span data-math=\"x\"></span> is rational, contradicting that <span data-math=\"x\"></span> is irrational. Hence the product is irrational. <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation"
   },
   {
     "id": "im/year-2-pure/proof/assessment/q5",
