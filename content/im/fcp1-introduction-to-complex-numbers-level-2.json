@@ -1,0 +1,72 @@
+[
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-2/q1",
+    "question": "<p><span data-math=\"z=-3+4\\mathrm{i}\"></span> and <span data-math=\"w=\\dfrac{5+2\\mathrm{i}}{z}\"></span></p><p>Find <span data-math=\"w\"></span>, giving your answer in the form <span data-math=\"a+b\\mathrm{i}\"></span>, where <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are real.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}w&amp;=\\dfrac{5+2\\mathrm{i}}{z}=\\dfrac{5+2\\mathrm{i}}{-3+4\\mathrm{i}}\\\\&amp;=\\dfrac{(5+2\\mathrm{i})(-3-4\\mathrm{i})}{(-3+4\\mathrm{i})(-3-4\\mathrm{i})}\\\\&amp;=\\dfrac{-15-6\\mathrm{i}-20\\mathrm{i}+8}{9+16}\\\\&amp;=\\dfrac{-7-26\\mathrm{i}}{25}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-2/q2",
+    "question": "<p>Given that <span data-math=\"z=(a+\\mathrm{i})^4\"></span> where <span data-math=\"a\"></span> is real, find values for <span data-math=\"a\"></span> such that</p><ol type=\"i\"><li><span data-math=\"z\"></span> is real,</li><li><span data-math=\"z\"></span> is wholly imaginary.</li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}z&amp;=(a+\\mathrm{i})^4\\\\&amp;=a^4+4a^3\\mathrm{i}+6a^2\\mathrm{i}^2+4a\\mathrm{i}^3+\\mathrm{i}^4\\\\&amp;=a^4+4a^3\\mathrm{i}-6a^2-4a\\mathrm{i}+1\\end{aligned}\"></span></p>",
+      "<p>(i) If <span data-math=\"z\"></span> is real, <span data-math=\"4a^3-4a=0\"></span><br><span data-math=\"\\begin{aligned}4a(a^2-1)&amp;=0\\\\4a(a+1)(a-1)&amp;=0\\end{aligned}\"></span><br>so <span data-math=\"a=0,\\ -1\"></span> or <span data-math=\"1\"></span>.</p>",
+      "<p>(ii) If <span data-math=\"z\"></span> is wholly imaginary, <span data-math=\"a^4-6a^2+1=0\"></span><br><span data-math=\"\\begin{aligned}a^2&amp;=\\dfrac{6\\pm\\sqrt{36-4}}{2}=3\\pm2\\sqrt2\\\\a&amp;=\\pm\\sqrt{3\\pm2\\sqrt2}\\end{aligned}\"></span><br>(Since <span data-math=\"3\\pm2\\sqrt2=(\\sqrt2\\pm1)^2\"></span>, this gives <span data-math=\"a=\\pm(\\sqrt2+1)\"></span> or <span data-math=\"a=\\pm(\\sqrt2-1)\"></span>.)</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-2/q3",
+    "question": "<p>Given that <span data-math=\"a+b\\mathrm{i}\"></span> is the conjugate of <span data-math=\"(a+b\\mathrm{i})^2\"></span> find all possible pairs of values for <span data-math=\"a\"></span> and <span data-math=\"b\"></span>.</p>",
+    "steps": [
+      "<p>The condition is equivalent to <span data-math=\"(a+b\\mathrm{i})^*=(a+b\\mathrm{i})^2\"></span>.<br><span data-math=\"\\begin{aligned}(a+b\\mathrm{i})^*&amp;=(a+b\\mathrm{i})^2\\\\a-b\\mathrm{i}&amp;=a^2+2ab\\mathrm{i}-b^2\\end{aligned}\"></span></p>",
+      "<p>Equating imaginary parts: <span data-math=\"-b=2ab\"></span><br><span data-math=\"\\begin{aligned}b+2ab&amp;=0\\\\b(1+2a)&amp;=0\\end{aligned}\"></span><br><span data-math=\"b=0\"></span> or <span data-math=\"a=-\\tfrac12\"></span></p>",
+      "<p>Equating real parts: <span data-math=\"a=a^2-b^2\"></span><br>If <span data-math=\"b=0\"></span>: <span data-math=\"a=a^2\"></span><br><span data-math=\"\\begin{aligned}a(1-a)&amp;=0\\end{aligned}\"></span><br><span data-math=\"a=0\"></span> or <span data-math=\"1\"></span></p>",
+      "<p>If <span data-math=\"a=-\\tfrac12\"></span>: <span data-math=\"-\\tfrac12=\\tfrac14-b^2\"></span><br><span data-math=\"\\begin{aligned}b^2&amp;=\\tfrac34\\\\b&amp;=\\pm\\tfrac12\\sqrt3\\end{aligned}\"></span></p>",
+      "<p>The possible values of <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are: <span data-math=\"a=b=0\"></span><br><span data-math=\"a=1,\\ b=0\"></span><br><span data-math=\"a=-\\tfrac12,\\ b=\\pm\\tfrac12\\sqrt3\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-2/q4",
+    "question": "<p>Simplify and write in the form <span data-math=\"a+b\\mathrm{i}\"></span>:</p><ol type=\"i\"><li><span data-math=\"\\dfrac{1}{3+2\\mathrm{i}}+\\dfrac{1}{3-2\\mathrm{i}}\"></span></li><li><span data-math=\"3+\\mathrm{i}+\\dfrac{4}{3-\\mathrm{i}}\"></span></li><li><span data-math=\"\\dfrac{3}{1-\\mathrm{i}}-\\dfrac{2\\mathrm{i}}{2+\\mathrm{i}}\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\dfrac{1}{3+2\\mathrm{i}}+\\dfrac{1}{3-2\\mathrm{i}}&amp;=\\dfrac{3-2\\mathrm{i}+3+2\\mathrm{i}}{(3+2\\mathrm{i})(3-2\\mathrm{i})}\\\\&amp;=\\dfrac{6}{9+4}\\\\&amp;=\\dfrac{6}{13}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad 3+\\mathrm{i}+\\dfrac{4}{3-\\mathrm{i}}&amp;=3+\\mathrm{i}+\\dfrac{4(3+\\mathrm{i})}{(3-\\mathrm{i})(3+\\mathrm{i})}\\\\&amp;=3+\\mathrm{i}+\\dfrac{4(3+\\mathrm{i})}{9+1}\\\\&amp;=3+\\mathrm{i}+\\tfrac25(3+\\mathrm{i})\\\\&amp;=\\tfrac75(3+\\mathrm{i})\\\\&amp;=\\tfrac{21}{5}+\\tfrac75\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iii)}\\quad \\dfrac{3}{1-\\mathrm{i}}-\\dfrac{2\\mathrm{i}}{2+\\mathrm{i}}&amp;=\\dfrac{3(1+\\mathrm{i})}{(1-\\mathrm{i})(1+\\mathrm{i})}-\\dfrac{2\\mathrm{i}(2-\\mathrm{i})}{(2+\\mathrm{i})(2-\\mathrm{i})}\\\\&amp;=\\dfrac{3+3\\mathrm{i}}{2}-\\dfrac{4\\mathrm{i}+2}{5}\\\\&amp;=\\dfrac{15+15\\mathrm{i}-8\\mathrm{i}-4}{10}\\\\&amp;=\\dfrac{11+7\\mathrm{i}}{10}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-2/q5",
+    "question": "<p>Find values for <span data-math=\"a\"></span> and <span data-math=\"b\"></span> that satisfy each of the following:</p><ol type=\"i\"><li><span data-math=\"(a+b\\mathrm{i})(2+\\mathrm{i})=a-3\\mathrm{i}\"></span></li><li><span data-math=\"(a+\\mathrm{i})(4-b\\mathrm{i})=3b+2a\\mathrm{i}\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"(a+b\\mathrm{i})(2+\\mathrm{i})=a-3\\mathrm{i}\"></span><br><span data-math=\"2a+a\\mathrm{i}+2b\\mathrm{i}-b=a-3\\mathrm{i}\"></span><br>Equating real parts: <span data-math=\"2a-b=a\"></span><br><span data-math=\"a=b\"></span><br>Equating imaginary parts: <span data-math=\"a+2b=-3\"></span><br><span data-math=\"3a=-3\"></span><br><span data-math=\"a=-1\"></span><br><span data-math=\"a=-1,\\ b=-1\"></span></p>",
+      "<p>(ii) <span data-math=\"(a+\\mathrm{i})(4-b\\mathrm{i})=3b+2a\\mathrm{i}\"></span><br><span data-math=\"4a-ab\\mathrm{i}+4\\mathrm{i}+b=3b+2a\\mathrm{i}\"></span><br>Equating real parts: <span data-math=\"4a+b=3b\"></span><br><span data-math=\"2a=b\"></span><br>Equating imaginary parts: <span data-math=\"-ab+4=2a\"></span><br>Substituting <span data-math=\"b=2a\"></span>: <span data-math=\"-2a^2+4=2a\"></span><br><span data-math=\"a^2+a-2=0\"></span><br><span data-math=\"(a+2)(a-1)=0\"></span><br><span data-math=\"a=-2\"></span> or <span data-math=\"a=1\"></span><br><span data-math=\"a=-2,\\ b=-4\"></span> or <span data-math=\"a=1,\\ b=2\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-2/q6",
+    "question": "<p>By writing <span data-math=\"(a+b\\mathrm{i})^2=3-4\\mathrm{i}\"></span>, find values for <span data-math=\"a\"></span> and <span data-math=\"b\"></span> and hence find the square roots of <span data-math=\"3-4\\mathrm{i}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"(a+b\\mathrm{i})^2=3-4\\mathrm{i}\"></span><br><span data-math=\"a^2+2ab\\mathrm{i}-b^2=3-4\\mathrm{i}\"></span><br>Equating imaginary parts: <span data-math=\"2ab=-4\"></span><br><span data-math=\"b=-\\dfrac{2}{a}\"></span></p>",
+      "<p>Equating real parts: <span data-math=\"a^2-b^2=3\"></span><br><span data-math=\"\\begin{aligned}a^2-\\dfrac{4}{a^2}&amp;=3\\\\a^4-4&amp;=3a^2\\\\a^4-3a^2-4&amp;=0\\\\(a^2-4)(a^2+1)&amp;=0\\end{aligned}\"></span></p>",
+      "<p>Since <span data-math=\"a\"></span> is real, <span data-math=\"a=\\pm2\"></span> so <span data-math=\"b=\\mp1\"></span><br>The square roots of <span data-math=\"3-4\\mathrm{i}\"></span> are <span data-math=\"2-\\mathrm{i}\"></span> and <span data-math=\"-2+\\mathrm{i}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-2/q7",
+    "question": "<p>Find the values of <span data-math=\"p\"></span> and <span data-math=\"q\"></span> given that one root of the equation <span data-math=\"z^2+pz+q=0\"></span> is:</p><ol type=\"i\"><li><span data-math=\"2-\\mathrm{i}\"></span></li><li><span data-math=\"1-3\\mathrm{i}\"></span></li><li><span data-math=\"2\\mathrm{i}\"></span></li><li><span data-math=\"5-3\\mathrm{i}\"></span></li></ol>",
+    "steps": [
+      "<p>(i) One root is <span data-math=\"2-\\mathrm{i}\"></span> so the other root is <span data-math=\"2+\\mathrm{i}\"></span><br>Equation is <span data-math=\"(z-2+\\mathrm{i})(z-2-\\mathrm{i})=0\"></span><br><span data-math=\"\\begin{aligned}(z-2)^2+1&amp;=0\\\\z^2-4z+4+1&amp;=0\\\\z^2-4z+5&amp;=0\\end{aligned}\"></span><br><span data-math=\"p=-4,\\ q=5\"></span></p>",
+      "<p>(ii) One root is <span data-math=\"1-3\\mathrm{i}\"></span> so the other root is <span data-math=\"1+3\\mathrm{i}\"></span><br>Equation is <span data-math=\"(z-1+3\\mathrm{i})(z-1-3\\mathrm{i})=0\"></span><br><span data-math=\"\\begin{aligned}(z-1)^2+9&amp;=0\\\\z^2-2z+1+9&amp;=0\\\\z^2-2z+10&amp;=0\\end{aligned}\"></span><br><span data-math=\"p=-2,\\ q=10\"></span></p>",
+      "<p>(iii) One root is <span data-math=\"2\\mathrm{i}\"></span> so the other root is <span data-math=\"-2\\mathrm{i}\"></span><br>Equation is <span data-math=\"(z-2\\mathrm{i})(z+2\\mathrm{i})=0\"></span><br><span data-math=\"\\begin{aligned}z^2+4&amp;=0\\end{aligned}\"></span><br><span data-math=\"p=0,\\ q=4\"></span></p>",
+      "<p>(iv) One root is <span data-math=\"5-3\\mathrm{i}\"></span> so the other root is <span data-math=\"5+3\\mathrm{i}\"></span><br>Equation is <span data-math=\"(z-5+3\\mathrm{i})(z-5-3\\mathrm{i})=0\"></span><br><span data-math=\"\\begin{aligned}(z-5)^2+9&amp;=0\\\\z^2-10z+25+9&amp;=0\\\\z^2-10z+34&amp;=0\\end{aligned}\"></span><br><span data-math=\"p=-10,\\ q=34\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-2/q8",
+    "question": "<p>Given that <span data-math=\"\\dfrac{5}{a+b\\mathrm{i}}+\\dfrac{2}{1+3\\mathrm{i}}=1\"></span>, where <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are real, find the values of <span data-math=\"a\"></span> and <span data-math=\"b\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\dfrac{5}{a+b\\mathrm{i}}+\\dfrac{2}{1+3\\mathrm{i}}&amp;=1\\\\\\dfrac{5}{a+b\\mathrm{i}}&amp;=1-\\dfrac{2}{1+3\\mathrm{i}}=\\dfrac{1+3\\mathrm{i}-2}{1+3\\mathrm{i}}=\\dfrac{-1+3\\mathrm{i}}{1+3\\mathrm{i}}\\\\\\dfrac{a+b\\mathrm{i}}{5}&amp;=\\dfrac{1+3\\mathrm{i}}{-1+3\\mathrm{i}}\\\\&amp;=\\dfrac{(1+3\\mathrm{i})(-1-3\\mathrm{i})}{(-1+3\\mathrm{i})(-1-3\\mathrm{i})}\\\\&amp;=\\dfrac{-1-6\\mathrm{i}+9}{1+9}\\\\&amp;=\\dfrac{8-6\\mathrm{i}}{10}\\\\&amp;=\\dfrac{4-3\\mathrm{i}}{5}\\\\a+b\\mathrm{i}&amp;=4-3\\mathrm{i}\\end{aligned}\"></span><br>So <span data-math=\"a=4,\\ b=-3\"></span>.</p>"
+    ]
+  }
+]

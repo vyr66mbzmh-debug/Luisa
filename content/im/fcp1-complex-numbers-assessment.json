@@ -1,0 +1,206 @@
+[
+  {
+    "id": "im/fcp1-complex-numbers/assessment/q1",
+    "question": "<p>The Argand diagram shows the complex number <span data-math=\"z\"></span>.</p><img src=\"resources/im/fcp1-complex-numbers-ta-1.svg\" alt=\"Argand diagram on a unit grid from -6 to 6 on both axes. The complex number z is marked with a cross at (-3, 2).\"><p>(a) Plot the following complex numbers. [3]<br>(A) <span data-math=\"z^*\"></span><br>(B) <span data-math=\"z+z^*\"></span><br>(C) <span data-math=\"z-z^*\"></span></p><p>The complex number <span data-math=\"w\"></span> is such that <span data-math=\"z\"></span>, <span data-math=\"w\"></span>, <span data-math=\"w^*\"></span> and <span data-math=\"z^*\"></span> form the four vertices of a square given in a clockwise direction.</p><p>(b) Plot the positions of <span data-math=\"w\"></span> and <span data-math=\"w^*\"></span> on the Argand diagram. [2]<br>(c) Use vectors to give a geometric interpretation of the complex number <span data-math=\"w+z\"></span>. [2]</p><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p>(a) (A) Note that <span data-math=\"z^*\"></span> is a reflection of <span data-math=\"z\"></span> in the real axis, so <span data-math=\"z^*=-3-2\\mathrm{i}\"></span>.</p>",
+      "<p>(B) <span data-math=\"z=-3+2\\mathrm{i}\"></span> and <span data-math=\"z^*=-3-2\\mathrm{i}\"></span><br>So <span data-math=\"z+z^*=(-3+2\\mathrm{i})+(-3-2\\mathrm{i})=-6\"></span></p>",
+      "<p>(C) <span data-math=\"z-z^*=(-3+2\\mathrm{i})-(-3-2\\mathrm{i})=4\\mathrm{i}\"></span></p>",
+      "<img src=\"resources/im/fcp1-complex-numbers-ta-1a.svg\" alt=\"Argand diagram showing z = -3 + 2i, z* = -3 - 2i, z + z* = -6 and z - z* = 4i.\">",
+      "<p>(b) Note: The side of the square is 4 units as <span data-math=\"z^*\"></span> is 4 units vertically below <span data-math=\"z\"></span>. Label the vertices in a clockwise direction from <span data-math=\"z\"></span>.</p>",
+      "<p>So <span data-math=\"w=1+2\\mathrm{i}\"></span> and <span data-math=\"w^*=1-2\\mathrm{i}\"></span>.</p>",
+      "<img src=\"resources/im/fcp1-complex-numbers-ta-1b.svg\" alt=\"Argand diagram showing the vertices z = -3 + 2i, w = 1 + 2i, w* = 1 - 2i and z* = -3 - 2i of a square.\">",
+      "<p>(c) Draw the vectors <span data-math=\"\\mathbf{w}\"></span> and <span data-math=\"\\mathbf{z}\"></span> on the diagram and then complete the vector triangle.</p>",
+      "<img src=\"resources/im/fcp1-complex-numbers-ta-1c.svg\" alt=\"Argand diagram with the vectors w (from the origin to 1 + 2i) and z (from the origin to -3 + 2i), the vector z drawn again from w to w + z = -2 + 4i, and the resultant w + z from the origin to -2 + 4i. The points w*, z* are also marked.\">",
+      "<p><span data-math=\"\\mathbf{w}+\\mathbf{z}\"></span> is the resultant of <span data-math=\"\\mathbf{w}\"></span> and <span data-math=\"\\mathbf{z}\"></span>, so <span data-math=\"w+z=(1+2\\mathrm{i})+(-3+2\\mathrm{i})=-2+4\\mathrm{i}\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) (A) Note that <span data-math=\"z^*\"></span> is a reflection of <span data-math=\"z\"></span> in the real axis, so <span data-math=\"z^*=-3-2\\mathrm{i}\"></span>.</p>",
+      "<p>(B) <span data-math=\"z=-3+2\\mathrm{i}\"></span> and <span data-math=\"z^*=-3-2\\mathrm{i}\"></span><br>So <span data-math=\"z+z^*=(-3+2\\mathrm{i})+(-3-2\\mathrm{i})=-6\"></span></p>",
+      "<p>(C) <span data-math=\"z-z^*=(-3+2\\mathrm{i})-(-3-2\\mathrm{i})=4\\mathrm{i}\"></span></p>",
+      "<img src=\"resources/im/fcp1-complex-numbers-ta-1a.svg\" alt=\"Argand diagram showing z = -3 + 2i, z* = -3 - 2i, z + z* = -6 and z - z* = 4i.\">",
+      "<p>(b) Note: The side of the square is 4 units as <span data-math=\"z^*\"></span> is 4 units vertically below <span data-math=\"z\"></span>. Label the vertices in a clockwise direction from <span data-math=\"z\"></span>.</p>",
+      "<p>So <span data-math=\"w=1+2\\mathrm{i}\"></span> and <span data-math=\"w^*=1-2\\mathrm{i}\"></span>.</p>",
+      "<img src=\"resources/im/fcp1-complex-numbers-ta-1b.svg\" alt=\"Argand diagram showing the vertices z = -3 + 2i, w = 1 + 2i, w* = 1 - 2i and z* = -3 - 2i of a square.\">",
+      "<p>(c) Draw the vectors <span data-math=\"\\mathbf{w}\"></span> and <span data-math=\"\\mathbf{z}\"></span> on the diagram and then complete the vector triangle.</p>",
+      "<img src=\"resources/im/fcp1-complex-numbers-ta-1c.svg\" alt=\"Argand diagram with the vectors w (from the origin to 1 + 2i) and z (from the origin to -3 + 2i), the vector z drawn again from w to w + z = -2 + 4i, and the resultant w + z from the origin to -2 + 4i. The points w*, z* are also marked.\">",
+      "<p><span data-math=\"\\mathbf{w}+\\mathbf{z}\"></span> is the resultant of <span data-math=\"\\mathbf{w}\"></span> and <span data-math=\"\\mathbf{z}\"></span>, so <span data-math=\"w+z=(1+2\\mathrm{i})+(-3+2\\mathrm{i})=-2+4\\mathrm{i}\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(A) <span data-math=\"z^*=-3-2\\mathrm{i}\"></span> plotted at <span data-math=\"(-3,-2)\"></span> <strong>[B1]</strong></p>",
+      "<p>(B) <span data-math=\"z+z^*=-6\"></span> plotted at <span data-math=\"(-6,0)\"></span> <strong>[B1]</strong></p>",
+      "<p>(C) <span data-math=\"z-z^*=4\\mathrm{i}\"></span> plotted at <span data-math=\"(0,4)\"></span> <strong>[B1]</strong></p>",
+      "<p>Side of the square is 4 units (<span data-math=\"z^*\"></span> is 4 units below <span data-math=\"z\"></span>), so <span data-math=\"w\"></span> is 4 units to the right of <span data-math=\"z\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"w=1+2\\mathrm{i}\"></span> and <span data-math=\"w^*=1-2\\mathrm{i}\"></span> plotted at <span data-math=\"(1,2)\"></span> and <span data-math=\"(1,-2)\"></span> <strong>[A1]</strong></p>",
+      "<p>Vectors <span data-math=\"\\mathbf{w}\"></span> and <span data-math=\"\\mathbf{z}\"></span> drawn and the vector triangle (or parallelogram) completed <strong>[B1]</strong></p>",
+      "<p><span data-math=\"w+z\"></span> is represented by the resultant (third side or diagonal) of <span data-math=\"\\mathbf{w}\"></span> and <span data-math=\"\\mathbf{z}\"></span> <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) (A) Note that <span data-math=\"z^*\"></span> is a reflection of <span data-math=\"z\"></span> in the real axis, so <span data-math=\"z^*=-3-2\\mathrm{i}\"></span>.</p>",
+      "<p>(B) <span data-math=\"z=-3+2\\mathrm{i}\"></span> and <span data-math=\"z^*=-3-2\\mathrm{i}\"></span><br>So <span data-math=\"z+z^*=(-3+2\\mathrm{i})+(-3-2\\mathrm{i})=-6\"></span></p>",
+      "<p>(C) <span data-math=\"z-z^*=(-3+2\\mathrm{i})-(-3-2\\mathrm{i})=4\\mathrm{i}\"></span></p>",
+      "<img src=\"resources/im/fcp1-complex-numbers-ta-1a.svg\" alt=\"Argand diagram showing z = -3 + 2i, z* = -3 - 2i, z + z* = -6 and z - z* = 4i.\">",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p>(A) <span data-math=\"z^*=-3-2\\mathrm{i}\"></span> plotted at <span data-math=\"(-3,-2)\"></span> <strong>[B1]</strong></p><p>(B) <span data-math=\"z+z^*=-6\"></span> plotted at <span data-math=\"(-6,0)\"></span> <strong>[B1]</strong></p><p>(C) <span data-math=\"z-z^*=4\\mathrm{i}\"></span> plotted at <span data-math=\"(0,4)\"></span> <strong>[B1]</strong></p></details>",
+      "<p>(b) Note: The side of the square is 4 units as <span data-math=\"z^*\"></span> is 4 units vertically below <span data-math=\"z\"></span>. Label the vertices in a clockwise direction from <span data-math=\"z\"></span>.</p>",
+      "<p>So <span data-math=\"w=1+2\\mathrm{i}\"></span> and <span data-math=\"w^*=1-2\\mathrm{i}\"></span>.</p>",
+      "<img src=\"resources/im/fcp1-complex-numbers-ta-1b.svg\" alt=\"Argand diagram showing the vertices z = -3 + 2i, w = 1 + 2i, w* = 1 - 2i and z* = -3 - 2i of a square.\">",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>Side of the square is 4 units (<span data-math=\"z^*\"></span> is 4 units below <span data-math=\"z\"></span>), so <span data-math=\"w\"></span> is 4 units to the right of <span data-math=\"z\"></span> <strong>[M1]</strong></p><p><span data-math=\"w=1+2\\mathrm{i}\"></span> and <span data-math=\"w^*=1-2\\mathrm{i}\"></span> plotted at <span data-math=\"(1,2)\"></span> and <span data-math=\"(1,-2)\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(c) Draw the vectors <span data-math=\"\\mathbf{w}\"></span> and <span data-math=\"\\mathbf{z}\"></span> on the diagram and then complete the vector triangle.</p>",
+      "<img src=\"resources/im/fcp1-complex-numbers-ta-1c.svg\" alt=\"Argand diagram with the vectors w (from the origin to 1 + 2i) and z (from the origin to -3 + 2i), the vector z drawn again from w to w + z = -2 + 4i, and the resultant w + z from the origin to -2 + 4i. The points w*, z* are also marked.\">",
+      "<p><span data-math=\"\\mathbf{w}+\\mathbf{z}\"></span> is the resultant of <span data-math=\"\\mathbf{w}\"></span> and <span data-math=\"\\mathbf{z}\"></span>, so <span data-math=\"w+z=(1+2\\mathrm{i})+(-3+2\\mathrm{i})=-2+4\\mathrm{i}\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1]</summary><p>Vectors <span data-math=\"\\mathbf{w}\"></span> and <span data-math=\"\\mathbf{z}\"></span> drawn and the vector triangle (or parallelogram) completed <strong>[B1]</strong></p><p><span data-math=\"w+z\"></span> is represented by the resultant (third side or diagonal) of <span data-math=\"\\mathbf{w}\"></span> and <span data-math=\"\\mathbf{z}\"></span> <strong>[B1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-numbers/assessment/q2",
+    "question": "<p>The complex number <span data-math=\"\\alpha\"></span> is given by <span data-math=\"\\alpha=-2+k\\mathrm{i}\"></span>, where <span data-math=\"k\"></span> is a constant.</p><p>(a) Write down the complex conjugate <span data-math=\"\\alpha^*\"></span>. [1]</p><p>(b) Show that <span data-math=\"\\dfrac{\\alpha+\\alpha^*}{\\alpha}\"></span> can be written in the form <span data-math=\"a+b\\mathrm{i}\"></span> where <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are constants to be found in terms of <span data-math=\"k\"></span>. [3]</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\alpha=-2+k\\mathrm{i}\"></span><br>(a) <span data-math=\"\\alpha^*=-2-k\\mathrm{i}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad \\dfrac{\\alpha+\\alpha^*}{\\alpha}&amp;=\\dfrac{-2+k\\mathrm{i}-2-k\\mathrm{i}}{-2+k\\mathrm{i}}\\\\&amp;=\\dfrac{-4}{-2+k\\mathrm{i}}\\\\&amp;=\\dfrac{-4(-2-k\\mathrm{i})}{(-2+k\\mathrm{i})(-2-k\\mathrm{i})}\\\\&amp;=\\dfrac{8+4k\\mathrm{i}}{4+k^2}=\\dfrac{8}{4+k^2}+\\dfrac{4k}{4+k^2}\\mathrm{i}\\end{aligned}\"></span><br>So <span data-math=\"a=\\dfrac{8}{4+k^2}\"></span> and <span data-math=\"b=\\dfrac{4k}{4+k^2}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\alpha=-2+k\\mathrm{i}\"></span><br>(a) <span data-math=\"\\alpha^*=-2-k\\mathrm{i}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad \\dfrac{\\alpha+\\alpha^*}{\\alpha}&amp;=\\dfrac{-2+k\\mathrm{i}-2-k\\mathrm{i}}{-2+k\\mathrm{i}}\\\\&amp;=\\dfrac{-4}{-2+k\\mathrm{i}}\\\\&amp;=\\dfrac{-4(-2-k\\mathrm{i})}{(-2+k\\mathrm{i})(-2-k\\mathrm{i})}\\\\&amp;=\\dfrac{8+4k\\mathrm{i}}{4+k^2}=\\dfrac{8}{4+k^2}+\\dfrac{4k}{4+k^2}\\mathrm{i}\\end{aligned}\"></span><br>So <span data-math=\"a=\\dfrac{8}{4+k^2}\"></span> and <span data-math=\"b=\\dfrac{4k}{4+k^2}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\alpha^*=-2-k\\mathrm{i}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\alpha+\\alpha^*=-4\"></span>, so the expression is <span data-math=\"\\dfrac{-4}{-2+k\\mathrm{i}}\"></span> <strong>[M1]</strong></p>",
+      "<p>Multiply numerator and denominator by the conjugate of the denominator, <span data-math=\"-2-k\\mathrm{i}\"></span> (denominator <span data-math=\"4+k^2\"></span>) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=\\dfrac{8}{4+k^2}\"></span> and <span data-math=\"b=\\dfrac{4k}{4+k^2}\"></span> (form <span data-math=\"a+b\\mathrm{i}\"></span> shown) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\alpha=-2+k\\mathrm{i}\"></span><br>(a) <span data-math=\"\\alpha^*=-2-k\\mathrm{i}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1]</summary><p><span data-math=\"\\alpha^*=-2-k\\mathrm{i}\"></span> <strong>[B1]</strong></p></details>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad \\dfrac{\\alpha+\\alpha^*}{\\alpha}&amp;=\\dfrac{-2+k\\mathrm{i}-2-k\\mathrm{i}}{-2+k\\mathrm{i}}\\\\&amp;=\\dfrac{-4}{-2+k\\mathrm{i}}\\\\&amp;=\\dfrac{-4(-2-k\\mathrm{i})}{(-2+k\\mathrm{i})(-2-k\\mathrm{i})}\\\\&amp;=\\dfrac{8+4k\\mathrm{i}}{4+k^2}=\\dfrac{8}{4+k^2}+\\dfrac{4k}{4+k^2}\\mathrm{i}\\end{aligned}\"></span><br>So <span data-math=\"a=\\dfrac{8}{4+k^2}\"></span> and <span data-math=\"b=\\dfrac{4k}{4+k^2}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1]</summary><p><span data-math=\"\\alpha+\\alpha^*=-4\"></span>, so the expression is <span data-math=\"\\dfrac{-4}{-2+k\\mathrm{i}}\"></span> <strong>[M1]</strong></p><p>Multiply numerator and denominator by the conjugate of the denominator, <span data-math=\"-2-k\\mathrm{i}\"></span> (denominator <span data-math=\"4+k^2\"></span>) <strong>[M1]</strong></p><p><span data-math=\"a=\\dfrac{8}{4+k^2}\"></span> and <span data-math=\"b=\\dfrac{4k}{4+k^2}\"></span> (form <span data-math=\"a+b\\mathrm{i}\"></span> shown) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-numbers/assessment/q3",
+    "question": "<p>Use an algebraic method to find the two square roots of the complex number <span data-math=\"5-12\\mathrm{i}\"></span>.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}(a+b\\mathrm{i})^2&amp;=5-12\\mathrm{i}\\\\a^2+2ab\\mathrm{i}-b^2&amp;=5-12\\mathrm{i}\\end{aligned}\"></span><br>Equating imaginary parts: <span data-math=\"2ab=-12\"></span><br><span data-math=\"b=-\\dfrac{6}{a}\"></span></p>",
+      "<p>Equating real parts: <span data-math=\"a^2-b^2=5\"></span><br><span data-math=\"\\begin{aligned}a^2-\\dfrac{36}{a^2}&amp;=5\\\\a^4-5a^2-36&amp;=0\\\\(a^2-9)(a^2+4)&amp;=0\\\\a&amp;=\\pm3\\end{aligned}\"></span></p>",
+      "<p>When <span data-math=\"a=3,\\ b=-2\"></span><br>When <span data-math=\"a=-3,\\ b=2\"></span><br>The two square roots are <span data-math=\"3-2\\mathrm{i}\"></span> and <span data-math=\"-3+2\\mathrm{i}\"></span>.<br>Note: you can use your calculator to check your answer.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\begin{aligned}(a+b\\mathrm{i})^2&amp;=5-12\\mathrm{i}\\\\a^2+2ab\\mathrm{i}-b^2&amp;=5-12\\mathrm{i}\\end{aligned}\"></span><br>Equating imaginary parts: <span data-math=\"2ab=-12\"></span><br><span data-math=\"b=-\\dfrac{6}{a}\"></span></p>",
+      "<p>Equating real parts: <span data-math=\"a^2-b^2=5\"></span><br><span data-math=\"\\begin{aligned}a^2-\\dfrac{36}{a^2}&amp;=5\\\\a^4-5a^2-36&amp;=0\\\\(a^2-9)(a^2+4)&amp;=0\\\\a&amp;=\\pm3\\end{aligned}\"></span></p>",
+      "<p>When <span data-math=\"a=3,\\ b=-2\"></span><br>When <span data-math=\"a=-3,\\ b=2\"></span><br>The two square roots are <span data-math=\"3-2\\mathrm{i}\"></span> and <span data-math=\"-3+2\\mathrm{i}\"></span>.<br>Note: you can use your calculator to check your answer.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Let <span data-math=\"(a+b\\mathrm{i})^2=5-12\\mathrm{i}\"></span> and expand: <span data-math=\"a^2-b^2+2ab\\mathrm{i}=5-12\\mathrm{i}\"></span> <strong>[M1]</strong></p>",
+      "<p>Equate real and imaginary parts: <span data-math=\"a^2-b^2=5\"></span> and <span data-math=\"2ab=-12\"></span> <strong>[A1]</strong></p>",
+      "<p>Eliminate one variable to reach a quadratic in <span data-math=\"a^2\"></span> (or <span data-math=\"b^2\"></span>): <span data-math=\"a^4-5a^2-36=0\"></span>, solved for <span data-math=\"a^2\"></span> <strong>[M1]</strong></p>",
+      "<p>Both roots: <span data-math=\"3-2\\mathrm{i}\"></span> and <span data-math=\"-3+2\\mathrm{i}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\begin{aligned}(a+b\\mathrm{i})^2&amp;=5-12\\mathrm{i}\\\\a^2+2ab\\mathrm{i}-b^2&amp;=5-12\\mathrm{i}\\end{aligned}\"></span><br>Equating imaginary parts: <span data-math=\"2ab=-12\"></span><br><span data-math=\"b=-\\dfrac{6}{a}\"></span></p>",
+      "<p>Equating real parts: <span data-math=\"a^2-b^2=5\"></span><br><span data-math=\"\\begin{aligned}a^2-\\dfrac{36}{a^2}&amp;=5\\\\a^4-5a^2-36&amp;=0\\\\(a^2-9)(a^2+4)&amp;=0\\\\a&amp;=\\pm3\\end{aligned}\"></span></p>",
+      "<p>When <span data-math=\"a=3,\\ b=-2\"></span><br>When <span data-math=\"a=-3,\\ b=2\"></span><br>The two square roots are <span data-math=\"3-2\\mathrm{i}\"></span> and <span data-math=\"-3+2\\mathrm{i}\"></span>.<br>Note: you can use your calculator to check your answer.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Let <span data-math=\"(a+b\\mathrm{i})^2=5-12\\mathrm{i}\"></span> and expand: <span data-math=\"a^2-b^2+2ab\\mathrm{i}=5-12\\mathrm{i}\"></span> <strong>[M1]</strong></p><p>Equate real and imaginary parts: <span data-math=\"a^2-b^2=5\"></span> and <span data-math=\"2ab=-12\"></span> <strong>[A1]</strong></p><p>Eliminate one variable to reach a quadratic in <span data-math=\"a^2\"></span> (or <span data-math=\"b^2\"></span>): <span data-math=\"a^4-5a^2-36=0\"></span>, solved for <span data-math=\"a^2\"></span> <strong>[M1]</strong></p><p>Both roots: <span data-math=\"3-2\\mathrm{i}\"></span> and <span data-math=\"-3+2\\mathrm{i}\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-numbers/assessment/q4",
+    "question": "<p>Solve the equation <span data-math=\"(2+3\\mathrm{i})w+3-\\mathrm{i}=\\mathrm{i}w+1\"></span>.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}(2+3\\mathrm{i})w+3-\\mathrm{i}&amp;=\\mathrm{i}w+1\\\\(2+3\\mathrm{i})w-\\mathrm{i}w&amp;=1-3+\\mathrm{i}\\\\(2+2\\mathrm{i})w&amp;=-2+\\mathrm{i}\\\\w&amp;=\\dfrac{-2+\\mathrm{i}}{2(1+\\mathrm{i})}=\\dfrac{(-2+\\mathrm{i})(1-\\mathrm{i})}{2(1+\\mathrm{i})(1-\\mathrm{i})}\\\\&amp;=\\dfrac{-2+3\\mathrm{i}+1}{2(1+1)}\\\\&amp;=-\\tfrac14+\\tfrac34\\mathrm{i}\\end{aligned}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\begin{aligned}(2+3\\mathrm{i})w+3-\\mathrm{i}&amp;=\\mathrm{i}w+1\\\\(2+3\\mathrm{i})w-\\mathrm{i}w&amp;=1-3+\\mathrm{i}\\\\(2+2\\mathrm{i})w&amp;=-2+\\mathrm{i}\\\\w&amp;=\\dfrac{-2+\\mathrm{i}}{2(1+\\mathrm{i})}=\\dfrac{(-2+\\mathrm{i})(1-\\mathrm{i})}{2(1+\\mathrm{i})(1-\\mathrm{i})}\\\\&amp;=\\dfrac{-2+3\\mathrm{i}+1}{2(1+1)}\\\\&amp;=-\\tfrac14+\\tfrac34\\mathrm{i}\\end{aligned}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Collect terms in <span data-math=\"w\"></span>: <span data-math=\"(2+3\\mathrm{i})w-\\mathrm{i}w=1-3+\\mathrm{i}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(2+2\\mathrm{i})w=-2+\\mathrm{i}\"></span> <strong>[A1]</strong></p>",
+      "<p>Divide by <span data-math=\"2+2\\mathrm{i}\"></span> and multiply numerator and denominator by the conjugate of the denominator <strong>[M1]</strong></p>",
+      "<p><span data-math=\"w=-\\tfrac14+\\tfrac34\\mathrm{i}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\begin{aligned}(2+3\\mathrm{i})w+3-\\mathrm{i}&amp;=\\mathrm{i}w+1\\\\(2+3\\mathrm{i})w-\\mathrm{i}w&amp;=1-3+\\mathrm{i}\\\\(2+2\\mathrm{i})w&amp;=-2+\\mathrm{i}\\\\w&amp;=\\dfrac{-2+\\mathrm{i}}{2(1+\\mathrm{i})}=\\dfrac{(-2+\\mathrm{i})(1-\\mathrm{i})}{2(1+\\mathrm{i})(1-\\mathrm{i})}\\\\&amp;=\\dfrac{-2+3\\mathrm{i}+1}{2(1+1)}\\\\&amp;=-\\tfrac14+\\tfrac34\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Collect terms in <span data-math=\"w\"></span>: <span data-math=\"(2+3\\mathrm{i})w-\\mathrm{i}w=1-3+\\mathrm{i}\"></span> <strong>[M1]</strong></p><p><span data-math=\"(2+2\\mathrm{i})w=-2+\\mathrm{i}\"></span> <strong>[A1]</strong></p><p>Divide by <span data-math=\"2+2\\mathrm{i}\"></span> and multiply numerator and denominator by the conjugate of the denominator <strong>[M1]</strong></p><p><span data-math=\"w=-\\tfrac14+\\tfrac34\\mathrm{i}\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-numbers/assessment/q5",
+    "question": "<p>The complex number <span data-math=\"w\"></span> is given by <span data-math=\"w=1+2\\mathrm{i}\"></span>.</p><p>(a) Give <span data-math=\"w^2\"></span>, <span data-math=\"w^3\"></span> and <span data-math=\"w^4\"></span> in the form <span data-math=\"a+b\\mathrm{i}\"></span>. [2]</p><p>(b) Given that <span data-math=\"w\"></span> is a root of the equation <span data-math=\"z^4+pz^3+qz^2-6z+65=0\"></span>, find the values of <span data-math=\"p\"></span> and <span data-math=\"q\"></span>. [5]</p><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"w=1+2\\mathrm{i}\"></span><br>The question is worth 2 marks and is not ‘show that’ so you can use your calculator to evaluate <span data-math=\"w^2\"></span>, <span data-math=\"w^3\"></span> and <span data-math=\"w^4\"></span>.<br><span data-math=\"w^2=(1+2\\mathrm{i})(1+2\\mathrm{i})=1+4\\mathrm{i}-4=-3+4\\mathrm{i}\"></span><br><span data-math=\"w^3=(-3+4\\mathrm{i})(1+2\\mathrm{i})=-3-2\\mathrm{i}-8=-11-2\\mathrm{i}\"></span><br><span data-math=\"w^4=(-11-2\\mathrm{i})(1+2\\mathrm{i})=-11-24\\mathrm{i}+4=-7-24\\mathrm{i}\"></span></p>",
+      "<p>(b) <span data-math=\"z^4+pz^3+qz^2-6z+65=0\"></span><br>Taking <span data-math=\"p\"></span> and <span data-math=\"q\"></span> to be real, substitute <span data-math=\"z=w\"></span>:<br><span data-math=\"-7-24\\mathrm{i}+p(-11-2\\mathrm{i})+q(-3+4\\mathrm{i})-6(1+2\\mathrm{i})+65=0\"></span></p>",
+      "<p>Equating real parts: <span data-math=\"-7-11p-3q-6+65=0\"></span><br><span data-math=\"11p+3q=52\"></span> <span data-math=\"\\qquad\"></span> (1)</p>",
+      "<p>Equating imaginary parts: <span data-math=\"-24-2p+4q-12=0\"></span><br><span data-math=\"p-2q=-18\"></span> <span data-math=\"\\qquad\"></span> (2)</p>",
+      "<p><span data-math=\"2\\times(1)+3\\times(2)\"></span>: <span data-math=\"25p=50\\Rightarrow p=2,\\ q=10\"></span></p>",
+      "<p>Alternative method: as the coefficients are real, <span data-math=\"1-2\\mathrm{i}\"></span> is also a root, so <span data-math=\"z^2-2z+5\"></span> is a factor.<br><span data-math=\"(z^2-2z+5)(z^2+az+13)=z^4+(a-2)z^3+(18-2a)z^2+(5a-26)z+65\"></span><br>Comparing the coefficients of <span data-math=\"z\"></span>: <span data-math=\"5a-26=-6\"></span>, so <span data-math=\"a=4\"></span>, giving <span data-math=\"p=2\"></span> and <span data-math=\"q=10\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"w=1+2\\mathrm{i}\"></span><br>The question is worth 2 marks and is not ‘show that’ so you can use your calculator to evaluate <span data-math=\"w^2\"></span>, <span data-math=\"w^3\"></span> and <span data-math=\"w^4\"></span>.<br><span data-math=\"w^2=(1+2\\mathrm{i})(1+2\\mathrm{i})=1+4\\mathrm{i}-4=-3+4\\mathrm{i}\"></span><br><span data-math=\"w^3=(-3+4\\mathrm{i})(1+2\\mathrm{i})=-3-2\\mathrm{i}-8=-11-2\\mathrm{i}\"></span><br><span data-math=\"w^4=(-11-2\\mathrm{i})(1+2\\mathrm{i})=-11-24\\mathrm{i}+4=-7-24\\mathrm{i}\"></span></p>",
+      "<p>(b) <span data-math=\"z^4+pz^3+qz^2-6z+65=0\"></span><br>Taking <span data-math=\"p\"></span> and <span data-math=\"q\"></span> to be real, substitute <span data-math=\"z=w\"></span>:<br><span data-math=\"-7-24\\mathrm{i}+p(-11-2\\mathrm{i})+q(-3+4\\mathrm{i})-6(1+2\\mathrm{i})+65=0\"></span></p>",
+      "<p>Equating real parts: <span data-math=\"-7-11p-3q-6+65=0\"></span><br><span data-math=\"11p+3q=52\"></span> <span data-math=\"\\qquad\"></span> (1)</p>",
+      "<p>Equating imaginary parts: <span data-math=\"-24-2p+4q-12=0\"></span><br><span data-math=\"p-2q=-18\"></span> <span data-math=\"\\qquad\"></span> (2)</p>",
+      "<p><span data-math=\"2\\times(1)+3\\times(2)\"></span>: <span data-math=\"25p=50\\Rightarrow p=2,\\ q=10\"></span></p>",
+      "<p>Alternative method: as the coefficients are real, <span data-math=\"1-2\\mathrm{i}\"></span> is also a root, so <span data-math=\"z^2-2z+5\"></span> is a factor.<br><span data-math=\"(z^2-2z+5)(z^2+az+13)=z^4+(a-2)z^3+(18-2a)z^2+(5a-26)z+65\"></span><br>Comparing the coefficients of <span data-math=\"z\"></span>: <span data-math=\"5a-26=-6\"></span>, so <span data-math=\"a=4\"></span>, giving <span data-math=\"p=2\"></span> and <span data-math=\"q=10\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-numbers/assessment/q6",
+    "question": "<p>In this question solutions based entirely on graphical or numerical methods are not acceptable.</p><p>The roots of the equation <span data-math=\"z^2-4z+5=0\"></span> are <span data-math=\"z_1\"></span> and <span data-math=\"z_2\"></span> where <span data-math=\"\\operatorname{Im}(z_1)&gt;0\"></span>.</p><p>(a) Verify that <span data-math=\"z_1=2+\\mathrm{i}\"></span> and state the other root, <span data-math=\"z_2\"></span>. [3]</p><p>(b) Show that <span data-math=\"\\dfrac{1}{z_1}+\\dfrac{1}{z_2}=\\dfrac45\"></span>. [3]</p><p>(c) Show also that <span data-math=\"\\operatorname{Im}(z_1^2+z_2^2)=0\"></span> and find <span data-math=\"\\operatorname{Re}(z_1^2-z_2^2)\"></span>. [4]</p><p>(d) Show that <span data-math=\"z_1^2\"></span> and <span data-math=\"z_1^3\"></span> can each be written in the form <span data-math=\"x+y\\mathrm{i}\"></span> and plot <span data-math=\"z_1\"></span>, <span data-math=\"z_1^2\"></span> and <span data-math=\"z_1^3\"></span> on the same Argand diagram. [4]</p><p><span class=\"marks\">(14)</span></p>",
+    "steps": [
+      "<p>(a) Verify means that you can substitute <span data-math=\"(2+\\mathrm{i})\"></span> into the given equation.<br><span data-math=\"\\begin{aligned}z_1^2-4z_1+5&amp;=(2+\\mathrm{i})^2-4(2+\\mathrm{i})+5\\\\&amp;=4+4\\mathrm{i}-1-8-4\\mathrm{i}+5\\\\&amp;=0\\end{aligned}\"></span></p>",
+      "<p>The other root, <span data-math=\"z_2=z_1^*=2-\\mathrm{i}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad \\dfrac{1}{z_1}+\\dfrac{1}{z_2}&amp;=\\dfrac{1}{2+\\mathrm{i}}+\\dfrac{1}{2-\\mathrm{i}}\\\\&amp;=\\dfrac{2-\\mathrm{i}+2+\\mathrm{i}}{(2+\\mathrm{i})(2-\\mathrm{i})}\\\\&amp;=\\dfrac{4}{4+1}\\\\&amp;=\\dfrac45\\end{aligned}\"></span></p>",
+      "<p>(c) This is a ‘show that’ question so you must give all your working.<br><span data-math=\"\\begin{aligned}z_1^2+z_2^2&amp;=(2+\\mathrm{i})^2+(2-\\mathrm{i})^2\\\\&amp;=4+4\\mathrm{i}-1+4-4\\mathrm{i}-1\\\\&amp;=6\\end{aligned}\"></span><br><span data-math=\"\\operatorname{Im}\\left(z_1^2+z_2^2\\right)=0\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}z_1^2-z_2^2&amp;=(2+\\mathrm{i})^2-(2-\\mathrm{i})^2\\\\&amp;=4+4\\mathrm{i}-1-4+4\\mathrm{i}+1\\\\&amp;=8\\mathrm{i}\\end{aligned}\"></span><br><span data-math=\"\\operatorname{Re}\\left(z_1^2-z_2^2\\right)=0\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(d)}\\quad z_1^2&amp;=(2+\\mathrm{i})^2\\\\&amp;=4+4\\mathrm{i}-1\\\\&amp;=3+4\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}z_1^3&amp;=(3+4\\mathrm{i})(2+\\mathrm{i})\\\\&amp;=6+11\\mathrm{i}-4\\\\&amp;=2+11\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p>The points <span data-math=\"z_1=2+\\mathrm{i}\"></span>, <span data-math=\"z_1^2=3+4\\mathrm{i}\"></span> and <span data-math=\"z_1^3=2+11\\mathrm{i}\"></span> are plotted below.</p>",
+      "<img src=\"resources/im/fcp1-complex-numbers-ta-6d.svg\" alt=\"Argand diagram showing z1 = 2 + i, z1 squared = 3 + 4i and z1 cubed = 2 + 11i.\">"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Verify means that you can substitute <span data-math=\"(2+\\mathrm{i})\"></span> into the given equation.<br><span data-math=\"\\begin{aligned}z_1^2-4z_1+5&amp;=(2+\\mathrm{i})^2-4(2+\\mathrm{i})+5\\\\&amp;=4+4\\mathrm{i}-1-8-4\\mathrm{i}+5\\\\&amp;=0\\end{aligned}\"></span></p>",
+      "<p>The other root, <span data-math=\"z_2=z_1^*=2-\\mathrm{i}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad \\dfrac{1}{z_1}+\\dfrac{1}{z_2}&amp;=\\dfrac{1}{2+\\mathrm{i}}+\\dfrac{1}{2-\\mathrm{i}}\\\\&amp;=\\dfrac{2-\\mathrm{i}+2+\\mathrm{i}}{(2+\\mathrm{i})(2-\\mathrm{i})}\\\\&amp;=\\dfrac{4}{4+1}\\\\&amp;=\\dfrac45\\end{aligned}\"></span></p>",
+      "<p>(c) This is a ‘show that’ question so you must give all your working.<br><span data-math=\"\\begin{aligned}z_1^2+z_2^2&amp;=(2+\\mathrm{i})^2+(2-\\mathrm{i})^2\\\\&amp;=4+4\\mathrm{i}-1+4-4\\mathrm{i}-1\\\\&amp;=6\\end{aligned}\"></span><br><span data-math=\"\\operatorname{Im}\\left(z_1^2+z_2^2\\right)=0\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}z_1^2-z_2^2&amp;=(2+\\mathrm{i})^2-(2-\\mathrm{i})^2\\\\&amp;=4+4\\mathrm{i}-1-4+4\\mathrm{i}+1\\\\&amp;=8\\mathrm{i}\\end{aligned}\"></span><br><span data-math=\"\\operatorname{Re}\\left(z_1^2-z_2^2\\right)=0\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(d)}\\quad z_1^2&amp;=(2+\\mathrm{i})^2\\\\&amp;=4+4\\mathrm{i}-1\\\\&amp;=3+4\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}z_1^3&amp;=(3+4\\mathrm{i})(2+\\mathrm{i})\\\\&amp;=6+11\\mathrm{i}-4\\\\&amp;=2+11\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p>The points <span data-math=\"z_1=2+\\mathrm{i}\"></span>, <span data-math=\"z_1^2=3+4\\mathrm{i}\"></span> and <span data-math=\"z_1^3=2+11\\mathrm{i}\"></span> are plotted below.</p>",
+      "<img src=\"resources/im/fcp1-complex-numbers-ta-6d.svg\" alt=\"Argand diagram showing z1 = 2 + i, z1 squared = 3 + 4i and z1 cubed = 2 + 11i.\">"
+    ],
+    "markSchemeSteps": [
+      "<p>Substitute <span data-math=\"z=2+\\mathrm{i}\"></span> into <span data-math=\"z^2-4z+5\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"4+4\\mathrm{i}-1-8-4\\mathrm{i}+5=0\"></span> shown (the quadratic formula giving <span data-math=\"2\\pm\\mathrm{i}\"></span> earns the same two marks) <strong>[A1]</strong></p>",
+      "<p><span data-math=\"z_2=2-\\mathrm{i}\"></span> <strong>[B1]</strong></p>",
+      "<p>Substitute <span data-math=\"z_1=2+\\mathrm{i}\"></span> and <span data-math=\"z_2=2-\\mathrm{i}\"></span> into <span data-math=\"\\dfrac{1}{z_1}+\\dfrac{1}{z_2}\"></span> <strong>[M1]</strong></p>",
+      "<p>Combine over the common denominator: <span data-math=\"\\dfrac{(2-\\mathrm{i})+(2+\\mathrm{i})}{(2+\\mathrm{i})(2-\\mathrm{i})}\"></span> (the route <span data-math=\"\\dfrac{z_1+z_2}{z_1z_2}=\\dfrac45\"></span> using the sum 4 and product 5 earns the same marks) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{4}{4+1}=\\dfrac45\"></span> shown <strong>[A1]</strong></p>",
+      "<p>Expand <span data-math=\"(2+\\mathrm{i})^2\"></span> and <span data-math=\"(2-\\mathrm{i})^2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"z_1^2=3+4\\mathrm{i}\"></span> and <span data-math=\"z_2^2=3-4\\mathrm{i}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"z_1^2+z_2^2=6\"></span>, so <span data-math=\"\\operatorname{Im}\\left(z_1^2+z_2^2\\right)=0\"></span> shown <strong>[A1]</strong></p>",
+      "<p><span data-math=\"z_1^2-z_2^2=8\\mathrm{i}\"></span>, so <span data-math=\"\\operatorname{Re}\\left(z_1^2-z_2^2\\right)=0\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"z_1^2=3+4\\mathrm{i}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"z_1^3=(3+4\\mathrm{i})(2+\\mathrm{i})\"></span> (attempt to multiply <span data-math=\"z_1^2\"></span> by <span data-math=\"z_1\"></span>) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"z_1^3=2+11\\mathrm{i}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"z_1\"></span>, <span data-math=\"z_1^2\"></span> and <span data-math=\"z_1^3\"></span> plotted at <span data-math=\"(2,1)\"></span>, <span data-math=\"(3,4)\"></span> and <span data-math=\"(2,11)\"></span> on a single Argand diagram <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) Verify means that you can substitute <span data-math=\"(2+\\mathrm{i})\"></span> into the given equation.<br><span data-math=\"\\begin{aligned}z_1^2-4z_1+5&amp;=(2+\\mathrm{i})^2-4(2+\\mathrm{i})+5\\\\&amp;=4+4\\mathrm{i}-1-8-4\\mathrm{i}+5\\\\&amp;=0\\end{aligned}\"></span></p>",
+      "<p>The other root, <span data-math=\"z_2=z_1^*=2-\\mathrm{i}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [B1]</summary><p>Substitute <span data-math=\"z=2+\\mathrm{i}\"></span> into <span data-math=\"z^2-4z+5\"></span> <strong>[M1]</strong></p><p><span data-math=\"4+4\\mathrm{i}-1-8-4\\mathrm{i}+5=0\"></span> shown (the quadratic formula giving <span data-math=\"2\\pm\\mathrm{i}\"></span> earns the same two marks) <strong>[A1]</strong></p><p><span data-math=\"z_2=2-\\mathrm{i}\"></span> <strong>[B1]</strong></p></details>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad \\dfrac{1}{z_1}+\\dfrac{1}{z_2}&amp;=\\dfrac{1}{2+\\mathrm{i}}+\\dfrac{1}{2-\\mathrm{i}}\\\\&amp;=\\dfrac{2-\\mathrm{i}+2+\\mathrm{i}}{(2+\\mathrm{i})(2-\\mathrm{i})}\\\\&amp;=\\dfrac{4}{4+1}\\\\&amp;=\\dfrac45\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1]</summary><p>Substitute <span data-math=\"z_1=2+\\mathrm{i}\"></span> and <span data-math=\"z_2=2-\\mathrm{i}\"></span> into <span data-math=\"\\dfrac{1}{z_1}+\\dfrac{1}{z_2}\"></span> <strong>[M1]</strong></p><p>Combine over the common denominator: <span data-math=\"\\dfrac{(2-\\mathrm{i})+(2+\\mathrm{i})}{(2+\\mathrm{i})(2-\\mathrm{i})}\"></span> (the route <span data-math=\"\\dfrac{z_1+z_2}{z_1z_2}=\\dfrac45\"></span> using the sum 4 and product 5 earns the same marks) <strong>[M1]</strong></p><p><span data-math=\"\\dfrac{4}{4+1}=\\dfrac45\"></span> shown <strong>[A1]</strong></p></details>",
+      "<p>(c) This is a ‘show that’ question so you must give all your working.<br><span data-math=\"\\begin{aligned}z_1^2+z_2^2&amp;=(2+\\mathrm{i})^2+(2-\\mathrm{i})^2\\\\&amp;=4+4\\mathrm{i}-1+4-4\\mathrm{i}-1\\\\&amp;=6\\end{aligned}\"></span><br><span data-math=\"\\operatorname{Im}\\left(z_1^2+z_2^2\\right)=0\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}z_1^2-z_2^2&amp;=(2+\\mathrm{i})^2-(2-\\mathrm{i})^2\\\\&amp;=4+4\\mathrm{i}-1-4+4\\mathrm{i}+1\\\\&amp;=8\\mathrm{i}\\end{aligned}\"></span><br><span data-math=\"\\operatorname{Re}\\left(z_1^2-z_2^2\\right)=0\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1] [A1]</summary><p>Expand <span data-math=\"(2+\\mathrm{i})^2\"></span> and <span data-math=\"(2-\\mathrm{i})^2\"></span> <strong>[M1]</strong></p><p><span data-math=\"z_1^2=3+4\\mathrm{i}\"></span> and <span data-math=\"z_2^2=3-4\\mathrm{i}\"></span> <strong>[A1]</strong></p><p><span data-math=\"z_1^2+z_2^2=6\"></span>, so <span data-math=\"\\operatorname{Im}\\left(z_1^2+z_2^2\\right)=0\"></span> shown <strong>[A1]</strong></p><p><span data-math=\"z_1^2-z_2^2=8\\mathrm{i}\"></span>, so <span data-math=\"\\operatorname{Re}\\left(z_1^2-z_2^2\\right)=0\"></span> <strong>[A1]</strong></p></details>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(d)}\\quad z_1^2&amp;=(2+\\mathrm{i})^2\\\\&amp;=4+4\\mathrm{i}-1\\\\&amp;=3+4\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}z_1^3&amp;=(3+4\\mathrm{i})(2+\\mathrm{i})\\\\&amp;=6+11\\mathrm{i}-4\\\\&amp;=2+11\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p>The points <span data-math=\"z_1=2+\\mathrm{i}\"></span>, <span data-math=\"z_1^2=3+4\\mathrm{i}\"></span> and <span data-math=\"z_1^3=2+11\\mathrm{i}\"></span> are plotted below.</p>",
+      "<img src=\"resources/im/fcp1-complex-numbers-ta-6d.svg\" alt=\"Argand diagram showing z1 = 2 + i, z1 squared = 3 + 4i and z1 cubed = 2 + 11i.\">",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1] [B1]</summary><p><span data-math=\"z_1^2=3+4\\mathrm{i}\"></span> <strong>[B1]</strong></p><p><span data-math=\"z_1^3=(3+4\\mathrm{i})(2+\\mathrm{i})\"></span> (attempt to multiply <span data-math=\"z_1^2\"></span> by <span data-math=\"z_1\"></span>) <strong>[M1]</strong></p><p><span data-math=\"z_1^3=2+11\\mathrm{i}\"></span> <strong>[A1]</strong></p><p><span data-math=\"z_1\"></span>, <span data-math=\"z_1^2\"></span> and <span data-math=\"z_1^3\"></span> plotted at <span data-math=\"(2,1)\"></span>, <span data-math=\"(3,4)\"></span> and <span data-math=\"(2,11)\"></span> on a single Argand diagram <strong>[B1]</strong></p></details>"
+    ]
+  }
+]

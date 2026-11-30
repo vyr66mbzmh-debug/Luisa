@@ -1,0 +1,25 @@
+[
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-3/q1",
+    "question": "<p>Simplify <span data-math=\"\\dfrac{1}{1-\\dfrac{1}{1+\\dfrac{1}{1-\\mathrm{i}}}}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\dfrac{1}{1-\\mathrm{i}}&amp;=\\dfrac{1+\\mathrm{i}}{(1-\\mathrm{i})(1+\\mathrm{i})}=\\dfrac{1+\\mathrm{i}}{1+1}=\\tfrac12(1+\\mathrm{i})\\end{aligned}\"></span><br><span data-math=\"\\begin{aligned}1+\\dfrac{1}{1-\\mathrm{i}}&amp;=1+\\tfrac12(1+\\mathrm{i})=\\tfrac32+\\tfrac12\\mathrm{i}\\end{aligned}\"></span><br><span data-math=\"\\begin{aligned}\\dfrac{1}{1+\\dfrac{1}{1-\\mathrm{i}}}&amp;=\\dfrac{1}{\\tfrac32+\\tfrac12\\mathrm{i}}=\\dfrac{2}{3+\\mathrm{i}}=\\dfrac{2(3-\\mathrm{i})}{(3+\\mathrm{i})(3-\\mathrm{i})}=\\dfrac{2(3-\\mathrm{i})}{9+1}=\\dfrac{3-\\mathrm{i}}{5}\\end{aligned}\"></span><br><span data-math=\"\\begin{aligned}1-\\dfrac{1}{1+\\dfrac{1}{1-\\mathrm{i}}}&amp;=1-\\dfrac{3-\\mathrm{i}}{5}=\\dfrac{5-3+\\mathrm{i}}{5}=\\dfrac{2+\\mathrm{i}}{5}\\end{aligned}\"></span><br><span data-math=\"\\begin{aligned}\\dfrac{1}{1-\\dfrac{1}{1+\\dfrac{1}{1-\\mathrm{i}}}}&amp;=\\dfrac{5}{2+\\mathrm{i}}=\\dfrac{5(2-\\mathrm{i})}{(2+\\mathrm{i})(2-\\mathrm{i})}=\\dfrac{5(2-\\mathrm{i})}{4+1}=2-\\mathrm{i}.\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-3/q2",
+    "question": "<ol type=\"i\"><li>Find <span data-math=\"(\\mathrm{i}+1)^2\"></span>, <span data-math=\"(\\mathrm{i}+1)^3\"></span> and <span data-math=\"(\\mathrm{i}+1)^4\"></span>.</li><li>Hence simplify <span data-math=\"(\\mathrm{i}+1)^{3600}-(\\mathrm{i}-1)^{3600}\"></span>.</li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad (\\mathrm{i}+1)^2&amp;=\\mathrm{i}^2+2\\mathrm{i}+1=-1+2\\mathrm{i}+1=2\\mathrm{i}\\\\(\\mathrm{i}+1)^3&amp;=2\\mathrm{i}(\\mathrm{i}+1)=2\\mathrm{i}^2+2\\mathrm{i}=-2+2\\mathrm{i}\\\\(\\mathrm{i}+1)^4&amp;=(-2+2\\mathrm{i})(\\mathrm{i}+1)=-2\\mathrm{i}+2\\mathrm{i}^2-2+2\\mathrm{i}=-2\\mathrm{i}-2-2+2\\mathrm{i}=-4\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad (\\mathrm{i}-1)^4&amp;=\\mathrm{i}^4-4\\mathrm{i}^3+6\\mathrm{i}^2-4\\mathrm{i}+1\\\\&amp;=1+4\\mathrm{i}-6-4\\mathrm{i}+1\\\\&amp;=-4\\end{aligned}\"></span><br><span data-math=\"\\begin{aligned}(\\mathrm{i}+1)^{3600}-(\\mathrm{i}-1)^{3600}&amp;=\\left((\\mathrm{i}+1)^4\\right)^{900}-\\left((\\mathrm{i}-1)^4\\right)^{900}\\\\&amp;=(-4)^{900}-(-4)^{900}\\\\&amp;=0\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-3/q3",
+    "question": "<ol type=\"i\"><li>Find <span data-math=\"\\mathrm{i}^2\"></span>, <span data-math=\"\\mathrm{i}^3\"></span> and <span data-math=\"\\mathrm{i}^4\"></span>.</li><li>Let <span data-math=\"S=\\mathrm{i}^n+\\mathrm{i}^{-n}\"></span>, where <span data-math=\"n\"></span> is a positive integer. Find all possible values of <span data-math=\"S\"></span>.</li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\mathrm{i}^2&amp;=-1\\\\\\mathrm{i}^3&amp;=-\\mathrm{i}\\\\\\mathrm{i}^4&amp;=(-1)^2=1\\end{aligned}\"></span></p>",
+      "<p>(ii) The powers of <span data-math=\"\\mathrm{i}\"></span> repeat every four terms.<br>Similarly, for negative powers of <span data-math=\"\\mathrm{i}\"></span>:<br><span data-math=\"\\begin{aligned}\\mathrm{i}^{-1}&amp;=\\dfrac{1}{\\mathrm{i}}=\\dfrac{\\mathrm{i}}{\\mathrm{i}^2}=-\\mathrm{i}\\\\\\mathrm{i}^{-2}&amp;=-\\mathrm{i}\\times\\dfrac{1}{\\mathrm{i}}=-1\\\\\\mathrm{i}^{-3}&amp;=-1\\times\\dfrac{1}{\\mathrm{i}}=-\\dfrac{\\mathrm{i}}{\\mathrm{i}^2}=\\mathrm{i}\\\\\\mathrm{i}^{-4}&amp;=\\mathrm{i}\\times\\dfrac{1}{\\mathrm{i}}=1\\end{aligned}\"></span><br>So the negative powers of <span data-math=\"\\mathrm{i}\"></span> also repeat every 4 terms, and therefore the values of <span data-math=\"S=\\mathrm{i}^n+\\mathrm{i}^{-n}\"></span> also repeat every 4 terms.</p><table><tbody><tr><td><span data-math=\"n\"></span></td><td><span data-math=\"1\"></span></td><td><span data-math=\"2\"></span></td><td><span data-math=\"3\"></span></td><td><span data-math=\"4\"></span></td></tr><tr><td><span data-math=\"\\mathrm{i}^n\"></span></td><td><span data-math=\"\\mathrm{i}\"></span></td><td><span data-math=\"-1\"></span></td><td><span data-math=\"-\\mathrm{i}\"></span></td><td><span data-math=\"1\"></span></td></tr><tr><td><span data-math=\"\\mathrm{i}^{-n}\"></span></td><td><span data-math=\"-\\mathrm{i}\"></span></td><td><span data-math=\"-1\"></span></td><td><span data-math=\"\\mathrm{i}\"></span></td><td><span data-math=\"1\"></span></td></tr><tr><td><span data-math=\"S=\\mathrm{i}^n+\\mathrm{i}^{-n}\"></span></td><td><span data-math=\"0\"></span></td><td><span data-math=\"-2\"></span></td><td><span data-math=\"0\"></span></td><td><span data-math=\"2\"></span></td></tr></tbody></table><p>So the possible values of <span data-math=\"S\"></span> are <span data-math=\"0\"></span>, <span data-math=\"2\"></span> and <span data-math=\"-2\"></span>.</p>"
+    ]
+  }
+]
