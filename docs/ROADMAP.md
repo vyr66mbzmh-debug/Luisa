@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Integral Year 1 Mechanics v0.99
+
+Year 1 Mechanics exercises and assessments join Integral, with difficulty classification and marked teacher-paper questions. [Issue #187](https://github.com/vyr66mbzmh-debug/Luisa/issues/187).
+
 ## Flexible teacher exam difficulty v0.98
 
 Teacher exam difficulty is flexible and Exam style remains available in practice. [Issue #185](https://github.com/vyr66mbzmh-debug/Luisa/issues/185).

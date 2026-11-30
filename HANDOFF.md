@@ -1,17 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v0.98 -->
-**Release 0.98 · GitHub #185.**
+<!-- LUISA-REPORT-HANDOFF v0.99 -->
+**Release 0.99 · GitHub #187.**
 
-Teacher timed exam papers prefer a balanced selection but can use any one difficulty.
+Integral Maths Year 1 Mechanics adds 154 exercise and assessment questions, with worked solutions and force and motion diagrams.
 
-Mixed questions are ordered from easy to difficult; unclassified questions retain their positions.
+Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult; each topic assessment is classified by question order.
 
-Practice and Exam style are unavailable in teacher Exam mode and are restored on return to practice.
+All 19 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
 
-PMT and other Exam style questions remain available in ordinary practice.
+Teacher Exam mode, the Integral source label and printing are unchanged.
 
-Cloudflare and ADA carry the release. See issue #185 for production verification.
+Cloudflare and ADA carry the release. See issue #187 for production verification.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
