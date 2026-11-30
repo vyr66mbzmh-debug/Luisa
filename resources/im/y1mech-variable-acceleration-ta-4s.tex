@@ -1,0 +1,13 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=0.285cm,font=\small]
+\draw[thin] (0,-4)--(6,-4)--(6,12)--(0,12) (0,4)--(6,4) (0,8)--(6,8) (2,-4)--(2,12) (4,-4)--(4,12);
+\draw[very thick,-{Stealth[length=2.4mm,width=2mm]}] (-0.1,0)--(6.6,0) node[right,inner sep=3pt]{$t$};
+\draw[thick,-{Stealth[length=2.4mm,width=2mm]}] (0,-7.4)--(0,15.4) node[above left,inner sep=2pt]{$v$};
+\foreach \zz in {2,6}{\node[below left,inner sep=1.5pt,font=\footnotesize] at (\zz,0){$\zz$};} \node[below right,inner sep=1.5pt,font=\footnotesize] at (4,0){$4$};
+\foreach \zz in {4,8,12}{\node[left,inner sep=2.5pt,font=\footnotesize] at (0,\zz){$\zz$};}
+\node[left,inner sep=2.5pt,font=\footnotesize] at (0,-4){$-4$};
+\node[below left,inner sep=1.5pt,font=\footnotesize] at (0,0){$0$};
+\draw[very thick,red!85!black,domain=0:6,samples=80,smooth,variable=\x] plot ({\x},{(\x)^2-4*\x});
+\end{tikzpicture}
+\end{document}

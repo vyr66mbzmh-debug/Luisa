@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.8cm,y=0.8cm,font=\small]
+\draw[black!55,-{Stealth[length=1.6mm,width=1.2mm]}] (-0.2,0)--(7.45,0);
+\draw[black!55,-{Stealth[length=1.6mm,width=1.2mm]}] (0,-1.75)--(0,3.3);
+\node[above right,inner sep=1pt] at (-0.15,3.3){$v$ ($\mathrm{ms^{-1}}$)};
+\draw[black!50,thick,domain=0:4,samples=80,smooth,variable=\x] plot ({\x},{2*(\x)^2-3*\x-(\x)^3/3});
+\draw[black!50,thick] (4,-1.3333)--(6.9735,3.1270);
+\draw[black!60,dash pattern=on 1.6pt off 1.6pt,thin] (4,0)--(4,-1.3333);
+\draw[black!60,dash pattern=on 1.6pt off 1.6pt,thin] (6.9735,0)--(6.9735,3.1270);
+\node[above,inner sep=2pt] at (4,0){4};
+\node[below,inner sep=2pt] at (6.9735,0){$T$};
+\node[right,inner sep=2pt] at (7.45,-0.18){$t$ (s)};
+\end{tikzpicture}
+\end{document}
