@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Mobile entrance and paper sources v0.97
+
+A compact phone entrance, A Level resume and clearer paper source selection. [Issue #183](https://github.com/vyr66mbzmh-debug/Luisa/issues/183).
+
 ## IM proof correction v0.96
 
 The Year 2 proof assessment is corrected and available for teacher papers. [Issue #181](https://github.com/vyr66mbzmh-debug/Luisa/issues/181).

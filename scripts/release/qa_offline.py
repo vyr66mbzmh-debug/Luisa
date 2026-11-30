@@ -77,6 +77,8 @@ def run(url, out, channel):
         expect(p.locator('#filter-title')).to_have_text(total_text)
         p.locator('#papers-source-practice').uncheck()
         p.locator('#papers-source-exam-style').uncheck()
+        for source in ('madas', 'im', 'old-spec'):
+            p.locator('#papers-source-' + source).uncheck()
         p.locator('#papers-course').select_option('further-maths-a-level')
         p.locator('#papers-book').select_option('further-maths-a-level/pure-core-2')
         p.locator(f'#papers-topics input[value="{CP2_6}"]').check()

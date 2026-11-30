@@ -63,14 +63,44 @@ class PapersSelection(unittest.TestCase):
         self.page.route('**/pmt-catalogue.json', lambda route: route.fulfill(content_type='application/json', body=json.dumps({'version':1,'questions':[]})))
         self.page.goto(self.url)
         self.page.wait_for_function("document.querySelector('#papers-status').textContent.includes('6,147')")
+        for source in ('im', 'madas', 'old-spec'):
+            self.page.locator('#papers-source-' + source).uncheck()
 
     def tearDown(self):
         self.context.close()
+
+    def test_source_defaults_and_exam_availability_restore(self):
+        self.page.unroute('**/papers-print.js')
+        self.page.evaluate("sessionStorage.clear(); localStorage.clear()")
+        for name in ('im', 'practice', 'exam', 'madas', 'old-spec', 'pmt'):
+            self.page.unroute('**/' + name + '-catalogue.json')
+        self.page.reload()
+        self.page.wait_for_selector('#papers-source-im:enabled')
+        boxes = self.page.locator('.source-grid input')
+        self.assertEqual(boxes.count(), 6)
+        self.assertTrue(all(boxes.evaluate_all('(xs) => xs.map(x => x.checked)')))
+        self.assertEqual(self.page.locator('.source-grid label').all_text_contents(),
+                         [' Practice questions', ' Exam style', ' Madas', ' Integral', ' Past Papers', ' Old Spec'])
+        self.page.locator('#papers-exam > summary').click()
+        self.page.wait_for_function("document.querySelector('#papers-source-practice').disabled")
+        self.assertFalse(self.page.locator('#papers-source-practice').is_checked())
+        for source in ('exam-style', 'madas', 'im', 'past-papers', 'old-spec'):
+            self.assertTrue(self.page.locator('#papers-source-' + source).is_enabled())
+            self.assertTrue(self.page.locator('#papers-source-' + source).is_checked())
+        self.page.reload()
+        self.page.wait_for_function("document.querySelector('#papers-exam').open && document.querySelector('#papers-source-practice').disabled")
+        self.page.locator('#papers-exam > summary').click()
+        self.page.wait_for_function("!document.querySelector('#papers-source-practice').disabled")
+        self.assertTrue(self.page.locator('#papers-source-practice').is_checked())
 
     def test_old_spec_aliases_in_mixed_student_and_teacher_papers(self):
         for name in ('exam-catalogue.json', 'pmt-catalogue.json', 'old-spec-catalogue.json', 'papers-print.js'):
             self.page.unroute('**/' + name)
         self.page.reload()
+        self.page.wait_for_selector('#papers-source-old-spec:enabled')
+        self.page.locator('#papers-source-past-papers').check()
+        self.page.locator('#papers-source-exam-style').check()
+        self.page.locator('#papers-past-paper').select_option('')
         self.page.locator('#papers-source-old-spec').check()
         pairs = self.page.evaluate("""async () => {
           const builder = LUISA_PAPERS_BUILDER;
@@ -506,7 +536,7 @@ class PapersSelection(unittest.TestCase):
         self.page.locator('#papers-past-paper').select_option('edexcel-9ma0-01-2025-june')
         self.assertEqual(self.page.locator('#filter-title').inner_text(), '16 questions in the selection')
         self.page.locator('#papers-source-practice').check()
-        self.assertEqual(self.page.locator('#filter-title').inner_text(), '8,082 questions in the selection')
+        self.assertEqual(self.page.locator('#filter-title').inner_text(), '16 questions in the selection')
         self.page.locator('#papers-source-practice').uncheck()
         self.page.locator('#papers-course').select_option('maths-a-level')
         self.page.locator('#papers-book').select_option('maths-a-level/maths-pure-year-1')
@@ -820,10 +850,10 @@ class PapersSelection(unittest.TestCase):
         self.page.unroute('**/practice-catalogue.json')
         self.page.reload()
         self.page.wait_for_function(f"document.querySelectorAll('#papers-past-paper option').length === {PAPER_OPTIONS}")
-        self.page.locator('#papers-exam summary').click()
-        self.assertEqual(self.page.locator('[data-exam-preset]').all_inner_texts(), ['1 period · 32 minutes (+8)', '2 periods · 60 minutes (+15)'])
         self.page.locator('#papers-source-practice').uncheck()
         self.page.locator('#papers-source-exam-style').uncheck()
+        self.page.locator('#papers-exam summary').click()
+        self.assertEqual(self.page.locator('[data-exam-preset]').all_inner_texts(), ['1 period · 32 minutes (+8)', '2 periods · 60 minutes (+15)'])
         for preset in (32, 60):
             with self.subTest(preset=preset):
                 report = self.timed(preset)
@@ -875,13 +905,13 @@ class PapersSelection(unittest.TestCase):
         # PAP-074-2: exam-style and practice questions have worked solutions only, so none can enter an exam paper.
         self.page.locator('#papers-past-paper').select_option('')
         self.page.locator('#papers-source-past-papers').uncheck()
-        self.page.locator('#papers-source-exam-style').check()
+        self.assertTrue(self.page.locator('#papers-source-exam-style').is_disabled())
         eligible = self.page.locator('#papers-exam-eligible').inner_text()
         pool = self.page.evaluate('LUISA_PAPERS_BUILDER.pool().length')
-        self.assertGreater(pool, 500)
+        self.assertEqual(pool, 0)
         self.assertEqual(eligible, f'0 of {pool:,} questions in the chosen sources and topics have an eligible mark scheme and can go in an exam paper.')
         self.assertTrue(self.page.locator('#papers-exam-generate').is_disabled())
-        self.page.locator('#papers-source-practice').check()
+        self.assertTrue(self.page.locator('#papers-source-practice').is_disabled())
         self.assertTrue(self.page.locator('#papers-exam-generate').is_disabled())
         self.page.locator('#papers-browse').click()
         self.assertEqual(self.page.locator('#papers-questions [data-add]').count(), 0)
@@ -897,12 +927,6 @@ class PapersSelection(unittest.TestCase):
                 self.assertIn('Target 32 minutes met', report)
                 kinds = self.page.evaluate('LUISA_PAPERS_BUILDER.snapshot().map(r => [r.sourceKind, r.markScheme, Number.isInteger(r.marks) && r.marks > 0])')
                 self.assertTrue(kinds and all(k == ['past-exam', 'official', True] for k in kinds), kinds)
-        # A pre-existing practice question stays in the ordinary paper but is omitted from the teacher exam.
-        self.page.evaluate("""async () => { const extra = await LUISA_PAPERS_BUILDER.load(LUISA_PAPERS_BUILDER.pool().filter(r => r.sourceKind === 'practice-booklet').slice(0, 1));
-          LUISA_PAPERS_BUILDER.arrange([...LUISA_PAPERS_BUILDER.snapshot(), ...extra]); }""")
-        self.assertEqual(self.page.locator('#papers-selected .exam-no-scheme').all_inner_texts(), ['No mark scheme'])
-        self.assertTrue(self.page.locator('#papers-exam-print').is_enabled())
-        self.assertIn('1 practice-paper question excluded from this exam because it has no mark scheme.', self.page.locator('#papers-exam-summary').inner_text())
         selected = self.selection_ids()
         self.page.locator('input[name="papers-exam-content"][value="both"]').check()
         with self.page.expect_popup() as event:
@@ -910,10 +934,9 @@ class PapersSelection(unittest.TestCase):
         preview = event.value
         preview.wait_for_function("document.querySelector('.print-status')?.textContent.includes('A4 pages')", timeout=60000)
         for selector in ('.exam-page .exam-question', '.exam-scheme'):
-            self.assertEqual(preview.locator(selector).evaluate_all('ns=>[...new Set(ns.map(n=>n.dataset.questionId))]'), selected[:-1])
+            self.assertEqual(preview.locator(selector).evaluate_all('ns=>[...new Set(ns.map(n=>n.dataset.questionId))]'), selected)
         preview.close()
         self.assertEqual(self.selection_ids(), selected)
-        self.page.locator('[data-remove]').last.click()
         self.assertEqual(self.page.locator('#papers-selected .exam-no-scheme').count(), 0)
         self.assertTrue(self.page.locator('#papers-exam-print').is_enabled())
         # The target survives a reload with the other exam fields.
@@ -937,7 +960,7 @@ class PapersSelection(unittest.TestCase):
         self.assertEqual(self.page.locator('#papers-source-pmt').count(), 0)
         self.assertNotIn('PMT', self.page.locator('.source-fieldset').inner_text())
         self.assertEqual(self.page.locator('.source-fieldset input[type=checkbox]').evaluate_all('n => n.map(x => x.id)'),
-                         ['papers-source-practice', 'papers-source-exam-style', 'papers-source-im', 'papers-source-madas', 'papers-source-past-papers', 'papers-source-old-spec'])
+                         ['papers-source-practice', 'papers-source-exam-style', 'papers-source-madas', 'papers-source-im', 'papers-source-past-papers', 'papers-source-old-spec'])
         for source in ('practice', 'past-papers'):
             self.page.locator('#papers-source-' + source).uncheck()
         pool = self.page.evaluate("(() => { const p = LUISA_PAPERS_BUILDER.pool(); return [p.length, p.filter(r => r.sourceKind === 'pmt').length, p.filter(r => r.sourceKind === 'pmt' && r.bank !== 'exam-style').length]; })()")

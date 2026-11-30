@@ -185,7 +185,7 @@ function bindBoard(){
 function render(){
  releaseLogo();
  const hash=location.hash.slice(1)||'home';
- if (/^(?:home|year(?:9|10|11)|teach\/(?:Core|Higher|Advanced)|graphs)$/.test(hash)) window.LUISA_RESUME?.save('courses', {route: '#' + hash});
+ if (/^(?:home|year(?:9|10|11)|teach\/(?:Core|Higher|Advanced)|graphs)$/.test(hash)) window.LUISA_RESUME?.save('courses', {...(window.LUISA_RESUME?.get('courses') || {}), route: '#' + hash});
  if (/^[^&=]+=/u.test(hash)) {
    location.replace('by-skill.html'+location.search+location.hash);
    return;

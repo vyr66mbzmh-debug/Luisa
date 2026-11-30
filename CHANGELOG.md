@@ -1,3 +1,11 @@
+## Luisa v0.97
+
+- The mobile course entrance is compact enough to show its animation without scrolling on typical phones.
+- A Level opens the last visited A Level module.
+- Paper sources are displayed in pairs, Integral is named in full and all sources are selected by default.
+- Teacher Exam mode disables sources without marked questions and restores practice selections when closed.
+- Selecting a specific past paper limits the question pool to that paper even when other sources are enabled.
+
 ## Luisa v0.96
 
 - The Year 2 Pure proof assessment now specifies a nonzero rational factor and includes a four-mark scheme.

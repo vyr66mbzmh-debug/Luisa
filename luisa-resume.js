@@ -123,6 +123,10 @@
   const entry = explicit ? 'explicit' : (intent === location.pathname || navigation === 'reload' || navigation === 'back_forward' || fromLuisa) ? 'internal' : 'ordinary';
   if (params.get('entry') === 'signin') { try { history.replaceState(history.state, '', location.pathname + location.hash); } catch { /* Keep the URL. */ } }
 
+  // Preserve the last A Level module separately when the course entrance is visited.
+  if (module === 'courses' && last && last !== 'courses' && allowed.has(last)) {
+    save('courses', {...(modules.courses || {}), lastALevel: last});
+  }
   let leaving = false;
   if (module === 'skill' && entry === 'ordinary' && last && last !== 'skill' && allowed.has(last)) {
     leaving = true;
@@ -144,6 +148,10 @@
     touched: () => touched,
     // Pupils on ADA: the course their current class implies (Further Maths for L6X, U6X, L6Y and U6Y).
     defaultCourse: ada && meta.dataset.defaultCourse ? meta.dataset.defaultCourse : null,
-    lastModule: () => last
+    lastModule: () => last,
+    aLevelUrl: () => {
+      const name = modules.courses?.lastALevel;
+      return new URL(name && name !== 'courses' && allowed.has(name) ? PAGES[name] : PAGES.resources, base).href;
+    }
   });
 })();

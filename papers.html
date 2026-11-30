@@ -30,13 +30,13 @@
 <aside class="filter-panel panel" aria-labelledby="filter-title">
 <h2 id="filter-title" aria-live="polite">Loading questions…</h2>
 <fieldset class="source-fieldset"><legend>Question sources</legend><button id="papers-reset" type="button" class="quiet reset-filters" aria-label="Reset question filters" disabled>Reset</button>
-<label class="source-choice"><input id="papers-source-practice" type="checkbox" checked disabled> Practice questions</label>
+<div class="source-grid"><label class="source-choice"><input id="papers-source-practice" type="checkbox" checked disabled> Practice questions</label>
 <label class="source-choice"><input id="papers-source-exam-style" type="checkbox" checked disabled> Exam style</label>
-<label class="source-choice"><input id="papers-source-im" type="checkbox" disabled> IM</label>
-<label class="source-choice"><input id="papers-source-madas" type="checkbox" disabled> Madas</label>
-<div class="past-paper-source"><label class="source-choice"><input id="papers-source-past-papers" type="checkbox" checked disabled> Past Papers</label><label class="source-choice"><input id="papers-source-old-spec" type="checkbox" disabled> Old Spec</label><select id="papers-past-paper" aria-label="Past paper" disabled><option value="">All past papers</option></select></div>
+<label class="source-choice"><input id="papers-source-madas" type="checkbox" checked disabled> Madas</label>
+<label class="source-choice"><input id="papers-source-im" type="checkbox" checked disabled> Integral</label>
+<label class="source-choice"><input id="papers-source-past-papers" type="checkbox" checked disabled> Past Papers</label><label class="source-choice"><input id="papers-source-old-spec" type="checkbox" checked disabled> Old Spec</label></div><select id="papers-past-paper" aria-label="Past paper" disabled><option value="">All past papers</option></select>
 </fieldset>
-<label class="field" id="papers-im-section-field" for="papers-im-section" hidden>IM section<select id="papers-im-section"><option value="">All IM resources</option></select></label>
+<label class="field" id="papers-im-section-field" for="papers-im-section" hidden>Integral section<select id="papers-im-section"><option value="">All Integral resources</option></select></label>
 <label class="field" for="papers-difficulty">Difficulty<select id="papers-difficulty" disabled><option value="">All difficulties</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="difficult">Difficult</option><option value="very-difficult">Very difficult</option><option value="unclassified">Unclassified</option></select></label>
 <p id="papers-im-difficulty-note" class="help" hidden></p>
 <p class="help">Difficulty is a guide. Bronze, Silver and Gold correspond to Easy, Medium and Difficult; modern past papers use their original question order. For Old Spec, Easy means a direct application of a familiar method, Medium requires linked steps or a choice of method, and Difficult requires a substantial proof, a non-obvious construction or several techniques used together.</p>
