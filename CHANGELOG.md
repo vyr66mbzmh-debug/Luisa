@@ -1,3 +1,10 @@
+## Luisa v1.00
+
+- Integral Maths Year 2 Mechanics adds 139 exercise and assessment questions, with worked solutions and force, moment and projectile diagrams.
+- Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult; each topic assessment is classified by question order.
+- All 28 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
+- Teacher Exam mode, the Integral source label and printing are unchanged.
+
 ## Luisa v0.99
 
 - Integral Maths Year 1 Mechanics adds 154 exercise and assessment questions, with worked solutions and force and motion diagrams.

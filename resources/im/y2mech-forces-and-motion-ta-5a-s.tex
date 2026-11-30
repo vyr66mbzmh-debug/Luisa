@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick] (0.000,0.000)--(7.000,0.000);
+\draw[thick] (7.000,0.000)--(7.000,1.876);
+\draw[thick] (0.000,0.000)--(7.000,1.876);
+\draw[blue!70!black,fill=none] (0.000,0.000)--(1.000,0.000) arc[start angle=0.00,end angle=15.00,radius=1.000]--cycle;
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (1.388,0.183){\scriptsize $15^\circ$};
+\draw[dotted] (1.771,0.733)--(2.198,-0.861);
+\draw[dotted] (3.896,1.303)--(4.323,-0.291);
+\draw[thick,fill=gray!50] (1.352,0.362)--(2.318,0.621)--(2.189,1.104)--(1.223,0.845)--cycle;
+\draw[thick,fill=gray!50] (3.477,0.932)--(4.443,1.191)--(4.314,1.674)--(3.348,1.415)--cycle;
+\draw[F] (1.771,0.733)--(1.382,2.182) node[anchor=south,inner sep=4pt]{$N_1$};
+\draw[F] (1.771,0.733)--(1.771,-0.367) node[anchor=north east,inner sep=4pt]{$20g$ N};
+\draw[F] (3.896,1.303)--(3.507,2.752) node[anchor=south,inner sep=4pt]{$N_2$};
+\draw[F] (3.896,1.303)--(3.896,0.003) node[anchor=north east,inner sep=4pt]{$25g$ N};
+\draw[thick] (2.254,0.863)--(3.413,1.173);
+\draw[F] (2.254,0.863)--(2.736,0.992);
+\draw[F] (3.413,1.173)--(2.930,1.044);
+\node[anchor=south,inner sep=1pt] at (2.802,1.134){$T_1$};
+\draw[thick] (4.379,1.432)--(6.935,2.117);
+\draw[F] (4.379,1.432)--(5.344,1.691) node[pos=0.6,above,inner sep=2pt]{$T_2$};
+\draw[thick,fill=white] (6.977,1.963) circle (0.16);
+\draw[thick] (7.137,1.963)--(7.137,0.963);
+\fill (7.137,0.963) circle (3pt);
+\draw[F] (7.137,0.963)--(7.137,1.663) node[anchor=west,inner sep=4pt]{$T_2$};
+\draw[F] (7.137,0.963)--(7.137,0.363) node[anchor=west,inner sep=4pt]{$Mg$ N};
+\end{tikzpicture}
+\end{document}

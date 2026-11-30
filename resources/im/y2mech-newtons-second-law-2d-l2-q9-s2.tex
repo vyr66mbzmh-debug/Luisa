@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(1.400,0.000) arc[start angle=0.00,end angle=12.00,radius=1.400]--cycle;
+\draw[thick] (0.000,0.000)--(9.200,0.000);
+\draw[thick] (0.000,0.000)--(8.412,1.788);
+\draw[thick,fill=gray!15] (0.342,0.073)--(1.810,0.385)--(1.622,1.265)--(0.155,0.953) -- cycle;
+\draw[F] (0.982,0.669)--(0.691,2.038) node[anchor=south,inner sep=4pt]{$R_3$};
+\draw[F] (0.982,0.669)--(0.982,-0.831) node[anchor=north,inner sep=4pt]{$10000g$};
+\draw[thick,fill=gray!15] (3.179,0.676)--(4.646,0.988)--(4.459,1.868)--(2.992,1.556) -- cycle;
+\draw[F] (3.819,1.272)--(3.528,2.641) node[anchor=south,inner sep=4pt]{$R_2$};
+\draw[F] (3.819,1.272)--(3.819,-0.228) node[anchor=north,inner sep=4pt]{$10000g$};
+\draw[thick,fill=gray!15] (6.016,1.279)--(7.483,1.591)--(7.296,2.471)--(5.828,2.159) -- cycle;
+\draw[F] (6.656,1.875)--(6.365,3.244) node[anchor=south,inner sep=4pt]{$R_1$};
+\draw[F] (6.656,1.875)--(6.656,0.375) node[anchor=north,inner sep=4pt]{$20000g$};
+\draw[thick] (1.716,0.825)--(3.085,1.116);
+\draw[thick] (4.553,1.428)--(5.922,1.719);
+\draw[F] (1.669,1.045)--(2.158,1.149) node[pos=0.5,above,inner sep=2pt]{$T_2$};
+\draw[F] (3.039,1.336)--(2.550,1.232) node[pos=0.5,above,inner sep=2pt]{$T_2$};
+\draw[F] (3.132,0.896)--(2.447,0.750) node[pos=0.5,below,inner sep=2pt]{500};
+\draw[F] (4.506,1.648)--(4.995,1.752) node[pos=0.5,above,inner sep=2pt]{$T_1$};
+\draw[F] (5.875,1.939)--(5.386,1.835) node[pos=0.5,above,inner sep=2pt]{$T_1$};
+\draw[F] (5.969,1.499)--(5.284,1.353) node[pos=0.5,below,inner sep=2pt]{800};
+\draw[F] (0.249,0.513)--(-0.632,0.326) node[anchor=east,inner sep=4pt]{500};
+\draw[F] (7.389,2.031)--(8.465,2.259) node[anchor=west,inner sep=4pt]{$X$};
+\draw[A] (3.372,3.375)--(4.350,3.583) node[pos=0.4,above,inner sep=2pt,text=blue!70!black]{$a$};
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (1.939,0.204){$10^\circ$};
+\node[fill=gray!15,inner sep=1pt,rotate=12.00,font=\footnotesize] at (0.982,0.669){10000 kg};
+\node[fill=gray!15,inner sep=1pt,rotate=12.00,font=\footnotesize] at (3.819,1.272){10000 kg};
+\node[fill=gray!15,inner sep=1pt,rotate=12.00,font=\footnotesize] at (6.656,1.875){20000 kg};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[blue!70!black,fill=blue!10] (3.850,0.000)--(2.750,0.480) arc[start angle=156.42,end angle=180.00,radius=1.200]--cycle;
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(0.400,0.000) arc[start angle=0.00,end angle=156.42,radius=0.400]--cycle;
+\draw[thick] (0.000,0.000)--(3.850,0.000);
+\draw[thick,-{Stealth[length=2mm,width=1.6mm]}] (1.540,0.000)--(1.550,0.000);
+\draw[thick] (0.000,0.000)--(-4.537,1.980);
+\draw[thick,-{Stealth[length=2mm,width=1.6mm]}] (-2.268,0.990)--(-2.278,0.994);
+\draw[thick] (3.850,0.000)--(-0.687,1.980);
+\draw[thick] (-4.537,1.980)--(-0.687,1.980);
+\draw[thick] (0.000,0.000)--(-0.687,1.980);
+\draw[thick,-{Stealth[length=2mm,width=1.6mm]Stealth[length=2mm,width=1.6mm]}] (-0.343,0.990)--(-0.347,0.999);
+\node[anchor=north,inner sep=1.5pt] at (1.925,0.000){$7$};
+\node[anchor=north east,inner sep=3pt] at (-2.268,0.990){$9$};
+\node[anchor=south west,inner sep=3pt] at (1.582,0.990){$9$};
+\node[anchor=east,inner sep=1pt,text=blue!70!black] at (2.558,0.147){\scriptsize $23.6^\circ$};
+\node[anchor=south west,inner sep=1pt,text=blue!70!black] at (0.116,0.435){\scriptsize $156.4^\circ$};
+\end{tikzpicture}
+\end{document}

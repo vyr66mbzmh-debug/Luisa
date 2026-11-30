@@ -7117,6 +7117,46 @@
         "tests/test_papers_selection.py",
         "tests/papers_print_browser.py"
       ]
+    },
+    {
+      "id": "PAP-101-IM",
+      "requirement": "Import Integral Maths Year 2 Mechanics exercises and topic assessments with solutions and classify their difficulty.",
+      "scope": "Papers, Cloudflare and ADA editions",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 30 November 2026, GitHub issue #189",
+      "acceptance": [
+        "Import only exercises and topic assessments with their solutions: 29 pairs, 139 questions, preserving the book, topic and exercise-level hierarchy, worked mathematics and diagrams.",
+        "Classify exercise Levels 1, 2 and 3 as Easy, Medium and Difficult; classify assessment first two questions Easy, last Difficult and the rest Medium.",
+        "Keep the visible source label as Integral and typeset all mathematics natively in LaTeX."
+      ],
+      "evidence": [
+        "GitHub issue #189",
+        "tests/test_im_catalogue.py",
+        "tests/test_papers_selection.py"
+      ]
+    },
+    {
+      "id": "PAP-102-IM",
+      "requirement": "Give Year 2 Mechanics assessment questions suggested Edexcel-style marking, keep them eligible for teacher exam papers and print them with their diagrams.",
+      "scope": "Papers, Cloudflare and ADA editions",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 30 November 2026, GitHub issue #189",
+      "acceptance": [
+        "Give every assessment question a suggested allocation of M, A and B marks that sums to its printed total.",
+        "Exclude an item from teacher exams only when it has no reliable scheme; no item in this book needs excluding.",
+        "Preserve teacher Exam mode behaviour: practice generator disabled and each assessment's solution and marking shown once.",
+        "Print every Mechanics exercise and assessment, including force, moment and projectile diagrams, without clipping."
+      ],
+      "evidence": [
+        "GitHub issue #189",
+        "tests/test_im_catalogue.py",
+        "tests/test_papers_selection.py",
+        "tests/papers_print_browser.py"
+      ]
     }
   ]
 }

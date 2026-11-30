@@ -1,0 +1,217 @@
+[
+  {
+    "id": "im/year2-mech-moments/assessment/q1",
+    "question": "<p>A rectangular lamina ABCD lies on a smooth surface. The sides AB and AD measure 1.7 m and 1.4 m respectively. Horizontal forces of 20 N, 30 N and 25 N act at D, C and the midpoint of BC at right angles to the edges as shown in the diagram.</p><img src=\"resources/im/y2mech-moments-ta-1.svg\" alt=\"The rectangle ABCD with AB = 1.7 m along the top and AD = 1.4 m down the left side; 25 N acts to the right at the midpoint of BC, 20 N acts downwards at D along DA produced, and 30 N acts downwards at C.\"><p>Calculate the total moment of the three forces about A.</p><p><span class=\"marks\">(3)</span></p>",
+    "steps": [
+      "<p>Taking anticlockwise as the positive direction for moment,<br>Total moment <span data-math=\"20\\times0+25\\times0.7-30\\times1.7=-33.5\"></span><br>So the total moment is 33.5 Nm clockwise.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Taking anticlockwise as the positive direction for moment,<br>Total moment <span data-math=\"20\\times0+25\\times0.7-30\\times1.7=-33.5\"></span><br>So the total moment is 33.5 Nm clockwise.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Taking moments about A with perpendicular distances 0.7 m and 1.7 m (at least two terms correct) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"20\\times0+25\\times0.7-30\\times1.7\"></span> (all three terms correct, with consistent signs) <strong>[A1]</strong></p>",
+      "<p>33.5 Nm clockwise <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>Taking anticlockwise as the positive direction for moment,<br>Total moment <span data-math=\"20\\times0+25\\times0.7-30\\times1.7=-33.5\"></span><br>So the total moment is 33.5 Nm clockwise.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p>Taking moments about A with perpendicular distances 0.7 m and 1.7 m (at least two terms correct) <strong>[M1]</strong></p><p><span data-math=\"20\\times0+25\\times0.7-30\\times1.7\"></span> (all three terms correct, with consistent signs) <strong>[A1]</strong></p><p>33.5 Nm clockwise <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-moments/assessment/q2",
+    "question": "<p>Matt is trying to keep a freely hinged door closed while Jill and Wini are on the other side trying to push it open. The door is 60 cm wide.<br>Matt can exert a maximum force of 225 N. Jill and Wini exert forces of 200 N and 150 N at <span data-math=\"90^\\circ\"></span> to the door.<br>Jill exerts her force 10 cm from the edge of the door, and Wini in the middle as shown in the diagram.</p><img src=\"resources/im/y2mech-moments-ta-2.svg\" alt=\"The door seen from above as a thick bar 60 cm long with the hinge at its left end; Wini&#x27;s force of 150 N acts at right angles to the door at the middle and Jill&#x27;s force of 200 N acts at right angles 10 cm from the free edge.\"><p>Determine whether Matt can keep the door closed.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><em>Method 1</em><br>Assume the door is in equilibrium and that Matt exerts 225 N at a distance <span data-math=\"x\"></span> cm from the hinge.<br>Total moment of three forces about the hinge <span data-math=\"150\\times30+200\\times50-225x=0\"></span><br>This gives <span data-math=\"x=64.4\"></span> cm which is more than the width of the door.<br>This means Matt cannot hold the door shut.</p>",
+      "<p><em>Method 2</em><br>Matt should exert his force as far from the hinge as possible (60 cm)<br>Let the force needed to maintain equilibrium be X N.<br>Taking moments about the hinge<br><span data-math=\"150\\times30+200\\times50-60X=0\"></span><br>This gives <span data-math=\"X=\\dfrac{14500}{60}=242\"></span> N (to 3sf) which is more than the maximum force.<br>This means Matt cannot hold the door shut.</p>",
+      "<p><em>Method 3</em><br>Jill and Wini's combined anticlockwise moment is <span data-math=\"150\\times30+200\\times50=14500\"></span> Ncm<br>Matt's maximum clockwise moment is <span data-math=\"225\\times60=13500\"></span> Ncm<br>This means Matt cannot hold the door shut.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><em>Method 1</em><br>Assume the door is in equilibrium and that Matt exerts 225 N at a distance <span data-math=\"x\"></span> cm from the hinge.<br>Total moment of three forces about the hinge <span data-math=\"150\\times30+200\\times50-225x=0\"></span><br>This gives <span data-math=\"x=64.4\"></span> cm which is more than the width of the door.<br>This means Matt cannot hold the door shut.</p>",
+      "<p><em>Method 2</em><br>Matt should exert his force as far from the hinge as possible (60 cm)<br>Let the force needed to maintain equilibrium be X N.<br>Taking moments about the hinge<br><span data-math=\"150\\times30+200\\times50-60X=0\"></span><br>This gives <span data-math=\"X=\\dfrac{14500}{60}=242\"></span> N (to 3sf) which is more than the maximum force.<br>This means Matt cannot hold the door shut.</p>",
+      "<p><em>Method 3</em><br>Jill and Wini's combined anticlockwise moment is <span data-math=\"150\\times30+200\\times50=14500\"></span> Ncm<br>Matt's maximum clockwise moment is <span data-math=\"225\\times60=13500\"></span> Ncm<br>This means Matt cannot hold the door shut.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Taking moments about the hinge for Jill and Wini: <span data-math=\"150\\times30+200\\times50\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"14500\"></span> N cm (or <span data-math=\"145\"></span> N m) <strong>[A1]</strong></p>",
+      "<p>Comparing with Matt's maximum moment <span data-math=\"225\\times60\"></span>, or finding <span data-math=\"x=64.4\"></span> cm or <span data-math=\"X=242\"></span> N (any one method) <strong>[M1]</strong></p>",
+      "<p>Correct comparison (<span data-math=\"13500&lt;14500\"></span>, <span data-math=\"64.4&gt;60\"></span> or <span data-math=\"242&gt;225\"></span>) and conclusion: Matt cannot keep the door closed <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><em>Method 1</em><br>Assume the door is in equilibrium and that Matt exerts 225 N at a distance <span data-math=\"x\"></span> cm from the hinge.<br>Total moment of three forces about the hinge <span data-math=\"150\\times30+200\\times50-225x=0\"></span><br>This gives <span data-math=\"x=64.4\"></span> cm which is more than the width of the door.<br>This means Matt cannot hold the door shut.</p>",
+      "<p><em>Method 2</em><br>Matt should exert his force as far from the hinge as possible (60 cm)<br>Let the force needed to maintain equilibrium be X N.<br>Taking moments about the hinge<br><span data-math=\"150\\times30+200\\times50-60X=0\"></span><br>This gives <span data-math=\"X=\\dfrac{14500}{60}=242\"></span> N (to 3sf) which is more than the maximum force.<br>This means Matt cannot hold the door shut.</p>",
+      "<p><em>Method 3</em><br>Jill and Wini's combined anticlockwise moment is <span data-math=\"150\\times30+200\\times50=14500\"></span> Ncm<br>Matt's maximum clockwise moment is <span data-math=\"225\\times60=13500\"></span> Ncm<br>This means Matt cannot hold the door shut.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Taking moments about the hinge for Jill and Wini: <span data-math=\"150\\times30+200\\times50\"></span> <strong>[M1]</strong></p><p><span data-math=\"14500\"></span> N cm (or <span data-math=\"145\"></span> N m) <strong>[A1]</strong></p><p>Comparing with Matt's maximum moment <span data-math=\"225\\times60\"></span>, or finding <span data-math=\"x=64.4\"></span> cm or <span data-math=\"X=242\"></span> N (any one method) <strong>[M1]</strong></p><p>Correct comparison (<span data-math=\"13500&lt;14500\"></span>, <span data-math=\"64.4&gt;60\"></span> or <span data-math=\"242&gt;225\"></span>) and conclusion: Matt cannot keep the door closed <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-moments/assessment/q3",
+    "question": "<img src=\"resources/im/y2mech-moments-ta-3.svg\" alt=\"A horizontal rod AB of length 8 m hanging from two vertical wires, one 1 m from A and the other 2 m from B.\"><p>A uniform rod AB of length 8 m and weight 180 N is held in horizontal equilibrium by two vertical wires. One wire is 1 m from A and the other 2 m from B.</p><p>(a) Draw a diagram showing all the forces acting on the rod. [1]</p><p>(b) Calculate the tensions in the wires. [5]</p><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p>(a)</p>",
+      "<img src=\"resources/im/y2mech-moments-ta-3a-s.svg\" alt=\"The rod AB with tensions T1 upwards at C (1 m from A) and T2 upwards at D (2 m from B) and the weight 180 at the midpoint (dashed vertical), 3 m from C and 2 m from D.\">",
+      "<p>(b) Taking moments about C: <span data-math=\"5T_2-180\\times3=0\"></span><br><span data-math=\"5T_2=540\"></span><br><span data-math=\"T_2=108\"></span></p>",
+      "<p>Resolving vertically: <span data-math=\"T_1+T_2-180=0\"></span><br><span data-math=\"T_1+108=180\"></span><br><span data-math=\"T_1=72\"></span><br>The tensions in the wires are 72 N and 108 N.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a)</p>",
+      "<img src=\"resources/im/y2mech-moments-ta-3a-s.svg\" alt=\"The rod AB with tensions T1 upwards at C (1 m from A) and T2 upwards at D (2 m from B) and the weight 180 at the midpoint (dashed vertical), 3 m from C and 2 m from D.\">",
+      "<p>(b) Taking moments about C: <span data-math=\"5T_2-180\\times3=0\"></span><br><span data-math=\"5T_2=540\"></span><br><span data-math=\"T_2=108\"></span></p>",
+      "<p>Resolving vertically: <span data-math=\"T_1+T_2-180=0\"></span><br><span data-math=\"T_1+108=180\"></span><br><span data-math=\"T_1=72\"></span><br>The tensions in the wires are 72 N and 108 N.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Diagram with the two tensions upwards at the wires and the weight 180 N downwards at the midpoint <strong>[B1]</strong></p>",
+      "<p>Taking moments about C (or another point), with correct distances <strong>[M1]</strong></p>",
+      "<p><span data-math=\"5T_2=540\"></span> (or equivalent correct equation) <strong>[A1]</strong></p>",
+      "<p><span data-math=\"T_2=108\"></span> N <strong>[A1]</strong></p>",
+      "<p>Resolving vertically (or a second moments equation) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"T_1=72\"></span> N <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a)</p>",
+      "<img src=\"resources/im/y2mech-moments-ta-3a-s.svg\" alt=\"The rod AB with tensions T1 upwards at C (1 m from A) and T2 upwards at D (2 m from B) and the weight 180 at the midpoint (dashed vertical), 3 m from C and 2 m from D.\">",
+      "<details class=\"im-mark-criteria\"><summary>[B1]</summary><p>Diagram with the two tensions upwards at the wires and the weight 180 N downwards at the midpoint <strong>[B1]</strong></p></details>",
+      "<p>(b) Taking moments about C: <span data-math=\"5T_2-180\\times3=0\"></span><br><span data-math=\"5T_2=540\"></span><br><span data-math=\"T_2=108\"></span></p>",
+      "<p>Resolving vertically: <span data-math=\"T_1+T_2-180=0\"></span><br><span data-math=\"T_1+108=180\"></span><br><span data-math=\"T_1=72\"></span><br>The tensions in the wires are 72 N and 108 N.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1] [M1] [A1]</summary><p>Taking moments about C (or another point), with correct distances <strong>[M1]</strong></p><p><span data-math=\"5T_2=540\"></span> (or equivalent correct equation) <strong>[A1]</strong></p><p><span data-math=\"T_2=108\"></span> N <strong>[A1]</strong></p><p>Resolving vertically (or a second moments equation) <strong>[M1]</strong></p><p><span data-math=\"T_1=72\"></span> N <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-moments/assessment/q4",
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span>. A shop sign is a square ABCD of wood of mass 4 kg and side 1.1 m. It is attached to a wall only at the top corner A. It is held horizontally by a string attached at B to a point on the wall 0.5 m above A. A mass of 2 kg is attached to the corner C.<br>In each part of this question you should make the following modelling assumptions:<br>• The rectangle is uniform<br>• The attachment at A is smooth<br>• The string is light and inextensible<br>• The force of the wind is negligible<br>• all the forces acting on the system are in the same vertical plane.</p><img src=\"resources/im/y2mech-moments-ta-4.svg\" alt=\"The square sign ABCD hanging below its top edge AB: it is attached to the wall at A, and a string runs from B to a point on the wall 0.5 m above A; the side DC is 1.1 m and a 2 kg mass hangs from C.\"><p>(a) Calculate the tension in the string. [3]</p><p>(b) Calculate the magnitude of the force exerted by the hinge on the sign. [4]</p><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<img src=\"resources/im/y2mech-moments-ta-4-s.svg\" alt=\"Forces on the sign: the hinge force components X (horizontal) and Y (vertical) at A, the tension T along the string from B towards the wall at angle theta to BA, the weight 4g N at the centre and 2g N at C.\">",
+      "<p>(a)</p>",
+      "<img src=\"resources/im/y2mech-moments-ta-4-tri.svg\" alt=\"A right-angled triangle with vertical side 0.5 m and horizontal side 1.1 m; theta is the angle opposite the 0.5 m side.\">",
+      "<p>To find the value of <span data-math=\"\\theta\"></span> use the triangle <span data-math=\"\\tan\\theta=\\dfrac{0.5}{1.1}\"></span> giving <span data-math=\"\\theta=24.44^\\circ\"></span><br>Take moments about A and X, Y and the component <span data-math=\"T\\cos\\theta\"></span> have no moment about A<br>So <span data-math=\"T\\sin\\theta\\times1.1-4g\\times\\left(\\frac{1}{2}\\times1.1\\right)-2g\\times1.1=0\"></span><br><span data-math=\"T\\sin\\theta=\\dfrac{4.4g}{1.1}=4g\"></span><br><span data-math=\"T=\\dfrac{4g}{\\sin24.44^\\circ}=94.7\"></span> N</p>",
+      "<p>(b) To find the magnitude of the force exerted by the hinge on the sign:<br>Let the horizontal and vertical components of the force be X and Y<br>Resolve horizontally <span data-math=\"X=T\\cos\\theta\"></span><br><span data-math=\"=\\dfrac{4g}{\\sin\\theta}\\cos\\theta=\\dfrac{4g}{\\tan\\theta}=\\dfrac{4g\\times1.1}{0.5}=86.24\"></span><br>Resolve vertically <span data-math=\"Y+T\\sin\\theta=4g+2g\"></span><br>Giving <span data-math=\"Y=6g-4g=19.6\"></span><br>The magnitude of the force at the hinge is <span data-math=\"\\sqrt{X^2+Y^2}=\\sqrt{86.24^2+19.6^2}\"></span> N<br><span data-math=\"=88.4\"></span> (3 s.f.)</p>"
+    ],
+    "workedSolutionSteps": [
+      "<img src=\"resources/im/y2mech-moments-ta-4-s.svg\" alt=\"Forces on the sign: the hinge force components X (horizontal) and Y (vertical) at A, the tension T along the string from B towards the wall at angle theta to BA, the weight 4g N at the centre and 2g N at C.\">",
+      "<p>(a)</p>",
+      "<img src=\"resources/im/y2mech-moments-ta-4-tri.svg\" alt=\"A right-angled triangle with vertical side 0.5 m and horizontal side 1.1 m; theta is the angle opposite the 0.5 m side.\">",
+      "<p>To find the value of <span data-math=\"\\theta\"></span> use the triangle <span data-math=\"\\tan\\theta=\\dfrac{0.5}{1.1}\"></span> giving <span data-math=\"\\theta=24.44^\\circ\"></span><br>Take moments about A and X, Y and the component <span data-math=\"T\\cos\\theta\"></span> have no moment about A<br>So <span data-math=\"T\\sin\\theta\\times1.1-4g\\times\\left(\\frac{1}{2}\\times1.1\\right)-2g\\times1.1=0\"></span><br><span data-math=\"T\\sin\\theta=\\dfrac{4.4g}{1.1}=4g\"></span><br><span data-math=\"T=\\dfrac{4g}{\\sin24.44^\\circ}=94.7\"></span> N</p>",
+      "<p>(b) To find the magnitude of the force exerted by the hinge on the sign:<br>Let the horizontal and vertical components of the force be X and Y<br>Resolve horizontally <span data-math=\"X=T\\cos\\theta\"></span><br><span data-math=\"=\\dfrac{4g}{\\sin\\theta}\\cos\\theta=\\dfrac{4g}{\\tan\\theta}=\\dfrac{4g\\times1.1}{0.5}=86.24\"></span><br>Resolve vertically <span data-math=\"Y+T\\sin\\theta=4g+2g\"></span><br>Giving <span data-math=\"Y=6g-4g=19.6\"></span><br>The magnitude of the force at the hinge is <span data-math=\"\\sqrt{X^2+Y^2}=\\sqrt{86.24^2+19.6^2}\"></span> N<br><span data-math=\"=88.4\"></span> (3 s.f.)</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\tan\\theta=\\dfrac{0.5}{1.1}\"></span>, <span data-math=\"\\theta=24.44^\\circ\"></span> (or <span data-math=\"\\sin\\theta=\\dfrac{0.5}{\\sqrt{1.46}}\"></span>) <strong>[B1]</strong></p>",
+      "<p>Taking moments about A using the perpendicular component <span data-math=\"T\\sin\\theta\"></span>: <span data-math=\"T\\sin\\theta\\times1.1-4g\\times0.55-2g\\times1.1=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"T=94.7\"></span> N <strong>[A1]</strong></p>",
+      "<p>Resolving horizontally and vertically: <span data-math=\"X=T\\cos\\theta\"></span>, <span data-math=\"Y+T\\sin\\theta=6g\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"X=86.24\"></span> and <span data-math=\"Y=19.6\"></span> <strong>[A1]</strong></p>",
+      "<p>Magnitude <span data-math=\"\\sqrt{X^2+Y^2}\"></span> (dependent on the previous M1) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"88.4\"></span> N <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<img src=\"resources/im/y2mech-moments-ta-4-s.svg\" alt=\"Forces on the sign: the hinge force components X (horizontal) and Y (vertical) at A, the tension T along the string from B towards the wall at angle theta to BA, the weight 4g N at the centre and 2g N at C.\">",
+      "<p>(a)</p>",
+      "<img src=\"resources/im/y2mech-moments-ta-4-tri.svg\" alt=\"A right-angled triangle with vertical side 0.5 m and horizontal side 1.1 m; theta is the angle opposite the 0.5 m side.\">",
+      "<p>To find the value of <span data-math=\"\\theta\"></span> use the triangle <span data-math=\"\\tan\\theta=\\dfrac{0.5}{1.1}\"></span> giving <span data-math=\"\\theta=24.44^\\circ\"></span><br>Take moments about A and X, Y and the component <span data-math=\"T\\cos\\theta\"></span> have no moment about A<br>So <span data-math=\"T\\sin\\theta\\times1.1-4g\\times\\left(\\frac{1}{2}\\times1.1\\right)-2g\\times1.1=0\"></span><br><span data-math=\"T\\sin\\theta=\\dfrac{4.4g}{1.1}=4g\"></span><br><span data-math=\"T=\\dfrac{4g}{\\sin24.44^\\circ}=94.7\"></span> N</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1]</summary><p><span data-math=\"\\tan\\theta=\\dfrac{0.5}{1.1}\"></span>, <span data-math=\"\\theta=24.44^\\circ\"></span> (or <span data-math=\"\\sin\\theta=\\dfrac{0.5}{\\sqrt{1.46}}\"></span>) <strong>[B1]</strong></p><p>Taking moments about A using the perpendicular component <span data-math=\"T\\sin\\theta\"></span>: <span data-math=\"T\\sin\\theta\\times1.1-4g\\times0.55-2g\\times1.1=0\"></span> <strong>[M1]</strong></p><p><span data-math=\"T=94.7\"></span> N <strong>[A1]</strong></p></details>",
+      "<p>(b) To find the magnitude of the force exerted by the hinge on the sign:<br>Let the horizontal and vertical components of the force be X and Y<br>Resolve horizontally <span data-math=\"X=T\\cos\\theta\"></span><br><span data-math=\"=\\dfrac{4g}{\\sin\\theta}\\cos\\theta=\\dfrac{4g}{\\tan\\theta}=\\dfrac{4g\\times1.1}{0.5}=86.24\"></span><br>Resolve vertically <span data-math=\"Y+T\\sin\\theta=4g+2g\"></span><br>Giving <span data-math=\"Y=6g-4g=19.6\"></span><br>The magnitude of the force at the hinge is <span data-math=\"\\sqrt{X^2+Y^2}=\\sqrt{86.24^2+19.6^2}\"></span> N<br><span data-math=\"=88.4\"></span> (3 s.f.)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Resolving horizontally and vertically: <span data-math=\"X=T\\cos\\theta\"></span>, <span data-math=\"Y+T\\sin\\theta=6g\"></span> <strong>[M1]</strong></p><p><span data-math=\"X=86.24\"></span> and <span data-math=\"Y=19.6\"></span> <strong>[A1]</strong></p><p>Magnitude <span data-math=\"\\sqrt{X^2+Y^2}\"></span> (dependent on the previous M1) <strong>[M1]</strong></p><p><span data-math=\"88.4\"></span> N <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-moments/assessment/q5",
+    "question": "<img src=\"resources/im/y2mech-moments-ta-5.svg\" alt=\"The shelf CD resting on brackets A and B; CA = 0.4 m, AB = 1.0 m and BD = 0.2 m.\"><p>A uniform, horizontal, rigid shelf CD has a weight of 40 N and length 1.6 m. It is resting on two thin brackets A and B which are 0.4 m and 0.2 m respectively from C and D, as shown in the diagram above.</p><p>(a) Calculate the reaction forces of the brackets on the shelf. [4]</p><p>An object is placed on the shelf so that its weight, <span data-math=\"W\"></span> N, acts on the shelf at a distance <span data-math=\"x\"></span> m from C.</p><p>(b) Show that the vertical reaction force on the shelf at A is <span data-math=\"(24-W(x-1.4))\"></span> N. Find a similar expression for the vertical reaction force on the shelf at B. [4]</p><p>(c) For what values of <span data-math=\"x\"></span> will the shelf not tip up if <span data-math=\"W=200\"></span>? [4]</p><p><span class=\"marks\">(12)</span></p>",
+    "steps": [
+      "<p>(a)</p>",
+      "<img src=\"resources/im/y2mech-moments-ta-5a-s.svg\" alt=\"(a) The shelf with the reactions R at A and S at B upwards and the weight 40 at the midpoint (dashed vertical); the distances along the shelf are 0.4, 0.4, 0.6 and 0.2.\">",
+      "<p>Taking moments about A: <span data-math=\"1\\times S-0.4\\times40=0\"></span><br><span data-math=\"S=16\"></span><br>Resolving vertically: <span data-math=\"R+S-40=0\"></span><br><span data-math=\"R+16=40\"></span><br><span data-math=\"R=24\"></span><br>The reaction force at A is 24 N<br>The reaction force at B is 16 N.</p>",
+      "<p>(b)</p>",
+      "<img src=\"resources/im/y2mech-moments-ta-5b-s.svg\" alt=\"(b) The shelf with R at A and S at B upwards, the weight 40 at the midpoint and the object&#x27;s weight W at distance x from C, 0.4 - x from A.\">",
+      "<p>Taking moments about B: <span data-math=\"(1.4-x)W+0.6\\times40-1\\times R=0\"></span><br><span data-math=\"R=24-W(x-1.4)\"></span><br>The reaction force at A is <span data-math=\"24-W(x-1.4)\"></span> N.</p>",
+      "<p>Resolving vertically: <span data-math=\"R+S-40-W=0\"></span><br><span data-math=\"S=40+W-\\left(24-W(x-1.4)\\right)\"></span><br><span data-math=\"S=16+W(x-0.4)\"></span><br>The reaction force at B is <span data-math=\"16+W(x-0.4)\"></span> N.</p>",
+      "<p>(c) The shelf will not tip up if both reaction forces are greater than or equal to zero.</p>",
+      "<p><span data-math=\"24-200(x-1.4)\\ge0\"></span><br><span data-math=\"200(x-1.4)\\le24\"></span><br><span data-math=\"x-1.4\\le0.12\"></span><br><span data-math=\"x\\le1.52\"></span></p>",
+      "<p><span data-math=\"16+200(x-0.4)\\ge0\"></span><br><span data-math=\"200(x-0.4)\\ge-16\"></span><br><span data-math=\"x-0.4\\ge-0.08\"></span><br><span data-math=\"x\\ge0.32\"></span></p>",
+      "<p>The shelf will not tip up for <span data-math=\"0.32\\le x\\le1.52\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a)</p>",
+      "<img src=\"resources/im/y2mech-moments-ta-5a-s.svg\" alt=\"(a) The shelf with the reactions R at A and S at B upwards and the weight 40 at the midpoint (dashed vertical); the distances along the shelf are 0.4, 0.4, 0.6 and 0.2.\">",
+      "<p>Taking moments about A: <span data-math=\"1\\times S-0.4\\times40=0\"></span><br><span data-math=\"S=16\"></span><br>Resolving vertically: <span data-math=\"R+S-40=0\"></span><br><span data-math=\"R+16=40\"></span><br><span data-math=\"R=24\"></span><br>The reaction force at A is 24 N<br>The reaction force at B is 16 N.</p>",
+      "<p>(b)</p>",
+      "<img src=\"resources/im/y2mech-moments-ta-5b-s.svg\" alt=\"(b) The shelf with R at A and S at B upwards, the weight 40 at the midpoint and the object&#x27;s weight W at distance x from C, 0.4 - x from A.\">",
+      "<p>Taking moments about B: <span data-math=\"(1.4-x)W+0.6\\times40-1\\times R=0\"></span><br><span data-math=\"R=24-W(x-1.4)\"></span><br>The reaction force at A is <span data-math=\"24-W(x-1.4)\"></span> N.</p>",
+      "<p>Resolving vertically: <span data-math=\"R+S-40-W=0\"></span><br><span data-math=\"S=40+W-\\left(24-W(x-1.4)\\right)\"></span><br><span data-math=\"S=16+W(x-0.4)\"></span><br>The reaction force at B is <span data-math=\"16+W(x-0.4)\"></span> N.</p>",
+      "<p>(c) The shelf will not tip up if both reaction forces are greater than or equal to zero.</p>",
+      "<p><span data-math=\"24-200(x-1.4)\\ge0\"></span><br><span data-math=\"200(x-1.4)\\le24\"></span><br><span data-math=\"x-1.4\\le0.12\"></span><br><span data-math=\"x\\le1.52\"></span></p>",
+      "<p><span data-math=\"16+200(x-0.4)\\ge0\"></span><br><span data-math=\"200(x-0.4)\\ge-16\"></span><br><span data-math=\"x-0.4\\ge-0.08\"></span><br><span data-math=\"x\\ge0.32\"></span></p>",
+      "<p>The shelf will not tip up for <span data-math=\"0.32\\le x\\le1.52\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Taking moments about A (or B) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"S=16\"></span> N (reaction at B) <strong>[A1]</strong></p>",
+      "<p>Resolving vertically (or a second moments equation) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"R=24\"></span> N (reaction at A) <strong>[A1]</strong></p>",
+      "<p>Taking moments about B including <span data-math=\"W\"></span> at distance <span data-math=\"1.4-x\"></span>: <span data-math=\"(1.4-x)W+0.6\\times40-1\\times R=0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"R=24-W(x-1.4)\"></span> correctly obtained (given answer) <strong>[A1]</strong></p>",
+      "<p>Resolving vertically with <span data-math=\"W\"></span> (or moments about A) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"S=16+W(x-0.4)\"></span> <strong>[A1]</strong></p>",
+      "<p>Both reactions must be greater than or equal to zero <strong>[B1]</strong></p>",
+      "<p>Forming and solving an inequality with <span data-math=\"W=200\"></span>, e.g. <span data-math=\"24-200(x-1.4)\\ge0\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"x\\le1.52\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"x\\ge0.32\"></span>, giving <span data-math=\"0.32\\le x\\le1.52\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a)</p>",
+      "<img src=\"resources/im/y2mech-moments-ta-5a-s.svg\" alt=\"(a) The shelf with the reactions R at A and S at B upwards and the weight 40 at the midpoint (dashed vertical); the distances along the shelf are 0.4, 0.4, 0.6 and 0.2.\">",
+      "<p>Taking moments about A: <span data-math=\"1\\times S-0.4\\times40=0\"></span><br><span data-math=\"S=16\"></span><br>Resolving vertically: <span data-math=\"R+S-40=0\"></span><br><span data-math=\"R+16=40\"></span><br><span data-math=\"R=24\"></span><br>The reaction force at A is 24 N<br>The reaction force at B is 16 N.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Taking moments about A (or B) <strong>[M1]</strong></p><p><span data-math=\"S=16\"></span> N (reaction at B) <strong>[A1]</strong></p><p>Resolving vertically (or a second moments equation) <strong>[M1]</strong></p><p><span data-math=\"R=24\"></span> N (reaction at A) <strong>[A1]</strong></p></details>",
+      "<p>(b)</p>",
+      "<img src=\"resources/im/y2mech-moments-ta-5b-s.svg\" alt=\"(b) The shelf with R at A and S at B upwards, the weight 40 at the midpoint and the object&#x27;s weight W at distance x from C, 0.4 - x from A.\">",
+      "<p>Taking moments about B: <span data-math=\"(1.4-x)W+0.6\\times40-1\\times R=0\"></span><br><span data-math=\"R=24-W(x-1.4)\"></span><br>The reaction force at A is <span data-math=\"24-W(x-1.4)\"></span> N.</p>",
+      "<p>Resolving vertically: <span data-math=\"R+S-40-W=0\"></span><br><span data-math=\"S=40+W-\\left(24-W(x-1.4)\\right)\"></span><br><span data-math=\"S=16+W(x-0.4)\"></span><br>The reaction force at B is <span data-math=\"16+W(x-0.4)\"></span> N.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Taking moments about B including <span data-math=\"W\"></span> at distance <span data-math=\"1.4-x\"></span>: <span data-math=\"(1.4-x)W+0.6\\times40-1\\times R=0\"></span> <strong>[M1]</strong></p><p><span data-math=\"R=24-W(x-1.4)\"></span> correctly obtained (given answer) <strong>[A1]</strong></p><p>Resolving vertically with <span data-math=\"W\"></span> (or moments about A) <strong>[M1]</strong></p><p><span data-math=\"S=16+W(x-0.4)\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(c) The shelf will not tip up if both reaction forces are greater than or equal to zero.</p>",
+      "<p><span data-math=\"24-200(x-1.4)\\ge0\"></span><br><span data-math=\"200(x-1.4)\\le24\"></span><br><span data-math=\"x-1.4\\le0.12\"></span><br><span data-math=\"x\\le1.52\"></span></p>",
+      "<p><span data-math=\"16+200(x-0.4)\\ge0\"></span><br><span data-math=\"200(x-0.4)\\ge-16\"></span><br><span data-math=\"x-0.4\\ge-0.08\"></span><br><span data-math=\"x\\ge0.32\"></span></p>",
+      "<p>The shelf will not tip up for <span data-math=\"0.32\\le x\\le1.52\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1] [A1]</summary><p>Both reactions must be greater than or equal to zero <strong>[B1]</strong></p><p>Forming and solving an inequality with <span data-math=\"W=200\"></span>, e.g. <span data-math=\"24-200(x-1.4)\\ge0\"></span> <strong>[M1]</strong></p><p><span data-math=\"x\\le1.52\"></span> <strong>[A1]</strong></p><p><span data-math=\"x\\ge0.32\"></span>, giving <span data-math=\"0.32\\le x\\le1.52\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-moments/assessment/q6",
+    "question": "<p>A uniform ladder <em>AB</em> of mass <span data-math=\"m\"></span> kg and length <span data-math=\"2a\"></span> stands on rough ground leaning against a wall so that A is a distance <span data-math=\"\\dfrac{a}{2}\"></span> from the wall. An object of mass <span data-math=\"3m\"></span> kg is placed on the ladder a distance <span data-math=\"d\"></span> m from <em>A</em>.</p><p>(a) The wall is modelled as being smooth. Show that the contact force between the ladder and the wall is <span data-math=\"R=\\dfrac{mg(3d+a)}{2a\\sqrt{15}}\"></span> [6]</p><p>(b) Find an expression for the coefficient of friction between the ladder and the floor. [4]</p><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<img src=\"resources/im/y2mech-moments-ta-6-s.svg\" alt=\"The ladder AB with its foot A on the ground and its top B against the wall BC: the wall reaction R horizontally away from the wall at B, the normal reaction N upwards and friction F towards the wall at A, the weight mg N at the midpoint and the object&#x27;s weight 3mg N at a point between A and the midpoint.\">",
+      "<p>(a) Considering the triangle ABC, AB = <span data-math=\"2a\"></span> and AC = <span data-math=\"\\dfrac{a}{2}\"></span><br>so using Pythagoras BC <span data-math=\"=\\sqrt{(2a)^2-\\left(\\dfrac{a}{2}\\right)^2}=a\\sqrt{\\dfrac{15}{4}}=\\dfrac{a\\sqrt{15}}{2}\"></span><br>Let <span data-math=\"\\theta\"></span> be the angle that the ladder makes with the ground<br>then <span data-math=\"\\cos\\theta=\\dfrac{a/2}{2a}=\\dfrac{1}{4}\"></span> and <span data-math=\"\\sin\\theta=\\dfrac{\\left(\\frac{a\\sqrt{15}}{2}\\right)}{2a}=\\dfrac{\\sqrt{15}}{4}\"></span></p>",
+      "<p>Taking moments about A <span data-math=\"3mgd\\cos\\theta+mga\\cos\\theta=R\\dfrac{a\\sqrt{15}}{2}\"></span><br>Substituting for <span data-math=\"\\cos\\theta\"></span> gives <span data-math=\"\\dfrac{3mgd+mga}{4}=R\\dfrac{a\\sqrt{15}}{2}\"></span><br>And so <span data-math=\"R=\\dfrac{mg(3d+a)}{2a\\sqrt{15}}\"></span></p>",
+      "<p>(b) Considering vertical forces <span data-math=\"N=mg+3mg=4mg\"></span> Considering horizontal forces <span data-math=\"R=F\"></span><br>Substituting <span data-math=\"F\\le\\mu N\"></span> gives <span data-math=\"\\dfrac{mg(3d+a)}{2a\\sqrt{15}}\\le\\mu(4mg)\"></span><br>So <span data-math=\"\\mu\\ge\\dfrac{\\left(\\dfrac{mg(3d+a)}{2a\\sqrt{15}}\\right)}{4mg}=\\dfrac{3d+a}{8a\\sqrt{15}}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<img src=\"resources/im/y2mech-moments-ta-6-s.svg\" alt=\"The ladder AB with its foot A on the ground and its top B against the wall BC: the wall reaction R horizontally away from the wall at B, the normal reaction N upwards and friction F towards the wall at A, the weight mg N at the midpoint and the object&#x27;s weight 3mg N at a point between A and the midpoint.\">",
+      "<p>(a) Considering the triangle ABC, AB = <span data-math=\"2a\"></span> and AC = <span data-math=\"\\dfrac{a}{2}\"></span><br>so using Pythagoras BC <span data-math=\"=\\sqrt{(2a)^2-\\left(\\dfrac{a}{2}\\right)^2}=a\\sqrt{\\dfrac{15}{4}}=\\dfrac{a\\sqrt{15}}{2}\"></span><br>Let <span data-math=\"\\theta\"></span> be the angle that the ladder makes with the ground<br>then <span data-math=\"\\cos\\theta=\\dfrac{a/2}{2a}=\\dfrac{1}{4}\"></span> and <span data-math=\"\\sin\\theta=\\dfrac{\\left(\\frac{a\\sqrt{15}}{2}\\right)}{2a}=\\dfrac{\\sqrt{15}}{4}\"></span></p>",
+      "<p>Taking moments about A <span data-math=\"3mgd\\cos\\theta+mga\\cos\\theta=R\\dfrac{a\\sqrt{15}}{2}\"></span><br>Substituting for <span data-math=\"\\cos\\theta\"></span> gives <span data-math=\"\\dfrac{3mgd+mga}{4}=R\\dfrac{a\\sqrt{15}}{2}\"></span><br>And so <span data-math=\"R=\\dfrac{mg(3d+a)}{2a\\sqrt{15}}\"></span></p>",
+      "<p>(b) Considering vertical forces <span data-math=\"N=mg+3mg=4mg\"></span> Considering horizontal forces <span data-math=\"R=F\"></span><br>Substituting <span data-math=\"F\\le\\mu N\"></span> gives <span data-math=\"\\dfrac{mg(3d+a)}{2a\\sqrt{15}}\\le\\mu(4mg)\"></span><br>So <span data-math=\"\\mu\\ge\\dfrac{\\left(\\dfrac{mg(3d+a)}{2a\\sqrt{15}}\\right)}{4mg}=\\dfrac{3d+a}{8a\\sqrt{15}}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Using Pythagoras for the height of B: <span data-math=\"\\dfrac{a\\sqrt{15}}{2}\"></span> <strong>[M1]</strong></p>",
+      "<p>BC <span data-math=\"=\\dfrac{a\\sqrt{15}}{2}\"></span>, or <span data-math=\"\\cos\\theta=\\dfrac{1}{4}\"></span> and <span data-math=\"\\sin\\theta=\\dfrac{\\sqrt{15}}{4}\"></span> <strong>[A1]</strong></p>",
+      "<p>Taking moments about A with the two weights and <span data-math=\"R\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"3mgd\\cos\\theta+mga\\cos\\theta=R\\dfrac{a\\sqrt{15}}{2}\"></span> <strong>[A1]</strong></p>",
+      "<p>Substituting <span data-math=\"\\cos\\theta=\\dfrac{1}{4}\"></span> (dependent on the previous M1) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"R=\\dfrac{mg(3d+a)}{2a\\sqrt{15}}\"></span> correctly obtained (given answer) <strong>[A1]</strong></p>",
+      "<p>Resolving vertically: <span data-math=\"N=4mg\"></span> <strong>[B1]</strong></p>",
+      "<p>Resolving horizontally: <span data-math=\"F=R\"></span> <strong>[B1]</strong></p>",
+      "<p>Using <span data-math=\"F\\le\\mu N\"></span> (or <span data-math=\"F=\\mu N\"></span> for limiting friction) with their <span data-math=\"N\"></span> and <span data-math=\"F\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mu\\ge\\dfrac{3d+a}{8a\\sqrt{15}}\"></span> (accept the limiting value <span data-math=\"\\mu=\\dfrac{3d+a}{8a\\sqrt{15}}\"></span>) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<img src=\"resources/im/y2mech-moments-ta-6-s.svg\" alt=\"The ladder AB with its foot A on the ground and its top B against the wall BC: the wall reaction R horizontally away from the wall at B, the normal reaction N upwards and friction F towards the wall at A, the weight mg N at the midpoint and the object&#x27;s weight 3mg N at a point between A and the midpoint.\">",
+      "<p>(a) Considering the triangle ABC, AB = <span data-math=\"2a\"></span> and AC = <span data-math=\"\\dfrac{a}{2}\"></span><br>so using Pythagoras BC <span data-math=\"=\\sqrt{(2a)^2-\\left(\\dfrac{a}{2}\\right)^2}=a\\sqrt{\\dfrac{15}{4}}=\\dfrac{a\\sqrt{15}}{2}\"></span><br>Let <span data-math=\"\\theta\"></span> be the angle that the ladder makes with the ground<br>then <span data-math=\"\\cos\\theta=\\dfrac{a/2}{2a}=\\dfrac{1}{4}\"></span> and <span data-math=\"\\sin\\theta=\\dfrac{\\left(\\frac{a\\sqrt{15}}{2}\\right)}{2a}=\\dfrac{\\sqrt{15}}{4}\"></span></p>",
+      "<p>Taking moments about A <span data-math=\"3mgd\\cos\\theta+mga\\cos\\theta=R\\dfrac{a\\sqrt{15}}{2}\"></span><br>Substituting for <span data-math=\"\\cos\\theta\"></span> gives <span data-math=\"\\dfrac{3mgd+mga}{4}=R\\dfrac{a\\sqrt{15}}{2}\"></span><br>And so <span data-math=\"R=\\dfrac{mg(3d+a)}{2a\\sqrt{15}}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1] [M1] [A1]</summary><p>Using Pythagoras for the height of B: <span data-math=\"\\dfrac{a\\sqrt{15}}{2}\"></span> <strong>[M1]</strong></p><p>BC <span data-math=\"=\\dfrac{a\\sqrt{15}}{2}\"></span>, or <span data-math=\"\\cos\\theta=\\dfrac{1}{4}\"></span> and <span data-math=\"\\sin\\theta=\\dfrac{\\sqrt{15}}{4}\"></span> <strong>[A1]</strong></p><p>Taking moments about A with the two weights and <span data-math=\"R\"></span> <strong>[M1]</strong></p><p><span data-math=\"3mgd\\cos\\theta+mga\\cos\\theta=R\\dfrac{a\\sqrt{15}}{2}\"></span> <strong>[A1]</strong></p><p>Substituting <span data-math=\"\\cos\\theta=\\dfrac{1}{4}\"></span> (dependent on the previous M1) <strong>[M1]</strong></p><p><span data-math=\"R=\\dfrac{mg(3d+a)}{2a\\sqrt{15}}\"></span> correctly obtained (given answer) <strong>[A1]</strong></p></details>",
+      "<p>(b) Considering vertical forces <span data-math=\"N=mg+3mg=4mg\"></span> Considering horizontal forces <span data-math=\"R=F\"></span><br>Substituting <span data-math=\"F\\le\\mu N\"></span> gives <span data-math=\"\\dfrac{mg(3d+a)}{2a\\sqrt{15}}\\le\\mu(4mg)\"></span><br>So <span data-math=\"\\mu\\ge\\dfrac{\\left(\\dfrac{mg(3d+a)}{2a\\sqrt{15}}\\right)}{4mg}=\\dfrac{3d+a}{8a\\sqrt{15}}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [M1] [A1]</summary><p>Resolving vertically: <span data-math=\"N=4mg\"></span> <strong>[B1]</strong></p><p>Resolving horizontally: <span data-math=\"F=R\"></span> <strong>[B1]</strong></p><p>Using <span data-math=\"F\\le\\mu N\"></span> (or <span data-math=\"F=\\mu N\"></span> for limiting friction) with their <span data-math=\"N\"></span> and <span data-math=\"F\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\mu\\ge\\dfrac{3d+a}{8a\\sqrt{15}}\"></span> (accept the limiting value <span data-math=\"\\mu=\\dfrac{3d+a}{8a\\sqrt{15}}\"></span>) <strong>[A1]</strong></p></details>"
+    ]
+  }
+]

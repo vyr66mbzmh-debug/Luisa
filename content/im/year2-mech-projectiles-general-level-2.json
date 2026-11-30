@@ -1,0 +1,41 @@
+[
+  {
+    "id": "im/year2-mech-projectiles-general/level-2/q1",
+    "question": "<p>A man throws a ball horizontally from the top of a hill 4.9 m high. He wants the ball to clear a fence 2.4 m high standing on horizontal ground and 8 m horizontally away from the point of projection. Find the minimum speed at which the ball must be thrown. If the ball is thrown with this minimum speed find how far beyond the fence that it lands.</p>",
+    "steps": [
+      "<p>Horizontally: <span data-math=\"x=ut\"></span><br><span data-math=\"t=\\dfrac{x}{u}\"></span><br>Vertically: <span data-math=\"y=-\\tfrac{1}{2}gt^2\"></span><br><span data-math=\"y=-\\dfrac{g}{2}\\left(\\dfrac{x}{u}\\right)^2\"></span><br><span data-math=\"y=-\\dfrac{gx^2}{2u^2}\"></span></p><p>(i) If it just clears the fence, <span data-math=\"y=-2.5\"></span> when <span data-math=\"x=8\"></span>.<br><span data-math=\"-2.5=-\\dfrac{9.8\\times8^2}{2u^2}\"></span><br><span data-math=\"u^2=125.44\"></span><br><span data-math=\"u=11.2\"></span><br>The initial speed is <span data-math=\"11.2\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p>(ii) When ball lands, <span data-math=\"y=-4.9\"></span><br><span data-math=\"-4.9=-\\dfrac{9.8x^2}{2\\times11.2^2}\"></span><br><span data-math=\"x^2=\\dfrac{4.9\\times2\\times11.2^2}{9.8}\"></span><br><span data-math=\"x=11.2\"></span><br>It lands 11.2 m horizontally from its starting point<br>so it lands 3.2 m beyond the fence.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-general/level-2/q2",
+    "question": "<p>Shells are fired from a gun at <span data-math=\"210\\ \\mathrm{m\\,s^{-1}}\"></span>. What is the maximum range of the shells on horizontal ground? At what angle should the shells be fired if they are to hit a target 3600 m away?</p>",
+    "steps": [
+      "<p>Vertically: <span data-math=\"y=ut\\sin\\theta-\\tfrac{1}{2}gt^2\"></span><br>When shell hits ground, <span data-math=\"0=t(210\\sin\\theta-4.9t)\"></span><br><span data-math=\"t=\\dfrac{210\\sin\\theta}{4.9}\"></span><br>Horizontally: <span data-math=\"x=ut\\cos\\theta\"></span><br><span data-math=\"=210\\times\\dfrac{210\\sin\\theta}{4.9}\\times\\cos\\theta\"></span><br><span data-math=\"=9000\\sin\\theta\\cos\\theta\"></span><br><span data-math=\"=4500\\sin2\\theta\"></span></p><p>(i) At maximum range, angle <span data-math=\"=45^\\circ\"></span>.<br>Range <span data-math=\"=4500\\times\\sin90^\\circ\"></span><br><span data-math=\"=4500\"></span><br>The maximum range is 4.5 km.</p><p>(ii) <span data-math=\"3600=4500\\sin2\\theta\"></span><br><span data-math=\"\\sin2\\theta=0.8\"></span><br><span data-math=\"2\\theta=53.13^\\circ\"></span> or <span data-math=\"126.87^\\circ\"></span><br><span data-math=\"\\theta=26.6^\\circ\"></span> or <span data-math=\"63.4^\\circ\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-general/level-2/q3",
+    "question": "<p>A free kick in football is taken from point O on horizontal ground. 2 seconds later it is at a height of 2.4 m and 22 m away from where it was kicked. Find</p><ol type=\"i\"><li>The velocity at which it was kicked</li><li>The maximum height that it achieved</li><li>The distance from O at which the ball lands</li></ol>",
+    "steps": [
+      "<p>(i) Horizontally: <span data-math=\"x=ut\\cos\\theta\"></span><br><span data-math=\"22=2u\\cos\\theta\"></span><br><span data-math=\"u\\cos\\theta=11\"></span><br>Vertically: <span data-math=\"y=ut\\sin\\theta-\\tfrac{1}{2}gt^2\"></span><br><span data-math=\"2.4=2u\\sin\\theta-\\tfrac{1}{2}\\times9.8\\times4\"></span><br><span data-math=\"u\\sin\\theta=11\"></span><br>Dividing: <span data-math=\"\\tan\\theta=1\\ \\Rightarrow\\theta=45^\\circ\"></span><br><span data-math=\"u=\\dfrac{11}{\\sin45^\\circ}=11\\sqrt{2}=15.6\\ \\mathrm{m\\,s^{-1}}\"></span> (3 s.f.)<br>It was kicked at <span data-math=\"15.6\\ \\mathrm{m\\,s^{-1}}\"></span> at <span data-math=\"45^\\circ\"></span> to the horizontal.</p>",
+      "<p>(ii) At maximum height: <span data-math=\"v_y^2=u_y^2-2gs\"></span><br><span data-math=\"0=(11\\sqrt{2}\\sin45^\\circ)^2-2\\times9.8s\"></span><br><span data-math=\"s=\\dfrac{121}{19.6}=6.17\"></span> m (3 s.f.)</p>",
+      "<p>(iii) When ball lands: <span data-math=\"y=ut\\sin\\theta-\\tfrac{1}{2}gt^2\"></span><br><span data-math=\"0=t(11-4.9t)\"></span><br><span data-math=\"t=\\dfrac{11}{4.9}\"></span><br><span data-math=\"x=ut\\cos\\theta=11t=11\\times\\dfrac{11}{4.9}=24.7\"></span><br>The ball lands 24.7 m from O (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-general/level-2/q4",
+    "question": "<ol type=\"i\"><li>Freddie hits a cricket ball at an initial speed of <span data-math=\"25\\ \\mathrm{m\\,s^{-1}}\"></span> and an angle of <span data-math=\"50^\\circ\"></span> to the horizontal. Find the greatest height reached by the ball.</li><li>The pavilion is 50 m away from Freddie and is 10 m high. Will the ball clear the pavilion?</li></ol>",
+    "steps": [
+      "<p>(i) At greatest height: <span data-math=\"v_y^2=u_y^2-2gs\"></span><br><span data-math=\"0=(25\\sin50^\\circ)^2-2\\times9.8s\"></span><br><span data-math=\"s=\\dfrac{(25\\sin50^\\circ)^2}{19.6}=18.7\"></span> m (3 s.f.)</p>",
+      "<p>(ii) When <span data-math=\"x=50\"></span>, <span data-math=\"50=25t\\cos50^\\circ\"></span><br><span data-math=\"t=\\dfrac{2}{\\cos50^\\circ}\"></span><br>At this time, <span data-math=\"y=25t\\sin50^\\circ-\\tfrac{1}{2}\\times9.8t^2\"></span><br><span data-math=\"=25\\sin50^\\circ\\times\\dfrac{2}{\\cos50^\\circ}-4.9\\left(\\dfrac{2}{\\cos50^\\circ}\\right)^2\"></span><br><span data-math=\"=12.15\"></span><br>The ball will clear the pavilion.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-general/level-2/q5",
+    "question": "<p>Take <span data-math=\"g\"></span> to be <span data-math=\"10\\ \\mathrm{m\\,s^{-2}}\"></span> for this question.<br>A particle is projected at <span data-math=\"60\\ \\mathrm{m\\,s^{-1}}\"></span> at an angle <span data-math=\"\\alpha\"></span> such that <span data-math=\"\\tan\\alpha=\\tfrac{4}{3}\"></span> from a point O on a horizontal plane. Find</p><ol type=\"i\"><li>The time at which the particle is at a height of 99 m above the plane</li><li>The horizontal distances from O when it is at a height of 99 m.</li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/y2mech-projectiles-general-l2-q5i-s.svg\" alt=\"Right-angled triangle with horizontal side 3, vertical side 4, hypotenuse 5 and angle alpha at the left.\"><p><span data-math=\"y=60t\\sin\\alpha-\\tfrac{1}{2}gt^2\"></span><br><span data-math=\"99=60t\\times\\tfrac{4}{5}-5t^2\"></span><br><span data-math=\"5t^2-48t+99=0\"></span><br><span data-math=\"(5t-33)(t-3)=0\"></span><br><span data-math=\"t=3\"></span> or <span data-math=\"t=6.6\"></span><br>The particle is at a height of 99 m at 3 seconds and at 6.6 seconds.</p>",
+      "<p>(ii) <span data-math=\"x=60t\\cos\\alpha=60t\\times\\tfrac{3}{5}=36t\"></span><br>When <span data-math=\"t=3\"></span>, <span data-math=\"x=36\\times3=108\"></span><br>When <span data-math=\"t=6.6\"></span>, <span data-math=\"x=36\\times6.6=237.6\"></span><br>When the particle is at a height of 99 m, it is at a horizontal distance of 108 m or 237.6 m from O.</p>"
+    ]
+  }
+]

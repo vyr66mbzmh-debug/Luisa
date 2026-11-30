@@ -1,0 +1,53 @@
+[
+  {
+    "id": "im/year2-mech-resolving-forces/level-1/q1",
+    "question": "<p>In each case below, calculate the magnitude of the resultant of the two forces and find the angle the resultant makes with the horizontal.</p><p>(a)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q1a.svg\" alt=\"Two forces from a point: 4 N acting upwards and 3 N acting to the right.\"><p>(b)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q1b.svg\" alt=\"Two forces from a point: 6 N acting upwards and 3 N acting to the left.\"><p>(c)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q1c.svg\" alt=\"Two forces from a point: 2 N acting to the left and 4 N acting downwards.\">",
+    "steps": [
+      "<p>(a) Magnitude of resultant <span data-math=\"=\\sqrt{3^2+4^2}=5\"></span> N</p><img src=\"resources/im/y2mech-resolving-forces-l1-q1a-s.svg\" alt=\"Triangle of forces: sides 3 and 4 at right angles and the resultant of length 5 as hypotenuse, with angle theta at the foot of the hypotenuse.\"><p><span data-math=\"\\tan\\theta=\\dfrac43\\ \\Rightarrow\\ \\theta=53.1^\\circ\"></span></p>",
+      "<p>(b) Magnitude of resultant <span data-math=\"=\\sqrt{3^2+6^2}=6.71\"></span> N</p><img src=\"resources/im/y2mech-resolving-forces-l1-q1b-s.svg\" alt=\"Triangle of forces: sides 3 (horizontal, to the left) and 6 (vertical, upwards) with the resultant as hypotenuse, with angle theta at the end of the horizontal side.\"><p><span data-math=\"\\tan\\theta=\\dfrac63=2\\ \\Rightarrow\\ \\theta=63.4^\\circ\"></span></p>",
+      "<p>(c) Magnitude of resultant <span data-math=\"=\\sqrt{2^2+4^2}=4.47\"></span> N</p><img src=\"resources/im/y2mech-resolving-forces-l1-q1c-s.svg\" alt=\"Triangle of forces: side 2 (horizontal, to the left) and side 4 (vertical, downwards) with the resultant as hypotenuse, with angle theta at the start of the resultant.\"><p><span data-math=\"\\tan\\theta=\\dfrac42=2\\ \\Rightarrow\\ \\theta=63.4^\\circ\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-resolving-forces/level-1/q2",
+    "question": "<p>Write down the following forces in component form in terms of <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span> and in column vector form. Work to 3 s.f. where necessary.</p><p>(a)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q2a.svg\" alt=\"A force of 8 N at 50 degrees above the unit vector i direction, with unit vectors i (right) and j (up) shown.\"><p>(b)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q2b.svg\" alt=\"A force of 5 N acting up and to the left at 30 degrees above the leftward horizontal (dashed), with unit vectors i (right) and j (up) shown.\"><p>(c)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q2c.svg\" alt=\"A force of 6 N acting down and to the right at 60 degrees below the unit vector i direction, with unit vectors i (right) and j (up) shown.\">",
+    "steps": [
+      "<p>(a) <span data-math=\"(8\\cos50^\\circ)\\mathbf{i}+(8\\sin50^\\circ)\\mathbf{j}=5.14\\mathbf{i}+6.13\\mathbf{j}\\ \\mathrm{N}\"></span> or <span data-math=\"\\begin{pmatrix}5.14\\\\6.13\\end{pmatrix}\\ \\mathrm{N}\"></span></p>",
+      "<p>(b) <span data-math=\"-(5\\cos30^\\circ)\\mathbf{i}+(5\\sin30^\\circ)\\mathbf{j}=-4.33\\mathbf{i}+2.5\\mathbf{j}\\ \\mathrm{N}\"></span> or <span data-math=\"\\begin{pmatrix}-4.33\\\\2.5\\end{pmatrix}\\ \\mathrm{N}\"></span></p>",
+      "<p>(c) <span data-math=\"(6\\cos60^\\circ)\\mathbf{i}-(6\\sin60^\\circ)\\mathbf{j}=3\\mathbf{i}-5.20\\mathbf{j}\\ \\mathrm{N}\"></span> or <span data-math=\"\\begin{pmatrix}3\\\\-5.20\\end{pmatrix}\\ \\mathrm{N}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-resolving-forces/level-1/q3",
+    "question": "<p>(a) Write down each of the forces shown in the diagram below in terms of <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span>.</p><img src=\"resources/im/y2mech-resolving-forces-l1-q3.svg\" alt=\"Three forces from a point: 10 N at 40 degrees above the i direction, 12 N at 20 degrees above the negative i direction, and 6 N at 60 degrees below the i direction; unit vectors i and j are shown and horizontal and vertical dashed lines are drawn through the point.\"><p>(b) Find the resultant of the three forces in terms of <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span>.</p>",
+    "steps": [
+      "<p>(a) 10 N force: <span data-math=\"(10\\cos40^\\circ)\\mathbf{i}+(10\\sin40^\\circ)\\mathbf{j}=7.66\\mathbf{i}+6.43\\mathbf{j}\"></span><br>12 N force: <span data-math=\"-(12\\cos20^\\circ)\\mathbf{i}+(12\\sin20^\\circ)\\mathbf{j}=-11.3\\mathbf{i}+4.10\\mathbf{j}\"></span><br>6 N force: <span data-math=\"(6\\cos60^\\circ)\\mathbf{i}-(6\\sin60^\\circ)\\mathbf{j}=3\\mathbf{i}-5.20\\mathbf{j}\"></span></p>",
+      "<p>(b) Resultant <span data-math=\"=(10\\cos40^\\circ-12\\cos20^\\circ+6\\cos60^\\circ)\\mathbf{i}\"></span><br><span data-math=\"\\qquad\\qquad+(10\\sin40^\\circ+12\\sin20^\\circ-6\\sin60^\\circ)\\mathbf{j}\"></span><br><span data-math=\"=-0.616\\mathbf{i}+5.34\\mathbf{j}\\ \\mathrm{N}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-resolving-forces/level-1/q4",
+    "question": "<p>For each of these situations:</p><ol type=\"i\"><li>state if the forces are in equilibrium,</li><li>find the resultant force in terms of <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span>,</li><li>find the magnitude of the resultant force.</li></ol><p>(a)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q4a.svg\" alt=\"Four forces in a plane: 50 N upwards, 20 N downwards, 25 N to the left and 50 N to the right; unit vectors i (right) and j (up) are shown.\"><p>(b)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q4b.svg\" alt=\"Three forces in a plane: 10 root 2 N upwards, 10 root 2 N to the left, and 20 N at 45 degrees below the horizontal to the right; unit vectors i (right) and j (up) are shown.\"><p>(c)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q4c.svg\" alt=\"Four forces from a point: 4 N upwards, 7 N downwards, and two forces of 6 N each acting down and outwards at 60 degrees on either side of the downward vertical; unit vectors i (right) and j (up) are shown.\"><p>(d)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q4d.svg\" alt=\"A particle on a slope inclined at 30 degrees to the horizontal with three forces: 25 N up the slope, 25 root 3 N perpendicular to the slope and 50 N vertically downwards. Unit vectors i (up the slope) and j (perpendicular to the slope) are shown.\">",
+    "steps": [
+      "<p>(a) (i) Not in equilibrium<br>(ii) <span data-math=\"25\\mathbf{i}+30\\mathbf{j}\"></span> N<br>(iii) <span data-math=\"\\sqrt{25^2+30^2}=\\sqrt{1525}=39.1\"></span> N (3 s.f.)</p>",
+      "<p>(b) (i) In equilibrium since <span data-math=\"20\\sin45^\\circ=10\\sqrt2\"></span> and <span data-math=\"20\\cos45^\\circ=10\\sqrt2\"></span>.<br>(ii) <span data-math=\"0\\mathbf{i}+0\\mathbf{j}\"></span><br>(iii) 0 N</p>",
+      "<p>(c) (i) Not in equilibrium<br>(ii) <span data-math=\"0\\mathbf{i}-9\\mathbf{j}\"></span><br>(iii) 9 N</p>",
+      "<p>(d) (i) In equilibrium since <span data-math=\"50\\sin30^\\circ=25\"></span> and <span data-math=\"50\\cos30^\\circ=25\\sqrt3\"></span>.<br>(ii) <span data-math=\"0\\mathbf{i}+0\\mathbf{j}\"></span><br>(iii) 0 N</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-resolving-forces/level-1/q5",
+    "question": "<p>The diagram shows four forces acting on a package.</p><img src=\"resources/im/y2mech-resolving-forces-l1-q5.svg\" alt=\"A package with four forces: 10 N up and to the left at 45 degrees above the leftward horizontal, 15 N up and to the right at 60 degrees above the horizontal, 5 N to the right and 20 N downwards.\"><p>Find the resultant force on the package.</p>",
+    "steps": [
+      "<p>Total force in the horizontal direction <span data-math=\"=5+15\\cos60^\\circ-10\\cos45^\\circ\"></span><br><span data-math=\"=5.429\"></span> (4 s.f.)<br>Total force in the vertical direction <span data-math=\"=15\\sin60^\\circ+10\\sin45^\\circ-20\"></span><br><span data-math=\"=0.06145\"></span> (4 s.f.)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q5-s.svg\" alt=\"Triangle of forces for the resultant R: the horizontal total 5.429 and the vertical total 0.06145 at right angles, R as hypotenuse and angle theta between R and the horizontal.\"><p><span data-math=\"R^2=5.429^2+0.06145^2\"></span><br><span data-math=\"R=5.43\"></span> (2 d.p.)<br><span data-math=\"\\tan\\theta=\\dfrac{0.06145}{5.429}\"></span><br><span data-math=\"\\theta=0.65^\\circ\"></span> (2 d.p.)</p><p>The resultant force is 5.43 N at an angle of <span data-math=\"0.65^\\circ\"></span> to the <span data-math=\"\\mathbf{i}\"></span> direction.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-resolving-forces/level-1/q6",
+    "question": "<p>Both diagrams below show a particle in equilibrium under the action of various forces. In each case find the values of the unknown forces and angles.</p><p>(a)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q6a.svg\" alt=\"A particle in equilibrium with three forces: P newtons up and to the left at 30 degrees to the upward vertical (dashed), X newtons to the right and 10 N downwards.\"><p>(b)</p><img src=\"resources/im/y2mech-resolving-forces-l1-q6b.svg\" alt=\"A particle in equilibrium with four forces: 8 N at angle theta degrees above the horizontal to the right, 6 N to the right, 10 N to the left and W newtons downwards.\">",
+    "steps": [
+      "<p>(a) Resolving vertically: <span data-math=\"P\\cos30^\\circ-10=0\"></span><br><span data-math=\"\\tfrac12\\sqrt3P=10\"></span><br><span data-math=\"P=\\dfrac{20}{\\sqrt3}\"></span><br>Resolving horizontally: <span data-math=\"X-P\\sin30^\\circ=0\"></span><br><span data-math=\"X=\\tfrac12P=\\dfrac{10}{\\sqrt3}\"></span></p>",
+      "<p>(b) Resolving horizontally: <span data-math=\"6+8\\cos\\theta-10=0\"></span><br><span data-math=\"8\\cos\\theta=4\"></span><br><span data-math=\"\\cos\\theta=\\tfrac12\"></span><br><span data-math=\"\\theta=60^\\circ\"></span><br>Resolving vertically: <span data-math=\"8\\sin\\theta-W=0\"></span><br><span data-math=\"W=8\\sin60^\\circ=4\\sqrt3\"></span></p>"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(1.400,0.000) arc[start angle=0.00,end angle=12.00,radius=1.400]--cycle;
+\draw[thick] (0.000,0.000)--(8.600,0.000);
+\draw[thick] (0.000,0.000)--(7.825,1.663);
+\draw[thick,fill=gray!15] (1.027,0.218)--(2.494,0.530)--(2.307,1.411)--(0.840,1.099) -- cycle;
+\draw[thick,fill=gray!15] (4.255,0.904)--(6.113,1.299)--(5.926,2.180)--(4.068,1.785) -- cycle;
+\draw[thick] (2.401,0.970)--(4.161,1.345);
+\draw[F] (1.667,0.814)--(1.376,2.184) node[anchor=south,inner sep=4pt]{$R_2$};
+\draw[F] (1.667,0.814)--(1.667,-0.186) node[anchor=north west,inner sep=4pt]{$300g$ N};
+\draw[F] (0.933,0.658)--(-0.142,0.430) node[anchor=east,inner sep=4pt]{100 N};
+\draw[F] (2.363,1.146)--(2.852,1.250) node[pos=0.5,above,inner sep=2pt]{$T$};
+\draw[F] (5.091,1.542)--(4.800,2.912) node[anchor=south,inner sep=4pt]{$R_1$};
+\draw[F] (5.091,1.542)--(5.091,0.542) node[anchor=north west,inner sep=4pt]{$1200g$};
+\draw[F] (6.020,1.740)--(7.291,2.010) node[anchor=west,inner sep=4pt]{$X$};
+\draw[F] (4.115,1.565)--(3.626,1.461) node[pos=0.5,above,inner sep=2pt]{$T$};
+\draw[F] (4.208,1.124)--(3.621,1.000) node[pos=0.5,below,inner sep=2pt]{400 N};
+\draw[A] (4.999,3.414)--(5.978,3.622) node[pos=0.4,above,inner sep=2pt,text=blue!70!black]{$\tfrac43$};
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (1.890,0.199){$2^\circ$};
+\node[fill=gray!15,inner sep=1pt,rotate=12.00,font=\footnotesize] at (1.667,0.814){300 kg};
+\node[fill=gray!15,inner sep=1pt,rotate=12.00,font=\footnotesize] at (5.091,1.542){1200 kg};
+\end{tikzpicture}
+\end{document}

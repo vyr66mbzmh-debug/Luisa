@@ -1,0 +1,13 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thin,dashed,dash pattern=on 3pt off 2pt] (-0.4,0)--(4.593,0);
+\draw[thin,dashed,dash pattern=on 3pt off 2pt] (0,-0.45)--(0,3.700);
+\draw[thick] plot[smooth,tension=0.6] coordinates {(0.000,2.800) (0.107,2.798) (0.215,2.793) (0.322,2.784) (0.429,2.772) (0.537,2.756) (0.644,2.737) (0.751,2.714) (0.859,2.688) (0.966,2.658) (1.073,2.625) (1.181,2.588) (1.288,2.548) (1.395,2.504) (1.503,2.457) (1.610,2.406) (1.717,2.352) (1.825,2.294) (1.932,2.233) (2.039,2.168) (2.147,2.100) (2.254,2.028) (2.361,1.953) (2.469,1.874) (2.576,1.792) (2.683,1.706) (2.791,1.617) (2.898,1.524) (3.005,1.428) (3.113,1.328) (3.220,1.225) (3.327,1.118) (3.435,1.008) (3.542,0.894) (3.649,0.777) (3.757,0.656) (3.864,0.532) (3.971,0.404) (4.078,0.273) (4.186,0.138) (4.293,-0.000)};
+\draw[very thick,-{Stealth[length=3mm,width=2.4mm]}] (0,2.800)--(0.75,2.800);
+\node[anchor=south,inner sep=3pt] at (0.360,2.800){$5$};
+\node[anchor=east,inner sep=3pt] at (0.000,1.400){5 m};
+\node[anchor=north east,inner sep=2pt] at (0.000,0.000){$0$};
+\node[anchor=west,inner sep=2pt] at (0.150,3.550){Vertical component $=0$};
+\end{tikzpicture}
+\end{document}

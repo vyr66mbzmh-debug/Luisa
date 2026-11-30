@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick] (0.000,0.000)--(1.222,0.445);
+\draw[line width=2.2pt] (1.222,0.445)--(3.665,1.334);
+\draw[thick] (3.665,1.334)--(4.886,1.779);
+\draw[thick] (3.624,1.447)--(4.845,1.891);
+\fill (3.624,1.447) circle (0.11);
+\fill (4.845,1.891) circle (0.11);
+\draw[thin,{Straight Barb[length=1.6mm]}-{Straight Barb[length=1.6mm]}] (0.149,-0.350)--(1.333,0.081);
+\draw[thin,{Straight Barb[length=1.6mm]}-{Straight Barb[length=1.6mm]}] (1.370,0.094)--(3.776,0.970);
+\draw[thin,{Straight Barb[length=1.6mm]}-{Straight Barb[length=1.6mm]}] (3.814,0.984)--(4.998,1.415);
+\node[anchor=north west,inner sep=2pt] at (0.754,-0.172){$b$};
+\node[anchor=north west,inner sep=2pt] at (2.587,0.495){$2b$};
+\node[anchor=north west,inner sep=2pt] at (4.419,1.162){$b$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[blue!70!black,fill=blue!10] (0.000,-0.700)--(0.000,0.200) arc[start angle=90.00,end angle=150.00,radius=0.900]--cycle;
+\draw[blue!70!black,fill=blue!10] (0.000,-0.700)--(0.779,-0.250) arc[start angle=30.00,end angle=90.00,radius=0.900]--cycle;
+\draw[blue!70!black,fill=blue!10] (-6.359,-1.999)--(-5.459,-1.999) arc[start angle=0.00,end angle=35.00,radius=0.900]--cycle;
+\draw[blue!70!black,fill=blue!10] (5.551,-2.745)--(4.973,-2.056) arc[start angle=130.00,end angle=180.00,radius=0.900]--cycle;
+\draw[RD] (0.000,-0.700)--(0.000,1.600);
+\draw[thick] (-0.55,-1.5) rectangle (0.55,-0.7);
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (-0.290,-0.198){$60^\circ$};
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (0.290,-0.198){$60^\circ$};
+\draw[thick,fill=blue!60!cyan] (-3.119,0.697) circle (0.35);
+\draw[thick] (0.000,-0.700)--(-2.944,1.000);
+\draw[thick,blue!60!black] (-6.359,-1.999)--(-2.919,0.410);
+\draw[thick,fill=gray!30] (-5.049,-1.081)--(-3.902,-0.278)--(-4.303,0.295)--(-5.450,-0.508) -- cycle;
+\draw[thick] (-4.303,0.295)--(-3.320,0.984);
+\draw[RD] (-6.659,-1.999)--(-3.959,-1.999);
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (-5.768,-1.812){$\alpha$};
+\draw[F] (-4.676,-0.393)--(-5.249,0.426) node[anchor=south east,inner sep=4pt]{$R_1$};
+\draw[F] (-4.676,-0.393)--(-4.676,-1.493) node[anchor=east,inner sep=4pt]{$80g$};
+\draw[F] (-4.303,0.295)--(-3.648,0.754) node[pos=0.5,above,inner sep=2pt]{$T$};
+\draw[F] (0.000,-0.700)--(-1.386,0.100) node[anchor=south east,inner sep=4pt]{$T$};
+\draw[thick,fill=blue!60!cyan] (3.119,0.697) circle (0.35);
+\draw[thick] (-0.000,-0.700)--(2.944,1.000);
+\draw[thick,blue!60!black] (5.551,-2.745)--(2.851,0.472);
+\draw[thick,fill=gray!30] (4.458,-1.443)--(3.687,-0.524)--(4.223,-0.074)--(4.995,-0.993) -- cycle;
+\draw[thick] (4.223,-0.074)--(3.388,0.922);
+\draw[RD] (5.851,-2.745)--(3.151,-2.745);
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (4.989,-2.483){$\beta$};
+\draw[F] (4.341,-0.759)--(5.107,-0.116) node[anchor=south west,inner sep=4pt]{$R_2$};
+\draw[F] (4.341,-0.759)--(4.341,-1.859) node[anchor=east,inner sep=4pt]{$60g$};
+\draw[F] (4.223,-0.074)--(3.709,0.539) node[pos=0.5,above,inner sep=2pt]{$T$};
+\draw[F] (-0.000,-0.700)--(1.386,0.100) node[anchor=south west,inner sep=4pt]{$T$};
+\draw[F] (0.000,-1.500)--(-0.000,-2.400) node[anchor=north,inner sep=4pt]{$40g$};
+\end{tikzpicture}
+\end{document}

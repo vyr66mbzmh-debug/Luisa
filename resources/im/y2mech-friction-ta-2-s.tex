@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick,fill=white] (0.00,0.00) rectangle (0.95,0.75);
+\node at (0.47,0.38){2 kg};
+\draw[F] (0.475,0.750)--(0.475,1.600) node[anchor=south,inner sep=4pt]{$T_1$};
+\draw[F] (0.475,0.000)--(0.475,-0.850) node[anchor=north,inner sep=4pt]{$2g$};
+\draw[A] (-0.650,-0.050)--(-0.650,0.850) node[anchor=east,inner sep=2pt,text=blue!70!black]{$a$};
+\draw[thick,fill=white] (3.00,-0.10) rectangle (4.45,0.85);
+\node at (3.73,0.38){5 kg};
+\draw[F] (3.725,0.850)--(3.725,1.700) node[anchor=south,inner sep=4pt]{$R$};
+\draw[F] (3.725,-0.100)--(3.725,-0.950) node[anchor=north,inner sep=4pt]{$5g$};
+\draw[F] (3.000,0.620)--(2.150,0.620) node[anchor=east,inner sep=4pt]{$T_1$};
+\draw[F] (3.000,0.080)--(2.150,0.080) node[anchor=east,inner sep=4pt]{$F$};
+\draw[F] (4.450,0.400)--(5.300,0.400) node[anchor=west,inner sep=4pt]{$T_2$};
+\draw[A] (4.750,1.400)--(5.700,1.400) node[anchor=west,inner sep=2pt,text=blue!70!black]{$a$};
+\draw[thick,fill=white] (7.00,0.00) rectangle (8.25,0.75);
+\node at (7.62,0.38){10 kg};
+\draw[F] (7.625,0.750)--(7.625,1.600) node[anchor=south,inner sep=4pt]{$T_2$};
+\draw[F] (7.625,0.000)--(7.625,-0.850) node[anchor=north,inner sep=4pt]{$10g$};
+\draw[A] (8.750,0.850)--(8.750,-0.050) node[anchor=west,inner sep=2pt,text=blue!70!black]{$a$};
+\end{tikzpicture}
+\end{document}

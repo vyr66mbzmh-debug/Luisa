@@ -1,0 +1,53 @@
+[
+  {
+    "id": "im/year2-mech-projectiles-introduction/level-2/q1",
+    "question": "<p>A particle is projected from point O on horizontal ground with a velocity of <span data-math=\"50\\ \\mathrm{m\\,s^{-1}}\"></span> at an angle of <span data-math=\"30^\\circ\"></span> to the horizontal. Find</p><ol type=\"i\"><li>The velocity of the particle after 2 seconds,</li><li>The time taken for the particle to reach its greatest height,</li><li>The greatest height reached by the particle.</li></ol>",
+    "steps": [
+      "<p>(i) Horizontally: <span data-math=\"v_x=50\\cos30^\\circ=25\\sqrt{3}\"></span><br>Vertically: <span data-math=\"v_y=u+at\"></span><br><span data-math=\"=50\\sin30^\\circ-9.8\\times2\"></span><br><span data-math=\"=5.4\"></span></p><img src=\"resources/im/y2mech-projectiles-introduction-l2-q1i-s.svg\" alt=\"Right-angled triangle with horizontal side 25 root 3, vertical side 5.4 and angle theta at the left.\"><p>Speed <span data-math=\"=\\sqrt{(25\\sqrt{3})^2+5.4^2}=43.6\\ \\mathrm{m\\,s^{-1}}\"></span> (3 s.f.)<br><span data-math=\"\\tan\\theta=\\dfrac{5.4}{25\\sqrt{3}}\"></span><br><span data-math=\"\\theta=7.1^\\circ\"></span><br>The velocity is <span data-math=\"43.6\\ \\mathrm{m\\,s^{-1}}\"></span> at an angle of <span data-math=\"7.1^\\circ\"></span> above the horizontal.</p>",
+      "<p>(ii) At greatest height, <span data-math=\"v_y=0\"></span><br>Vertically: <span data-math=\"0=50\\sin30^\\circ-9.8t\"></span><br><span data-math=\"t=\\dfrac{25}{9.8}\"></span><br>The time taken to reach the greatest height is 2.55 seconds (3 s.f.)</p>",
+      "<p>(iii) Vertically: <span data-math=\"y=50t\\sin30^\\circ-\\tfrac{1}{2}gt^2\"></span><br><span data-math=\"=25\\times\\dfrac{25}{9.8}-\\dfrac{9.8}{2}\\left(\\dfrac{25}{9.8}\\right)^2\"></span><br><span data-math=\"=31.9\"></span><br>The greatest height reached = 31.9 m (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-introduction/level-2/q2",
+    "question": "<p>A stone is thrown horizontally from a cliff 50 m high. It travels 65 m horizontally before hitting the water. Find</p><ol type=\"i\"><li>the time in the air,</li><li>the initial speed of the stone.</li></ol>",
+    "steps": [
+      "<p>(i) Vertically: <span data-math=\"s=-50,\\ g=-9.8,\\ u=0,\\ t=?\"></span><br><span data-math=\"s=ut+\\tfrac{1}{2}at^2\"></span><br><span data-math=\"-50=0+\\tfrac{1}{2}\\times-9.8t^2\"></span><br><span data-math=\"t^2=\\dfrac{50}{4.9}\"></span><br><span data-math=\"t=3.19\"></span><br>The time in the air is 3.19 seconds (3 s.f.)</p>",
+      "<p>(ii) Horizontally: <span data-math=\"x=ut\"></span><br><span data-math=\"65=u\\sqrt{\\dfrac{50}{4.9}}\"></span><br><span data-math=\"u=20.3\"></span><br>The initial speed is <span data-math=\"20.3\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-introduction/level-2/q3",
+    "question": "<p>A ball is thrown horizontally from a tower 19.6 m high at a speed of <span data-math=\"24.5\\ \\mathrm{m\\,s^{-1}}\"></span>. Find the horizontal distance that it travels before hitting the ground and its velocity as it hits the ground.</p>",
+    "steps": [
+      "<p>Vertically: <span data-math=\"s=-19.6,\\ g=-9.8,\\ u=0,\\ t=?\"></span><br><span data-math=\"s=ut+\\tfrac{1}{2}at^2\"></span><br><span data-math=\"-19.6=0+\\tfrac{1}{2}\\times-9.8t^2\"></span><br><span data-math=\"t^2=4\"></span><br><span data-math=\"t=2\"></span><br>It hits the ground after 2 seconds.<br>Horizontally: <span data-math=\"x=ut\"></span><br><span data-math=\"=24.5\\times2\"></span><br><span data-math=\"=49\"></span><br>Range = 49 m.</p><p>When the ball hits ground:<br>Horizontally: <span data-math=\"v_x=24.5\"></span><br>Vertically: <span data-math=\"v_y=0-9.8\\times2\"></span><br><span data-math=\"v_y=-19.6\"></span></p><img src=\"resources/im/y2mech-projectiles-introduction-l2-q3-s.svg\" alt=\"Right-angled triangle with horizontal top side 24.5, vertical side 19.6 downwards and angle theta at the top left.\"><p>Speed <span data-math=\"=\\sqrt{24.5^2+19.6^2}=31.4\\ \\mathrm{m\\,s^{-1}}\"></span> (3 s.f.).<br><span data-math=\"\\tan\\theta=\\dfrac{19.6}{24.5}\"></span><br><span data-math=\"\\theta=38.7^\\circ\"></span><br>The velocity is <span data-math=\"31.4\\ \\mathrm{m\\,s^{-1}}\"></span> at an angle <span data-math=\"38.7^\\circ\"></span> below the horizontal.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-introduction/level-2/q4",
+    "question": "<p>A particle is projected from point O on a horizontal plane with a speed <span data-math=\"45\\ \\mathrm{m\\,s^{-1}}\"></span> and at an angle <span data-math=\"\\theta\"></span> such that <span data-math=\"\\tan\\theta=2\"></span>.</p><ol type=\"i\"><li>Write down the initial horizontal and vertical components of the velocity.</li><li>Write down equations for the velocity at time <span data-math=\"t\"></span>.</li><li>Write down equations for the position at time <span data-math=\"t\"></span>.</li><li>Find the time of flight and the range.</li><li>Find the maximum height reached.</li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/y2mech-projectiles-introduction-l2-q4i-s.svg\" alt=\"Right-angled triangle with horizontal side 1, vertical side 2, hypotenuse root 5 and angle theta at the left.\"><p><span data-math=\"\\tan\\theta=2\\quad\\sin\\theta=\\dfrac{2}{\\sqrt{5}}\\quad\\cos\\theta=\\dfrac{1}{\\sqrt{5}}\"></span><br>Horizontally: <span data-math=\"u_x=45\\cos\\theta=45\\times\\dfrac{1}{\\sqrt{5}}=9\\sqrt{5}\\ \\mathrm{m\\,s^{-1}}\"></span><br>Vertically: <span data-math=\"u_y=45\\sin\\theta=45\\times\\dfrac{2}{\\sqrt{5}}=18\\sqrt{5}\\ \\mathrm{m\\,s^{-1}}\"></span></p>",
+      "<p>(ii) Horizontally: <span data-math=\"v_x=9\\sqrt{5}\"></span> since horizontal velocity is constant<br>Vertically: <span data-math=\"v_y=u_y+at\"></span><br><span data-math=\"=18\\sqrt{5}-9.8t\"></span></p>",
+      "<p>(iii) Horizontally: <span data-math=\"x=u_xt=9\\sqrt{5}t\"></span><br>Vertically: <span data-math=\"y=u_yt-\\tfrac{1}{2}gt^2\"></span><br><span data-math=\"=18\\sqrt{5}t-4.9t^2\"></span></p>",
+      "<p>(iv) Time of flight is the time at which <span data-math=\"y=0\"></span><br>Vertically: <span data-math=\"0=18\\sqrt{5}t-4.9t^2\"></span><br><span data-math=\"0=t(18\\sqrt{5}-4.9t)\"></span><br><span data-math=\"t=0\"></span> or <span data-math=\"t=\\dfrac{18\\sqrt{5}}{4.9}\"></span><br>Time of flight = 8.21 seconds (3 s.f.)</p><p>Horizontally: <span data-math=\"x=9\\sqrt{5}t\"></span><br><span data-math=\"x=9\\sqrt{5}\\times\\dfrac{18\\sqrt{5}}{4.9}=165\"></span><br>The range is 165 m (3 s.f.)</p>",
+      "<p>(v) At greatest height, <span data-math=\"v_y=0\"></span><br>Vertically: <span data-math=\"v_y^2=u_y^2-2gh\"></span><br><span data-math=\"0=(18\\sqrt{5})^2-2\\times9.8h\"></span><br><span data-math=\"h=\\dfrac{1620}{19.6}=82.7\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-introduction/level-2/q5",
+    "question": "<p>A golf ball is given an initial velocity of <span data-math=\"30\\ \\mathrm{m\\,s^{-1}}\"></span> at an angle <span data-math=\"\\alpha\"></span> to the horizontal such that <span data-math=\"\\tan\\alpha=\\tfrac{4}{3}\"></span>. Find</p><ol type=\"i\"><li>The horizontal and vertical components of the velocity initially,</li><li>The time to reach the highest point and the maximum height reached,</li><li>The time of flight and the range.</li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/y2mech-projectiles-introduction-l2-q5i-s.svg\" alt=\"Right-angled triangle with horizontal side 3, vertical side 4, hypotenuse 5 and angle alpha at the left.\"><p><span data-math=\"\\tan\\alpha=\\tfrac{4}{3}\\quad\\sin\\alpha=\\tfrac{4}{5}\\quad\\cos\\alpha=\\tfrac{3}{5}\"></span><br>Horizontally: <span data-math=\"u_x=30\\cos\\alpha=30\\times\\tfrac{3}{5}=18\"></span><br>Vertically: <span data-math=\"u_y=30\\sin\\alpha=30\\times\\tfrac{4}{5}=24\"></span></p>",
+      "<p>(ii) At maximum height, <span data-math=\"v_y=0\"></span><br>Vertically: <span data-math=\"v_y=u_y+at\"></span><br><span data-math=\"0=24-9.8t\"></span><br><span data-math=\"t=\\dfrac{24}{9.8}\"></span><br>Time taken to reach highest point = 2.45 seconds (3 s.f.)</p><p>Vertically: <span data-math=\"v_y^2=u_y^2-2gh\"></span><br><span data-math=\"0=24^2-2\\times9.8h\"></span><br><span data-math=\"h=\\dfrac{576}{19.6}=29.4\"></span><br>Maximum height = 29.4 m (3 s.f.).</p>",
+      "<p>(iii) Time of flight is twice the time taken to reach highest point<br>Time of flight <span data-math=\"=\\dfrac{48}{9.8}=4.90\"></span> seconds (3 s.f.)</p><p>Horizontally: <span data-math=\"x=18t=18\\times\\dfrac{48}{9.8}=88.2\"></span><br>The range is 88.2 m (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-projectiles-introduction/level-2/q6",
+    "question": "<p>A tennis player serves the ball horizontally with a speed of <span data-math=\"20\\ \\mathrm{m\\,s^{-1}}\"></span> and at a height of 2.8 m. The net is 1 m high and 12 m away. Will the ball clear the net and if so by how much?</p>",
+    "steps": [
+      "<p>Horizontally: <span data-math=\"x=20t\"></span><br>When ball reaches net, <span data-math=\"x=12\"></span>, so <span data-math=\"12=20t\\ \\Rightarrow t=0.6\"></span><br>Vertically when ball reaches net: <span data-math=\"y=0-\\tfrac{1}{2}gt^2=-4.9\\times0.6^2=-1.764\"></span><br>The ball has dropped by 1.764 m, so its height is <span data-math=\"2.8-1.764=1.036\"></span><br>The net is 1 m high, so the ball clears the net by 3.6 cm.</p>"
+    ]
+  }
+]

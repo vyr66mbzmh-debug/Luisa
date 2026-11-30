@@ -1,0 +1,56 @@
+[
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-1/q1",
+    "question": "<p>The position vector of a particle at time <span data-math=\"t\"></span> is given by <span data-math=\"\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}3t+1\\\\2-t\\end{pmatrix}\"></span>.</p><ol type=\"i\"><li>Find the velocity of the particle.</li><li>Find the acceleration of the particle.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathbf{v}=\\dfrac{\\mathrm{d}}{\\mathrm{d}t}\\begin{pmatrix}3t+1\\\\2-t\\end{pmatrix}=\\begin{pmatrix}3\\\\-1\\end{pmatrix}\"></span></p><p>(ii) <span data-math=\"\\mathbf{a}=\\dfrac{\\mathrm{d}}{\\mathrm{d}t}\\begin{pmatrix}3\\\\-1\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}=\\mathbf{0}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-1/q2",
+    "question": "<p>A particle is initially at rest at the origin. It experiences a variable acceleration given by <span data-math=\"\\mathbf{a}=(3t+2)\\mathbf{i}+(2t^2-5)\\mathbf{j}\"></span>.</p><ol type=\"i\"><li>Find an expression for the velocity of the particle at time <span data-math=\"t\"></span>.</li><li>Find an expression for the position of the particle at time <span data-math=\"t\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathbf{v}=\\int\\big((3t+2)\\mathbf{i}+(2t^2-5)\\mathbf{j}\\big)\\,\\mathrm{d}t\"></span><br><span data-math=\"=(\\tfrac32t^2+2t)\\mathbf{i}+(\\tfrac23t^3-5t)\\mathbf{j}+\\mathbf{c}\"></span><br>When <span data-math=\"t=0,\\ \\mathbf{v}=\\mathbf{0}\\ \\Rightarrow\\ \\mathbf{c}=\\mathbf{0}\"></span><br><span data-math=\"\\mathbf{v}=(\\tfrac32t^2+2t)\\mathbf{i}+(\\tfrac23t^3-5t)\\mathbf{j}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\mathbf{s}=\\int\\big((\\tfrac32t^2+2t)\\mathbf{i}+(\\tfrac23t^3-5t)\\mathbf{j}\\big)\\,\\mathrm{d}t\"></span><br><span data-math=\"=(\\tfrac12t^3+t^2)\\mathbf{i}+(\\tfrac16t^4-\\tfrac52t^2)\\mathbf{j}+\\mathbf{d}\"></span><br>When <span data-math=\"t=0,\\ \\mathbf{s}=\\mathbf{0}\\ \\Rightarrow\\ \\mathbf{d}=\\mathbf{0}\"></span><br><span data-math=\"\\mathbf{s}=(\\tfrac12t^3+t^2)\\mathbf{i}+(\\tfrac16t^4-\\tfrac52t^2)\\mathbf{j}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-1/q3",
+    "question": "<p>A particle moves with a velocity given by <span data-math=\"\\mathbf{v}=2t\\mathbf{i}+(3t^2-4t)\\mathbf{j}\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><ol type=\"i\"><li>Given that at time <span data-math=\"t=2\"></span> s, the particle is at position <span data-math=\"7\\mathbf{i}+4\\mathbf{j}\"></span>, find an expression for the position of the particle at time <span data-math=\"t\"></span>.</li><li>Find the position of the particle after 5 s.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathbf{s}=\\int\\big(2t\\mathbf{i}+(3t^2-4t)\\mathbf{j}\\big)\\,\\mathrm{d}t\"></span><br><span data-math=\"=t^2\\mathbf{i}+(t^3-2t^2)\\mathbf{j}+\\mathbf{c}\"></span><br>When <span data-math=\"t=2,\\ \\mathbf{s}=7\\mathbf{i}+4\\mathbf{j}\\ \\Rightarrow\\ 7\\mathbf{i}+4\\mathbf{j}=4\\mathbf{i}+0\\mathbf{j}+\\mathbf{c}\"></span><br><span data-math=\"\\Rightarrow\\ \\mathbf{c}=3\\mathbf{i}+4\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{s}=t^2\\mathbf{i}+(t^3-2t^2)\\mathbf{j}+3\\mathbf{i}+4\\mathbf{j}\"></span><br><span data-math=\"=(t^2+3)\\mathbf{i}+(t^3-2t^2+4)\\mathbf{j}\"></span></p>",
+      "<p>(ii) When <span data-math=\"t=5,\\ \\mathbf{s}=(5^2+3)\\mathbf{i}+(5^3-2\\times5^2+4)\\mathbf{j}\"></span><br><span data-math=\"=28\\mathbf{i}+79\\mathbf{j}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-1/q4",
+    "question": "<p>In this question take <span data-math=\"g\"></span> to be <span data-math=\"10\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p>A ball is fired from a point on level ground with velocity <span data-math=\"\\mathbf{u}=15\\mathbf{i}+20\\mathbf{j}\"></span>.</p><ol type=\"i\"><li>Write in terms of <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span> the velocity vector and the position vector of the ball after <span data-math=\"t\"></span> seconds.</li><li>Find the time at which the ball will be moving in a direction of <span data-math=\"45^\\circ\"></span> to the horizontal.</li><li>Find the time at which the ball returns to the ground.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathbf{u}=15\\mathbf{i}+20\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{a}=-10\\mathbf{j}\"></span><br>Using the constant acceleration equations:<br>Velocity vector <span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t=15\\mathbf{i}+20\\mathbf{j}-10\\mathbf{j}\\times t\"></span><br><span data-math=\"=15\\mathbf{i}+(20-10t)\\mathbf{j}\"></span><br>Position vector <span data-math=\"\\mathbf{r}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2=(15\\mathbf{i}+20\\mathbf{j})t+\\tfrac12\\times-10\\mathbf{j}\\times t^2\"></span><br><span data-math=\"=15t\\mathbf{i}+(20t-5t^2)\\mathbf{j}\"></span></p>",
+      "<p>(ii) When the ball is moving in a direction of <span data-math=\"45^\\circ\"></span>, the components of the velocity in the <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span> directions are equal.<br><span data-math=\"15=20-10t\"></span><br><span data-math=\"10t=5\"></span><br><span data-math=\"t=0.5\"></span></p>",
+      "<p>(iii) When the ball returns to the ground, the <span data-math=\"\\mathbf{j}\"></span> component of the position vector is zero.<br><span data-math=\"20t-5t^2=0\"></span><br><span data-math=\"t(20-5t)=0\"></span><br><span data-math=\"t=0\"></span> or <span data-math=\"4\"></span><br>It returns to the ground after 4 seconds.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-1/q5",
+    "question": "<p>In this question take <span data-math=\"g\"></span> to be <span data-math=\"10\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p>A boy fires a stone from the top of a tower 10 m high using a catapult. The initial velocity of the ball is <span data-math=\"12\\mathbf{i}\"></span>.</p><ol type=\"i\"><li>Write in terms of <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span> expressions for the velocity and displacement of the stone at time <span data-math=\"t\"></span> seconds after projection.</li><li>How far horizontally from the base of the tower does the stone land?</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathbf{u}=12\\mathbf{i}\"></span><br><span data-math=\"\\mathbf{a}=-10\\mathbf{j}\"></span><br>Using the constant acceleration equations:<br>Velocity <span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t=12\\mathbf{i}-10\\mathbf{j}\\times t\"></span><br><span data-math=\"=12\\mathbf{i}-10t\\mathbf{j}\"></span><br>Displacement <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2=12t\\mathbf{i}+\\tfrac12\\times-10\\mathbf{j}\\times t^2\"></span><br><span data-math=\"=12t\\mathbf{i}-5t^2\\mathbf{j}\"></span></p>",
+      "<p>(ii) When the stone lands, the <span data-math=\"\\mathbf{j}\"></span> component of the displacement is <span data-math=\"-10\"></span>.<br><span data-math=\"-10=-5t^2\"></span><br><span data-math=\"t^2=2\"></span><br><span data-math=\"t=\\sqrt2\"></span><br>The <span data-math=\"\\mathbf{i}\"></span> component of the displacement at this time is <span data-math=\"12\\sqrt2\"></span>.<br>The stone lands <span data-math=\"12\\sqrt2\"></span> m from the base of the tower.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-1/q6",
+    "question": "<p>At time <span data-math=\"t\"></span> the position vector of particle P is given by <span data-math=\"\\mathbf{r}=8t^3\\mathbf{i}+t^4\\mathbf{j}\"></span>.</p><p>Find its velocity and acceleration after 2 seconds.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathbf{r}=8t^3\\mathbf{i}+t^4\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{v}=\\dfrac{\\mathrm{d}\\mathbf{r}}{\\mathrm{d}t}=24t^2\\mathbf{i}+4t^3\\mathbf{j}\"></span><br>When <span data-math=\"t=2,\\ \\mathbf{v}=24\\times2^2\\mathbf{i}+4\\times2^3\\mathbf{j}\"></span><br><span data-math=\"=96\\mathbf{i}+32\\mathbf{j}\"></span></p><p><span data-math=\"\\mathbf{a}=\\dfrac{\\mathrm{d}\\mathbf{v}}{\\mathrm{d}t}=48t\\mathbf{i}+12t^2\\mathbf{j}\"></span><br>When <span data-math=\"t=2,\\ \\mathbf{a}=48\\times2\\mathbf{i}+12\\times2^2\\mathbf{j}\"></span><br><span data-math=\"=96\\mathbf{i}+48\\mathbf{j}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-1/q7",
+    "question": "<p>Particle P has velocity vector <span data-math=\"\\mathbf{v}\"></span>, where <span data-math=\"\\mathbf{v}=2t\\mathbf{i}+3t^2\\mathbf{j}\"></span>, at time <span data-math=\"t\"></span> seconds.</p><p>Initially the position vector of P is given by <span data-math=\"\\mathbf{r}=\\mathbf{i}+4\\mathbf{j}\"></span>.</p><p>Find the position vector of P at time <span data-math=\"t\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathbf{v}=2t\\mathbf{i}+3t^2\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{s}=\\int\\mathbf{v}\\,\\mathrm{d}t=\\int\\big(2t\\mathbf{i}+3t^2\\mathbf{j}\\big)\\mathrm{d}t\"></span><br><span data-math=\"=t^2\\mathbf{i}+t^3\\mathbf{j}+\\mathbf{c}\"></span><br>When <span data-math=\"t=0,\\ \\mathbf{s}=\\mathbf{i}+4\\mathbf{j}\\ \\Rightarrow\\ \\mathbf{c}=\\mathbf{i}+4\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{s}=t^2\\mathbf{i}+t^3\\mathbf{j}+\\mathbf{i}+4\\mathbf{j}\"></span><br><span data-math=\"=(t^2+1)\\mathbf{i}+(t^3+4)\\mathbf{j}\"></span></p>"
+    ]
+  }
+]

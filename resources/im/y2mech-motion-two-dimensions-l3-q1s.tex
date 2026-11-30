@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=3cm,y=0.75cm,font=\small]
+
+\draw[-{Stealth[length=2mm]}] (-0.3,0)--(1.4,0) node[right]{$x$};
+\draw[-{Stealth[length=2mm]}] (0,-2.6)--(0,4.8) node[above]{$y$};
+\draw[thick,domain=-1:1,samples=80,variable=\q,smooth] plot ({1-\q*\q},{\q*\q-3*\q});
+\fill (0,0) circle (1pt) (1,0) circle (1pt);
+\node[below left,inner sep=2pt] at (0,0){O};
+\node[left,inner sep=2pt] at (0,4){$4$};
+\node[left,inner sep=2pt] at (0,-2){$-2$};
+\draw (1,0.12)--(1,-0.12);
+\node[below right,inner sep=1pt] at (1,0){$1$};
+\node[above right,inner sep=2pt] at (0,4){$t=-1$};
+\node[below right,inner sep=2pt] at (0,-2){$t=1$};
+\node[above right,inner sep=2pt] at (1,0){$t=0$};
+
+\end{tikzpicture}
+\end{document}

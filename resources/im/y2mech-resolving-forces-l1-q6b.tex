@@ -1,0 +1,12 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(0.600,0.000) arc[start angle=0.00,end angle=60.00,radius=0.600]--cycle;
+\draw[F] (0.000,0.000)--(0.900,1.559) node[anchor=south west,inner sep=4pt]{8 N};
+\draw[F] (0.000,0.000)--(1.600,0.000) node[anchor=west,inner sep=4pt]{6 N};
+\draw[F] (0.000,0.000)--(-1.600,0.000) node[anchor=east,inner sep=4pt]{10 N};
+\draw[F] (0.000,0.000)--(-0.000,-1.200) node[anchor=north,inner sep=4pt]{$W$ N};
+\fill (0.000,0.000) circle (3pt);
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (0.779,0.450){$\theta^\circ$};
+\end{tikzpicture}
+\end{document}

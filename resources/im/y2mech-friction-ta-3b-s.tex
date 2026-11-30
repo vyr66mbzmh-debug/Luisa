@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick] (0.000,0.000)--(6.600,0.000);
+\draw[thick] (0.000,0.000)--(0.000,1.768);
+\draw[thick] (0.000,1.768)--(6.600,0.000);
+\draw[thick,fill=white] (3.188,0.914)--(3.767,0.759)--(3.891,1.223)--(3.312,1.378) -- cycle;
+\draw[thick] (-0.052,2.114)--(3.270,1.223);
+\draw[thick] (-0.304,1.921)--(-0.304,0.918);
+\draw[thick,fill=white] (-0.104,1.921) circle (0.20);
+\draw[line width=2.4pt] (-0.104,1.921)--(0.193,1.717);
+\draw[thick,fill=gray!45] (-0.304,0.768) circle (0.15);
+\draw[F] (3.270,1.223)--(1.725,1.638);
+\node[anchor=south,inner sep=2pt] at (2.336,1.598){$T_1$};
+\draw[F] (-0.304,0.918)--(-0.304,1.468) node[anchor=east,inner sep=4pt]{$T_1$};
+\draw[F] (-0.304,0.618)--(-0.304,-0.082) node[anchor=north east,inner sep=4pt]{$2.8g$ N};
+\draw[F] (3.698,1.274)--(3.944,2.192) node[anchor=south,inner sep=4pt]{$N$};
+\draw[F] (3.588,1.056)--(3.588,0.436) node[anchor=east,inner sep=4pt]{$4g$ N};
+\draw[F] (3.767,0.759)--(4.733,0.500) node[anchor=south west,inner sep=4pt]{$F$};
+\end{tikzpicture}
+\end{document}

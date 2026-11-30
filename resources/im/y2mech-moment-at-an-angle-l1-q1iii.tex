@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[blue!70!black,fill=blue!10] (1.590,2.544)--(1.072,1.716) arc[start angle=238.00,end angle=270.00,radius=0.976]--cycle;
+\draw[blue!70!black,fill=blue!10] (3.180,5.088)--(2.662,4.260) arc[start angle=238.00,end angle=270.00,radius=0.976]--cycle;
+\draw[thick,dashed] (0.000,0.000)--(3.180,5.088);
+\draw[thick,dashed] (0.950,0.000)--(3.180,0.000);
+\draw[thick,dashed] (3.180,0.000)--(3.180,5.438);
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (1.392,1.856){\scriptsize $32^\circ$};
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (2.982,4.400){\scriptsize $32^\circ$};
+\draw[red!75!black,thin] (0.220,0.000)--(0.220,0.220)--(0.000,0.220);
+\draw[red!75!black,thin] (3.180,0.220)--(2.960,0.220)--(2.960,0.000);
+\draw[red!75!black,thin] (3.180,5.308)--(2.960,5.308)--(2.960,5.088);
+\draw[F] (0.000,0.000)--(0.000,1.500) node[anchor=south,inner sep=4pt]{$6\ \mathrm{N}$};
+\draw[F] (0.000,0.000)--(0.950,0.000) node[anchor=north,inner sep=4pt]{$4\ \mathrm{N}$};
+\draw[F] (1.590,2.544)--(1.590,1.244) node[anchor=west,inner sep=4pt]{$6\ \mathrm{N}$};
+\draw[F] (3.180,5.088)--(2.180,5.088) node[anchor=east,inner sep=4pt]{$4\ \mathrm{N}$};
+\fill (0.000,0.000) circle (2.6pt);
+\node[anchor=north,inner sep=3pt] at (0.000,-0.050){A};
+\node[anchor=east,inner sep=1pt] at (0.745,1.272){$2\ \mathrm{m}$};
+\node[anchor=east,inner sep=1pt] at (2.305,3.816){$2\ \mathrm{m}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-2/q1",
+    "question": "<p>Particle P is moving in the <span data-math=\"x\"></span>-<span data-math=\"y\"></span> plane with the origin at O. The position vector of P with respect to O is <span data-math=\"\\mathbf{r}=2t^3\\mathbf{i}+3t^2\\mathbf{j}\"></span>. Find the velocity vector and the acceleration vector for P and hence the magnitudes of the velocity and acceleration when <span data-math=\"t=3\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathbf{r}=2t^3\\mathbf{i}+3t^2\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{v}=\\dfrac{\\mathrm{d}\\mathbf{r}}{\\mathrm{d}t}=6t^2\\mathbf{i}+6t\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{a}=\\dfrac{\\mathrm{d}\\mathbf{v}}{\\mathrm{d}t}=12t\\mathbf{i}+6\\mathbf{j}\"></span></p><p>When <span data-math=\"t=3,\\ \\mathbf{v}=6\\times3^2\\mathbf{i}+6\\times3\\mathbf{j}=54\\mathbf{i}+18\\mathbf{j}\"></span><br>Magnitude of velocity <span data-math=\"=\\sqrt{54^2+18^2}=56.9\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p>When <span data-math=\"t=3,\\ \\mathbf{a}=12\\times3\\mathbf{i}+6\\mathbf{j}=36\\mathbf{i}+6\\mathbf{j}\"></span><br>Magnitude of acceleration <span data-math=\"=\\sqrt{36^2+6^2}=36.5\\ \\mathrm{m\\,s^{-2}}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-2/q2",
+    "question": "<p>A force <span data-math=\"\\mathbf{F}=4t\\mathbf{i}+6\\mathbf{j}\"></span> acts on a particle of mass 2 kg. Given that the particle has an initial velocity of <span data-math=\"5\\mathbf{j}\"></span> at the origin find the velocity and displacement when <span data-math=\"t=3\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathbf{F}=m\\mathbf{a}\"></span><br><span data-math=\"4t\\mathbf{i}+6\\mathbf{j}=2\\mathbf{a}\"></span><br><span data-math=\"\\mathbf{a}=2t\\mathbf{i}+3\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{v}=\\int\\mathbf{a}\\,\\mathrm{d}t=\\int\\big(2t\\mathbf{i}+3\\mathbf{j}\\big)\\mathrm{d}t=t^2\\mathbf{i}+3t\\mathbf{j}+\\mathbf{c}\"></span><br>When <span data-math=\"t=0,\\ \\mathbf{v}=5\\mathbf{j}\"></span> so <span data-math=\"\\mathbf{c}=5\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{v}=t^2\\mathbf{i}+3t\\mathbf{j}+5\\mathbf{j}=t^2\\mathbf{i}+(3t+5)\\mathbf{j}\"></span><br>When <span data-math=\"t=3,\\ \\mathbf{v}=3^2\\mathbf{i}+(3\\times3+5)\\mathbf{j}\"></span><br><span data-math=\"=9\\mathbf{i}+14\\mathbf{j}\"></span></p><p><span data-math=\"\\mathbf{r}=\\int\\mathbf{v}\\,\\mathrm{d}t=\\int\\big(t^2\\mathbf{i}+(3t+5)\\mathbf{j}\\big)\\mathrm{d}t=\\tfrac13t^3\\mathbf{i}+(\\tfrac32t^2+5t)\\mathbf{j}+\\mathbf{d}\"></span><br>When <span data-math=\"t=0,\\ \\mathbf{r}=\\mathbf{0}\"></span> so <span data-math=\"\\mathbf{d}=\\mathbf{0}\"></span><br><span data-math=\"\\mathbf{r}=\\tfrac13t^3\\mathbf{i}+(\\tfrac32t^2+5t)\\mathbf{j}\"></span><br>When <span data-math=\"t=3,\\ \\mathbf{r}=\\tfrac13\\times3^3\\mathbf{i}+(\\tfrac32\\times3^2+5\\times3)\\mathbf{j}\"></span><br><span data-math=\"=9\\mathbf{i}+\\tfrac{57}{2}\\mathbf{j}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-2/q3",
+    "question": "<p>At time <span data-math=\"t\"></span> the position vector of particle P of mass 4 kg is <span data-math=\"\\mathbf{r}=6t\\mathbf{i}-4t^2\\mathbf{j}\"></span>. Force <span data-math=\"\\mathbf{F}\"></span> acts on P. Find the magnitude of <span data-math=\"\\mathbf{F}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathbf{r}=6t\\mathbf{i}-4t^2\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{v}=\\dfrac{\\mathrm{d}\\mathbf{r}}{\\mathrm{d}t}=6\\mathbf{i}-8t\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{a}=\\dfrac{\\mathrm{d}\\mathbf{v}}{\\mathrm{d}t}=-8\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{F}=m\\mathbf{a}=4\\times-8\\mathbf{j}=-32\\mathbf{j}\"></span><br>The magnitude of F is 32.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-2/q4",
+    "question": "<p>The position vector of a radio controlled car is <span data-math=\"\\mathbf{r}=(2t-1)\\mathbf{i}-t^2\\mathbf{j}\"></span></p><ol type=\"i\"><li>Find the velocity at time <span data-math=\"t\"></span>.</li><li>Find the initial direction of motion.</li><li>Show that the acceleration is constant.</li><li>Explain why the car can never move in a direction at right angles to the original direction.</li><li>Find a Cartesian equation for the path of the car.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathbf{r}=(2t-1)\\mathbf{i}-t^2\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{v}=\\dfrac{\\mathrm{d}\\mathbf{r}}{\\mathrm{d}t}=2\\mathbf{i}-2t\\mathbf{j}\"></span></p>",
+      "<p>(ii) When <span data-math=\"t=0,\\ \\mathbf{v}=2\\mathbf{i}\"></span><br>so the initial direction of motion is in the positive <span data-math=\"\\mathbf{i}\"></span> direction.</p>",
+      "<p>(iii) <span data-math=\"\\mathbf{a}=\\dfrac{\\mathrm{d}\\mathbf{v}}{\\mathrm{d}t}=-2\\mathbf{j}\"></span> which is not dependent on time, so the acceleration is constant.</p>",
+      "<p>(iv) The acceleration acts only in the <span data-math=\"\\mathbf{j}\"></span> direction, so the component of the velocity in the <span data-math=\"\\mathbf{i}\"></span> direction is constant. Since the initial velocity is <span data-math=\"2\\mathbf{i}\"></span>, the component of the velocity in the <span data-math=\"\\mathbf{i}\"></span> direction can never be zero, and so the motion can never be in the <span data-math=\"\\mathbf{j}\"></span> direction.</p>",
+      "<p>(v) <span data-math=\"x=2t-1\\ \\Rightarrow\\ t=\\tfrac12(x+1)\"></span><br><span data-math=\"y=-t^2=-\\tfrac14(x+1)^2\"></span><br>The equation of the path is <span data-math=\"4y+(x+1)^2=0\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-2/q5",
+    "question": "<p>Two forces <span data-math=\"\\mathbf{F}=12\\mathbf{i}-2\\mathbf{j}\"></span> and <span data-math=\"\\mathbf{T}=10\\mathbf{i}+12\\mathbf{j}\"></span> act on an object of mass 20 kg.</p><ol type=\"i\"><li>Find the resultant force on the object.</li><li>Find the acceleration of the object.</li><li>Given that the object is initially at rest at a point with position vector <span data-math=\"3\\mathbf{j}\"></span> find its position vector after <span data-math=\"t\"></span> seconds.</li></ol>",
+    "steps": [
+      "<p>(i) Resultant force <span data-math=\"=\\mathbf{F}+\\mathbf{T}=12\\mathbf{i}-2\\mathbf{j}+10\\mathbf{i}+12\\mathbf{j}\"></span><br><span data-math=\"=22\\mathbf{i}+10\\mathbf{j}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\mathbf{F}=m\\mathbf{a}\"></span><br><span data-math=\"22\\mathbf{i}+10\\mathbf{j}=20\\mathbf{a}\"></span><br><span data-math=\"\\mathbf{a}=1.1\\mathbf{i}+0.5\\mathbf{j}\"></span></p>",
+      "<p>(iii) <span data-math=\"\\mathbf{u}=0,\\quad \\mathbf{a}=1.1\\mathbf{i}+0.5\\mathbf{j}\"></span><br>Using constant acceleration equation:<br>Displacement <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span><br><span data-math=\"=0+\\tfrac12(1.1\\mathbf{i}+0.5\\mathbf{j})t^2=0.55t^2\\mathbf{i}+0.25t^2\\mathbf{j}\"></span><br>Initial position is <span data-math=\"3\\mathbf{j}\"></span>,<br>so position vector is <span data-math=\"\\mathbf{r}=3\\mathbf{j}+0.55t^2\\mathbf{i}+0.25t^2\\mathbf{j}\"></span><br><span data-math=\"=0.55t^2\\mathbf{i}+\\left(3+0.25t^2\\right)\\mathbf{j}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-2/q6",
+    "question": "<p>The position vector of a particle P is <span data-math=\"\\mathbf{r}=(t^2-4t)\\mathbf{i}+(t^3+ft^2)\\mathbf{j}\"></span> for <span data-math=\"t&gt;0\"></span>, where <span data-math=\"f\"></span> is a constant. Given that the particle comes to instantaneous rest, find the value of <span data-math=\"f\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathbf{v}=\\dfrac{\\mathrm{d}\\mathbf{r}}{\\mathrm{d}t}=(2t-4)\\mathbf{i}+(3t^2+2ft)\\mathbf{j}\"></span><br>Since the particle comes to instantaneous rest, there is a value for t for which<br><span data-math=\"2t-4=0\"></span> and <span data-math=\"3t^2+2ft=0\"></span><br><span data-math=\"2t-4=0\\Rightarrow t=2\"></span><br>When <span data-math=\"t=2,\\ 3t^2+2ft=0\\Rightarrow12+4f=0\\Rightarrow f=-3\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-motion-two-dimensions/level-2/q7",
+    "question": "<p><span data-math=\"\\mathbf{v}=t^2\\mathbf{i}+3t\\mathbf{j}\"></span> and when <span data-math=\"t=0,\\ \\mathbf{s}=18\\mathbf{i}-24\\mathbf{j}\"></span>.<br>Find the acceleration and displacement when <span data-math=\"t=3\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathbf{a}=\\dfrac{\\mathrm{d}\\mathbf{v}}{\\mathrm{d}t}=2t\\mathbf{i}+3\\mathbf{j}\"></span><br>When <span data-math=\"t=3,\\ \\mathbf{a}=6\\mathbf{i}+3\\mathbf{j}\"></span></p><p><span data-math=\"\\mathbf{s}=\\int\\mathbf{v}\\,\\mathrm{d}t=\\int\\big(t^2\\mathbf{i}+3t\\mathbf{j}\\big)\\mathrm{d}t\"></span><br><span data-math=\"=\\tfrac13t^3\\mathbf{i}+\\tfrac32t^2\\mathbf{j}+\\mathbf{c}\"></span><br>When <span data-math=\"t=0,\\ \\mathbf{s}=18\\mathbf{i}-24\\mathbf{j}\\ \\Rightarrow\\ \\mathbf{c}=18\\mathbf{i}-24\\mathbf{j}\"></span><br><span data-math=\"\\mathbf{s}=\\tfrac13t^3\\mathbf{i}+\\tfrac32t^2\\mathbf{j}+18\\mathbf{i}-24\\mathbf{j}\"></span><br><span data-math=\"=(\\tfrac13t^3+18)\\mathbf{i}+(\\tfrac32t^2-24)\\mathbf{j}\"></span><br>When <span data-math=\"t=3,\\ \\mathbf{s}=(9+18)\\mathbf{i}+(\\tfrac{27}{2}-24)\\mathbf{j}\"></span><br><span data-math=\"=27\\mathbf{i}-10.5\\mathbf{j}\"></span></p>"
+    ]
+  }
+]

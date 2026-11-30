@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick] (0.000,0.000)--(5.500,0.000);
+\draw[thin] (1.300,0.070)--(1.300,-0.070);
+\node[anchor=north,inner sep=1.5pt] at (1.300,-0.100){P};
+\draw[F] (2.600,0.000)--(2.600,-1.500) node[anchor=north,inner sep=4pt]{$m_1g$};
+\draw[F] (4.000,0.000)--(4.000,-1.500) node[anchor=north,inner sep=4pt]{$m_2g$};
+\draw[thin,{Stealth[length=1.7mm,width=1.4mm]}-{Stealth[length=1.7mm,width=1.4mm]}] (0.000,0.300)--(1.300,0.300);
+\node[anchor=south,inner sep=1.5pt] at (0.650,0.300){$a$};
+\draw[thin,{Stealth[length=1.7mm,width=1.4mm]}-{Stealth[length=1.7mm,width=1.4mm]}] (0.000,0.750)--(2.600,0.750);
+\node[anchor=south,inner sep=1.5pt] at (1.300,0.750){$x$};
+\draw[thin,{Stealth[length=1.7mm,width=1.4mm]}-{Stealth[length=1.7mm,width=1.4mm]}] (0.000,1.200)--(4.000,1.200);
+\node[anchor=south,inner sep=1.5pt] at (2.000,1.200){$y$};
+\end{tikzpicture}
+\end{document}

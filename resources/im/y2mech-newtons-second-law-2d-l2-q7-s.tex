@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[blue!70!black,fill=blue!10] (2.356,1.099)--(2.356,0.699) arc[start angle=270.00,end angle=295.00,radius=0.400]--cycle;
+\draw[blue!70!black,fill=blue!10] (0.000,0.000)--(1.000,0.000) arc[start angle=0.00,end angle=25.00,radius=1.000]--cycle;
+\draw[thick] (-0.200,0.000)--(3.669,0.000);
+\draw[thick] (0.000,0.000)--(4.169,1.944);
+\draw[thick,fill=gray!30] (4.287,1.690) circle (0.28);
+\draw[F] (2.356,1.099)--(1.765,2.368) node[anchor=south east,inner sep=4pt]{$R$};
+\draw[F] (2.356,1.099)--(2.356,0.249) node[anchor=east,inner sep=4pt]{$mg$};
+\fill (2.356,1.099) circle (3pt);
+\draw[F] (2.356,1.099)--(3.535,1.648) node[pos=0.6,above,inner sep=2pt]{$T$};
+\draw[thick] (4.567,1.690)--(4.567,-0.010);
+\fill (4.567,-0.010) circle (3pt);
+\draw[F] (4.567,-0.010)--(4.567,0.790) node[anchor=west,inner sep=4pt]{$T$};
+\draw[F] (4.567,-0.010)--(4.567,-0.810) node[anchor=north,inner sep=4pt]{$Mg$};
+\draw[A] (5.017,0.590)--(5.017,-0.010) node[pos=0.4,right,inner sep=2pt,text=blue!70!black]{$a$};
+\draw[RD] (2.356,1.099)--(2.864,0.011);
+\node[anchor=center,inner sep=0pt,text=blue!70!black] at (2.491,0.494){\scriptsize $\alpha$};
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (1.318,0.292){$\alpha$};
+\draw[A] (0.464,1.264)--(1.098,1.560) node[pos=0.4,above,inner sep=2pt,text=blue!70!black]{$a$};
+\end{tikzpicture}
+\end{document}
