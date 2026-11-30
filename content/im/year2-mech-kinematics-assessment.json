@@ -1,0 +1,323 @@
+[
+  {
+    "id": "im/year2-mech-kinematics/assessment/q1",
+    "question": "<p>In this question <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span> are the standard unit vectors in the <span data-math=\"Ox\"></span> and <span data-math=\"Oy\"></span> directions.</p><p>An object has initial position <span data-math=\"(2\\mathbf{i}-\\mathbf{j})\"></span> m and velocity <span data-math=\"(-\\mathbf{i}+4\\mathbf{j})\\ \\mathrm{m\\,s^{-1}}\"></span>. It has a constant acceleration of <span data-math=\"(2\\mathbf{i}+5\\mathbf{j})\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p>Calculate the object's velocity and position after four seconds.</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\mathbf{u}=-\\mathbf{i}+4\\mathbf{j},\\quad \\mathbf{a}=2\\mathbf{i}+5\\mathbf{j},\\quad t=4,\\quad \\mathbf{v}=\\,?\"></span></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t\"></span></p>",
+      "<p><span data-math=\"=-\\mathbf{i}+4\\mathbf{j}+4(2\\mathbf{i}+5\\mathbf{j})\"></span></p>",
+      "<p><span data-math=\"=7\\mathbf{i}+24\\mathbf{j}\"></span></p>",
+      "<p>The velocity of the object is <span data-math=\"7\\mathbf{i}+24\\mathbf{j}\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p><span data-math=\"\\mathbf{u}=-\\mathbf{i}+4\\mathbf{j},\\quad \\mathbf{a}=2\\mathbf{i}+5\\mathbf{j},\\quad t=4,\\quad \\mathbf{s}=\\,?\"></span></p>",
+      "<p><span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span></p>",
+      "<p><span data-math=\"=(-\\mathbf{i}+4\\mathbf{j})\\times4+\\tfrac12(2\\mathbf{i}+5\\mathbf{j})\\times4^2\"></span></p>",
+      "<p><span data-math=\"=12\\mathbf{i}+56\\mathbf{j}\"></span></p>",
+      "<p>Displacement <span data-math=\"=12\\mathbf{i}+56\\mathbf{j}\"></span></p>",
+      "<p>Position <span data-math=\"=2\\mathbf{i}-\\mathbf{j}+12\\mathbf{i}+56\\mathbf{j}\"></span></p>",
+      "<p><span data-math=\"=14\\mathbf{i}+55\\mathbf{j}\"></span></p>",
+      "<p>The position of the object is <span data-math=\"14\\mathbf{i}+55\\mathbf{j}\"></span> m.</p>",
+      "<p>Check: <span data-math=\"\\mathbf{i}\"></span>: <span data-math=\"-4+16=12\"></span> and <span data-math=\"2+12=14\"></span>; <span data-math=\"\\mathbf{j}\"></span>: <span data-math=\"16+40=56\"></span> and <span data-math=\"-1+56=55\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\mathbf{u}=-\\mathbf{i}+4\\mathbf{j},\\quad \\mathbf{a}=2\\mathbf{i}+5\\mathbf{j},\\quad t=4,\\quad \\mathbf{v}=\\,?\"></span></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t\"></span></p>",
+      "<p><span data-math=\"=-\\mathbf{i}+4\\mathbf{j}+4(2\\mathbf{i}+5\\mathbf{j})\"></span></p>",
+      "<p><span data-math=\"=7\\mathbf{i}+24\\mathbf{j}\"></span></p>",
+      "<p>The velocity of the object is <span data-math=\"7\\mathbf{i}+24\\mathbf{j}\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p><span data-math=\"\\mathbf{u}=-\\mathbf{i}+4\\mathbf{j},\\quad \\mathbf{a}=2\\mathbf{i}+5\\mathbf{j},\\quad t=4,\\quad \\mathbf{s}=\\,?\"></span></p>",
+      "<p><span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span></p>",
+      "<p><span data-math=\"=(-\\mathbf{i}+4\\mathbf{j})\\times4+\\tfrac12(2\\mathbf{i}+5\\mathbf{j})\\times4^2\"></span></p>",
+      "<p><span data-math=\"=12\\mathbf{i}+56\\mathbf{j}\"></span></p>",
+      "<p>Displacement <span data-math=\"=12\\mathbf{i}+56\\mathbf{j}\"></span></p>",
+      "<p>Position <span data-math=\"=2\\mathbf{i}-\\mathbf{j}+12\\mathbf{i}+56\\mathbf{j}\"></span></p>",
+      "<p><span data-math=\"=14\\mathbf{i}+55\\mathbf{j}\"></span></p>",
+      "<p>The position of the object is <span data-math=\"14\\mathbf{i}+55\\mathbf{j}\"></span> m.</p>",
+      "<p>Check: <span data-math=\"\\mathbf{i}\"></span>: <span data-math=\"-4+16=12\"></span> and <span data-math=\"2+12=14\"></span>; <span data-math=\"\\mathbf{j}\"></span>: <span data-math=\"16+40=56\"></span> and <span data-math=\"-1+56=55\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Use of <span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t\"></span> with <span data-math=\"t=4\"></span> (or integration of <span data-math=\"\\mathbf{a}\"></span> with the initial velocity) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathbf{v}=7\\mathbf{i}+24\\mathbf{j}\"></span> <strong>[A1]</strong></p>",
+      "<p>Use of <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span> with <span data-math=\"t=4\"></span> (or integration of <span data-math=\"\\mathbf{v}\"></span>) <strong>[M1]</strong></p>",
+      "<p>Displacement <span data-math=\"12\\mathbf{i}+56\\mathbf{j}\"></span> <strong>[A1]</strong></p>",
+      "<p>Initial position added: position <span data-math=\"14\\mathbf{i}+55\\mathbf{j}\"></span> m (dependent on the second M1) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\mathbf{u}=-\\mathbf{i}+4\\mathbf{j},\\quad \\mathbf{a}=2\\mathbf{i}+5\\mathbf{j},\\quad t=4,\\quad \\mathbf{v}=\\,?\"></span></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t\"></span></p>",
+      "<p><span data-math=\"=-\\mathbf{i}+4\\mathbf{j}+4(2\\mathbf{i}+5\\mathbf{j})\"></span></p>",
+      "<p><span data-math=\"=7\\mathbf{i}+24\\mathbf{j}\"></span></p>",
+      "<p>The velocity of the object is <span data-math=\"7\\mathbf{i}+24\\mathbf{j}\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p><span data-math=\"\\mathbf{u}=-\\mathbf{i}+4\\mathbf{j},\\quad \\mathbf{a}=2\\mathbf{i}+5\\mathbf{j},\\quad t=4,\\quad \\mathbf{s}=\\,?\"></span></p>",
+      "<p><span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span></p>",
+      "<p><span data-math=\"=(-\\mathbf{i}+4\\mathbf{j})\\times4+\\tfrac12(2\\mathbf{i}+5\\mathbf{j})\\times4^2\"></span></p>",
+      "<p><span data-math=\"=12\\mathbf{i}+56\\mathbf{j}\"></span></p>",
+      "<p>Displacement <span data-math=\"=12\\mathbf{i}+56\\mathbf{j}\"></span></p>",
+      "<p>Position <span data-math=\"=2\\mathbf{i}-\\mathbf{j}+12\\mathbf{i}+56\\mathbf{j}\"></span></p>",
+      "<p><span data-math=\"=14\\mathbf{i}+55\\mathbf{j}\"></span></p>",
+      "<p>The position of the object is <span data-math=\"14\\mathbf{i}+55\\mathbf{j}\"></span> m.</p>",
+      "<p>Check: <span data-math=\"\\mathbf{i}\"></span>: <span data-math=\"-4+16=12\"></span> and <span data-math=\"2+12=14\"></span>; <span data-math=\"\\mathbf{j}\"></span>: <span data-math=\"16+40=56\"></span> and <span data-math=\"-1+56=55\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1] [A1]</summary><p>Use of <span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t\"></span> with <span data-math=\"t=4\"></span> (or integration of <span data-math=\"\\mathbf{a}\"></span> with the initial velocity) <strong>[M1]</strong></p><p><span data-math=\"\\mathbf{v}=7\\mathbf{i}+24\\mathbf{j}\"></span> <strong>[A1]</strong></p><p>Use of <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span> with <span data-math=\"t=4\"></span> (or integration of <span data-math=\"\\mathbf{v}\"></span>) <strong>[M1]</strong></p><p>Displacement <span data-math=\"12\\mathbf{i}+56\\mathbf{j}\"></span> <strong>[A1]</strong></p><p>Initial position added: position <span data-math=\"14\\mathbf{i}+55\\mathbf{j}\"></span> m (dependent on the second M1) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-kinematics/assessment/q2",
+    "question": "<p>The position vector, <span data-math=\"\\mathbf{r}\"></span>, of a particle at time <span data-math=\"t\"></span> is given by</p><p><span data-math=\"\\mathbf{r}=t^2\\mathbf{i}+(5t-2t^2)\\mathbf{j}\"></span></p><p>where <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span> are the standard unit vectors, lengths are in metres and time is in seconds.</p><p>(a) Find an expression for the acceleration of the particle. [4]</p><p>(b) Is the particle ever at rest? [2]</p><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\mathbf{r}=t^2\\mathbf{i}+(5t-2t^2)\\mathbf{j}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\dfrac{\\mathrm{d}\\mathbf{r}}{\\mathrm{d}t}=2t\\mathbf{i}+(5-4t)\\mathbf{j}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{a}=\\dfrac{\\mathrm{d}\\mathbf{v}}{\\mathrm{d}t}=2\\mathbf{i}-4\\mathbf{j}\"></span></p>",
+      "<p>The acceleration is <span data-math=\"2\\mathbf{i}-4\\mathbf{j}\\ \\mathrm{m\\,s^{-2}}\"></span> (constant).</p>",
+      "<p>(b) The velocity of the particle is <span data-math=\"2t\\mathbf{i}+(5-4t)\\mathbf{j}\"></span>. For the particle to be at rest, both components of the velocity must be zero.</p>",
+      "<p>The component of the velocity in the <span data-math=\"\\mathbf{i}\"></span> direction is zero only when <span data-math=\"2t=0\"></span>, that is <span data-math=\"t=0\"></span>.</p>",
+      "<p>The component of the velocity in the <span data-math=\"\\mathbf{j}\"></span> direction is zero only when <span data-math=\"5-4t=0\"></span>, that is <span data-math=\"t=1.25\"></span>.</p>",
+      "<p>These times are different, so the particle is never at rest.</p>",
+      "<p>Check: at <span data-math=\"t=0\"></span>, <span data-math=\"\\mathbf{v}=5\\mathbf{j}\\neq\\mathbf{0}\"></span>; at <span data-math=\"t=1.25\"></span>, <span data-math=\"\\mathbf{v}=2.5\\mathbf{i}\\neq\\mathbf{0}\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mathbf{r}=t^2\\mathbf{i}+(5t-2t^2)\\mathbf{j}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\dfrac{\\mathrm{d}\\mathbf{r}}{\\mathrm{d}t}=2t\\mathbf{i}+(5-4t)\\mathbf{j}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{a}=\\dfrac{\\mathrm{d}\\mathbf{v}}{\\mathrm{d}t}=2\\mathbf{i}-4\\mathbf{j}\"></span></p>",
+      "<p>The acceleration is <span data-math=\"2\\mathbf{i}-4\\mathbf{j}\\ \\mathrm{m\\,s^{-2}}\"></span> (constant).</p>",
+      "<p>(b) The velocity of the particle is <span data-math=\"2t\\mathbf{i}+(5-4t)\\mathbf{j}\"></span>. For the particle to be at rest, both components of the velocity must be zero.</p>",
+      "<p>The component of the velocity in the <span data-math=\"\\mathbf{i}\"></span> direction is zero only when <span data-math=\"2t=0\"></span>, that is <span data-math=\"t=0\"></span>.</p>",
+      "<p>The component of the velocity in the <span data-math=\"\\mathbf{j}\"></span> direction is zero only when <span data-math=\"5-4t=0\"></span>, that is <span data-math=\"t=1.25\"></span>.</p>",
+      "<p>These times are different, so the particle is never at rest.</p>",
+      "<p>Check: at <span data-math=\"t=0\"></span>, <span data-math=\"\\mathbf{v}=5\\mathbf{j}\\neq\\mathbf{0}\"></span>; at <span data-math=\"t=1.25\"></span>, <span data-math=\"\\mathbf{v}=2.5\\mathbf{i}\\neq\\mathbf{0}\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Differentiate <span data-math=\"\\mathbf{r}\"></span> with respect to <span data-math=\"t\"></span> (at least one component of <span data-math=\"\\mathbf{v}\"></span> correct) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathbf{v}=2t\\mathbf{i}+(5-4t)\\mathbf{j}\"></span> <strong>[A1]</strong></p>",
+      "<p>Differentiate <span data-math=\"\\mathbf{v}\"></span> with respect to <span data-math=\"t\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathbf{a}=2\\mathbf{i}-4\\mathbf{j}\"></span> <strong>[A1]</strong></p>",
+      "<p>Both components of <span data-math=\"\\mathbf{v}\"></span> set to zero (or each component considered separately) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"t=0\"></span> and <span data-math=\"t=1.25\"></span> found and the conclusion that the particle is never at rest <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mathbf{r}=t^2\\mathbf{i}+(5t-2t^2)\\mathbf{j}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\dfrac{\\mathrm{d}\\mathbf{r}}{\\mathrm{d}t}=2t\\mathbf{i}+(5-4t)\\mathbf{j}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{a}=\\dfrac{\\mathrm{d}\\mathbf{v}}{\\mathrm{d}t}=2\\mathbf{i}-4\\mathbf{j}\"></span></p>",
+      "<p>The acceleration is <span data-math=\"2\\mathbf{i}-4\\mathbf{j}\\ \\mathrm{m\\,s^{-2}}\"></span> (constant).</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Differentiate <span data-math=\"\\mathbf{r}\"></span> with respect to <span data-math=\"t\"></span> (at least one component of <span data-math=\"\\mathbf{v}\"></span> correct) <strong>[M1]</strong></p><p><span data-math=\"\\mathbf{v}=2t\\mathbf{i}+(5-4t)\\mathbf{j}\"></span> <strong>[A1]</strong></p><p>Differentiate <span data-math=\"\\mathbf{v}\"></span> with respect to <span data-math=\"t\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\mathbf{a}=2\\mathbf{i}-4\\mathbf{j}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(b) The velocity of the particle is <span data-math=\"2t\\mathbf{i}+(5-4t)\\mathbf{j}\"></span>. For the particle to be at rest, both components of the velocity must be zero.</p>",
+      "<p>The component of the velocity in the <span data-math=\"\\mathbf{i}\"></span> direction is zero only when <span data-math=\"2t=0\"></span>, that is <span data-math=\"t=0\"></span>.</p>",
+      "<p>The component of the velocity in the <span data-math=\"\\mathbf{j}\"></span> direction is zero only when <span data-math=\"5-4t=0\"></span>, that is <span data-math=\"t=1.25\"></span>.</p>",
+      "<p>These times are different, so the particle is never at rest.</p>",
+      "<p>Check: at <span data-math=\"t=0\"></span>, <span data-math=\"\\mathbf{v}=5\\mathbf{j}\\neq\\mathbf{0}\"></span>; at <span data-math=\"t=1.25\"></span>, <span data-math=\"\\mathbf{v}=2.5\\mathbf{i}\\neq\\mathbf{0}\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>Both components of <span data-math=\"\\mathbf{v}\"></span> set to zero (or each component considered separately) <strong>[M1]</strong></p><p><span data-math=\"t=0\"></span> and <span data-math=\"t=1.25\"></span> found and the conclusion that the particle is never at rest <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-kinematics/assessment/q3",
+    "question": "<p>A particle has acceleration <span data-math=\"\\mathbf{a}=\\begin{pmatrix}2t\\\\3\\end{pmatrix}\\ \\mathrm{m\\,s^{-2}}\"></span> at time <span data-math=\"t\"></span>. Initially the particle has velocity <span data-math=\"\\begin{pmatrix}1\\\\-2\\end{pmatrix}\\ \\mathrm{m\\,s^{-1}}\"></span> and is at the point <span data-math=\"(2,0)\"></span>. Find the position vector of the particle at time <span data-math=\"t\"></span>.</p><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\mathbf{a}=\\begin{pmatrix}2t\\\\3\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\int\\mathbf{a}\\,\\mathrm{d}t=\\begin{pmatrix}t^2\\\\3t\\end{pmatrix}+\\mathbf{c}\"></span></p>",
+      "<p>When <span data-math=\"t=0\"></span>, <span data-math=\"\\mathbf{v}=\\begin{pmatrix}1\\\\-2\\end{pmatrix}\"></span> so <span data-math=\"\\mathbf{c}=\\begin{pmatrix}1\\\\-2\\end{pmatrix}\"></span></p>",
+      "<p>so <span data-math=\"\\mathbf{v}=\\begin{pmatrix}t^2+1\\\\3t-2\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{r}=\\int\\mathbf{v}\\,\\mathrm{d}t=\\begin{pmatrix}\\tfrac13t^3+t\\\\\\tfrac32t^2-2t\\end{pmatrix}+\\mathbf{d}\"></span></p>",
+      "<p>When <span data-math=\"t=0\"></span>, <span data-math=\"\\mathbf{r}=\\begin{pmatrix}2\\\\0\\end{pmatrix}\"></span> so <span data-math=\"\\mathbf{d}=\\begin{pmatrix}2\\\\0\\end{pmatrix}\"></span></p>",
+      "<p>So <span data-math=\"\\mathbf{r}=\\begin{pmatrix}\\tfrac13t^3+t+2\\\\\\tfrac32t^2-2t\\end{pmatrix}\"></span></p>",
+      "<p>Check: differentiating <span data-math=\"\\mathbf{r}\"></span> gives <span data-math=\"\\mathbf{v}=\\begin{pmatrix}t^2+1\\\\3t-2\\end{pmatrix}\"></span>, and differentiating again gives <span data-math=\"\\mathbf{a}=\\begin{pmatrix}2t\\\\3\\end{pmatrix}\"></span>; at <span data-math=\"t=0\"></span>, <span data-math=\"\\mathbf{r}=\\begin{pmatrix}2\\\\0\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{v}=\\begin{pmatrix}1\\\\-2\\end{pmatrix}\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\mathbf{a}=\\begin{pmatrix}2t\\\\3\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\int\\mathbf{a}\\,\\mathrm{d}t=\\begin{pmatrix}t^2\\\\3t\\end{pmatrix}+\\mathbf{c}\"></span></p>",
+      "<p>When <span data-math=\"t=0\"></span>, <span data-math=\"\\mathbf{v}=\\begin{pmatrix}1\\\\-2\\end{pmatrix}\"></span> so <span data-math=\"\\mathbf{c}=\\begin{pmatrix}1\\\\-2\\end{pmatrix}\"></span></p>",
+      "<p>so <span data-math=\"\\mathbf{v}=\\begin{pmatrix}t^2+1\\\\3t-2\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{r}=\\int\\mathbf{v}\\,\\mathrm{d}t=\\begin{pmatrix}\\tfrac13t^3+t\\\\\\tfrac32t^2-2t\\end{pmatrix}+\\mathbf{d}\"></span></p>",
+      "<p>When <span data-math=\"t=0\"></span>, <span data-math=\"\\mathbf{r}=\\begin{pmatrix}2\\\\0\\end{pmatrix}\"></span> so <span data-math=\"\\mathbf{d}=\\begin{pmatrix}2\\\\0\\end{pmatrix}\"></span></p>",
+      "<p>So <span data-math=\"\\mathbf{r}=\\begin{pmatrix}\\tfrac13t^3+t+2\\\\\\tfrac32t^2-2t\\end{pmatrix}\"></span></p>",
+      "<p>Check: differentiating <span data-math=\"\\mathbf{r}\"></span> gives <span data-math=\"\\mathbf{v}=\\begin{pmatrix}t^2+1\\\\3t-2\\end{pmatrix}\"></span>, and differentiating again gives <span data-math=\"\\mathbf{a}=\\begin{pmatrix}2t\\\\3\\end{pmatrix}\"></span>; at <span data-math=\"t=0\"></span>, <span data-math=\"\\mathbf{r}=\\begin{pmatrix}2\\\\0\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{v}=\\begin{pmatrix}1\\\\-2\\end{pmatrix}\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Integrate <span data-math=\"\\mathbf{a}\"></span> with respect to <span data-math=\"t\"></span> (at least one component with a constant of integration) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\begin{pmatrix}t^2+1\\\\3t-2\\end{pmatrix}\"></span>, constants found from the initial velocity <strong>[A1]</strong></p>",
+      "<p>Integrate <span data-math=\"\\mathbf{v}\"></span> with respect to <span data-math=\"t\"></span> (at least one component with a constant) <strong>[M1]</strong></p>",
+      "<p>Both components of <span data-math=\"\\int\\mathbf{v}\\,\\mathrm{d}t\"></span> correct: <span data-math=\"\\tfrac13t^3+t\"></span> and <span data-math=\"\\tfrac32t^2-2t\"></span> <strong>[A1]</strong></p>",
+      "<p>Use of <span data-math=\"\\mathbf{r}=\\begin{pmatrix}2\\\\0\\end{pmatrix}\"></span> at <span data-math=\"t=0\"></span> to find the constants <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathbf{r}=\\begin{pmatrix}\\tfrac13t^3+t+2\\\\\\tfrac32t^2-2t\\end{pmatrix}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\mathbf{a}=\\begin{pmatrix}2t\\\\3\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\int\\mathbf{a}\\,\\mathrm{d}t=\\begin{pmatrix}t^2\\\\3t\\end{pmatrix}+\\mathbf{c}\"></span></p>",
+      "<p>When <span data-math=\"t=0\"></span>, <span data-math=\"\\mathbf{v}=\\begin{pmatrix}1\\\\-2\\end{pmatrix}\"></span> so <span data-math=\"\\mathbf{c}=\\begin{pmatrix}1\\\\-2\\end{pmatrix}\"></span></p>",
+      "<p>so <span data-math=\"\\mathbf{v}=\\begin{pmatrix}t^2+1\\\\3t-2\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{r}=\\int\\mathbf{v}\\,\\mathrm{d}t=\\begin{pmatrix}\\tfrac13t^3+t\\\\\\tfrac32t^2-2t\\end{pmatrix}+\\mathbf{d}\"></span></p>",
+      "<p>When <span data-math=\"t=0\"></span>, <span data-math=\"\\mathbf{r}=\\begin{pmatrix}2\\\\0\\end{pmatrix}\"></span> so <span data-math=\"\\mathbf{d}=\\begin{pmatrix}2\\\\0\\end{pmatrix}\"></span></p>",
+      "<p>So <span data-math=\"\\mathbf{r}=\\begin{pmatrix}\\tfrac13t^3+t+2\\\\\\tfrac32t^2-2t\\end{pmatrix}\"></span></p>",
+      "<p>Check: differentiating <span data-math=\"\\mathbf{r}\"></span> gives <span data-math=\"\\mathbf{v}=\\begin{pmatrix}t^2+1\\\\3t-2\\end{pmatrix}\"></span>, and differentiating again gives <span data-math=\"\\mathbf{a}=\\begin{pmatrix}2t\\\\3\\end{pmatrix}\"></span>; at <span data-math=\"t=0\"></span>, <span data-math=\"\\mathbf{r}=\\begin{pmatrix}2\\\\0\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{v}=\\begin{pmatrix}1\\\\-2\\end{pmatrix}\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1] [M1] [A1]</summary><p>Integrate <span data-math=\"\\mathbf{a}\"></span> with respect to <span data-math=\"t\"></span> (at least one component with a constant of integration) <strong>[M1]</strong></p><p><span data-math=\"\\mathbf{v}=\\begin{pmatrix}t^2+1\\\\3t-2\\end{pmatrix}\"></span>, constants found from the initial velocity <strong>[A1]</strong></p><p>Integrate <span data-math=\"\\mathbf{v}\"></span> with respect to <span data-math=\"t\"></span> (at least one component with a constant) <strong>[M1]</strong></p><p>Both components of <span data-math=\"\\int\\mathbf{v}\\,\\mathrm{d}t\"></span> correct: <span data-math=\"\\tfrac13t^3+t\"></span> and <span data-math=\"\\tfrac32t^2-2t\"></span> <strong>[A1]</strong></p><p>Use of <span data-math=\"\\mathbf{r}=\\begin{pmatrix}2\\\\0\\end{pmatrix}\"></span> at <span data-math=\"t=0\"></span> to find the constants <strong>[M1]</strong></p><p><span data-math=\"\\mathbf{r}=\\begin{pmatrix}\\tfrac13t^3+t+2\\\\\\tfrac32t^2-2t\\end{pmatrix}\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-kinematics/assessment/q4",
+    "question": "<p>A particle has velocity <span data-math=\"\\mathbf{v}=(2t+1)\\mathbf{i}-(3t^2-1)\\mathbf{j}\\ \\mathrm{m\\,s^{-1}}\"></span> and is initially at the origin. Find its distance from the origin after 3 seconds.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\mathbf{v}=(2t+1)\\mathbf{i}-(3t^2-1)\\mathbf{j}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{r}=(t^2+t)\\mathbf{i}-(t^3-t)\\mathbf{j}+\\mathbf{c}\"></span></p>",
+      "<p>Since the particle is initially at the origin, <span data-math=\"\\mathbf{c}=\\mathbf{0}\"></span></p>",
+      "<p>When <span data-math=\"t=3\"></span>, <span data-math=\"\\mathbf{r}=12\\mathbf{i}-24\\mathbf{j}\"></span></p>",
+      "<p>Distance from origin <span data-math=\"=\\sqrt{12^2+24^2}=26.8\"></span> m</p>",
+      "<p>Check: <span data-math=\"t^2+t=9+3=12\"></span> and <span data-math=\"t^3-t=27-3=24\"></span>; <span data-math=\"\\sqrt{720}=12\\sqrt5=26.83\\ldots\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\mathbf{v}=(2t+1)\\mathbf{i}-(3t^2-1)\\mathbf{j}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{r}=(t^2+t)\\mathbf{i}-(t^3-t)\\mathbf{j}+\\mathbf{c}\"></span></p>",
+      "<p>Since the particle is initially at the origin, <span data-math=\"\\mathbf{c}=\\mathbf{0}\"></span></p>",
+      "<p>When <span data-math=\"t=3\"></span>, <span data-math=\"\\mathbf{r}=12\\mathbf{i}-24\\mathbf{j}\"></span></p>",
+      "<p>Distance from origin <span data-math=\"=\\sqrt{12^2+24^2}=26.8\"></span> m</p>",
+      "<p>Check: <span data-math=\"t^2+t=9+3=12\"></span> and <span data-math=\"t^3-t=27-3=24\"></span>; <span data-math=\"\\sqrt{720}=12\\sqrt5=26.83\\ldots\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Integrate <span data-math=\"\\mathbf{v}\"></span> with respect to <span data-math=\"t\"></span> (at least one component with a constant) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathbf{r}=(t^2+t)\\mathbf{i}-(t^3-t)\\mathbf{j}\"></span> with <span data-math=\"\\mathbf{c}=\\mathbf{0}\"></span> (initially at the origin) <strong>[A1]</strong></p>",
+      "<p>Substitute <span data-math=\"t=3\"></span> and use Pythagoras' theorem (or the modulus) to find the distance <strong>[M1]</strong></p>",
+      "<p><span data-math=\"26.8\"></span> m (accept <span data-math=\"12\\sqrt5\"></span>) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\mathbf{v}=(2t+1)\\mathbf{i}-(3t^2-1)\\mathbf{j}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{r}=(t^2+t)\\mathbf{i}-(t^3-t)\\mathbf{j}+\\mathbf{c}\"></span></p>",
+      "<p>Since the particle is initially at the origin, <span data-math=\"\\mathbf{c}=\\mathbf{0}\"></span></p>",
+      "<p>When <span data-math=\"t=3\"></span>, <span data-math=\"\\mathbf{r}=12\\mathbf{i}-24\\mathbf{j}\"></span></p>",
+      "<p>Distance from origin <span data-math=\"=\\sqrt{12^2+24^2}=26.8\"></span> m</p>",
+      "<p>Check: <span data-math=\"t^2+t=9+3=12\"></span> and <span data-math=\"t^3-t=27-3=24\"></span>; <span data-math=\"\\sqrt{720}=12\\sqrt5=26.83\\ldots\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Integrate <span data-math=\"\\mathbf{v}\"></span> with respect to <span data-math=\"t\"></span> (at least one component with a constant) <strong>[M1]</strong></p><p><span data-math=\"\\mathbf{r}=(t^2+t)\\mathbf{i}-(t^3-t)\\mathbf{j}\"></span> with <span data-math=\"\\mathbf{c}=\\mathbf{0}\"></span> (initially at the origin) <strong>[A1]</strong></p><p>Substitute <span data-math=\"t=3\"></span> and use Pythagoras' theorem (or the modulus) to find the distance <strong>[M1]</strong></p><p><span data-math=\"26.8\"></span> m (accept <span data-math=\"12\\sqrt5\"></span>) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-kinematics/assessment/q5",
+    "question": "<p>In this question, <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span> are unit vectors east and north respectively.</p><p>(a) A particle moves in two dimensions with constant acceleration. Initially it has position vector <span data-math=\"3\\mathbf{i}+2\\mathbf{j}\"></span> m relative to a fixed origin and has initial velocity <span data-math=\"\\mathbf{i}+\\mathbf{j}\\ \\mathrm{m\\,s^{-1}}\"></span>. After 4 seconds it has position vector <span data-math=\"7\\mathbf{i}-4\\mathbf{j}\"></span> m. What is its velocity at that time? [4]</p><p>(b) The particle then continues at constant speed. Calculate how long the particle has been travelling at constant speed when it is southeast of the origin. [4]</p><p><span class=\"marks\">(8)</span></p>",
+    "steps": [
+      "<p>(a) Displacement <span data-math=\"=\\begin{pmatrix}7\\\\-4\\end{pmatrix}-\\begin{pmatrix}3\\\\2\\end{pmatrix}=\\begin{pmatrix}4\\\\-6\\end{pmatrix},\\quad \\mathbf{u}=\\begin{pmatrix}1\\\\1\\end{pmatrix},\\quad t=4\"></span></p>",
+      "<p><span data-math=\"\\mathbf{s}=\\tfrac12(\\mathbf{u}+\\mathbf{v})t\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}4\\\\-6\\end{pmatrix}=\\tfrac12\\left(\\begin{pmatrix}1\\\\1\\end{pmatrix}+\\mathbf{v}\\right)\\times4\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}2\\\\-3\\end{pmatrix}=\\begin{pmatrix}1\\\\1\\end{pmatrix}+\\mathbf{v}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\begin{pmatrix}1\\\\-4\\end{pmatrix}\"></span></p>",
+      "<p>Its velocity is <span data-math=\"\\mathbf{i}-4\\mathbf{j}\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p>Alternative method: <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span> gives <span data-math=\"\\begin{pmatrix}4\\\\-6\\end{pmatrix}=\\begin{pmatrix}4\\\\4\\end{pmatrix}+8\\mathbf{a}\"></span>, so <span data-math=\"\\mathbf{a}=\\begin{pmatrix}0\\\\-1.25\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t=\\begin{pmatrix}1\\\\1\\end{pmatrix}+4\\begin{pmatrix}0\\\\-1.25\\end{pmatrix}=\\begin{pmatrix}1\\\\-4\\end{pmatrix}\"></span>.</p>",
+      "<p>(b) Reset the time to zero for the second phase of motion. After <span data-math=\"t\"></span> s the particle is at position <span data-math=\"(7+t)\\mathbf{i}+(-4-4t)\\mathbf{j}\"></span></p>",
+      "<p>It is south east of the origin when the <span data-math=\"\\mathbf{i}\"></span> component is equal to the negative of the <span data-math=\"\\mathbf{j}\"></span> component</p>",
+      "<p><span data-math=\"7+t=-(-4-4t)\"></span></p>",
+      "<p>So <span data-math=\"3t=3\"></span> giving <span data-math=\"t=1\"></span></p>",
+      "<p>So the particle travels for 1 s at constant speed when it is SE of the origin.</p>",
+      "<p>Check: at <span data-math=\"t=1\"></span> the position is <span data-math=\"8\\mathbf{i}-8\\mathbf{j}\"></span>, which is south east of the origin.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Displacement <span data-math=\"=\\begin{pmatrix}7\\\\-4\\end{pmatrix}-\\begin{pmatrix}3\\\\2\\end{pmatrix}=\\begin{pmatrix}4\\\\-6\\end{pmatrix},\\quad \\mathbf{u}=\\begin{pmatrix}1\\\\1\\end{pmatrix},\\quad t=4\"></span></p>",
+      "<p><span data-math=\"\\mathbf{s}=\\tfrac12(\\mathbf{u}+\\mathbf{v})t\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}4\\\\-6\\end{pmatrix}=\\tfrac12\\left(\\begin{pmatrix}1\\\\1\\end{pmatrix}+\\mathbf{v}\\right)\\times4\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}2\\\\-3\\end{pmatrix}=\\begin{pmatrix}1\\\\1\\end{pmatrix}+\\mathbf{v}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\begin{pmatrix}1\\\\-4\\end{pmatrix}\"></span></p>",
+      "<p>Its velocity is <span data-math=\"\\mathbf{i}-4\\mathbf{j}\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p>Alternative method: <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span> gives <span data-math=\"\\begin{pmatrix}4\\\\-6\\end{pmatrix}=\\begin{pmatrix}4\\\\4\\end{pmatrix}+8\\mathbf{a}\"></span>, so <span data-math=\"\\mathbf{a}=\\begin{pmatrix}0\\\\-1.25\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t=\\begin{pmatrix}1\\\\1\\end{pmatrix}+4\\begin{pmatrix}0\\\\-1.25\\end{pmatrix}=\\begin{pmatrix}1\\\\-4\\end{pmatrix}\"></span>.</p>",
+      "<p>(b) Reset the time to zero for the second phase of motion. After <span data-math=\"t\"></span> s the particle is at position <span data-math=\"(7+t)\\mathbf{i}+(-4-4t)\\mathbf{j}\"></span></p>",
+      "<p>It is south east of the origin when the <span data-math=\"\\mathbf{i}\"></span> component is equal to the negative of the <span data-math=\"\\mathbf{j}\"></span> component</p>",
+      "<p><span data-math=\"7+t=-(-4-4t)\"></span></p>",
+      "<p>So <span data-math=\"3t=3\"></span> giving <span data-math=\"t=1\"></span></p>",
+      "<p>So the particle travels for 1 s at constant speed when it is SE of the origin.</p>",
+      "<p>Check: at <span data-math=\"t=1\"></span> the position is <span data-math=\"8\\mathbf{i}-8\\mathbf{j}\"></span>, which is south east of the origin.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Displacement <span data-math=\"4\\mathbf{i}-6\\mathbf{j}\"></span> found (final position minus initial position) <strong>[B1]</strong></p>",
+      "<p>Use of a constant acceleration equation, e.g. <span data-math=\"\\mathbf{s}=\\tfrac12(\\mathbf{u}+\\mathbf{v})t\"></span> or <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span>, with their displacement, <span data-math=\"\\mathbf{u}\"></span> and <span data-math=\"t=4\"></span> <strong>[M1]</strong></p>",
+      "<p>Correct equation for <span data-math=\"\\mathbf{v}\"></span> (or <span data-math=\"\\mathbf{a}\"></span>), e.g. <span data-math=\"\\begin{pmatrix}2\\\\-3\\end{pmatrix}=\\begin{pmatrix}1\\\\1\\end{pmatrix}+\\mathbf{v}\"></span> or <span data-math=\"\\mathbf{a}=-1.25\\mathbf{j}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\mathbf{i}-4\\mathbf{j}\"></span> <strong>[A1]</strong></p>",
+      "<p>Position after a further <span data-math=\"t\"></span> s from <span data-math=\"7\\mathbf{i}-4\\mathbf{j}\"></span> with velocity <span data-math=\"\\mathbf{i}-4\\mathbf{j}\"></span>: <span data-math=\"(7+t)\\mathbf{i}+(-4-4t)\\mathbf{j}\"></span> <strong>[M1]</strong></p>",
+      "<p>Correct position vector <strong>[A1]</strong></p>",
+      "<p>South east condition: <span data-math=\"i\"></span> component equal to minus the <span data-math=\"j\"></span> component, <span data-math=\"7+t=4+4t\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"t=1\"></span> s <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) Displacement <span data-math=\"=\\begin{pmatrix}7\\\\-4\\end{pmatrix}-\\begin{pmatrix}3\\\\2\\end{pmatrix}=\\begin{pmatrix}4\\\\-6\\end{pmatrix},\\quad \\mathbf{u}=\\begin{pmatrix}1\\\\1\\end{pmatrix},\\quad t=4\"></span></p>",
+      "<p><span data-math=\"\\mathbf{s}=\\tfrac12(\\mathbf{u}+\\mathbf{v})t\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}4\\\\-6\\end{pmatrix}=\\tfrac12\\left(\\begin{pmatrix}1\\\\1\\end{pmatrix}+\\mathbf{v}\\right)\\times4\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix}2\\\\-3\\end{pmatrix}=\\begin{pmatrix}1\\\\1\\end{pmatrix}+\\mathbf{v}\"></span></p>",
+      "<p><span data-math=\"\\mathbf{v}=\\begin{pmatrix}1\\\\-4\\end{pmatrix}\"></span></p>",
+      "<p>Its velocity is <span data-math=\"\\mathbf{i}-4\\mathbf{j}\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p>Alternative method: <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span> gives <span data-math=\"\\begin{pmatrix}4\\\\-6\\end{pmatrix}=\\begin{pmatrix}4\\\\4\\end{pmatrix}+8\\mathbf{a}\"></span>, so <span data-math=\"\\mathbf{a}=\\begin{pmatrix}0\\\\-1.25\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{v}=\\mathbf{u}+\\mathbf{a}t=\\begin{pmatrix}1\\\\1\\end{pmatrix}+4\\begin{pmatrix}0\\\\-1.25\\end{pmatrix}=\\begin{pmatrix}1\\\\-4\\end{pmatrix}\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1] [A1]</summary><p>Displacement <span data-math=\"4\\mathbf{i}-6\\mathbf{j}\"></span> found (final position minus initial position) <strong>[B1]</strong></p><p>Use of a constant acceleration equation, e.g. <span data-math=\"\\mathbf{s}=\\tfrac12(\\mathbf{u}+\\mathbf{v})t\"></span> or <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span>, with their displacement, <span data-math=\"\\mathbf{u}\"></span> and <span data-math=\"t=4\"></span> <strong>[M1]</strong></p><p>Correct equation for <span data-math=\"\\mathbf{v}\"></span> (or <span data-math=\"\\mathbf{a}\"></span>), e.g. <span data-math=\"\\begin{pmatrix}2\\\\-3\\end{pmatrix}=\\begin{pmatrix}1\\\\1\\end{pmatrix}+\\mathbf{v}\"></span> or <span data-math=\"\\mathbf{a}=-1.25\\mathbf{j}\"></span> <strong>[A1]</strong></p><p><span data-math=\"\\mathbf{v}=\\mathbf{i}-4\\mathbf{j}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(b) Reset the time to zero for the second phase of motion. After <span data-math=\"t\"></span> s the particle is at position <span data-math=\"(7+t)\\mathbf{i}+(-4-4t)\\mathbf{j}\"></span></p>",
+      "<p>It is south east of the origin when the <span data-math=\"\\mathbf{i}\"></span> component is equal to the negative of the <span data-math=\"\\mathbf{j}\"></span> component</p>",
+      "<p><span data-math=\"7+t=-(-4-4t)\"></span></p>",
+      "<p>So <span data-math=\"3t=3\"></span> giving <span data-math=\"t=1\"></span></p>",
+      "<p>So the particle travels for 1 s at constant speed when it is SE of the origin.</p>",
+      "<p>Check: at <span data-math=\"t=1\"></span> the position is <span data-math=\"8\\mathbf{i}-8\\mathbf{j}\"></span>, which is south east of the origin.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Position after a further <span data-math=\"t\"></span> s from <span data-math=\"7\\mathbf{i}-4\\mathbf{j}\"></span> with velocity <span data-math=\"\\mathbf{i}-4\\mathbf{j}\"></span>: <span data-math=\"(7+t)\\mathbf{i}+(-4-4t)\\mathbf{j}\"></span> <strong>[M1]</strong></p><p>Correct position vector <strong>[A1]</strong></p><p>South east condition: <span data-math=\"i\"></span> component equal to minus the <span data-math=\"j\"></span> component, <span data-math=\"7+t=4+4t\"></span> <strong>[M1]</strong></p><p><span data-math=\"t=1\"></span> s <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-kinematics/assessment/q6",
+    "question": "<p>In this question, <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span> are unit vectors which are horizontal and vertically upwards. The units for position are metres. Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p>A particle has mass 4 kg.</p><p>(a) Write down the weight of the particle in vector form. [1]</p><p>The particle is acted on by two forces <span data-math=\"(3\\mathbf{i}+2\\mathbf{j})\"></span> N and <span data-math=\"(-2\\mathbf{i}+8\\mathbf{j})\"></span> N.</p><p>(b) Find the acceleration of the particle. [3]</p><p>The particle is initially at rest at a point with position vector <span data-math=\"(4\\mathbf{i}+7\\mathbf{j})\"></span> m.</p><p>(c) Find the position of the particle after 3 s. [4]</p><p>(d) Find the time at which the particle is at the same height as the origin. [3]</p><p><span class=\"marks\">(11)</span></p>",
+    "steps": [
+      "<p>(a) Weight is <span data-math=\"-4g\\mathbf{j}=-39.2\\mathbf{j}\"></span> N</p>",
+      "<p>(b) Total force on the particle is <span data-math=\"-4g\\mathbf{j}+(3\\mathbf{i}+2\\mathbf{j})+(-2\\mathbf{i}+8\\mathbf{j})=\\mathbf{i}-29.2\\mathbf{j}\"></span></p>",
+      "<p>Newton's second law gives <span data-math=\"\\mathbf{i}-29.2\\mathbf{j}=m\\mathbf{a}=4\\mathbf{a}\"></span></p>",
+      "<p>Which gives <span data-math=\"\\mathbf{a}=0.25\\mathbf{i}-7.3\\mathbf{j}\"></span></p>",
+      "<p>The acceleration is <span data-math=\"0.25\\mathbf{i}-7.3\\mathbf{j}\\ \\mathrm{m\\,s^{-2}}\"></span>.</p>",
+      "<p>(c) Using <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span> with <span data-math=\"\\mathbf{u}=\\mathbf{0}\"></span>, <span data-math=\"t=3\"></span> and <span data-math=\"\\mathbf{a}=0.25\\mathbf{i}-7.3\\mathbf{j}\"></span> gives</p>",
+      "<p>Displacement <span data-math=\"\\mathbf{s}=0.5(0.25\\mathbf{i}-7.3\\mathbf{j})\\times3^2=1.125\\mathbf{i}-32.85\\mathbf{j}\"></span></p>",
+      "<p>Initial position is <span data-math=\"4\\mathbf{i}+7\\mathbf{j}\"></span></p>",
+      "<p>so the position vector after 3 s is <span data-math=\"(1.125\\mathbf{i}-32.85\\mathbf{j})+(4\\mathbf{i}+7\\mathbf{j})\"></span> m</p>",
+      "<p><span data-math=\"=5.125\\mathbf{i}-25.85\\mathbf{j}\"></span> m</p>",
+      "<p>(d) Position at time <span data-math=\"t\"></span> s is <span data-math=\"\\mathbf{r}=(4\\mathbf{i}+7\\mathbf{j})+0.5(0.25\\mathbf{i}-7.3\\mathbf{j})t^2\"></span></p>",
+      "<p>The particle is at the same height as the origin when the <span data-math=\"\\mathbf{j}\"></span> component of position is zero.</p>",
+      "<p>So <span data-math=\"7-0.5\\times7.3t^2=0\"></span> giving <span data-math=\"t=\\sqrt{\\dfrac{7}{3.65}}=1.38\"></span> s</p>",
+      "<p>Check: <span data-math=\"7/3.65=1.9178\\ldots\"></span> and <span data-math=\"\\sqrt{1.9178}=1.3848\\ldots\"></span>; the negative root is rejected because <span data-math=\"t&gt;0\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Weight is <span data-math=\"-4g\\mathbf{j}=-39.2\\mathbf{j}\"></span> N</p>",
+      "<p>(b) Total force on the particle is <span data-math=\"-4g\\mathbf{j}+(3\\mathbf{i}+2\\mathbf{j})+(-2\\mathbf{i}+8\\mathbf{j})=\\mathbf{i}-29.2\\mathbf{j}\"></span></p>",
+      "<p>Newton's second law gives <span data-math=\"\\mathbf{i}-29.2\\mathbf{j}=m\\mathbf{a}=4\\mathbf{a}\"></span></p>",
+      "<p>Which gives <span data-math=\"\\mathbf{a}=0.25\\mathbf{i}-7.3\\mathbf{j}\"></span></p>",
+      "<p>The acceleration is <span data-math=\"0.25\\mathbf{i}-7.3\\mathbf{j}\\ \\mathrm{m\\,s^{-2}}\"></span>.</p>",
+      "<p>(c) Using <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span> with <span data-math=\"\\mathbf{u}=\\mathbf{0}\"></span>, <span data-math=\"t=3\"></span> and <span data-math=\"\\mathbf{a}=0.25\\mathbf{i}-7.3\\mathbf{j}\"></span> gives</p>",
+      "<p>Displacement <span data-math=\"\\mathbf{s}=0.5(0.25\\mathbf{i}-7.3\\mathbf{j})\\times3^2=1.125\\mathbf{i}-32.85\\mathbf{j}\"></span></p>",
+      "<p>Initial position is <span data-math=\"4\\mathbf{i}+7\\mathbf{j}\"></span></p>",
+      "<p>so the position vector after 3 s is <span data-math=\"(1.125\\mathbf{i}-32.85\\mathbf{j})+(4\\mathbf{i}+7\\mathbf{j})\"></span> m</p>",
+      "<p><span data-math=\"=5.125\\mathbf{i}-25.85\\mathbf{j}\"></span> m</p>",
+      "<p>(d) Position at time <span data-math=\"t\"></span> s is <span data-math=\"\\mathbf{r}=(4\\mathbf{i}+7\\mathbf{j})+0.5(0.25\\mathbf{i}-7.3\\mathbf{j})t^2\"></span></p>",
+      "<p>The particle is at the same height as the origin when the <span data-math=\"\\mathbf{j}\"></span> component of position is zero.</p>",
+      "<p>So <span data-math=\"7-0.5\\times7.3t^2=0\"></span> giving <span data-math=\"t=\\sqrt{\\dfrac{7}{3.65}}=1.38\"></span> s</p>",
+      "<p>Check: <span data-math=\"7/3.65=1.9178\\ldots\"></span> and <span data-math=\"\\sqrt{1.9178}=1.3848\\ldots\"></span>; the negative root is rejected because <span data-math=\"t&gt;0\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"-39.2\\mathbf{j}\"></span> N (accept <span data-math=\"-4g\\mathbf{j}\"></span> with <span data-math=\"g=9.8\"></span>) <strong>[B1]</strong></p>",
+      "<p>Resultant of the three forces, including the weight, found (at least one component correct) <strong>[M1]</strong></p>",
+      "<p>Use of <span data-math=\"\\mathbf{F}=m\\mathbf{a}\"></span> with <span data-math=\"m=4\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathbf{a}=0.25\\mathbf{i}-7.3\\mathbf{j}\"></span> <strong>[A1]</strong></p>",
+      "<p>Use of <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span> with <span data-math=\"\\mathbf{u}=\\mathbf{0}\"></span>, <span data-math=\"t=3\"></span> and their <span data-math=\"\\mathbf{a}\"></span> <strong>[M1]</strong></p>",
+      "<p>Displacement <span data-math=\"1.125\\mathbf{i}-32.85\\mathbf{j}\"></span> <strong>[A1]</strong></p>",
+      "<p>Initial position <span data-math=\"4\\mathbf{i}+7\\mathbf{j}\"></span> added <strong>[M1]</strong></p>",
+      "<p><span data-math=\"5.125\\mathbf{i}-25.85\\mathbf{j}\"></span> m <strong>[A1]</strong></p>",
+      "<p><span data-math=\"j\"></span> component of the position set equal to zero, using their <span data-math=\"a_j\"></span> <strong>[M1]</strong></p>",
+      "<p>Correct equation <span data-math=\"7-3.65t^2=0\"></span> (or equivalent) <strong>[A1]</strong></p>",
+      "<p><span data-math=\"t=1.38\"></span> s (positive root only) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) Weight is <span data-math=\"-4g\\mathbf{j}=-39.2\\mathbf{j}\"></span> N</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1]</summary><p><span data-math=\"-39.2\\mathbf{j}\"></span> N (accept <span data-math=\"-4g\\mathbf{j}\"></span> with <span data-math=\"g=9.8\"></span>) <strong>[B1]</strong></p></details>",
+      "<p>(b) Total force on the particle is <span data-math=\"-4g\\mathbf{j}+(3\\mathbf{i}+2\\mathbf{j})+(-2\\mathbf{i}+8\\mathbf{j})=\\mathbf{i}-29.2\\mathbf{j}\"></span></p>",
+      "<p>Newton's second law gives <span data-math=\"\\mathbf{i}-29.2\\mathbf{j}=m\\mathbf{a}=4\\mathbf{a}\"></span></p>",
+      "<p>Which gives <span data-math=\"\\mathbf{a}=0.25\\mathbf{i}-7.3\\mathbf{j}\"></span></p>",
+      "<p>The acceleration is <span data-math=\"0.25\\mathbf{i}-7.3\\mathbf{j}\\ \\mathrm{m\\,s^{-2}}\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1]</summary><p>Resultant of the three forces, including the weight, found (at least one component correct) <strong>[M1]</strong></p><p>Use of <span data-math=\"\\mathbf{F}=m\\mathbf{a}\"></span> with <span data-math=\"m=4\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\mathbf{a}=0.25\\mathbf{i}-7.3\\mathbf{j}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(c) Using <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span> with <span data-math=\"\\mathbf{u}=\\mathbf{0}\"></span>, <span data-math=\"t=3\"></span> and <span data-math=\"\\mathbf{a}=0.25\\mathbf{i}-7.3\\mathbf{j}\"></span> gives</p>",
+      "<p>Displacement <span data-math=\"\\mathbf{s}=0.5(0.25\\mathbf{i}-7.3\\mathbf{j})\\times3^2=1.125\\mathbf{i}-32.85\\mathbf{j}\"></span></p>",
+      "<p>Initial position is <span data-math=\"4\\mathbf{i}+7\\mathbf{j}\"></span></p>",
+      "<p>so the position vector after 3 s is <span data-math=\"(1.125\\mathbf{i}-32.85\\mathbf{j})+(4\\mathbf{i}+7\\mathbf{j})\"></span> m</p>",
+      "<p><span data-math=\"=5.125\\mathbf{i}-25.85\\mathbf{j}\"></span> m</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Use of <span data-math=\"\\mathbf{s}=\\mathbf{u}t+\\tfrac12\\mathbf{a}t^2\"></span> with <span data-math=\"\\mathbf{u}=\\mathbf{0}\"></span>, <span data-math=\"t=3\"></span> and their <span data-math=\"\\mathbf{a}\"></span> <strong>[M1]</strong></p><p>Displacement <span data-math=\"1.125\\mathbf{i}-32.85\\mathbf{j}\"></span> <strong>[A1]</strong></p><p>Initial position <span data-math=\"4\\mathbf{i}+7\\mathbf{j}\"></span> added <strong>[M1]</strong></p><p><span data-math=\"5.125\\mathbf{i}-25.85\\mathbf{j}\"></span> m <strong>[A1]</strong></p></details>",
+      "<p>(d) Position at time <span data-math=\"t\"></span> s is <span data-math=\"\\mathbf{r}=(4\\mathbf{i}+7\\mathbf{j})+0.5(0.25\\mathbf{i}-7.3\\mathbf{j})t^2\"></span></p>",
+      "<p>The particle is at the same height as the origin when the <span data-math=\"\\mathbf{j}\"></span> component of position is zero.</p>",
+      "<p>So <span data-math=\"7-0.5\\times7.3t^2=0\"></span> giving <span data-math=\"t=\\sqrt{\\dfrac{7}{3.65}}=1.38\"></span> s</p>",
+      "<p>Check: <span data-math=\"7/3.65=1.9178\\ldots\"></span> and <span data-math=\"\\sqrt{1.9178}=1.3848\\ldots\"></span>; the negative root is rejected because <span data-math=\"t&gt;0\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p><span data-math=\"j\"></span> component of the position set equal to zero, using their <span data-math=\"a_j\"></span> <strong>[M1]</strong></p><p>Correct equation <span data-math=\"7-3.65t^2=0\"></span> (or equivalent) <strong>[A1]</strong></p><p><span data-math=\"t=1.38\"></span> s (positive root only) <strong>[A1]</strong></p></details>"
+    ]
+  }
+]

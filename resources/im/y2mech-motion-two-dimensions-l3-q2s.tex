@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+
+\draw[thick] (0,0)--(4,0);
+\draw[thick] (0,0)--(4,4);
+\draw[thick,-{Stealth[length=3mm,width=2.4mm]}] (1.9,1.9)--(2.1,2.1);
+\draw[thick,dashed] (4,0)--(4,4);
+\draw (1,0) arc[start angle=0,end angle=45,radius=1];
+\node[right,inner sep=1pt] at (1.0,0.3){$45^\circ$};
+\node[below,inner sep=3pt] at (2,0){$5$};
+\node[right,inner sep=3pt] at (4,4){$(5\cos t,\,5\sin t,\,4t)$};
+\node[right,inner sep=3pt] at (4,0){$(5\cos t,\,5\sin t,\,0)$};
+
+\end{tikzpicture}
+\end{document}
