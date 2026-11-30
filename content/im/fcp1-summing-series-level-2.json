@@ -1,0 +1,44 @@
+[
+  {
+    "id": "im/fcp1-summing-series/level-2/q1",
+    "question": "<p>Find</p><ol type=\"i\"><li><span data-math=\"\\displaystyle\\sum_{r=30}^{50}\\left(r^3-2\\right)\"></span></li><li><span data-math=\"\\displaystyle\\sum_{r=10}^{20}r(r-2)\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\sum_{r=30}^{50}\\left(r^3-2\\right)&amp;=\\sum_{r=1}^{50}\\left(r^3-2\\right)-\\sum_{r=1}^{29}\\left(r^3-2\\right)\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\sum_{r=1}^{50}\\left(r^3-2\\right)&amp;=\\sum_{r=1}^{50}r^3-\\sum_{r=1}^{50}2\\\\&amp;=\\left(\\tfrac14\\times50^2\\times51^2\\right)-(50\\times2)\\\\&amp;=1625625-100\\\\&amp;=1625525\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\sum_{r=1}^{29}\\left(r^3-2\\right)&amp;=\\sum_{r=1}^{29}r^3-\\sum_{r=1}^{29}2\\\\&amp;=\\left(\\tfrac14\\times29^2\\times30^2\\right)-(29\\times2)\\\\&amp;=189225-58\\\\&amp;=189167\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\sum_{r=30}^{50}\\left(r^3-2\\right)&amp;=1625525-189167=1436358\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\sum_{r=10}^{20}r(r-2)&amp;=\\sum_{r=1}^{20}r(r-2)-\\sum_{r=1}^{9}r(r-2)\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\sum_{r=1}^{20}\\left(r^2-2r\\right)&amp;=\\sum_{r=1}^{20}r^2-2\\sum_{r=1}^{20}r\\\\&amp;=\\left(\\tfrac16\\times20\\times21\\times41\\right)-2\\left(\\tfrac12\\times20\\times21\\right)\\\\&amp;=2870-420\\\\&amp;=2450\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\sum_{r=1}^{9}\\left(r^2-2r\\right)&amp;=\\sum_{r=1}^{9}r^2-2\\sum_{r=1}^{9}r\\\\&amp;=\\left(\\tfrac16\\times9\\times10\\times19\\right)-2\\left(\\tfrac12\\times9\\times10\\right)\\\\&amp;=285-90\\\\&amp;=195\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\sum_{r=10}^{20}r(r-2)&amp;=2450-195=2255\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-summing-series/level-2/q2",
+    "question": "<p>Using the standard results, find an expression for <span data-math=\"\\displaystyle\\sum_{r=1}^{n}(r+1)(2r+1)\"></span> and hence evaluate</p><p><span data-math=\"2\\times3+3\\times5+4\\times7+\\cdots+21\\times41\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\sum_{r=1}^{n}(r+1)(2r+1)&amp;=\\sum_{r=1}^{n}\\left(2r^2+3r+1\\right)\\\\&amp;=2\\sum_{r=1}^{n}r^2+3\\sum_{r=1}^{n}r+\\sum_{r=1}^{n}1\\\\&amp;=2\\times\\tfrac16n(n+1)(2n+1)+3\\times\\tfrac12n(n+1)+n\\\\&amp;=\\tfrac16n\\left(4n^2+6n+2+9n+9+6\\right)\\\\&amp;=\\tfrac16n\\left(4n^2+15n+17\\right)\\end{aligned}\"></span></p><p>Putting <span data-math=\"n=20\"></span>:<br><span data-math=\"2\\times3+3\\times5+4\\times7+\\cdots+21\\times41\"></span><br><span data-math=\"\\begin{aligned}&amp;=\\tfrac16\\times20\\left(4\\times20^2+15\\times20+17\\right)\\\\&amp;=6390\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-summing-series/level-2/q3",
+    "question": "<p>Using the standard results, find the sum of the first <span data-math=\"n\"></span> terms of <span data-math=\"(r+4)^3\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\sum_{r=1}^{n}(r+4)^3&amp;=\\sum_{r=1}^{n+4}r^3-\\sum_{r=1}^{4}r^3\\\\&amp;=\\tfrac14(n+4)^2(n+5)^2-\\tfrac14\\times4^2\\times5^2\\\\&amp;=\\tfrac14\\left((n^2+9n+20)^2-400\\right)\\\\&amp;=\\tfrac14\\left(n^4+18n^3+121n^2+360n+400-400\\right)\\\\&amp;=\\tfrac14n\\left(n^3+18n^2+121n+360\\right)\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-summing-series/level-2/q4",
+    "question": "<p>Write down an expression for the <span data-math=\"r\"></span>th term of the series</p><p><span data-math=\"1\\times2+3\\times4+5\\times6+\\cdots\"></span></p><p>and hence find the sum of the first <span data-math=\"n\"></span> terms.</p>",
+    "steps": [
+      "<p>The <span data-math=\"r\"></span>th term is <span data-math=\"2r(2r-1)\"></span>.</p><p><span data-math=\"\\begin{aligned}\\sum_{r=1}^{n}2r(2r-1)&amp;=4\\sum_{r=1}^{n}r^2-2\\sum_{r=1}^{n}r\\\\&amp;=4\\times\\tfrac16n(n+1)(2n+1)-2\\times\\tfrac12n(n+1)\\\\&amp;=\\tfrac13n(n+1)(4n+2-3)\\\\&amp;=\\tfrac13n(n+1)(4n-1)\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-summing-series/level-2/q5",
+    "question": "<p>Using the standard result for <span data-math=\"\\displaystyle\\sum_{1}^{n}r^3\"></span>, show that <span data-math=\"\\displaystyle\\sum_{r=n+1}^{2n}r^3=\\dfrac{n^2(3n+1)(5n+3)}{4}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\displaystyle\\sum_{1}^{n}r^3=\\tfrac14n^2(n+1)^2\"></span></p><p><span data-math=\"\\begin{aligned}\\sum_{r=n+1}^{2n}r^3&amp;=\\sum_{r=1}^{2n}r^3-\\sum_{r=1}^{n}r^3\\\\&amp;=\\tfrac14(2n)^2(2n+1)^2-\\tfrac14n^2(n+1)^2\\\\&amp;=\\tfrac14n^2\\left(4(2n+1)^2-(n+1)^2\\right)\\\\&amp;=\\tfrac14n^2\\left(16n^2+16n+4-n^2-2n-1\\right)\\\\&amp;=\\tfrac14n^2\\left(15n^2+14n+3\\right)\\\\&amp;=\\tfrac14n^2(3n+1)(5n+3)\\end{aligned}\"></span></p>"
+    ]
+  }
+]

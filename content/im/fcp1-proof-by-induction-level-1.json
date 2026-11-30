@@ -1,0 +1,44 @@
+[
+  {
+    "id": "im/fcp1-proof-by-induction/level-1/q1",
+    "question": "<p>In this question you will prove that for the sequence <span data-math=\"u_1=2\"></span>, <span data-math=\"u_{n+1}=2u_n-3\"></span>, the <span data-math=\"n\"></span>th term of the sequence is given by <span data-math=\"u_n=3-2^{n-1}\"></span>.</p><ol type=\"i\"><li>Show that the result is true for <span data-math=\"n=1\"></span>.</li><li>Assume that <span data-math=\"u_k=3-2^{k-1}\"></span>. Use this and the recurrence relation <span data-math=\"u_{k+1}=2u_k-3\"></span> to write down an expression for <span data-math=\"u_{k+1}\"></span>.</li><li>Show that your answer to (ii) can be written in the form <span data-math=\"u_{k+1}=3-2^k\"></span>.</li><li>Write the conclusion to your proof.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"u_1=3-2^{1-1}=3-1=2\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad u_{k+1}&amp;=2u_k-3\\\\&amp;=2\\left(3-2^{k-1}\\right)-3\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iii)}\\quad u_{k+1}&amp;=2\\times3-2\\times2^{k-1}-3\\\\&amp;=6-2^k-3\\\\&amp;=3-2^k\\end{aligned}\"></span></p>",
+      "<p>(iv) So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-1/q2",
+    "question": "<p>In this question you will prove that for the matrix <span data-math=\"\\mathbf{A}=\\begin{pmatrix}2&amp;0\\\\2&amp;1\\end{pmatrix}\"></span>, <span data-math=\"\\mathbf{A}^n=\\begin{pmatrix}2^n&amp;0\\\\2^{n+1}-2&amp;1\\end{pmatrix}\"></span> for all <span data-math=\"n\\ge1\"></span>.</p><ol type=\"i\"><li>Show that the result is true for <span data-math=\"n=1\"></span>.</li><li>Assume that <span data-math=\"\\mathbf{A}^k=\\begin{pmatrix}2^k&amp;0\\\\2^{k+1}-2&amp;1\\end{pmatrix}\"></span>. Multiply this by <span data-math=\"\\mathbf{A}\"></span> to find the matrix <span data-math=\"\\mathbf{A}^{k+1}\"></span>.</li><li>Show that your answer to (ii) can be written in the form<br><span data-math=\"\\mathbf{A}^{k+1}=\\begin{pmatrix}2^{k+1}&amp;0\\\\2^{k+2}-2&amp;1\\end{pmatrix}\"></span>.</li><li>Write the conclusion to your proof.</li></ol>",
+    "steps": [
+      "<p>(i) When <span data-math=\"n=1\"></span>, <span data-math=\"\\mathbf{A}^1=\\begin{pmatrix}2^1&amp;0\\\\2^2-2&amp;1\\end{pmatrix}=\\begin{pmatrix}2&amp;0\\\\4-2&amp;1\\end{pmatrix}=\\begin{pmatrix}2&amp;0\\\\2&amp;1\\end{pmatrix}\"></span>.<br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>(ii) Assume that <span data-math=\"\\mathbf{A}^k=\\begin{pmatrix}2^k&amp;0\\\\2^{k+1}-2&amp;1\\end{pmatrix}\"></span><br><span data-math=\"\\mathbf{A}^k\\mathbf{A}=\\begin{pmatrix}2^k&amp;0\\\\2^{k+1}-2&amp;1\\end{pmatrix}\\begin{pmatrix}2&amp;0\\\\2&amp;1\\end{pmatrix}=\\begin{pmatrix}2\\times2^k&amp;0\\\\2\\times2^{k+1}-2\\times2+2&amp;1\\end{pmatrix}\"></span></p>",
+      "<p>(iii) <span data-math=\"\\mathbf{A}^{k+1}=\\begin{pmatrix}2\\times2^k&amp;0\\\\2\\times2^{k+1}-2\\times2+2&amp;1\\end{pmatrix}\"></span><br><span data-math=\"=\\begin{pmatrix}2^{k+1}&amp;0\\\\2^{k+2}-4+2&amp;1\\end{pmatrix}=\\begin{pmatrix}2^{k+1}&amp;0\\\\2^{k+2}-2&amp;1\\end{pmatrix}\"></span></p>",
+      "<p>(iv) So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-1/q3",
+    "question": "<p>In this question you will prove that the sum of the series <span data-math=\"1+4+7+\\cdots+(3n-2)\"></span> is <span data-math=\"\\tfrac12n(3n-1)\"></span>.</p><ol type=\"i\"><li>Show that the result is true for <span data-math=\"n=1\"></span>.</li><li>Write down the <span data-math=\"(k+1)\"></span>th term of the series.</li><li>Assume that the sum of the first <span data-math=\"k\"></span> terms is <span data-math=\"\\tfrac12k(3k-1)\"></span><br>So the sum of the first <span data-math=\"(k+1)\"></span> terms is <span data-math=\"\\tfrac12k(3k-1)+{}\"></span>the <span data-math=\"(k+1)\"></span>th term.<br>Use this, and your answer to (ii), to write down an expression for the sum of the first <span data-math=\"(k+1)\"></span> terms.</li><li>Show that your answer to (iii) can be written in the form<br><span data-math=\"\\tfrac12(k+1)(3(k+1)-1)\"></span>.</li><li>Write the conclusion for your proof.</li></ol>",
+    "steps": [
+      "<p>(i) When <span data-math=\"n=1\"></span>, L.H.S. <span data-math=\"=1\"></span><br>R.H.S. <span data-math=\"=\\tfrac12\\times1(3-1)=\\tfrac12\\times1\\times2=1\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>(ii) The <span data-math=\"(k+1)\"></span>th term <span data-math=\"=3(k+1)-2\"></span></p>",
+      "<p>(iii) Assume sum of <span data-math=\"k\"></span> terms <span data-math=\"=\\tfrac12k(3k-1)\"></span><br>Sum of <span data-math=\"(k+1)\"></span> terms <span data-math=\"=\\tfrac12k(3k-1)+3(k+1)-2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iv)}\\quad \\tfrac12k(3k-1)+3(k+1)-2&amp;=\\tfrac32k^2-\\tfrac12k+3k+3-2\\\\&amp;=\\tfrac32k^2+\\tfrac52k+1\\\\&amp;=\\tfrac12\\left(3k^2+5k+2\\right)\\\\&amp;=\\tfrac12(k+1)(3k+2)\\\\&amp;=\\tfrac12(k+1)(3(k+1)-1)\\end{aligned}\"></span></p>",
+      "<p>(v) So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-1/q4",
+    "question": "<p>Follow the same method as for question 3 to prove that <span data-math=\"\\displaystyle\\sum_{r=1}^{n}(2r-3)=n(n-2)\"></span>.</p>",
+    "steps": [
+      "<p>(i) When <span data-math=\"n=1\"></span>, L.H.S. <span data-math=\"=2-3=-1\"></span><br>R.H.S. <span data-math=\"=1(1-2)=1\\times-1=-1\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>(ii) <span data-math=\"(k+1)\"></span>th term <span data-math=\"=2(k+1)-3\"></span></p>",
+      "<p>(iii) Assume <span data-math=\"\\displaystyle\\sum_{r=1}^{k}(2r-3)=k(k-2)\"></span><br><span data-math=\"\\begin{aligned}\\sum_{r=1}^{k+1}(2r-3)&amp;=k(k-2)+2(k+1)-3\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iv)}\\quad k(k-2)+2(k+1)-3&amp;=k^2-2k+2k+2-3\\\\&amp;=k^2-1\\\\&amp;=(k+1)(k-1)=(k+1)((k+1)-2)\\end{aligned}\"></span></p>",
+      "<p>(v) So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  }
+]
