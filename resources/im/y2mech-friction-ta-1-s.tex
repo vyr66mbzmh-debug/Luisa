@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick] (0.000,0.000)--(2.600,0.000);
+\draw[thick,fill=white] (0,0) rectangle (1.2,1.0);
+\draw[thick] (0.600,0.620)--(0.600,1.000);
+\draw[thick] (0.600,0.000)--(0.600,0.380);
+\draw[F] (0.600,1.000)--(0.600,1.750) node[anchor=south,inner sep=4pt]{$N$};
+\draw[F] (0.600,0.000)--(0.600,-0.750) node[anchor=west,inner sep=4pt]{$W$};
+\draw[F] (-1.3,0.55)--(0,0.55);
+\node[anchor=south west,inner sep=4pt] at (-1.300,0.550){400 N};
+\draw[F] (0.000,0.000)--(-1.200,0.000) node[anchor=east,inner sep=4pt]{$F$};
+\end{tikzpicture}
+\end{document}

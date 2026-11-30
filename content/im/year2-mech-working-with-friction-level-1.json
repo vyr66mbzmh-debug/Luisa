@@ -1,0 +1,25 @@
+[
+  {
+    "id": "im/year2-mech-working-with-friction/level-1/q1",
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span> unless stated otherwise.</p><p>Each diagram below shows a block of mass 10 kg resting on a rough horizontal surface. The block is being pulled by an inextensible rope with tension <span data-math=\"T\"></span>. Given that the block is on the point of sliding in each case, find</p><ol type=\"i\"><li>The normal reaction of the surface on the block</li><li>The coefficient of friction.</li></ol><p>(a)</p><img src=\"resources/im/y2mech-working-with-friction-l1-q1a.svg\" alt=\"(a) A block on rough horizontal ground with the normal reaction R upwards, the weight 10g downwards, friction F to the left and a horizontal tension T = 14 N to the right.\"><p>(b)</p><img src=\"resources/im/y2mech-working-with-friction-l1-q1b.svg\" alt=\"(b) A block on rough horizontal ground with R upwards, 10g downwards, friction F to the left and a tension T = 21 N at 30 degrees above the horizontal (dashed).\"><p>(c)</p><img src=\"resources/im/y2mech-working-with-friction-l1-q1c.svg\" alt=\"(c) A block on rough horizontal ground with R upwards, 10g downwards, friction F to the left and a tension T = 10 N acting from the top corner at 20 degrees below the horizontal (dashed).\"><p>(d)</p><img src=\"resources/im/y2mech-working-with-friction-l1-q1d.svg\" alt=\"(d) A block on rough horizontal ground with R upwards, 10g downwards, friction F to the left and a tension T = 15 N at 60 degrees above the horizontal (dashed).\">",
+    "steps": [
+      "<p>(a) (i) Resolving vertically: <span data-math=\"R-10g=0\"></span><br><span data-math=\"R=10\\times9.8=98\"></span> N</p>",
+      "<p>(ii) Resolving horizontally: <span data-math=\"14-F=0\"></span><br><span data-math=\"F=14\"></span><br><span data-math=\"F=\\mu R\"></span><br><span data-math=\"14=98\\mu\"></span><br><span data-math=\"\\mu=\\frac{1}{7}\"></span></p>",
+      "<p>(b) (i) Resolving vertically: <span data-math=\"R+21\\sin30^\\circ-10g=0\"></span><br><span data-math=\"R=10\\times9.8-21\\times\\frac{1}{2}=87.5\"></span> N</p>",
+      "<p>(ii) Resolving horizontally: <span data-math=\"21\\cos30^\\circ-F=0\"></span><br><span data-math=\"F=21\\times\\frac{1}{2}\\sqrt{3}\"></span><br><span data-math=\"F=\\mu R\"></span><br><span data-math=\"\\frac{21}{2}\\sqrt{3}=87.5\\mu\"></span><br><span data-math=\"\\mu=0.208\"></span> (3 s.f.)</p>",
+      "<p>(c) (i) Resolving vertically: <span data-math=\"R-10\\sin20^\\circ-10g=0\"></span><br><span data-math=\"R=98+10\\sin20^\\circ=101\"></span> N (3 s.f.)</p>",
+      "<p>(ii) Resolving horizontally: <span data-math=\"10\\cos20^\\circ-F=0\"></span><br><span data-math=\"F=10\\cos20^\\circ\"></span><br><span data-math=\"F=\\mu R\"></span><br><span data-math=\"10\\cos20^\\circ=(98+10\\sin20^\\circ)\\mu\"></span><br><span data-math=\"\\mu=0.0927\"></span> (3 s.f.)</p>",
+      "<p>(d) (i) Resolving vertically: <span data-math=\"R+15\\sin60^\\circ-10g=0\"></span><br><span data-math=\"R=98-15\\times\\frac{1}{2}\\sqrt{3}=85.0\"></span> N (3 s.f.)</p>",
+      "<p>(ii) Resolving horizontally: <span data-math=\"15\\cos60^\\circ-F=0\"></span><br><span data-math=\"F=\\frac{15}{2}\"></span><br><span data-math=\"F=\\mu R\"></span><br><span data-math=\"\\frac{15}{2}=(98-\\frac{15}{2}\\sqrt{3})\\mu\"></span><br><span data-math=\"\\mu=0.0882\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-mech-working-with-friction/level-1/q2",
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span> unless stated otherwise.</p><p>A block of weight 18 N rests in equilibrium on a rough horizontal plane under the action of a force of 9 N. Find the magnitude of the frictional force on the block given that the external force acts</p><ol type=\"i\"><li>horizontally</li><li>vertically downwards</li><li>downwards at an angle of <span data-math=\"60^\\circ\"></span> to the horizontal.</li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/y2mech-working-with-friction-l1-q2-s1.svg\" alt=\"(i) Forces on the block: R upwards, 18 N downwards, friction F to the left and the 9 N force to the right.\"><p>Resolving horizontally: <span data-math=\"F=9\"></span><br>The frictional force is 9 N.</p>",
+      "<p>(ii)</p><img src=\"resources/im/y2mech-working-with-friction-l1-q2-s2.svg\" alt=\"(ii) Forces on the block: R upwards, the weight 18 N downwards and the 9 N force also vertically downwards.\"><p>There are no horizontal forces, so there is no frictional force.</p>",
+      "<p>(iii)</p><img src=\"resources/im/y2mech-working-with-friction-l1-q2-s3.svg\" alt=\"(iii) Forces on the block: R upwards, 18 N downwards, friction F to the left and the 9 N force acting downwards at 60 degrees below the horizontal (dashed), to the right.\"><p>Resolving horizontally: <span data-math=\"F=9\\cos60^\\circ=4.5\"></span><br>The frictional force is 4.5 N.</p>"
+    ]
+  }
+]

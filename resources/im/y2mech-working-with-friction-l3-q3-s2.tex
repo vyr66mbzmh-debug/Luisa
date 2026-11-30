@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick] (0.000,0.000)--(1.150,0.000);
+\draw[thick] (0.000,0.000)--(4.532,2.113);
+\draw[thick] (1.317,0.725)--(3.492,1.739);
+\draw[F] (2.359,1.211)--(1.997,1.042);
+\node[anchor=south east,inner sep=1pt] at (2.136,1.217){$T$};
+\draw[F] (2.813,1.422)--(3.175,1.591);
+\node[anchor=south east,inner sep=1pt] at (2.952,1.597){$T$};
+\draw[F] (1.359,0.634)--(1.858,0.866);
+\node[anchor=north west,inner sep=1pt] at (1.719,0.691){$F$};
+\draw[F] (1.317,0.725)--(0.916,1.586) node[anchor=south east,inner sep=4pt]{$R$};
+\draw[F] (3.492,1.739)--(3.091,2.600) node[anchor=south east,inner sep=4pt]{$R$};
+\draw[F] (1.317,0.725)--(1.317,-0.375) node[anchor=north,inner sep=4pt]{$mg$};
+\draw[F] (3.492,1.739)--(3.492,0.639) node[anchor=north,inner sep=4pt]{$mg$};
+\fill (1.317,0.725) circle (0.1);
+\fill (3.492,1.739) circle (0.1);
+\draw[A] (3.067,3.361)--(2.297,3.002) node[anchor=south east,inner sep=2pt,text=blue!70!black]{$a$};
+\end{tikzpicture}
+\end{document}

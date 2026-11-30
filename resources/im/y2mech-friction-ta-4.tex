@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[blue!70!black,fill=blue!10] (1.408,2.016)--(0.347,3.280) arc[start angle=130.00,end angle=150.00,radius=1.650]--cycle;
+\draw[thick] (0.000,0.000)--(3.600,0.000);
+\draw[thick] (0.000,0.000)--(0.000,2.078);
+\draw[thick] (0.000,2.078)--(3.600,0.000);
+\draw[thick,fill=white] (1.083,1.453)--(2.122,0.853)--(2.447,1.416)--(1.408,2.016) -- cycle;
+\node[rotate=-30.00,font=\footnotesize] at (1.765,1.435){50 kg};
+\draw[thick,dotted] (1.408,2.016)--(-0.238,2.966);
+\draw[F] (1.408,2.016)--(0.090,3.587) node[anchor=south east,inner sep=4pt]{$T$};
+\node[text=blue!70!black,anchor=center,inner sep=0pt] at (0.389,2.871){\scriptsize $20^\circ$};
+\end{tikzpicture}
+\end{document}

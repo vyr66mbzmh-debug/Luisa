@@ -1,0 +1,11 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]Stealth[length=2.2mm,width=1.8mm]}},UV/.style={thick,blue!70!black,-{Stealth[length=2.2mm,width=1.8mm]}},D/.style={dashed,blue!60!black,thin},RD/.style={dashed,red!70!black,thin},M/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]}},MM/.style={thick,-{Stealth[length=1.8mm,width=1.5mm]Stealth[length=1.8mm,width=1.5mm]}},bx/.style={thick,fill=gray!15}]
+\draw[thick] (-2.200,0.000)--(2.400,0.000);
+\draw[thick,fill=white] (-0.3,0) rectangle (0.3,0.30);
+\draw[F] (0.000,0.300)--(0.000,1.300) node[anchor=south,inner sep=4pt]{$R$};
+\draw[F] (0.000,0.000)--(-0.000,-0.800) node[anchor=north,inner sep=4pt]{$0.8g$};
+\draw[F] (-0.300,0.150)--(-1.500,0.150) node[anchor=east,inner sep=4pt]{$F$};
+\draw[F] (0.300,0.150)--(2.000,0.150) node[anchor=west,inner sep=4pt]{$X$};
+\end{tikzpicture}
+\end{document}
