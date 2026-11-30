@@ -5,7 +5,10 @@ from pathlib import Path
 import os
 import threading
 import unittest
-from playwright.sync_api import sync_playwright
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    sync_playwright = None
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,6 +20,7 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *_args):
         pass
 
+@unittest.skipUnless(sync_playwright, 'Playwright is required for course entrance checks')
 class CourseEntrance(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
