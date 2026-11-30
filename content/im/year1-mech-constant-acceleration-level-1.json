@@ -1,0 +1,82 @@
+[
+  {
+    "id": "im/year1-mech-constant-acceleration/level-1/q1",
+    "question": "<ol type=\"i\"><li>Find <span data-math=\"v\"></span> when <span data-math=\"u=5\"></span>, <span data-math=\"a=3\"></span>, <span data-math=\"t=2\"></span>.</li><li>Find <span data-math=\"v\"></span> when <span data-math=\"u=4\"></span>, <span data-math=\"a=-2\"></span>, <span data-math=\"t=3\"></span>.</li><li>Find <span data-math=\"s\"></span> when <span data-math=\"v=10\"></span>, <span data-math=\"u=4\"></span>, <span data-math=\"a=6\"></span>.</li><li>Find <span data-math=\"s\"></span> when <span data-math=\"u=15\"></span>, <span data-math=\"a=-5\"></span>, <span data-math=\"t=3\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"v=u+at\"></span><br><span data-math=\"=5+(3\\times2)\"></span><br><span data-math=\"=11\"></span></p>",
+      "<p>(ii) <span data-math=\"v=u+at\"></span><br><span data-math=\"=4+(-2\\times3)\"></span><br><span data-math=\"=-2\"></span></p>",
+      "<p>(iii) <span data-math=\"v^2=u^2+2as\"></span><br><span data-math=\"10^2=4^2+2\\times6s\"></span><br><span data-math=\"100=16+12s\"></span><br><span data-math=\"84=12s\"></span><br><span data-math=\"s=7\"></span></p>",
+      "<p>(iv) <span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"=15\\times3+\\tfrac12\\times(-5)\\times3^2\"></span><br><span data-math=\"=45-22.5\"></span><br><span data-math=\"=22.5\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-1/q2",
+    "question": "<ol type=\"i\"><li>Find <span data-math=\"a\"></span> when <span data-math=\"u=6\"></span>, <span data-math=\"s=4\"></span>, <span data-math=\"v=1\"></span>.</li><li>Find <span data-math=\"a\"></span> when <span data-math=\"s=12\"></span>, <span data-math=\"u=3\"></span>, <span data-math=\"t=4\"></span>.</li><li>Find <span data-math=\"u\"></span> when <span data-math=\"v=0\"></span>, <span data-math=\"a=4\"></span>, <span data-math=\"s=-12\"></span>.</li><li>Find <span data-math=\"u\"></span> when <span data-math=\"s=10\"></span>, <span data-math=\"t=2\"></span>, <span data-math=\"a=-4\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"v^2=u^2+2as\"></span><br><span data-math=\"1^2=6^2+2a\\times4\"></span><br><span data-math=\"1=36+8a\"></span><br><span data-math=\"8a=-35\"></span><br><span data-math=\"a=-4.375\"></span></p>",
+      "<p>(ii) <span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"12=3\\times4+\\tfrac12a\\times4^2\"></span><br><span data-math=\"12=12+8a\"></span><br><span data-math=\"a=0\"></span></p>",
+      "<p>(iii) <span data-math=\"v^2=u^2+2as\"></span><br><span data-math=\"0^2=u^2+2\\times4\\times(-12)\"></span><br><span data-math=\"u^2=96\"></span><br><span data-math=\"u=-9.80\"></span></p>",
+      "<p>(iv) <span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"10=2u+\\tfrac12\\times(-4)\\times2^2\"></span><br><span data-math=\"10=2u-8\"></span><br><span data-math=\"2u=18\"></span><br><span data-math=\"u=9\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-1/q3",
+    "question": "<ol type=\"i\"><li>If <span data-math=\"u=5\"></span>, <span data-math=\"a=2\"></span> and <span data-math=\"t=3\"></span> find <span data-math=\"v\"></span> and <span data-math=\"s\"></span>.</li><li>If <span data-math=\"v=-18\"></span>, <span data-math=\"s=-64\"></span> and <span data-math=\"t=8\"></span> find <span data-math=\"a\"></span> and <span data-math=\"u\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"v=u+at\"></span><br><span data-math=\"v=5+2\\times3\"></span><br><span data-math=\"v=11\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"s=5\\times3+\\tfrac12\\times2\\times3^2\"></span><br><span data-math=\"s=24\"></span></p>",
+      "<p>(ii) <span data-math=\"s=vt-\\tfrac12at^2\"></span><br><span data-math=\"-64=-18\\times8-\\tfrac12a\\times8^2\"></span><br><span data-math=\"64=144+32a\"></span><br><span data-math=\"32a=-80\"></span><br><span data-math=\"a=-2.5\"></span></p><p><span data-math=\"s=\\tfrac12(u+v)t\"></span><br><span data-math=\"-64=\\tfrac12\\times8(u-18)\"></span><br><span data-math=\"-16=u-18\"></span><br><span data-math=\"u=2\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-1/q4",
+    "question": "<p>In each case, decide which of the suvat equations is most useful.</p><ol type=\"i\"><li>Given <span data-math=\"v\"></span>, <span data-math=\"a\"></span>, <span data-math=\"s\"></span>; find <span data-math=\"u\"></span></li><li>Given <span data-math=\"u\"></span>, <span data-math=\"v\"></span>, <span data-math=\"a\"></span>; find <span data-math=\"t\"></span></li><li>Given <span data-math=\"u\"></span>, <span data-math=\"v\"></span>, <span data-math=\"s\"></span>; find <span data-math=\"t\"></span></li><li>Given <span data-math=\"u\"></span>, <span data-math=\"s\"></span>, <span data-math=\"t\"></span>; find <span data-math=\"a\"></span></li><li>Given <span data-math=\"u\"></span>, <span data-math=\"s\"></span>, <span data-math=\"t\"></span>; find <span data-math=\"v\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"v^2=u^2+2as\"></span></p>",
+      "<p>(ii) <span data-math=\"v=u+at\"></span></p>",
+      "<p>(iii) <span data-math=\"s=\\tfrac12(u+v)t\"></span></p>",
+      "<p>(iv) <span data-math=\"s=ut+\\tfrac12at^2\"></span></p>",
+      "<p>(v) <span data-math=\"s=\\tfrac12(u+v)t\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-1/q5",
+    "question": "<p>A car accelerates from rest uniformly to <span data-math=\"17\\ \\mathrm{m\\,s^{-1}}\"></span> in 30 seconds. Find the distance travelled in this time.</p>",
+    "steps": [
+      "<p><span data-math=\"u=0\"></span><br><span data-math=\"v=17\"></span><br><span data-math=\"t=30\"></span><br><span data-math=\"s=\\,?\"></span></p><p><span data-math=\"s=\\tfrac12(u+v)t\"></span><br><span data-math=\"=\\tfrac12(0+17)\\times30\"></span><br><span data-math=\"=255\"></span></p><p>The distance travelled is 255 m.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-1/q6",
+    "question": "<p>A car starting from rest reaches a speed of <span data-math=\"80\\ \\mathrm{km\\,h^{-1}}\"></span> in 10 s.</p><ol type=\"i\"><li>Find the acceleration of the car in <span data-math=\"\\mathrm{m\\,s^{-2}}\"></span></li><li>Find the distance travelled in this time.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"80\\ \\mathrm{km\\,h^{-1}}=\\dfrac{80\\times1000}{3600}=\\dfrac{200}{9}\\ \\mathrm{m\\,s^{-1}}\"></span></p><p><span data-math=\"u=0\"></span><br><span data-math=\"v=\\dfrac{200}{9}\"></span><br><span data-math=\"a=\\,?\"></span><br><span data-math=\"t=10\"></span></p><p><span data-math=\"v=u+at\"></span><br><span data-math=\"\\dfrac{200}{9}=0+10a\"></span><br><span data-math=\"a=\\dfrac{20}{9}=2.22\"></span> (3 s.f.)</p><p>The acceleration is <span data-math=\"2.22\\ \\mathrm{m\\,s^{-2}}\"></span> (3 s.f.)</p>",
+      "<p>(ii) <span data-math=\"s=\\tfrac12(u+v)t\"></span><br><span data-math=\"=\\tfrac12\\left(0+\\dfrac{200}{9}\\right)\\times10=\\dfrac{1000}{9}=111\"></span> (3 s.f.)</p><p>The distance travelled is 111 m (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-1/q7",
+    "question": "<p>[Exercise instruction: in this exercise take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span>.]</p><p>A ball is thrown vertically upwards at <span data-math=\"3\\ \\mathrm{m\\,s^{-1}}\"></span> from 1 m above ground level.</p><ol type=\"i\"><li>Write down an equation that models the height of the ball above the ground after <span data-math=\"t\"></span> seconds (while the ball is in the air).</li><li>Use your answer to part (i) to find the time it takes the ball to reach the ground.</li><li>How fast is the ball moving just before it hits the ground?</li><li>State an assumption that you have made.</li></ol>",
+    "steps": [
+      "<p>(i) Taking the upward direction as positive:<br><span data-math=\"s=\\,?\"></span><br><span data-math=\"u=3\"></span><br><span data-math=\"a=-9.8\"></span><br><span data-math=\"t=t\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"s=3t-4.9t^2\"></span></p><p>So the height above the ground is given by <span data-math=\"h=1+3t-4.9t^2\"></span></p>",
+      "<p>(ii) <span data-math=\"h=0\"></span><br><span data-math=\"1+3t-4.9t^2=0\"></span><br><span data-math=\"4.9t^2-3t-1=0\"></span><br><span data-math=\"t=\\dfrac{3\\pm\\sqrt{9+19.6}}{9.8}\"></span><br><span data-math=\"t=0.85\"></span> s or <span data-math=\"t=-0.24\"></span> s (2 s.f.)</p><p>Only the positive answer makes sense so <span data-math=\"t=0.85\"></span> s (2 s.f.)</p>",
+      "<p>(iii) Using <span data-math=\"v=u+at\"></span><br><span data-math=\"v=3-9.8\\times0.8518\\ldots\"></span><br><span data-math=\"v=-5.347\\ldots\"></span></p><p>It hits the ground at <span data-math=\"5.35\\ \\mathrm{m\\,s^{-1}}\"></span> in the downward direction.</p>",
+      "<p>(iv) Air resistance is negligible.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-1/q8",
+    "question": "<p>A car is travelling along a straight road. It accelerates uniformly from rest to a speed of <span data-math=\"18\\ \\mathrm{m\\,s^{-1}}\"></span> and maintains this speed for 8 minutes. It then decelerates uniformly to rest. If the acceleration and deceleration are <span data-math=\"3\\ \\mathrm{m\\,s^{-2}}\"></span> and <span data-math=\"6\\ \\mathrm{m\\,s^{-2}}\"></span> respectively, find the total journey time and the total distance travelled during the journey.</p>",
+    "steps": [
+      "<p>For the first part of the journey (acceleration):<br><span data-math=\"u=0\"></span><br><span data-math=\"v=18\"></span><br><span data-math=\"a=3\"></span><br><span data-math=\"t=\\,?\"></span></p><p><span data-math=\"v=u+at\"></span><br><span data-math=\"18=0+3t\"></span><br><span data-math=\"t=6\"></span></p><p>For the last part of the journey (deceleration):<br><span data-math=\"u=18\"></span><br><span data-math=\"v=0\"></span><br><span data-math=\"a=-6\"></span><br><span data-math=\"t=\\,?\"></span></p><p><span data-math=\"v=u+at\"></span><br><span data-math=\"0=18-6t\"></span><br><span data-math=\"t=3\"></span></p><p>Total journey time <span data-math=\"=8\"></span> mins 9 s.</p><p><span data-math=\"6+8\\times60+3=489\"></span> s <span data-math=\"=8\"></span> min 9 s.</p><p>For the first part of the journey (acceleration)<br><span data-math=\"v^2=u^2+2as\"></span><br><span data-math=\"18^2=0^2+2\\times3\\times s\"></span><br><span data-math=\"6s=324\"></span><br><span data-math=\"s=54\"></span></p><p>For the second part of the journey (constant speed)<br><span data-math=\"t=8\\times60=480\"></span><br><span data-math=\"s=18\\times480=8640\"></span></p><p>For the last part of the journey (deceleration)<br><span data-math=\"v^2=u^2+2as\"></span><br><span data-math=\"0^2=18^2+2\\times(-6)\\times s\"></span><br><span data-math=\"12s=324\"></span><br><span data-math=\"s=27\"></span></p><p>Total distance travelled <span data-math=\"=54+8640+27=8721\"></span> m.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-constant-acceleration/level-1/q9",
+    "question": "<p>[Exercise instruction: in this exercise take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span>.]</p><p>A circus artist drops a ball from a high wire. The ball takes 1.5 s to reach the ground.</p><ol type=\"i\"><li>Find the height of the high wire above the ground.</li><li>Write an expression for the speed of the ball <span data-math=\"t\"></span> seconds after it is dropped where <span data-math=\"0\\le t\\le1.5\"></span>.</li><li>How fast is the ball moving as it hits the ground?</li></ol>",
+    "steps": [
+      "<p>(i) Taking the downward direction as positive:<br><span data-math=\"s=h\"></span><br><span data-math=\"u=0\"></span><br><span data-math=\"a=9.8\"></span><br><span data-math=\"t=1.5\"></span></p><p><span data-math=\"s=ut+\\tfrac12at^2\"></span><br><span data-math=\"h=0+4.9\\times1.5^2\"></span><br><span data-math=\"h=11.025\"></span></p><p>The height <span data-math=\"=11\"></span> m (2 s.f.)</p>",
+      "<p>(ii) <span data-math=\"u=0\"></span><br><span data-math=\"v=\\,?\"></span><br><span data-math=\"a=9.8\"></span><br><span data-math=\"t=t\"></span></p><p><span data-math=\"v=u+at\"></span><br><span data-math=\"v=9.8t\\ \\mathrm{m\\,s^{-1}}\"></span> in a downward direction</p>",
+      "<p>(iii) <span data-math=\"t=1.5\"></span><br><span data-math=\"v=9.8\\times1.5=14.7\"></span></p><p>The ball is moving at <span data-math=\"14.7\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>"
+    ]
+  }
+]

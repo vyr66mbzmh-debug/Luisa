@@ -1,0 +1,72 @@
+[
+  {
+    "id": "im/year1-mech-displacement/level-2/q1",
+    "question": "<p>The position of a particle moving along a straight horizontal track is modelled by <span data-math=\"x=2+(t-1)(t+2)\"></span> where <span data-math=\"x\"></span> is measured in metres and <span data-math=\"t\"></span> in seconds, <span data-math=\"0\\le t\\le 3\"></span>.</p><ol type=\"i\"><li>What is the position of the particle at times <span data-math=\"t=0\"></span>, 0.5, 1, 1.5, 2, 2.5 and 3?</li><li>Draw a graph of the particle’s position against time, marking its position at the times in (i).</li><li>Find the displacement of the particle relative to its initial position at <span data-math=\"t=2.4\"></span> s.</li></ol>",
+    "steps": [
+      "<p>(i)</p><table><thead><tr><th><span data-math=\"t\"></span></th><th><span data-math=\"x\"></span></th></tr></thead><tbody><tr><td>0</td><td>0</td></tr><tr><td>0.5</td><td>0.75</td></tr><tr><td>1</td><td>2</td></tr><tr><td>1.5</td><td>3.75</td></tr><tr><td>2</td><td>6</td></tr><tr><td>2.5</td><td>8.75</td></tr><tr><td>3</td><td>12</td></tr></tbody></table>",
+      "<p>(ii)</p><img src=\"resources/im/y1mech-displacement-l2-q1s.svg\" alt=\"Graph of x = t squared plus t for t from 0 to 3, rising from 0 to 12\">",
+      "<p>(iii) 8.16 m</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-displacement/level-2/q2",
+    "question": "<p>A boy throws a ball vertically upwards so that its position after <span data-math=\"t\"></span> seconds is modelled by <span data-math=\"y=8t-5t^2+4\"></span>.</p><ol type=\"i\"><li>Write down the position of the ball when <span data-math=\"t=0\"></span>, 0.2, 0.6, 1.0, 1.4, 1.8, and 2.0, and sketch the position-time graph.</li><li>Calculate the displacement relative to the starting point at each of these times.</li><li>What is the total distance travelled in the 2 seconds?</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"y=8t-5t^2+4\"></span></p><table><thead><tr><th><span data-math=\"t\"></span></th><th>0</th><th>0.2</th><th>0.6</th><th>1.0</th><th>1.4</th><th>1.8</th><th>2</th></tr></thead><tbody><tr><td><span data-math=\"y\"></span></td><td>4</td><td>5.4</td><td>7</td><td>7</td><td>5.4</td><td>2.2</td><td>0</td></tr></tbody></table><img src=\"resources/im/y1mech-displacement-l2-q2s.svg\" alt=\"Graph of y = 8t - 5t squared + 4 from y = 4 at t = 0 to y = 0 at t = 2\">",
+      "<p>(ii)</p><table><thead><tr><th><span data-math=\"t\"></span></th><th>0</th><th>0.2</th><th>0.6</th><th>1.0</th><th>1.4</th><th>1.8</th><th>2</th></tr></thead><tbody><tr><td>Displacement</td><td>0</td><td>1.4</td><td>3</td><td>3</td><td>1.4</td><td><span data-math=\"-1.8\"></span></td><td><span data-math=\"-4\"></span></td></tr></tbody></table>",
+      "<p>(iii) By symmetry the greatest height is when <span data-math=\"t=0.8\"></span><br>Greatest height <span data-math=\"=8\\times0.8-5\\times0.8^2+4=7.2\"></span><br>Total distance travelled <span data-math=\"=(7.2-4)+7.2=10.4\"></span> metres.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-displacement/level-2/q3",
+    "question": "<p>A girl drops a stone from the top of a cliff 40 m high into the sea below. The height above sea level of the stone after <span data-math=\"t\"></span> seconds is modelled by <span data-math=\"y=40-4.9t^2\"></span>.</p><ol type=\"i\"><li>Find the position of the stone at <span data-math=\"t=0\"></span>, 0.4, 0.8, 1.2, 1.6, 2.0, 2.4, 2.8 and 3.0, and plot the position–time graph.</li><li>What can you deduce happens between <span data-math=\"t=2.8\"></span> and <span data-math=\"t=3\"></span>?</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"y=40-4.9t^2\"></span></p><table><thead><tr><th><span data-math=\"t\"></span></th><th>0</th><th>0.4</th><th>0.8</th><th>1.2</th><th>1.6</th><th>2.0</th><th>2.4</th><th>2.8</th><th>3.0</th></tr></thead><tbody><tr><td><span data-math=\"y\"></span></td><td>40</td><td>39.2</td><td>36.9</td><td>32.9</td><td>27.5</td><td>20.4</td><td>11.8</td><td>1.6</td><td><span data-math=\"-4.1\"></span></td></tr></tbody></table><img src=\"resources/im/y1mech-displacement-l2-q3s.svg\" alt=\"Graph of y = 40 - 4.9 t squared falling from 40 to the t axis near t = 2.9\">",
+      "<p>(ii) Between <span data-math=\"t=2.8\"></span> and <span data-math=\"t=3.0\"></span>, the stone hits the water.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-displacement/level-2/q4",
+    "question": "<p>Every school morning, Naima walks due south from her house to the newsagents to buy some sweets. She walks at an average speed of 5 km/h and the newsagents is 500 m from her home. She takes 5 minutes to buy her sweets and then walks to school at the same speed as before. School is 2000 m north of her house.</p><ol type=\"i\"><li>Draw the position-time graph of Naima’s journey.</li><li>Find the total time of Naima’s journey.</li><li>What assumptions have you made? Do you think the total time for her journey will be the same every day? Explain your answer.</li></ol>",
+    "steps": [
+      "<p>(i) Time taken to shop <span data-math=\"=\\dfrac{\\text{distance}}{\\text{speed}}=\\dfrac{0.5}{5}=0.1\"></span> hours <span data-math=\"=6\"></span> minutes<br>Time in shop <span data-math=\"=5\"></span> minutes<br>Time taken from shop to school <span data-math=\"=\\dfrac{2.5}{5}=0.5\"></span> hours <span data-math=\"=30\"></span> minutes.</p><img src=\"resources/im/y1mech-displacement-l2-q4s.svg\" alt=\"Position-time graph: 0 to -500 m in 6 minutes, constant until 11 minutes, then to 2000 m at 41 minutes\"><p>North is measured as positive.</p>",
+      "<p>(ii) Total journey time <span data-math=\"=6+5+30=41\"></span> minutes.</p>",
+      "<p>(iii) The assumptions are that she walks at the same average speed every day, for both parts of the journey, and that she takes the same time to buy sweets every day.<br>The total time will not be the same every day because there will be variations in her average speed and in the time that she takes to buy the sweets.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-displacement/level-2/q5",
+    "question": "<p>At 11.00 a.m. a man started cycling from Newcastle to Hexham, 30 km away. He rode at a steady 10 km/h. He stopped for 30 minutes at 12.30 pm to have lunch and then resumed his journey at the same steady speed. A car left Hexham for Newcastle at 11.30 a.m. doing a steady speed of 50 km/h on the same road as the cyclist. Draw a distance time graph to show the two journeys and use it to find the approximate time and place at which the car and the cyclist passed each other. How realistic are the assumptions made in this question?</p>",
+    "steps": [
+      "<img src=\"resources/im/y1mech-displacement-l2-q5s.svg\" alt=\"Distance-time graph: cyclist from Newcastle at 11.00 with a stop 12.30 to 13.00, car from Hexham at 11.30; they cross near 10 km at about 11.55\"><p>The car and bicycle pass about 10 km from Newcastle at about 11.55 a.m.</p><p>The assumption that both the car and the bicycle maintained a steady speed for the whole journey is unrealistic.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-displacement/level-2/q6",
+    "question": "<p>A bus travelling at an average speed of 30 km/h leaves Norwich for Thetford at 5.00 p.m. A woman driving a car at 45 km/h leaves Thetford for Norwich at 5.30 p.m. It is 50 km from Norwich to Thetford on the road that they are both using.</p><ol type=\"i\"><li>Draw a distance time graph showing both journeys</li><li>Use your graph to estimate the time at which they passed each other.</li><li>How far from Norwich were they when this happened?</li><li>What factors might affect the accuracy of your estimates in (ii) and (iii)?</li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/y1mech-displacement-l2-q6s.svg\" alt=\"Distance-time graph: bus from Norwich at 5.00 pm, car from Thetford at 5.30 pm; they cross near 6.00 pm at about 30 km\">",
+      "<p>(ii) They pass at approximately 5.55 p.m.</p>",
+      "<p>(iii) They pass about 28 km from Norwich.</p>",
+      "<p>(iv) The average speed doesn’t give a true indication of the journey, e.g. the bus will probably make stops, and both vehicles will probably vary in their speeds at different parts of the journey.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-displacement/level-2/q7",
+    "question": "<p>A car travels 40 km from A to B at an average speed of 60 km/h. It stops at B for 20 minutes and then returns to A. The average speed for the whole journey is 60 km/h. Find</p><ol type=\"i\"><li>the average speed from B to A.</li><li>the average velocity for the whole journey.</li></ol>",
+    "steps": [
+      "<p>(i) Total distance covered <span data-math=\"=80\"></span> km<br>Average speed <span data-math=\"=60\"></span> km/h<br>Time taken for complete journey <span data-math=\"=\\dfrac{80}{60}=\\dfrac43\"></span> hours <span data-math=\"=80\"></span> minutes.<br>Distance from A to B <span data-math=\"=40\"></span> km<br>Average speed from A to B <span data-math=\"=60\"></span> km/h<br>Time taken from A to B <span data-math=\"=\\dfrac{40}{60}=\\dfrac23\"></span> hours <span data-math=\"=40\"></span> minutes.<br>The car stops at B for 20 minutes, so time for return journey <span data-math=\"=80-40-20=20\"></span> minutes<br>Distance from B to A <span data-math=\"=40\"></span> km<br>Time from B to A <span data-math=\"=20\"></span> minutes <span data-math=\"=\\tfrac13\"></span> hours<br>Average speed from B to A <span data-math=\"=\\dfrac{40}{\\frac13}=120\"></span> km/h</p>",
+      "<p>(ii) Total displacement <span data-math=\"=0\"></span>, so average velocity for whole motion <span data-math=\"=0\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-displacement/level-2/q8",
+    "question": "<p>A, B and C are points on the same straight line such that AB = 60 m and AC = 80 m. An object moves from A to B at an average speed of 10 m/s, then goes from B to C in 4 seconds. The object then returns to B. The average speed for the whole journey is 5 m/s.</p><ol type=\"i\"><li>Find the average speed from B to C.</li><li>Find the average speed from A to C.</li><li>Find the time taken to go from C to B.</li><li>Find the average velocity for the whole motion.</li></ol>",
+    "steps": [
+      "<p>(i) Distance from B to C <span data-math=\"=20\"></span> m<br>Time from B to C <span data-math=\"=4\"></span> seconds<br>Average speed from B to C <span data-math=\"=\\dfrac{20}{4}=5\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p>(ii) Distance from A to B <span data-math=\"=60\"></span> m<br>Speed from A to B <span data-math=\"=10\\ \\mathrm{m\\,s^{-1}}\"></span><br>Time from A to B <span data-math=\"=\\dfrac{60}{10}=6\"></span> seconds<br>Total time from A to C <span data-math=\"=6+4=10\"></span> seconds<br>Total distance from A to C <span data-math=\"=80\"></span> m<br>Average speed from A to C <span data-math=\"=\\dfrac{80}{10}=8\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p>(iii) Average speed for whole journey <span data-math=\"=5\\ \\mathrm{m\\,s^{-1}}\"></span>.<br>Total distance for whole journey <span data-math=\"=80+20=100\"></span> m<br>Time taken for whole journey <span data-math=\"=\\dfrac{100}{5}=20\"></span> seconds<br>Time from C to B <span data-math=\"=20-10=10\"></span> seconds.</p>",
+      "<p>(iv) Object ends up at B, so total displacement for journey <span data-math=\"=60\"></span> m<br>Total time for journey <span data-math=\"=20\"></span> seconds<br>Average velocity <span data-math=\"=\\dfrac{60}{20}=3\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>"
+    ]
+  }
+]

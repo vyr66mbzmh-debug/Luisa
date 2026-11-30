@@ -1,0 +1,9 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1.4cm,y=0.07cm,font=\small]
+\draw[-{Stealth[length=2mm]}] (-0.1,0)--(3.3,0) node[right,align=center]{$t$};
+\draw[-{Stealth[length=2mm]}] (0,-3)--(0,46) node[above,align=center]{$y$};
+\draw[ultra thick,red,domain=0:2.86,samples=60,variable=\u] plot ({\u},{40-4.9*(\u)*(\u)});
+\node[left] at (0,40){$40$}; \node[below] at (3,0){$3$};
+\end{tikzpicture}
+\end{document}

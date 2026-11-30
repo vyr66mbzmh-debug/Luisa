@@ -1,0 +1,11 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},A/.style={thin,-{Stealth[length=1.3mm,width=1.1mm]Stealth[length=1.3mm,width=1.1mm]}},bx/.style={thick,fill=gray!12}]
+\draw[bx] (-0.750,-0.400) rectangle (0.750,0.400);
+\node at (0.000,0.000) {900 kg};
+\draw[F] (0.000,0.400)--(0.000,1.400) node[above]{$R+1000g$};
+\draw[F] (0.000,-0.400)--(0.000,-1.400) node[below]{$900g$};
+\draw[A] (-1.050,-0.320)--(-1.050,0.320);
+\node[left,inner sep=4pt] at (-1.100,0.000) {2};
+\end{tikzpicture}
+\end{document}

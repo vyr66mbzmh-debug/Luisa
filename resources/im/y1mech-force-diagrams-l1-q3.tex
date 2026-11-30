@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.016cm,y=0.016cm,font=\scriptsize]
+\draw (120,285) -- (122,59);
+\draw (120,285) arc[start angle=180,end angle=0,radius=25];
+\draw (170,285) -- (167,160);
+\draw (167,160) arc[start angle=180,end angle=360,radius=25];
+\draw (217,160) -- (218,247);
+\draw (218,247) arc[start angle=180,end angle=0,radius=25];
+\draw (268,247) -- (268,89);
+\draw[thick] (145,285) circle (25); \draw[thick] (192,160) circle (25); \draw[thick] (243,247) circle (25);
+\fill (122,45) circle (14); \fill (268,75) circle (14);
+\node at (145,332) {A}; \node at (192,205) {B}; \node at (248,290) {C};
+\node[left] at (104,45) {\textit{3kg}}; \node[left] at (252,78) {\textit{5kg}};
+\end{tikzpicture}
+\end{document}

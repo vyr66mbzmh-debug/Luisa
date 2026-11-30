@@ -1,0 +1,11 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=6cm,y=0.0175cm,font=\small]
+\draw[-{Stealth[length=2mm]}] (-0.03,0)--(1.2,0) node[right,align=center]{$t$ (hours)};
+\draw[-{Stealth[length=2mm]}] (0,-6)--(0,142) node[above,align=center]{$v$ ($\mathrm{km\,h^{-1}}$)};
+\draw[thick] (0,120)--(0.75,120)--(1,0);
+\draw[dashed] (0.75,0)--(0.75,120);
+\node[left] at (0,120){$120$};
+\node[below] at (0.75,0){$0.75$}; \node[below right,inner sep=1pt] at (1,0){$T$};
+\end{tikzpicture}
+\end{document}

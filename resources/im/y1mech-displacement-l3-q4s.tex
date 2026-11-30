@@ -1,0 +1,13 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.95cm,y=0.45cm,font=\small]
+\draw[gray] (-0.3,0)--(7.4,0); \draw[gray,-{Stealth[length=2mm]}] (0,-0.5)--(0,11.3);
+\draw[thick,black] (0,10)--(5.5,4.5) node[right,font=\scriptsize]{Norman army};
+\draw[thick,blue] (0,10)--(2.857,0)--(4.444,5.556) node[above right,font=\scriptsize]{Norman horseman};
+\draw[thick,green!50!black] (0,0)--(3.333,6.667)--(6.667,0) node[right,font=\scriptsize]{Saxon horseman};
+\draw[dashed,gray] (0,3.636)--(1.818,3.636)--(1.818,0) (0,4.848)--(4.242,4.848)--(4.242,0) (0,6.667)--(3.333,6.667)--(3.333,0);
+\fill (1.818,3.636) circle(1.6pt) (4.242,4.848) circle(1.6pt) (3.333,6.667) circle(1.6pt);
+\node[left,font=\scriptsize] at (0,10){$d$}; \node[left,font=\scriptsize] at (0,6.667){$s_3$}; \node[left,font=\scriptsize] at (0,4.848){$s_2$}; \node[left,font=\scriptsize] at (0,3.636){$s_1$};
+\node[below,font=\scriptsize] at (1.818,0){$t_1$}; \node[below,font=\scriptsize] at (2.857,-0.55){$t_2$}; \node[below,font=\scriptsize] at (3.333,0){$t_3$}; \node[below,font=\scriptsize] at (4.242,-0.55){$t_4$};
+\end{tikzpicture}
+\end{document}

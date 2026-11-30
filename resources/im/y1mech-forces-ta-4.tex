@@ -1,0 +1,11 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thin,-{Stealth[length=1.4mm,width=1.2mm]Stealth[length=1.4mm,width=1.2mm]}},bx/.style={thick,fill=white}]
+\draw[thick] (-0.35,-0.17) rectangle (0.35,0.17);
+\draw[F] (0,0)--(-2.5,0) node[below left,inner sep=2pt]{$F_1$};
+\draw[F] (0,0)--(1.3,1.0) node[above right,inner sep=2pt]{$T_1$};
+\draw[F] (0,0)--(0,-1.3) node[below,inner sep=3pt]{$mg$};
+\draw[F] (3.8,0.2)--(3.8,1.1) node[above,inner sep=2pt]{$\mathbf{j}$};
+\draw[F] (3.8,0.2)--(5.0,0.2) node[below right,inner sep=2pt]{$\mathbf{i}$};
+\end{tikzpicture}
+\end{document}

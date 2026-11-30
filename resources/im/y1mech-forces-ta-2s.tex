@@ -1,0 +1,9 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thin,-{Stealth[length=1.4mm,width=1.2mm]Stealth[length=1.4mm,width=1.2mm]}},bx/.style={thick,fill=white}]
+\draw[bx] (-0.6,-0.45) rectangle (0.6,0.45); \node at (0,0){150 kg};
+\draw[F] (0,0.45)--(0,1.15) node[above,inner sep=2pt]{1488 N};
+\draw[F] (0,-0.45)--(0,-1.15) node[below,inner sep=2pt]{$150g$ N};
+\draw[A] (1.45,-0.05)--(1.45,0.5) node[right,midway,xshift=3pt]{$a\ \mathrm{m\,s^{-2}}$};
+\end{tikzpicture}
+\end{document}

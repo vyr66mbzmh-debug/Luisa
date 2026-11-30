@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.0075cm,y=0.0075cm,font=\small]
+\draw[thick] (250,405)--(395,495)--(640,488)--(805,278)--(665,162)--(400,143)--cycle;
+\draw[thick] (395,495)--(560,257);
+\draw[thick] (400,143)--(560,257);
+\draw[thick] (490,140)--(585,148); \draw[thick] (630,267)--(722,272);
+\draw[thick,fill=white] (462,135) circle (28);
+\draw[thick,fill=white] (613,155) circle (28);
+\draw[thick,fill=white] (602,270) circle (28);
+\draw[thick,fill=white] (750,275) circle (28);
+\draw[thick,-{Stealth[length=2.2mm,width=1.8mm]}] (462,135)--(372,230);
+\draw[thick,-{Stealth[length=2.2mm,width=1.8mm]}] (462,135)--(557,210);
+\draw[thick,-{Stealth[length=2.2mm,width=1.8mm]}] (613,155)--(523,250);
+\draw[thick,-{Stealth[length=2.2mm,width=1.8mm]}] (613,155)--(708,230);
+\draw[thick,-{Stealth[length=2.2mm,width=1.8mm]}] (602,270)--(512,365);
+\draw[thick,-{Stealth[length=2.2mm,width=1.8mm]}] (602,270)--(697,345);
+\draw[thick,-{Stealth[length=2.2mm,width=1.8mm]}] (750,275)--(660,370);
+\draw[thick,-{Stealth[length=2.2mm,width=1.8mm]}] (750,275)--(845,350);
+\draw[thick,-{Stealth[length=2.2mm,width=1.8mm]}] (568,380)--(562,75);
+\draw[thick,-{Stealth[length=2.2mm,width=1.8mm]}] (185,452)--(555,385);
+\node[anchor=north west,align=left] at (25,465) {centre of\\mass};
+\node[anchor=north west,align=left] at (780,520) {normal\\reaction};
+\draw[thin] (800,450)--(672,368);
+\node[anchor=west] at (865,350) {friction};
+\node[anchor=north] at (565,55) {weight};
+\end{tikzpicture}
+\end{document}

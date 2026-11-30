@@ -1,0 +1,10 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=2.4cm,y=0.04cm,font=\small]
+\draw[-{Stealth[length=2mm]}] (-0.1,0)--(5.2,0) node[right,align=center]{Time (s)};
+\draw[-{Stealth[length=2mm]}] (0,-3)--(0,56) node[above,align=center]{Velocity ($\mathrm{m\,s^{-1}}$)};
+\draw[thick] (0,0)--(1,40)--(3.33,40)--(4.6,0);
+\draw[dashed] (0,40)--(1,40) (1,0)--(1,40) (3.33,0)--(3.33,40);
+\node[left] at (0,40){$40$}; \node[below] at (1,0){$240$};
+\end{tikzpicture}
+\end{document}

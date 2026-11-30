@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={thick,-{Stealth[length=2.4mm,width=2.0mm]}},A/.style={thin,-{Stealth[length=1.4mm,width=1.2mm]Stealth[length=1.4mm,width=1.2mm]}},bx/.style={thick,fill=white}]
+\draw[very thick,fill=white] (0.00,0.00) circle (0.38); \node at (0.00,0.00){B};
+\draw[F] (0,0.38)--(0,1.5) node[above left,inner sep=1pt]{$R$};
+\draw[F] (0,-0.38)--(0,-1.5) node[below,inner sep=2pt]{$8g$};
+\draw[F] (-0.38,0)--(-1.45,0) node[above left,inner sep=1pt]{$P$};
+\draw[F] (0.38,0)--(1.45,0) node[above right,inner sep=1pt]{$T$};
+\draw[A] (0.6,1.45)--(1.5,1.45) node[above,midway,inner sep=3pt]{$a$};
+\draw[very thick,fill=white] (3.80,0.00) circle (0.38); \node at (3.80,0.00){C};
+\draw[F] (3.8,0.38)--(3.8,1.5) node[above left,inner sep=1pt]{$T$};
+\draw[F] (3.8,-0.38)--(3.8,-1.5) node[below,inner sep=2pt]{$3.5g$};
+\draw[A] (4.7,0.55)--(4.7,-0.35) node[right,midway,inner sep=3pt]{$a$};
+\end{tikzpicture}
+\end{document}

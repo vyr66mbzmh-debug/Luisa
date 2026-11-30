@@ -1,0 +1,12 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},f/.style={thick,-{Stealth[length=2mm,width=1.7mm]}}]
+\draw[thick,fill=gray!60] (-1.6,0) rectangle (1.6,0.22); \node[right] at (1.7,0.11){\scriptsize beam};
+\draw[f] (0,0.22)--(0,1.2) node[right]{\small T};
+\draw[thin] (0,0)--(0,-1.7);
+\draw[f] (0,0)--(0,-0.75) node[right,yshift=4pt]{\small T};
+\draw[f] (0,-1.7)--(0,-0.95) node[pos=0.75,right,yshift=2pt,xshift=1pt]{\small T};
+\draw[thick,fill=white] (-0.18,-2.4) rectangle (0.18,-1.7); \node[right,font=\scriptsize] at (0.25,-2.05){bucket};
+\draw[f] (0,-2.4)--(0,-3.2) node[right]{\small 5g\,N};
+\end{tikzpicture}
+\end{document}

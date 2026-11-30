@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.026cm,y=0.12cm,font=\small]
+\draw[thin] (0,0) grid[xstep=30,ystep=5] (210,30);
+\draw[-{Stealth[length=2mm]}] (-3,0)--(232,0) node[right,align=center]{Time (h)};
+\draw[-{Stealth[length=2mm]}] (0,-2)--(0,33) node[above,align=center]{Distance (km)};
+\foreach \zz/\lab in {0/11.00,30/11.30,60/12.00,90/12.30,120/13.00,150/13.30,180/14.00,210/14.30}{\node[below,font=\scriptsize] at (\zz,0){\lab};}
+\foreach \zz in {0,5,...,30}{\node[left,font=\scriptsize] at (0,\zz){$\zz$};}
+\node[left,font=\scriptsize] at (-14,30){Hexham}; \node[below left,font=\scriptsize] at (0,-3){Newcastle};
+\draw[thick,blue!70!black] (0,0)--(90,15)--(120,15)--(210,30);
+\draw[thick,red] (30,30)--(66,0);
+\node[red,font=\scriptsize,right] at (36,26){Car}; \node[blue!70!black,font=\scriptsize,below right] at (44,7){Bicycle};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,11 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.62cm,y=0.04cm,font=\small]
+\draw[-{Stealth[length=2mm]}] (-0.3,0)--(8,0) node[right,align=center]{Time (s)};
+\draw[-{Stealth[length=2mm]}] (0,-32)--(0,52) node[above,align=center]{Displacement (m)};
+\draw[thick] (0,0)--(2,40)--(4,40)--(7,-20);
+\draw[dotted] (0,40)--(2,40) (2,0)--(2,40) (4,0)--(4,40) (7,0)--(7,-20) (0,-20)--(7,-20);
+\node[left] at (0,40){$40$}; \node[left] at (0,-20){$-20$};
+\foreach \zz in {2,4,6,7}{\node[below,font=\small] at (\zz,0){\zz};}
+\end{tikzpicture}
+\end{document}

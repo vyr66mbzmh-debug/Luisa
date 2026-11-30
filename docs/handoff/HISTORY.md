@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v0.98 -->
+**Release 0.98 · GitHub #185.**
+
+Teacher timed exam papers prefer a balanced selection but can use any one difficulty.
+
+Mixed questions are ordered from easy to difficult; unclassified questions retain their positions.
+
+Practice and Exam style are unavailable in teacher Exam mode and are restored on return to practice.
+
+PMT and other Exam style questions remain available in ordinary practice.
+
+Cloudflare and ADA carry the release. See issue #185 for production verification.
+
 <!-- LUISA-REPORT-HANDOFF v0.97 -->
 **Release 0.97 · GitHub #183.**
 

@@ -1,0 +1,13 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.022cm,y=0.038cm,font=\small]
+\draw[-{Stealth[length=2mm]}] (-4,0)--(305,0) node[right,align=center]{Time};
+\draw[-{Stealth[length=2mm]}] (0,-8)--(0,112) node[above,align=center]{Distance (km)};
+\draw[thick] (0,0)--(45,50)--(60,50)--(135,100)--(210,100)--(290,0);
+\draw[dotted] (0,50)--(45,50) (0,100)--(135,100) (45,0)--(45,50) (60,0)--(60,50) (135,0)--(135,100) (210,0)--(210,100);
+\node[left] at (0,100){$100$}; \node[left] at (0,50){$50$};
+\node[above,font=\scriptsize] at (36,57){Haltwhistle}; \node[above,font=\scriptsize] at (135,100){Carlisle};
+\node[below left,font=\scriptsize,inner sep=1pt] at (48,0){11.45}; \node[below right,font=\scriptsize,inner sep=1pt] at (57,0){12.00}; \node[below,font=\scriptsize] at (135,0){13.15};
+\node[below,font=\scriptsize] at (215,0){14.30}; \node[below,font=\scriptsize] at (285,-1){15.50};
+\end{tikzpicture}
+\end{document}

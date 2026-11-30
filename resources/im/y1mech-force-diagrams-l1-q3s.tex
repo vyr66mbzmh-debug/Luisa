@@ -1,0 +1,10 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},f/.style={thick,-{Stealth[length=2mm,width=1.7mm]}}]
+\fill (0,0) circle (0.15); \fill (2.2,0) circle (0.15);
+\draw[f] (0,0.15)--(0,1.3) node[above right,xshift=-3pt]{\scriptsize T};
+\draw[f] (0,-0.15)--(0,-1.3) node[below]{\small 3g};
+\draw[f] (2.2,0.15)--(2.2,1.3) node[above right,xshift=-3pt]{\scriptsize T};
+\draw[f] (2.2,-0.15)--(2.2,-1.3) node[below]{\small 5g};
+\end{tikzpicture}
+\end{document}

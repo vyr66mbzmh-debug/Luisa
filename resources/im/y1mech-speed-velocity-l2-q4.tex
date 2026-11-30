@@ -1,0 +1,11 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.15cm,y=0.125cm,font=\small]
+\draw[-{Stealth[length=2mm]}] (-2,0)--(44,0) node[right,align=center]{$t$ (s)};
+\draw[-{Stealth[length=2mm]}] (0,-2)--(0,20) node[above,align=center]{$v$ ($\mathrm{m\,s^{-1}}$)};
+\draw[thick] (0,0)--(7,16)--(30,16)--(40,0);
+\draw[dotted] (0,16)--(7,16) (7,0)--(7,16) (30,0)--(30,16);
+\node[left] at (0,16){$16$};
+\node[below] at (7,0){$T$}; \node[below] at (30,0){$30$}; \node[below] at (40,0){$40$};
+\end{tikzpicture}
+\end{document}

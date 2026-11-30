@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},A/.style={thin,-{Stealth[length=1.3mm,width=1.1mm]Stealth[length=1.3mm,width=1.1mm]}},PV/.style={very thick,red!65!black,-{Stealth[length=2.4mm,width=2.1mm]}},st/.style={line width=0.9pt},bx/.style={thick,fill=gray!12}]
+\draw[bx] (-0.80,-0.45) rectangle (0.80,0.45); \node at (0,0){12000 kg};
+\draw[bx] (3.70,-0.45) rectangle (5.40,0.45); \node at (4.55,0){60000 kg};
+\draw[st] (0.80,0)--(3.70,0);
+\draw[F] (0.80,0)--(1.55,0) node[above,pos=0.6,inner sep=3pt]{$T$};
+\draw[F] (3.70,0)--(2.95,0) node[above,pos=0.6,inner sep=3pt]{$T$};
+\draw[F] (0,0.45)--(0,1.2) node[above,inner sep=2pt]{$R_2$};
+\draw[F] (4.55,0.45)--(4.55,1.2) node[above,inner sep=2pt]{$R_1$};
+\draw[F] (0,-0.45)--(0,-1.2) node[below,inner sep=2pt]{$12000g$};
+\draw[F] (4.55,-0.45)--(4.55,-1.2) node[below,inner sep=2pt]{$60000g$};
+\draw[F] (-0.80,-0.45)--(-1.75,-0.45) node[below,inner sep=2pt]{600000};
+\draw[F] (3.70,-0.45)--(2.75,-0.45) node[below,inner sep=2pt]{4800000};
+\draw[F] (5.40,0.45)--(6.35,0.45) node[right,inner sep=2pt]{$X$};
+\end{tikzpicture}
+\end{document}

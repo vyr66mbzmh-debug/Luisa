@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},A/.style={thin,-{Stealth[length=1.3mm,width=1.1mm]Stealth[length=1.3mm,width=1.1mm]}},PV/.style={very thick,red!65!black,-{Stealth[length=2.4mm,width=2.1mm]}},st/.style={line width=0.9pt},bx/.style={thick,fill=gray!12}]
+\draw[bx] (-0.8,-0.5) rectangle (0.8,0.5); \node at (0,0){700 kg};
+\draw[bx] (4.8,-0.5) rectangle (6.7,0.5); \node at (5.75,0){900 kg};
+\draw[st] (0.8,0)--(4.8,0);
+\draw[F] (-0.8,0)--(-1.6,0) node[left,inner sep=2pt]{70};
+\draw[F] (0.8,0)--(1.7,0) node[above right,inner sep=1pt]{$T$};
+\draw[F] (4.8,0)--(3.95,0) node[above left,inner sep=2pt]{$T$};
+\draw[F] (4.8,-0.38)--(3.95,-0.38) node[left,inner sep=2pt]{120};
+\draw[F] (6.7,0)--(7.7,0) node[right,inner sep=2pt]{$X$};
+\draw[A] (3.90,0.85)--(4.60,0.85) node[midway,above,inner sep=3pt]{0.4};
+\end{tikzpicture}
+\end{document}

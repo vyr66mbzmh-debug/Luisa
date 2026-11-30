@@ -1,0 +1,26 @@
+[
+  {
+    "id": "im/year1-mech-force-diagrams/level-2/q1",
+    "question": "<p>A car of mass <span data-math=\"M\"></span> pulls a trailer of mass <span data-math=\"m\"></span> along a straight level road at constant speed. The resistance to motion on the car is 5000 N and the resistance to motion on the trailer is 1000 N.</p><ol type=\"i\"><li>Draw diagrams showing all of the forces acting on the car and on the trailer.</li><li>Find the tension in the towbar.</li><li>Find the force being produced by the car's engine.</li></ol>",
+    "steps": [
+      "<p>(i) D is the driving force of the car engine.</p><p>T is the tension in the towbar.</p><img src=\"resources/im/y1mech-force-diagrams-l2-q1s.svg\" alt=\"Force diagrams for the trailer (left) and the car (right) on a level road: resistance 1000 N, tension T forwards, reaction R2 up and weight mg down on the trailer; resistance 5000 N and tension T backwards, driving force D forwards, reaction R1 up and weight Mg down on the car\"><p>(The forces 1000 and 5000 are in newtons.)</p>",
+      "<p>(ii) Since the car is moving at constant speed, the trailer is in equilibrium<br>so <span data-math=\"T=1000\"></span> N</p>",
+      "<p>(iii) The car is in equilibrium<br>so <span data-math=\"D=5000+T\"></span><br><span data-math=\"=5000+1000\"></span><br><span data-math=\"=6000\"></span> N</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-force-diagrams/level-2/q2",
+    "question": "<p>Ann and Beryl are both pushing a piano. Ann pushes in the direction <span data-math=\"4\\mathbf{i}+3\\mathbf{j}\"></span> and Beryl in the direction <span data-math=\"12\\mathbf{i}+5\\mathbf{j}\"></span>, where <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span> are the standard unit vectors. Together they produce a force of <span data-math=\"(68\\mathbf{i}+33\\mathbf{j})\"></span> N so that</p><p><span data-math=\"p(4\\mathbf{i}+3\\mathbf{j})+q(12\\mathbf{i}+5\\mathbf{j})=68\\mathbf{i}+33\\mathbf{j}\"></span>, where <span data-math=\"p\"></span> and <span data-math=\"q\"></span> are constants.</p><p>Find the values of p and q and the magnitude of the forces with which each of Ann and Beryl push.</p>",
+    "steps": [
+      "<p><span data-math=\"p(4\\underline{i}+3\\underline{j})+q(12\\underline{i}+5\\underline{j})=68\\underline{i}+33\\underline{j}\"></span></p><p>Comparing <span data-math=\"\\underline{i}\"></span> components: <span data-math=\"4p+12q=68\\Rightarrow p+3q=17\\Rightarrow p=17-3q\"></span><br>Comparing <span data-math=\"\\underline{j}\"></span> components: <span data-math=\"3p+5q=33\"></span></p><p>Substituting: <span data-math=\"3(17-3q)+5q=33\"></span><br><span data-math=\"51-9q+5q=33\"></span><br><span data-math=\"4q=18\"></span><br><span data-math=\"q=4.5\"></span><br><span data-math=\"p=17-3\\times4.5=3.5\"></span></p><p>Ann pushes with a force of <span data-math=\"3.5(4\\underline{i}+3\\underline{j})=14\\underline{i}+10.5\\underline{j}\"></span><br>Magnitude of Ann's force <span data-math=\"=\\sqrt{14^2+10.5^2}=17.5\"></span> N</p><p>Beryl pushes with a force of <span data-math=\"4.5(12\\underline{i}+5\\underline{j})=54\\underline{i}+22.5\\underline{j}\"></span>.<br>Magnitude of Beryl's force <span data-math=\"=\\sqrt{54^2+22.5^2}=58.5\"></span> N</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-force-diagrams/level-2/q3",
+    "question": "<p>A force of <span data-math=\"(20\\mathbf{i}-15\\mathbf{j})\"></span> N acts on a particle at O. The vectors <span data-math=\"\\mathbf{i}\"></span> and <span data-math=\"\\mathbf{j}\"></span> are the standard unit vectors.</p><ol type=\"i\"><li>Calculate the magnitude of this force and the angle it makes with the <span data-math=\"\\mathbf{i}\"></span> direction.</li><li>A second force <span data-math=\"(5\\mathbf{i}-40\\mathbf{j})\"></span> N also acts on the particle at O. What third force is required if the particle at O is in equilibrium with all three forces acting on it?</li></ol>",
+    "steps": [
+      "<p>(i) Magnitude of force <span data-math=\"=\\sqrt{20^2+15^2}=25\"></span> N</p><img src=\"resources/im/y1mech-force-diagrams-l2-q3s.svg\" alt=\"Right-angled triangle for the force 20i - 15j: horizontal side 20, vertical side 15, angle alpha at the top left between the horizontal side and the hypotenuse (sketch, not to scale)\"><p><span data-math=\"\\tan\\alpha=\\dfrac{15}{20}\"></span><br><span data-math=\"\\alpha=36.9^\\circ\"></span><br>The force makes an angle of <span data-math=\"36.9^\\circ\"></span> below the <span data-math=\"\\underline{i}\"></span> direction.</p>",
+      "<p>(ii) If the particle is in equilibrium, total force is zero.<br><span data-math=\"(20\\underline{i}-15\\underline{j})+(5\\underline{i}-40\\underline{j})+\\underline{F}=0\"></span><br><span data-math=\"\\underline{F}=-25\\underline{i}+55\\underline{j}\"></span></p>"
+    ]
+  }
+]

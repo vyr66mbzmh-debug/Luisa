@@ -1,0 +1,93 @@
+[
+  {
+    "id": "im/year1-mech-using-calculus/level-1/q1",
+    "question": "<p>For each of the following:</p><p>(i) find an expression for the velocity,</p><p>(ii) calculate the initial position and initial velocity,</p><p>(iii) find the time and position when the velocity is 0.</p><p>(a) <span data-math=\"s=5+3t-2t^2\"></span></p><p>(b) <span data-math=\"s=4t^2-3t\"></span></p><p>(c) <span data-math=\"s=2t^3-4t^2-8t+3\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"s=5+3t-2t^2\"></span></p><p>(i) <span data-math=\"v=\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}=3-4t\"></span></p><p>(ii) When <span data-math=\"t=0,\\ s=5,\\ v=3\"></span></p><p>(iii) When <span data-math=\"v=0\"></span>, <span data-math=\"3-4t=0\\ \\Rightarrow\\ t=\\tfrac34=0.75\"></span><br>When <span data-math=\"t=\\tfrac34\"></span>, <span data-math=\"s=5+3\\times\\tfrac34-2\\times\\tfrac9{16}=6.125\"></span></p>",
+      "<p>(b) <span data-math=\"s=4t^2-3t\"></span></p><p>(i) <span data-math=\"v=\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}=8t-3\"></span></p><p>(ii) When <span data-math=\"t=0,\\ s=0,\\ v=-3\"></span></p><p>(iii) When <span data-math=\"v=0\"></span>, <span data-math=\"8t-3=0\\ \\Rightarrow\\ t=\\tfrac38=0.375\"></span> s<br>When <span data-math=\"t=\\tfrac38\"></span>, <span data-math=\"s=4\\times\\tfrac9{64}-3\\times\\tfrac38=-0.5625\"></span></p>",
+      "<p>(c) <span data-math=\"s=2t^3-4t^2-8t+3\"></span></p><p>(i) <span data-math=\"v=\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}=6t^2-8t-8\"></span></p><p>(ii) When <span data-math=\"t=0,\\ s=3,\\ v=-8\"></span></p><p>(iii) When <span data-math=\"v=0\"></span>, <span data-math=\"6t^2-8t-8=0\"></span><br><span data-math=\"\\Rightarrow3t^2-4t-4=0\"></span><br><span data-math=\"\\Rightarrow(3t+2)(t-2)=0\"></span><br>Since <span data-math=\"t\"></span> must be positive, <span data-math=\"t=2\"></span><br>When <span data-math=\"t=2\"></span>, <span data-math=\"s=2\\times8-4\\times4-8\\times2+3=-13\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-using-calculus/level-1/q2",
+    "question": "<p>For each of the following:</p><p>(i) find an expression for the acceleration,</p><p>(ii) calculate the initial velocity and initial acceleration.</p><p>(a) <span data-math=\"v=3t+2\"></span></p><p>(b) <span data-math=\"v=4t^2-3t+5\"></span></p><p>(c) <span data-math=\"v=4t^3-3t^2+5\"></span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"v=3t+2\"></span></p><p>(i) <span data-math=\"a=\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=3\"></span></p><p>(ii) When <span data-math=\"t=0,\\ v=2,\\ a=3\"></span></p>",
+      "<p>(b) <span data-math=\"v=4t^2-3t+5\"></span></p><p>(i) <span data-math=\"a=\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=8t-3\"></span></p><p>(ii) When <span data-math=\"t=0,\\ v=5,\\ a=-3\"></span></p>",
+      "<p>(c) <span data-math=\"v=4t^3-3t^2+5\"></span></p><p>(i) <span data-math=\"a=\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=12t^2-6t\"></span></p><p>(ii) When <span data-math=\"t=0,\\ v=5,\\ a=0\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-using-calculus/level-1/q3",
+    "question": "<p>Given that <span data-math=\"v=3t+2\"></span> and that when <span data-math=\"t=0,\\ x=5\"></span>,</p><ol type=\"i\"><li>Find <span data-math=\"x\"></span> in terms of <span data-math=\"t\"></span>.</li><li>Find <span data-math=\"x\"></span> when <span data-math=\"v=26\"></span>.</li><li>Find <span data-math=\"v\"></span> when <span data-math=\"x=10\"></span>.</li><li>Find <span data-math=\"a\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"x=\\int v\\,\\mathrm{d}t=\\int(3t+2)\\,\\mathrm{d}t=\\tfrac32t^2+2t+c\"></span><br>When <span data-math=\"t=0,\\ x=5\\ \\Rightarrow\\ 5=c\"></span><br><span data-math=\"x=\\tfrac32t^2+2t+5\"></span></p>",
+      "<p>(ii) When <span data-math=\"v=26\"></span>, <span data-math=\"26=3t+2\\ \\Rightarrow\\ 3t=24\\ \\Rightarrow\\ t=8\"></span><br>When <span data-math=\"t=8\"></span>, <span data-math=\"x=\\tfrac32\\times64+2\\times8+5=117\"></span></p>",
+      "<p>(iii) When <span data-math=\"x=10\"></span>, <span data-math=\"10=\\tfrac32t^2+2t+5\"></span><br><span data-math=\"\\tfrac32t^2+2t-5=0\"></span><br><span data-math=\"3t^2+4t-10=0\"></span><br><span data-math=\"t=\\dfrac{-4\\pm\\sqrt{16-4\\times3\\times-10}}{6}\"></span><br>Since <span data-math=\"t\"></span> is positive, <span data-math=\"t=\\dfrac{-4+\\sqrt{136}}{6}=\\dfrac{-2+\\sqrt{34}}{3}\"></span><br><span data-math=\"t=1.277\"></span><br>For this value of <span data-math=\"t\"></span>, <span data-math=\"v=3\\left(\\dfrac{-2+\\sqrt{34}}{3}\\right)+2=\\sqrt{34}=5.83\"></span> (3 s.f.)</p>",
+      "<p>(iv) <span data-math=\"a=\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=3\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-using-calculus/level-1/q4",
+    "question": "<p>The displacement of particle P from a fixed point O at time <span data-math=\"t\"></span> seconds is given by <span data-math=\"s=t^3+2t^2+3t+4\"></span>. Find expressions for the velocity <span data-math=\"v\\ \\mathrm{ms^{-1}}\"></span> and the acceleration <span data-math=\"a\\ \\mathrm{ms^{-2}}\"></span> and hence find the values of <span data-math=\"v\"></span> and <span data-math=\"a\"></span> when <span data-math=\"t=2\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"s=t^3+2t^2+3t+4\"></span><br><span data-math=\"v=\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}=3t^2+4t+3\"></span><br><span data-math=\"a=\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=6t+4\"></span></p><p>When <span data-math=\"t=2\"></span>, <span data-math=\"v=3\\times2^2+4\\times2+3=23\"></span><br><span data-math=\"a=6\\times2+4=16\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-using-calculus/level-1/q5",
+    "question": "<p>The displacement, <span data-math=\"s\"></span> m, at time <span data-math=\"t\"></span> seconds, of a particle from a fixed point is given by <span data-math=\"s=2t^2+3t-2\"></span>.</p><ol type=\"i\"><li>Find the initial displacement and the initial velocity.</li><li>Find any times at which the velocity is zero.</li><li>Find any times at which the particle is at the origin.</li></ol>",
+    "steps": [
+      "<p>(i) When <span data-math=\"t=0,\\ s=-2\"></span>, so the initial displacement <span data-math=\"=-2\"></span> m.<br><span data-math=\"s=2t^2+3t-2\"></span><br><span data-math=\"v=\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}=4t+3\"></span><br>When <span data-math=\"t=0,\\ v=3\"></span> so the initial velocity is <span data-math=\"3\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p>(ii) <span data-math=\"v=0\\ \\Rightarrow\\ 4t+3=0\\ \\Rightarrow\\ t=-0.75\"></span><br>Since this is negative, there are no times for which the velocity is zero.</p>",
+      "<p>(iii) When <span data-math=\"s=0,\\ 2t^2+3t-2=0\"></span><br><span data-math=\"(2t-1)(t+2)=0\"></span><br><span data-math=\"t=\\tfrac12\"></span> or <span data-math=\"-2\"></span><br>The particle is at the origin when <span data-math=\"t=\\tfrac12\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-using-calculus/level-1/q6",
+    "question": "<p>For a particle moving in a straight line the displacement at time <span data-math=\"t\"></span> from a fixed point O is given by <span data-math=\"s=t^3-2t^2-15t\"></span>.<br>Find:</p><ol type=\"i\"><li>The initial velocity and acceleration.</li><li>The times at which the velocity is zero.</li><li>The minimum velocity.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"s=t^3-2t^2-15t\"></span><br><span data-math=\"v=\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}=3t^2-4t-15\"></span><br>When <span data-math=\"t=0,\\ v=-15\"></span> so the initial velocity is <span data-math=\"-15\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p><span data-math=\"a=\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=6t-4\"></span><br>When <span data-math=\"t=0,\\ a=-4\"></span> so the initial acceleration is <span data-math=\"-4\\ \\mathrm{m\\,s^{-2}}\"></span>.</p>",
+      "<p>(ii) When <span data-math=\"v=0,\\ 3t^2-4t-15=0\"></span><br><span data-math=\"(3t+5)(t-3)=0\"></span><br><span data-math=\"t=-\\tfrac53\"></span> or <span data-math=\"3\"></span><br>The velocity is zero after 3 seconds.</p>",
+      "<p>(iii) When the velocity is at its minimum value, <span data-math=\"a=0\"></span><br><span data-math=\"\\Rightarrow6t-4=0\"></span><br><span data-math=\"\\Rightarrow t=\\tfrac23\"></span><br>When <span data-math=\"t=\\tfrac23,\\ v=3\\left(\\tfrac23\\right)^2-4\\times\\tfrac23-15=-\\tfrac{49}3\"></span>.</p><p>(This must be a minimum point since the equation of the velocity is a quadratic with positive coefficient of <span data-math=\"x^2\"></span>.)</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-using-calculus/level-1/q7",
+    "question": "<p>The velocity of a particle moving in a straight line at time <span data-math=\"t\"></span> is given by <span data-math=\"v=2t^3-9t^2\"></span>. Given that the initial displacement <span data-math=\"s=20\"></span>, find an expression for <span data-math=\"s\"></span> in terms of <span data-math=\"t\"></span> and the times when the acceleration is zero.</p>",
+    "steps": [
+      "<p><span data-math=\"v=2t^3-9t^2\"></span><br><span data-math=\"s=\\int\\left(2t^3-9t^2\\right)\\mathrm{d}t=\\tfrac12t^4-3t^3+c\"></span><br>When <span data-math=\"t=0,\\ s=20\\ \\Rightarrow\\ 20=c\"></span><br><span data-math=\"s=\\tfrac12t^4-3t^3+20\"></span></p><p><span data-math=\"a=\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=6t^2-18t\"></span><br>When acceleration is zero, <span data-math=\"6t^2-18t=0\"></span><br><span data-math=\"6t(t-3)=0\"></span><br><span data-math=\"t=0\"></span> or <span data-math=\"t=3\"></span><br>The acceleration is zero when <span data-math=\"t=0\"></span> and when <span data-math=\"t=3\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-using-calculus/level-1/q8",
+    "question": "<p>The velocity of a particle moving in a straight line at time <span data-math=\"t\"></span> is given by <span data-math=\"v=8t-3t^2\"></span>. The particle is initially at O. Find:</p><ol type=\"i\"><li><span data-math=\"v\"></span> when <span data-math=\"t=2\"></span></li><li>an expression for the acceleration of the body at time <span data-math=\"t\"></span></li><li>the acceleration when <span data-math=\"t=3\"></span></li><li>an expression for the displacement of the body from O at time <span data-math=\"t\"></span></li><li>how far the body is from O when <span data-math=\"t=3\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"v=8t-3t^2\"></span></p><p>(i) When <span data-math=\"t=2,\\ v=8\\times2-3\\times4=4\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p>(ii) <span data-math=\"a=\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=8-6t\"></span></p><p>(iii) When <span data-math=\"t=3,\\quad a=8-6\\times3=-10\\ \\mathrm{m\\,s^{-2}}\"></span>.</p><p>(iv) <span data-math=\"s=\\int v\\,\\mathrm{d}t=\\int(8t-3t^2)\\,\\mathrm{d}t=4t^2-t^3+c\"></span><br>Since initial position is O, <span data-math=\"c=0\"></span><br><span data-math=\"s=4t^2-t^3\"></span></p><p>(v) When <span data-math=\"t=3,\\ s=4\\times9-27=9\"></span><br>so it is 9 m from O.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-using-calculus/level-1/q9",
+    "question": "<p>A particle passes through a fixed point O such that its acceleration <span data-math=\"t\"></span> seconds later is given by <span data-math=\"a=3+2t\"></span>. Given that <span data-math=\"v=10\"></span> when <span data-math=\"t=2\"></span>, find the displacement attained in the interval <span data-math=\"2\\leq t\\leq4\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"a=3+2t\"></span><br><span data-math=\"v=\\int\\left(3+2t\\right)\\mathrm{d}t=3t+t^2+c\"></span><br>When <span data-math=\"t=2,\\ v=10\\ \\Rightarrow\\ 10=3\\times2+2^2+c\"></span><br><span data-math=\"\\Rightarrow c=0\"></span></p><p>Displacement <span data-math=\"=\\displaystyle\\int_2^4\\left(3t+t^2\\right)\\mathrm{d}t\"></span><br><span data-math=\"=\\left[\\tfrac32t^2+\\tfrac13t^3\\right]_2^4\"></span><br><span data-math=\"=\\left(24+\\tfrac{64}3\\right)-\\left(6+\\tfrac83\\right)\"></span><br><span data-math=\"=\\tfrac{110}3\"></span><br>The displacement is <span data-math=\"\\tfrac{110}3\"></span> m.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-mech-using-calculus/level-1/q10",
+    "question": "<p>A body moves so that its displacement, <span data-math=\"s\"></span> m, from a fixed point O after <span data-math=\"t\"></span> seconds is given by <span data-math=\"s=t^3-3t^2-9t\"></span>.</p><ol type=\"i\"><li>Find the velocity after <span data-math=\"t\"></span> seconds.</li><li>When is the body instantaneously at rest?</li><li>Sketch the velocity-time and acceleration-time graphs.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"s=t^3-3t^2-9t\"></span><br><span data-math=\"v=\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}=3t^2-6t-9\"></span></p>",
+      "<p>(ii) When <span data-math=\"v=0,\\ 3t^2-6t-9=0\"></span><br><span data-math=\"t^2-2t-3=0\"></span><br><span data-math=\"(t-3)(t+1)=0\"></span><br><span data-math=\"t=3\"></span> or <span data-math=\"t=-1\"></span><br>Since <span data-math=\"t\"></span> must be positive, the body is at rest when <span data-math=\"t=3\"></span>.</p>",
+      "<p>(iii) <span data-math=\"v=3t^2-6t-9\"></span></p><img src=\"resources/im/y1mech-using-calculus-l1-q10s-v.svg\" alt=\"Velocity-time graph of v = 3t^2 - 6t - 9: starts at -9 m/s, falls to a minimum of -12 m/s at t = 1, crosses the t axis at t = 3 and rises to about 40 m/s at t = 5.2\"><p><span data-math=\"a=\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=6t-6\"></span></p><img src=\"resources/im/y1mech-using-calculus-l1-q10s-a.svg\" alt=\"Acceleration-time graph of a = 6t - 6: a straight line from -6 at t = 0, crossing the t axis at t = 1 and reaching 30 at t = 6\">"
+    ]
+  },
+  {
+    "id": "im/year1-mech-using-calculus/level-1/q11",
+    "question": "<p>An object moving in a straight line has an initial velocity of <span data-math=\"2\\ \\mathrm{ms^{-1}}\"></span> at point O on the line. The acceleration <span data-math=\"t\"></span> seconds later is given by <span data-math=\"a=2t-6\"></span>.</p><ol type=\"i\"><li>Find expressions for the velocity <span data-math=\"v\\ \\mathrm{ms^{-1}}\"></span> and the displacement <span data-math=\"s\"></span> m in terms of <span data-math=\"t\"></span>.</li><li>Calculate <span data-math=\"s\"></span> and <span data-math=\"v\"></span> when <span data-math=\"t=5\"></span> and comment on your answers.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"a=2t-6\"></span><br><span data-math=\"v=\\int\\left(2t-6\\right)\\mathrm{d}t=t^2-6t+c\"></span><br>When <span data-math=\"t=0,\\ v=2\"></span> so <span data-math=\"2=c\"></span><br><span data-math=\"v=t^2-6t+2\"></span><br><span data-math=\"s=\\int\\left(t^2-6t+2\\right)dt=\\tfrac13t^3-3t^2+2t+k\"></span><br>When <span data-math=\"t=0,\\ s=0\\ \\Rightarrow\\ k=0\"></span><br><span data-math=\"s=\\tfrac13t^3-3t^2+2t\"></span></p>",
+      "<p>(ii) When <span data-math=\"t=5,\\ v=5^2-6\\times5+2=-3\"></span><br>When <span data-math=\"t=5,\\ s=\\tfrac13\\times5^3-3\\times5^2+2\\times5=-\\tfrac{70}3\"></span></p><p>When <span data-math=\"t=5\"></span>, the velocity is <span data-math=\"-3\\ \\mathrm{m\\,s^{-1}}\"></span> and the displacement is <span data-math=\"-\\tfrac{70}3\"></span> m.</p><p>This means that the particle has passed through O and is on the other side of O heading away from O.</p>"
+    ]
+  }
+]

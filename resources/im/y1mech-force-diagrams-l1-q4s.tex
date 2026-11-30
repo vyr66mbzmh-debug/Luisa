@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,F/.style={very thick,-{Stealth[length=2.4mm,width=2.1mm]}},f/.style={thick,-{Stealth[length=2mm,width=1.7mm]}}]
+\draw[thick] (0,0) rectangle (0.5,0.5);
+\draw[F] (0.25,0.5)--(0.25,1.25) node[above left,xshift=4pt,yshift=-4pt]{$T_1$};
+\draw[F] (0.25,0)--(0.25,-0.75) node[below]{$m_2g$};
+\draw[thick] (2.3,0) rectangle (3.5,0.5);
+\draw[F] (2.9,0.5)--(2.9,1.15) node[above left,xshift=2pt,yshift=-4pt]{$R$};
+\draw[F] (2.3,0.38)--(1.7,0.38) node[left]{$T_1$};
+\draw[F] (2.3,0.1)--(1.7,0.1) node[left]{$F$};
+\draw[F] (3.5,0.25)--(4.1,0.25) node[right,yshift=2pt,xshift=-3pt]{$T_2$};
+\draw[F] (2.9,0)--(2.9,-0.75) node[below]{$m_1g$};
+\draw[thick] (5.6,0) rectangle (6.1,0.5);
+\draw[F] (5.85,0.5)--(5.85,1.25) node[above left,xshift=4pt,yshift=-4pt]{$T_2$};
+\draw[F] (5.85,0)--(5.85,-0.75) node[below]{$m_3g$};
+\end{tikzpicture}
+\end{document}

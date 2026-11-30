@@ -1,0 +1,10 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.45cm,y=1cm,font=\small]
+\draw[-{Stealth[length=2mm]}] (-0.3,0)--(13.4,0) node[right,align=center]{time (mins)};
+\draw[-{Stealth[length=2mm]}] (0,-0.3)--(0,2.9) node[above,align=center]{velocity (km/min)};
+\draw[thick] (0,0)--(5,2.2)--(12,0);
+\draw[dashed] (0,2.2)--(5,2.2);
+\node[left] at (0,2.2){$V$}; \node[below] at (12,0){$12$};
+\end{tikzpicture}
+\end{document}
