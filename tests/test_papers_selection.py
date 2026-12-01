@@ -306,6 +306,58 @@ class PapersSelection(unittest.TestCase):
             'Year 2 Mechanics · Projectiles · Topic assessment',
             'Projectiles topic assessment', 5, '9 marks')
 
+    def test_integral_fm_core_pure_1_sections_and_teacher_exam_assessments(self):
+        book = 'FM Core Pure 1'
+        catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())['questions']
+        fm = [q for q in catalogue if q['imBook'] == book]
+        label = lambda q: book + ' · ' + (q['topicSummary'] + ' · Topic assessment' if q['kind'] == 'assessment' else q['topicSummary'])
+        practice_labels = {label(q) for q in fm}
+        exam_labels = {label(q) for q in fm if q['kind'] == 'assessment'}
+        self.assertEqual((len(fm), len(practice_labels), len(exam_labels)), (323, 62, 8))
+        unmarked = [q['id'] for q in fm if q['kind'] == 'assessment' and q['markScheme'] == 'none']
+        self.assertEqual(unmarked, ['im/fcp1-complex-numbers/assessment/q5'])
+        self.page.unroute('**/papers-print.js')
+        self.page.unroute('**/im-catalogue.json')
+        self.page.reload()
+        self.page.wait_for_selector('#papers-source-im:enabled')
+        for source in ('practice', 'exam-style', 'past-papers'):
+            self.page.locator('#papers-source-' + source).uncheck()
+        self.page.locator('#papers-source-im').check()
+        options = lambda: self.page.locator('#papers-im-section option').all_text_contents()
+        # The A Level course never lists the Further Maths book.
+        self.page.locator('#papers-course').select_option(label='Maths A Level')
+        self.assertFalse([o for o in options() if o.startswith(book)])
+        self.assertFalse(self.page.evaluate('LUISA_PAPERS_BUILDER.pool().some(q => q.imBook === "FM Core Pure 1")'))
+        # Further Maths A Level, Pure Core 1 lists every chapter and every Integral section.
+        self.page.locator('#papers-course').select_option(label='Further Maths A Level')
+        self.page.locator('#papers-book').select_option(label='Pure Core 1')
+        self.assertEqual({o for o in options() if o.startswith(book)}, practice_labels)
+        self.assertEqual(self.page.evaluate('LUISA_PAPERS_BUILDER.pool().length'), 323)
+        self.page.locator('#papers-im-section').select_option(label=book + ' · Further calculus · volumes of revolution · Level 3')
+        rows = self.page.evaluate('LUISA_PAPERS_BUILDER.pool().map(q => [q.sourceKind, q.imBook, q.difficulty])')
+        self.assertTrue(rows)
+        self.assertTrue(all(row == ['im', book, 'difficult'] for row in rows))
+        self.page.locator('#papers-im-section').select_option('')
+        # Teacher Exam mode lists only the marked topic assessments; the unmarked question is not offered.
+        self.page.locator('#papers-exam > summary').click()
+        self.page.wait_for_function("document.querySelector('.generate-panel').inert")
+        self.assertEqual({o for o in options() if o.startswith(book)}, exam_labels)
+        self.assertIn('50 of 323 questions', self.page.locator('#papers-exam-eligible').inner_text())
+        self.page.locator('#papers-im-section').select_option(label=book + ' · Complex numbers · Topic assessment')
+        self.page.locator('#papers-browse').click()
+        self.page.wait_for_selector('.question-card details summary')
+        self.page.wait_for_function("document.querySelector('#papers-questions').getAttribute('aria-busy') === 'false'")
+        cards = self.page.locator('.question-card')
+        self.assertEqual(cards.count(), 5)
+        labels = cards.locator('.source-label').all_text_contents()
+        self.assertTrue(all('Complex numbers topic assessment' in text for text in labels))
+        self.assertFalse(any('Q5' in text for text in labels))
+        for index in range(5):
+            self.assertEqual(cards.nth(index).locator('details summary').all_text_contents()[:1], ['Worked solution / Mark scheme'])
+            self.assertEqual(cards.nth(index).locator('details').count(), 1 + cards.nth(index).locator('details details').count())
+        cards.filter(has_text='Q3').locator('button[data-add]').click()
+        self.assertIn('4 marks', self.page.locator('#papers-exam-summary').inner_text())
+
     def test_old_madas_copies_and_difficulty_restore_to_their_survivors(self):
         self.page.unroute('**/madas-catalogue.json')
         self.page.unroute('**/papers-print.js')

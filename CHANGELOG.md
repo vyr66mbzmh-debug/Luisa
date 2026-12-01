@@ -1,3 +1,10 @@
+## Luisa v1.01
+
+- Integral Maths FM Core Pure 1 adds 323 exercise and assessment questions for Further Maths, with worked solutions and diagrams. Chapters: matrices and transformations, complex numbers, roots of polynomials, sequences and series, further calculus, complex numbers and geometry, matrices and their inverses, and vectors and 3-D space.
+- Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult; each topic assessment is classified by question order.
+- Of the 51 assessment questions, 50 carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode; one is left for practice only.
+- Teacher Exam mode, the Integral source label and printing are unchanged.
+
 ## Luisa v1.00
 
 - Integral Maths Year 2 Mechanics adds 139 exercise and assessment questions, with worked solutions and force, moment and projectile diagrams.

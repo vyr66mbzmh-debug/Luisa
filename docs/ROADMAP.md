@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Integral FM Core Pure 1 v1.01
+
+FM Core Pure 1 exercises and assessments join Integral for Further Maths, with difficulty classification and marked teacher-paper questions. [Issue #191](https://github.com/vyr66mbzmh-debug/Luisa/issues/191).
+
 ## Integral Year 2 Mechanics v1.00
 
 Year 2 Mechanics exercises and assessments join Integral, with difficulty classification and marked teacher-paper questions. [Issue #189](https://github.com/vyr66mbzmh-debug/Luisa/issues/189).

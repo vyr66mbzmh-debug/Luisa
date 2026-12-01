@@ -1,17 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.00 -->
-**Release 1.00 · GitHub #189.**
+<!-- LUISA-REPORT-HANDOFF v1.01 -->
+**Release 1.01 · GitHub #191.**
 
-Integral Maths Year 2 Mechanics adds 139 exercise and assessment questions, with worked solutions and force, moment and projectile diagrams.
+Integral Maths FM Core Pure 1 adds 323 exercise and assessment questions for Further Maths, with worked solutions and diagrams. Chapters: matrices and transformations, complex numbers, roots of polynomials, sequences and series, further calculus, complex numbers and geometry, matrices and their inverses, and vectors and 3-D space.
 
 Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult; each topic assessment is classified by question order.
 
-All 28 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
+Of the 51 assessment questions, 50 carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode; one is left for practice only.
 
 Teacher Exam mode, the Integral source label and printing are unchanged.
 
-Cloudflare and ADA carry the release. See issue #189 for production verification.
+Cloudflare and ADA carry the release. See issue #191 for production verification.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
