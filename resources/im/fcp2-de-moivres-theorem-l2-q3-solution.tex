@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.13cm,y=0.13cm,font=\small]
+\draw[-{Stealth[length=2.2mm]}] (-40,0)--(24,0) node[right,inner sep=2pt]{Re};
+\draw[-{Stealth[length=2.2mm]}] (0,-17)--(0,62) node[above,inner sep=2pt]{Im};
+\draw[thick,-{Stealth[length=2.4mm]}] (0,0)--(-32.0000,55.4256);
+\draw[thick,-{Stealth[length=1.2mm]}] (0,0)--(-4.0000,-6.9282);
+\draw[thick,-{Stealth[length=1.2mm]}] (0,0)--(0.6946,-3.9392);
+\draw[thick,-{Stealth[length=1.2mm]}] (0,0)--(-1.5321,1.2856);
+\node[anchor=south east,inner sep=2pt] at (-32.0000,55.4256) {$z$};
+\node[anchor=north east,inner sep=2pt] at (-4.0000,-6.9282) {$z_2$};
+\node[anchor=north west,inner sep=2pt] at (0.6946,-3.9392) {$z_3$};
+\draw[thin,gray] (-8.5,4.5)--(-1.7821,1.4356);
+\node[anchor=east,inner sep=2pt] at (-8.5000,4.5000) {$z_6$};
+\draw (-32,0) ++(0,1.5pt)--++(0,-3pt);
+\draw (-16,0) ++(0,1.5pt)--++(0,-3pt);
+\draw (16,0) ++(0,1.5pt)--++(0,-3pt);
+\node[anchor=north,inner sep=2pt] at (-32.0000,0.0000) {$-32$};
+\node[anchor=north,inner sep=2pt] at (-16.0000,0.0000) {$-16$};
+\node[anchor=north,inner sep=2pt] at (16.0000,0.0000) {$16$};
+\draw (0,16) ++(1.5pt,0)--++(-3pt,0);
+\draw (0,32) ++(1.5pt,0)--++(-3pt,0);
+\draw (0,48) ++(1.5pt,0)--++(-3pt,0);
+\node[anchor=west,inner sep=2pt] at (0.0000,16.0000) {$16$};
+\node[anchor=west,inner sep=2pt] at (0.0000,32.0000) {$32$};
+\node[anchor=west,inner sep=2pt] at (0.0000,48.0000) {$48$};
+\end{tikzpicture}
+\end{document}

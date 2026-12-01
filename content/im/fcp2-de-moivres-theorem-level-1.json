@@ -1,0 +1,61 @@
+[
+  {
+    "id": "im/fcp2-de-moivres-theorem/level-1/q1",
+    "question": "<p>Using de Moivre's theorem, find the value of the following, giving your answers in the form <span data-math=\"a+\\mathrm{i}b\"></span>.</p><ol type=\"i\"><li><span data-math=\"\\displaystyle \\left(\\cos 2\\theta+\\mathrm{i}\\sin 2\\theta\\right)^4\"></span></li><li><span data-math=\"\\displaystyle \\left(1+\\sqrt3\\,\\mathrm{i}\\right)^{12}\"></span></li><li><span data-math=\"\\displaystyle \\left(1-\\mathrm{i}\\right)^6\"></span></li><li><span data-math=\"\\displaystyle \\left(\\cos\\frac{\\pi}{3}+\\mathrm{i}\\sin\\frac{\\pi}{3}\\right)^9\"></span></li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\begin{aligned}\\left(\\cos 2\\theta+\\mathrm{i}\\sin 2\\theta\\right)^4&amp;=\\cos(4\\times 2\\theta)+\\mathrm{i}\\sin(4\\times 2\\theta)\\\\&amp;=\\cos 8\\theta+\\mathrm{i}\\sin 8\\theta\\end{aligned}\"></span></p>",
+      "<p>(ii)</p><p><span data-math=\"\\begin{aligned}\\left|1+\\sqrt3\\,\\mathrm{i}\\right|&amp;=\\sqrt{1+3}=2\\\\\\arg\\left(1+\\sqrt3\\,\\mathrm{i}\\right)&amp;=\\tan^{-1}\\left(\\sqrt3\\right)=\\tfrac{\\pi}{3}\\\\1+\\sqrt3\\,\\mathrm{i}&amp;=2\\left(\\cos\\tfrac{\\pi}{3}+\\mathrm{i}\\sin\\tfrac{\\pi}{3}\\right)\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}\\left(1+\\sqrt3\\,\\mathrm{i}\\right)^{12}&amp;=\\left[2\\left(\\cos\\tfrac{\\pi}{3}+\\mathrm{i}\\sin\\tfrac{\\pi}{3}\\right)\\right]^{12}\\\\&amp;=2^{12}\\left(\\cos\\tfrac{\\pi}{3}+\\mathrm{i}\\sin\\tfrac{\\pi}{3}\\right)^{12}\\\\&amp;=2^{12}\\left(\\cos 4\\pi+\\mathrm{i}\\sin 4\\pi\\right)\\\\&amp;=2^{12}\\ \\text{or}\\ 4096\\end{aligned}\"></span></p>",
+      "<p>(iii)</p><p><span data-math=\"\\begin{aligned}\\left|1-\\mathrm{i}\\right|&amp;=\\sqrt2\\\\\\arg(1-\\mathrm{i})&amp;=\\tan^{-1}(-1)=-\\tfrac{\\pi}{4}\\\\1-\\mathrm{i}&amp;=\\sqrt2\\left(\\cos\\left(-\\tfrac{\\pi}{4}\\right)+\\mathrm{i}\\sin\\left(-\\tfrac{\\pi}{4}\\right)\\right)\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}\\left(1-\\mathrm{i}\\right)^6&amp;=\\left[\\sqrt2\\left(\\cos\\left(-\\tfrac{\\pi}{4}\\right)+\\mathrm{i}\\sin\\left(-\\tfrac{\\pi}{4}\\right)\\right)\\right]^6\\\\&amp;=\\left(\\sqrt2\\right)^6\\left(\\cos\\left(-\\tfrac{6\\pi}{4}\\right)+\\mathrm{i}\\sin\\left(-\\tfrac{6\\pi}{4}\\right)\\right)\\\\&amp;=2^3\\times\\mathrm{i}\\\\&amp;=8\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p>(iv)</p><p><span data-math=\"\\begin{aligned}\\left(\\cos\\frac{\\pi}{3}+\\mathrm{i}\\sin\\frac{\\pi}{3}\\right)^9&amp;=\\cos 3\\pi+\\mathrm{i}\\sin 3\\pi\\\\&amp;=-1\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-de-moivres-theorem/level-1/q2",
+    "question": "<p><span data-math=\"\\displaystyle z_1=\\left(\\cos\\tfrac{\\pi}{4}+\\mathrm{i}\\sin\\tfrac{\\pi}{4}\\right)^6\"></span></p><p><span data-math=\"\\displaystyle z_2=\\left(\\cos\\tfrac{\\pi}{6}+\\mathrm{i}\\sin\\tfrac{\\pi}{6}\\right)^4\"></span></p><ol type=\"i\"><li>Which of <span data-math=\"z_1\"></span> and <span data-math=\"z_2\"></span> has the larger modulus?</li><li>Which of <span data-math=\"z_1\"></span> and <span data-math=\"z_2\"></span> has the larger principal argument?</li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\begin{aligned}|z_1|&amp;=1^6=1\\\\|z_2|&amp;=1^4=1\\end{aligned}\"></span></p><p>so they both have the same modulus</p>",
+      "<p>(ii)</p><p><span data-math=\"\\arg(z_1)=6\\times\\tfrac{\\pi}{4}=\\tfrac32\\pi\\quad\"></span> so principal argument is <span data-math=\"-\\tfrac12\\pi\"></span></p><p><span data-math=\"\\arg(z_2)=4\\times\\tfrac{\\pi}{6}=\\tfrac23\\pi\\quad\"></span> so principal argument is <span data-math=\"\\tfrac23\\pi\"></span></p><p>so <span data-math=\"z_2\"></span> has the larger principal argument.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-de-moivres-theorem/level-1/q3",
+    "question": "<p><span data-math=\"\\displaystyle w_1=\\left(\\cos\\tfrac{\\pi}{3}+\\mathrm{i}\\sin\\tfrac{\\pi}{3}\\right)^{-4}\"></span></p><p><span data-math=\"\\displaystyle w_2=\\left(\\cos(-\\tfrac{\\pi}{4})+\\mathrm{i}\\sin(-\\tfrac{\\pi}{4})\\right)^3\"></span></p><ol type=\"i\"><li>Which of <span data-math=\"w_1\"></span> and <span data-math=\"w_2\"></span> has the larger modulus?</li><li>Which of <span data-math=\"w_1\"></span> and <span data-math=\"w_2\"></span> has the greater principal argument?</li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\begin{aligned}|w_1|&amp;=1^{-4}=1\\\\|w_2|&amp;=1^3=1\\end{aligned}\"></span></p><p>so they both have the same modulus</p>",
+      "<p>(ii)</p><p><span data-math=\"\\arg(w_1)=-4\\times\\tfrac{\\pi}{3}=-\\tfrac43\\pi\\quad\"></span> so principal argument is <span data-math=\"2\\pi-\\tfrac43\\pi=\\tfrac23\\pi\"></span></p><p><span data-math=\"\\arg(w_2)=3\\times-\\tfrac{\\pi}{4}=-\\tfrac34\\pi\\quad\"></span> so principal argument is <span data-math=\"-\\tfrac34\\pi\"></span></p><p>so <span data-math=\"w_1\"></span> has the greater principal argument</p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-de-moivres-theorem/level-1/q4",
+    "question": "<p><span data-math=\"\\displaystyle \\cos\\left(\\square\\,\\theta\\right)\\;\\square\\;\\mathrm{i}\\sin\\left(\\square\\,\\theta\\right)\"></span></p><p>A plus sign <span data-math=\"+\"></span> or a minus sign <span data-math=\"-\"></span> is placed into each of the boxes above.<br>How many expressions can you create in this way?<br>Write them all down, and express each in the form <span data-math=\"a\\left(\\cos b\\theta+\\mathrm{i}\\sin b\\theta\\right)\"></span>.<br>What do you get if you multiply all these expressions together?<br>What do you get if you add them all up?</p>",
+    "steps": [
+      "<p>There are <span data-math=\"2\\times2\\times2=8\"></span> expressions:</p><p><span data-math=\"\\begin{aligned}&amp;\\cos(\\theta)+\\mathrm{i}\\sin(\\theta)\\\\&amp;\\cos(\\theta)+\\mathrm{i}\\sin(-\\theta)=\\cos(-\\theta)+\\mathrm{i}\\sin(-\\theta)\\\\&amp;\\cos(-\\theta)+\\mathrm{i}\\sin(\\theta)=\\cos(\\theta)+\\mathrm{i}\\sin(\\theta)\\\\&amp;\\cos(-\\theta)+\\mathrm{i}\\sin(-\\theta)\\\\&amp;\\cos(\\theta)-\\mathrm{i}\\sin(\\theta)=\\cos(-\\theta)+\\mathrm{i}\\sin(-\\theta)\\\\&amp;\\cos(\\theta)-\\mathrm{i}\\sin(-\\theta)=\\cos(\\theta)+\\mathrm{i}\\sin(\\theta)\\\\&amp;\\cos(-\\theta)-\\mathrm{i}\\sin(\\theta)=\\cos(-\\theta)+\\mathrm{i}\\sin(-\\theta)\\\\&amp;\\cos(-\\theta)-\\mathrm{i}\\sin(-\\theta)=\\cos(\\theta)+\\mathrm{i}\\sin(\\theta)\\end{aligned}\"></span></p>",
+      "<p>Multiplying together gives modulus 1 and argument 0, so 1</p><p>Adding together gives <span data-math=\"8\\cos\\theta\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-de-moivres-theorem/level-1/q5",
+    "question": "<p>If <span data-math=\"\\omega\"></span> is a complex cube root of 1, find the value of <span data-math=\"(1+\\omega+2\\omega^2)^9\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\left(1+\\omega+2\\omega^2\\right)^9&amp;=\\left[(1+\\omega+\\omega^2)+\\omega^2\\right]^9\\\\&amp;=\\left(\\omega^2\\right)^9\\\\&amp;=\\omega^{18}\\\\&amp;=1\\end{aligned}\"></span></p><p>since <span data-math=\"1+\\omega+\\omega^2=0\"></span> for a complex cube root of unity</p><p>since <span data-math=\"\\omega^3=1\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-de-moivres-theorem/level-1/q6",
+    "question": "<p>Write the roots of <span data-math=\"z^8=1\"></span> in the form:</p><ol type=\"i\"><li><span data-math=\"r(\\cos\\theta+\\mathrm{i}\\sin\\theta)\"></span></li><li><span data-math=\"a+\\mathrm{i}b\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"z^8=1\"></span><br><span data-math=\"\\therefore\"></span> One root is <span data-math=\"z=1\"></span><br>Hence all the 8 roots lie on a circle in the Argand diagram of radius 1.<br>The 8 roots are symmetrically placed on the circle with one root being <span data-math=\"z=1\"></span>.</p><img src=\"resources/im/fcp2-de-moivres-theorem-l1-q6-solution.svg\" alt=\"Argand diagram of the eight roots of z to the power 8 equals 1: eight points equally spaced round the unit circle, at arguments 0, pi/4, pi/2, 3pi/4, pi, -3pi/4, -pi/2 and -pi/4.\">",
+      "<p>(i) All the roots have modulus 1</p><p>The arguments of the roots are <span data-math=\"0\"></span>, <span data-math=\"\\dfrac{\\pi}{4}\"></span>, <span data-math=\"\\dfrac{\\pi}{2}\"></span>, <span data-math=\"\\dfrac{3\\pi}{4}\"></span>, <span data-math=\"\\pi\"></span>, <span data-math=\"-\\dfrac{\\pi}{4}\"></span>, <span data-math=\"-\\dfrac{\\pi}{2}\"></span>, <span data-math=\"-\\dfrac{3\\pi}{4}\"></span>.</p><p>so the roots are <span data-math=\"\\cos\\theta+\\mathrm{i}\\sin\\theta\"></span> for these values of <span data-math=\"\\theta\"></span>.</p>",
+      "<p>(ii)</p><p><span data-math=\"\\begin{aligned}\\cos 0+\\mathrm{i}\\sin 0&amp;=1\\\\\\cos\\tfrac{\\pi}{4}+\\mathrm{i}\\sin\\tfrac{\\pi}{4}&amp;=\\tfrac{1}{\\sqrt2}(1+\\mathrm{i})\\\\\\cos\\tfrac{\\pi}{2}+\\mathrm{i}\\sin\\tfrac{\\pi}{2}&amp;=\\mathrm{i}\\\\\\cos\\tfrac{3\\pi}{4}+\\mathrm{i}\\sin\\tfrac{3\\pi}{4}&amp;=\\tfrac{1}{\\sqrt2}(-1+\\mathrm{i})\\\\\\cos\\pi+\\mathrm{i}\\sin\\pi&amp;=-1\\\\\\cos\\tfrac{\\pi}{4}-\\mathrm{i}\\sin\\tfrac{\\pi}{4}&amp;=\\tfrac{1}{\\sqrt2}(1-\\mathrm{i})\\\\\\cos\\tfrac{\\pi}{2}-\\mathrm{i}\\sin\\tfrac{\\pi}{2}&amp;=-\\mathrm{i}\\\\\\cos\\tfrac{3\\pi}{4}-\\mathrm{i}\\sin\\tfrac{3\\pi}{4}&amp;=\\tfrac{1}{\\sqrt2}(-1-\\mathrm{i})\\end{aligned}\"></span></p><p>The roots are <span data-math=\"1\"></span>, <span data-math=\"\\tfrac{1}{\\sqrt2}(1+\\mathrm{i})\"></span>, <span data-math=\"\\mathrm{i}\"></span>, <span data-math=\"\\tfrac{1}{\\sqrt2}(-1+\\mathrm{i})\"></span>, <span data-math=\"-1\"></span>, <span data-math=\"\\tfrac{1}{\\sqrt2}(1-\\mathrm{i})\"></span>, <span data-math=\"-\\mathrm{i}\"></span>, <span data-math=\"\\tfrac{1}{\\sqrt2}(-1-\\mathrm{i})\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-de-moivres-theorem/level-1/q7",
+    "question": "<p>If <span data-math=\"\\omega\"></span> is a complex seventh root of unity, find the other seventh roots of unity in terms of <span data-math=\"\\omega\"></span>.</p>",
+    "steps": [
+      "<p>If <span data-math=\"\\omega\"></span> is a complex seventh root of unity, <span data-math=\"\\omega^7=1\"></span> and <span data-math=\"\\omega\\neq1\"></span>,</p><p><span data-math=\"\\displaystyle (\\omega^2)^7=\\omega^{14}=1\"></span></p><p>so <span data-math=\"\\omega^2\"></span> is also a complex seventh root of unity and <span data-math=\"\\omega\\neq\\omega^2\"></span> (since <span data-math=\"\\omega\\neq1\"></span>)<br>so <span data-math=\"\\omega^2\"></span> is a different complex seventh root of unity.</p>",
+      "<p>Similarly <span data-math=\"\\left(\\omega^3\\right)^7=\\omega^{21}=1\"></span><br>so <span data-math=\"\\omega^3\"></span> is also a complex seventh root of unity and again <span data-math=\"\\omega^3\\neq\\omega^2\"></span> or <span data-math=\"\\omega\"></span></p>",
+      "<p>The seven roots of unity are <span data-math=\"\\omega\"></span>, <span data-math=\"\\omega^2\"></span>, <span data-math=\"\\omega^3\"></span>, <span data-math=\"\\omega^4\"></span>, <span data-math=\"\\omega^5\"></span>, <span data-math=\"\\omega^6\"></span> and <span data-math=\"\\omega^7\"></span> (which is 1).</p>"
+    ]
+  }
+]
