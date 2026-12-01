@@ -1,0 +1,33 @@
+[
+  {
+    "id": "im/fcp1-matrices-and-simultaneous-equations/level-1/q1",
+    "question": "<ol type=\"i\"><li>Find the inverse of the matrix <span data-math=\"\\mathbf{M}=\\begin{pmatrix}2&amp;3\\\\1&amp;-1\\end{pmatrix}\"></span>.</li><li>Use this inverse to solve the simultaneous equations<br><span data-math=\"\\begin{aligned}2x+3y&amp;=8\\\\x-y&amp;=-1\\end{aligned}\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\det\\mathbf{M}&amp;=-2-3=-5\\\\\\mathbf{M}^{-1}&amp;=-\\dfrac15\\begin{pmatrix}-1&amp;-3\\\\-1&amp;2\\end{pmatrix}=\\dfrac15\\begin{pmatrix}1&amp;3\\\\1&amp;-2\\end{pmatrix}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\begin{pmatrix}2&amp;3\\\\1&amp;-1\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}&amp;=\\begin{pmatrix}8\\\\-1\\end{pmatrix}\\\\\\begin{pmatrix}x\\\\y\\end{pmatrix}&amp;=\\begin{pmatrix}2&amp;3\\\\1&amp;-1\\end{pmatrix}^{-1}\\begin{pmatrix}8\\\\-1\\end{pmatrix}=\\dfrac15\\begin{pmatrix}1&amp;3\\\\1&amp;-2\\end{pmatrix}\\begin{pmatrix}8\\\\-1\\end{pmatrix}=\\dfrac15\\begin{pmatrix}5\\\\10\\end{pmatrix}=\\begin{pmatrix}1\\\\2\\end{pmatrix}\\end{aligned}\"></span><br>The solution is <span data-math=\"x=1\"></span>, <span data-math=\"y=2\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-simultaneous-equations/level-1/q2",
+    "question": "<p>Find the values of <span data-math=\"a\"></span> for which the simultaneous equations<br><span data-math=\"\\begin{aligned}ax+8y&amp;=1\\\\2x+ay&amp;=3\\end{aligned}\"></span><br>do not have a unique solution.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{No unique solution if }\\det\\begin{pmatrix}a&amp;8\\\\2&amp;a\\end{pmatrix}&amp;=0\\\\a^2-16&amp;=0\\\\a&amp;=\\pm4\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-simultaneous-equations/level-1/q3",
+    "question": "<ol type=\"i\"><li>Given that <span data-math=\"\\mathbf{A}=\\begin{pmatrix}-3&amp;2&amp;-1\\\\2&amp;-1&amp;3\\\\-1&amp;1&amp;1\\end{pmatrix}\"></span>, use your calculator to find <span data-math=\"\\mathbf{A}^{-1}\"></span>.</li><li>Hence find values of <span data-math=\"x\"></span>, <span data-math=\"y\"></span> and <span data-math=\"z\"></span> satisfying<br><span data-math=\"\\begin{aligned}-4x-3y+5z&amp;=3\\\\-5x-4y+7z&amp;=4\\\\x+y-z&amp;=0\\end{aligned}\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathbf{A}^{-1}=\\begin{pmatrix}-4&amp;-3&amp;5\\\\-5&amp;-4&amp;7\\\\1&amp;1&amp;-1\\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\begin{pmatrix}-4&amp;-3&amp;5\\\\-5&amp;-4&amp;7\\\\1&amp;1&amp;-1\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}&amp;=\\begin{pmatrix}3\\\\4\\\\0\\end{pmatrix}\\\\\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}&amp;=\\begin{pmatrix}-4&amp;-3&amp;5\\\\-5&amp;-4&amp;7\\\\1&amp;1&amp;-1\\end{pmatrix}^{-1}\\begin{pmatrix}3\\\\4\\\\0\\end{pmatrix}\\\\&amp;=\\begin{pmatrix}-3&amp;2&amp;-1\\\\2&amp;-1&amp;3\\\\-1&amp;1&amp;1\\end{pmatrix}\\begin{pmatrix}3\\\\4\\\\0\\end{pmatrix}\\\\&amp;=\\begin{pmatrix}-1\\\\2\\\\1\\end{pmatrix}\\end{aligned}\"></span><br>The solution is <span data-math=\"x=-1\"></span>, <span data-math=\"y=2\"></span>, <span data-math=\"z=1\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-simultaneous-equations/level-1/q4",
+    "question": "<p>The matrix equation <span data-math=\"\\begin{pmatrix}3&amp;6\\\\-2&amp;-4\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}a\\\\b\\end{pmatrix}\"></span> represents two simultaneous linear equations in <span data-math=\"x\"></span> and <span data-math=\"y\"></span>.</p><ol type=\"i\"><li>Write down the two equations.</li><li>Calculate the determinant of <span data-math=\"\\begin{pmatrix}3&amp;6\\\\-2&amp;-4\\end{pmatrix}\"></span>. What does this tell you about the solution of the equations in part (i)?</li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad 3x+6y&amp;=a\\\\-2x-4y&amp;=b\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\det\\begin{pmatrix}3&amp;6\\\\-2&amp;-4\\end{pmatrix}&amp;=-12+12=0\\end{aligned}\"></span><br>There is no unique solution to the equations in part (i).<br>If <span data-math=\"2a=-3b\"></span> the equations are consistent and have an infinite set of solutions.<br>If <span data-math=\"2a\\neq-3b\"></span> then the equations are inconsistent and have no solution.</p>"
+    ]
+  }
+]
