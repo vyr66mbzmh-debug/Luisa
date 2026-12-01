@@ -1,0 +1,48 @@
+[
+  {
+    "id": "im/fcp2-improper-integrals/level-1/q1",
+    "question": "<p>Which of the following are improper integrals? Give a reason for your decision in each case. (You do not need to attempt to carry out any integration).</p><ol type=\"a\"><li><span data-math=\"\\displaystyle\\int_{0}^{1}\\dfrac{1}{x}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle\\int_{1}^{2}\\dfrac{1}{x}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle\\int_{1}^{\\infty}\\dfrac{1}{x}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle\\int_{0}^{1}\\dfrac{1}{x-1}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle\\int_{0}^{2}\\dfrac{1}{x-1}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle\\int_{0}^{1}\\dfrac{1}{x+1}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle\\int_{-5}^{5}\\dfrac{1}{x+1}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle\\int_{0}^{1}\\ln x\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle\\int_{-1}^{1}\\ln(x+2)\\,\\mathrm{d}x\"></span></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\displaystyle\\int_{0}^{1}\\dfrac{1}{x}\\,\\mathrm{d}x\"></span> is an improper integral because <span data-math=\"\\dfrac{1}{x}\"></span> is not defined at <span data-math=\"x=0\"></span> which is one of the limits.</p>",
+      "<p>(b) <span data-math=\"\\displaystyle\\int_{1}^{2}\\dfrac{1}{x}\\,\\mathrm{d}x\"></span> is not an improper integral because <span data-math=\"\\dfrac{1}{x}\"></span> is defined for <span data-math=\"1\\le x\\le 2\"></span></p>",
+      "<p>(c) <span data-math=\"\\displaystyle\\int_{1}^{\\infty}\\dfrac{1}{x}\\,\\mathrm{d}x\"></span> is an improper integral because one of the limits is infinity</p>",
+      "<p>(d) <span data-math=\"\\displaystyle\\int_{0}^{1}\\dfrac{1}{x-1}\\,\\mathrm{d}x\"></span> is an improper integral because <span data-math=\"\\dfrac{1}{x-1}\"></span> is not defined at <span data-math=\"x=1\"></span> which is one of the limits</p>",
+      "<p>(e) <span data-math=\"\\displaystyle\\int_{0}^{2}\\dfrac{1}{x-1}\\,\\mathrm{d}x\"></span> is an improper integral because <span data-math=\"\\dfrac{1}{x-1}\"></span> is not defined at <span data-math=\"x=1\"></span> which is within the limits of the integral</p>",
+      "<p>(f) <span data-math=\"\\displaystyle\\int_{0}^{1}\\dfrac{1}{x+1}\\,\\mathrm{d}x\"></span> is not an improper integral because <span data-math=\"\\dfrac{1}{x+1}\"></span> is defined for <span data-math=\"0\\le x\\le 1\"></span></p>",
+      "<p>(g) <span data-math=\"\\displaystyle\\int_{-5}^{5}\\dfrac{1}{x+1}\\,\\mathrm{d}x\"></span> is an improper integral because <span data-math=\"\\dfrac{1}{x+1}\"></span> is not defined at <span data-math=\"x=-1\"></span> which is within the limits of the integral</p>",
+      "<p>(h) <span data-math=\"\\displaystyle\\int_{0}^{1}\\ln x\\,\\mathrm{d}x\"></span> is an improper integral because <span data-math=\"\\ln x\"></span> is not defined for <span data-math=\"x=0\"></span></p>",
+      "<p>(i) <span data-math=\"\\displaystyle\\int_{-1}^{1}\\ln(x+2)\\,\\mathrm{d}x\"></span> is not an improper integral because <span data-math=\"\\ln(x+2)\"></span> is defined for <span data-math=\"-1\\le x\\le 1\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-improper-integrals/level-1/q2",
+    "question": "<p>Find, if possible, the following improper integrals.</p><ol type=\"a\"><li><span data-math=\"\\displaystyle\\int_{0}^{1}\\dfrac{1}{\\sqrt{x}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle\\int_{1}^{\\infty}\\dfrac{1}{\\sqrt{x}}\\,\\mathrm{d}x\"></span></li></ol>",
+    "steps": [
+      "<p>(a)<br>The integrand is not defined at <span data-math=\"x=0\"></span>, so replace the limit of 0 with <span data-math=\"a\"></span></p><p><span data-math=\"\\begin{aligned}\\int_{a}^{1}\\dfrac{1}{\\sqrt{x}}\\,\\mathrm{d}x&amp;=\\int_{a}^{1}x^{-\\frac12}\\,\\mathrm{d}x\\\\&amp;=\\left[2x^{\\frac12}\\right]_{a}^{1}\\\\&amp;=2-2\\sqrt{a}\\end{aligned}\"></span></p><p>Take the limit as <span data-math=\"a\"></span> tends to 0</p><p><span data-math=\"\\begin{aligned}\\int_{0}^{1}\\dfrac{1}{\\sqrt{x}}\\,\\mathrm{d}x&amp;=\\lim_{a\\to0}\\left(2-2\\sqrt{a}\\right)\\\\&amp;=2\\end{aligned}\"></span></p>",
+      "<p>(b)<br>Replace the limit of <span data-math=\"\\infty\"></span> with <span data-math=\"a\"></span></p><p><span data-math=\"\\begin{aligned}\\int_{1}^{a}\\dfrac{1}{\\sqrt{x}}\\,\\mathrm{d}x&amp;=\\left[2x^{\\frac12}\\right]_{1}^{a}\\\\&amp;=2\\sqrt{a}-2\\end{aligned}\"></span></p><p>Take the limit as <span data-math=\"a\"></span> tends to <span data-math=\"\\infty\"></span></p><p><span data-math=\"\\displaystyle \\int_{1}^{\\infty}\\dfrac{1}{\\sqrt{x}}\\,\\mathrm{d}x=\\lim_{a\\to\\infty}\\left(2\\sqrt{a}-2\\right)\"></span></p><p>This is not defined, so the integral is not defined</p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-improper-integrals/level-1/q3",
+    "question": "<p>Find, if possible, the following improper integrals.</p><ol type=\"a\"><li><span data-math=\"\\displaystyle\\int_{0}^{1}\\dfrac{1}{x^4}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle\\int_{1}^{\\infty}\\dfrac{1}{x^4}\\,\\mathrm{d}x\"></span></li></ol>",
+    "steps": [
+      "<p>(a)<br>The integrand is not defined at <span data-math=\"x=0\"></span>, so replace the limit of 0 with <span data-math=\"a\"></span></p><p><span data-math=\"\\begin{aligned}\\int_{a}^{1}\\dfrac{1}{x^4}\\,\\mathrm{d}x&amp;=\\int_{a}^{1}x^{-4}\\,\\mathrm{d}x\\\\&amp;=\\left[-\\frac13x^{-3}\\right]_{a}^{1}\\\\&amp;=-\\frac13+\\dfrac{1}{3a^3}\\end{aligned}\"></span></p><p>Take the limit as <span data-math=\"a\"></span> tends to 0</p><p><span data-math=\"\\displaystyle \\int_{0}^{1}\\dfrac{1}{x^4}\\,\\mathrm{d}x=\\lim_{a\\to0}\\left(-\\frac13+\\dfrac{1}{3a^3}\\right)\"></span></p><p>This is not defined so the integral is not defined</p>",
+      "<p>(b)<br>Replace the limit of <span data-math=\"\\infty\"></span> with <span data-math=\"a\"></span></p><p><span data-math=\"\\begin{aligned}\\int_{1}^{a}\\dfrac{1}{x^4}\\,\\mathrm{d}x&amp;=\\int_{1}^{a}x^{-4}\\,\\mathrm{d}x\\\\&amp;=\\left[-\\frac13x^{-3}\\right]_{1}^{a}\\\\&amp;=-\\dfrac{1}{3a^3}+\\frac13\\end{aligned}\"></span></p><p>Take the limit as <span data-math=\"a\"></span> tends to <span data-math=\"\\infty\"></span></p><p><span data-math=\"\\begin{aligned}\\int_{1}^{\\infty}\\dfrac{1}{x^4}\\,\\mathrm{d}x&amp;=\\lim_{a\\to\\infty}\\left(-\\dfrac{1}{3a^3}+\\frac13\\right)\\\\&amp;=\\frac13\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-improper-integrals/level-1/q4",
+    "question": "<p>Find the value of <span data-math=\"\\displaystyle\\int_{-1}^{1}\\dfrac{1}{x^{\\frac23}}\\,\\mathrm{d}x\"></span>.</p>",
+    "steps": [
+      "<p>The integrand is not defined at <span data-math=\"x=0\"></span> which is within the limits of the integral, so split the integral into two separate integrals and replace the limits of 0 with <span data-math=\"a\"></span> and <span data-math=\"b\"></span>. Note that you cannot use the same letter for both, as there is a discontinuity at <span data-math=\"x=0\"></span> so <span data-math=\"a\"></span> and <span data-math=\"b\"></span> do not have the same value</p><p><span data-math=\"\\begin{aligned}&amp;\\int_{-1}^{a}\\dfrac{1}{x^{\\frac23}}\\,\\mathrm{d}x+\\int_{b}^{1}\\dfrac{1}{x^{\\frac23}}\\,\\mathrm{d}x\\\\&amp;\\quad=\\int_{-1}^{a}x^{-\\frac23}\\,\\mathrm{d}x+\\int_{b}^{1}x^{-\\frac23}\\,\\mathrm{d}x\\\\&amp;\\quad=\\left[3x^{\\frac13}\\right]_{-1}^{a}+\\left[3x^{\\frac13}\\right]_{b}^{1}\\\\&amp;\\quad=3a^{\\frac13}-3(-1)+3(1)-3b^{\\frac13}\\\\&amp;\\quad=3a^{\\frac13}-3b^{\\frac13}+6\\end{aligned}\"></span></p><p>Take the limit as <span data-math=\"a\"></span> and <span data-math=\"b\"></span> tend to 0</p><p><span data-math=\"\\begin{aligned}\\int_{-1}^{1}\\dfrac{1}{x^{\\frac23}}\\,\\mathrm{d}x&amp;=\\lim_{a,b\\to0}\\left(3a^{\\frac13}-3b^{\\frac13}+6\\right)\\\\&amp;=6\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-improper-integrals/level-1/q5",
+    "question": "<p>Find the area of the shaded region enclosed between the coordinate axes and the curve <span data-math=\"y=\\dfrac{2}{\\sqrt{x}}-1\"></span>.</p><img src=\"resources/im/fcp2-improper-integrals-l1-q5.svg\" alt=\"Curve y = 2 over root x minus 1 falling steeply from beside the positive y-axis, crossing the x-axis and continuing slightly below it; the region between the curve and the positive coordinate axes is shaded.\">",
+    "steps": [
+      "<p><span data-math=\"y=\\dfrac{2}{\\sqrt{x}}-1\"></span><br>When <span data-math=\"y=0\"></span>, <span data-math=\"\\ \\dfrac{2}{\\sqrt{x}}=1\\ \\Rightarrow\\ \\sqrt{x}=2\\ \\Rightarrow\\ x=4\"></span></p>",
+      "<p>The required integral is <span data-math=\"\\displaystyle\\int_{0}^{4}\\left(\\dfrac{2}{\\sqrt{x}}-1\\right)\\,\\mathrm{d}x\"></span>. Since <span data-math=\"\\dfrac{2}{\\sqrt{x}}\"></span> is undefined at <span data-math=\"x=0\"></span>, replace the limit of 0 with <span data-math=\"a\"></span></p><p><span data-math=\"\\begin{aligned}\\int_{a}^{4}\\left(\\dfrac{2}{\\sqrt{x}}-1\\right)\\,\\mathrm{d}x&amp;=\\int_{a}^{4}\\left(2x^{-\\frac12}-1\\right)\\,\\mathrm{d}x\\\\&amp;=\\left[4x^{\\frac12}-x\\right]_{a}^{4}\\\\&amp;=4\\sqrt{4}-4-\\left(4\\sqrt{a}-a\\right)\\\\&amp;=4-4\\sqrt{a}+a\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}\\text{Area}&amp;=\\lim_{a\\to0}\\left(4-4\\sqrt{a}+a\\right)\\\\&amp;=4\\end{aligned}\"></span></p>"
+    ]
+  }
+]

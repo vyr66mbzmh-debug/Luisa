@@ -1,0 +1,11 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=3.2cm,y=2.4cm,font=\small]
+\draw[thick] (0,0)--(1,0)--(1,0.78615)--cycle;
+\draw (0.28,0) arc[start angle=0,end angle=30,x radius=0.28,y radius=0.28];
+\node at (0.36,0.11) {$\theta$};
+\node[below] at (0.5,0) {$1$};
+\node[right] at (1,0.39308) {$\mu$};
+\node[above left,inner sep=2pt] at (0.5,0.39308) {$\dfrac{1}{\mu}$};
+\end{tikzpicture}
+\end{document}
