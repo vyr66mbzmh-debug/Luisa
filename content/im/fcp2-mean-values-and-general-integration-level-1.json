@@ -1,0 +1,29 @@
+[
+  {
+    "id": "im/fcp2-mean-values-and-general-integration/level-1/q1",
+    "question": "<p>Find the mean value of the following functions.</p><ol type=\"i\"><li><span data-math=\"\\mathrm{f}(x)=x^3\"></span> between <span data-math=\"x=0\"></span> and <span data-math=\"x=1\"></span></li><li><span data-math=\"\\mathrm{f}(x)=\\sqrt{x}\"></span> between <span data-math=\"x=0\"></span> and <span data-math=\"x=4\"></span></li><li><span data-math=\"\\mathrm{f}(x)=1-x^2\"></span> between <span data-math=\"x=-1\"></span> and <span data-math=\"x=1\"></span></li><li><span data-math=\"\\mathrm{f}(x)=1-\\dfrac{1}{x^2}\"></span> between <span data-math=\"x=1\"></span> and <span data-math=\"x=2\"></span></li><li><span data-math=\"\\mathrm{f}(x)=x^2+1\"></span> between <span data-math=\"x=-1\"></span> and <span data-math=\"x=2\"></span></li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\begin{aligned}\\text{Mean value}&amp;=\\frac{1}{1-0}\\int_{0}^{1}x^3\\,\\mathrm{d}x\\\\&amp;=\\left[\\tfrac14x^4\\right]_{0}^{1}\\\\&amp;=\\tfrac14(1-0)\\\\&amp;=\\tfrac14\\end{aligned}\"></span></p>",
+      "<p>(ii)</p><p><span data-math=\"\\begin{aligned}\\text{Mean value}&amp;=\\frac{1}{4-0}\\int_{0}^{4}x^{\\frac12}\\,\\mathrm{d}x\\\\&amp;=\\tfrac14\\left[\\tfrac23x^{\\frac32}\\right]_{0}^{4}\\\\&amp;=\\tfrac16(8-0)\\\\&amp;=\\tfrac43\\end{aligned}\"></span></p>",
+      "<p>(iii)</p><p><span data-math=\"\\begin{aligned}\\text{Mean value}&amp;=\\frac{1}{1-(-1)}\\int_{-1}^{1}(1-x^2)\\,\\mathrm{d}x\\\\&amp;=\\tfrac12\\left[x-\\tfrac13x^3\\right]_{-1}^{1}\\\\&amp;=\\tfrac12\\left(1-\\tfrac13-\\left(-1+\\tfrac13\\right)\\right)\\\\&amp;=\\tfrac12\\times\\tfrac43\\\\&amp;=\\tfrac23\\end{aligned}\"></span></p>",
+      "<p>(iv)</p><p><span data-math=\"\\begin{aligned}\\text{Mean value}&amp;=\\frac{1}{2-1}\\int_{1}^{2}\\left(1-\\frac{1}{x^2}\\right)\\,\\mathrm{d}x\\\\&amp;=\\left[x+\\frac1x\\right]_{1}^{2}\\\\&amp;=2+\\tfrac12-(1+1)\\\\&amp;=\\tfrac12\\end{aligned}\"></span></p>",
+      "<p>(v)</p><p><span data-math=\"\\begin{aligned}\\text{Mean value}&amp;=\\frac{1}{2-(-1)}\\int_{-1}^{2}(x^2+1)\\,\\mathrm{d}x\\\\&amp;=\\tfrac13\\left[\\tfrac13x^3+x\\right]_{-1}^{2}\\\\&amp;=\\tfrac13\\left(\\tfrac83+2-\\left(-\\tfrac13-1\\right)\\right)\\\\&amp;=2\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-mean-values-and-general-integration/level-1/q2",
+    "question": "<p>Find the following integrals.</p><ol type=\"i\"><li><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{4-x^2}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{1-4x^2}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{x^2-4}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{4x^2-1}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{4+x^2}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{1+4x^2}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int \\frac{1}{4+x^2}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int \\frac{1}{1+4x^2}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int \\frac{1}{4-x^2}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int \\frac{1}{1-4x^2}\\,\\mathrm{d}x\"></span></li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{4-x^2}}\\,\\mathrm{d}x=\\arcsin\\left(\\frac{x}{2}\\right)+c\"></span></p>",
+      "<p>(ii)</p><p><span data-math=\"\\begin{aligned}\\int \\frac{1}{\\sqrt{1-4x^2}}\\,\\mathrm{d}x&amp;=\\int\\frac{1}{2\\sqrt{\\frac14-x^2}}\\,\\mathrm{d}x\\\\&amp;=\\tfrac12\\arcsin\\left(\\frac{x}{\\frac12}\\right)+c\\\\&amp;=\\tfrac12\\arcsin(2x)+c\\end{aligned}\"></span></p>",
+      "<p>(iii)</p><p><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{x^2-4}}\\,\\mathrm{d}x=\\operatorname{arcosh}\\left(\\frac{x}{2}\\right)+c\"></span></p>",
+      "<p>(iv)</p><p><span data-math=\"\\begin{aligned}\\int \\frac{1}{\\sqrt{4x^2-1}}\\,\\mathrm{d}x&amp;=\\int\\frac{1}{2\\sqrt{x^2-\\frac14}}\\,\\mathrm{d}x\\\\&amp;=\\tfrac12\\operatorname{arcosh}\\left(\\frac{x}{\\frac12}\\right)+c\\\\&amp;=\\tfrac12\\operatorname{arcosh}(2x)+c\\end{aligned}\"></span></p>",
+      "<p>(v)</p><p><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{4+x^2}}\\,\\mathrm{d}x=\\operatorname{arsinh}\\left(\\frac{x}{2}\\right)+c\"></span></p>",
+      "<p>(vi)</p><p><span data-math=\"\\begin{aligned}\\int \\frac{1}{\\sqrt{1+4x^2}}\\,\\mathrm{d}x&amp;=\\int\\frac{1}{2\\sqrt{\\frac14+x^2}}\\,\\mathrm{d}x\\\\&amp;=\\tfrac12\\operatorname{arsinh}\\left(\\frac{x}{\\frac12}\\right)+c\\\\&amp;=\\tfrac12\\operatorname{arsinh}(2x)+c\\end{aligned}\"></span></p>",
+      "<p>(vii)</p><p><span data-math=\"\\displaystyle \\int \\frac{1}{4+x^2}\\,\\mathrm{d}x=\\tfrac12\\arctan\\left(\\frac{x}{2}\\right)+c\"></span></p>",
+      "<p>(viii)</p><p><span data-math=\"\\begin{aligned}\\int \\frac{1}{1+4x^2}\\,\\mathrm{d}x&amp;=\\frac14\\int\\frac{1}{\\frac14+x^2}\\,\\mathrm{d}x\\\\&amp;=\\tfrac14\\times\\frac{1}{\\frac12}\\arctan\\left(\\frac{x}{\\frac12}\\right)+c\\\\&amp;=\\tfrac12\\arctan(2x)+c\\end{aligned}\"></span></p>",
+      "<p>(ix)</p><p><span data-math=\"\\displaystyle \\int \\frac{1}{4-x^2}\\,\\mathrm{d}x=\\tfrac12\\operatorname{artanh}\\left(\\frac{x}{2}\\right)+c\"></span></p>",
+      "<p>(x)</p><p><span data-math=\"\\begin{aligned}\\int \\frac{1}{1-4x^2}\\,\\mathrm{d}x&amp;=\\frac14\\int\\frac{1}{\\frac14-x^2}\\,\\mathrm{d}x\\\\&amp;=\\frac14\\times\\frac{1}{\\frac12}\\operatorname{artanh}\\left(\\frac{x}{\\frac12}\\right)+c\\\\&amp;=\\tfrac12\\operatorname{artanh}(2x)+c\\end{aligned}\"></span></p>"
+    ]
+  }
+]
