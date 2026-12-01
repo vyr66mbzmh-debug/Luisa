@@ -1,0 +1,40 @@
+[
+  {
+    "id": "im/fcp2-inverse-hyperbolic-functions/level-1/q1",
+    "question": "<p>Find the exact values of</p><ol type=\"i\"><li><span data-math=\"\\operatorname{arsinh}3\"></span></li><li><span data-math=\"\\operatorname{arcosh}\\tfrac53\"></span></li><li><span data-math=\"\\operatorname{artanh}\\tfrac58\"></span></li><li><span data-math=\"\\operatorname{arsinh}(-2)\"></span></li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\displaystyle \\operatorname{arsinh}3=\\ln\\left(3+\\sqrt{3^2+1}\\right)=\\ln\\left(3+\\sqrt{10}\\right)\"></span></p>",
+      "<p>(ii)</p><p><span data-math=\"\\begin{aligned}\\operatorname{arcosh}\\tfrac53&amp;=\\ln\\left(\\tfrac53+\\sqrt{\\tfrac{25}{9}-1}\\right)\\\\&amp;=\\ln\\left(\\tfrac53+\\sqrt{\\tfrac{16}{9}}\\right)\\\\&amp;=\\ln3\\end{aligned}\"></span></p>",
+      "<p>(iii)</p><p><span data-math=\"\\displaystyle \\operatorname{artanh}\\tfrac58=\\frac12\\ln\\left(\\frac{1+\\frac58}{1-\\frac58}\\right)=\\frac12\\ln\\left(\\frac{13}{3}\\right)\"></span></p>",
+      "<p>(iv)</p><p><span data-math=\"\\displaystyle \\operatorname{arsinh}(-2)=\\ln\\left(-2+\\sqrt{2^2+1}\\right)=\\ln\\left(-2+\\sqrt5\\right)\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-inverse-hyperbolic-functions/level-1/q2",
+    "question": "<ol type=\"i\"><li>Prove that <span data-math=\"\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(\\operatorname{arcosh} x)=\\frac{1}{\\sqrt{x^2-1}}\"></span></li><li>Differentiate <span data-math=\"\\operatorname{arcosh}(2x+1)\"></span>.</li><li>Differentiate <span data-math=\"\\mathrm{e}^{4x}\\operatorname{arcosh}(2x+1)\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\begin{aligned}y&amp;=\\operatorname{arcosh} x\\\\\\cosh y&amp;=x\\\\\\sinh y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}&amp;=1\\\\\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}&amp;=\\frac{1}{\\sinh y}=\\frac{1}{\\sqrt{\\cosh^2y-1}}=\\frac{1}{\\sqrt{x^2-1}}\\end{aligned}\"></span></p>",
+      "<p>(ii)</p><p><span data-math=\"\\begin{aligned}\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\operatorname{arcosh}(2x+1)&amp;=2\\times\\frac{1}{\\sqrt{(2x+1)^2-1}}\\\\&amp;=\\frac{2}{\\sqrt{4x^2+4x+1-1}}\\\\&amp;=\\frac{2}{\\sqrt{4x^2+4x}}\\\\&amp;=\\frac{1}{\\sqrt{x^2+x}}\\end{aligned}\"></span></p>",
+      "<p>(iii)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\mathrm{e}^{4x}\\operatorname{arcosh}(2x+1)\\right)\"></span></p><p><span data-math=\"\\displaystyle =4\\mathrm{e}^{4x}\\operatorname{arcosh}(2x+1)+\\frac{\\mathrm{e}^{4x}}{\\sqrt{x^2+x}}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-inverse-hyperbolic-functions/level-1/q3",
+    "question": "<p>Find</p><ol type=\"i\"><li><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{x^2+9}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{x^2-9}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{9x^2+1}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{9x^2-1}}\\,\\mathrm{d}x\"></span></li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{x^2+9}}\\,\\mathrm{d}x=\\operatorname{arsinh}\\frac{x}{3}+c\"></span></p>",
+      "<p>(ii)</p><p><span data-math=\"\\displaystyle \\int \\frac{1}{\\sqrt{x^2-9}}\\,\\mathrm{d}x=\\operatorname{arcosh}\\frac{x}{3}+c\"></span></p>",
+      "<p>(iii)</p><p><span data-math=\"\\begin{aligned}\\int \\frac{1}{\\sqrt{9x^2+1}}\\,\\mathrm{d}x&amp;=\\frac13\\int \\frac{1}{\\sqrt{x^2+\\frac19}}\\,\\mathrm{d}x\\\\&amp;=\\frac13\\operatorname{arsinh}\\frac{x}{\\frac13}+c\\\\&amp;=\\frac13\\operatorname{arsinh}3x+c\\end{aligned}\"></span></p>",
+      "<p>(iv)</p><p><span data-math=\"\\begin{aligned}\\int \\frac{1}{\\sqrt{9x^2-1}}\\,\\mathrm{d}x&amp;=\\frac13\\int \\frac{1}{\\sqrt{x^2-\\frac19}}\\,\\mathrm{d}x\\\\&amp;=\\frac13\\operatorname{arcosh}\\frac{x}{\\frac13}+c\\\\&amp;=\\frac13\\operatorname{arcosh}3x+c\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-inverse-hyperbolic-functions/level-1/q4",
+    "question": "<p>Find, giving your answers to 3 s.f.,</p><ol type=\"i\"><li><span data-math=\"\\displaystyle \\int_{0}^{1}\\frac{1}{\\sqrt{x^2+4}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int_{0.5}^{1}\\frac{1}{\\sqrt{16x^2-1}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle \\int_{1}^{2}\\frac{1}{\\sqrt{4x^2+3}}\\,\\mathrm{d}x\"></span></li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\begin{aligned}\\int_{0}^{1}\\frac{1}{\\sqrt{x^2+4}}\\,\\mathrm{d}x&amp;=\\left[\\ln\\left(x+\\sqrt{x^2+4}\\right)\\right]_0^1\\\\&amp;=\\ln(1+\\sqrt5)-\\ln2\\\\&amp;=0.481\\ \\text{(3 s.f.)}\\end{aligned}\"></span></p>",
+      "<p>(ii)</p><p><span data-math=\"\\begin{aligned}\\int_{0.5}^{1}\\frac{1}{\\sqrt{16x^2-1}}\\,\\mathrm{d}x&amp;=\\frac14\\int_{0.5}^{1}\\frac{1}{\\sqrt{x^2-\\frac1{16}}}\\,\\mathrm{d}x\\\\&amp;=\\frac14\\left[\\ln\\left(x+\\sqrt{x^2-\\tfrac1{16}}\\right)\\right]_{0.5}^1\\\\&amp;=\\frac14\\left(\\ln(1+\\tfrac14\\sqrt{15})-\\ln(\\tfrac12+\\tfrac14\\sqrt3)\\right)\\\\&amp;=0.187\\ \\text{(3 s.f.)}\\end{aligned}\"></span></p>",
+      "<p>(iii)</p><p><span data-math=\"\\begin{aligned}\\int_{1}^{2}\\frac{1}{\\sqrt{4x^2+3}}\\,\\mathrm{d}x&amp;=\\frac12\\int_{1}^{2}\\frac{1}{\\sqrt{x^2+\\frac34}}\\,\\mathrm{d}x\\\\&amp;=\\frac12\\left[\\ln\\left(x+\\sqrt{x^2+\\tfrac34}\\right)\\right]_1^2\\\\&amp;=\\frac12\\left(\\ln(2+\\tfrac12\\sqrt{19})-\\ln(1+\\tfrac12\\sqrt7)\\right)\\\\&amp;=0.294\\ \\text{(3 s.f.)}\\end{aligned}\"></span></p>"
+    ]
+  }
+]

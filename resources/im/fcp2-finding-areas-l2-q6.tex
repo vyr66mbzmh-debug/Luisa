@@ -1,0 +1,9 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=5cm,y=5cm,font=\small]
+\draw[black!70] (-0.75,0)--(0.6,0);
+\draw[black!70] (0,-0.4)--(0,0.75);
+\draw[red!90!black,very thick,line cap=round,domain=1.570796:6.283185,samples=241,smooth,variable=\t] plot ({cos(\t r)/(\t)},{sin(\t r)/(\t)});
+\draw[black!60] (0,0) circle[radius=1.8pt];
+\end{tikzpicture}
+\end{document}

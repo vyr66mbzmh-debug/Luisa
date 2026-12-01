@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1.7cm,y=1.7cm,font=\small]
+\fill[black!20] (0,0)--plot[domain=90:180,samples=91,smooth,variable=\t] ({(1+cos(\t))*cos(\t)},{(1+cos(\t))*sin(\t)})--cycle;
+\draw[black!45] (-1.6,0)--(2.4,0);
+\draw[black!45] (0,-1.55)--(0,1.55);
+\draw[blue!70,thin] (0,0) circle[radius=1];
+\draw[red!90!black,very thick,line cap=round,domain=0:180,samples=121,smooth,variable=\t] plot ({(1+cos(\t))*cos(\t)},{(1+cos(\t))*sin(\t)});
+\draw[red!90!black,very thick,line cap=round,domain=180:360,samples=121,smooth,variable=\t] plot ({(1+cos(\t))*cos(\t)},{(1+cos(\t))*sin(\t)});
+\draw[black!60] (0,0) circle[radius=1.8pt];
+\node[anchor=east,inner sep=2pt,text=blue!80!black] at (-0.9500,0.5200) {$r=a$};
+\node[anchor=west,inner sep=2pt,text=red!80!black] at (1.5200,1.1800) {$r=a(1+\cos\theta)$};
+\end{tikzpicture}
+\end{document}

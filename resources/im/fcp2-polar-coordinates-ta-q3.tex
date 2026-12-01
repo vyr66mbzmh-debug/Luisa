@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.3cm,y=0.3cm,font=\small]
+\fill[black!14] (0,0)--(-3.14159,0)--plot[domain=3.141593:6.283185,samples=121,smooth,variable=\t] ({(\t)*cos(\t r)},{(\t)*sin(\t r)})--cycle;
+\draw[black!45] (-11.5,0)--(14,0);
+\draw[black!45] (0,-12)--(0,9);
+\draw[red!90!black,very thick,line cap=round,domain=0.000000:12.566371,samples=481,smooth,variable=\t] plot ({(\t)*cos(\t r)},{(\t)*sin(\t r)});
+\draw[black!60] (0,0) circle[radius=1.8pt];
+\fill (-3.14159,0) circle[radius=1.4pt];
+\fill (6.28319,0) circle[radius=1.4pt];
+\node[anchor=north east,inner sep=1pt] at (-3.5916,-0.2000) {$A$};
+\node[anchor=north west,inner sep=1pt] at (6.6332,-0.2000) {$B$};
+\end{tikzpicture}
+\end{document}

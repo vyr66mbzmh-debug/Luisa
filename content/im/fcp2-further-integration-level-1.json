@@ -1,0 +1,26 @@
+[
+  {
+    "id": "im/fcp2-further-integration/level-1/q1",
+    "question": "<p>Find the following integrals.</p><ol type=\"i\"><li><span data-math=\"\\displaystyle\\int \\dfrac{1}{\\sqrt{2x-x^2}}\\,\\mathrm{d}x\"></span></li><li><span data-math=\"\\displaystyle\\int \\dfrac{1}{x^2+4x+5}\\,\\mathrm{d}x\"></span></li></ol>",
+    "steps": [
+      "<p>(i)<br><span data-math=\"\\begin{aligned}2x-x^2&amp;=-(x^2-2x)\\\\&amp;=-\\left[(x-1)^2-1\\right]\\\\&amp;=1-(x-1)^2\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}\\int \\dfrac{1}{\\sqrt{2x-x^2}}\\,\\mathrm{d}x&amp;=\\int \\dfrac{1}{\\sqrt{1-(x-1)^2}}\\,\\mathrm{d}x\\\\&amp;=\\arcsin(x-1)+c\\end{aligned}\"></span></p>",
+      "<p>(ii)<br><span data-math=\"\\begin{aligned}x^2+4x+5&amp;=(x+2)^2-4+5\\\\&amp;=1+(x+2)^2\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}\\int \\dfrac{1}{x^2+4x+5}\\,\\mathrm{d}x&amp;=\\int \\dfrac{1}{1+(x+2)^2}\\,\\mathrm{d}x\\\\&amp;=\\arctan(x+2)+c\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-further-integration/level-1/q2",
+    "question": "<p>(i) Write <span data-math=\"\\displaystyle \\dfrac{8}{(x+2)(x^2+4)}\"></span> in partial fractions.</p><p>(ii) Hence evaluate <span data-math=\"\\displaystyle \\int_{0}^{2}\\dfrac{8}{(x+2)(x^2+4)}\\,\\mathrm{d}x\"></span>.</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\dfrac{8}{(x+2)(x^2+4)}=\\dfrac{A}{x+2}+\\dfrac{Bx+C}{x^2+4}\"></span><br><span data-math=\"8=A(x^2+4)+(Bx+C)(x+2)\"></span><br>Putting <span data-math=\"x=-2\\ \\Rightarrow\\ 8=8A\\ \\Rightarrow\\ A=1\"></span><br>Putting <span data-math=\"x=0\\ \\Rightarrow\\ 8=4A+2C\\ \\Rightarrow\\ 8=4+2C\\ \\Rightarrow\\ C=2\"></span><br>Equating coefficients of <span data-math=\"x^2\\ \\Rightarrow\\ 0=A+B\\ \\Rightarrow\\ B=-A=-1\"></span><br><span data-math=\"\\dfrac{8}{(x+2)(x^2+4)}=\\dfrac{1}{x+2}+\\dfrac{2-x}{x^2+4}\"></span></p>",
+      "<p>(ii)<br><span data-math=\"\\begin{aligned}&amp;\\int_{0}^{2}\\dfrac{8}{(x+2)(x^2+4)}\\,\\mathrm{d}x\\\\&amp;=\\int_{0}^{2}\\left(\\dfrac{1}{x+2}-\\dfrac{x}{x^2+4}+\\dfrac{2}{x^2+4}\\right)\\,\\mathrm{d}x\\\\&amp;=\\left[\\ln|x+2|-\\tfrac12\\ln(x^2+4)+2\\times\\tfrac12\\arctan\\tfrac{x}{2}\\right]_0^2\\\\&amp;=\\ln4-\\tfrac12\\ln8+\\arctan1\\\\&amp;\\qquad-\\left(\\ln2-\\tfrac12\\ln4+\\arctan0\\right)\\\\&amp;=2\\ln2-\\tfrac32\\ln2+\\tfrac14\\pi-\\ln2+\\tfrac12\\times2\\ln2\\\\&amp;=\\tfrac12\\ln2+\\tfrac14\\pi\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-further-integration/level-1/q3",
+    "question": "<p>(i) Use the substitution <span data-math=\"x=\\tfrac12\\sin u\"></span> to find <span data-math=\"\\displaystyle \\int \\sqrt{1-4x^2}\\,\\mathrm{d}x\"></span></p><p>(ii) Use the substitution <span data-math=\"x=2\\tan u\"></span> to evaluate <span data-math=\"\\displaystyle \\int_{0}^{2}\\dfrac{1}{(4+x^2)^{\\frac32}}\\,\\mathrm{d}x\"></span></p>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\displaystyle \\int \\sqrt{1-4x^2}\\,\\mathrm{d}x\"></span><br>Let <span data-math=\"x=\\tfrac12\\sin u\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}x}{\\mathrm{d}u}=\\tfrac12\\cos u\\ \\Rightarrow\\ \\mathrm{d}x=\\tfrac12\\cos u\\,\\mathrm{d}u\"></span></p><p><span data-math=\"\\begin{aligned}&amp;\\int \\sqrt{1-4x^2}\\,\\mathrm{d}x\\\\&amp;=\\int \\sqrt{1-4\\times\\tfrac14\\sin^2u}\\times\\tfrac12\\cos u\\,\\mathrm{d}u\\\\&amp;=\\int \\tfrac12\\sqrt{1-\\sin^2u}\\times\\cos u\\,\\mathrm{d}u\\\\&amp;=\\int \\tfrac12\\cos^2u\\,\\mathrm{d}u\\\\&amp;=\\int \\tfrac14(\\cos2u+1)\\,\\mathrm{d}u\\\\&amp;=\\tfrac14\\times\\tfrac12\\sin2u+\\tfrac14u+c\\\\&amp;=\\tfrac14\\sin u\\cos u+\\tfrac14u+c\\\\&amp;=\\tfrac14\\sin u\\sqrt{1-\\sin^2u}+\\tfrac14u+c\\\\&amp;=\\tfrac14\\times2x\\sqrt{1-(2x)^2}+\\tfrac14\\arcsin2x+c\\\\&amp;=\\tfrac12x\\sqrt{1-4x^2}+\\tfrac14\\arcsin2x+c\\end{aligned}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\displaystyle \\int_{0}^{2}\\dfrac{1}{(4+x^2)^{\\frac32}}\\,\\mathrm{d}x\"></span><br>Let <span data-math=\"x=2\\tan u\\ \\Rightarrow\\ \\dfrac{\\mathrm{d}x}{\\mathrm{d}u}=2\\sec^2u\\ \\Rightarrow\\ \\mathrm{d}x=2\\sec^2u\\,\\mathrm{d}u\"></span><br>When <span data-math=\"x=0\"></span>, <span data-math=\"0=2\\tan u\\ \\Rightarrow\\ u=0\"></span><br>When <span data-math=\"x=2\"></span>, <span data-math=\"2=2\\tan u\\ \\Rightarrow\\ \\tan u=1\\ \\Rightarrow\\ u=\\frac{\\pi}{4}\"></span></p><p><span data-math=\"\\begin{aligned}&amp;\\int_{0}^{2}\\dfrac{1}{(4+x^2)^{\\frac32}}\\,\\mathrm{d}x\\\\&amp;=\\int_{0}^{\\frac{\\pi}{4}}\\dfrac{1}{(4+4\\tan^2u)^{\\frac32}}\\times2\\sec^2u\\,\\mathrm{d}u\\\\&amp;=\\int_{0}^{\\frac{\\pi}{4}}\\dfrac{1}{8(1+\\tan^2u)^{\\frac32}}\\times2\\sec^2u\\,\\mathrm{d}u\\\\&amp;=\\frac14\\int_{0}^{\\frac{\\pi}{4}}\\dfrac{1}{(\\sec^2u)^{\\frac32}}\\times\\sec^2u\\,\\mathrm{d}u\\\\&amp;=\\frac14\\int_{0}^{\\frac{\\pi}{4}}\\dfrac{1}{\\sec^3u}\\times\\sec^2u\\,\\mathrm{d}u\\\\&amp;=\\frac14\\int_{0}^{\\frac{\\pi}{4}}\\dfrac{1}{\\sec u}\\,\\mathrm{d}u\\\\&amp;=\\int_{0}^{\\frac{\\pi}{4}}\\tfrac14\\cos u\\,\\mathrm{d}u\\\\&amp;=\\left[\\tfrac14\\sin u\\right]_{0}^{\\frac{\\pi}{4}}\\\\&amp;=\\tfrac14\\left(\\sin\\tfrac{\\pi}{4}-\\sin0\\right)\\\\&amp;=\\frac{1}{4\\sqrt2}\\end{aligned}\"></span></p>"
+    ]
+  }
+]

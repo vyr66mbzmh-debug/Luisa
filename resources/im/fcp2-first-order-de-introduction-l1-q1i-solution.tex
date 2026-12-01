@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,font=\scriptsize]
+\draw[-{Stealth[length=2.2mm]}] (-3.3,0)--(3.5,0) node[right,inner sep=2pt]{$x$};
+\draw[-{Stealth[length=2.2mm]}] (0,-3.3)--(0,4.4) node[above,inner sep=2pt]{$y$};
+\draw[thick] (0,0) circle[radius=1.00000];
+\draw[thick] (0,0) circle[radius=2.82843];
+\draw[thick] (0,0) circle[radius=2.00000];
+\draw (-3,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north east,inner sep=2pt] at (-3,0){$-3$};
+\draw (-2,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north west,inner sep=2pt] at (-2,0){$-2$};
+\draw (-1,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north west,inner sep=2pt] at (-1,0){$-1$};
+\draw (1,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north east,inner sep=2pt] at (1,0){$1$};
+\draw (2,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north east,inner sep=2pt] at (2,0){$2$};
+\draw (3,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north west,inner sep=2pt] at (3,0){$3$};
+\draw (0,-3) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,-3){$-3$};
+\draw (0,-2) ++(1.5pt,0)--++(-3pt,0); \node[anchor=south east,inner sep=2pt] at (0,-2){$-2$};
+\draw (0,-1) ++(1.5pt,0)--++(-3pt,0); \node[anchor=south east,inner sep=2pt] at (0,-1){$-1$};
+\draw (0,1) ++(1.5pt,0)--++(-3pt,0); \node[anchor=north east,inner sep=2pt] at (0,1){$1$};
+\draw (0,2) ++(1.5pt,0)--++(-3pt,0); \node[anchor=north east,inner sep=2pt] at (0,2){$2$};
+\draw (0,3) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,3){$3$};
+\draw (0,4) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,4){$4$};
+\node[anchor=north east,inner sep=2pt] at (0,0){$0$};
+\node[right] at (3.2,3.3){$k\ge0$};
+\draw[{Stealth[length=2.4mm]}-,thick] (2.2288,1.7414)--(3.9,1.8) node[right]{$k=8$};
+\draw[{Stealth[length=2.4mm]}-,thick] (1.9563,-0.4158)--(4.3,-0.75) node[right]{$k=4$};
+\draw[{Stealth[length=2.4mm]}-,thick] (0.6428,-0.7660)--(3.1,-2.9) node[right]{$k=1$};
+\end{tikzpicture}
+\end{document}

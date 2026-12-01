@@ -1,17 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.01 -->
-**Release 1.01 · GitHub #191.**
+<!-- LUISA-REPORT-HANDOFF v1.02 -->
+**Release 1.02 · GitHub #193.**
 
-Integral Maths FM Core Pure 1 adds 323 exercise and assessment questions for Further Maths, with worked solutions and diagrams. Chapters: matrices and transformations, complex numbers, roots of polynomials, sequences and series, further calculus, complex numbers and geometry, matrices and their inverses, and vectors and 3-D space.
+Integral Maths FM Core Pure 2 adds 225 exercise and assessment questions for Further Maths, with worked solutions and diagrams. Chapters: sequences and series, further calculus, Maclaurin series, polar coordinates, hyperbolic functions, applications of integration, first order differential equations, complex numbers, and second order differential equations.
 
-Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult; each topic assessment is classified by question order.
+Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult, and the one exercise without a level as Medium; each topic assessment is classified by question order.
 
-Of the 51 assessment questions, 50 carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode; one is left for practice only.
+All 35 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
 
 Teacher Exam mode, the Integral source label and printing are unchanged.
 
-Cloudflare and ADA carry the release. See issue #191 for production verification.
+Cloudflare and ADA carry the release. See issue #193 for production verification.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

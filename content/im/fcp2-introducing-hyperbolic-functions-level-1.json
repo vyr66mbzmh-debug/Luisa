@@ -1,0 +1,41 @@
+[
+  {
+    "id": "im/fcp2-introducing-hyperbolic-functions/level-1/q1",
+    "question": "<p>Express <span data-math=\"\\tanh3x\"></span> in terms of exponentials.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\tanh3x&amp;=\\frac{\\sinh3x}{\\cosh3x}\\\\&amp;=\\frac{\\frac12(\\mathrm{e}^{3x}-\\mathrm{e}^{-3x})}{\\frac12(\\mathrm{e}^{3x}+\\mathrm{e}^{-3x})}\\\\&amp;=\\frac{\\mathrm{e}^{6x}-1}{\\mathrm{e}^{6x}+1}\\end{aligned}\"></span></p><p>(or <span data-math=\"\\dfrac{\\mathrm{e}^{3x}-\\mathrm{e}^{-3x}}{\\mathrm{e}^{3x}+\\mathrm{e}^{-3x}}\"></span>)</p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-introducing-hyperbolic-functions/level-1/q2",
+    "question": "<ol type=\"i\"><li>Prove the identities <span data-math=\"\\sinh2x=2\\cosh x\\sinh x\"></span> and <span data-math=\"\\cosh2x=1+2\\sinh^2x\"></span>.</li><li>Hence express <span data-math=\"\\cosh x\\sinh4x\"></span> in terms of <span data-math=\"\\sinh x\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\begin{aligned}2\\sinh x\\cosh x&amp;=2\\left(\\frac{\\mathrm{e}^x-\\mathrm{e}^{-x}}{2}\\right)\\left(\\frac{\\mathrm{e}^x+\\mathrm{e}^{-x}}{2}\\right)\\\\&amp;=2\\left(\\frac{\\mathrm{e}^{2x}-1+1-\\mathrm{e}^{-2x}}{4}\\right)\\\\&amp;=\\frac{\\mathrm{e}^{2x}-\\mathrm{e}^{-2x}}{2}\\\\&amp;=\\sinh2x\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}1+2\\sinh^2x&amp;=1+2\\left(\\frac{\\mathrm{e}^x-\\mathrm{e}^{-x}}{2}\\right)^2\\\\&amp;=1+2\\left(\\frac{\\mathrm{e}^{2x}-2+\\mathrm{e}^{-2x}}{4}\\right)\\\\&amp;=1+\\frac{\\mathrm{e}^{2x}+\\mathrm{e}^{-2x}}{2}-1\\\\&amp;=\\cosh2x\\end{aligned}\"></span></p>",
+      "<p>(ii)</p><p><span data-math=\"\\begin{aligned}\\cosh x\\sinh4x&amp;=\\cosh x\\times2\\sinh2x\\cosh2x\\\\&amp;=\\cosh x\\times4\\sinh x\\cosh x\\,(1+2\\sinh^2x)\\\\&amp;=4\\sinh x\\cosh^2x\\,(1+2\\sinh^2x)\\\\&amp;=4\\sinh x\\,(1+\\sinh^2x)(1+2\\sinh^2x)\\\\&amp;=4\\sinh x+12\\sinh^3x+8\\sinh^5x\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-introducing-hyperbolic-functions/level-1/q3",
+    "question": "<p>Differentiate <span data-math=\"x^3\\cosh^24x\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(x^3\\cosh^24x\\right)&amp;=3x^2\\cosh^24x+x^3\\times2\\times4\\sinh4x\\cosh4x\\\\&amp;=3x^2\\cosh^24x+8x^3\\sinh4x\\cosh4x\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-introducing-hyperbolic-functions/level-1/q4",
+    "question": "<p>Use the identity <span data-math=\"\\cosh2x=1+2\\sinh^2x\"></span> to find <span data-math=\"\\displaystyle\\int\\sinh^2x\\,\\mathrm{d}x\"></span>.</p>",
+    "steps": [
+      "<p>Using <span data-math=\"\\cosh2x=1+2\\sinh^2x\"></span>,</p><p><span data-math=\"\\begin{aligned}\\sinh^2x&amp;=\\tfrac12(\\cosh2x-1)\\\\\\int\\sinh^2x\\,\\mathrm{d}x&amp;=\\int\\tfrac12(\\cosh2x-1)\\,\\mathrm{d}x\\\\&amp;=\\tfrac14\\sinh2x-\\tfrac12x+c\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-introducing-hyperbolic-functions/level-1/q5",
+    "question": "<p>Solve the equation <span data-math=\"4\\cosh x+5\\sinh x=6\"></span>.<br>Give your answer in a logarithmic form.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}4\\cosh x+5\\sinh x&amp;=6\\\\4\\times\\tfrac12\\left(\\mathrm{e}^x+\\mathrm{e}^{-x}\\right)+5\\times\\tfrac12\\left(\\mathrm{e}^x-\\mathrm{e}^{-x}\\right)&amp;=6\\\\9\\mathrm{e}^x-\\mathrm{e}^{-x}&amp;=12\\\\9\\mathrm{e}^{2x}-12\\mathrm{e}^x-1&amp;=0\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\mathrm{e}^x=\\frac{12\\pm\\sqrt{144+36}}{18}=\\frac{12\\pm6\\sqrt5}{18}=\\frac{2\\pm\\sqrt5}{3}\"></span></p>",
+      "<p><span data-math=\"\\mathrm{e}^x\"></span> cannot be negative, so <span data-math=\"\\mathrm{e}^x\\ne\\dfrac{2-\\sqrt5}{3}\"></span></p><p>Hence <span data-math=\"\\mathrm{e}^x=\\dfrac{2+\\sqrt5}{3}\"></span>, i.e. <span data-math=\"x=\\ln\\left(\\dfrac{2+\\sqrt5}{3}\\right)\"></span></p>"
+    ]
+  }
+]

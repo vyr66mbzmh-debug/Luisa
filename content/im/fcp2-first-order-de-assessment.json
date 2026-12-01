@@ -1,0 +1,211 @@
+[
+  {
+    "id": "im/fcp2-first-order-de/assessment/q1",
+    "question": "<p>(i) Find the general solution of the differential equation</p><p><span data-math=\"\\displaystyle x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=y-\\frac1y\\qquad(-1&lt;y&lt;1)\"></span> <span data-math=\"\\quad\"></span> [5]</p><p>(ii) Sketch the family of solution curves represented by the general solution. [3]</p><p>(iii) Find the particular solution for which <span data-math=\"y=0\"></span> when <span data-math=\"x=1\"></span>, and indicate this particular solution on your sketch. [3]</p><p><span class=\"marks\">(11)</span></p>",
+    "steps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\displaystyle x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=y-\\frac1y=\\frac{y^2-1}{y}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\int \\frac{y}{y^2-1}\\,\\mathrm{d}y&amp;=\\int \\frac1x\\,\\mathrm{d}x\\\\\\tfrac12\\ln\\left|y^2-1\\right|&amp;=\\ln|x|+c\\\\\\ln\\left|\\frac{(1-y^2)^{1/2}}{x}\\right|&amp;=c\\end{aligned}\"></span></p>",
+      "<p>since <span data-math=\"-1&lt;y&lt;1\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\frac{(1-y^2)^{1/2}}{|x|}&amp;=\\mathrm{e}^c\\\\\\frac{1-y^2}{x^2}&amp;=A\\\\1-y^2&amp;=Ax^2\\\\Ax^2+y^2&amp;=1\\end{aligned}\"></span></p>",
+      "<p>(ii)</p>",
+      "<img src=\"resources/im/fcp2-first-order-de-ta-q1-solution.svg\" alt=\"Family of solution curves A x squared + y squared = 1: ellipses centred on the origin that all pass through (0, 1) and (0, -1), some wider and some narrower than the particular solution x squared + y squared = 1, which is highlighted and labelled.\">",
+      "<p>(iii)</p>",
+      "<p>When <span data-math=\"x=1\"></span>, <span data-math=\"y=0\\ \\Rightarrow\\ A=1\"></span></p>",
+      "<p>Particular solution is <span data-math=\"x^2+y^2=1\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\displaystyle x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=y-\\frac1y=\\frac{y^2-1}{y}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\int \\frac{y}{y^2-1}\\,\\mathrm{d}y&amp;=\\int \\frac1x\\,\\mathrm{d}x\\\\\\tfrac12\\ln\\left|y^2-1\\right|&amp;=\\ln|x|+c\\\\\\ln\\left|\\frac{(1-y^2)^{1/2}}{x}\\right|&amp;=c\\end{aligned}\"></span></p>",
+      "<p>since <span data-math=\"-1&lt;y&lt;1\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\frac{(1-y^2)^{1/2}}{|x|}&amp;=\\mathrm{e}^c\\\\\\frac{1-y^2}{x^2}&amp;=A\\\\1-y^2&amp;=Ax^2\\\\Ax^2+y^2&amp;=1\\end{aligned}\"></span></p>",
+      "<p>(ii)</p>",
+      "<img src=\"resources/im/fcp2-first-order-de-ta-q1-solution.svg\" alt=\"Family of solution curves A x squared + y squared = 1: ellipses centred on the origin that all pass through (0, 1) and (0, -1), some wider and some narrower than the particular solution x squared + y squared = 1, which is highlighted and labelled.\">",
+      "<p>(iii)</p>",
+      "<p>When <span data-math=\"x=1\"></span>, <span data-math=\"y=0\\ \\Rightarrow\\ A=1\"></span></p>",
+      "<p>Particular solution is <span data-math=\"x^2+y^2=1\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) Separate the variables: <span data-math=\"\\displaystyle\\int\\frac{y}{y^2-1}\\,\\mathrm{d}y=\\int\\frac1x\\,\\mathrm{d}x\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) Integrate to the form <span data-math=\"k\\ln|y^2-1|=\\ln|x|\\,(+c)\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"\\tfrac12\\ln\\left|y^2-1\\right|=\\ln|x|+c\"></span> <strong>[A1]</strong></p>",
+      "<p>(i) Remove the logarithms, dealing correctly with the constant (dependent on the second M1) <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"Ax^2+y^2=1\"></span> or equivalent <strong>[A1]</strong></p>",
+      "<p>(ii) Closed curves (ellipses) centred on the origin, symmetrical about both axes <strong>[B1]</strong></p>",
+      "<p>(ii) All the curves pass through <span data-math=\"(0,1)\"></span> and <span data-math=\"(0,-1)\"></span> <strong>[B1]</strong></p>",
+      "<p>(ii) Several members of the family, some wider and some narrower than the circle <span data-math=\"x^2+y^2=1\"></span> <strong>[B1]</strong></p>",
+      "<p>(iii) Substitute <span data-math=\"x=1\"></span>, <span data-math=\"y=0\"></span> into the general solution <strong>[M1]</strong></p>",
+      "<p>(iii) <span data-math=\"x^2+y^2=1\"></span> <strong>[A1]</strong></p>",
+      "<p>(iii) The circle <span data-math=\"x^2+y^2=1\"></span> indicated on the sketch <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\displaystyle x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=y-\\frac1y=\\frac{y^2-1}{y}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\int \\frac{y}{y^2-1}\\,\\mathrm{d}y&amp;=\\int \\frac1x\\,\\mathrm{d}x\\\\\\tfrac12\\ln\\left|y^2-1\\right|&amp;=\\ln|x|+c\\\\\\ln\\left|\\frac{(1-y^2)^{1/2}}{x}\\right|&amp;=c\\end{aligned}\"></span></p>",
+      "<p>since <span data-math=\"-1&lt;y&lt;1\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\frac{(1-y^2)^{1/2}}{|x|}&amp;=\\mathrm{e}^c\\\\\\frac{1-y^2}{x^2}&amp;=A\\\\1-y^2&amp;=Ax^2\\\\Ax^2+y^2&amp;=1\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1] [M1] [A1]</summary><p>(i) Separate the variables: <span data-math=\"\\displaystyle\\int\\frac{y}{y^2-1}\\,\\mathrm{d}y=\\int\\frac1x\\,\\mathrm{d}x\"></span> <strong>[M1]</strong></p><p>(i) Integrate to the form <span data-math=\"k\\ln|y^2-1|=\\ln|x|\\,(+c)\"></span> <strong>[M1]</strong></p><p>(i) <span data-math=\"\\tfrac12\\ln\\left|y^2-1\\right|=\\ln|x|+c\"></span> <strong>[A1]</strong></p><p>(i) Remove the logarithms, dealing correctly with the constant (dependent on the second M1) <strong>[M1]</strong></p><p>(i) <span data-math=\"Ax^2+y^2=1\"></span> or equivalent <strong>[A1]</strong></p></details>",
+      "<p>(ii)</p>",
+      "<img src=\"resources/im/fcp2-first-order-de-ta-q1-solution.svg\" alt=\"Family of solution curves A x squared + y squared = 1: ellipses centred on the origin that all pass through (0, 1) and (0, -1), some wider and some narrower than the particular solution x squared + y squared = 1, which is highlighted and labelled.\">",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p>(ii) Closed curves (ellipses) centred on the origin, symmetrical about both axes <strong>[B1]</strong></p><p>(ii) All the curves pass through <span data-math=\"(0,1)\"></span> and <span data-math=\"(0,-1)\"></span> <strong>[B1]</strong></p><p>(ii) Several members of the family, some wider and some narrower than the circle <span data-math=\"x^2+y^2=1\"></span> <strong>[B1]</strong></p></details>",
+      "<p>(iii)</p>",
+      "<p>When <span data-math=\"x=1\"></span>, <span data-math=\"y=0\\ \\Rightarrow\\ A=1\"></span></p>",
+      "<p>Particular solution is <span data-math=\"x^2+y^2=1\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [B1]</summary><p>(iii) Substitute <span data-math=\"x=1\"></span>, <span data-math=\"y=0\"></span> into the general solution <strong>[M1]</strong></p><p>(iii) <span data-math=\"x^2+y^2=1\"></span> <strong>[A1]</strong></p><p>(iii) The circle <span data-math=\"x^2+y^2=1\"></span> indicated on the sketch <strong>[B1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp2-first-order-de/assessment/q2",
+    "question": "<p>(i) Solve the differential equation</p><p><span data-math=\"\\displaystyle (1+x^2)\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{4x^3y}{1-x^2}=1\\qquad(-1&lt;x&lt;1)\"></span></p><p>giving <span data-math=\"y\"></span> in terms of <span data-math=\"x\"></span>. [8]</p><p>(ii) Find the particular solution in the case where <span data-math=\"y=1\"></span> when <span data-math=\"x=0\"></span>. [2]</p><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\displaystyle (1+x^2)\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{4x^3y}{1-x^2}=1\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{4x^3y}{(1-x^2)(1+x^2)}=\\frac{1}{1+x^2}\"></span></p>",
+      "<p>Integrating factor <span data-math=\"\\displaystyle =\\mathrm{e}^{\\int \\frac{-4x^3}{1-x^4}\\,\\mathrm{d}x}=\\mathrm{e}^{\\ln(1-x^4)}=1-x^4\"></span></p>",
+      "<p><span data-math=\"\\displaystyle (1-x^4)\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-4x^3y=\\frac{1-x^4}{1+x^2}\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left((1-x^4)y\\right)=1-x^2\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\frac{1-x^4}{1+x^2}=\\frac{(1-x^2)(1+x^2)}{1+x^2}=1-x^2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}(1-x^4)y&amp;=x-\\tfrac13x^3+c\\\\y&amp;=\\frac{3x-x^3+k}{3(1-x^4)}\\end{aligned}\"></span></p>",
+      "<p>where <span data-math=\"k=3c\"></span></p>",
+      "<p>(ii)</p>",
+      "<p>When <span data-math=\"x=0\"></span>, <span data-math=\"y=1\\ \\Rightarrow\\ \\displaystyle 1=\\frac{0+k}{3(1-0)}\\ \\Rightarrow\\ k=3\"></span></p>",
+      "<p>Particular solution is <span data-math=\"\\displaystyle y=\\frac{3x-x^3+3}{3(1-x^4)}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\displaystyle (1+x^2)\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{4x^3y}{1-x^2}=1\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{4x^3y}{(1-x^2)(1+x^2)}=\\frac{1}{1+x^2}\"></span></p>",
+      "<p>Integrating factor <span data-math=\"\\displaystyle =\\mathrm{e}^{\\int \\frac{-4x^3}{1-x^4}\\,\\mathrm{d}x}=\\mathrm{e}^{\\ln(1-x^4)}=1-x^4\"></span></p>",
+      "<p><span data-math=\"\\displaystyle (1-x^4)\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-4x^3y=\\frac{1-x^4}{1+x^2}\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left((1-x^4)y\\right)=1-x^2\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\frac{1-x^4}{1+x^2}=\\frac{(1-x^2)(1+x^2)}{1+x^2}=1-x^2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}(1-x^4)y&amp;=x-\\tfrac13x^3+c\\\\y&amp;=\\frac{3x-x^3+k}{3(1-x^4)}\\end{aligned}\"></span></p>",
+      "<p>where <span data-math=\"k=3c\"></span></p>",
+      "<p>(ii)</p>",
+      "<p>When <span data-math=\"x=0\"></span>, <span data-math=\"y=1\\ \\Rightarrow\\ \\displaystyle 1=\\frac{0+k}{3(1-0)}\\ \\Rightarrow\\ k=3\"></span></p>",
+      "<p>Particular solution is <span data-math=\"\\displaystyle y=\\frac{3x-x^3+3}{3(1-x^4)}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) Linear form <span data-math=\"\\displaystyle\\frac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{4x^3y}{(1-x^2)(1+x^2)}=\\frac{1}{1+x^2}\"></span> <strong>[B1]</strong></p>",
+      "<p>(i) Integrating factor <span data-math=\"\\displaystyle\\mathrm{e}^{\\int P\\,\\mathrm{d}x}\"></span> with <span data-math=\"\\displaystyle P=-\\frac{4x^3}{1-x^4}\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) Integrate <span data-math=\"P\"></span> to the form <span data-math=\"k\\ln(1-x^4)\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) Integrating factor <span data-math=\"1-x^4\"></span> <strong>[A1]</strong></p>",
+      "<p>(i) Multiply by the integrating factor and write the left-hand side as <span data-math=\"\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left((1-x^4)y\\right)\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) Right-hand side <span data-math=\"1-x^2\"></span> <strong>[A1]</strong></p>",
+      "<p>(i) Integrate both sides, including a constant (dependent on the previous M1) <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"\\displaystyle y=\\frac{3x-x^3+k}{3(1-x^4)}\"></span> or equivalent <strong>[A1]</strong></p>",
+      "<p>(ii) Substitute <span data-math=\"x=0\"></span>, <span data-math=\"y=1\"></span> into the general solution <strong>[M1]</strong></p>",
+      "<p>(ii) <span data-math=\"\\displaystyle y=\\frac{3x-x^3+3}{3(1-x^4)}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\displaystyle (1+x^2)\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{4x^3y}{1-x^2}=1\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{4x^3y}{(1-x^2)(1+x^2)}=\\frac{1}{1+x^2}\"></span></p>",
+      "<p>Integrating factor <span data-math=\"\\displaystyle =\\mathrm{e}^{\\int \\frac{-4x^3}{1-x^4}\\,\\mathrm{d}x}=\\mathrm{e}^{\\ln(1-x^4)}=1-x^4\"></span></p>",
+      "<p><span data-math=\"\\displaystyle (1-x^4)\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}-4x^3y=\\frac{1-x^4}{1+x^2}\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left((1-x^4)y\\right)=1-x^2\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\frac{1-x^4}{1+x^2}=\\frac{(1-x^2)(1+x^2)}{1+x^2}=1-x^2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}(1-x^4)y&amp;=x-\\tfrac13x^3+c\\\\y&amp;=\\frac{3x-x^3+k}{3(1-x^4)}\\end{aligned}\"></span></p>",
+      "<p>where <span data-math=\"k=3c\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [M1] [A1] [M1] [A1] [M1] [A1]</summary><p>(i) Linear form <span data-math=\"\\displaystyle\\frac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{4x^3y}{(1-x^2)(1+x^2)}=\\frac{1}{1+x^2}\"></span> <strong>[B1]</strong></p><p>(i) Integrating factor <span data-math=\"\\displaystyle\\mathrm{e}^{\\int P\\,\\mathrm{d}x}\"></span> with <span data-math=\"\\displaystyle P=-\\frac{4x^3}{1-x^4}\"></span> <strong>[M1]</strong></p><p>(i) Integrate <span data-math=\"P\"></span> to the form <span data-math=\"k\\ln(1-x^4)\"></span> <strong>[M1]</strong></p><p>(i) Integrating factor <span data-math=\"1-x^4\"></span> <strong>[A1]</strong></p><p>(i) Multiply by the integrating factor and write the left-hand side as <span data-math=\"\\dfrac{\\mathrm{d}}{\\mathrm{d}x}\\left((1-x^4)y\\right)\"></span> <strong>[M1]</strong></p><p>(i) Right-hand side <span data-math=\"1-x^2\"></span> <strong>[A1]</strong></p><p>(i) Integrate both sides, including a constant (dependent on the previous M1) <strong>[M1]</strong></p><p>(i) <span data-math=\"\\displaystyle y=\\frac{3x-x^3+k}{3(1-x^4)}\"></span> or equivalent <strong>[A1]</strong></p></details>",
+      "<p>(ii)</p>",
+      "<p>When <span data-math=\"x=0\"></span>, <span data-math=\"y=1\\ \\Rightarrow\\ \\displaystyle 1=\\frac{0+k}{3(1-0)}\\ \\Rightarrow\\ k=3\"></span></p>",
+      "<p>Particular solution is <span data-math=\"\\displaystyle y=\\frac{3x-x^3+3}{3(1-x^4)}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>(ii) Substitute <span data-math=\"x=0\"></span>, <span data-math=\"y=1\"></span> into the general solution <strong>[M1]</strong></p><p>(ii) <span data-math=\"\\displaystyle y=\\frac{3x-x^3+3}{3(1-x^4)}\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp2-first-order-de/assessment/q3",
+    "question": "<p>The motion of a parachutist free-falling from rest from a stationary helicopter is given by the differential equation</p><p><span data-math=\"\\displaystyle v\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=9.8-0.002v^2\"></span></p><p>where <span data-math=\"x\"></span> m is her distance below the helicopter and <span data-math=\"v\"></span> <span data-math=\"\\mathrm{m\\,s^{-1}}\"></span> is her velocity.<br>Solve the differential equation to show that <span data-math=\"v=70(1-\\mathrm{e}^{-0.004x})^{1/2}\"></span>.</p><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\displaystyle v\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=9.8-0.002v^2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\int \\frac{v}{9.8-0.002v^2}\\,\\mathrm{d}v&amp;=\\int\\mathrm{d}x\\\\-250\\ln\\left|9.8-0.002v^2\\right|&amp;=x+c\\\\\\ln\\left|9.8-0.002v^2\\right|&amp;=-0.004(x+c)\\\\9.8-0.002v^2&amp;=\\mathrm{e}^{-0.004(x+c)}=A\\mathrm{e}^{-0.004x}\\\\0.002v^2&amp;=9.8-A\\mathrm{e}^{-0.004x}\\end{aligned}\"></span></p>",
+      "<p>When <span data-math=\"x=0\"></span>, <span data-math=\"v=0\\ \\Rightarrow\\ 0=9.8-A\\ \\Rightarrow\\ A=9.8\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}0.002v^2&amp;=9.8(1-\\mathrm{e}^{-0.004x})\\\\v^2&amp;=4900(1-\\mathrm{e}^{-0.004x})\\\\v&amp;=70(1-\\mathrm{e}^{-0.004x})^{1/2}\\end{aligned}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\displaystyle v\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=9.8-0.002v^2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\int \\frac{v}{9.8-0.002v^2}\\,\\mathrm{d}v&amp;=\\int\\mathrm{d}x\\\\-250\\ln\\left|9.8-0.002v^2\\right|&amp;=x+c\\\\\\ln\\left|9.8-0.002v^2\\right|&amp;=-0.004(x+c)\\\\9.8-0.002v^2&amp;=\\mathrm{e}^{-0.004(x+c)}=A\\mathrm{e}^{-0.004x}\\\\0.002v^2&amp;=9.8-A\\mathrm{e}^{-0.004x}\\end{aligned}\"></span></p>",
+      "<p>When <span data-math=\"x=0\"></span>, <span data-math=\"v=0\\ \\Rightarrow\\ 0=9.8-A\\ \\Rightarrow\\ A=9.8\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}0.002v^2&amp;=9.8(1-\\mathrm{e}^{-0.004x})\\\\v^2&amp;=4900(1-\\mathrm{e}^{-0.004x})\\\\v&amp;=70(1-\\mathrm{e}^{-0.004x})^{1/2}\\end{aligned}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Separate the variables: <span data-math=\"\\displaystyle\\int\\frac{v}{9.8-0.002v^2}\\,\\mathrm{d}v=\\int\\mathrm{d}x\"></span> <strong>[M1]</strong></p>",
+      "<p>Integrate to the form <span data-math=\"k\\ln\\left|9.8-0.002v^2\\right|\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"-250\\ln\\left|9.8-0.002v^2\\right|=x+c\"></span> <strong>[A1]</strong></p>",
+      "<p>Remove the logarithm correctly (dependent on the second M1) <strong>[M1]</strong></p>",
+      "<p>Use <span data-math=\"v=0\"></span> when <span data-math=\"x=0\"></span> to find the constant <strong>[M1]</strong></p>",
+      "<p><span data-math=\"v=70(1-\\mathrm{e}^{-0.004x})^{1/2}\"></span> correctly shown <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\displaystyle v\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=9.8-0.002v^2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\int \\frac{v}{9.8-0.002v^2}\\,\\mathrm{d}v&amp;=\\int\\mathrm{d}x\\\\-250\\ln\\left|9.8-0.002v^2\\right|&amp;=x+c\\\\\\ln\\left|9.8-0.002v^2\\right|&amp;=-0.004(x+c)\\\\9.8-0.002v^2&amp;=\\mathrm{e}^{-0.004(x+c)}=A\\mathrm{e}^{-0.004x}\\\\0.002v^2&amp;=9.8-A\\mathrm{e}^{-0.004x}\\end{aligned}\"></span></p>",
+      "<p>When <span data-math=\"x=0\"></span>, <span data-math=\"v=0\\ \\Rightarrow\\ 0=9.8-A\\ \\Rightarrow\\ A=9.8\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}0.002v^2&amp;=9.8(1-\\mathrm{e}^{-0.004x})\\\\v^2&amp;=4900(1-\\mathrm{e}^{-0.004x})\\\\v&amp;=70(1-\\mathrm{e}^{-0.004x})^{1/2}\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1] [M1] [M1] [A1]</summary><p>Separate the variables: <span data-math=\"\\displaystyle\\int\\frac{v}{9.8-0.002v^2}\\,\\mathrm{d}v=\\int\\mathrm{d}x\"></span> <strong>[M1]</strong></p><p>Integrate to the form <span data-math=\"k\\ln\\left|9.8-0.002v^2\\right|\"></span> <strong>[M1]</strong></p><p><span data-math=\"-250\\ln\\left|9.8-0.002v^2\\right|=x+c\"></span> <strong>[A1]</strong></p><p>Remove the logarithm correctly (dependent on the second M1) <strong>[M1]</strong></p><p>Use <span data-math=\"v=0\"></span> when <span data-math=\"x=0\"></span> to find the constant <strong>[M1]</strong></p><p><span data-math=\"v=70(1-\\mathrm{e}^{-0.004x})^{1/2}\"></span> correctly shown <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp2-first-order-de/assessment/q4",
+    "question": "<p>Two differential equations are being studied for <span data-math=\"x&gt;0\"></span>.</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+\\frac{y}{x}=\\mathrm{e}^x\"></span> <span data-math=\"\\quad\"></span> ①</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+y\\mathrm{e}^x=\\mathrm{e}^x\"></span> <span data-math=\"\\quad\"></span> ②</p><p>(i) Use the integrating factor method to find the general solution of equation ①, giving <span data-math=\"y\"></span> in terms of <span data-math=\"x\"></span>. [6]</p><p>(ii) Given that <span data-math=\"y=1\"></span> when <span data-math=\"x=1\"></span>, find the particular solution. [2]</p><p>(iii) Use a method other than the integrating factor method to find the general solution of equation ②, giving <span data-math=\"y\"></span> in terms of <span data-math=\"x\"></span>. [5]</p><p><span class=\"marks\">(13)</span></p>",
+    "steps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+\\frac{y}{x}=\\mathrm{e}^x\"></span></p>",
+      "<p>Integrating factor <span data-math=\"\\displaystyle =\\mathrm{e}^{\\int \\frac1x\\,\\mathrm{d}x}=\\mathrm{e}^{\\ln x}=x\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+y&amp;=x\\mathrm{e}^x\\\\\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(xy)&amp;=x\\mathrm{e}^x\\\\xy&amp;=x\\mathrm{e}^x-\\int\\mathrm{e}^x\\,\\mathrm{d}x\\\\xy&amp;=x\\mathrm{e}^x-\\mathrm{e}^x+c\\\\y&amp;=\\mathrm{e}^x-\\frac{\\mathrm{e}^x}{x}+\\frac{c}{x}\\end{aligned}\"></span></p>",
+      "<p>(ii)</p>",
+      "<p>When <span data-math=\"x=1\"></span>, <span data-math=\"y=1\\ \\Rightarrow\\ 1=\\mathrm{e}-\\mathrm{e}+c\\ \\Rightarrow\\ c=1\"></span></p>",
+      "<p>Particular solution is <span data-math=\"\\displaystyle y=\\mathrm{e}^x-\\frac{\\mathrm{e}^x}{x}+\\frac1x\"></span></p>",
+      "<p>(iii)</p>",
+      "<p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+y\\mathrm{e}^x=\\mathrm{e}^x\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}&amp;=\\mathrm{e}^x(1-y)\\\\\\int \\frac{1}{1-y}\\,\\mathrm{d}y&amp;=\\int \\mathrm{e}^x\\,\\mathrm{d}x\\\\-\\ln|1-y|&amp;=\\mathrm{e}^x+c\\\\1-y&amp;=\\mathrm{e}^{-(\\mathrm{e}^x+c)}=A\\mathrm{e}^{-\\mathrm{e}^x}\\\\y&amp;=1-A\\mathrm{e}^{-\\mathrm{e}^x}\\end{aligned}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+\\frac{y}{x}=\\mathrm{e}^x\"></span></p>",
+      "<p>Integrating factor <span data-math=\"\\displaystyle =\\mathrm{e}^{\\int \\frac1x\\,\\mathrm{d}x}=\\mathrm{e}^{\\ln x}=x\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+y&amp;=x\\mathrm{e}^x\\\\\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(xy)&amp;=x\\mathrm{e}^x\\\\xy&amp;=x\\mathrm{e}^x-\\int\\mathrm{e}^x\\,\\mathrm{d}x\\\\xy&amp;=x\\mathrm{e}^x-\\mathrm{e}^x+c\\\\y&amp;=\\mathrm{e}^x-\\frac{\\mathrm{e}^x}{x}+\\frac{c}{x}\\end{aligned}\"></span></p>",
+      "<p>(ii)</p>",
+      "<p>When <span data-math=\"x=1\"></span>, <span data-math=\"y=1\\ \\Rightarrow\\ 1=\\mathrm{e}-\\mathrm{e}+c\\ \\Rightarrow\\ c=1\"></span></p>",
+      "<p>Particular solution is <span data-math=\"\\displaystyle y=\\mathrm{e}^x-\\frac{\\mathrm{e}^x}{x}+\\frac1x\"></span></p>",
+      "<p>(iii)</p>",
+      "<p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+y\\mathrm{e}^x=\\mathrm{e}^x\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}&amp;=\\mathrm{e}^x(1-y)\\\\\\int \\frac{1}{1-y}\\,\\mathrm{d}y&amp;=\\int \\mathrm{e}^x\\,\\mathrm{d}x\\\\-\\ln|1-y|&amp;=\\mathrm{e}^x+c\\\\1-y&amp;=\\mathrm{e}^{-(\\mathrm{e}^x+c)}=A\\mathrm{e}^{-\\mathrm{e}^x}\\\\y&amp;=1-A\\mathrm{e}^{-\\mathrm{e}^x}\\end{aligned}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) Integrating factor <span data-math=\"\\displaystyle\\mathrm{e}^{\\int\\frac1x\\,\\mathrm{d}x}\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) Integrating factor <span data-math=\"x\"></span> <strong>[A1]</strong></p>",
+      "<p>(i) <span data-math=\"\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(xy)=x\\mathrm{e}^x\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) Integrate <span data-math=\"x\\mathrm{e}^x\"></span> by parts <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"xy=x\\mathrm{e}^x-\\mathrm{e}^x+c\"></span> <strong>[A1]</strong></p>",
+      "<p>(i) <span data-math=\"\\displaystyle y=\\mathrm{e}^x-\\frac{\\mathrm{e}^x}{x}+\\frac{c}{x}\"></span> <strong>[A1]</strong></p>",
+      "<p>(ii) Substitute <span data-math=\"x=1\"></span>, <span data-math=\"y=1\"></span> into the general solution <strong>[M1]</strong></p>",
+      "<p>(ii) <span data-math=\"\\displaystyle y=\\mathrm{e}^x-\\frac{\\mathrm{e}^x}{x}+\\frac1x\"></span> <strong>[A1]</strong></p>",
+      "<p>(iii) Write <span data-math=\"\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{e}^x(1-y)\"></span> and separate the variables <strong>[M1]</strong></p>",
+      "<p>(iii) Integrate to the form <span data-math=\"\\pm\\ln|1-y|=\\mathrm{e}^x\\,(+c)\"></span> <strong>[M1]</strong></p>",
+      "<p>(iii) <span data-math=\"-\\ln|1-y|=\\mathrm{e}^x+c\"></span> <strong>[A1]</strong></p>",
+      "<p>(iii) Remove the logarithm, dealing correctly with the constant (dependent on the second M1) <strong>[M1]</strong></p>",
+      "<p>(iii) <span data-math=\"y=1-A\\mathrm{e}^{-\\mathrm{e}^x}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+\\frac{y}{x}=\\mathrm{e}^x\"></span></p>",
+      "<p>Integrating factor <span data-math=\"\\displaystyle =\\mathrm{e}^{\\int \\frac1x\\,\\mathrm{d}x}=\\mathrm{e}^{\\ln x}=x\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+y&amp;=x\\mathrm{e}^x\\\\\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(xy)&amp;=x\\mathrm{e}^x\\\\xy&amp;=x\\mathrm{e}^x-\\int\\mathrm{e}^x\\,\\mathrm{d}x\\\\xy&amp;=x\\mathrm{e}^x-\\mathrm{e}^x+c\\\\y&amp;=\\mathrm{e}^x-\\frac{\\mathrm{e}^x}{x}+\\frac{c}{x}\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [M1] [A1] [A1]</summary><p>(i) Integrating factor <span data-math=\"\\displaystyle\\mathrm{e}^{\\int\\frac1x\\,\\mathrm{d}x}\"></span> <strong>[M1]</strong></p><p>(i) Integrating factor <span data-math=\"x\"></span> <strong>[A1]</strong></p><p>(i) <span data-math=\"\\dfrac{\\mathrm{d}}{\\mathrm{d}x}(xy)=x\\mathrm{e}^x\"></span> <strong>[M1]</strong></p><p>(i) Integrate <span data-math=\"x\\mathrm{e}^x\"></span> by parts <strong>[M1]</strong></p><p>(i) <span data-math=\"xy=x\\mathrm{e}^x-\\mathrm{e}^x+c\"></span> <strong>[A1]</strong></p><p>(i) <span data-math=\"\\displaystyle y=\\mathrm{e}^x-\\frac{\\mathrm{e}^x}{x}+\\frac{c}{x}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(ii)</p>",
+      "<p>When <span data-math=\"x=1\"></span>, <span data-math=\"y=1\\ \\Rightarrow\\ 1=\\mathrm{e}-\\mathrm{e}+c\\ \\Rightarrow\\ c=1\"></span></p>",
+      "<p>Particular solution is <span data-math=\"\\displaystyle y=\\mathrm{e}^x-\\frac{\\mathrm{e}^x}{x}+\\frac1x\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>(ii) Substitute <span data-math=\"x=1\"></span>, <span data-math=\"y=1\"></span> into the general solution <strong>[M1]</strong></p><p>(ii) <span data-math=\"\\displaystyle y=\\mathrm{e}^x-\\frac{\\mathrm{e}^x}{x}+\\frac1x\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(iii)</p>",
+      "<p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}+y\\mathrm{e}^x=\\mathrm{e}^x\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}&amp;=\\mathrm{e}^x(1-y)\\\\\\int \\frac{1}{1-y}\\,\\mathrm{d}y&amp;=\\int \\mathrm{e}^x\\,\\mathrm{d}x\\\\-\\ln|1-y|&amp;=\\mathrm{e}^x+c\\\\1-y&amp;=\\mathrm{e}^{-(\\mathrm{e}^x+c)}=A\\mathrm{e}^{-\\mathrm{e}^x}\\\\y&amp;=1-A\\mathrm{e}^{-\\mathrm{e}^x}\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1] [M1] [A1]</summary><p>(iii) Write <span data-math=\"\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{e}^x(1-y)\"></span> and separate the variables <strong>[M1]</strong></p><p>(iii) Integrate to the form <span data-math=\"\\pm\\ln|1-y|=\\mathrm{e}^x\\,(+c)\"></span> <strong>[M1]</strong></p><p>(iii) <span data-math=\"-\\ln|1-y|=\\mathrm{e}^x+c\"></span> <strong>[A1]</strong></p><p>(iii) Remove the logarithm, dealing correctly with the constant (dependent on the second M1) <strong>[M1]</strong></p><p>(iii) <span data-math=\"y=1-A\\mathrm{e}^{-\\mathrm{e}^x}\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  }
+]

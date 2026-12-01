@@ -1,0 +1,139 @@
+[
+  {
+    "id": "im/fcp2-applications-integration/assessment/q1",
+    "question": "<p>Find the mean value of the function <span data-math=\"\\mathrm{f}(x)=x^3\"></span></p><p>(i) over the interval <span data-math=\"[0,2]\"></span> [3]</p><p>(ii) over the interval <span data-math=\"[-2,2]\"></span> [2]</p><p>Explain your answer to (ii) with the aid of a sketch graph. [2]</p><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Mean value}&amp;=\\frac{1}{2-0}\\int_{0}^{2}x^3\\,\\mathrm{d}x\\\\&amp;=\\tfrac12\\left[\\tfrac14x^4\\right]_{0}^{2}\\\\&amp;=\\tfrac12\\times\\tfrac14\\times16\\\\&amp;=2\\end{aligned}\"></span></p>",
+      "<p>(ii)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Mean value}&amp;=\\frac{1}{2-(-2)}\\int_{-2}^{2}x^3\\,\\mathrm{d}x\\\\&amp;=\\tfrac14\\left[\\tfrac14x^4\\right]_{-2}^{2}\\\\&amp;=\\tfrac14\\times\\tfrac14\\times(16-16)\\\\&amp;=0\\end{aligned}\"></span></p>",
+      "<img src=\"resources/im/fcp2-applications-integration-ta-q1-solution.svg\" alt=\"Sketch of y = x cubed, with rotational symmetry about the origin.\">",
+      "<p>Because the curve has rotational symmetry about the origin, the mean value between <span data-math=\"-2\"></span> and <span data-math=\"2\"></span> is zero.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Mean value}&amp;=\\frac{1}{2-0}\\int_{0}^{2}x^3\\,\\mathrm{d}x\\\\&amp;=\\tfrac12\\left[\\tfrac14x^4\\right]_{0}^{2}\\\\&amp;=\\tfrac12\\times\\tfrac14\\times16\\\\&amp;=2\\end{aligned}\"></span></p>",
+      "<p>(ii)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Mean value}&amp;=\\frac{1}{2-(-2)}\\int_{-2}^{2}x^3\\,\\mathrm{d}x\\\\&amp;=\\tfrac14\\left[\\tfrac14x^4\\right]_{-2}^{2}\\\\&amp;=\\tfrac14\\times\\tfrac14\\times(16-16)\\\\&amp;=0\\end{aligned}\"></span></p>",
+      "<img src=\"resources/im/fcp2-applications-integration-ta-q1-solution.svg\" alt=\"Sketch of y = x cubed, with rotational symmetry about the origin.\">",
+      "<p>Because the curve has rotational symmetry about the origin, the mean value between <span data-math=\"-2\"></span> and <span data-math=\"2\"></span> is zero.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) Use of <span data-math=\"\\displaystyle\\frac{1}{b-a}\\int_a^b\\mathrm{f}(x)\\,\\mathrm{d}x\"></span> with <span data-math=\"a=0\"></span>, <span data-math=\"b=2\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"\\tfrac12\\left[\\tfrac14x^4\\right]_0^2\"></span> (dependent on the M1) <strong>[A1]</strong></p>",
+      "<p>(i) Mean value <span data-math=\"=2\"></span> (dependent on the M1) <strong>[A1]</strong></p>",
+      "<p>(ii) <span data-math=\"\\displaystyle\\tfrac14\\int_{-2}^{2}x^3\\,\\mathrm{d}x\"></span>, integrated, with the limits substituted <strong>[M1]</strong></p>",
+      "<p>(ii) Mean value <span data-math=\"=0\"></span> (dependent on the M1) <strong>[A1]</strong></p>",
+      "<p>Explanation: Sketch of <span data-math=\"y=x^3\"></span> through the origin with the correct shape <strong>[B1]</strong></p>",
+      "<p>Explanation: Rotational symmetry about the origin (equal areas above and below the <span data-math=\"x\"></span>-axis cancel), so the mean value is zero <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Mean value}&amp;=\\frac{1}{2-0}\\int_{0}^{2}x^3\\,\\mathrm{d}x\\\\&amp;=\\tfrac12\\left[\\tfrac14x^4\\right]_{0}^{2}\\\\&amp;=\\tfrac12\\times\\tfrac14\\times16\\\\&amp;=2\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p>(i) Use of <span data-math=\"\\displaystyle\\frac{1}{b-a}\\int_a^b\\mathrm{f}(x)\\,\\mathrm{d}x\"></span> with <span data-math=\"a=0\"></span>, <span data-math=\"b=2\"></span> <strong>[M1]</strong></p><p>(i) <span data-math=\"\\tfrac12\\left[\\tfrac14x^4\\right]_0^2\"></span> (dependent on the M1) <strong>[A1]</strong></p><p>(i) Mean value <span data-math=\"=2\"></span> (dependent on the M1) <strong>[A1]</strong></p></details>",
+      "<p>(ii)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Mean value}&amp;=\\frac{1}{2-(-2)}\\int_{-2}^{2}x^3\\,\\mathrm{d}x\\\\&amp;=\\tfrac14\\left[\\tfrac14x^4\\right]_{-2}^{2}\\\\&amp;=\\tfrac14\\times\\tfrac14\\times(16-16)\\\\&amp;=0\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>(ii) <span data-math=\"\\displaystyle\\tfrac14\\int_{-2}^{2}x^3\\,\\mathrm{d}x\"></span>, integrated, with the limits substituted <strong>[M1]</strong></p><p>(ii) Mean value <span data-math=\"=0\"></span> (dependent on the M1) <strong>[A1]</strong></p></details>",
+      "<img src=\"resources/im/fcp2-applications-integration-ta-q1-solution.svg\" alt=\"Sketch of y = x cubed, with rotational symmetry about the origin.\">",
+      "<p>Because the curve has rotational symmetry about the origin, the mean value between <span data-math=\"-2\"></span> and <span data-math=\"2\"></span> is zero.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1]</summary><p>Explanation: Sketch of <span data-math=\"y=x^3\"></span> through the origin with the correct shape <strong>[B1]</strong></p><p>Explanation: Rotational symmetry about the origin (equal areas above and below the <span data-math=\"x\"></span>-axis cancel), so the mean value is zero <strong>[B1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp2-applications-integration/assessment/q2",
+    "question": "<p>Find, in exact form, the mean values of the following functions over the given intervals.</p><p>(i) <span data-math=\"\\displaystyle\\mathrm{f}(x)=\\frac{1}{4+3x^2}\"></span> over the interval <span data-math=\"[0,2]\"></span> [5]</p><p>(ii) <span data-math=\"\\displaystyle\\mathrm{f}(x)=\\frac{1}{\\sqrt{16x^2+9}}\"></span> over the interval <span data-math=\"[0,1]\"></span> [5]</p><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Mean}&amp;=\\frac{1}{2-0}\\int_{0}^{2}\\frac{1}{4+3x^2}\\,\\mathrm{d}x\\\\&amp;=\\frac12\\times\\frac13\\int_{0}^{2}\\frac{1}{\\frac43+x^2}\\,\\mathrm{d}x\\\\&amp;=\\tfrac16\\left[\\tfrac{\\sqrt3}{2}\\arctan\\tfrac{x\\sqrt3}{2}\\right]_{0}^{2}\\\\&amp;=\\tfrac{\\sqrt3}{12}\\left(\\arctan\\sqrt3-\\arctan0\\right)\\\\&amp;=\\tfrac{\\sqrt3}{12}\\times\\tfrac{\\pi}{3}\\\\&amp;=\\tfrac{\\sqrt3}{36}\\pi\\end{aligned}\"></span></p>",
+      "<p>(ii)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Mean}&amp;=\\frac{1}{1-0}\\int_{0}^{1}\\frac{1}{\\sqrt{16x^2+9}}\\,\\mathrm{d}x\\\\&amp;=\\int_{0}^{1}\\frac{1}{4\\sqrt{x^2+\\frac{9}{16}}}\\,\\mathrm{d}x\\\\&amp;=\\left[\\tfrac14\\operatorname{arsinh}\\left(\\tfrac{4x}{3}\\right)\\right]_{0}^{1}\\\\&amp;=\\tfrac14\\operatorname{arsinh}\\tfrac43-\\tfrac14\\operatorname{arsinh}0\\\\&amp;=\\tfrac14\\ln\\left(\\tfrac43+\\sqrt{\\tfrac{16}{9}+1}\\right)\\\\&amp;=\\tfrac14\\ln\\left(\\tfrac43+\\tfrac53\\right)\\\\&amp;=\\tfrac14\\ln3\\end{aligned}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Mean}&amp;=\\frac{1}{2-0}\\int_{0}^{2}\\frac{1}{4+3x^2}\\,\\mathrm{d}x\\\\&amp;=\\frac12\\times\\frac13\\int_{0}^{2}\\frac{1}{\\frac43+x^2}\\,\\mathrm{d}x\\\\&amp;=\\tfrac16\\left[\\tfrac{\\sqrt3}{2}\\arctan\\tfrac{x\\sqrt3}{2}\\right]_{0}^{2}\\\\&amp;=\\tfrac{\\sqrt3}{12}\\left(\\arctan\\sqrt3-\\arctan0\\right)\\\\&amp;=\\tfrac{\\sqrt3}{12}\\times\\tfrac{\\pi}{3}\\\\&amp;=\\tfrac{\\sqrt3}{36}\\pi\\end{aligned}\"></span></p>",
+      "<p>(ii)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Mean}&amp;=\\frac{1}{1-0}\\int_{0}^{1}\\frac{1}{\\sqrt{16x^2+9}}\\,\\mathrm{d}x\\\\&amp;=\\int_{0}^{1}\\frac{1}{4\\sqrt{x^2+\\frac{9}{16}}}\\,\\mathrm{d}x\\\\&amp;=\\left[\\tfrac14\\operatorname{arsinh}\\left(\\tfrac{4x}{3}\\right)\\right]_{0}^{1}\\\\&amp;=\\tfrac14\\operatorname{arsinh}\\tfrac43-\\tfrac14\\operatorname{arsinh}0\\\\&amp;=\\tfrac14\\ln\\left(\\tfrac43+\\sqrt{\\tfrac{16}{9}+1}\\right)\\\\&amp;=\\tfrac14\\ln\\left(\\tfrac43+\\tfrac53\\right)\\\\&amp;=\\tfrac14\\ln3\\end{aligned}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) Mean <span data-math=\"\\displaystyle=\\frac12\\int_0^2\\frac{1}{4+3x^2}\\,\\mathrm{d}x\"></span> <strong>[B1]</strong></p>",
+      "<p>(i) Integral of the form <span data-math=\"k\\arctan\\left(\\tfrac{x\\sqrt3}{2}\\right)\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"\\tfrac16\\times\\tfrac{\\sqrt3}{2}\\arctan\\tfrac{x\\sqrt3}{2}\"></span> <strong>[A1]</strong></p>",
+      "<p>(i) Substitute the limits (dependent on the first M1) <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"\\tfrac{\\sqrt3}{36}\\pi\"></span> <strong>[A1]</strong></p>",
+      "<p>(ii) Mean <span data-math=\"\\displaystyle=\\int_0^1\\frac{1}{\\sqrt{16x^2+9}}\\,\\mathrm{d}x\"></span> <strong>[B1]</strong></p>",
+      "<p>(ii) Integral of the form <span data-math=\"k\\operatorname{arsinh}\\left(\\tfrac{4x}{3}\\right)\"></span> (or the equivalent logarithmic form) <strong>[M1]</strong></p>",
+      "<p>(ii) <span data-math=\"\\tfrac14\\operatorname{arsinh}\\left(\\tfrac{4x}{3}\\right)\"></span> <strong>[A1]</strong></p>",
+      "<p>(ii) Substitute the limits and use the logarithmic form (dependent on the first M1) <strong>[M1]</strong></p>",
+      "<p>(ii) <span data-math=\"\\tfrac14\\ln3\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Mean}&amp;=\\frac{1}{2-0}\\int_{0}^{2}\\frac{1}{4+3x^2}\\,\\mathrm{d}x\\\\&amp;=\\frac12\\times\\frac13\\int_{0}^{2}\\frac{1}{\\frac43+x^2}\\,\\mathrm{d}x\\\\&amp;=\\tfrac16\\left[\\tfrac{\\sqrt3}{2}\\arctan\\tfrac{x\\sqrt3}{2}\\right]_{0}^{2}\\\\&amp;=\\tfrac{\\sqrt3}{12}\\left(\\arctan\\sqrt3-\\arctan0\\right)\\\\&amp;=\\tfrac{\\sqrt3}{12}\\times\\tfrac{\\pi}{3}\\\\&amp;=\\tfrac{\\sqrt3}{36}\\pi\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1] [M1] [A1]</summary><p>(i) Mean <span data-math=\"\\displaystyle=\\frac12\\int_0^2\\frac{1}{4+3x^2}\\,\\mathrm{d}x\"></span> <strong>[B1]</strong></p><p>(i) Integral of the form <span data-math=\"k\\arctan\\left(\\tfrac{x\\sqrt3}{2}\\right)\"></span> <strong>[M1]</strong></p><p>(i) <span data-math=\"\\tfrac16\\times\\tfrac{\\sqrt3}{2}\\arctan\\tfrac{x\\sqrt3}{2}\"></span> <strong>[A1]</strong></p><p>(i) Substitute the limits (dependent on the first M1) <strong>[M1]</strong></p><p>(i) <span data-math=\"\\tfrac{\\sqrt3}{36}\\pi\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(ii)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Mean}&amp;=\\frac{1}{1-0}\\int_{0}^{1}\\frac{1}{\\sqrt{16x^2+9}}\\,\\mathrm{d}x\\\\&amp;=\\int_{0}^{1}\\frac{1}{4\\sqrt{x^2+\\frac{9}{16}}}\\,\\mathrm{d}x\\\\&amp;=\\left[\\tfrac14\\operatorname{arsinh}\\left(\\tfrac{4x}{3}\\right)\\right]_{0}^{1}\\\\&amp;=\\tfrac14\\operatorname{arsinh}\\tfrac43-\\tfrac14\\operatorname{arsinh}0\\\\&amp;=\\tfrac14\\ln\\left(\\tfrac43+\\sqrt{\\tfrac{16}{9}+1}\\right)\\\\&amp;=\\tfrac14\\ln\\left(\\tfrac43+\\tfrac53\\right)\\\\&amp;=\\tfrac14\\ln3\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1] [M1] [A1]</summary><p>(ii) Mean <span data-math=\"\\displaystyle=\\int_0^1\\frac{1}{\\sqrt{16x^2+9}}\\,\\mathrm{d}x\"></span> <strong>[B1]</strong></p><p>(ii) Integral of the form <span data-math=\"k\\operatorname{arsinh}\\left(\\tfrac{4x}{3}\\right)\"></span> (or the equivalent logarithmic form) <strong>[M1]</strong></p><p>(ii) <span data-math=\"\\tfrac14\\operatorname{arsinh}\\left(\\tfrac{4x}{3}\\right)\"></span> <strong>[A1]</strong></p><p>(ii) Substitute the limits and use the logarithmic form (dependent on the first M1) <strong>[M1]</strong></p><p>(ii) <span data-math=\"\\tfrac14\\ln3\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp2-applications-integration/assessment/q3",
+    "question": "<p>A curve has parametric equations <span data-math=\"x=1-\\cos2\\theta\"></span>, <span data-math=\"y=\\cos\\theta\"></span> for <span data-math=\"0\\le\\theta\\le\\tfrac{\\pi}{2}\"></span>.<br>Find the volume of the solid generated when the curve is rotated through <span data-math=\"360^\\circ\"></span> about the <span data-math=\"x\"></span>-axis.</p><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_{0}^{\\frac{\\pi}{2}}\\pi y^2\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}\\theta}\\,\\mathrm{d}\\theta\\\\&amp;=\\pi\\int_{0}^{\\frac{\\pi}{2}}\\left(\\cos^2\\theta\\times4\\sin\\theta\\cos\\theta\\right)\\,\\mathrm{d}\\theta\\\\&amp;=\\pi\\int_{0}^{\\frac{\\pi}{2}}4\\sin\\theta\\cos^3\\theta\\,\\mathrm{d}\\theta\\\\&amp;=\\pi\\left[-\\cos^4\\theta\\right]_{0}^{\\frac{\\pi}{2}}\\\\&amp;=-\\pi(0-1)\\\\&amp;=\\pi\\end{aligned}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_{0}^{\\frac{\\pi}{2}}\\pi y^2\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}\\theta}\\,\\mathrm{d}\\theta\\\\&amp;=\\pi\\int_{0}^{\\frac{\\pi}{2}}\\left(\\cos^2\\theta\\times4\\sin\\theta\\cos\\theta\\right)\\,\\mathrm{d}\\theta\\\\&amp;=\\pi\\int_{0}^{\\frac{\\pi}{2}}4\\sin\\theta\\cos^3\\theta\\,\\mathrm{d}\\theta\\\\&amp;=\\pi\\left[-\\cos^4\\theta\\right]_{0}^{\\frac{\\pi}{2}}\\\\&amp;=-\\pi(0-1)\\\\&amp;=\\pi\\end{aligned}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Volume <span data-math=\"\\displaystyle=\\int\\pi y^2\\,\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta}\\,\\mathrm{d}\\theta\"></span> (or eliminate <span data-math=\"\\theta\"></span> to get <span data-math=\"y^2=1-\\tfrac{x}{2}\"></span> and use <span data-math=\"\\displaystyle\\pi\\int y^2\\,\\mathrm{d}x\"></span>) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{\\mathrm{d}x}{\\mathrm{d}\\theta}=2\\sin2\\theta=4\\sin\\theta\\cos\\theta\"></span> (or <span data-math=\"y^2=1-\\tfrac{x}{2}\"></span>) <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\displaystyle\\pi\\int_0^{\\pi/2}4\\sin\\theta\\cos^3\\theta\\,\\mathrm{d}\\theta\"></span> (or <span data-math=\"\\displaystyle\\pi\\int_0^2\\left(1-\\tfrac{x}{2}\\right)\\mathrm{d}x\"></span>) <strong>[A1]</strong></p>",
+      "<p>Integrate to the form <span data-math=\"k\\cos^4\\theta\"></span> (or <span data-math=\"x-\\tfrac{x^2}{4}\"></span>) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\pi\\left[-\\cos^4\\theta\\right]_0^{\\pi/2}\"></span> (or <span data-math=\"\\pi\\left[x-\\tfrac{x^2}{4}\\right]_0^2\"></span>) <strong>[A1]</strong></p>",
+      "<p>Volume <span data-math=\"=\\pi\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_{0}^{\\frac{\\pi}{2}}\\pi y^2\\,\\dfrac{\\mathrm{d}x}{\\mathrm{d}\\theta}\\,\\mathrm{d}\\theta\\\\&amp;=\\pi\\int_{0}^{\\frac{\\pi}{2}}\\left(\\cos^2\\theta\\times4\\sin\\theta\\cos\\theta\\right)\\,\\mathrm{d}\\theta\\\\&amp;=\\pi\\int_{0}^{\\frac{\\pi}{2}}4\\sin\\theta\\cos^3\\theta\\,\\mathrm{d}\\theta\\\\&amp;=\\pi\\left[-\\cos^4\\theta\\right]_{0}^{\\frac{\\pi}{2}}\\\\&amp;=-\\pi(0-1)\\\\&amp;=\\pi\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [B1] [A1] [M1] [A1] [A1]</summary><p>Volume <span data-math=\"\\displaystyle=\\int\\pi y^2\\,\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta}\\,\\mathrm{d}\\theta\"></span> (or eliminate <span data-math=\"\\theta\"></span> to get <span data-math=\"y^2=1-\\tfrac{x}{2}\"></span> and use <span data-math=\"\\displaystyle\\pi\\int y^2\\,\\mathrm{d}x\"></span>) <strong>[M1]</strong></p><p><span data-math=\"\\dfrac{\\mathrm{d}x}{\\mathrm{d}\\theta}=2\\sin2\\theta=4\\sin\\theta\\cos\\theta\"></span> (or <span data-math=\"y^2=1-\\tfrac{x}{2}\"></span>) <strong>[B1]</strong></p><p><span data-math=\"\\displaystyle\\pi\\int_0^{\\pi/2}4\\sin\\theta\\cos^3\\theta\\,\\mathrm{d}\\theta\"></span> (or <span data-math=\"\\displaystyle\\pi\\int_0^2\\left(1-\\tfrac{x}{2}\\right)\\mathrm{d}x\"></span>) <strong>[A1]</strong></p><p>Integrate to the form <span data-math=\"k\\cos^4\\theta\"></span> (or <span data-math=\"x-\\tfrac{x^2}{4}\"></span>) <strong>[M1]</strong></p><p><span data-math=\"\\pi\\left[-\\cos^4\\theta\\right]_0^{\\pi/2}\"></span> (or <span data-math=\"\\pi\\left[x-\\tfrac{x^2}{4}\\right]_0^2\"></span>) <strong>[A1]</strong></p><p>Volume <span data-math=\"=\\pi\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp2-applications-integration/assessment/q4",
+    "question": "<p>A curve has equation <span data-math=\"\\displaystyle y=\\frac{5}{\\sqrt{9+x^2}}\"></span>.</p><p>(i) Find, in exact form, the area of the region enclosed by the curve, the coordinate axes and the line <span data-math=\"x=4\"></span>. [5]</p><p>(ii) The region in (i) is rotated through <span data-math=\"360^\\circ\"></span> about the <span data-math=\"x\"></span>-axis. Find the volume of the solid generated. Give your answer to 3 s.f. [4]</p><p><span class=\"marks\">(9)</span></p>",
+    "steps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Area}&amp;=\\int_{0}^{4}\\frac{5}{\\sqrt{9+x^2}}\\,\\mathrm{d}x\\\\&amp;=5\\left[\\ln\\left(x+\\sqrt{x^2+9}\\right)\\right]_{0}^{4}\\\\&amp;=5\\left(\\ln\\left(4+\\sqrt{16+9}\\right)-\\ln\\sqrt9\\right)\\\\&amp;=5\\left(\\ln9-\\ln3\\right)\\\\&amp;=5\\ln3\\end{aligned}\"></span></p>",
+      "<p>(ii)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\pi\\int_{0}^{4}y^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_{0}^{4}\\frac{25}{9+x^2}\\,\\mathrm{d}x\\\\&amp;=25\\pi\\left[\\frac13\\arctan\\frac{x}{3}\\right]_{0}^{4}\\\\&amp;=\\frac{25\\pi}{3}\\arctan\\frac43\\\\&amp;=24.3\\end{aligned}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Area}&amp;=\\int_{0}^{4}\\frac{5}{\\sqrt{9+x^2}}\\,\\mathrm{d}x\\\\&amp;=5\\left[\\ln\\left(x+\\sqrt{x^2+9}\\right)\\right]_{0}^{4}\\\\&amp;=5\\left(\\ln\\left(4+\\sqrt{16+9}\\right)-\\ln\\sqrt9\\right)\\\\&amp;=5\\left(\\ln9-\\ln3\\right)\\\\&amp;=5\\ln3\\end{aligned}\"></span></p>",
+      "<p>(ii)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\pi\\int_{0}^{4}y^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_{0}^{4}\\frac{25}{9+x^2}\\,\\mathrm{d}x\\\\&amp;=25\\pi\\left[\\frac13\\arctan\\frac{x}{3}\\right]_{0}^{4}\\\\&amp;=\\frac{25\\pi}{3}\\arctan\\frac43\\\\&amp;=24.3\\end{aligned}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) Area <span data-math=\"\\displaystyle=\\int_0^4\\frac{5}{\\sqrt{9+x^2}}\\,\\mathrm{d}x\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) Integral of the form <span data-math=\"k\\ln\\left(x+\\sqrt{x^2+9}\\right)\"></span> or <span data-math=\"k\\operatorname{arsinh}\\tfrac{x}{3}\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"5\\ln\\left(x+\\sqrt{x^2+9}\\right)\"></span> or <span data-math=\"5\\operatorname{arsinh}\\tfrac{x}{3}\"></span> <strong>[A1]</strong></p>",
+      "<p>(i) Substitute the limits (dependent on the second M1) <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"5\\ln3\"></span> <strong>[A1]</strong></p>",
+      "<p>(ii) Volume <span data-math=\"\\displaystyle=\\pi\\int_0^4\\frac{25}{9+x^2}\\,\\mathrm{d}x\"></span> <strong>[M1]</strong></p>",
+      "<p>(ii) Integral of the form <span data-math=\"k\\arctan\\tfrac{x}{3}\"></span> <strong>[M1]</strong></p>",
+      "<p>(ii) <span data-math=\"\\tfrac{25\\pi}{3}\\arctan\\tfrac{x}{3}\"></span> <strong>[A1]</strong></p>",
+      "<p>(ii) <span data-math=\"24.3\"></span> (dependent on both M1 marks) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(i)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Area}&amp;=\\int_{0}^{4}\\frac{5}{\\sqrt{9+x^2}}\\,\\mathrm{d}x\\\\&amp;=5\\left[\\ln\\left(x+\\sqrt{x^2+9}\\right)\\right]_{0}^{4}\\\\&amp;=5\\left(\\ln\\left(4+\\sqrt{16+9}\\right)-\\ln\\sqrt9\\right)\\\\&amp;=5\\left(\\ln9-\\ln3\\right)\\\\&amp;=5\\ln3\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1] [M1] [A1]</summary><p>(i) Area <span data-math=\"\\displaystyle=\\int_0^4\\frac{5}{\\sqrt{9+x^2}}\\,\\mathrm{d}x\"></span> <strong>[M1]</strong></p><p>(i) Integral of the form <span data-math=\"k\\ln\\left(x+\\sqrt{x^2+9}\\right)\"></span> or <span data-math=\"k\\operatorname{arsinh}\\tfrac{x}{3}\"></span> <strong>[M1]</strong></p><p>(i) <span data-math=\"5\\ln\\left(x+\\sqrt{x^2+9}\\right)\"></span> or <span data-math=\"5\\operatorname{arsinh}\\tfrac{x}{3}\"></span> <strong>[A1]</strong></p><p>(i) Substitute the limits (dependent on the second M1) <strong>[M1]</strong></p><p>(i) <span data-math=\"5\\ln3\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(ii)</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\pi\\int_{0}^{4}y^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_{0}^{4}\\frac{25}{9+x^2}\\,\\mathrm{d}x\\\\&amp;=25\\pi\\left[\\frac13\\arctan\\frac{x}{3}\\right]_{0}^{4}\\\\&amp;=\\frac{25\\pi}{3}\\arctan\\frac43\\\\&amp;=24.3\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1] [A1]</summary><p>(ii) Volume <span data-math=\"\\displaystyle=\\pi\\int_0^4\\frac{25}{9+x^2}\\,\\mathrm{d}x\"></span> <strong>[M1]</strong></p><p>(ii) Integral of the form <span data-math=\"k\\arctan\\tfrac{x}{3}\"></span> <strong>[M1]</strong></p><p>(ii) <span data-math=\"\\tfrac{25\\pi}{3}\\arctan\\tfrac{x}{3}\"></span> <strong>[A1]</strong></p><p>(ii) <span data-math=\"24.3\"></span> (dependent on both M1 marks) <strong>[A1]</strong></p></details>"
+    ]
+  }
+]

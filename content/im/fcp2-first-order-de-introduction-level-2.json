@@ -1,0 +1,40 @@
+[
+  {
+    "id": "im/fcp2-first-order-de-introduction/level-2/q1",
+    "question": "<p>Find the general solutions of each of the following differential equations by separating the variables. Give <span data-math=\"y\"></span> in terms of <span data-math=\"x\"></span>.</p><ol type=\"i\"><li><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x^2y+2y\"></span></li><li><span data-math=\"\\displaystyle x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\cos^2y\"></span></li><li><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x\\mathrm{e}^{x+y}\"></span></li><li><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x(1-y^2)\"></span></li><li><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{2y}{x(x-2)}\"></span></li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x^2y+2y=y(x^2+2)\"></span></p><p><span data-math=\"\\begin{aligned}\\int \\frac1y\\,\\mathrm{d}y&amp;=\\int (x^2+2)\\,\\mathrm{d}x\\\\\\ln y&amp;=\\tfrac13x^3+2x+c\\\\y&amp;=\\mathrm{e}^{\\frac13x^3+2x+c}\\\\y&amp;=A\\mathrm{e}^{\\frac13x^3+2x}\\end{aligned}\"></span></p><p>Replacing <span data-math=\"\\mathrm{e}^c\"></span> by <span data-math=\"A\"></span></p>",
+      "<p>(ii)</p><p><span data-math=\"\\displaystyle x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\cos^2y\"></span></p><p><span data-math=\"\\begin{aligned}\\int \\sec^2y\\,\\mathrm{d}y&amp;=\\int \\frac1x\\,\\mathrm{d}x\\\\\\tan y&amp;=\\ln x+c=\\ln(Ax)\\\\y&amp;=\\arctan\\left[\\ln(Ax)\\right]\\end{aligned}\"></span></p><p>Replacing <span data-math=\"c\"></span> by <span data-math=\"\\ln A\"></span></p>",
+      "<p>(iii)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x\\mathrm{e}^{x+y}\"></span></p><p><span data-math=\"\\begin{aligned}\\int \\mathrm{e}^{-y}\\,\\mathrm{d}y&amp;=\\int x\\mathrm{e}^x\\,\\mathrm{d}x\\\\-\\mathrm{e}^{-y}&amp;=x\\mathrm{e}^x-\\int \\mathrm{e}^x\\,\\mathrm{d}x\\\\\\mathrm{e}^{-y}&amp;=-x\\mathrm{e}^x+\\int \\mathrm{e}^x\\,\\mathrm{d}x=-x\\mathrm{e}^x+\\mathrm{e}^x+c=(1-x)\\mathrm{e}^x+c\\\\-y&amp;=\\ln\\left[(1-x)\\mathrm{e}^x+c\\right]\\\\y&amp;=-\\ln\\left[(1-x)\\mathrm{e}^x+c\\right]\\end{aligned}\"></span></p>",
+      "<p>(iv)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=x(1-y^2)\"></span></p><p><span data-math=\"\\begin{aligned}\\int \\frac{1}{1-y^2}\\,\\mathrm{d}y&amp;=\\int x\\,\\mathrm{d}x\\\\\\frac12\\int\\left(\\frac{1}{1-y}+\\frac{1}{1+y}\\right)\\mathrm{d}y&amp;=\\int x\\,\\mathrm{d}x\\\\\\int\\left(\\frac{1}{1-y}+\\frac{1}{1+y}\\right)\\mathrm{d}y&amp;=\\int 2x\\,\\mathrm{d}x\\\\-\\ln(1-y)+\\ln(1+y)&amp;=x^2+c\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}\\ln\\left(\\frac{1+y}{1-y}\\right)&amp;=x^2+c\\\\\\frac{1+y}{1-y}&amp;=A\\mathrm{e}^{x^2}\\\\1+y&amp;=A\\mathrm{e}^{x^2}-A\\mathrm{e}^{x^2}y\\\\y+A\\mathrm{e}^{x^2}y&amp;=A\\mathrm{e}^{x^2}-1\\\\y&amp;=\\frac{A\\mathrm{e}^{x^2}-1}{A\\mathrm{e}^{x^2}+1}\\end{aligned}\"></span></p>",
+      "<p>(v)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{2y}{x(x-2)}\"></span></p><p><span data-math=\"\\displaystyle \\int \\frac1y\\,\\mathrm{d}y=\\int \\frac{2}{x(x-2)}\\,\\mathrm{d}x\"></span></p><p>Using partial fractions:</p><p><span data-math=\"\\begin{aligned}\\frac{2}{x(x-2)}&amp;=\\frac{A}{x}+\\frac{B}{x-2}\\\\2&amp;=A(x-2)+Bx\\\\x=0&amp;\\ \\Rightarrow\\ A=-1\\\\x=2&amp;\\ \\Rightarrow\\ B=1\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}\\int \\frac1y\\,\\mathrm{d}y&amp;=\\int\\left(\\frac{1}{x-2}-\\frac1x\\right)\\mathrm{d}x\\\\\\ln y&amp;=\\ln(x-2)-\\ln x+\\ln c\\\\\\ln y&amp;=\\ln\\frac{c(x-2)}{x}\\\\y&amp;=\\frac{c(x-2)}{x}\\\\y&amp;=c\\left(1-\\frac2x\\right)\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-first-order-de-introduction/level-2/q2",
+    "question": "<ol type=\"i\"><li>Find the general solution of the differential equation <span data-math=\"\\displaystyle x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=y+1\"></span>.</li><li>Sketch several members of the family of solution curves.</li><li>Find the particular solution in the case where <span data-math=\"y=1\"></span> when <span data-math=\"x=1\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\displaystyle x\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=y+1\"></span></p><p><span data-math=\"\\begin{aligned}\\int \\frac{1}{y+1}\\,\\mathrm{d}y&amp;=\\int \\frac1x\\,\\mathrm{d}x\\\\\\ln(y+1)&amp;=\\ln x+c=\\ln(Ax)\\\\y+1&amp;=Ax\\\\y&amp;=Ax-1\\end{aligned}\"></span></p><p>Replacing <span data-math=\"c\"></span> by <span data-math=\"\\ln A\"></span></p>",
+      "<p>(ii)</p><img src=\"resources/im/fcp2-first-order-de-introduction-l2-q2-solution.svg\" alt=\"Several solution curves y = Ax - 1: straight lines through (0, -1), including the horizontal line y = -1 and lines of gradients 1, 2, 3, 4 and -1, -2, -3, -4.\">",
+      "<p>(iii)</p><p>When <span data-math=\"x=1\"></span>, <span data-math=\"y=1\"></span>: <span data-math=\"\\quad 1=A-1\\ \\Rightarrow\\ A=2\"></span></p><p>Particular solution is <span data-math=\"y=2x-1\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-first-order-de-introduction/level-2/q3",
+    "question": "<ol type=\"i\"><li>Find the general solution of the differential equation <span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=y\"></span>.</li><li>Sketch several members of the family of solution curves.</li><li>Find the particular solution in the case where <span data-math=\"y=2\"></span> when <span data-math=\"x=1\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=y\"></span></p><p><span data-math=\"\\begin{aligned}\\int \\frac1y\\,\\mathrm{d}y&amp;=\\int\\mathrm{d}x\\\\\\ln y&amp;=x+c\\\\y&amp;=\\mathrm{e}^{x+c}=A\\mathrm{e}^x\\end{aligned}\"></span></p><p>Replacing <span data-math=\"\\mathrm{e}^c\"></span> by <span data-math=\"A\"></span></p>",
+      "<p>(ii)</p><img src=\"resources/im/fcp2-first-order-de-introduction-l2-q3-solution.svg\" alt=\"Several solution curves y = A e^x: exponential curves for positive and negative A, all approaching the x-axis as x decreases, together with the line y = 0.\">",
+      "<p>(iii)</p><p>When <span data-math=\"x=1\"></span>, <span data-math=\"y=2\"></span>: <span data-math=\"\\quad 2=A\\mathrm{e}\\ \\Rightarrow\\ A=2\\mathrm{e}^{-1}\"></span></p><p>Particular solution is <span data-math=\"y=2\\mathrm{e}^{x-1}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-first-order-de-introduction/level-2/q4",
+    "question": "<ol type=\"i\"><li>Find the general solution of the differential equation <span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=y^2\"></span>.</li><li>Sketch several members of the family of solution curves.</li><li>Find the particular solution in the case where <span data-math=\"y=2\"></span> when <span data-math=\"x=0\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=y^2\"></span></p><p><span data-math=\"\\begin{aligned}\\int \\frac{1}{y^2}\\,\\mathrm{d}y&amp;=\\int\\mathrm{d}x\\\\-\\frac1y&amp;=x+c\\end{aligned}\"></span></p><p><span data-math=\"\\displaystyle y=\\frac{-1}{x+c}\"></span> or <span data-math=\"\\displaystyle y=\\frac{1}{A-x}\"></span></p>",
+      "<p>(ii)</p><img src=\"resources/im/fcp2-first-order-de-introduction-l2-q4-solution.svg\" alt=\"Several solution curves y = 1/(A - x) for A = -2, -1, 0, 1, 2 and 3: each has a branch above the x-axis to the left of x = A and a branch below it to the right.\">",
+      "<p>(iii)</p><p>When <span data-math=\"x=0\"></span>, <span data-math=\"y=2\"></span>: <span data-math=\"\\quad\\displaystyle 2=\\frac1A\\ \\Rightarrow\\ A=\\tfrac12\"></span></p><p>Particular solution is <span data-math=\"\\displaystyle y=\\frac{1}{\\frac12-x}=\\frac{2}{1-2x}\"></span></p>"
+    ]
+  }
+]

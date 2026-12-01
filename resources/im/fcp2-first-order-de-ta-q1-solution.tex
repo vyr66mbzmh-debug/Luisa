@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=2.5cm,y=1.95cm,font=\scriptsize]
+\draw[red!85!black] (0,0) circle[x radius=2.00000, y radius=1];
+\draw[red!85!black] (0,0) circle[x radius=1.41421, y radius=1];
+\draw[red!85!black] (0,0) circle[x radius=0.70711, y radius=1];
+\draw[red!85!black] (0,0) circle[x radius=0.57735, y radius=1];
+\draw[red!85!black] (0,0) circle[x radius=0.50000, y radius=1];
+\draw[red!85!black] (0,0) circle[x radius=0.44721, y radius=1];
+\draw[red!85!black] (0,0) circle[x radius=0.40825, y radius=1];
+\draw[red!85!black] (0,0) circle[x radius=0.37796, y radius=1];
+\draw[red!85!black] (0,0) circle[x radius=0.35355, y radius=1];
+\draw[very thick,blue] (0,0) circle[x radius=1, y radius=1];
+\draw (-2.05,0)--(2.2,0) node[above,inner sep=2pt]{$x$};
+\draw (0,-1.55)--(0,1.55) node[right,inner sep=3pt]{$y$};
+\draw (-2,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north east,inner sep=2pt] at (-2,0){$-2$};
+\draw (-1,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north east,inner sep=2pt] at (-1,0){$-1$};
+\draw (1,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north west,inner sep=2pt] at (1,0){$1$};
+\draw (2,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north west,inner sep=2pt] at (2,0){$2$};
+\draw (0,-1.5) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,-1.5){$-1.5$};
+\draw (0,-1) ++(1.5pt,0)--++(-3pt,0); \node[anchor=north east,inner sep=2pt] at (0,-1){$-1$};
+\draw (0,-0.5) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,-0.5){$-0.5$};
+\draw (0,0.5) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,0.5){$0.5$};
+\draw (0,1) ++(1.5pt,0)--++(-3pt,0); \node[anchor=south east,inner sep=2pt] at (0,1){$1$};
+\draw (0,1.5) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,1.5){$1.5$};
+\draw (0,0) circle[radius=1.8pt];
+\draw[{Stealth[length=2.4mm]}-,thick] (0.8090,-0.5878)--(1.6,-1.35) node[right]{$x^2+y^2=1$};
+\end{tikzpicture}
+\end{document}

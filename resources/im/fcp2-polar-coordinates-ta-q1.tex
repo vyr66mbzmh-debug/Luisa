@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,font=\small]
+\draw[black!55] (-3.3,0)--(3.3,0);
+\draw[black!55] (0,-3.3)--(0,3.3);
+\draw[black!60] (-3,-2pt)--(-3,2pt);
+\draw[black!60] (3,-2pt)--(3,2pt);
+\draw[black!60] (-2pt,-3)--(2pt,-3);
+\draw[black!60] (-2pt,3)--(2pt,3);
+\draw[red!90!black,very thick,line cap=round,domain=0:90,samples=121,smooth,variable=\t] plot ({(3*sin(2*\t))*cos(\t)},{(3*sin(2*\t))*sin(\t)});
+\draw[red!90!black,very thick,dash pattern=on 3.2pt off 2.2pt,domain=90:180,samples=121,smooth,variable=\t] plot ({(3*sin(2*\t))*cos(\t)},{(3*sin(2*\t))*sin(\t)});
+\draw[red!90!black,very thick,line cap=round,domain=180:270,samples=121,smooth,variable=\t] plot ({(3*sin(2*\t))*cos(\t)},{(3*sin(2*\t))*sin(\t)});
+\draw[red!90!black,very thick,dash pattern=on 3.2pt off 2.2pt,domain=270:360,samples=121,smooth,variable=\t] plot ({(3*sin(2*\t))*cos(\t)},{(3*sin(2*\t))*sin(\t)});
+\fill (1.7025,2.3218)--(1.9552,2.1142)--(2.0267,2.3642)--cycle;
+\fill (2.3218,-1.7025)--(2.1142,-1.9552)--(2.3642,-2.0267)--cycle;
+\fill (-1.7025,-2.3218)--(-1.9552,-2.1142)--(-2.0267,-2.3642)--cycle;
+\fill (-2.3218,1.7025)--(-2.1142,1.9552)--(-2.3642,2.0267)--cycle;
+\node[anchor=south west,inner sep=1.5pt,font=\footnotesize] at (2.3500,2.4500) {1\textsuperscript{st}};
+\node[anchor=north west,inner sep=1.5pt,font=\footnotesize] at (2.3500,-2.4500) {2\textsuperscript{nd}};
+\node[anchor=north east,inner sep=1.5pt,font=\footnotesize] at (-2.3500,-2.4500) {3\textsuperscript{rd}};
+\node[anchor=south east,inner sep=1.5pt,font=\footnotesize] at (-2.3500,2.4500) {4\textsuperscript{th}};
+\node[anchor=north,inner sep=1.5pt,font=\footnotesize] at (-3.0000,-0.1200) {$-3$};
+\node[anchor=north,inner sep=1.5pt,font=\footnotesize] at (3.0000,-0.1200) {$3$};
+\node[anchor=east,inner sep=1.5pt,font=\footnotesize] at (-0.1200,3.0000) {$3$};
+\node[anchor=east,inner sep=1.5pt,font=\footnotesize] at (-0.1200,-3.0000) {$-3$};
+\end{tikzpicture}
+\end{document}

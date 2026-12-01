@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1.3cm,y=1.3cm,font=\small]
+\draw[black!60] (-4.6,0)--(4.85,0);
+\draw[black!60] (0,-0.3)--(0,2.25);
+\draw[black!60] (-1.5pt,1)--(1.5pt,1);
+\draw[black!60] (-1.5pt,2)--(1.5pt,2);
+\node[anchor=south,inner sep=1.5pt,font=\footnotesize] at (4.8000,0.0800) {$x$};
+\node[anchor=north west,inner sep=1.5pt,font=\footnotesize] at (0.1000,2.2500) {$y$};
+\draw[black!70,dash pattern=on 2pt off 1.4pt] (-4.5,1)--(4.5,1);
+\draw[black!60] (0,0) circle[radius=1.8pt];
+\draw[red!90!black,very thick,line cap=round,domain=0.233552:2.908041,samples=241,smooth,variable=\t] plot ({(1/(\t)+1/(3.14159265-(\t)))*cos(\t r)},{(1/(\t)+1/(3.14159265-(\t)))*sin(\t r)});
+\node[anchor=east,inner sep=1.5pt,font=\footnotesize] at (-0.1000,2.0000) {$2$};
+\node[anchor=north east,inner sep=1.5pt,font=\footnotesize] at (-0.1000,0.9400) {$1$};
+\end{tikzpicture}
+\end{document}

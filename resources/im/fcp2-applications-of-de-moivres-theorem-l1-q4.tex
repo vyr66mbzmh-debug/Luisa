@@ -1,0 +1,10 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[thick] (0,2) ellipse[x radius=1.15,y radius=0.28];
+\draw[thick] (-1.15,2)--(-1.15,0) arc[start angle=180,end angle=360,x radius=1.15,y radius=0.28]--(1.15,2);
+\node at (-0.55,1.15) {$\tfrac12$};
+\node at (0.5,1.0) {$1$};
+\node at (-0.1,0.4) {$\tfrac32$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,10 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm,font=\small]
+\draw[black!45] (-5.6,0)--(1.9,0);
+\draw[black!45] (0,-3.9)--(0,3.9);
+\draw[red!90!black,very thick,line cap=round,domain=0:180,samples=121,smooth,variable=\t] plot ({(3-2*cos(\t))*cos(\t)},{(3-2*cos(\t))*sin(\t)});
+\draw[red!90!black,very thick,line cap=round,domain=180:360,samples=121,smooth,variable=\t] plot ({(3-2*cos(\t))*cos(\t)},{(3-2*cos(\t))*sin(\t)});
+\draw[black!60] (0,0) circle[radius=1.8pt];
+\end{tikzpicture}
+\end{document}

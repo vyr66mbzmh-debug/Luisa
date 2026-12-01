@@ -1,0 +1,11 @@
+[
+  {
+    "id": "im/fcp2-using-maclaurin-series/level-3/q1",
+    "question": "<p>(i) Find the power series for <span data-math=\"\\cos(x+\\tfrac{\\pi}{3})\"></span> as far as the term in <span data-math=\"x^2\"></span>.</p><p>(ii) Find the power series for <span data-math=\"\\sec(x+\\tfrac{\\pi}{3})\"></span> as far as the term in <span data-math=\"x^2\"></span>.</p><p>(iii) Multiply these together, neglecting terms in <span data-math=\"x^3\"></span> and higher, and comment on your result.</p>",
+    "steps": [
+      "<p>(i)<br><span data-math=\"\\begin{aligned}\\mathrm{f}(x)&amp;=\\cos(x+\\tfrac{\\pi}{3})\\\\\\mathrm{f}&#x27;(x)&amp;=-\\sin(x+\\tfrac{\\pi}{3})\\\\\\mathrm{f}&#x27;&#x27;(x)&amp;=-\\cos(x+\\tfrac{\\pi}{3})\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}\\mathrm{f}(0)&amp;=\\tfrac12\\\\\\mathrm{f}&#x27;(0)&amp;=-\\tfrac12\\sqrt3\\\\\\mathrm{f}&#x27;&#x27;(0)&amp;=-\\tfrac12\\end{aligned}\"></span></p><p><span data-math=\"\\displaystyle \\cos(x+\\tfrac{\\pi}{3})=\\frac12-\\frac{x\\sqrt3}{2}-\\frac{x^2}{4}+\\ldots\"></span></p>",
+      "<p>(ii)<br><span data-math=\"\\begin{aligned}\\mathrm{f}(x)&amp;=\\sec(x+\\tfrac{\\pi}{3})\\\\\\mathrm{f}&#x27;(x)&amp;=\\sec(x+\\tfrac{\\pi}{3})\\tan(x+\\tfrac{\\pi}{3})\\\\\\mathrm{f}&#x27;&#x27;(x)&amp;=(\\sec(x+\\tfrac{\\pi}{3})\\tan(x+\\tfrac{\\pi}{3}))\\tan(x+\\tfrac{\\pi}{3})\\\\&amp;\\qquad+\\sec(x+\\tfrac{\\pi}{3})\\left(\\sec^2(x+\\tfrac{\\pi}{3})\\right)\\\\&amp;=\\sec(x+\\tfrac{\\pi}{3})\\tan^2(x+\\tfrac{\\pi}{3})+\\sec^3(x+\\tfrac{\\pi}{3})\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}\\mathrm{f}(0)&amp;=2\\\\\\mathrm{f}&#x27;(0)&amp;=2\\sqrt3\\\\\\mathrm{f}&#x27;&#x27;(0)&amp;=6+8=14\\end{aligned}\"></span></p><p><span data-math=\"\\displaystyle \\sec(x+\\tfrac{\\pi}{3})=2+2x\\sqrt3+7x^2+\\ldots\"></span></p>",
+      "<p>(iii)<br><span data-math=\"\\begin{aligned}&amp;\\cos(x+\\tfrac{\\pi}{3})\\sec(x+\\tfrac{\\pi}{3})\\\\&amp;=\\left(\\frac12-\\frac{x\\sqrt3}{2}-\\frac{x^2}{4}+\\ldots\\right)\\left(2+2x\\sqrt3+7x^2+\\ldots\\right)\\\\&amp;=1-x\\sqrt3-\\frac{x^2}{2}+\\ldots+x\\sqrt3-3x^2+\\ldots\\\\&amp;\\qquad+\\frac72x^2+\\ldots\\\\&amp;=1+0+0+\\ldots\\end{aligned}\"></span></p><p>as expected since <span data-math=\"\\cos x\\sec x=1\"></span>.</p>"
+    ]
+  }
+]

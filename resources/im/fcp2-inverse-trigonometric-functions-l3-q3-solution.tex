@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=4.6cm,y=3.5cm,font=\small]
+\draw[-{Stealth[length=2.2mm]},black!70] (-0.2,0)--(1.75,0);
+\draw[-{Stealth[length=2.2mm]},black!70] (0,-0.32)--(0,1.45);
+\draw[black!55] (0,0.78540)--(0.70711,0.78540)--(0.70711,0);
+\draw[black!55] (0.78615,0.66624)--(0.78615,0);
+\draw[red!85!black,thick,domain=-0.19:1.37,samples=160,smooth,variable=\t] plot ({sin(\t r)},{\t});
+\draw[blue!85!black,thick,domain=0:1.37,samples=160,smooth,variable=\t] plot ({cos(\t r)},{\t});
+\draw[green!50!black,thick,domain=-0.188:1.034,samples=160,smooth,variable=\t] plot ({tan(\t r)},{\t});
+\node[anchor=west,font=\scriptsize,text=blue!85!black] at (0.3,1.34) {$y=\arccos x$};
+\node[anchor=west,font=\scriptsize,text=red!85!black] at (0.98,1.22) {$y=\arcsin x$};
+\node[anchor=north west,font=\scriptsize,text=green!50!black] at (0.98,0.73) {$y=\arctan x$};
+\node[left,font=\scriptsize] at (0,0.78540) {$\dfrac{\pi}{4}$};
+\node[anchor=north east,inner sep=1.5pt,font=\scriptsize] at (0.73211,-0.02) {$\dfrac{1}{\sqrt{2}}$};
+\node[anchor=north west,inner sep=2pt,font=\scriptsize] at (0.78115,-0.04) {$\mu$};
+\node[below right,inner sep=1.5pt,font=\scriptsize] at (0,0) {$0$};
+\node[above left,inner sep=1.5pt,font=\scriptsize] at (0,0) {$0$};
+\end{tikzpicture}
+\end{document}

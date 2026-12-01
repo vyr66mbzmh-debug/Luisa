@@ -1,0 +1,8 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=2.4cm,y=2.4cm,font=\small]
+\draw[black!45] (-1.15,0)--(1.2,0);
+\draw[black!45] (0,-1.1)--(0,1.1);
+\draw[red!90!black,very thick,line cap=round,domain=0:180,samples=241,smooth,variable=\t] plot ({(cos(3*\t))*cos(\t)},{(cos(3*\t))*sin(\t)});
+\end{tikzpicture}
+\end{document}

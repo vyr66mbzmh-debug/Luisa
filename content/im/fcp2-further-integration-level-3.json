@@ -1,0 +1,13 @@
+[
+  {
+    "id": "im/fcp2-further-integration/level-3/q1",
+    "question": "<p>You are given that <span data-math=\"k\"></span> is an integer. How would you integrate <span data-math=\"\\displaystyle \\dfrac{1}{x^2+2x+k}\"></span> as <span data-math=\"k\"></span> varies?<br>(Give the method only).</p>",
+    "steps": [
+      "<p><span data-math=\"\\displaystyle \\dfrac{1}{x^2+2x+k}=\\dfrac{1}{(x+1)^2-1+k}\"></span></p>",
+      "<p>If <span data-math=\"k\\ge 2\"></span>, the constant term is positive so you can use an arctan integration</p>",
+      "<p>If <span data-math=\"k=1\"></span>, you have <span data-math=\"\\displaystyle\\int \\dfrac{1}{(x+1)^2}\\,\\mathrm{d}x=-\\dfrac{1}{x+1}+c\"></span></p>",
+      "<p>If <span data-math=\"k=0\"></span>, you have <span data-math=\"\\displaystyle\\int \\dfrac{1}{x(x+2)}\\,\\mathrm{d}x\"></span> so you can use partial fractions</p>",
+      "<p>If <span data-math=\"k\\le -1\"></span>, the constant term is negative so the denominator can be written as the difference of two squares and you can use partial fractions.</p>"
+    ]
+  }
+]

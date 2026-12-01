@@ -1,0 +1,9 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.24cm,y=0.24cm,font=\small]
+\draw[black!45] (-25,0)--(7,0);
+\draw[black!45] (0,-4)--(0,10);
+\draw[red!90!black,very thick,line cap=round,domain=0.000000:3.141593,samples=241,smooth,variable=\t] plot ({exp(\t)*cos(\t r)},{exp(\t)*sin(\t r)});
+\draw[black!60] (0,0) circle[radius=1.8pt];
+\end{tikzpicture}
+\end{document}
