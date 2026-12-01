@@ -1,0 +1,11 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=2.4cm,y=2.4cm,font=\small]
+\draw[black!45] (-1.1,0)--(1.1,0);
+\draw[black!45] (0,-1.0)--(0,1.0);
+\draw[red!90!black,very thick,line cap=round,domain=0:90,samples=121,smooth,variable=\t] plot ({(sin(2*\t))*cos(\t)},{(sin(2*\t))*sin(\t)});
+\draw[red!90!black,very thick,dash pattern=on 3.2pt off 2.2pt,domain=90:180,samples=121,smooth,variable=\t] plot ({(sin(2*\t))*cos(\t)},{(sin(2*\t))*sin(\t)});
+\draw[red!90!black,very thick,line cap=round,domain=180:270,samples=121,smooth,variable=\t] plot ({(sin(2*\t))*cos(\t)},{(sin(2*\t))*sin(\t)});
+\draw[red!90!black,very thick,dash pattern=on 3.2pt off 2.2pt,domain=270:360,samples=121,smooth,variable=\t] plot ({(sin(2*\t))*cos(\t)},{(sin(2*\t))*sin(\t)});
+\end{tikzpicture}
+\end{document}

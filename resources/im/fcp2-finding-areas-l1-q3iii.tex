@@ -1,0 +1,9 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=2.8cm,y=2.8cm,font=\small]
+\draw[black!45] (-1.25,0)--(1.25,0);
+\draw[black!45] (0,-0.6)--(0,0.6);
+\draw[red!90!black,very thick,line cap=round,domain=0.000000:6.283185,samples=321,smooth,variable=\t] plot ({cos(\t r)/(1+sin(\t r)*sin(\t r))},{sin(\t r)*cos(\t r)/(1+sin(\t r)*sin(\t r))});
+\draw[black!60] (0,0) circle[radius=1.8pt];
+\end{tikzpicture}
+\end{document}
