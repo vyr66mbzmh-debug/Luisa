@@ -7198,6 +7198,46 @@
         "tests/test_papers_selection.py",
         "tests/papers_print_browser.py"
       ]
+    },
+    {
+      "id": "PAP-105-IM",
+      "requirement": "Import Integral Maths FM Core Pure 2 exercises and topic assessments with solutions, map them to Further Maths A Level Pure Core 2 and classify their difficulty.",
+      "scope": "Papers, Cloudflare and ADA editions",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 1 December 2026, GitHub issue #193",
+      "acceptance": [
+        "Import only exercises and topic assessments with their solutions for this book only: 54 files, 225 questions, preserving the book, chapter, subsection and level hierarchy, worked mathematics and diagrams.",
+        "Follow the Further Maths structure, filters and navigation established for FM Core Pure 1: list the material under Further Maths A Level, Pure Core 2 in the course, book, chapter and section selectors, with FM Core Pure 1, A Level and other existing behaviour unchanged.",
+        "Classify exercise Levels 1, 2 and 3 as Easy, Medium and Difficult, and the one exercise without a level as Medium; classify assessment first two questions Easy, last Difficult and the rest Medium.",
+        "Keep the visible source label as Integral and typeset all mathematics natively in LaTeX."
+      ],
+      "evidence": [
+        "GitHub issue #193",
+        "tests/test_im_catalogue.py",
+        "tests/test_papers_selection.py"
+      ]
+    },
+    {
+      "id": "PAP-106-IM",
+      "requirement": "Give FM Core Pure 2 assessment questions suggested Edexcel-style marking, keep them eligible for teacher exam papers and print them with their diagrams, matrices and long working.",
+      "scope": "Papers, Cloudflare and ADA editions",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 1 December 2026, GitHub issue #193",
+      "acceptance": [
+        "Give all 35 assessment questions a suggested allocation of M, A and B marks that sums to its printed total (437 marks), with none excluded from teacher exams; existing exclusions are unchanged.",
+        "Preserve teacher Exam mode behaviour: practice generator disabled and each assessment's solution and marking shown once.",
+        "Print every FM Core Pure 2 exercise and assessment, including diagrams, matrices, long working and mark schemes, without clipping."
+      ],
+      "evidence": [
+        "GitHub issue #193",
+        "tests/test_im_catalogue.py",
+        "tests/test_papers_selection.py",
+        "tests/papers_print_browser.py"
+      ]
     }
   ]
 }
