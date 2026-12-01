@@ -1,0 +1,45 @@
+[
+  {
+    "id": "im/fcp2-using-maclaurin-series/level-1/q1",
+    "question": "<p>For each of the following, find the first four terms of the Maclaurin series, giving the range of values of <span data-math=\"x\"></span> for which the expansion is valid.</p><ol type=\"i\"><li><span data-math=\"\\displaystyle \\mathrm{e}^{-3x}\"></span></li><li><span data-math=\"\\displaystyle \\sin2x\"></span></li><li><span data-math=\"\\displaystyle \\ln(1-2x)\"></span></li><li><span data-math=\"\\displaystyle \\cos\\tfrac12x\"></span></li></ol>",
+    "steps": [
+      "<p>(i)<br><span data-math=\"\\begin{aligned}\\mathrm{e}^{-3x}&amp;=1+(-3x)+\\frac{(-3x)^2}{2!}+\\frac{(-3x)^3}{3!}+\\ldots\\\\&amp;=1-3x+\\frac{9x^2}{2}-\\frac{27x^3}{6}+\\ldots\\\\&amp;=1-3x+\\frac{9x^2}{2}-\\frac{9x^3}{2}+\\ldots\\end{aligned}\"></span></p><p>Valid for all values of <span data-math=\"x\"></span>.</p>",
+      "<p>(ii)<br><span data-math=\"\\begin{aligned}\\sin2x&amp;=2x-\\frac{(2x)^3}{3!}+\\frac{(2x)^5}{5!}-\\frac{(2x)^7}{7!}+\\ldots\\\\&amp;=2x-\\frac{8x^3}{6}+\\frac{32x^5}{120}-\\frac{128x^7}{5040}+\\ldots\\\\&amp;=2x-\\frac{4x^3}{3}+\\frac{4x^5}{15}-\\frac{8x^7}{315}+\\ldots\\end{aligned}\"></span></p><p>Valid for all values of <span data-math=\"x\"></span>.</p>",
+      "<p>(iii)<br><span data-math=\"\\begin{aligned}\\ln(1-2x)&amp;=(-2x)-\\frac{(-2x)^2}{2}+\\frac{(-2x)^3}{3}-\\frac{(-2x)^4}{4}+\\ldots\\\\&amp;=-2x-\\frac{4x^2}{2}-\\frac{8x^3}{3}-\\frac{16x^4}{4}+\\ldots\\\\&amp;=-2x-2x^2-\\frac{8x^3}{3}-4x^4+\\ldots\\end{aligned}\"></span></p><p>Valid for <span data-math=\"-1&lt;-2x\\le1\"></span><br><span data-math=\"-\\tfrac12\\le x&lt;\\tfrac12\"></span></p>",
+      "<p>(iv)<br><span data-math=\"\\begin{aligned}\\cos\\tfrac12x&amp;=1-\\frac{(\\frac12x)^2}{2!}+\\frac{(\\frac12x)^4}{4!}-\\frac{(\\frac12x)^6}{6!}+\\ldots\\\\&amp;=1-\\frac{\\frac14x^2}{2}+\\frac{\\frac1{16}x^4}{24}-\\frac{\\frac1{64}x^6}{720}+\\ldots\\\\&amp;=1-\\frac{x^2}{8}+\\frac{x^4}{384}-\\frac{x^6}{46080}+\\ldots\\end{aligned}\"></span></p><p>Valid for all <span data-math=\"x\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-using-maclaurin-series/level-1/q2",
+    "question": "<p>(i) Sketch the curve <span data-math=\"y=\\arcsin x\"></span>.</p><p>(ii) Show that <span data-math=\"\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{1}{\\sqrt{1-x^2}}\"></span>.</p><p>(iii) Find the Maclaurin series for <span data-math=\"\\arcsin x\"></span> up to the term in <span data-math=\"x^3\"></span>.</p>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/fcp2-using-maclaurin-series-l1-q2-solution.svg\" alt=\"Graph of y = arcsin x for x from -1 to 1: an increasing curve from (-1, -pi/2) through the origin to (1, pi/2), steepest at its two ends.\">",
+      "<p>(ii)<br><span data-math=\"\\begin{aligned}y&amp;=\\arcsin x\\\\\\sin y&amp;=x\\\\\\cos y\\,\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}&amp;=1\\\\\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}&amp;=\\frac{1}{\\cos y}=\\frac{1}{\\sqrt{1-\\sin^2y}}=\\frac{1}{\\sqrt{1-x^2}}\\end{aligned}\"></span></p>",
+      "<p>(iii)<br><span data-math=\"\\begin{aligned}y&#x27;&amp;=(1-x^2)^{-1/2}\\\\y&#x27;&#x27;&amp;=-\\tfrac12(1-x^2)^{-3/2}\\times-2x=x(1-x^2)^{-3/2}\\\\y&#x27;&#x27;&#x27;&amp;=(1-x^2)^{-3/2}-\\tfrac32x(1-x^2)^{-5/2}\\times-2x\\\\&amp;=(1-x^2)^{-3/2}+3x^2(1-x^2)^{-5/2}\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}y(0)&amp;=0\\\\y&#x27;(0)&amp;=1\\\\y&#x27;&#x27;(0)&amp;=0\\\\y&#x27;&#x27;&#x27;(0)&amp;=1\\end{aligned}\"></span></p><p>so<br><span data-math=\"\\begin{aligned}\\arcsin x&amp;=x+\\frac{x^3}{3!}+\\ldots\\\\&amp;=x+\\frac{x^3}{6}+\\ldots\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-using-maclaurin-series/level-1/q3",
+    "question": "<p>Suppose the sin button on your calculator is broken. Use the Maclaurin series for <span data-math=\"\\sin x\"></span> to give a value for <span data-math=\"\\sin(10^{\\circ})\"></span> correct to six decimal places.</p>",
+    "steps": [
+      "<p><span data-math=\"\\displaystyle \\sin x=x-\\frac{x^3}{6}+\\frac{x^5}{120}-\\ldots\"></span></p><p><span data-math=\"10^{\\circ}=\\dfrac{\\pi}{18}\"></span> radians</p>",
+      "<p><span data-math=\"\\begin{aligned}\\sin x&amp;=\\frac{\\pi}{18}-\\frac{(\\pi/18)^3}{6}+\\frac{(\\pi/18)^5}{120}-\\ldots\\\\&amp;=0.1745329-0.0008861+0.0000013\\\\&amp;=0.173648\\end{aligned}\"></span></p><p>Subsequent terms do not affect the 6th decimal place.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-using-maclaurin-series/level-1/q4",
+    "question": "<p>Explain why the Maclaurin series for <span data-math=\"\\ln x\"></span> does not exist.<br>Find the Maclaurin expansion for <span data-math=\"\\ln(x+2)\"></span> as far as the term in <span data-math=\"x^3\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"y=\\ln x\"></span> is not defined at <span data-math=\"x=0\"></span>, so the Maclaurin series does not exist.</p>",
+      "<p><span data-math=\"y=\\ln(x+2)\\ \\Rightarrow\\ y(0)=\\ln2\"></span><br><span data-math=\"y&#x27;=\\dfrac{1}{x+2}\\ \\Rightarrow\\ y&#x27;(0)=\\dfrac12\"></span><br><span data-math=\"y&#x27;&#x27;=-\\dfrac{1}{(x+2)^2}\\ \\Rightarrow\\ y&#x27;&#x27;(0)=-\\dfrac14\"></span><br><span data-math=\"y&#x27;&#x27;&#x27;=\\dfrac{2}{(x+2)^3}\\ \\Rightarrow\\ y&#x27;&#x27;&#x27;(0)=\\dfrac14\"></span></p><p><span data-math=\"\\begin{aligned}\\ln(x+2)&amp;=\\ln2+\\frac12x-\\frac14\\times\\frac{x^2}{2}+\\frac14\\times\\frac{x^3}{6}+\\ldots\\\\&amp;=\\ln2+\\frac12x-\\frac18x^2+\\frac1{24}x^3+\\ldots\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-using-maclaurin-series/level-1/q5",
+    "question": "<p>Find the coefficient of <span data-math=\"x^n\"></span> in <span data-math=\"(1+x)^{-2}\"></span></p><ol type=\"i\"><li>by using the binomial expansion</li><li>by using the Maclaurin expansion.</li></ol>",
+    "steps": [
+      "<p>(i)<br><span data-math=\"\\begin{aligned}(1+x)^{-2}&amp;=1-2x+\\frac{-2\\times-3}{1\\times2}x^2+\\frac{-2\\times-3\\times-4}{1\\times2\\times3}x^3+\\ldots\\\\&amp;=1-2x+3x^2-4x^3+\\ldots\\end{aligned}\"></span></p><p>Coefficient of <span data-math=\"x^n\"></span> is <span data-math=\"(-1)^n(n+1)\"></span></p>",
+      "<p>(ii)<br><span data-math=\"y=(1+x)^{-2}\\ \\Rightarrow\\ y(0)=1\"></span><br><span data-math=\"y&#x27;=-2(1+x)^{-3}\\ \\Rightarrow\\ y&#x27;(0)=-2\"></span><br><span data-math=\"y&#x27;&#x27;=-2\\times-3(1+x)^{-4}\\ \\Rightarrow\\ y&#x27;&#x27;(0)=-2\\times-3\"></span><br><span data-math=\"y^{(n)}(0)=(-1)^n(n+1)!\"></span></p><p>Coefficient of <span data-math=\"x^n\"></span> in Maclaurin expansion is <span data-math=\"\\dfrac{(-1)^n(n+1)!}{n!}=(-1)^n(n+1)\"></span></p>"
+    ]
+  }
+]

@@ -1,0 +1,207 @@
+[
+  {
+    "id": "im/fcp2-maclaurin-series/assessment/q1",
+    "question": "<p>(i) For the function <span data-math=\"\\mathrm{f}(x)=\\mathrm{e}^{3x}\\cos2x\"></span>, express <span data-math=\"\\mathrm{f}&#x27;(x)\"></span> in terms of <span data-math=\"x\"></span> and <span data-math=\"\\mathrm{f}(x)\"></span>. [3]</p><p>(ii) Hence express <span data-math=\"\\mathrm{e}^{3x}\\sin2x\"></span> in terms of <span data-math=\"\\mathrm{f}(x)\"></span> and <span data-math=\"\\mathrm{f}&#x27;(x)\"></span>. [2]</p><p>(iii) Use your results to express</p><p>(a) <span data-math=\"\\mathrm{f}&#x27;&#x27;(x)\"></span> in terms of <span data-math=\"\\mathrm{f}&#x27;(x)\"></span> and <span data-math=\"\\mathrm{f}(x)\"></span>. [3]</p><p>(b) <span data-math=\"\\mathrm{f}^{(3)}(x)\"></span> in terms of <span data-math=\"\\mathrm{f}&#x27;&#x27;(x)\"></span> and <span data-math=\"\\mathrm{f}&#x27;(x)\"></span>. [1]</p><p>(iv) Hence find the first four non-zero terms in the Maclaurin series for <span data-math=\"\\mathrm{f}(x)=\\mathrm{e}^{3x}\\cos2x\"></span>. [4]</p><p><span class=\"marks\">(13)</span></p>",
+    "steps": [
+      "<p>(i)<br><span data-math=\"\\begin{aligned}\\mathrm{f}(x)&amp;=\\mathrm{e}^{3x}\\cos2x\\\\\\mathrm{f}&#x27;(x)&amp;=3\\mathrm{e}^{3x}\\cos2x-2\\mathrm{e}^{3x}\\sin2x\\\\&amp;=3\\mathrm{f}(x)-2\\mathrm{e}^{3x}\\sin2x\\end{aligned}\"></span></p>",
+      "<p>(ii)<br><span data-math=\"\\displaystyle \\mathrm{e}^{3x}\\sin2x=\\tfrac12\\left[3\\mathrm{f}(x)-\\mathrm{f}&#x27;(x)\\right]\"></span></p>",
+      "<p>(iii) (a)<br><span data-math=\"\\begin{aligned}\\mathrm{f}&#x27;&#x27;(x)&amp;=3\\mathrm{f}&#x27;(x)-6\\mathrm{e}^{3x}\\sin2x-4\\mathrm{e}^{3x}\\cos2x\\\\&amp;=3\\mathrm{f}&#x27;(x)-3\\left[3\\mathrm{f}(x)-\\mathrm{f}&#x27;(x)\\right]-4\\mathrm{f}(x)\\\\&amp;=6\\mathrm{f}&#x27;(x)-13\\mathrm{f}(x)\\end{aligned}\"></span></p>",
+      "<p>(b)<br><span data-math=\"\\displaystyle \\mathrm{f}^{(3)}(x)=6\\mathrm{f}&#x27;&#x27;(x)-13\\mathrm{f}&#x27;(x)\"></span></p>",
+      "<p>(iv)<br><span data-math=\"\\mathrm{f}(x)=\\mathrm{e}^{3x}\\cos2x\\ \\Rightarrow\\ \\mathrm{f}(0)=1\"></span><br><span data-math=\"\\mathrm{f}&#x27;(x)=3\\mathrm{f}(x)-2\\mathrm{e}^{3x}\\sin2x\\ \\Rightarrow\\ \\mathrm{f}&#x27;(0)=3\\mathrm{f}(0)=3\"></span><br><span data-math=\"\\mathrm{f}&#x27;&#x27;(x)=6\\mathrm{f}&#x27;(x)-13\\mathrm{f}(x)\"></span><br><span data-math=\"\\qquad\\Rightarrow\\ \\mathrm{f}&#x27;&#x27;(0)=6\\mathrm{f}&#x27;(0)-13\\mathrm{f}(0)=6\\times3-13=5\"></span><br><span data-math=\"\\mathrm{f}^{(3)}(x)=6\\mathrm{f}&#x27;&#x27;(x)-13\\mathrm{f}&#x27;(x)\"></span><br><span data-math=\"\\qquad\\Rightarrow\\ \\mathrm{f}^{(3)}(0)=6\\mathrm{f}&#x27;&#x27;(0)-13\\mathrm{f}&#x27;(0)=6\\times5-13\\times3=-9\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\mathrm{f}(x)&amp;=\\mathrm{f}(0)+x\\mathrm{f}&#x27;(0)+\\frac{x^2}{2!}\\mathrm{f}&#x27;&#x27;(0)+\\frac{x^3}{3!}\\mathrm{f}^{(3)}(0)+\\ldots\\\\&amp;=1+3x+\\frac{5x^2}{2}-\\frac{9x^3}{6}+\\ldots\\\\&amp;=1+3x+\\frac{5x^2}{2}-\\frac{3x^3}{2}+\\ldots\\end{aligned}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i)<br><span data-math=\"\\begin{aligned}\\mathrm{f}(x)&amp;=\\mathrm{e}^{3x}\\cos2x\\\\\\mathrm{f}&#x27;(x)&amp;=3\\mathrm{e}^{3x}\\cos2x-2\\mathrm{e}^{3x}\\sin2x\\\\&amp;=3\\mathrm{f}(x)-2\\mathrm{e}^{3x}\\sin2x\\end{aligned}\"></span></p>",
+      "<p>(ii)<br><span data-math=\"\\displaystyle \\mathrm{e}^{3x}\\sin2x=\\tfrac12\\left[3\\mathrm{f}(x)-\\mathrm{f}&#x27;(x)\\right]\"></span></p>",
+      "<p>(iii) (a)<br><span data-math=\"\\begin{aligned}\\mathrm{f}&#x27;&#x27;(x)&amp;=3\\mathrm{f}&#x27;(x)-6\\mathrm{e}^{3x}\\sin2x-4\\mathrm{e}^{3x}\\cos2x\\\\&amp;=3\\mathrm{f}&#x27;(x)-3\\left[3\\mathrm{f}(x)-\\mathrm{f}&#x27;(x)\\right]-4\\mathrm{f}(x)\\\\&amp;=6\\mathrm{f}&#x27;(x)-13\\mathrm{f}(x)\\end{aligned}\"></span></p>",
+      "<p>(b)<br><span data-math=\"\\displaystyle \\mathrm{f}^{(3)}(x)=6\\mathrm{f}&#x27;&#x27;(x)-13\\mathrm{f}&#x27;(x)\"></span></p>",
+      "<p>(iv)<br><span data-math=\"\\mathrm{f}(x)=\\mathrm{e}^{3x}\\cos2x\\ \\Rightarrow\\ \\mathrm{f}(0)=1\"></span><br><span data-math=\"\\mathrm{f}&#x27;(x)=3\\mathrm{f}(x)-2\\mathrm{e}^{3x}\\sin2x\\ \\Rightarrow\\ \\mathrm{f}&#x27;(0)=3\\mathrm{f}(0)=3\"></span><br><span data-math=\"\\mathrm{f}&#x27;&#x27;(x)=6\\mathrm{f}&#x27;(x)-13\\mathrm{f}(x)\"></span><br><span data-math=\"\\qquad\\Rightarrow\\ \\mathrm{f}&#x27;&#x27;(0)=6\\mathrm{f}&#x27;(0)-13\\mathrm{f}(0)=6\\times3-13=5\"></span><br><span data-math=\"\\mathrm{f}^{(3)}(x)=6\\mathrm{f}&#x27;&#x27;(x)-13\\mathrm{f}&#x27;(x)\"></span><br><span data-math=\"\\qquad\\Rightarrow\\ \\mathrm{f}^{(3)}(0)=6\\mathrm{f}&#x27;&#x27;(0)-13\\mathrm{f}&#x27;(0)=6\\times5-13\\times3=-9\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\mathrm{f}(x)&amp;=\\mathrm{f}(0)+x\\mathrm{f}&#x27;(0)+\\frac{x^2}{2!}\\mathrm{f}&#x27;&#x27;(0)+\\frac{x^3}{3!}\\mathrm{f}^{(3)}(0)+\\ldots\\\\&amp;=1+3x+\\frac{5x^2}{2}-\\frac{9x^3}{6}+\\ldots\\\\&amp;=1+3x+\\frac{5x^2}{2}-\\frac{3x^3}{2}+\\ldots\\end{aligned}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) Differentiate with the product rule, obtaining terms of the form <span data-math=\"a\\mathrm{e}^{3x}\\cos2x+b\\mathrm{e}^{3x}\\sin2x\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"3\\mathrm{e}^{3x}\\cos2x-2\\mathrm{e}^{3x}\\sin2x\"></span> (dependent on the previous M1) <strong>[A1]</strong></p>",
+      "<p>(i) <span data-math=\"\\mathrm{f}&#x27;(x)=3\\mathrm{f}(x)-2\\mathrm{e}^{3x}\\sin2x\"></span> (dependent on the M1) <strong>[A1]</strong></p>",
+      "<p>(ii) Rearrange the result of (i) to make <span data-math=\"\\mathrm{e}^{3x}\\sin2x\"></span> the subject <strong>[M1]</strong></p>",
+      "<p>(ii) <span data-math=\"\\tfrac12\\left[3\\mathrm{f}(x)-\\mathrm{f}&#x27;(x)\\right]\"></span>, or equivalent (dependent on the previous M1) <strong>[A1]</strong></p>",
+      "<p>(iii)(a) Differentiate the result of (i), using the product rule on the term in <span data-math=\"\\mathrm{e}^{3x}\\sin2x\"></span> <strong>[M1]</strong></p>",
+      "<p>(iii)(a) <span data-math=\"3\\mathrm{f}&#x27;(x)-6\\mathrm{e}^{3x}\\sin2x-4\\mathrm{e}^{3x}\\cos2x\"></span>, or equivalent (dependent on the previous M1) <strong>[A1]</strong></p>",
+      "<p>(iii)(a) <span data-math=\"6\\mathrm{f}&#x27;(x)-13\\mathrm{f}(x)\"></span> (dependent on the M1) <strong>[A1]</strong></p>",
+      "<p>(iii)(b) <span data-math=\"6\\mathrm{f}&#x27;&#x27;(x)-13\\mathrm{f}&#x27;(x)\"></span> (follow through from a result of the form <span data-math=\"a\\mathrm{f}&#x27;(x)+b\\mathrm{f}(x)\"></span> in (a)) <strong>[B1]</strong></p>",
+      "<p>(iv) <span data-math=\"\\mathrm{f}(0)=1\"></span> and <span data-math=\"\\mathrm{f}&#x27;(0)=3\"></span> <strong>[B1]</strong></p>",
+      "<p>(iv) Use the results of (iii) to find values of <span data-math=\"\\mathrm{f}&#x27;&#x27;(0)\"></span> and <span data-math=\"\\mathrm{f}^{(3)}(0)\"></span> <strong>[M1]</strong></p>",
+      "<p>(iv) Substitute the values into the Maclaurin series formula, with the factorials <strong>[M1]</strong></p>",
+      "<p>(iv) <span data-math=\"1+3x+\\dfrac{5x^2}{2}-\\dfrac{3x^3}{2}\"></span> (dependent on both M1 marks) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(i)<br><span data-math=\"\\begin{aligned}\\mathrm{f}(x)&amp;=\\mathrm{e}^{3x}\\cos2x\\\\\\mathrm{f}&#x27;(x)&amp;=3\\mathrm{e}^{3x}\\cos2x-2\\mathrm{e}^{3x}\\sin2x\\\\&amp;=3\\mathrm{f}(x)-2\\mathrm{e}^{3x}\\sin2x\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p>(i) Differentiate with the product rule, obtaining terms of the form <span data-math=\"a\\mathrm{e}^{3x}\\cos2x+b\\mathrm{e}^{3x}\\sin2x\"></span> <strong>[M1]</strong></p><p>(i) <span data-math=\"3\\mathrm{e}^{3x}\\cos2x-2\\mathrm{e}^{3x}\\sin2x\"></span> (dependent on the previous M1) <strong>[A1]</strong></p><p>(i) <span data-math=\"\\mathrm{f}&#x27;(x)=3\\mathrm{f}(x)-2\\mathrm{e}^{3x}\\sin2x\"></span> (dependent on the M1) <strong>[A1]</strong></p></details>",
+      "<p>(ii)<br><span data-math=\"\\displaystyle \\mathrm{e}^{3x}\\sin2x=\\tfrac12\\left[3\\mathrm{f}(x)-\\mathrm{f}&#x27;(x)\\right]\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>(ii) Rearrange the result of (i) to make <span data-math=\"\\mathrm{e}^{3x}\\sin2x\"></span> the subject <strong>[M1]</strong></p><p>(ii) <span data-math=\"\\tfrac12\\left[3\\mathrm{f}(x)-\\mathrm{f}&#x27;(x)\\right]\"></span>, or equivalent (dependent on the previous M1) <strong>[A1]</strong></p></details>",
+      "<p>(iii) (a)<br><span data-math=\"\\begin{aligned}\\mathrm{f}&#x27;&#x27;(x)&amp;=3\\mathrm{f}&#x27;(x)-6\\mathrm{e}^{3x}\\sin2x-4\\mathrm{e}^{3x}\\cos2x\\\\&amp;=3\\mathrm{f}&#x27;(x)-3\\left[3\\mathrm{f}(x)-\\mathrm{f}&#x27;(x)\\right]-4\\mathrm{f}(x)\\\\&amp;=6\\mathrm{f}&#x27;(x)-13\\mathrm{f}(x)\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p>(iii)(a) Differentiate the result of (i), using the product rule on the term in <span data-math=\"\\mathrm{e}^{3x}\\sin2x\"></span> <strong>[M1]</strong></p><p>(iii)(a) <span data-math=\"3\\mathrm{f}&#x27;(x)-6\\mathrm{e}^{3x}\\sin2x-4\\mathrm{e}^{3x}\\cos2x\"></span>, or equivalent (dependent on the previous M1) <strong>[A1]</strong></p><p>(iii)(a) <span data-math=\"6\\mathrm{f}&#x27;(x)-13\\mathrm{f}(x)\"></span> (dependent on the M1) <strong>[A1]</strong></p></details>",
+      "<p>(b)<br><span data-math=\"\\displaystyle \\mathrm{f}^{(3)}(x)=6\\mathrm{f}&#x27;&#x27;(x)-13\\mathrm{f}&#x27;(x)\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1]</summary><p>(iii)(b) <span data-math=\"6\\mathrm{f}&#x27;&#x27;(x)-13\\mathrm{f}&#x27;(x)\"></span> (follow through from a result of the form <span data-math=\"a\\mathrm{f}&#x27;(x)+b\\mathrm{f}(x)\"></span> in (a)) <strong>[B1]</strong></p></details>",
+      "<p>(iv)<br><span data-math=\"\\mathrm{f}(x)=\\mathrm{e}^{3x}\\cos2x\\ \\Rightarrow\\ \\mathrm{f}(0)=1\"></span><br><span data-math=\"\\mathrm{f}&#x27;(x)=3\\mathrm{f}(x)-2\\mathrm{e}^{3x}\\sin2x\\ \\Rightarrow\\ \\mathrm{f}&#x27;(0)=3\\mathrm{f}(0)=3\"></span><br><span data-math=\"\\mathrm{f}&#x27;&#x27;(x)=6\\mathrm{f}&#x27;(x)-13\\mathrm{f}(x)\"></span><br><span data-math=\"\\qquad\\Rightarrow\\ \\mathrm{f}&#x27;&#x27;(0)=6\\mathrm{f}&#x27;(0)-13\\mathrm{f}(0)=6\\times3-13=5\"></span><br><span data-math=\"\\mathrm{f}^{(3)}(x)=6\\mathrm{f}&#x27;&#x27;(x)-13\\mathrm{f}&#x27;(x)\"></span><br><span data-math=\"\\qquad\\Rightarrow\\ \\mathrm{f}^{(3)}(0)=6\\mathrm{f}&#x27;&#x27;(0)-13\\mathrm{f}&#x27;(0)=6\\times5-13\\times3=-9\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\mathrm{f}(x)&amp;=\\mathrm{f}(0)+x\\mathrm{f}&#x27;(0)+\\frac{x^2}{2!}\\mathrm{f}&#x27;&#x27;(0)+\\frac{x^3}{3!}\\mathrm{f}^{(3)}(0)+\\ldots\\\\&amp;=1+3x+\\frac{5x^2}{2}-\\frac{9x^3}{6}+\\ldots\\\\&amp;=1+3x+\\frac{5x^2}{2}-\\frac{3x^3}{2}+\\ldots\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [M1] [A1]</summary><p>(iv) <span data-math=\"\\mathrm{f}(0)=1\"></span> and <span data-math=\"\\mathrm{f}&#x27;(0)=3\"></span> <strong>[B1]</strong></p><p>(iv) Use the results of (iii) to find values of <span data-math=\"\\mathrm{f}&#x27;&#x27;(0)\"></span> and <span data-math=\"\\mathrm{f}^{(3)}(0)\"></span> <strong>[M1]</strong></p><p>(iv) Substitute the values into the Maclaurin series formula, with the factorials <strong>[M1]</strong></p><p>(iv) <span data-math=\"1+3x+\\dfrac{5x^2}{2}-\\dfrac{3x^3}{2}\"></span> (dependent on both M1 marks) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp2-maclaurin-series/assessment/q2",
+    "question": "<p>Use known Maclaurin series to find the first three non-zero terms in the Maclaurin series for each of the following functions.</p><ol type=\"i\"><li><span data-math=\"\\sin x^2\"></span> [3]</li><li><span data-math=\"\\cos^2x\"></span> [5]</li><li><span data-math=\"\\ln\\left(1+\\sin x\\right)\"></span> [5]</li></ol><p><span class=\"marks\">(13)</span></p>",
+    "steps": [
+      "<p>(i)<br><span data-math=\"\\displaystyle \\sin x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}+\\ldots\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\sin x^2&amp;=x^2-\\frac{\\left(x^2\\right)^3}{3!}+\\frac{\\left(x^2\\right)^5}{5!}+\\ldots\\\\&amp;=x^2-\\frac{x^6}{3!}+\\frac{x^{10}}{5!}+\\ldots\\end{aligned}\"></span></p>",
+      "<p>(ii)<br><span data-math=\"\\displaystyle \\cos x=1-\\frac{x^2}{2!}+\\frac{x^4}{4!}+\\ldots\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\cos^2x&amp;=\\left(1-\\frac{x^2}{2!}+\\frac{x^4}{4!}+\\ldots\\right)\\left(1-\\frac{x^2}{2!}+\\frac{x^4}{4!}+\\ldots\\right)\\\\&amp;=1-\\frac{x^2}{2}+\\frac{x^4}{24}-\\frac{x^2}{2}+\\frac{x^4}{4}+\\frac{x^4}{24}+\\ldots\\\\&amp;=1-x^2+\\frac{x^4}{3}+\\ldots\\end{aligned}\"></span></p>",
+      "<p>(iii)<br><span data-math=\"\\begin{aligned}\\ln(1+x)&amp;=x-\\tfrac12x^2+\\tfrac13x^3+\\ldots\\\\\\ln(1+\\sin x)&amp;=\\sin x-\\tfrac12(\\sin x)^2+\\tfrac13(\\sin x)^3+\\ldots\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}&amp;=\\left(x-\\frac{x^3}{3!}+\\ldots\\right)-\\frac12\\left(x-\\frac{x^3}{3!}+\\ldots\\right)^2\\\\&amp;\\qquad+\\frac13\\left(x-\\frac{x^3}{3!}+\\ldots\\right)^3+\\ldots\\\\&amp;=x-\\frac{x^3}{3!}+\\ldots-\\frac12\\left(x^2+\\ldots\\right)+\\frac13\\left(x^3+\\ldots\\right)+\\ldots\\\\&amp;=x-\\frac{x^3}{6}-\\frac{x^2}{2}+\\frac{x^3}{3}+\\ldots\\\\&amp;=x-\\frac{x^2}{2}+\\frac{x^3}{6}+\\ldots\\end{aligned}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i)<br><span data-math=\"\\displaystyle \\sin x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}+\\ldots\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\sin x^2&amp;=x^2-\\frac{\\left(x^2\\right)^3}{3!}+\\frac{\\left(x^2\\right)^5}{5!}+\\ldots\\\\&amp;=x^2-\\frac{x^6}{3!}+\\frac{x^{10}}{5!}+\\ldots\\end{aligned}\"></span></p>",
+      "<p>(ii)<br><span data-math=\"\\displaystyle \\cos x=1-\\frac{x^2}{2!}+\\frac{x^4}{4!}+\\ldots\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\cos^2x&amp;=\\left(1-\\frac{x^2}{2!}+\\frac{x^4}{4!}+\\ldots\\right)\\left(1-\\frac{x^2}{2!}+\\frac{x^4}{4!}+\\ldots\\right)\\\\&amp;=1-\\frac{x^2}{2}+\\frac{x^4}{24}-\\frac{x^2}{2}+\\frac{x^4}{4}+\\frac{x^4}{24}+\\ldots\\\\&amp;=1-x^2+\\frac{x^4}{3}+\\ldots\\end{aligned}\"></span></p>",
+      "<p>(iii)<br><span data-math=\"\\begin{aligned}\\ln(1+x)&amp;=x-\\tfrac12x^2+\\tfrac13x^3+\\ldots\\\\\\ln(1+\\sin x)&amp;=\\sin x-\\tfrac12(\\sin x)^2+\\tfrac13(\\sin x)^3+\\ldots\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}&amp;=\\left(x-\\frac{x^3}{3!}+\\ldots\\right)-\\frac12\\left(x-\\frac{x^3}{3!}+\\ldots\\right)^2\\\\&amp;\\qquad+\\frac13\\left(x-\\frac{x^3}{3!}+\\ldots\\right)^3+\\ldots\\\\&amp;=x-\\frac{x^3}{3!}+\\ldots-\\frac12\\left(x^2+\\ldots\\right)+\\frac13\\left(x^3+\\ldots\\right)+\\ldots\\\\&amp;=x-\\frac{x^3}{6}-\\frac{x^2}{2}+\\frac{x^3}{3}+\\ldots\\\\&amp;=x-\\frac{x^2}{2}+\\frac{x^3}{6}+\\ldots\\end{aligned}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) State the series <span data-math=\"x-\\dfrac{x^3}{3!}+\\dfrac{x^5}{5!}\"></span> for <span data-math=\"\\sin x\"></span> <strong>[B1]</strong></p>",
+      "<p>(i) Replace <span data-math=\"x\"></span> by <span data-math=\"x^2\"></span> in a series for <span data-math=\"\\sin x\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"x^2-\\dfrac{x^6}{3!}+\\dfrac{x^{10}}{5!}\"></span>, or equivalent (dependent on the M1) <strong>[A1]</strong></p>",
+      "<p>(ii) State the series <span data-math=\"1-\\dfrac{x^2}{2!}+\\dfrac{x^4}{4!}\"></span> for <span data-math=\"\\cos x\"></span>. Alternative route: state <span data-math=\"\\cos^2x=\\tfrac12(1+\\cos2x)\"></span> <strong>[B1]</strong></p>",
+      "<p>(ii) Multiply the series for <span data-math=\"\\cos x\"></span> by itself. Alternative: replace <span data-math=\"x\"></span> by <span data-math=\"2x\"></span> in the cosine series <strong>[M1]</strong></p>",
+      "<p>(ii) <span data-math=\"1-x^2\"></span>. Alternative: <span data-math=\"\\cos2x=1-2x^2+\\tfrac23x^4\"></span> (dependent on the previous M1) <strong>[A1]</strong></p>",
+      "<p>(ii) Collect all the contributions to the term in <span data-math=\"x^4\"></span>. Alternative: add <span data-math=\"1\"></span> to the series for <span data-math=\"\\cos2x\"></span> and halve (dependent on the first M1) <strong>[M1]</strong></p>",
+      "<p>(ii) <span data-math=\"1-x^2+\\dfrac{x^4}{3}\"></span> (dependent on both M1 marks) <strong>[A1]</strong></p>",
+      "<p>(iii) State the series <span data-math=\"x-\\tfrac12x^2+\\tfrac13x^3\"></span> for <span data-math=\"\\ln(1+x)\"></span> <strong>[B1]</strong></p>",
+      "<p>(iii) Replace <span data-math=\"x\"></span> by <span data-math=\"\\sin x\"></span> and then use the series for <span data-math=\"\\sin x\"></span> <strong>[M1]</strong></p>",
+      "<p>(iii) Expand the powers, keeping the terms up to <span data-math=\"x^3\"></span> (dependent on the previous M1) <strong>[M1]</strong></p>",
+      "<p>(iii) <span data-math=\"x-\\dfrac{x^3}{6}-\\dfrac{x^2}{2}+\\dfrac{x^3}{3}\"></span>, or equivalent (dependent on both M1 marks) <strong>[A1]</strong></p>",
+      "<p>(iii) <span data-math=\"x-\\dfrac{x^2}{2}+\\dfrac{x^3}{6}\"></span> (dependent on both M1 marks) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(i)<br><span data-math=\"\\displaystyle \\sin x=x-\\frac{x^3}{3!}+\\frac{x^5}{5!}+\\ldots\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\sin x^2&amp;=x^2-\\frac{\\left(x^2\\right)^3}{3!}+\\frac{\\left(x^2\\right)^5}{5!}+\\ldots\\\\&amp;=x^2-\\frac{x^6}{3!}+\\frac{x^{10}}{5!}+\\ldots\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1]</summary><p>(i) State the series <span data-math=\"x-\\dfrac{x^3}{3!}+\\dfrac{x^5}{5!}\"></span> for <span data-math=\"\\sin x\"></span> <strong>[B1]</strong></p><p>(i) Replace <span data-math=\"x\"></span> by <span data-math=\"x^2\"></span> in a series for <span data-math=\"\\sin x\"></span> <strong>[M1]</strong></p><p>(i) <span data-math=\"x^2-\\dfrac{x^6}{3!}+\\dfrac{x^{10}}{5!}\"></span>, or equivalent (dependent on the M1) <strong>[A1]</strong></p></details>",
+      "<p>(ii)<br><span data-math=\"\\displaystyle \\cos x=1-\\frac{x^2}{2!}+\\frac{x^4}{4!}+\\ldots\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\cos^2x&amp;=\\left(1-\\frac{x^2}{2!}+\\frac{x^4}{4!}+\\ldots\\right)\\left(1-\\frac{x^2}{2!}+\\frac{x^4}{4!}+\\ldots\\right)\\\\&amp;=1-\\frac{x^2}{2}+\\frac{x^4}{24}-\\frac{x^2}{2}+\\frac{x^4}{4}+\\frac{x^4}{24}+\\ldots\\\\&amp;=1-x^2+\\frac{x^4}{3}+\\ldots\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1] [M1] [A1]</summary><p>(ii) State the series <span data-math=\"1-\\dfrac{x^2}{2!}+\\dfrac{x^4}{4!}\"></span> for <span data-math=\"\\cos x\"></span>. Alternative route: state <span data-math=\"\\cos^2x=\\tfrac12(1+\\cos2x)\"></span> <strong>[B1]</strong></p><p>(ii) Multiply the series for <span data-math=\"\\cos x\"></span> by itself. Alternative: replace <span data-math=\"x\"></span> by <span data-math=\"2x\"></span> in the cosine series <strong>[M1]</strong></p><p>(ii) <span data-math=\"1-x^2\"></span>. Alternative: <span data-math=\"\\cos2x=1-2x^2+\\tfrac23x^4\"></span> (dependent on the previous M1) <strong>[A1]</strong></p><p>(ii) Collect all the contributions to the term in <span data-math=\"x^4\"></span>. Alternative: add <span data-math=\"1\"></span> to the series for <span data-math=\"\\cos2x\"></span> and halve (dependent on the first M1) <strong>[M1]</strong></p><p>(ii) <span data-math=\"1-x^2+\\dfrac{x^4}{3}\"></span> (dependent on both M1 marks) <strong>[A1]</strong></p></details>",
+      "<p>(iii)<br><span data-math=\"\\begin{aligned}\\ln(1+x)&amp;=x-\\tfrac12x^2+\\tfrac13x^3+\\ldots\\\\\\ln(1+\\sin x)&amp;=\\sin x-\\tfrac12(\\sin x)^2+\\tfrac13(\\sin x)^3+\\ldots\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}&amp;=\\left(x-\\frac{x^3}{3!}+\\ldots\\right)-\\frac12\\left(x-\\frac{x^3}{3!}+\\ldots\\right)^2\\\\&amp;\\qquad+\\frac13\\left(x-\\frac{x^3}{3!}+\\ldots\\right)^3+\\ldots\\\\&amp;=x-\\frac{x^3}{3!}+\\ldots-\\frac12\\left(x^2+\\ldots\\right)+\\frac13\\left(x^3+\\ldots\\right)+\\ldots\\\\&amp;=x-\\frac{x^3}{6}-\\frac{x^2}{2}+\\frac{x^3}{3}+\\ldots\\\\&amp;=x-\\frac{x^2}{2}+\\frac{x^3}{6}+\\ldots\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [M1] [A1] [A1]</summary><p>(iii) State the series <span data-math=\"x-\\tfrac12x^2+\\tfrac13x^3\"></span> for <span data-math=\"\\ln(1+x)\"></span> <strong>[B1]</strong></p><p>(iii) Replace <span data-math=\"x\"></span> by <span data-math=\"\\sin x\"></span> and then use the series for <span data-math=\"\\sin x\"></span> <strong>[M1]</strong></p><p>(iii) Expand the powers, keeping the terms up to <span data-math=\"x^3\"></span> (dependent on the previous M1) <strong>[M1]</strong></p><p>(iii) <span data-math=\"x-\\dfrac{x^3}{6}-\\dfrac{x^2}{2}+\\dfrac{x^3}{3}\"></span>, or equivalent (dependent on both M1 marks) <strong>[A1]</strong></p><p>(iii) <span data-math=\"x-\\dfrac{x^2}{2}+\\dfrac{x^3}{6}\"></span> (dependent on both M1 marks) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp2-maclaurin-series/assessment/q3",
+    "question": "<p>(i) Differentiate <span data-math=\"\\arcsin3x\"></span>. [2]</p><p>(ii) Find the first three terms in the series expansion of <span data-math=\"\\dfrac{1}{\\sqrt{1-9x^2}}\"></span>. [5]</p><p>(iii) Hence find the first three terms in the series expansion of <span data-math=\"\\arcsin3x\"></span>. [3]</p><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<p>(i)<br><span data-math=\"\\displaystyle \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\arcsin3x\\right)=\\frac{3}{\\sqrt{1-9x^2}}\"></span></p>",
+      "<p>(ii)<br><span data-math=\"\\begin{aligned}\\left(1-9x^2\\right)^{-\\frac12}&amp;=1-\\tfrac12\\left(-9x^2\\right)+\\frac{-\\frac12\\times-\\frac32}{2}\\left(-9x^2\\right)^2+\\ldots\\\\&amp;=1+\\tfrac92x^2+\\tfrac{243}{8}x^4+\\ldots\\end{aligned}\"></span></p>",
+      "<p>(iii)<br><span data-math=\"\\begin{aligned}\\frac{3}{\\sqrt{1-9x^2}}&amp;=3\\left(1+\\tfrac92x^2+\\tfrac{243}{8}x^4+\\ldots\\right)\\\\&amp;=3+\\tfrac{27}{2}x^2+\\tfrac{729}{8}x^4+\\ldots\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\arcsin3x&amp;=\\int\\frac{3}{\\sqrt{1-9x^2}}\\,\\mathrm{d}x\\\\&amp;=\\int\\left(3+\\tfrac{27}{2}x^2+\\tfrac{729}{8}x^4+\\ldots\\right)\\mathrm{d}x\\\\&amp;=3x+\\tfrac92x^3+\\tfrac{729}{40}x^5+\\ldots+c\\end{aligned}\"></span></p>",
+      "<p>When <span data-math=\"x=0\"></span>, <span data-math=\"\\arcsin3x=0\\ \\Rightarrow\\ c=0\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\arcsin3x=3x+\\tfrac92x^3+\\tfrac{729}{40}x^5+\\ldots\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i)<br><span data-math=\"\\displaystyle \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\arcsin3x\\right)=\\frac{3}{\\sqrt{1-9x^2}}\"></span></p>",
+      "<p>(ii)<br><span data-math=\"\\begin{aligned}\\left(1-9x^2\\right)^{-\\frac12}&amp;=1-\\tfrac12\\left(-9x^2\\right)+\\frac{-\\frac12\\times-\\frac32}{2}\\left(-9x^2\\right)^2+\\ldots\\\\&amp;=1+\\tfrac92x^2+\\tfrac{243}{8}x^4+\\ldots\\end{aligned}\"></span></p>",
+      "<p>(iii)<br><span data-math=\"\\begin{aligned}\\frac{3}{\\sqrt{1-9x^2}}&amp;=3\\left(1+\\tfrac92x^2+\\tfrac{243}{8}x^4+\\ldots\\right)\\\\&amp;=3+\\tfrac{27}{2}x^2+\\tfrac{729}{8}x^4+\\ldots\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\arcsin3x&amp;=\\int\\frac{3}{\\sqrt{1-9x^2}}\\,\\mathrm{d}x\\\\&amp;=\\int\\left(3+\\tfrac{27}{2}x^2+\\tfrac{729}{8}x^4+\\ldots\\right)\\mathrm{d}x\\\\&amp;=3x+\\tfrac92x^3+\\tfrac{729}{40}x^5+\\ldots+c\\end{aligned}\"></span></p>",
+      "<p>When <span data-math=\"x=0\"></span>, <span data-math=\"\\arcsin3x=0\\ \\Rightarrow\\ c=0\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\arcsin3x=3x+\\tfrac92x^3+\\tfrac{729}{40}x^5+\\ldots\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) Use the derivative of <span data-math=\"\\arcsin\"></span> with the chain rule, obtaining <span data-math=\"\\dfrac{k}{\\sqrt{1-9x^2}}\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"\\dfrac{3}{\\sqrt{1-9x^2}}\"></span> (dependent on the previous M1) <strong>[A1]</strong></p>",
+      "<p>(ii) Write the expression as <span data-math=\"\\left(1-9x^2\\right)^{-\\frac12}\"></span> <strong>[B1]</strong></p>",
+      "<p>(ii) Use the binomial expansion with index <span data-math=\"-\\tfrac12\"></span> for the term in <span data-math=\"x^2\"></span> <strong>[M1]</strong></p>",
+      "<p>(ii) <span data-math=\"1+\\tfrac92x^2\"></span> (dependent on the previous M1) <strong>[A1]</strong></p>",
+      "<p>(ii) Correct structure for the third term, with <span data-math=\"\\dfrac{-\\frac12\\times-\\frac32}{2!}\"></span> and <span data-math=\"\\left(-9x^2\\right)^2\"></span> <strong>[M1]</strong></p>",
+      "<p>(ii) <span data-math=\"\\tfrac{243}{8}x^4\"></span> (dependent on the previous M1) <strong>[A1]</strong></p>",
+      "<p>(iii) Multiply the series in (ii) by <span data-math=\"3\"></span> (using (i)) and integrate term by term <strong>[M1]</strong></p>",
+      "<p>(iii) <span data-math=\"3x+\\tfrac92x^3+\\tfrac{729}{40}x^5\"></span> (dependent on the previous M1) <strong>[A1]</strong></p>",
+      "<p>(iii) Show that the constant of integration is zero, using <span data-math=\"x=0\"></span> (dependent on the M1) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(i)<br><span data-math=\"\\displaystyle \\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\arcsin3x\\right)=\\frac{3}{\\sqrt{1-9x^2}}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>(i) Use the derivative of <span data-math=\"\\arcsin\"></span> with the chain rule, obtaining <span data-math=\"\\dfrac{k}{\\sqrt{1-9x^2}}\"></span> <strong>[M1]</strong></p><p>(i) <span data-math=\"\\dfrac{3}{\\sqrt{1-9x^2}}\"></span> (dependent on the previous M1) <strong>[A1]</strong></p></details>",
+      "<p>(ii)<br><span data-math=\"\\begin{aligned}\\left(1-9x^2\\right)^{-\\frac12}&amp;=1-\\tfrac12\\left(-9x^2\\right)+\\frac{-\\frac12\\times-\\frac32}{2}\\left(-9x^2\\right)^2+\\ldots\\\\&amp;=1+\\tfrac92x^2+\\tfrac{243}{8}x^4+\\ldots\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1] [M1] [A1]</summary><p>(ii) Write the expression as <span data-math=\"\\left(1-9x^2\\right)^{-\\frac12}\"></span> <strong>[B1]</strong></p><p>(ii) Use the binomial expansion with index <span data-math=\"-\\tfrac12\"></span> for the term in <span data-math=\"x^2\"></span> <strong>[M1]</strong></p><p>(ii) <span data-math=\"1+\\tfrac92x^2\"></span> (dependent on the previous M1) <strong>[A1]</strong></p><p>(ii) Correct structure for the third term, with <span data-math=\"\\dfrac{-\\frac12\\times-\\frac32}{2!}\"></span> and <span data-math=\"\\left(-9x^2\\right)^2\"></span> <strong>[M1]</strong></p><p>(ii) <span data-math=\"\\tfrac{243}{8}x^4\"></span> (dependent on the previous M1) <strong>[A1]</strong></p></details>",
+      "<p>(iii)<br><span data-math=\"\\begin{aligned}\\frac{3}{\\sqrt{1-9x^2}}&amp;=3\\left(1+\\tfrac92x^2+\\tfrac{243}{8}x^4+\\ldots\\right)\\\\&amp;=3+\\tfrac{27}{2}x^2+\\tfrac{729}{8}x^4+\\ldots\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\arcsin3x&amp;=\\int\\frac{3}{\\sqrt{1-9x^2}}\\,\\mathrm{d}x\\\\&amp;=\\int\\left(3+\\tfrac{27}{2}x^2+\\tfrac{729}{8}x^4+\\ldots\\right)\\mathrm{d}x\\\\&amp;=3x+\\tfrac92x^3+\\tfrac{729}{40}x^5+\\ldots+c\\end{aligned}\"></span></p>",
+      "<p>When <span data-math=\"x=0\"></span>, <span data-math=\"\\arcsin3x=0\\ \\Rightarrow\\ c=0\"></span></p>",
+      "<p><span data-math=\"\\displaystyle \\arcsin3x=3x+\\tfrac92x^3+\\tfrac{729}{40}x^5+\\ldots\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p>(iii) Multiply the series in (ii) by <span data-math=\"3\"></span> (using (i)) and integrate term by term <strong>[M1]</strong></p><p>(iii) <span data-math=\"3x+\\tfrac92x^3+\\tfrac{729}{40}x^5\"></span> (dependent on the previous M1) <strong>[A1]</strong></p><p>(iii) Show that the constant of integration is zero, using <span data-math=\"x=0\"></span> (dependent on the M1) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp2-maclaurin-series/assessment/q4",
+    "question": "<p>(i) Find the first four terms in the expansion of <span data-math=\"\\ln\\left(1+4x\\right)\"></span>. [4]</p><p>(ii) Find the first four terms in the expansion of <span data-math=\"\\ln\\left(1-3x\\right)\"></span>. [4]</p><p>(iii) Hence find the first four terms in the expansion of <span data-math=\"\\ln\\left(\\dfrac{1+4x}{1-3x}\\right)\"></span>. [2]</p><p>(iv) For what values of <span data-math=\"x\"></span> is this expansion valid? [1]</p><p>(v) By substituting <span data-math=\"x=0.1\"></span>, use your answer to (iii) to find an approximate value for <span data-math=\"\\ln2\"></span>. Give your answer to an appropriate degree of accuracy. [3]</p><p><span class=\"marks\">(14)</span></p>",
+    "steps": [
+      "<p>(i)<br><span data-math=\"\\begin{aligned}\\ln(1+4x)&amp;=4x-\\frac{(4x)^2}{2}+\\frac{(4x)^3}{3}-\\frac{(4x)^4}{4}+\\ldots\\\\&amp;=4x-8x^2+\\frac{64x^3}{3}-64x^4+\\ldots\\end{aligned}\"></span></p>",
+      "<p>(ii)<br><span data-math=\"\\begin{aligned}\\ln(1-3x)&amp;=-3x-\\frac{(-3x)^2}{2}+\\frac{(-3x)^3}{3}-\\frac{(-3x)^4}{4}+\\ldots\\\\&amp;=-3x-\\frac{9x^2}{2}-9x^3-\\frac{81x^4}{4}+\\ldots\\end{aligned}\"></span></p>",
+      "<p>(iii)<br><span data-math=\"\\displaystyle \\ln\\left(\\dfrac{1+4x}{1-3x}\\right)=\\ln(1+4x)-\\ln(1-3x)\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}&amp;=\\left(4x-8x^2+\\frac{64x^3}{3}-64x^4\\right)\\\\&amp;\\qquad-\\left(-3x-\\frac{9x^2}{2}-9x^3-\\frac{81x^4}{4}\\right)+\\ldots\\\\&amp;=4x-8x^2+\\frac{64x^3}{3}-64x^4+3x+\\frac{9x^2}{2}+9x^3+\\frac{81x^4}{4}+\\ldots\\\\&amp;=7x-\\frac{7x^2}{2}+\\frac{91x^3}{3}-\\frac{175x^4}{4}+\\ldots\\end{aligned}\"></span></p>",
+      "<p>(iv) The expansion of <span data-math=\"\\ln(1+4x)\"></span> is valid for <span data-math=\"-\\tfrac14&lt;x\\le\\tfrac14\"></span><br>The expansion of <span data-math=\"\\ln(1-3x)\"></span> is valid for <span data-math=\"-\\tfrac13\\le x&lt;\\tfrac13\"></span><br>so the expansion of <span data-math=\"\\ln\\left(\\dfrac{1+4x}{1-3x}\\right)\"></span> is valid for <span data-math=\"-\\tfrac14&lt;x\\le\\tfrac14\"></span>.</p>",
+      "<p>(v)<br><span data-math=\"\\displaystyle \\ln\\left(\\dfrac{1+4x}{1-3x}\\right)=7x-\\frac{7x^2}{2}+\\frac{91x^3}{3}-\\frac{175x^4}{4}+\\ldots\"></span></p>",
+      "<p>Putting <span data-math=\"x=0.1\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\ln\\left(\\frac{1+0.4}{1-0.3}\\right)&amp;=7\\times0.1-\\frac{7\\times0.1^2}{2}\\\\&amp;\\qquad+\\frac{91\\times0.1^3}{3}-\\frac{175\\times0.1^4}{4}+\\ldots\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\ln\\left(\\frac{1.4}{0.7}\\right)&amp;=0.7-0.035+0.0303333\\ldots-0.004375\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\ln2\\approx0.69\"></span> (2 d.p.)</p>",
+      "<p>The next term may affect the third decimal place so two decimal places is an appropriate degree of accuracy.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i)<br><span data-math=\"\\begin{aligned}\\ln(1+4x)&amp;=4x-\\frac{(4x)^2}{2}+\\frac{(4x)^3}{3}-\\frac{(4x)^4}{4}+\\ldots\\\\&amp;=4x-8x^2+\\frac{64x^3}{3}-64x^4+\\ldots\\end{aligned}\"></span></p>",
+      "<p>(ii)<br><span data-math=\"\\begin{aligned}\\ln(1-3x)&amp;=-3x-\\frac{(-3x)^2}{2}+\\frac{(-3x)^3}{3}-\\frac{(-3x)^4}{4}+\\ldots\\\\&amp;=-3x-\\frac{9x^2}{2}-9x^3-\\frac{81x^4}{4}+\\ldots\\end{aligned}\"></span></p>",
+      "<p>(iii)<br><span data-math=\"\\displaystyle \\ln\\left(\\dfrac{1+4x}{1-3x}\\right)=\\ln(1+4x)-\\ln(1-3x)\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}&amp;=\\left(4x-8x^2+\\frac{64x^3}{3}-64x^4\\right)\\\\&amp;\\qquad-\\left(-3x-\\frac{9x^2}{2}-9x^3-\\frac{81x^4}{4}\\right)+\\ldots\\\\&amp;=4x-8x^2+\\frac{64x^3}{3}-64x^4+3x+\\frac{9x^2}{2}+9x^3+\\frac{81x^4}{4}+\\ldots\\\\&amp;=7x-\\frac{7x^2}{2}+\\frac{91x^3}{3}-\\frac{175x^4}{4}+\\ldots\\end{aligned}\"></span></p>",
+      "<p>(iv) The expansion of <span data-math=\"\\ln(1+4x)\"></span> is valid for <span data-math=\"-\\tfrac14&lt;x\\le\\tfrac14\"></span><br>The expansion of <span data-math=\"\\ln(1-3x)\"></span> is valid for <span data-math=\"-\\tfrac13\\le x&lt;\\tfrac13\"></span><br>so the expansion of <span data-math=\"\\ln\\left(\\dfrac{1+4x}{1-3x}\\right)\"></span> is valid for <span data-math=\"-\\tfrac14&lt;x\\le\\tfrac14\"></span>.</p>",
+      "<p>(v)<br><span data-math=\"\\displaystyle \\ln\\left(\\dfrac{1+4x}{1-3x}\\right)=7x-\\frac{7x^2}{2}+\\frac{91x^3}{3}-\\frac{175x^4}{4}+\\ldots\"></span></p>",
+      "<p>Putting <span data-math=\"x=0.1\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\ln\\left(\\frac{1+0.4}{1-0.3}\\right)&amp;=7\\times0.1-\\frac{7\\times0.1^2}{2}\\\\&amp;\\qquad+\\frac{91\\times0.1^3}{3}-\\frac{175\\times0.1^4}{4}+\\ldots\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\ln\\left(\\frac{1.4}{0.7}\\right)&amp;=0.7-0.035+0.0303333\\ldots-0.004375\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\ln2\\approx0.69\"></span> (2 d.p.)</p>",
+      "<p>The next term may affect the third decimal place so two decimal places is an appropriate degree of accuracy.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) Replace <span data-math=\"x\"></span> by <span data-math=\"4x\"></span> in the series for <span data-math=\"\\ln(1+x)\"></span> <strong>[M1]</strong></p>",
+      "<p>(i) <span data-math=\"4x-8x^2\"></span> (dependent on the previous M1) <strong>[A1]</strong></p>",
+      "<p>(i) <span data-math=\"+\\dfrac{64x^3}{3}\"></span> (dependent on the M1) <strong>[A1]</strong></p>",
+      "<p>(i) <span data-math=\"-64x^4\"></span> (dependent on the M1) <strong>[A1]</strong></p>",
+      "<p>(ii) Replace <span data-math=\"x\"></span> by <span data-math=\"-3x\"></span> in the series for <span data-math=\"\\ln(1+x)\"></span> <strong>[M1]</strong></p>",
+      "<p>(ii) <span data-math=\"-3x-\\dfrac{9x^2}{2}\"></span> (dependent on the previous M1) <strong>[A1]</strong></p>",
+      "<p>(ii) <span data-math=\"-9x^3\"></span> (dependent on the M1) <strong>[A1]</strong></p>",
+      "<p>(ii) <span data-math=\"-\\dfrac{81x^4}{4}\"></span> (dependent on the M1) <strong>[A1]</strong></p>",
+      "<p>(iii) Subtract the series in (ii) from the series in (i) <strong>[M1]</strong></p>",
+      "<p>(iii) <span data-math=\"7x-\\dfrac{7x^2}{2}+\\dfrac{91x^3}{3}-\\dfrac{175x^4}{4}\"></span> (dependent on the previous M1) <strong>[A1]</strong></p>",
+      "<p>(iv) <span data-math=\"-\\tfrac14&lt;x\\le\\tfrac14\"></span> <strong>[B1]</strong></p>",
+      "<p>(v) Substitute <span data-math=\"x=0.1\"></span> into the series from (iii), recognising that the left side is <span data-math=\"\\ln2\"></span> <strong>[M1]</strong></p>",
+      "<p>(v) <span data-math=\"0.7-0.035+0.030333\\ldots-0.004375\"></span>, or <span data-math=\"0.69095\\ldots\"></span> (dependent on the previous M1) <strong>[A1]</strong></p>",
+      "<p>(v) <span data-math=\"0.69\"></span> given to 2 decimal places, as an appropriate degree of accuracy <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(i)<br><span data-math=\"\\begin{aligned}\\ln(1+4x)&amp;=4x-\\frac{(4x)^2}{2}+\\frac{(4x)^3}{3}-\\frac{(4x)^4}{4}+\\ldots\\\\&amp;=4x-8x^2+\\frac{64x^3}{3}-64x^4+\\ldots\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1] [A1]</summary><p>(i) Replace <span data-math=\"x\"></span> by <span data-math=\"4x\"></span> in the series for <span data-math=\"\\ln(1+x)\"></span> <strong>[M1]</strong></p><p>(i) <span data-math=\"4x-8x^2\"></span> (dependent on the previous M1) <strong>[A1]</strong></p><p>(i) <span data-math=\"+\\dfrac{64x^3}{3}\"></span> (dependent on the M1) <strong>[A1]</strong></p><p>(i) <span data-math=\"-64x^4\"></span> (dependent on the M1) <strong>[A1]</strong></p></details>",
+      "<p>(ii)<br><span data-math=\"\\begin{aligned}\\ln(1-3x)&amp;=-3x-\\frac{(-3x)^2}{2}+\\frac{(-3x)^3}{3}-\\frac{(-3x)^4}{4}+\\ldots\\\\&amp;=-3x-\\frac{9x^2}{2}-9x^3-\\frac{81x^4}{4}+\\ldots\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1] [A1]</summary><p>(ii) Replace <span data-math=\"x\"></span> by <span data-math=\"-3x\"></span> in the series for <span data-math=\"\\ln(1+x)\"></span> <strong>[M1]</strong></p><p>(ii) <span data-math=\"-3x-\\dfrac{9x^2}{2}\"></span> (dependent on the previous M1) <strong>[A1]</strong></p><p>(ii) <span data-math=\"-9x^3\"></span> (dependent on the M1) <strong>[A1]</strong></p><p>(ii) <span data-math=\"-\\dfrac{81x^4}{4}\"></span> (dependent on the M1) <strong>[A1]</strong></p></details>",
+      "<p>(iii)<br><span data-math=\"\\displaystyle \\ln\\left(\\dfrac{1+4x}{1-3x}\\right)=\\ln(1+4x)-\\ln(1-3x)\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}&amp;=\\left(4x-8x^2+\\frac{64x^3}{3}-64x^4\\right)\\\\&amp;\\qquad-\\left(-3x-\\frac{9x^2}{2}-9x^3-\\frac{81x^4}{4}\\right)+\\ldots\\\\&amp;=4x-8x^2+\\frac{64x^3}{3}-64x^4+3x+\\frac{9x^2}{2}+9x^3+\\frac{81x^4}{4}+\\ldots\\\\&amp;=7x-\\frac{7x^2}{2}+\\frac{91x^3}{3}-\\frac{175x^4}{4}+\\ldots\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>(iii) Subtract the series in (ii) from the series in (i) <strong>[M1]</strong></p><p>(iii) <span data-math=\"7x-\\dfrac{7x^2}{2}+\\dfrac{91x^3}{3}-\\dfrac{175x^4}{4}\"></span> (dependent on the previous M1) <strong>[A1]</strong></p></details>",
+      "<p>(iv) The expansion of <span data-math=\"\\ln(1+4x)\"></span> is valid for <span data-math=\"-\\tfrac14&lt;x\\le\\tfrac14\"></span><br>The expansion of <span data-math=\"\\ln(1-3x)\"></span> is valid for <span data-math=\"-\\tfrac13\\le x&lt;\\tfrac13\"></span><br>so the expansion of <span data-math=\"\\ln\\left(\\dfrac{1+4x}{1-3x}\\right)\"></span> is valid for <span data-math=\"-\\tfrac14&lt;x\\le\\tfrac14\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1]</summary><p>(iv) <span data-math=\"-\\tfrac14&lt;x\\le\\tfrac14\"></span> <strong>[B1]</strong></p></details>",
+      "<p>(v)<br><span data-math=\"\\displaystyle \\ln\\left(\\dfrac{1+4x}{1-3x}\\right)=7x-\\frac{7x^2}{2}+\\frac{91x^3}{3}-\\frac{175x^4}{4}+\\ldots\"></span></p>",
+      "<p>Putting <span data-math=\"x=0.1\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\ln\\left(\\frac{1+0.4}{1-0.3}\\right)&amp;=7\\times0.1-\\frac{7\\times0.1^2}{2}\\\\&amp;\\qquad+\\frac{91\\times0.1^3}{3}-\\frac{175\\times0.1^4}{4}+\\ldots\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\ln\\left(\\frac{1.4}{0.7}\\right)&amp;=0.7-0.035+0.0303333\\ldots-0.004375\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\ln2\\approx0.69\"></span> (2 d.p.)</p>",
+      "<p>The next term may affect the third decimal place so two decimal places is an appropriate degree of accuracy.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [B1]</summary><p>(v) Substitute <span data-math=\"x=0.1\"></span> into the series from (iii), recognising that the left side is <span data-math=\"\\ln2\"></span> <strong>[M1]</strong></p><p>(v) <span data-math=\"0.7-0.035+0.030333\\ldots-0.004375\"></span>, or <span data-math=\"0.69095\\ldots\"></span> (dependent on the previous M1) <strong>[A1]</strong></p><p>(v) <span data-math=\"0.69\"></span> given to 2 decimal places, as an appropriate degree of accuracy <strong>[B1]</strong></p></details>"
+    ]
+  }
+]
