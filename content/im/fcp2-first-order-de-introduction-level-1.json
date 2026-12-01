@@ -1,0 +1,29 @@
+[
+  {
+    "id": "im/fcp2-first-order-de-introduction/level-1/q1",
+    "question": "<p>In each case find the general solution of the differential equation and sketch the family of solution curves represented by the general solution.</p><ol type=\"i\"><li><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-\\frac{x}{y}\"></span></li><li><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{y}{x}\"></span></li><li><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{e}^x\"></span></li><li><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{e}^{-y}\"></span></li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-\\frac{x}{y}\"></span></p><p><span data-math=\"\\begin{aligned}\\int y\\,\\mathrm{d}y&amp;=\\int -x\\,\\mathrm{d}x\\\\\\frac{y^2}{2}&amp;=-\\frac{x^2}{2}+c\\\\y^2&amp;=-x^2+k\\\\x^2+y^2&amp;=k\\end{aligned}\"></span></p><img src=\"resources/im/fcp2-first-order-de-introduction-l1-q1i-solution.svg\" alt=\"Family of solution curves x squared + y squared = k, k greater than or equal to 0: concentric circles centred on the origin, shown for k = 1, 4 and 8.\">",
+      "<p>(ii)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{y}{x}\"></span></p><p><span data-math=\"\\begin{aligned}\\int \\frac1y\\,\\mathrm{d}y&amp;=\\int \\frac1x\\,\\mathrm{d}x\\\\\\ln y&amp;=\\ln x+\\ln c\\\\\\ln y&amp;=\\ln cx\\\\y&amp;=cx\\end{aligned}\"></span></p><img src=\"resources/im/fcp2-first-order-de-introduction-l1-q1ii-solution.svg\" alt=\"Family of solution curves y = cx: straight lines through the origin, with c = -4, -1, 1 and 2 labelled and a further line of gradient 3.\">",
+      "<p>(iii)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{e}^x\"></span></p><p><span data-math=\"\\begin{aligned}\\int 1\\,\\mathrm{d}y&amp;=\\int \\mathrm{e}^x\\,\\mathrm{d}x\\\\y&amp;=\\mathrm{e}^x+c\\end{aligned}\"></span></p><img src=\"resources/im/fcp2-first-order-de-introduction-l1-q1iii-solution.svg\" alt=\"Family of solution curves y = e^x + c for c = 4, 1, 0, -1 and -4: increasing exponential curves, each a vertical translation of the others.\">",
+      "<p>(iv)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\mathrm{e}^{-y}\"></span></p><p><span data-math=\"\\begin{aligned}\\int \\mathrm{e}^y\\,\\mathrm{d}y&amp;=\\int 1\\,\\mathrm{d}x\\\\\\mathrm{e}^y&amp;=x+c\\\\y&amp;=\\ln(x+c)\\end{aligned}\"></span></p><img src=\"resources/im/fcp2-first-order-de-introduction-l1-q1iv-solution.svg\" alt=\"Family of solution curves y = ln(x + c): increasing logarithmic curves with vertical asymptotes x = -c; the curves for c = 1, 0, -1 and -4 are labelled and a further curve crosses the x-axis at -3.\">"
+    ]
+  },
+  {
+    "id": "im/fcp2-first-order-de-introduction/level-1/q2",
+    "question": "<p>(i) Find the general solution to the differential equation <span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{\\sqrt{x}}{2y}\"></span>.<br>Write your answer in the form <span data-math=\"y^2=\\mathrm{f}(x)\"></span></p><p>(ii) Find the particular solution which passes through the point <span data-math=\"(1,0)\"></span>.</p>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{\\sqrt{x}}{2y}\"></span></p><p><span data-math=\"\\begin{aligned}\\int 2y\\,\\mathrm{d}y&amp;=\\int \\sqrt{x}\\,\\mathrm{d}x\\\\y^2&amp;=\\tfrac23x^{\\frac32}+c\\end{aligned}\"></span></p>",
+      "<p>(ii)</p><p>When <span data-math=\"x=1\"></span>, <span data-math=\"y=0\"></span></p><p><span data-math=\"\\displaystyle 0=\\tfrac23+c\\quad\\Rightarrow\\quad c=-\\tfrac23\"></span></p><p>Particular solution is <span data-math=\"y^2=\\tfrac23x^{\\frac32}-\\tfrac23\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp2-first-order-de-introduction/level-1/q3",
+    "question": "<ol type=\"i\"><li>Find the general solution to the differential equation <span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=\\frac{8}{x}\"></span>.</li><li>Find the particular solution for which <span data-math=\"x=3\"></span> when <span data-math=\"t=1\"></span>.</li><li>Sketch the particular solution curve.</li></ol>",
+    "steps": [
+      "<p>(i)</p><p><span data-math=\"\\displaystyle \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=\\frac{8}{x}\"></span></p><p><span data-math=\"\\begin{aligned}\\int x\\,\\mathrm{d}x&amp;=\\int 8\\,\\mathrm{d}t\\\\\\frac{x^2}{2}&amp;=8t+c\\\\x^2&amp;=16t+k\\end{aligned}\"></span></p>",
+      "<p>(ii)</p><p>When <span data-math=\"t=1\"></span>, <span data-math=\"x=3\"></span></p><p><span data-math=\"\\begin{aligned}9&amp;=16+k\\\\k&amp;=-7\\\\x^2&amp;=16t-7\\end{aligned}\"></span></p>",
+      "<p>(iii)</p><img src=\"resources/im/fcp2-first-order-de-introduction-l1-q3-solution.svg\" alt=\"Sketch of the particular solution x squared = 16t - 7: a parabola opening to the right with vertex on the t-axis at t = 7/16, passing through (1, 3) and (1, -3).\">"
+    ]
+  }
+]

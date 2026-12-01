@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.95cm,y=0.8cm,font=\tiny]
+\draw[-{Stealth[length=2.2mm]}] (-6.2,0)--(6.4,0) node[right,inner sep=2pt]{$x$};
+\draw[-{Stealth[length=2.2mm]}] (0,-4.3)--(0,4.5) node[above,inner sep=2pt]{$y$};
+\draw[thick,red!85!black] plot coordinates {(-6.0000,-1.0000) (6.0000,-1.0000)};
+\draw[thick,red!85!black] plot coordinates {(-3.0000,-4.0000) (5.0000,4.0000)};
+\draw[thick,red!85!black] plot coordinates {(-5.0000,4.0000) (3.0000,-4.0000)};
+\draw[thick,red!85!black] plot coordinates {(-1.5000,-4.0000) (2.5000,4.0000)};
+\draw[thick,red!85!black] plot coordinates {(-2.5000,4.0000) (1.5000,-4.0000)};
+\draw[thick,red!85!black] plot coordinates {(-1.0000,-4.0000) (1.6667,4.0000)};
+\draw[thick,red!85!black] plot coordinates {(-1.6667,4.0000) (1.0000,-4.0000)};
+\draw[thick,red!85!black] plot coordinates {(-0.7500,-4.0000) (1.2500,4.0000)};
+\draw[thick,red!85!black] plot coordinates {(-1.2500,4.0000) (0.7500,-4.0000)};
+\draw (-6,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north,inner sep=2pt] at (-6,0){$-6$};
+\draw (-4,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north,inner sep=2pt] at (-4,0){$-4$};
+\draw (-2,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north,inner sep=2pt] at (-2,0){$-2$};
+\draw (2,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north,inner sep=2pt] at (2,0){$2$};
+\draw (4,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north,inner sep=2pt] at (4,0){$4$};
+\draw (6,0) ++(0,1.5pt)--++(0,-3pt); \node[anchor=north,inner sep=2pt] at (6,0){$6$};
+\draw (0,-4) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,-4){$-4$};
+\draw (0,-3) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,-3){$-3$};
+\draw (0,-2) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt,fill=white,inner sep=0.6pt,outer sep=1.5pt] at (0,-2){$-2$};
+\draw (0,-1) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt,fill=white,inner sep=0.6pt,outer sep=1.5pt] at (0,-1){$-1$};
+\draw (0,1) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,1){$1$};
+\draw (0,2) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,2){$2$};
+\draw (0,3) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,3){$3$};
+\draw (0,4) ++(1.5pt,0)--++(-3pt,0); \node[anchor=east,inner sep=2pt] at (0,4){$4$};
+\draw (0,0) circle[radius=1.8pt];
+\end{tikzpicture}
+\end{document}
