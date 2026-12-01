@@ -1,0 +1,10 @@
+[
+  {
+    "id": "im/fcp2-method-of-differences/level-3/q1",
+    "question": "<ol type=\"i\"><li>Rationalise <span data-math=\"\\dfrac{1}{\\sqrt{3}+\\sqrt{2}}\"></span>.</li><li>Find an expression for <span data-math=\"\\displaystyle\\sum_{r=0}^{n}\\dfrac{1}{\\sqrt{r+1}+\\sqrt{r}}\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i)<br><span data-math=\"\\begin{aligned}\\dfrac{1}{\\sqrt{3}+\\sqrt{2}}&amp;=\\dfrac{\\sqrt3-\\sqrt2}{\\left(\\sqrt3+\\sqrt2\\right)\\left(\\sqrt3-\\sqrt2\\right)}\\\\&amp;=\\dfrac{\\sqrt3-\\sqrt2}{3-2}\\\\&amp;=\\sqrt3-\\sqrt2\\end{aligned}\"></span></p>",
+      "<p>(ii)<br><span data-math=\"\\begin{aligned}\\dfrac{1}{\\sqrt{r+1}+\\sqrt{r}}&amp;=\\dfrac{\\sqrt{r+1}-\\sqrt{r}}{\\left(\\sqrt{r+1}+\\sqrt{r}\\right)\\left(\\sqrt{r+1}-\\sqrt{r}\\right)}\\\\&amp;=\\dfrac{\\sqrt{r+1}-\\sqrt{r}}{r+1-r}\\\\&amp;=\\sqrt{r+1}-\\sqrt{r}\\end{aligned}\"></span><br><span data-math=\"\\begin{aligned}\\sum_{r=0}^{n}\\dfrac{1}{\\sqrt{r+1}+\\sqrt{r}}&amp;=\\sum_{r=0}^{n}\\sqrt{r+1}-\\sqrt{r}\\\\&amp;=\\cancel{\\sqrt1}-\\sqrt0\\\\&amp;\\quad+\\cancel{\\sqrt2}-\\cancel{\\sqrt1}\\\\&amp;\\quad+\\ldots\\\\&amp;\\quad+\\cancel{\\sqrt{n}}-\\cancel{\\sqrt{n-1}}\\\\&amp;\\quad+\\sqrt{n+1}-\\cancel{\\sqrt{n}}\\\\&amp;=\\sqrt{n+1}\\end{aligned}\"></span></p>"
+    ]
+  }
+]
