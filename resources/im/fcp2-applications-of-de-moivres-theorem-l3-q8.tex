@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=3.8cm,y=3.8cm,font=\small]
+\draw[thick,-{Stealth[length=2.2mm]}] (-0.35,0)--(1.9,0);
+\draw[thick,-{Stealth[length=2.2mm]}] (0,-0.3)--(0,1.25);
+\draw[thick] (0,0)--(0.4226,0.9063)--(1.4226,0.9063)--(1,0) (0,0)--(1.4226,0.9063) (0.4226,0.9063)--(1,0);
+\draw (0.2000,0.0000) arc[start angle=0.000,end angle=65.000,radius=0.2];
+\draw (0.8210,0.5230) arc[start angle=32.500,end angle=122.500,radius=0.13];
+\node[anchor=center,inner sep=2pt] at (0.2994,0.0802) {$\theta$};
+\node[anchor=center,inner sep=2pt] at (0.7589,0.6679) {$\alpha$};
+\node[anchor=north,inner sep=2pt] at (1.0000,-0.0200) {$1$};
+\node[anchor=south east,inner sep=2pt] at (0.4126,0.9263) {$z_2$};
+\node[anchor=south west,inner sep=2pt] at (1.4426,0.9063) {$z_1$};
+\end{tikzpicture}
+\end{document}

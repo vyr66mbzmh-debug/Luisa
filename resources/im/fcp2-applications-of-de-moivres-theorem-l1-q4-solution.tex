@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=4.2cm,y=4.2cm,font=\small]
+\draw[-{Stealth[length=2.2mm]}] (-0.4,0)--(1.7,0) node[right,inner sep=2pt]{Re};
+\draw[-{Stealth[length=2.2mm]}] (0,-0.25)--(0,1.5) node[above,inner sep=2pt]{Im};
+\draw (0,0)--(0.0707,0.9975) (0,0)--(0.8105,1.2622) (0,0)--(1.3164,0.7191);
+\draw[thick,blue!80!black] (0.0354,0.4987)--(0.0707,0.9975)--(0.8105,1.2622)--(1.3164,0.7191)--(0.8776,0.4794)--(0.2702,0.4207)--cycle;
+\draw (0.3600,0.0000) arc[start angle=0.000,end angle=28.648,radius=0.36];
+\draw (0.2633,0.1438) arc[start angle=28.648,end angle=57.296,radius=0.3];
+\draw (0.1243,0.1935) arc[start angle=57.296,end angle=85.944,radius=0.23];
+\fill (0.0354,0.4987) circle[radius=2.4pt];
+\fill (0.0707,0.9975) circle[radius=2.4pt];
+\fill (0.8105,1.2622) circle[radius=2.4pt];
+\fill (1.3164,0.7191) circle[radius=2.4pt];
+\fill (0.8776,0.4794) circle[radius=2.4pt];
+\fill (0.2702,0.4207) circle[radius=2.4pt];
+\node[anchor=east,inner sep=2pt] at (-0.0500,0.4987) {$A$};
+\node[anchor=east,inner sep=2pt] at (-0.0500,0.9975) {$B$};
+\node[anchor=south west,inner sep=2pt] at (0.8305,1.2822) {$C$};
+\node[anchor=west,inner sep=2pt] at (1.3464,0.7191) {$D$};
+\node[anchor=north west,inner sep=2pt] at (0.8876,0.4494) {$E$};
+\node[anchor=north west,inner sep=2pt] at (0.2902,0.3907) {$F$};
+\node[anchor=north east,inner sep=2pt] at (0.0000,0.0000) {$O$};
+\end{tikzpicture}
+\end{document}
