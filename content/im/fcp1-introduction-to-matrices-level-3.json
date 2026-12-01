@@ -1,0 +1,30 @@
+[
+  {
+    "id": "im/fcp1-introduction-to-matrices/level-3/q1",
+    "question": "<p>Find the values of <span data-math=\"a\"></span>, <span data-math=\"b\"></span> and <span data-math=\"c\"></span> such that</p><p><span data-math=\"\\begin{pmatrix}a&amp;4\\\\5&amp;1\\end{pmatrix}+c\\begin{pmatrix}1&amp;b\\\\-2&amp;0\\end{pmatrix}=\\begin{pmatrix}5&amp;1\\\\-1&amp;1\\end{pmatrix}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{pmatrix}a&amp;4\\\\5&amp;1\\end{pmatrix}+c\\begin{pmatrix}1&amp;b\\\\-2&amp;0\\end{pmatrix}=\\begin{pmatrix}5&amp;1\\\\-1&amp;1\\end{pmatrix}\"></span><br><span data-math=\"\\begin{pmatrix}a+c&amp;4+bc\\\\5-2c&amp;1\\end{pmatrix}=\\begin{pmatrix}5&amp;1\\\\-1&amp;1\\end{pmatrix}\"></span></p>",
+      "<p>Equating elements:<br><span data-math=\"5-2c=-1\\ \\Rightarrow\\ c=3\"></span><br><span data-math=\"4+bc=1\\ \\Rightarrow\\ 4+3b=1\\ \\Rightarrow\\ b=-1\"></span><br><span data-math=\"a+c=5\\ \\Rightarrow\\ a+3=5\\ \\Rightarrow\\ a=2\"></span></p>",
+      "<p>So <span data-math=\"a=2,\\ b=-1,\\ c=3\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-matrices/level-3/q2",
+    "question": "<p>A <span data-math=\"2\\times2\"></span> matrix of the form <span data-math=\"\\begin{pmatrix}a&amp;0\\\\0&amp;b\\end{pmatrix}\"></span> is called a diagonal matrix.</p><ol type=\"i\"><li>Show that the product of two diagonal matrices is also diagonal.</li><li>Let <span data-math=\"\\mathbf{A}=\\begin{pmatrix}a&amp;0\\\\0&amp;b\\end{pmatrix}\"></span>. Find an expression for <span data-math=\"\\mathbf{A}^n\"></span> in terms of <span data-math=\"a\"></span> and <span data-math=\"b\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\begin{pmatrix}a&amp;0\\\\0&amp;b\\end{pmatrix}\\begin{pmatrix}c&amp;0\\\\0&amp;d\\end{pmatrix}=\\begin{pmatrix}ac&amp;0\\\\0&amp;bd\\end{pmatrix}\"></span><br>so the product of two diagonal matrices is also diagonal.</p>",
+      "<p>(ii) <span data-math=\"\\mathbf{A}^2=\\begin{pmatrix}a&amp;0\\\\0&amp;b\\end{pmatrix}\\begin{pmatrix}a&amp;0\\\\0&amp;b\\end{pmatrix}=\\begin{pmatrix}a^2&amp;0\\\\0&amp;b^2\\end{pmatrix}\"></span><br>Generalising, <span data-math=\"\\mathbf{A}^n=\\begin{pmatrix}a^n&amp;0\\\\0&amp;b^n\\end{pmatrix}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-matrices/level-3/q3",
+    "question": "<p>Let <span data-math=\"\\mathbf{A}=\\begin{pmatrix}1&amp;1\\\\0&amp;1\\end{pmatrix}\"></span>.</p><ol type=\"i\"><li>Find <span data-math=\"\\mathbf{A}^2\"></span> and <span data-math=\"\\mathbf{A}^3\"></span>.</li><li>From your results, express the general matrix <span data-math=\"\\mathbf{A}^k\"></span> in terms of <span data-math=\"k\"></span>.</li><li>By multiplying your <span data-math=\"\\mathbf{A}^k\"></span> by <span data-math=\"\\mathbf{A}\"></span>, find <span data-math=\"\\mathbf{A}^{k+1}\"></span>. Explain how this supports your expression for <span data-math=\"\\mathbf{A}^k\"></span>.</li><li>Find the values of <span data-math=\"a\"></span> and <span data-math=\"b\"></span> in terms of <span data-math=\"n\"></span> such that <span data-math=\"\\mathbf{A}^n+a\\mathbf{A}+b\\mathbf{I}=0\"></span>, where <span data-math=\"\\mathbf{I}=\\begin{pmatrix}1&amp;0\\\\0&amp;1\\end{pmatrix}\"></span> is the <span data-math=\"2\\times2\"></span> identity matrix.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathbf{A}^2=\\begin{pmatrix}1&amp;1\\\\0&amp;1\\end{pmatrix}\\begin{pmatrix}1&amp;1\\\\0&amp;1\\end{pmatrix}=\\begin{pmatrix}1&amp;2\\\\0&amp;1\\end{pmatrix}\"></span><br><span data-math=\"\\qquad\\ \\mathbf{A}^3=\\begin{pmatrix}1&amp;2\\\\0&amp;1\\end{pmatrix}\\begin{pmatrix}1&amp;1\\\\0&amp;1\\end{pmatrix}=\\begin{pmatrix}1&amp;3\\\\0&amp;1\\end{pmatrix}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\mathbf{A}^k=\\begin{pmatrix}1&amp;k\\\\0&amp;1\\end{pmatrix}\"></span></p>",
+      "<p>(iii) <span data-math=\"\\mathbf{A}^k\\mathbf{A}=\\begin{pmatrix}1&amp;k\\\\0&amp;1\\end{pmatrix}\\begin{pmatrix}1&amp;1\\\\0&amp;1\\end{pmatrix}=\\begin{pmatrix}1&amp;k+1\\\\0&amp;1\\end{pmatrix}\"></span>.<br>Multiplying the expression for <span data-math=\"\\mathbf{A}^k\"></span> by <span data-math=\"\\mathbf{A}\"></span> gives the same form of matrix for <span data-math=\"\\mathbf{A}^{k+1}\"></span>. This means that if the matrix used for <span data-math=\"\\mathbf{A}^k\"></span> is correct, the one for <span data-math=\"\\mathbf{A}^{k+1}\"></span> is also correct. Since we know that <span data-math=\"\\mathbf{A}^1\"></span>, <span data-math=\"\\mathbf{A}^2\"></span> and <span data-math=\"\\mathbf{A}^3\"></span> all have this form, then it must be true for all positive integer values of <span data-math=\"k\"></span>.</p>",
+      "<p>(This is an example of proof by induction, which you will meet more formally in a later topic).</p>",
+      "<p>(iv) <span data-math=\"\\begin{pmatrix}1&amp;n\\\\0&amp;1\\end{pmatrix}+a\\begin{pmatrix}1&amp;1\\\\0&amp;1\\end{pmatrix}+b\\begin{pmatrix}1&amp;0\\\\0&amp;1\\end{pmatrix}=0\"></span><br><span data-math=\"\\begin{pmatrix}1+a+b&amp;n+a\\\\0&amp;1+a+b\\end{pmatrix}=0\"></span><br><span data-math=\"n+a=0\\ \\Rightarrow\\ a=-n\"></span><br><span data-math=\"1+a+b=0\\ \\Rightarrow\\ 1-n+b=0\\ \\Rightarrow\\ b=n-1\"></span></p>"
+    ]
+  }
+]

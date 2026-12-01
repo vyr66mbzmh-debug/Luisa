@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.45cm,y=0.45cm,font=\small]
+\fill[blue!22] (2,3) circle (4);
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (-4.8,0)--(9.1,0) node[right,inner sep=2pt,text=black]{Re};
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (0,-1.6)--(0,7.9) node[above,inner sep=2pt,text=black]{Im};
+\draw[black!75] (-4,0.06)--(-4,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-4$};
+\draw[black!75] (-2,0.06)--(-2,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-2$};
+\draw[black!75] (2,0.06)--(2,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$2$};
+\draw[black!75] (4,0.06)--(4,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$4$};
+\draw[black!75] (6,0.06)--(6,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$6$};
+\draw[black!75] (8,0.06)--(8,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$8$};
+\draw[black!75] (0.06,2)--(-0.06,2) node[left,inner sep=2pt,font=\scriptsize,text=black]{$2$};
+\draw[black!75] (0.06,4)--(-0.06,4) node[left,inner sep=2pt,font=\scriptsize,text=black]{$4$};
+\draw[black!75] (0.06,6)--(-0.06,6) node[left,inner sep=2pt,font=\scriptsize,text=black]{$6$};
+\node[anchor=north east,inner sep=1.5pt,font=\scriptsize] at (0,0){$0$};
+\begin{scope}\clip (-4.8,-1.6) rectangle (8.8,7.6);
+\draw[blue!85!black,thick,dash pattern=on 3pt off 2.5pt] (2,3) circle (4);
+\end{scope}
+\end{tikzpicture}
+\end{document}

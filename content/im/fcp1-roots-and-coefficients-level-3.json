@@ -1,0 +1,24 @@
+[
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-3/q1",
+    "question": "<p>Given that <span data-math=\"x+3\"></span> and <span data-math=\"x-1\"></span> are factors of <span data-math=\"x^3+ax+b\"></span>, solve <span data-math=\"x^2+ax+b=0\"></span>.</p>",
+    "steps": [
+      "<p>Two of the roots of the cubic equation are <span data-math=\"-3\"></span> and <span data-math=\"1\"></span>.<br>Let the third root be <span data-math=\"\\alpha\"></span>.</p><p>Sum of roots <span data-math=\"=-3+1+\\alpha=-\\dfrac01=0\\ \\Rightarrow\\ \\alpha=2\"></span></p><p>So<br><span data-math=\"\\begin{aligned}x^3+ax+b&amp;=(x+3)(x-1)(x-2)\\\\&amp;=(x^2+2x-3)(x-2)\\\\&amp;=x^3+2x^2-3x-2x^2-4x+6\\\\&amp;=x^3-7x+6\\end{aligned}\"></span><br>So <span data-math=\"a=-7\"></span> and <span data-math=\"b=6\"></span></p><p><span data-math=\"\\begin{aligned}x^2+ax+b&amp;=0\\\\x^2-7x+6&amp;=0\\\\(x-1)(x-6)&amp;=0\\\\x&amp;=1\\ \\text{or}\\ x=6\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-3/q2",
+    "question": "<p>Given that <span data-math=\"a\"></span>, <span data-math=\"b\"></span> and <span data-math=\"c\"></span> are the roots of the equation <span data-math=\"x^3+5x+3=0\"></span>, find</p><ol type=\"i\"><li>the value of <span data-math=\"(1+a)(1+b)(1+c)\"></span></li><li>the value of <span data-math=\"\\dfrac{1}{1+a}+\\dfrac{1}{1+b}+\\dfrac{1}{1+c}\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"x^3+5x+3=0\"></span><br>To find an equation with roots <span data-math=\"1+a,\\ 1+b\"></span> and <span data-math=\"1+c\"></span>, use a substitution<br><span data-math=\"y=1+x\"></span>, so <span data-math=\"x=y-1\"></span><br><span data-math=\"\\begin{aligned}(y-1)^3+5(y-1)+3&amp;=0\\\\y^3-3y^2+3y-1+5y-5+3&amp;=0\\\\y^3-3y^2+8y-3&amp;=0\\end{aligned}\"></span><br>Product of roots <span data-math=\"=-\\dfrac{-3}{1}=3\"></span><br>so <span data-math=\"(1+a)(1+b)(1+c)=3\"></span></p>",
+      "<p>(ii) To find an equation with roots <span data-math=\"\\dfrac{1}{1+a},\\ \\dfrac{1}{1+b}\"></span> and <span data-math=\"\\dfrac{1}{1+c}\"></span>, start from the equation found in (i) and use a substitution<br><span data-math=\"z=\\dfrac1y\\ \\Rightarrow\\ y=\\dfrac1z\"></span><br><span data-math=\"\\begin{aligned}\\left(\\dfrac1z\\right)^3-3\\left(\\dfrac1z\\right)^2+8\\left(\\dfrac1z\\right)-3&amp;=0\\\\1-3z+8z^2-3z^3&amp;=0\\\\3z^3-8z^2+3z-1&amp;=0\\end{aligned}\"></span><br>Sum of roots <span data-math=\"=-\\dfrac{-8}{3}=\\dfrac83\"></span><br>so <span data-math=\"\\dfrac{1}{1+a}+\\dfrac{1}{1+b}+\\dfrac{1}{1+c}=\\dfrac83\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-roots-and-coefficients/level-3/q3",
+    "question": "<p>The equation <span data-math=\"x^4-2x^3+ax^2+8x+b=0\"></span> has four real roots <span data-math=\"\\alpha\"></span>, <span data-math=\"\\beta\"></span>, <span data-math=\"\\gamma\"></span> and <span data-math=\"\\delta\"></span> such that <span data-math=\"\\alpha+\\beta=0\"></span> and <span data-math=\"\\delta-\\gamma=4\"></span>. Find <span data-math=\"a\"></span> and <span data-math=\"b\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"x^4-2x^3+ax^2+8x+b=0\"></span></p><p>Sum of roots is 2, so <span data-math=\"\\alpha+\\beta+\\gamma+\\delta=2\"></span><br><span data-math=\"\\alpha+\\beta=0\"></span> so <span data-math=\"\\gamma+\\delta=2\"></span><br><span data-math=\"\\delta-\\gamma=4\\ \\Rightarrow\\ \\delta=\\gamma+4\"></span> so <span data-math=\"\\gamma+\\gamma+4=2\\ \\Rightarrow\\ 2\\gamma=-2\\ \\Rightarrow\\ \\gamma=-1\"></span> and <span data-math=\"\\delta=3\"></span></p><p><span data-math=\"\\alpha\\beta\\gamma+\\beta\\gamma\\delta+\\gamma\\delta\\alpha+\\delta\\alpha\\beta=-8\"></span><br>We have <span data-math=\"\\gamma=-1,\\ \\delta=3\"></span> and <span data-math=\"\\beta=-\\alpha\"></span><br><span data-math=\"\\begin{aligned}\\alpha^2+3\\alpha-3\\alpha-3\\alpha^2&amp;=-8\\\\-2\\alpha^2&amp;=-8\\\\\\alpha^2&amp;=4\\\\\\alpha&amp;=\\pm2\\end{aligned}\"></span><br>so <span data-math=\"\\alpha=2\"></span> and <span data-math=\"\\beta=-2\"></span> (it doesn't matter which way round)</p><p>So the equation is <span data-math=\"(x-2)(x+2)(x+1)(x-3)=0\"></span><br><span data-math=\"\\begin{aligned}(x^2-4)(x^2-2x-3)&amp;=0\\\\x^4-2x^3-3x^2-4x^2+8x+12&amp;=0\\\\x^4-2x^3-7x^2+8x+12&amp;=0\\end{aligned}\"></span><br>so <span data-math=\"a=-7\"></span> and <span data-math=\"b=12\"></span></p>"
+    ]
+  }
+]

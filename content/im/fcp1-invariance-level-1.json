@@ -1,0 +1,29 @@
+[
+  {
+    "id": "im/fcp1-invariance/level-1/q1",
+    "question": "<ol type=\"i\"><li>Show that <span data-math=\"(1,3)\"></span> is an invariant point of the transformation represented by the matrix <span data-math=\"\\begin{pmatrix}-2&amp;1\\\\-3&amp;2\\end{pmatrix}\"></span>.</li><li>Show that all points of the form <span data-math=\"(k,3k)\"></span> are invariant points of the transformation.</li><li>Hence write down the equation of the line of invariant points.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\begin{pmatrix}-2&amp;1\\\\-3&amp;2\\end{pmatrix}\\begin{pmatrix}1\\\\3\\end{pmatrix}=\\begin{pmatrix}-2+3\\\\-3+6\\end{pmatrix}=\\begin{pmatrix}1\\\\3\\end{pmatrix}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\begin{pmatrix}-2&amp;1\\\\-3&amp;2\\end{pmatrix}\\begin{pmatrix}k\\\\3k\\end{pmatrix}=\\begin{pmatrix}-2k+3k\\\\-3k+6k\\end{pmatrix}=\\begin{pmatrix}k\\\\3k\\end{pmatrix}\"></span></p>",
+      "<p>(iii) <span data-math=\"y=3x\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-invariance/level-1/q2",
+    "question": "<p>Find any invariant points of the transformations given by</p><ol type=\"i\"><li><span data-math=\"\\begin{pmatrix}4&amp;3\\\\-3&amp;-2\\end{pmatrix}\"></span></li><li><span data-math=\"\\begin{pmatrix}0.5&amp;-0.5\\\\0.5&amp;1.5\\end{pmatrix}\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\begin{pmatrix}4&amp;3\\\\-3&amp;-2\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span><br><span data-math=\"\\begin{pmatrix}4x+3y\\\\-3x-2y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span><br><span data-math=\"\\begin{pmatrix}3x+3y\\\\-3x-3y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}\"></span><br>The invariant points are the points of the form <span data-math=\"(\\lambda,-\\lambda)\"></span>.</p>",
+      "<p>(ii) <span data-math=\"\\begin{pmatrix}0.5&amp;-0.5\\\\0.5&amp;1.5\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span><br><span data-math=\"\\begin{pmatrix}0.5x-0.5y\\\\0.5x+1.5y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span><br><span data-math=\"\\begin{pmatrix}-0.5x-0.5y\\\\0.5x+0.5y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}\"></span><br>The invariant points are the points of the form <span data-math=\"(\\lambda,-\\lambda)\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-invariance/level-1/q3",
+    "question": "<p>M is a reflection of the plane such that the image <span data-math=\"(x&#x27;,y&#x27;)\"></span> of the point <span data-math=\"(x,y)\"></span> is given by: <span data-math=\"\\begin{pmatrix}x&#x27;\\\\y&#x27;\\end{pmatrix}=\\begin{pmatrix}0.6&amp;0.8\\\\0.8&amp;-0.6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span>.</p><ol type=\"i\"><li>Find a point other than the origin that is invariant under this transformation and hence find the equation of the mirror line.</li><li>Find the image A′ of the point A <span data-math=\"(1,-2)\"></span> under this transformation.</li><li>Draw a diagram showing the mirror line, the line <span data-math=\"y=-2x\"></span>, the point A and the point A′. Explain how you know that the line <span data-math=\"y=-2x\"></span> is an invariant line for the transformation.</li><li>Write down the equation of two other invariant lines for the transformation.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\begin{pmatrix}x&#x27;\\\\y&#x27;\\end{pmatrix}=\\begin{pmatrix}0.6&amp;0.8\\\\0.8&amp;-0.6\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}0.6x+0.8y\\\\0.8x-0.6y\\end{pmatrix}\"></span><br>For invariant points, <span data-math=\"\\begin{pmatrix}0.6x+0.8y\\\\0.8x-0.6y\\end{pmatrix}=\\begin{pmatrix}x\\\\y\\end{pmatrix}\"></span><br><span data-math=\"\\qquad\\qquad\\qquad\\qquad\\begin{pmatrix}-0.4x+0.8y\\\\0.8x-1.6y\\end{pmatrix}=\\begin{pmatrix}0\\\\0\\end{pmatrix}\"></span><br>A point which is invariant is <span data-math=\"(2,1)\"></span>, or any point of the form <span data-math=\"(2\\lambda,\\lambda)\"></span>.<br>The mirror line of the transformation is therefore the line <span data-math=\"2y=x\"></span>.</p>",
+      "<p>(ii) <span data-math=\"\\begin{pmatrix}0.6&amp;0.8\\\\0.8&amp;-0.6\\end{pmatrix}\\begin{pmatrix}1\\\\-2\\end{pmatrix}=\\begin{pmatrix}0.6-1.6\\\\0.8+1.2\\end{pmatrix}=\\begin{pmatrix}-1\\\\2\\end{pmatrix}\"></span><br>so A′ is the point <span data-math=\"(-1,2)\"></span></p>",
+      "<p>(iii)</p><img src=\"resources/im/fcp1-invariance-l1-q3.svg\" alt=\"Axes with the mirror line y = 0.5x, the line y = -2x, the point A(1, -2) and its image A&#x27;(-1, 2) on the line y = -2x.\"><p>The line <span data-math=\"y=-2x\"></span> is perpendicular to the mirror line and is therefore an invariant line, as every point on the line is mapped to another point on the line.</p>",
+      "<p>(iv) Any lines of the form <span data-math=\"y=-2x+c\"></span> are invariant lines.</p>"
+    ]
+  }
+]

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-1/q1",
+    "question": "<p>Find the roots of the following equations:</p><ol type=\"i\"><li><span data-math=\"z^2+25=0\"></span></li><li><span data-math=\"4z^2+9=0\"></span></li><li><span data-math=\"z^2-2z+2=0\"></span></li><li><span data-math=\"4z^2+4z+5=0\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad z^2+25&amp;=0\\\\z^2&amp;=-25\\\\z&amp;=\\pm5\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad 4z^2+9&amp;=0\\\\z^2&amp;=-\\dfrac94\\\\z&amp;=\\pm\\dfrac32\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p>(iii) <span data-math=\"z^2-2z+2=0\"></span><br><span data-math=\"\\begin{aligned}z&amp;=\\dfrac{2\\pm\\sqrt{4-4\\times1\\times2}}{2}\\\\&amp;=\\dfrac{2\\pm\\sqrt{-4}}{2}\\\\&amp;=\\dfrac{2\\pm2\\mathrm{i}}{2}\\\\&amp;=1\\pm\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p>(iv) <span data-math=\"4z^2+4z+5=0\"></span><br><span data-math=\"\\begin{aligned}z&amp;=\\dfrac{-4\\pm\\sqrt{16-4\\times4\\times5}}{8}\\\\&amp;=\\dfrac{-4\\pm\\sqrt{-64}}{8}\\\\&amp;=\\dfrac{-4\\pm8\\mathrm{i}}{8}\\\\&amp;=-\\tfrac12\\pm\\mathrm{i}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-1/q2",
+    "question": "<p>Two complex numbers <span data-math=\"4-3\\mathrm{i}\"></span> and <span data-math=\"2+\\mathrm{i}\"></span> are denoted by <span data-math=\"z\"></span> and <span data-math=\"w\"></span> respectively. Find, giving your answers in the form <span data-math=\"x+y\\mathrm{i}\"></span>.</p><ol type=\"i\"><li><span data-math=\"2z-3w\"></span></li><li><span data-math=\"zw\"></span></li><li><span data-math=\"(\\mathrm{i}z)^2\"></span></li><li><span data-math=\"z^*w\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad 2z-3w&amp;=2(4-3\\mathrm{i})-3(2+\\mathrm{i})\\\\&amp;=8-6\\mathrm{i}-6-3\\mathrm{i}\\\\&amp;=2-9\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad zw&amp;=(4-3\\mathrm{i})(2+\\mathrm{i})\\\\&amp;=8-6\\mathrm{i}+4\\mathrm{i}-3\\mathrm{i}^2\\\\&amp;=8-2\\mathrm{i}+3\\\\&amp;=11-2\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iii)}\\quad \\mathrm{i}z&amp;=\\mathrm{i}(4-3\\mathrm{i})=4\\mathrm{i}-3\\mathrm{i}^2=4\\mathrm{i}+3\\end{aligned}\"></span><br><span data-math=\"\\begin{aligned}(\\mathrm{i}z)^2&amp;=(4\\mathrm{i}+3)^2\\\\&amp;=16\\mathrm{i}^2+24\\mathrm{i}+9\\\\&amp;=-16+24\\mathrm{i}+9\\\\&amp;=-7+24\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iv)}\\quad z^*w&amp;=(4-3\\mathrm{i})^*(2+\\mathrm{i})\\\\&amp;=(4+3\\mathrm{i})(2+\\mathrm{i})\\\\&amp;=8+6\\mathrm{i}+4\\mathrm{i}+3\\mathrm{i}^2\\\\&amp;=8+10\\mathrm{i}-3\\\\&amp;=5+10\\mathrm{i}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-1/q3",
+    "question": "<p>In each of the following cases find</p><ol type=\"a\"><li><span data-math=\"z_1+z_2\"></span></li><li><span data-math=\"z_1-z_2\"></span></li><li><span data-math=\"z_1z_2\"></span></li><li><span data-math=\"z_1^*\"></span></li><li><span data-math=\"z_2^*\"></span></li><li><span data-math=\"z_1^*+z_2^*\"></span></li><li><span data-math=\"z_1^*-z_2^*\"></span></li><li><span data-math=\"z_1^*z_2^*\"></span></li></ol><ol type=\"i\"><li><span data-math=\"z_1=2+3\\mathrm{i};\\ z_2=1-2\\mathrm{i}\"></span></li><li><span data-math=\"z_1=-2\\mathrm{i};\\ z_2=3+\\mathrm{i}\"></span></li></ol><p>What do you notice about the results?</p>",
+    "steps": [
+      "<p>(i)<br>(a) <span data-math=\"z_1+z_2=2+3\\mathrm{i}+1-2\\mathrm{i}=3+\\mathrm{i}\"></span><br>(b) <span data-math=\"z_1-z_2=2+3\\mathrm{i}-1+2\\mathrm{i}=1+5\\mathrm{i}\"></span><br>(c) <span data-math=\"z_1z_2=(2+3\\mathrm{i})(1-2\\mathrm{i})=2-4\\mathrm{i}+3\\mathrm{i}+6=8-\\mathrm{i}\"></span><br>(d) <span data-math=\"z_1^*=2-3\\mathrm{i}\"></span><br>(e) <span data-math=\"z_2^*=1+2\\mathrm{i}\"></span><br>(f) <span data-math=\"z_1^*+z_2^*=2-3\\mathrm{i}+1+2\\mathrm{i}=3-\\mathrm{i}\"></span><br>(g) <span data-math=\"z_1^*-z_2^*=2-3\\mathrm{i}-1-2\\mathrm{i}=1-5\\mathrm{i}\"></span><br>(h) <span data-math=\"z_1^*z_2^*=(2-3\\mathrm{i})(1+2\\mathrm{i})=2+4\\mathrm{i}-3\\mathrm{i}+6=8+\\mathrm{i}\"></span></p>",
+      "<p>(ii)<br>(a) <span data-math=\"z_1+z_2=-2\\mathrm{i}+3+\\mathrm{i}=3-\\mathrm{i}\"></span><br>(b) <span data-math=\"z_1-z_2=-2\\mathrm{i}-3-\\mathrm{i}=-3-3\\mathrm{i}\"></span><br>(c) <span data-math=\"z_1z_2=-2\\mathrm{i}(3+\\mathrm{i})=-6\\mathrm{i}+2=2-6\\mathrm{i}\"></span><br>(d) <span data-math=\"z_1^*=2\\mathrm{i}\"></span><br>(e) <span data-math=\"z_2^*=3-\\mathrm{i}\"></span><br>(f) <span data-math=\"z_1^*+z_2^*=2\\mathrm{i}+3-\\mathrm{i}=3+\\mathrm{i}\"></span><br>(g) <span data-math=\"z_1^*-z_2^*=2\\mathrm{i}-(3-\\mathrm{i})=-3+3\\mathrm{i}\"></span><br>(h) <span data-math=\"z_1^*z_2^*=2\\mathrm{i}(3-\\mathrm{i})=6\\mathrm{i}+2=2+6\\mathrm{i}\"></span></p>",
+      "<p><span data-math=\"z_1^*+z_2^*=(z_1+z_2)^*\"></span><br><span data-math=\"z_1^*-z_2^*=(z_1-z_2)^*\"></span><br><span data-math=\"z_1^*z_2^*=(z_1z_2)^*\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-1/q4",
+    "question": "<p>Find the quadratic equation which has roots <span data-math=\"2+3\\mathrm{i}\"></span> and <span data-math=\"2-3\\mathrm{i}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}z&amp;=2\\pm3\\mathrm{i}\\\\(z-2)&amp;=\\pm3\\mathrm{i}\\\\(z-2)^2&amp;=-9\\\\z^2-4z+4&amp;=-9\\\\z^2-4z+13&amp;=0\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-1/q5",
+    "question": "<p>Express these complex numbers in the form <span data-math=\"x+y\\mathrm{i}\"></span>.</p><ol type=\"a\"><li><span data-math=\"\\dfrac{2}{3+\\mathrm{i}}\"></span></li><li><span data-math=\"\\dfrac{2-\\mathrm{i}}{1+2\\mathrm{i}}\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(a)}\\quad \\dfrac{2}{3+\\mathrm{i}}&amp;=\\dfrac{2(3-\\mathrm{i})}{(3+\\mathrm{i})(3-\\mathrm{i})}\\\\&amp;=\\dfrac{2(3-\\mathrm{i})}{9+1}\\\\&amp;=\\dfrac{2(3-\\mathrm{i})}{10}=\\dfrac{3-\\mathrm{i}}{5}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(b)}\\quad \\dfrac{2-\\mathrm{i}}{1+2\\mathrm{i}}&amp;=\\dfrac{(2-\\mathrm{i})(1-2\\mathrm{i})}{(1+2\\mathrm{i})(1-2\\mathrm{i})}\\\\&amp;=\\dfrac{2-\\mathrm{i}-4\\mathrm{i}-2}{1+4}\\\\&amp;=\\dfrac{-5\\mathrm{i}}{5}=-\\mathrm{i}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-1/q6",
+    "question": "<p>Solve the equation <span data-math=\"(2+\\mathrm{i})z=3+4\\mathrm{i}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}(2+\\mathrm{i})z&amp;=3+4\\mathrm{i}\\\\z&amp;=\\dfrac{3+4\\mathrm{i}}{2+\\mathrm{i}}\\\\&amp;=\\dfrac{(3+4\\mathrm{i})(2-\\mathrm{i})}{(2+\\mathrm{i})(2-\\mathrm{i})}\\\\&amp;=\\dfrac{6-3\\mathrm{i}+8\\mathrm{i}+4}{4+1}\\\\&amp;=\\dfrac{10+5\\mathrm{i}}{5}=2+\\mathrm{i}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-introduction-to-complex-numbers/level-1/q7",
+    "question": "<p>One root of the quadratic equation <span data-math=\"z^2+az+b=0\"></span> where <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are real, is the complex number <span data-math=\"1+2\\mathrm{i}\"></span>.</p><ol type=\"i\"><li>Write down the other root.</li><li>Find the values of <span data-math=\"a\"></span> and <span data-math=\"b\"></span>.</li></ol>",
+    "steps": [
+      "<p>(i) The other root is <span data-math=\"1-2\\mathrm{i}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad z&amp;=1\\pm2\\mathrm{i}\\\\(z-1)&amp;=\\pm2\\mathrm{i}\\\\(z-1)^2&amp;=-4\\\\z^2-2z+1&amp;=-4\\\\z^2-2z+5&amp;=0\\end{aligned}\"></span><br>So <span data-math=\"a=-2,\\ b=5\"></span></p>"
+    ]
+  }
+]

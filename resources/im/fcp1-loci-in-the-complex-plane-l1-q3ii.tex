@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.45cm,y=0.45cm,font=\small]
+\fill[green!18] (2,0)--(3.2,0) arc[start angle=0,end angle=120,radius=1.2]--cycle;
+\begin{scope}\clip (-4,-2.4) rectangle (9.5,7.7);\draw[gray!40,very thin,dash pattern=on 1.5pt off 1.5pt] (-4,-3) grid[step=1] (10,8);\end{scope}
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (-4,0)--(9.8,0) node[right,inner sep=2pt,text=black]{Re};
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (0,-2.4)--(0,8) node[above,inner sep=2pt,text=black]{Im};
+\begin{scope}\clip (-4,-2.4) rectangle (9.5,7.7);
+\draw[blue!85!black,thick,shorten <=1.8pt] (2,0)--(-2.4,7.62);
+\draw[green!45!black,thin] (3.2,0) arc[start angle=0,end angle=120,radius=1.2];
+\end{scope}
+\draw[blue!85!black,thin] (2,0) circle (1.8pt);
+\node[anchor=center,inner sep=2pt,text=green!45!black] at (3.45,0.95){$\frac{2\pi}{3}$};
+\end{tikzpicture}
+\end{document}

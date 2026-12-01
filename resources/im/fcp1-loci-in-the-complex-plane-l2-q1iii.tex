@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.95cm,y=0.95cm,font=\small]
+\begin{scope}[even odd rule]\fill[blue!22] (0,0) circle (2) (0,0) circle (1);\end{scope}
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (-3.4,0)--(3.7,0) node[right,inner sep=2pt,text=black]{Re};
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (0,-2.6)--(0,3) node[above,inner sep=2pt,text=black]{Im};
+\draw[black!75] (-3,0.06)--(-3,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-3$};
+\draw[black!75] (-2,0.06)--(-2,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-2$};
+\draw[black!75] (-1,0.06)--(-1,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$-1$};
+\draw[black!75] (1,0.06)--(1,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$1$};
+\draw[black!75] (2,0.06)--(2,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$2$};
+\draw[black!75] (3,0.06)--(3,-0.06) node[below,inner sep=2pt,font=\scriptsize,text=black]{$3$};
+\draw[black!75] (0.06,-2)--(-0.06,-2) node[left,inner sep=2pt,font=\scriptsize,text=black]{$-2$};
+\draw[black!75] (0.06,-1)--(-0.06,-1) node[left,inner sep=2pt,font=\scriptsize,text=black]{$-1$};
+\draw[black!75] (0.06,1)--(-0.06,1) node[left,inner sep=2pt,font=\scriptsize,text=black]{$1$};
+\draw[black!75] (0.06,2)--(-0.06,2) node[left,inner sep=2pt,font=\scriptsize,text=black]{$2$};
+\node[anchor=north east,inner sep=1.5pt,font=\scriptsize] at (0,0){$0$};
+\begin{scope}\clip (-3.4,-2.6) rectangle (3.4,2.7);
+\draw[blue!85!black,thick] (0,0) circle (2);
+\draw[blue!85!black,thick] (0,0) circle (1);
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.00 -->
+**Release 1.00 · GitHub #189.**
+
+Integral Maths Year 2 Mechanics adds 139 exercise and assessment questions, with worked solutions and force, moment and projectile diagrams.
+
+Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult; each topic assessment is classified by question order.
+
+All 28 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
+
+Teacher Exam mode, the Integral source label and printing are unchanged.
+
+Cloudflare and ADA carry the release. See issue #189 for production verification.
+
 <!-- LUISA-REPORT-HANDOFF v0.99 -->
 **Release 0.99 · GitHub #187.**
 

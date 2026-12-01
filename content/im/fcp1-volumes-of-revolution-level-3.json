@@ -1,0 +1,42 @@
+[
+  {
+    "id": "im/fcp1-volumes-of-revolution/level-3/q1",
+    "question": "<p>The corners of a trapezium are at the points <span data-math=\"(0,1)\"></span>, <span data-math=\"(0,3)\"></span>, <span data-math=\"(3,3)\"></span> and <span data-math=\"(2,1)\"></span>. Find the volume of the solid formed by rotating the trapezium through <span data-math=\"360^\\circ\"></span> about the <span data-math=\"y\"></span>-axis.</p>",
+    "steps": [
+      "<img src=\"resources/im/fcp1-volumes-of-revolution-l3-q1.svg\" alt=\"Axes with the trapezium having corners at (0, 1), (0, 3), (3, 3) and (2, 1); one side lies along the y-axis. The axes are marked from -1 to 4.\">",
+      "<p>Gradient of the line from <span data-math=\"(2,1)\"></span> to <span data-math=\"(3,3)=\\dfrac{3-1}{3-2}=2\"></span><br>Equation of line is <span data-math=\"y-1=2(x-2)\"></span><br><span data-math=\"y=2x-3\"></span></p>",
+      "<p>So need to rotate this line from <span data-math=\"y=1\"></span> to <span data-math=\"y=3\"></span>.<br><span data-math=\"y=2x-3\\ \\Rightarrow\\ x=\\tfrac12(y+3)\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\pi\\int_1^3x^2\\,\\mathrm{d}y\\\\&amp;=\\tfrac14\\pi\\int_1^3(y+3)^2\\,\\mathrm{d}y\\\\&amp;=\\tfrac14\\pi\\int_1^3\\left(y^2+6y+9\\right)\\,\\mathrm{d}y\\\\&amp;=\\tfrac14\\pi\\left[\\tfrac13y^3+3y^2+9y\\right]_1^3\\\\&amp;=\\tfrac14\\pi\\left(9+27+27-\\left(\\tfrac13+3+9\\right)\\right)\\\\&amp;=\\tfrac{38}{3}\\pi\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-volumes-of-revolution/level-3/q2",
+    "question": "<p>Use integration to find the formula for the volume of a sphere of radius <span data-math=\"r\"></span>.</p>",
+    "steps": [
+      "<p>A circle has equation <span data-math=\"x^2+y^2=r^2\"></span><br>The semicircle shown below is <span data-math=\"y=\\sqrt{r^2-x^2}\"></span></p><img src=\"resources/im/fcp1-volumes-of-revolution-l3-q2.svg\" alt=\"Axes with the upper semicircle of radius r centred on the origin, meeting the x-axis at -r and r; r is also marked on the y-axis at the top of the semicircle.\"><p>If this is rotated through <span data-math=\"360^\\circ\"></span> about the <span data-math=\"x\"></span>-axis, this results in a sphere of radius <span data-math=\"r\"></span>.</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\pi\\int_{-r}^ry^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_{-r}^r\\left(r^2-x^2\\right)\\,\\mathrm{d}x\\\\&amp;=\\pi\\left[r^2x-\\tfrac13x^3\\right]_{-r}^r\\\\&amp;=\\pi\\left(r^3-\\tfrac13r^3-\\left(-r^3+\\tfrac13r^3\\right)\\right)\\\\&amp;=\\tfrac43\\pi r^3\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-volumes-of-revolution/level-3/q3",
+    "question": "<p>A hemispherical bowl of internal radius 9 cm contains water to a maximum depth of 6 cm. Find the volume of the water.</p>",
+    "steps": [
+      "<p>Use a circle with radius 9 and centre <span data-math=\"(0,9)\"></span>.<br>The equation of this circle is <span data-math=\"x^2+(y-9)^2=81\"></span></p><p><span data-math=\"\\begin{aligned}(y-9)^2&amp;=81-x^2\\end{aligned}\"></span></p><p>The bottom half of the circle is given by <span data-math=\"y-9=-\\sqrt{81-x^2}\"></span><br><span data-math=\"y=9-\\sqrt{81-x^2}\"></span></p><img src=\"resources/im/fcp1-volumes-of-revolution-l3-q3.svg\" alt=\"Axes with the lower half of a circle that touches the x-axis at the origin and has its centre on the y-axis, together with the horizontal line y = 6 labelled 6.\">",
+      "<p>So the region that needs to be rotated is the part of this curve between <span data-math=\"y=0\"></span> and <span data-math=\"y=6\"></span>.</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\pi\\int_0^6x^2\\,\\mathrm{d}y\\\\&amp;=\\pi\\int_0^6\\left(81-(y-9)^2\\right)\\,\\mathrm{d}y\\\\&amp;=\\pi\\int_0^6\\left(81-\\left(y^2-18y+81\\right)\\right)\\,\\mathrm{d}y\\\\&amp;=\\pi\\int_0^6\\left(-y^2+18y\\right)\\,\\mathrm{d}y\\\\&amp;=\\pi\\left[-\\tfrac13y^3+9y^2\\right]_0^6\\\\&amp;=\\pi(-72+324)\\\\&amp;=252\\pi\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-volumes-of-revolution/level-3/q4",
+    "question": "<p>The region enclosed by both axes, the line <span data-math=\"x=2\"></span> and the curve <span data-math=\"y=\\tfrac18x^2+2\"></span> is rotated <span data-math=\"360^\\circ\"></span> about the <span data-math=\"y\"></span>-axis to form a solid. Find the volume of this solid.</p>",
+    "steps": [
+      "<img src=\"resources/im/fcp1-volumes-of-revolution-l3-q4.svg\" alt=\"Axes with the curve y = x squared over 8 plus 2 (blue) and the vertical line x = 2 (red). The curve meets the line at the point A, and B is the point on the y-axis level with A. The value 2 is marked on the y-axis below the curve and on the x-axis at the line.\">",
+      "<p>At point A, <span data-math=\"x=2\"></span> and <span data-math=\"y=\\tfrac18\\times2^2+2=2.5\"></span><br>So B is <span data-math=\"(0,2.5)\"></span></p>",
+      "<p>The required volume can be found by finding the volume of the cylinder formed by rotating the line <span data-math=\"x=2\"></span> from <span data-math=\"y=0\"></span> to <span data-math=\"y=2.5\"></span> about the <span data-math=\"y\"></span>-axis, and then subtracting the volume formed by rotating the curve <span data-math=\"y=\\tfrac18x^2+2\"></span> from <span data-math=\"y=2\"></span> to <span data-math=\"y=2.5\"></span>.</p>",
+      "<p>The cylinder has radius 2 and height 2.5.<br>Volume of cylinder <span data-math=\"=\\pi r^2h=\\pi\\times2^2\\times2.5=10\\pi\"></span></p>",
+      "<p><span data-math=\"y=\\tfrac18x^2+2\\ \\Rightarrow\\ \\tfrac18x^2=y-2\\ \\Rightarrow\\ x^2=8y-16\"></span></p><p>Volume of solid formed by rotating curve is given by</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\pi\\int_2^{2.5}x^2\\,\\mathrm{d}y\\\\&amp;=\\pi\\int_2^{2.5}(8y-16)\\,\\mathrm{d}y\\\\&amp;=\\pi\\left[4y^2-16y\\right]_2^{2.5}\\\\&amp;=\\pi(25-40-(16-32))\\\\&amp;=\\pi\\end{aligned}\"></span></p>",
+      "<p>So the required volume <span data-math=\"=10\\pi-\\pi=9\\pi\"></span></p>"
+    ]
+  }
+]

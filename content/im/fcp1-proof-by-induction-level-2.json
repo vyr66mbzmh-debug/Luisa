@@ -1,0 +1,122 @@
+[
+  {
+    "id": "im/fcp1-proof-by-induction/level-2/q1",
+    "question": "<p>Prove the following result by induction.</p><p><span data-math=\"\\displaystyle\\sum_{r=1}^{n}r^2(r+1)=\\dfrac{n(n+1)(n+2)(3n+1)}{12}\"></span></p>",
+    "steps": [
+      "<p>To prove that <span data-math=\"\\displaystyle\\sum_{r=1}^{n}r^2(r+1)=\\dfrac{n(n+1)(n+2)(3n+1)}{12}\"></span>.</p>",
+      "<p>Step 1: When <span data-math=\"n=1\"></span>, L.H.S. <span data-math=\"=1^2\\times2=2\"></span><br>R.H.S. <span data-math=\"=\\dfrac{1\\times2\\times3\\times4}{12}=2\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>Step 2: Assume <span data-math=\"\\displaystyle\\sum_{r=1}^{k}r^2(r+1)=\\dfrac{k(k+1)(k+2)(3k+1)}{12}\"></span><br><span data-math=\"\\begin{aligned}\\sum_{r=1}^{k+1}r^2(r+1)&amp;=\\dfrac{k(k+1)(k+2)(3k+1)}{12}+(k+1)^2(k+2)\\\\&amp;=\\dfrac{k(k+1)(k+2)(3k+1)+12(k+1)^2(k+2)}{12}\\\\&amp;=\\dfrac{(k+1)(k+2)\\left(3k^2+k+12k+12\\right)}{12}\\\\&amp;=\\dfrac{(k+1)(k+2)\\left(3k^2+13k+12\\right)}{12}\\\\&amp;=\\dfrac{(k+1)(k+2)(k+3)(3k+4)}{12}\\\\&amp;=\\dfrac{(k+1)((k+1)+1)((k+1)+2)(3(k+1)+1)}{12}\\end{aligned}\"></span></p>",
+      "<p>Step 3: So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-2/q2",
+    "question": "<p>Prove the following result by induction.</p><p><span data-math=\"\\displaystyle\\sum_{r=1}^{n}\\dfrac{r}{2^r}=2-\\dfrac{n+2}{2^n}\"></span></p>",
+    "steps": [
+      "<p>To prove that <span data-math=\"\\displaystyle\\sum_{r=1}^{n}\\dfrac r{2^r}=2-\\dfrac{n+2}{2^n}\"></span>.</p>",
+      "<p>Step 1: When <span data-math=\"n=1\"></span>, L.H.S. <span data-math=\"=\\dfrac12\"></span><br>R.H.S. <span data-math=\"=2-\\dfrac32=\\dfrac12\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>Step 2: Assume <span data-math=\"\\displaystyle\\sum_{r=1}^{k}\\dfrac r{2^r}=2-\\dfrac{k+2}{2^k}\"></span><br><span data-math=\"\\begin{aligned}\\sum_{r=1}^{k+1}\\dfrac r{2^r}&amp;=2-\\dfrac{k+2}{2^k}+\\dfrac{k+1}{2^{k+1}}\\\\&amp;=2-\\dfrac{2(k+2)-(k+1)}{2^{k+1}}\\\\&amp;=2-\\dfrac{2k+4-k-1}{2^{k+1}}\\\\&amp;=2-\\dfrac{(k+1)+2}{2^{k+1}}\\end{aligned}\"></span></p>",
+      "<p>Step 3: So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-2/q3",
+    "question": "<p>Prove the following result by induction.</p><p><span data-math=\"\\displaystyle\\sum_{r=1}^{n}2\\times3^r=3\\left(3^n-1\\right)\"></span></p>",
+    "steps": [
+      "<p>To prove <span data-math=\"\\displaystyle\\sum_{r=1}^{n}2\\times3^r=3\\left(3^n-1\\right)\"></span></p>",
+      "<p>Step 1: When <span data-math=\"n=1\"></span>, L.H.S. <span data-math=\"=2\\times3=6\"></span><br>R.H.S. <span data-math=\"=3\\left(3^1-1\\right)=3\\times2=6\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>Step 2: Assume <span data-math=\"\\displaystyle\\sum_{r=1}^{k}2\\times3^r=3\\left(3^k-1\\right)\"></span><br><span data-math=\"\\begin{aligned}\\sum_{r=1}^{k+1}2\\times3^r&amp;=3\\left(3^k-1\\right)+2\\times3^{k+1}\\\\&amp;=3\\times3^k-3+2\\times3^{k+1}\\\\&amp;=3^{k+1}-3+2\\times3^{k+1}\\\\&amp;=3\\times3^{k+1}-3\\\\&amp;=3\\left(3^{k+1}-1\\right)\\end{aligned}\"></span></p>",
+      "<p>Step 3: So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-2/q4",
+    "question": "<p>Prove the following result by induction.</p><p>The sum of the first <span data-math=\"n\"></span> terms of the series <span data-math=\"(1\\times3)+(2\\times4)+(3\\times5)+\\cdots\"></span> is <span data-math=\"\\dfrac{n(n+1)(2n+7)}{6}\"></span>.</p>",
+    "steps": [
+      "<p>To prove that <span data-math=\"\\displaystyle\\sum_{r=1}^{n}r(r+2)=\\dfrac{n(n+1)(2n+7)}{6}\"></span>.</p>",
+      "<p>Step 1: When <span data-math=\"n=1\"></span>, L.H.S. <span data-math=\"=1\\times3=3\"></span><br>R.H.S. <span data-math=\"=\\dfrac{1\\times2\\times9}{6}=3\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>Step 2: Assume <span data-math=\"\\displaystyle\\sum_{r=1}^{k}r(r+2)=\\dfrac{k(k+1)(2k+7)}{6}\"></span><br><span data-math=\"\\begin{aligned}\\sum_{r=1}^{k+1}r(r+2)&amp;=\\dfrac{k(k+1)(2k+7)}{6}+(k+1)(k+3)\\\\&amp;=\\dfrac{k(k+1)(2k+7)+6(k+1)(k+3)}{6}\\\\&amp;=\\dfrac{(k+1)\\left(2k^2+7k+6k+18\\right)}{6}\\\\&amp;=\\dfrac{(k+1)\\left(2k^2+13k+18\\right)}{6}\\\\&amp;=\\dfrac{(k+1)(k+2)(2k+9)}{6}\\\\&amp;=\\dfrac{(k+1)((k+1)+1)(2(k+1)+7)}{6}\\end{aligned}\"></span></p>",
+      "<p>Step 3: So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-2/q5",
+    "question": "<p>Prove the following result by induction.</p><p>The sum of the first <span data-math=\"n\"></span> terms of the series</p><p><span data-math=\"\\dfrac1{1\\times3}+\\dfrac1{3\\times5}+\\dfrac1{5\\times7}+\\cdots+\\dfrac1{(2r-1)(2r+1)}\"></span> is <span data-math=\"\\dfrac n{2n+1}\"></span>.</p>",
+    "steps": [
+      "<p>To prove that <span data-math=\"\\displaystyle\\sum_{r=1}^{n}\\dfrac1{(2r-1)(2r+1)}=\\dfrac n{2n+1}\"></span>.</p>",
+      "<p>Step 1: When <span data-math=\"n=1\"></span>, L.H.S. <span data-math=\"=\\dfrac1{1\\times3}=\\dfrac13\"></span><br>R.H.S. <span data-math=\"=\\dfrac13\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>Step 2: Assume <span data-math=\"\\displaystyle\\sum_{r=1}^{k}\\dfrac1{(2r-1)(2r+1)}=\\dfrac k{2k+1}\"></span><br><span data-math=\"\\begin{aligned}\\sum_{r=1}^{k+1}\\dfrac1{(2r-1)(2r+1)}&amp;=\\dfrac k{2k+1}+\\dfrac1{(2k+1)(2k+3)}\\\\&amp;=\\dfrac{k(2k+3)+1}{(2k+1)(2k+3)}\\\\&amp;=\\dfrac{2k^2+3k+1}{(2k+1)(2k+3)}\\\\&amp;=\\dfrac{(2k+1)(k+1)}{(2k+1)(2k+3)}\\\\&amp;=\\dfrac{k+1}{2k+3}\\\\&amp;=\\dfrac{k+1}{2(k+1)+1}\\end{aligned}\"></span></p>",
+      "<p>Step 3: So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-2/q6",
+    "question": "<p>Prove the following result by induction.</p><p><span data-math=\"\\displaystyle\\sum_{r=1}^{n}2^{r-1}=2^n-1\"></span></p>",
+    "steps": [
+      "<p>To prove that <span data-math=\"\\displaystyle\\sum_{r=1}^{n}2^{r-1}=2^n-1\"></span>.</p>",
+      "<p>Step 1: When <span data-math=\"n=1\"></span>, L.H.S. <span data-math=\"=2^0=1\"></span><br>R.H.S. <span data-math=\"=2^1-1=1\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>Step 2: Assume <span data-math=\"\\displaystyle\\sum_{r=1}^{k}2^{r-1}=2^k-1\"></span><br><span data-math=\"\\begin{aligned}\\sum_{r=1}^{k+1}2^{r-1}&amp;=2^k-1+2^{(k+1)-1}\\\\&amp;=2^k-1+2^k\\\\&amp;=2\\times2^k-1\\\\&amp;=2^{k+1}-1\\end{aligned}\"></span></p>",
+      "<p>Step 3: So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-2/q7",
+    "question": "<p>Prove the following result by induction.</p><p>For a sequence defined by <span data-math=\"u_{n+1}=3u_n+2\"></span> and <span data-math=\"u_1=1\"></span> for <span data-math=\"n\\ge1\"></span>, <span data-math=\"u_n=2\\left(3^{n-1}\\right)-1\"></span>.</p>",
+    "steps": [
+      "<p>To prove that for <span data-math=\"u_{n+1}=3u_n+2\"></span> and <span data-math=\"u_1=1\"></span>, for <span data-math=\"n\\ge1\"></span>, <span data-math=\"u_n=2\\left(3^{n-1}\\right)-1\"></span></p>",
+      "<p>Step 1: When <span data-math=\"n=1\"></span>, <span data-math=\"u_1=2\\left(3^0\\right)-1=2\\times1-1=1\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>Step 2: Assume <span data-math=\"u_k=2\\left(3^{k-1}\\right)-1\"></span><br><span data-math=\"\\begin{aligned}u_{k+1}&amp;=3u_k+2\\\\&amp;=3\\left(2\\left(3^{k-1}\\right)-1\\right)+2\\\\&amp;=3\\times2\\times3^{k-1}-3+2\\\\&amp;=2\\times3^k-1\\\\&amp;=2\\left(3^{(k+1)-1}\\right)-1\\end{aligned}\"></span></p>",
+      "<p>Step 3: So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-2/q8",
+    "question": "<p>Prove the following result by induction.</p><p>Given that <span data-math=\"u_{n+1}=2u_n+1\"></span> where <span data-math=\"n\"></span> is a positive integer and <span data-math=\"u_1=5\"></span>, <span data-math=\"u_n=3\\times2^n-1\"></span>.</p>",
+    "steps": [
+      "<p>To prove that for <span data-math=\"u_{n+1}=2u_n+1\"></span> and <span data-math=\"u_1=5\"></span>, where <span data-math=\"n\"></span> is a positive integer, <span data-math=\"u_n=3\\times2^n-1\"></span>.</p>",
+      "<p>Step 1: When <span data-math=\"n=1\"></span>, <span data-math=\"u_1=3\\times2^1-1=5\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>Step 2: Assume <span data-math=\"u_k=3\\times2^k-1\"></span><br><span data-math=\"\\begin{aligned}u_{k+1}&amp;=2u_k+1\\\\&amp;=2\\left(3\\times2^k-1\\right)+1\\\\&amp;=3\\times2^{k+1}-2+1\\\\&amp;=3\\times2^{k+1}-1\\end{aligned}\"></span></p>",
+      "<p>Step 3: So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-2/q9",
+    "question": "<p>Prove the following result by induction.</p><p>If <span data-math=\"\\mathbf{A}=\\begin{pmatrix}3&amp;-1\\\\4&amp;-1\\end{pmatrix}\"></span>, <span data-math=\"\\mathbf{A}^n=\\begin{pmatrix}2n+1&amp;-n\\\\4n&amp;1-2n\\end{pmatrix}\"></span> where <span data-math=\"n\"></span> is a positive integer.</p>",
+    "steps": [
+      "<p>To prove that if <span data-math=\"\\mathbf{A}=\\begin{pmatrix}3&amp;-1\\\\4&amp;-1\\end{pmatrix}\"></span>, <span data-math=\"\\mathbf{A}^n=\\begin{pmatrix}2n+1&amp;-n\\\\4n&amp;1-2n\\end{pmatrix}\"></span> where <span data-math=\"n\"></span> is a positive integer.</p>",
+      "<p>Step 1: When <span data-math=\"n=1\"></span>, <span data-math=\"\\mathbf{A}^1=\\begin{pmatrix}2\\times1+1&amp;-1\\\\4\\times1&amp;1-2\\times1\\end{pmatrix}=\\begin{pmatrix}3&amp;-1\\\\4&amp;-1\\end{pmatrix}=\\mathbf{A}\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>Step 2: Assume <span data-math=\"\\mathbf{A}^k=\\begin{pmatrix}2k+1&amp;-k\\\\4k&amp;1-2k\\end{pmatrix}\"></span><br><span data-math=\"\\mathbf{A}^{k+1}=\\begin{pmatrix}2k+1&amp;-k\\\\4k&amp;1-2k\\end{pmatrix}\\begin{pmatrix}3&amp;-1\\\\4&amp;-1\\end{pmatrix}\"></span><br><span data-math=\"=\\begin{pmatrix}3(2k+1)-4k&amp;-(2k+1)+k\\\\12k+4(1-2k)&amp;-4k-(1-2k)\\end{pmatrix}\"></span><br><span data-math=\"=\\begin{pmatrix}2k+3&amp;-k-1\\\\4k+4&amp;-2k-1\\end{pmatrix}\"></span><br><span data-math=\"=\\begin{pmatrix}2(k+1)+1&amp;-(k+1)\\\\4(k+1)&amp;1-2(k+1)\\end{pmatrix}\"></span></p>",
+      "<p>Step 3: So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-2/q10",
+    "question": "<p>Prove the following result by induction.</p><p>If <span data-math=\"\\mathbf{M}=\\begin{pmatrix}2&amp;6\\\\1&amp;3\\end{pmatrix}\"></span>, <span data-math=\"\\mathbf{M}^n=5^{n-1}\\begin{pmatrix}2&amp;6\\\\1&amp;3\\end{pmatrix}\"></span> where <span data-math=\"n\\ge1\"></span>.</p>",
+    "steps": [
+      "<p>To prove that if <span data-math=\"\\mathbf{M}=\\begin{pmatrix}2&amp;6\\\\1&amp;3\\end{pmatrix}\"></span>, <span data-math=\"\\mathbf{M}^n=5^{n-1}\\begin{pmatrix}2&amp;6\\\\1&amp;3\\end{pmatrix}\"></span> where <span data-math=\"n\\ge1\"></span></p>",
+      "<p>Step 1: For <span data-math=\"n=1\"></span>, <span data-math=\"\\mathbf{M}^1=5^0\\begin{pmatrix}2&amp;6\\\\1&amp;3\\end{pmatrix}=\\begin{pmatrix}2&amp;6\\\\1&amp;3\\end{pmatrix}\"></span><br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>Step 2: Assume <span data-math=\"\\mathbf{M}^k=5^{k-1}\\begin{pmatrix}2&amp;6\\\\1&amp;3\\end{pmatrix}\"></span><br><span data-math=\"\\mathbf{M}^{k+1}=5^{k-1}\\begin{pmatrix}2&amp;6\\\\1&amp;3\\end{pmatrix}\\begin{pmatrix}2&amp;6\\\\1&amp;3\\end{pmatrix}\"></span><br><span data-math=\"=5^{k-1}\\begin{pmatrix}10&amp;30\\\\5&amp;15\\end{pmatrix}\"></span><br><span data-math=\"=5^{k-1}\\times5\\begin{pmatrix}2&amp;6\\\\1&amp;3\\end{pmatrix}\"></span><br><span data-math=\"=5^k\\begin{pmatrix}2&amp;6\\\\1&amp;3\\end{pmatrix}\"></span></p>",
+      "<p>Step 3: So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-2/q11",
+    "question": "<p>Prove the following result by induction.</p><p><span data-math=\"n^3+3n^2-10n\"></span> is a multiple of 3 for all positive integers <span data-math=\"n\"></span>.</p>",
+    "steps": [
+      "<p>To prove that <span data-math=\"n^3+3n^2-10n\"></span> is a multiple of 3.</p>",
+      "<p>Step 1: When <span data-math=\"n=1\"></span>, <span data-math=\"n^3+3n^2-10n=1+3-10=-6\"></span> which is a multiple of 3.<br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>Step 2: Assume <span data-math=\"\\mathrm f(k)=k^3+3k^2-10k\"></span> is a multiple of 3.<br><span data-math=\"\\begin{aligned}\\mathrm f(k+1)&amp;=(k+1)^3+3(k+1)^2-10(k+1)\\\\&amp;=k^3+3k^2+3k+1+3k^2+6k+3-10k-10\\\\&amp;=k^3+6k^2-k-6\\\\&amp;=\\left(\\mathrm f(k)-3k^2+10k\\right)+6k^2-k-6\\\\&amp;=\\mathrm f(k)+3k^2+9k-6\\\\&amp;=\\mathrm f(k)+3\\left(k^2+3k-2\\right)\\end{aligned}\"></span><br>Since <span data-math=\"3\\left(k^2+3k-2\\right)\"></span> is a multiple of 3, then if <span data-math=\"\\mathrm f(k)\"></span> is a multiple of 3, then <span data-math=\"\\mathrm f(k+1)\"></span> is a multiple of 3.</p>",
+      "<p>Step 3: So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-proof-by-induction/level-2/q12",
+    "question": "<p>Prove the following result by induction.</p><p><span data-math=\"3^{2n}-1\"></span> is a multiple of 8 for all positive integers <span data-math=\"n\"></span>.</p>",
+    "steps": [
+      "<p>To prove that <span data-math=\"3^{2n}-1\"></span> is a multiple of 8.</p>",
+      "<p>Step 1: When <span data-math=\"n=1\"></span>, <span data-math=\"3^{2n}-1=3^2-1=8\"></span> which is a multiple of 8.<br>So the result is true for <span data-math=\"n=1\"></span>.</p>",
+      "<p>Step 2: Assume <span data-math=\"\\mathrm f(k)=3^{2k}-1\"></span> is a multiple of 8.<br><span data-math=\"\\begin{aligned}\\mathrm f(k+1)&amp;=3^{2(k+1)}-1\\\\&amp;=3^{2k}3^2-1\\\\&amp;=9\\times3^{2k}-1\\\\&amp;=9\\left(\\mathrm f(k)+1\\right)-1\\\\&amp;=9\\mathrm f(k)+8\\end{aligned}\"></span><br>So if <span data-math=\"\\mathrm f(k)\"></span> is a multiple of 8, then <span data-math=\"\\mathrm f(k+1)\"></span> is a multiple of 8.</p>",
+      "<p>Step 3: So if the result is true for <span data-math=\"n=k\"></span>, then it is true for <span data-math=\"n=k+1\"></span>.<br>Since it is true for <span data-math=\"n=1\"></span>, then it is true for all positive integers greater than or equal to 1 by induction.</p>"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=3.31cm,y=2.6cm,font=\small\sffamily]
+\fill[brown!12] (0,0)--(1,0)--(1,0.125)--plot[domain=1:0,samples=40,smooth,variable=\t]({\t},{1/(1+\t)^3})--cycle;
+\draw[brown!70!black,thick] (0,0)--(1,0)--(1,0.125);
+\draw[brown!70!black,thick] (0,0)--(0,1);
+\draw[dash pattern=on 3pt off 2.5pt] (0,0.125)--(1,0.125);
+\draw[-{Straight Barb[length=2mm,width=2.2mm]}] (-0.28,0)--(1.42,0);
+\draw[-{Straight Barb[length=2mm,width=2.2mm]}] (0,-0.43)--(0,1.62);
+\draw[green!45!black,thick,domain=-0.14:1.39,samples=70,smooth,variable=\t] plot ({\t},{1/(1+\t)^3});
+\node[anchor=east,inner sep=3pt,font=\large] at (0,0.88){1};
+\node[anchor=east,inner sep=3pt] at (0,0.125){$\tfrac18$};
+\node[anchor=north,inner sep=3pt,font=\large] at (1,-0.01){1};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,font=\small]
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (-2.3,0)--(3.95,0) node[below right,inner sep=2pt,text=black]{Re};
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (0,-1.15)--(0,2.85) node[above,inner sep=2pt,text=black]{Im};
+\begin{scope}\clip (-2.3,-1.15) rectangle (3.85,2.75);
+\draw[blue!85!black,thick,dotted] (-2.26,0.6)--(1.38,1.96);
+\draw[blue!85!black,thick,dotted] (3.62,1.4)--(1.38,1.96);
+\draw[blue!85!black,thick] (0,0)--(3.62,1.4);
+\draw[blue!85!black,thick] (0,0)--(1.38,1.96);
+\draw[blue!85!black,thick] (0,0)--(-2.26,0.6);
+\draw[blue!85!black,-{Stealth[length=2.2mm]}] (1.8824,0.728)--(1.991,0.77);
+\draw[blue!85!black,-{Stealth[length=2.2mm]}] (0.7176,1.0192)--(0.759,1.078);
+\draw[blue!85!black,-{Stealth[length=2.2mm]}] (-1.1752,0.312)--(-1.243,0.33);
+\end{scope}
+\node[anchor=north east,inner sep=2pt,text=black,font=\small] at (-0.06,-0.06){O};
+\node[anchor=south west,inner sep=2pt,text=blue!85!black] at (1.38,2){P};
+\node[anchor=west,inner sep=2pt,text=blue!85!black] at (3.7,1.4){P$_1$};
+\node[anchor=east,inner sep=2pt,text=blue!85!black] at (-2.34,0.6){P$_2$};
+\node[anchor=center,inner sep=2pt,text=blue!85!black] at (1.55,1.2){$z_1+z_2$};
+\node[anchor=center,inner sep=2pt,text=blue!85!black] at (2.3,0.46){$z_1$};
+\node[anchor=center,inner sep=2pt,text=blue!85!black] at (-1.8,0.14){$z_2$};
+\end{tikzpicture}
+\end{document}

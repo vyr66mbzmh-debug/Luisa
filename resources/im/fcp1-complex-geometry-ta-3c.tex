@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\small]
+\fill[green!18] (0,0)--(0.3234,0.1339)--(0.1894,0.4573)--(-0.1339,0.3234)--cycle;
+\fill[green!18] (0,0)--(0.75,0) arc[start angle=0,end angle=22.5,radius=0.75]--cycle;
+\fill[green!18] (1.85,0.77)--(2.45,0.77) arc[start angle=0,end angle=112.5,radius=0.6]--cycle;
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (-3.15,0)--(8.5,0);
+\draw[black!75,-{Straight Barb[length=1.8mm,width=1.8mm]}] (0,-4)--(0,5.6);
+\begin{scope}\clip (-3.15,-4) rectangle (8.4,5.5);
+\draw[red!70,thick] (1.85,0.77) circle (4.2666);
+\draw[black!70,thick] (0,0)--(1.85,0.77)--(-1.443,3.483)--cycle;
+\draw[blue!70,very thick] (1.85,0.77)--(-0.1092,5.5);
+\draw[gray!70,dash pattern=on 3pt off 2.5pt] (1.85,0.77)--(3.4,0.77);
+\draw[green!45!black,thin] (0.3234,0.1339)--(0.1894,0.4573)--(-0.1339,0.3234);
+\draw[green!45!black,thin] (0.75,0) arc[start angle=0,end angle=22.5,radius=0.75];
+\draw[green!45!black,thin] (2.45,0.77) arc[start angle=0,end angle=112.5,radius=0.6];
+\end{scope}
+\fill[blue!85!black] (1.85,0.77) circle (1.8pt);
+\fill[blue!85!black] (-1.443,3.483) circle (1.8pt);
+\node[anchor=south east,inner sep=2pt,text=black] at (-1.493,3.533){$\beta$};
+\node[anchor=north west,inner sep=2pt,text=black] at (1.95,0.65){$\alpha$};
+\node[anchor=center,inner sep=2pt,text=black,font=\scriptsize] at (0.95,0.62){$2$};
+\node[anchor=east,inner sep=2pt,text=black] at (-1.15,1.75){$4\sqrt2$};
+\node[anchor=west,inner sep=2pt,text=black,font=\small] at (0.3,2.35){$|\beta-\alpha|$};
+\node[anchor=north west,inner sep=2pt,text=black,font=\tiny] at (0.95,-0.02){$\frac{\pi}{8}$};
+\node[anchor=center,inner sep=2pt,text=black,font=\scriptsize] at (2.5,1.45){$\frac{5\pi}{8}$};
+\node[anchor=center,inner sep=2pt,text=red!85] at (5.6,3.7){\Large L};
+\node[anchor=center,inner sep=2pt,text=blue!85] at (1.35,3.8){\Large M};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-1/q1",
+    "question": "<p>Find the inverses of the following matrices, if they exist.</p><ol type=\"i\"><li><span data-math=\"\\mathbf{A}=\\begin{pmatrix}3&amp;-1\\\\2&amp;1\\end{pmatrix}\"></span></li><li><span data-math=\"\\mathbf{B}=\\begin{pmatrix}4&amp;-2\\\\-2&amp;1\\end{pmatrix}\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\det\\mathbf{A}&amp;=(3\\times1)-(-1\\times2)=3+2=5\\\\\\mathbf{A}^{-1}&amp;=\\begin{pmatrix}3&amp;-1\\\\2&amp;1\\end{pmatrix}^{-1}=\\dfrac15\\begin{pmatrix}1&amp;1\\\\-2&amp;3\\end{pmatrix}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\det\\mathbf{B}&amp;=(4\\times1)-(-2\\times-2)=4-4=0\\end{aligned}\"></span><br>so the inverse of matrix <span data-math=\"\\mathbf{B}\"></span> does not exist.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-1/q2",
+    "question": "<p>Use the matrix facility on your calculator to find the inverses of the following matrices. Check your answers by multiplying.</p><ol type=\"i\"><li><span data-math=\"\\mathbf{P}=\\begin{pmatrix}1&amp;3&amp;-2\\\\0&amp;2&amp;1\\\\5&amp;-1&amp;2\\end{pmatrix}\"></span></li><li><span data-math=\"\\mathbf{Q}=\\begin{pmatrix}2&amp;3&amp;1\\\\-1&amp;1&amp;2\\\\1&amp;2&amp;0\\end{pmatrix}\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\begin{pmatrix}0.125&amp;-0.1&amp;0.175\\\\0.125&amp;0.3&amp;-0.025\\\\-0.25&amp;0.4&amp;0.05\\end{pmatrix}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\begin{pmatrix}0.8&amp;-0.4&amp;-1\\\\-0.4&amp;0.2&amp;1\\\\0.6&amp;0.2&amp;-1\\end{pmatrix}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-1/q3",
+    "question": "<p>If <span data-math=\"\\mathbf{B}=\\begin{pmatrix}2&amp;4\\\\1&amp;3\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{A}\\mathbf{B}=\\mathbf{I}\"></span> find <span data-math=\"\\mathbf{A}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\mathbf{A}\\mathbf{B}=\\mathbf{I}\\ &amp;\\Rightarrow\\ \\mathbf{A}=\\mathbf{B}^{-1}\\\\\\det\\mathbf{B}&amp;=\\det\\begin{pmatrix}2&amp;4\\\\1&amp;3\\end{pmatrix}=6-4=2\\\\\\mathbf{A}=\\mathbf{B}^{-1}&amp;=\\dfrac12\\begin{pmatrix}3&amp;-4\\\\-1&amp;2\\end{pmatrix}.\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-1/q4",
+    "question": "<p>Find <span data-math=\"\\mathbf{B}\"></span> if <span data-math=\"\\mathbf{A}=\\begin{pmatrix}2&amp;-2\\\\-1&amp;3\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{A}\\mathbf{B}=\\begin{pmatrix}4&amp;-2\\\\0&amp;7\\end{pmatrix}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\mathbf{A}\\mathbf{B}&amp;=\\begin{pmatrix}4&amp;-2\\\\0&amp;7\\end{pmatrix}\\ \\Rightarrow\\ \\mathbf{B}=\\mathbf{A}^{-1}\\begin{pmatrix}4&amp;-2\\\\0&amp;7\\end{pmatrix}\\\\\\det\\mathbf{A}&amp;=\\det\\begin{pmatrix}2&amp;-2\\\\-1&amp;3\\end{pmatrix}=6-2=4\\\\\\mathbf{A}^{-1}&amp;=\\dfrac14\\begin{pmatrix}3&amp;2\\\\1&amp;2\\end{pmatrix}\\\\\\mathbf{B}=\\mathbf{A}^{-1}\\begin{pmatrix}4&amp;-2\\\\0&amp;7\\end{pmatrix}&amp;=\\dfrac14\\begin{pmatrix}3&amp;2\\\\1&amp;2\\end{pmatrix}\\begin{pmatrix}4&amp;-2\\\\0&amp;7\\end{pmatrix}=\\dfrac14\\begin{pmatrix}12&amp;8\\\\4&amp;12\\end{pmatrix}=\\begin{pmatrix}3&amp;2\\\\1&amp;3\\end{pmatrix}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-1/q5",
+    "question": "<p>Find <span data-math=\"\\mathbf{Y}\"></span> if <span data-math=\"\\mathbf{Y}\\begin{pmatrix}-2&amp;0\\\\3&amp;1\\end{pmatrix}=\\begin{pmatrix}1&amp;0\\\\0&amp;1\\end{pmatrix}\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\mathbf{Y}\\begin{pmatrix}-2&amp;0\\\\3&amp;1\\end{pmatrix}&amp;=\\begin{pmatrix}1&amp;0\\\\0&amp;1\\end{pmatrix}\\ \\Rightarrow\\ \\mathbf{Y}=\\begin{pmatrix}-2&amp;0\\\\3&amp;1\\end{pmatrix}^{-1}\\\\\\det\\begin{pmatrix}-2&amp;0\\\\3&amp;1\\end{pmatrix}&amp;=-2-0=-2\\\\\\mathbf{Y}&amp;=\\begin{pmatrix}-2&amp;0\\\\3&amp;1\\end{pmatrix}^{-1}=-\\dfrac12\\begin{pmatrix}1&amp;0\\\\-3&amp;-2\\end{pmatrix}=\\begin{pmatrix}-0.5&amp;0\\\\1.5&amp;1\\end{pmatrix}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-1/q6",
+    "question": "<p>If the matrix <span data-math=\"\\begin{pmatrix}1&amp;-2\\\\x&amp;4\\end{pmatrix}\"></span> has no inverse, find <span data-math=\"x\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\begin{pmatrix}1&amp;-2\\\\x&amp;4\\end{pmatrix}\\text{ is singular }&amp;\\Rightarrow\\ \\det\\begin{pmatrix}1&amp;-2\\\\x&amp;4\\end{pmatrix}=0\\\\&amp;\\Rightarrow\\ 4+2x=0\\\\&amp;\\Rightarrow\\ x=-2\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-1/q7",
+    "question": "<p><span data-math=\"\\mathbf{P}=\\begin{pmatrix}2&amp;3&amp;2\\\\4&amp;6&amp;5\\\\5&amp;7&amp;6\\end{pmatrix}\"></span> and <span data-math=\"\\mathbf{Q}=\\begin{pmatrix}1&amp;-4&amp;3\\\\1&amp;2&amp;-2\\\\-2&amp;1&amp;0\\end{pmatrix}\"></span>.</p><p>Find <span data-math=\"\\mathbf{PQ}\"></span> and <span data-math=\"\\mathbf{QP}\"></span>. What can you deduce from your answers?</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\mathbf{PQ}&amp;=\\begin{pmatrix}2&amp;3&amp;2\\\\4&amp;6&amp;5\\\\5&amp;7&amp;6\\end{pmatrix}\\begin{pmatrix}1&amp;-4&amp;3\\\\1&amp;2&amp;-2\\\\-2&amp;1&amp;0\\end{pmatrix}=\\begin{pmatrix}1&amp;0&amp;0\\\\0&amp;1&amp;0\\\\0&amp;0&amp;1\\end{pmatrix}\\\\\\mathbf{QP}&amp;=\\begin{pmatrix}1&amp;-4&amp;3\\\\1&amp;2&amp;-2\\\\-2&amp;1&amp;0\\end{pmatrix}\\begin{pmatrix}2&amp;3&amp;2\\\\4&amp;6&amp;5\\\\5&amp;7&amp;6\\end{pmatrix}=\\begin{pmatrix}1&amp;0&amp;0\\\\0&amp;1&amp;0\\\\0&amp;0&amp;1\\end{pmatrix}\\end{aligned}\"></span><br><span data-math=\"\\mathbf{Q}\"></span> is the inverse of <span data-math=\"\\mathbf{P}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-determinant-and-inverses/level-1/q8",
+    "question": "<p>The matrix <span data-math=\"\\mathbf{M}\"></span> is given by <span data-math=\"\\mathbf{M}=\\begin{pmatrix}2&amp;4\\\\0&amp;2\\end{pmatrix}\"></span></p><ol type=\"i\"><li>Draw a diagram showing the unit square and its image under the transformation represented by <span data-math=\"\\mathbf{M}\"></span>.</li><li>Calculate the determinant of <span data-math=\"\\mathbf{M}\"></span> and explain how this value relates to the transformation represented by <span data-math=\"\\mathbf{M}\"></span>.</li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\begin{pmatrix}2&amp;4\\\\0&amp;2\\end{pmatrix}\\begin{pmatrix}0&amp;1&amp;1&amp;0\\\\0&amp;0&amp;1&amp;1\\end{pmatrix}&amp;=\\begin{pmatrix}0&amp;2&amp;6&amp;4\\\\0&amp;0&amp;2&amp;2\\end{pmatrix}\\end{aligned}\"></span></p><img src=\"resources/im/fcp1-determinant-and-inverses-l1-q8.svg\" alt=\"Axes with the unit square O(0, 0), A(1, 0), B(1, 1), C(0, 1) shaded, and its image, the parallelogram with vertices O, A&#x27;(2, 0), B&#x27;(6, 2) and C&#x27;(4, 2).\">",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\det\\mathbf{M}&amp;=(2\\times2)-(4\\times0)=4-0=4\\end{aligned}\"></span><br>The area scale factor is 4, so the area of the image is 4 times the area of the original square. (Since the area of the original square is 1 square unit, the area of the image is 4 square units)</p>"
+    ]
+  }
+]

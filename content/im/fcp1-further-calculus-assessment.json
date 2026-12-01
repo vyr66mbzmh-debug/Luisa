@@ -1,0 +1,123 @@
+[
+  {
+    "id": "im/fcp1-further-calculus/assessment/q1",
+    "question": "<p>Find the volume of the solid generated when the region bounded by the curve <span data-math=\"y=3x-x^2\"></span>, the <span data-math=\"x\"></span> axis and the lines <span data-math=\"x=1\"></span> and <span data-math=\"x=2\"></span>, is rotated through <span data-math=\"360^\\circ\"></span> about the <span data-math=\"x\"></span> axis.</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_1^2\\pi y^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_1^2\\left(3x-x^2\\right)^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_1^2\\left(9x^2-6x^3+x^4\\right)\\,\\mathrm{d}x\\\\&amp;=\\pi\\left[3x^3-\\tfrac32x^4+\\tfrac15x^5\\right]_1^2\\\\&amp;=\\pi\\left(24-24+\\tfrac{32}{5}-\\left(3-\\tfrac32+\\tfrac15\\right)\\right)\\\\&amp;=\\tfrac{47}{10}\\pi\\end{aligned}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_1^2\\pi y^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_1^2\\left(3x-x^2\\right)^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_1^2\\left(9x^2-6x^3+x^4\\right)\\,\\mathrm{d}x\\\\&amp;=\\pi\\left[3x^3-\\tfrac32x^4+\\tfrac15x^5\\right]_1^2\\\\&amp;=\\pi\\left(24-24+\\tfrac{32}{5}-\\left(3-\\tfrac32+\\tfrac15\\right)\\right)\\\\&amp;=\\tfrac{47}{10}\\pi\\end{aligned}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Use <span data-math=\"\\pi\\displaystyle\\int y^2\\,\\mathrm{d}x\"></span> with limits <span data-math=\"1\"></span> and <span data-math=\"2\"></span> <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"\\left(3x-x^2\\right)^2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"9x^2-6x^3+x^4\"></span> <strong>[A1]</strong></p>",
+      "<p>Integrate (power rule applied to the terms) and use the limits: <span data-math=\"\\pi\\left[3x^3-\\tfrac32x^4+\\tfrac15x^5\\right]_1^2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\tfrac{47}{10}\\pi\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_1^2\\pi y^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_1^2\\left(3x-x^2\\right)^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_1^2\\left(9x^2-6x^3+x^4\\right)\\,\\mathrm{d}x\\\\&amp;=\\pi\\left[3x^3-\\tfrac32x^4+\\tfrac15x^5\\right]_1^2\\\\&amp;=\\pi\\left(24-24+\\tfrac{32}{5}-\\left(3-\\tfrac32+\\tfrac15\\right)\\right)\\\\&amp;=\\tfrac{47}{10}\\pi\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1] [M1] [A1]</summary><p>Use <span data-math=\"\\pi\\displaystyle\\int y^2\\,\\mathrm{d}x\"></span> with limits <span data-math=\"1\"></span> and <span data-math=\"2\"></span> <strong>[M1]</strong></p><p>Expand <span data-math=\"\\left(3x-x^2\\right)^2\"></span> <strong>[M1]</strong></p><p><span data-math=\"9x^2-6x^3+x^4\"></span> <strong>[A1]</strong></p><p>Integrate (power rule applied to the terms) and use the limits: <span data-math=\"\\pi\\left[3x^3-\\tfrac32x^4+\\tfrac15x^5\\right]_1^2\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\tfrac{47}{10}\\pi\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-further-calculus/assessment/q2",
+    "question": "<p>Find the volume formed by rotating completely about the <span data-math=\"x\"></span> axis the region bounded by the curve <span data-math=\"y=x^3-2x^2\"></span> and the <span data-math=\"x\"></span> axis.</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"y=x^3-2x^2\"></span></p>",
+      "<p>When <span data-math=\"y=0\"></span>, <span data-math=\"x^2(x-2)=0\"></span><br><span data-math=\"x=0\"></span> or <span data-math=\"x=2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_0^2\\pi y^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_0^2\\left(x^3-2x^2\\right)^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_0^2\\left(x^6-4x^5+4x^4\\right)\\,\\mathrm{d}x\\\\&amp;=\\pi\\left[\\tfrac17x^7-\\tfrac23x^6+\\tfrac45x^5\\right]_0^2\\\\&amp;=\\pi\\left(\\tfrac{128}{7}-\\tfrac{128}{3}+\\tfrac{128}{5}\\right)\\\\&amp;=\\tfrac{128}{105}\\pi\\end{aligned}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"y=x^3-2x^2\"></span></p>",
+      "<p>When <span data-math=\"y=0\"></span>, <span data-math=\"x^2(x-2)=0\"></span><br><span data-math=\"x=0\"></span> or <span data-math=\"x=2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_0^2\\pi y^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_0^2\\left(x^3-2x^2\\right)^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_0^2\\left(x^6-4x^5+4x^4\\right)\\,\\mathrm{d}x\\\\&amp;=\\pi\\left[\\tfrac17x^7-\\tfrac23x^6+\\tfrac45x^5\\right]_0^2\\\\&amp;=\\pi\\left(\\tfrac{128}{7}-\\tfrac{128}{3}+\\tfrac{128}{5}\\right)\\\\&amp;=\\tfrac{128}{105}\\pi\\end{aligned}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Limits of integration: <span data-math=\"x=0\"></span> and <span data-math=\"x=2\"></span> (where the curve meets the <span data-math=\"x\"></span> axis) <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"\\pi\\displaystyle\\int y^2\\,\\mathrm{d}x\"></span> <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"\\left(x^3-2x^2\\right)^2=x^6-4x^5+4x^4\"></span> <strong>[A1]</strong></p>",
+      "<p>Integrate and use the limits: <span data-math=\"\\pi\\left[\\tfrac17x^7-\\tfrac23x^6+\\tfrac45x^5\\right]_0^2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\tfrac{128}{105}\\pi\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"y=x^3-2x^2\"></span></p>",
+      "<p>When <span data-math=\"y=0\"></span>, <span data-math=\"x^2(x-2)=0\"></span><br><span data-math=\"x=0\"></span> or <span data-math=\"x=2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_0^2\\pi y^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_0^2\\left(x^3-2x^2\\right)^2\\,\\mathrm{d}x\\\\&amp;=\\pi\\int_0^2\\left(x^6-4x^5+4x^4\\right)\\,\\mathrm{d}x\\\\&amp;=\\pi\\left[\\tfrac17x^7-\\tfrac23x^6+\\tfrac45x^5\\right]_0^2\\\\&amp;=\\pi\\left(\\tfrac{128}{7}-\\tfrac{128}{3}+\\tfrac{128}{5}\\right)\\\\&amp;=\\tfrac{128}{105}\\pi\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1] [M1] [A1]</summary><p>Limits of integration: <span data-math=\"x=0\"></span> and <span data-math=\"x=2\"></span> (where the curve meets the <span data-math=\"x\"></span> axis) <strong>[B1]</strong></p><p>Use <span data-math=\"\\pi\\displaystyle\\int y^2\\,\\mathrm{d}x\"></span> <strong>[M1]</strong></p><p>Expand <span data-math=\"\\left(x^3-2x^2\\right)^2=x^6-4x^5+4x^4\"></span> <strong>[A1]</strong></p><p>Integrate and use the limits: <span data-math=\"\\pi\\left[\\tfrac17x^7-\\tfrac23x^6+\\tfrac45x^5\\right]_0^2\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\tfrac{128}{105}\\pi\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-further-calculus/assessment/q3",
+    "question": "<p>The region formed by <span data-math=\"y=\\sqrt{x}\"></span>, <span data-math=\"y=2\"></span> and the <span data-math=\"y\"></span> axis is rotated through <span data-math=\"360^\\circ\"></span> about the <span data-math=\"y\"></span> axis. Find the volume generated.</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"y=\\sqrt{x}\\ \\Rightarrow\\ x=y^2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_0^2\\pi x^2\\,\\mathrm{d}y\\\\&amp;=\\pi\\int_0^2\\left(y^2\\right)^2\\,\\mathrm{d}y\\\\&amp;=\\pi\\int_0^2y^4\\,\\mathrm{d}y\\\\&amp;=\\pi\\left[\\tfrac15y^5\\right]_0^2\\\\&amp;=\\pi\\left(\\tfrac{32}{5}-0\\right)\\\\&amp;=\\tfrac{32}{5}\\pi\\end{aligned}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"y=\\sqrt{x}\\ \\Rightarrow\\ x=y^2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_0^2\\pi x^2\\,\\mathrm{d}y\\\\&amp;=\\pi\\int_0^2\\left(y^2\\right)^2\\,\\mathrm{d}y\\\\&amp;=\\pi\\int_0^2y^4\\,\\mathrm{d}y\\\\&amp;=\\pi\\left[\\tfrac15y^5\\right]_0^2\\\\&amp;=\\pi\\left(\\tfrac{32}{5}-0\\right)\\\\&amp;=\\tfrac{32}{5}\\pi\\end{aligned}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Rearrange to <span data-math=\"x=y^2\"></span> <strong>[M1]</strong></p>",
+      "<p>Use <span data-math=\"\\pi\\displaystyle\\int x^2\\,\\mathrm{d}y\"></span> with limits <span data-math=\"0\"></span> and <span data-math=\"2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\pi\\displaystyle\\int_0^2y^4\\,\\mathrm{d}y\"></span> <strong>[A1]</strong></p>",
+      "<p>Integrate and use the limits: <span data-math=\"\\pi\\left[\\tfrac15y^5\\right]_0^2\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\tfrac{32}{5}\\pi\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"y=\\sqrt{x}\\ \\Rightarrow\\ x=y^2\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_0^2\\pi x^2\\,\\mathrm{d}y\\\\&amp;=\\pi\\int_0^2\\left(y^2\\right)^2\\,\\mathrm{d}y\\\\&amp;=\\pi\\int_0^2y^4\\,\\mathrm{d}y\\\\&amp;=\\pi\\left[\\tfrac15y^5\\right]_0^2\\\\&amp;=\\pi\\left(\\tfrac{32}{5}-0\\right)\\\\&amp;=\\tfrac{32}{5}\\pi\\end{aligned}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1] [M1] [A1]</summary><p>Rearrange to <span data-math=\"x=y^2\"></span> <strong>[M1]</strong></p><p>Use <span data-math=\"\\pi\\displaystyle\\int x^2\\,\\mathrm{d}y\"></span> with limits <span data-math=\"0\"></span> and <span data-math=\"2\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\pi\\displaystyle\\int_0^2y^4\\,\\mathrm{d}y\"></span> <strong>[A1]</strong></p><p>Integrate and use the limits: <span data-math=\"\\pi\\left[\\tfrac15y^5\\right]_0^2\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\tfrac{32}{5}\\pi\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/fcp1-further-calculus/assessment/q4",
+    "question": "<p>A curve has equation <span data-math=\"y=\\dfrac{1}{(1+x)^3}\"></span>.</p><p>(i) Sketch the curve for <span data-math=\"x&gt;0\"></span> and shade the region enclosed by the coordinate axes and the line <span data-math=\"x=1\"></span>. [3]</p><p>(ii) The shaded region is rotated through <span data-math=\"360^\\circ\"></span> about the <span data-math=\"y\"></span>-axis. Find the volume of the solid generated. [7]</p><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<p>(i) The curve passes through <span data-math=\"(0,1)\"></span> and <span data-math=\"\\left(1,\\tfrac18\\right)\"></span> and decreases towards the <span data-math=\"x\"></span>-axis.</p>",
+      "<img src=\"resources/im/fcp1-further-calculus-ta-4.svg\" alt=\"Sketch of the decreasing curve y = 1 over (1 + x) cubed for x greater than 0, passing through (0, 1) and (1, 1/8) and approaching the x-axis. The region between the curve, the coordinate axes and the line x = 1 is shaded. A dashed horizontal line at y = 1/8 joins the y-axis to the curve. The values 1 and 1/8 are marked on the y-axis and 1 on the x-axis.\">",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad y=\\dfrac{1}{(x+1)^3}\\ \\Rightarrow\\ (x+1)^3=\\dfrac1y\\ \\Rightarrow\\ x+1=y^{-\\frac13}\\ \\Rightarrow\\ x=y^{-\\frac13}-1\\end{aligned}\"></span></p>",
+      "<p>The volume of the part above the dashed line is given by</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_{\\frac18}^1\\pi x^2\\,\\mathrm{d}y\\\\&amp;=\\int_{\\frac18}^1\\pi\\left(y^{-\\frac13}-1\\right)^2\\,\\mathrm{d}y\\\\&amp;=\\int_{\\frac18}^1\\pi\\left(y^{-\\frac23}-2y^{-\\frac13}+1\\right)\\,\\mathrm{d}y\\\\&amp;=\\pi\\left[3y^{\\frac13}-3y^{\\frac23}+y\\right]_{\\frac18}^1\\\\&amp;=\\pi\\left(3-3+1-\\left(3\\times\\tfrac12-3\\times\\tfrac14+\\tfrac18\\right)\\right)\\\\&amp;=\\tfrac18\\pi\\end{aligned}\"></span></p>",
+      "<p>The volume of the part below the dashed line is a cylinder, radius 1 and height <span data-math=\"\\tfrac18\"></span>, so this has volume <span data-math=\"\\pi\\times1^2\\times\\tfrac18=\\tfrac18\\pi\"></span></p>",
+      "<p>Total volume <span data-math=\"=\\tfrac18\\pi+\\tfrac18\\pi=\\tfrac14\\pi\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i) The curve passes through <span data-math=\"(0,1)\"></span> and <span data-math=\"\\left(1,\\tfrac18\\right)\"></span> and decreases towards the <span data-math=\"x\"></span>-axis.</p>",
+      "<img src=\"resources/im/fcp1-further-calculus-ta-4.svg\" alt=\"Sketch of the decreasing curve y = 1 over (1 + x) cubed for x greater than 0, passing through (0, 1) and (1, 1/8) and approaching the x-axis. The region between the curve, the coordinate axes and the line x = 1 is shaded. A dashed horizontal line at y = 1/8 joins the y-axis to the curve. The values 1 and 1/8 are marked on the y-axis and 1 on the x-axis.\">",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad y=\\dfrac{1}{(x+1)^3}\\ \\Rightarrow\\ (x+1)^3=\\dfrac1y\\ \\Rightarrow\\ x+1=y^{-\\frac13}\\ \\Rightarrow\\ x=y^{-\\frac13}-1\\end{aligned}\"></span></p>",
+      "<p>The volume of the part above the dashed line is given by</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_{\\frac18}^1\\pi x^2\\,\\mathrm{d}y\\\\&amp;=\\int_{\\frac18}^1\\pi\\left(y^{-\\frac13}-1\\right)^2\\,\\mathrm{d}y\\\\&amp;=\\int_{\\frac18}^1\\pi\\left(y^{-\\frac23}-2y^{-\\frac13}+1\\right)\\,\\mathrm{d}y\\\\&amp;=\\pi\\left[3y^{\\frac13}-3y^{\\frac23}+y\\right]_{\\frac18}^1\\\\&amp;=\\pi\\left(3-3+1-\\left(3\\times\\tfrac12-3\\times\\tfrac14+\\tfrac18\\right)\\right)\\\\&amp;=\\tfrac18\\pi\\end{aligned}\"></span></p>",
+      "<p>The volume of the part below the dashed line is a cylinder, radius 1 and height <span data-math=\"\\tfrac18\"></span>, so this has volume <span data-math=\"\\pi\\times1^2\\times\\tfrac18=\\tfrac18\\pi\"></span></p>",
+      "<p>Total volume <span data-math=\"=\\tfrac18\\pi+\\tfrac18\\pi=\\tfrac14\\pi\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Decreasing curve for <span data-math=\"x&gt;0\"></span> meeting the <span data-math=\"y\"></span>-axis at <span data-math=\"(0,1)\"></span> and approaching the <span data-math=\"x\"></span>-axis <strong>[B1]</strong></p>",
+      "<p>The point <span data-math=\"\\left(1,\\tfrac18\\right)\"></span> on the curve (the value <span data-math=\"\\tfrac18\"></span> marked) <strong>[B1]</strong></p>",
+      "<p>The region between the curve, the axes and the line <span data-math=\"x=1\"></span> shaded <strong>[B1]</strong></p>",
+      "<p>Rearrange to make <span data-math=\"x\"></span> the subject: <span data-math=\"x=y^{-\\frac13}-1\"></span> <strong>[M1]</strong></p>",
+      "<p>The curve meets <span data-math=\"x=1\"></span> at <span data-math=\"y=\\tfrac18\"></span>, so the solid splits at <span data-math=\"y=\\tfrac18\"></span> (a cylinder below, curved part above) <strong>[B1]</strong></p>",
+      "<p>Use <span data-math=\"\\pi\\displaystyle\\int x^2\\,\\mathrm{d}y\"></span> with limits <span data-math=\"\\tfrac18\"></span> and <span data-math=\"1\"></span> <strong>[M1]</strong></p>",
+      "<p>Expand <span data-math=\"\\left(y^{-\\frac13}-1\\right)^2\"></span> and integrate: <span data-math=\"\\pi\\left[3y^{\\frac13}-3y^{\\frac23}+y\\right]_{\\frac18}^1\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\tfrac18\\pi\"></span> for the part above <span data-math=\"y=\\tfrac18\"></span> <strong>[A1]</strong></p>",
+      "<p>Cylinder of radius 1 and height <span data-math=\"\\tfrac18\"></span>: volume <span data-math=\"\\tfrac18\\pi\"></span> <strong>[B1]</strong></p>",
+      "<p>Total <span data-math=\"\\tfrac14\\pi\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(i) The curve passes through <span data-math=\"(0,1)\"></span> and <span data-math=\"\\left(1,\\tfrac18\\right)\"></span> and decreases towards the <span data-math=\"x\"></span>-axis.</p>",
+      "<img src=\"resources/im/fcp1-further-calculus-ta-4.svg\" alt=\"Sketch of the decreasing curve y = 1 over (1 + x) cubed for x greater than 0, passing through (0, 1) and (1, 1/8) and approaching the x-axis. The region between the curve, the coordinate axes and the line x = 1 is shaded. A dashed horizontal line at y = 1/8 joins the y-axis to the curve. The values 1 and 1/8 are marked on the y-axis and 1 on the x-axis.\">",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p>Decreasing curve for <span data-math=\"x&gt;0\"></span> meeting the <span data-math=\"y\"></span>-axis at <span data-math=\"(0,1)\"></span> and approaching the <span data-math=\"x\"></span>-axis <strong>[B1]</strong></p><p>The point <span data-math=\"\\left(1,\\tfrac18\\right)\"></span> on the curve (the value <span data-math=\"\\tfrac18\"></span> marked) <strong>[B1]</strong></p><p>The region between the curve, the axes and the line <span data-math=\"x=1\"></span> shaded <strong>[B1]</strong></p></details>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad y=\\dfrac{1}{(x+1)^3}\\ \\Rightarrow\\ (x+1)^3=\\dfrac1y\\ \\Rightarrow\\ x+1=y^{-\\frac13}\\ \\Rightarrow\\ x=y^{-\\frac13}-1\\end{aligned}\"></span></p>",
+      "<p>The volume of the part above the dashed line is given by</p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{Volume}&amp;=\\int_{\\frac18}^1\\pi x^2\\,\\mathrm{d}y\\\\&amp;=\\int_{\\frac18}^1\\pi\\left(y^{-\\frac13}-1\\right)^2\\,\\mathrm{d}y\\\\&amp;=\\int_{\\frac18}^1\\pi\\left(y^{-\\frac23}-2y^{-\\frac13}+1\\right)\\,\\mathrm{d}y\\\\&amp;=\\pi\\left[3y^{\\frac13}-3y^{\\frac23}+y\\right]_{\\frac18}^1\\\\&amp;=\\pi\\left(3-3+1-\\left(3\\times\\tfrac12-3\\times\\tfrac14+\\tfrac18\\right)\\right)\\\\&amp;=\\tfrac18\\pi\\end{aligned}\"></span></p>",
+      "<p>The volume of the part below the dashed line is a cylinder, radius 1 and height <span data-math=\"\\tfrac18\"></span>, so this has volume <span data-math=\"\\pi\\times1^2\\times\\tfrac18=\\tfrac18\\pi\"></span></p>",
+      "<p>Total volume <span data-math=\"=\\tfrac18\\pi+\\tfrac18\\pi=\\tfrac14\\pi\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [B1] [M1] [M1] [A1] [B1] [A1]</summary><p>Rearrange to make <span data-math=\"x\"></span> the subject: <span data-math=\"x=y^{-\\frac13}-1\"></span> <strong>[M1]</strong></p><p>The curve meets <span data-math=\"x=1\"></span> at <span data-math=\"y=\\tfrac18\"></span>, so the solid splits at <span data-math=\"y=\\tfrac18\"></span> (a cylinder below, curved part above) <strong>[B1]</strong></p><p>Use <span data-math=\"\\pi\\displaystyle\\int x^2\\,\\mathrm{d}y\"></span> with limits <span data-math=\"\\tfrac18\"></span> and <span data-math=\"1\"></span> <strong>[M1]</strong></p><p>Expand <span data-math=\"\\left(y^{-\\frac13}-1\\right)^2\"></span> and integrate: <span data-math=\"\\pi\\left[3y^{\\frac13}-3y^{\\frac23}+y\\right]_{\\frac18}^1\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\tfrac18\\pi\"></span> for the part above <span data-math=\"y=\\tfrac18\"></span> <strong>[A1]</strong></p><p>Cylinder of radius 1 and height <span data-math=\"\\tfrac18\"></span>: volume <span data-math=\"\\tfrac18\\pi\"></span> <strong>[B1]</strong></p><p>Total <span data-math=\"\\tfrac14\\pi\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  }
+]

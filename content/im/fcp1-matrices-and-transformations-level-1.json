@@ -1,0 +1,40 @@
+[
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-1/q1",
+    "question": "<p>Draw the triangle OAB with vertices O (0,0), A (1, 3) and B (0, 3). Draw the image O′A′B′ of the triangle under the transformation represented by the matrix <span data-math=\"\\begin{pmatrix}0&amp;1\\\\1&amp;0\\end{pmatrix}\"></span> and describe the effect of the transformation.</p>",
+    "steps": [
+      "<p>O (0, 0) maps to O′ (0, 0)<br>A (1, 3) maps to A′ (3, 1)<br>B (0, 3) maps to B′ (3, 0)</p><img src=\"resources/im/fcp1-matrices-and-transformations-l1-q1a.svg\" alt=\"Axes with the triangle O(0, 0), A(1, 3), B(0, 3) shaded.\"><img src=\"resources/im/fcp1-matrices-and-transformations-l1-q1b.svg\" alt=\"Axes with the image triangle O&#x27;(0, 0), A&#x27;(3, 1), B&#x27;(3, 0) shaded.\"><p>The transformation is a reflection in the line <span data-math=\"y=x\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-1/q2",
+    "question": "<p>Triangle OAB has vertices O (0, 0), A (2, 1) and B (2, 0). For each of the matrices below:</p><ol type=\"a\"><li>Draw a diagram to show the effect of the transformation on the triangle OAB, giving the coordinates of the image of A and image of B</li><li>Give a full description of the transformation.</li></ol><p>(i) <span data-math=\"\\begin{pmatrix}1&amp;0\\\\0&amp;-1\\end{pmatrix}\"></span><br>(ii) <span data-math=\"\\begin{pmatrix}3&amp;0\\\\0&amp;2\\end{pmatrix}\"></span></p>",
+    "steps": [
+      "<p>(i) (a) O (0, 0) maps to O′ (0, 0)<br>A (2, 1) maps to A′ (2, -1)<br>B (2, 0) maps to B′ (2, 0)</p><img src=\"resources/im/fcp1-matrices-and-transformations-l1-q2a.svg\" alt=\"Axes with triangle OAB, A(2, 1), B(2, 0), and its reflection in the x-axis, triangle OA&#x27;B&#x27;, with A&#x27;(2, -1) and B&#x27; at (2, 0).\"><p>(b) The transformation is a reflection in the x-axis</p>",
+      "<p>(ii) (a) O (0, 0) maps to O′ (0, 0)<br>A (2, 1) maps to A′ (6, 2)<br>B (2, 0) maps to B′ (6, 0)</p><img src=\"resources/im/fcp1-matrices-and-transformations-l1-q2b.svg\" alt=\"Axes with triangle OAB, A(2, 1), B(2, 0), and its image OA&#x27;B&#x27; under the stretch, A&#x27;(6, 2) and B&#x27;(6, 0).\"><p>(b) The transformation is a 2-way stretch with scale factor 3 in the x-direction and 2 in the y-direction.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-1/q3",
+    "question": "<p>A square has vertices at (0, 0) (1, 1) (0, 2) (-1, 1).</p><ol type=\"i\"><li>Write down a matrix <span data-math=\"\\mathbf{S}\"></span> that describes this information.</li><li>Find the image of the square under the transformation <span data-math=\"\\begin{pmatrix}4&amp;3\\\\-3&amp;-2\\end{pmatrix}\"></span> by matrix multiplication.</li><li>Draw both the object and the image on the same diagram.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathbf{S}=\\begin{pmatrix}0&amp;1&amp;0&amp;-1\\\\0&amp;1&amp;2&amp;1\\end{pmatrix}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\begin{pmatrix}4&amp;3\\\\-3&amp;-2\\end{pmatrix}\\begin{pmatrix}0&amp;1&amp;0&amp;-1\\\\0&amp;1&amp;2&amp;1\\end{pmatrix}=\\begin{pmatrix}0&amp;7&amp;6&amp;-1\\\\0&amp;-5&amp;-4&amp;1\\end{pmatrix}\"></span><br>The image of the square has vertices at (0, 0), (7, -5), (6, -4) and (-1, 1).</p>",
+      "<p>(iii)</p><img src=\"resources/im/fcp1-matrices-and-transformations-l1-q3.svg\" alt=\"Grid with the square (0, 0), (1, 1), (0, 2), (-1, 1) and its image, the parallelogram (0, 0), (7, -5), (6, -4), (-1, 1).\">"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-1/q4",
+    "question": "<p>Using matrix multiplication find and draw the image of the square O(0, 0) A(1, 0) B(1, 1) C(0, 1) under the transformation matrix <span data-math=\"\\begin{pmatrix}3&amp;0\\\\0&amp;2\\end{pmatrix}\"></span>.</p><p>Describe the transformation.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{pmatrix}3&amp;0\\\\0&amp;2\\end{pmatrix}\\begin{pmatrix}0&amp;1&amp;1&amp;0\\\\0&amp;0&amp;1&amp;1\\end{pmatrix}=\\begin{pmatrix}0&amp;3&amp;3&amp;0\\\\0&amp;0&amp;2&amp;2\\end{pmatrix}\"></span></p><img src=\"resources/im/fcp1-matrices-and-transformations-l1-q4.svg\" alt=\"Grid with the unit square O(0, 0), A(1, 0), B(1, 1), C(0, 1) and its image, the rectangle (0, 0), (3, 0), (3, 2), (0, 2).\"><p>The transformation is a two-way stretch, with scale factor 3 parallel to the x-axis, and scale factor 2 parallel to the y-axis.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-matrices-and-transformations/level-1/q5",
+    "question": "<p>The transformation represented by <span data-math=\"\\mathbf{M}=\\begin{pmatrix}0&amp;2\\\\2&amp;0\\end{pmatrix}\"></span> is equivalent to a transformation P, followed by a transformation Q. Give geometrical descriptions of possible transformations P and Q and state the matrices that represent them. Comment on the order in which the transformations are performed.</p>",
+    "steps": [
+      "<p>P and Q could be an enlargement centre the origin scale factor 2, represented by the matrix <span data-math=\"\\begin{pmatrix}2&amp;0\\\\0&amp;2\\end{pmatrix}\"></span>, and a reflection in the line <span data-math=\"y=x\"></span>, represented by the matrix <span data-math=\"\\begin{pmatrix}0&amp;1\\\\1&amp;0\\end{pmatrix}\"></span>.<br><span data-math=\"\\begin{pmatrix}2&amp;0\\\\0&amp;2\\end{pmatrix}\\begin{pmatrix}0&amp;1\\\\1&amp;0\\end{pmatrix}=\\begin{pmatrix}0&amp;2\\\\2&amp;0\\end{pmatrix}\"></span><br><span data-math=\"\\begin{pmatrix}0&amp;1\\\\1&amp;0\\end{pmatrix}\\begin{pmatrix}2&amp;0\\\\0&amp;2\\end{pmatrix}=\\begin{pmatrix}0&amp;2\\\\2&amp;0\\end{pmatrix}\"></span><br>These transformations could be performed in either order.</p>"
+    ]
+  }
+]

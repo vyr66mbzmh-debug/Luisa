@@ -1,0 +1,12 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[thick] (0,1.2)--(0,0);
+\draw[thick] (0,1.2) .. controls (0.25,0.85) and (0.45,0.72) .. (0.8,0.6);
+\draw[thick] (0.8,0.6) .. controls (0.45,0.48) and (0.25,0.35) .. (0,0);
+\draw[thick] (0,1.2) .. controls (1.0,1.1) and (1.6,0.85) .. (1.6,0.6) .. controls (1.6,0.4) and (1.0,0.1) .. (0,0);
+\node[anchor=south,inner sep=3pt] at (0,1.2){A};
+\node[anchor=north east,inner sep=2pt] at (0,0){C};
+\node[anchor=west,inner sep=1pt] at (0.8,0.6){B};
+\end{tikzpicture}
+\end{document}

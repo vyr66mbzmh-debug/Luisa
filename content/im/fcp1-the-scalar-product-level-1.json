@@ -1,0 +1,42 @@
+[
+  {
+    "id": "im/fcp1-the-scalar-product/level-1/q1",
+    "question": "<p>Find the following scalar products.</p><ol type=\"i\"><li><span data-math=\"\\begin{pmatrix}3\\\\1\\end{pmatrix}\\cdot\\begin{pmatrix}4\\\\-5\\end{pmatrix}\"></span></li><li><span data-math=\"(2\\mathbf{i}+3\\mathbf{j})\\cdot(-\\mathbf{i}+2\\mathbf{j})\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\begin{pmatrix}3\\\\1\\end{pmatrix}\\cdot\\begin{pmatrix}4\\\\-5\\end{pmatrix}&amp;=(3\\times4)+(1\\times-5)=12-5=7\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad (2\\mathbf{i}+3\\mathbf{j})\\cdot(-\\mathbf{i}+2\\mathbf{j})&amp;=(2\\times-1)+(3\\times2)=-2+6=4\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-the-scalar-product/level-1/q2",
+    "question": "<p>Find the following scalar products.</p><ol type=\"i\"><li><span data-math=\"\\begin{pmatrix}1\\\\-4\\\\2\\end{pmatrix}\\cdot\\begin{pmatrix}3\\\\2\\\\-5\\end{pmatrix}\"></span></li><li><span data-math=\"(\\mathbf{i}+2\\mathbf{j}+3\\mathbf{k})\\cdot(4\\mathbf{i}-2\\mathbf{k})\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\begin{pmatrix}1\\\\-4\\\\2\\end{pmatrix}\\cdot\\begin{pmatrix}3\\\\2\\\\-5\\end{pmatrix}&amp;=(1\\times3)+(-4\\times2)+(2\\times-5)\\\\&amp;=3-8-10\\\\&amp;=-15\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad (\\mathbf{i}+2\\mathbf{j}+3\\mathbf{k})\\cdot(4\\mathbf{i}-2\\mathbf{k})&amp;=(1\\times4)+(2\\times0)+(3\\times-2)\\\\&amp;=4+0-6\\\\&amp;=-2\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-the-scalar-product/level-1/q3",
+    "question": "<p>The vectors <span data-math=\"\\begin{pmatrix}3\\\\2\\\\-1\\end{pmatrix}\"></span> and <span data-math=\"\\begin{pmatrix}4\\\\-2\\\\k\\end{pmatrix}\"></span> are perpendicular.<br>Find the value of <span data-math=\"k\"></span>.</p>",
+    "steps": [
+      "<p>The vectors are perpendicular so the scalar product is 0.<br><span data-math=\"\\begin{aligned}\\begin{pmatrix}3\\\\2\\\\-1\\end{pmatrix}\\cdot\\begin{pmatrix}4\\\\-2\\\\k\\end{pmatrix}&amp;=0\\\\(3\\times4)+(2\\times-2)+(-1\\times k)&amp;=0\\\\12-4-k&amp;=0\\\\k&amp;=8\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-the-scalar-product/level-1/q4",
+    "question": "<p>Find the angle between the vectors</p><ol type=\"i\"><li><span data-math=\"3\\mathbf{i}-5\\mathbf{j}\"></span> and <span data-math=\"2\\mathbf{i}+\\mathbf{j}\"></span></li><li><span data-math=\"\\mathbf{i}-2\\mathbf{j}+3\\mathbf{k}\"></span> and <span data-math=\"2\\mathbf{i}+\\mathbf{j}-\\mathbf{k}\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad (3\\mathbf{i}-5\\mathbf{j})\\cdot(2\\mathbf{i}+\\mathbf{j})&amp;=(3\\times2)+(-5\\times1)=6-5=1\\\\\\left|3\\mathbf{i}-5\\mathbf{j}\\right|&amp;=\\sqrt{3^2+(-5)^2}=\\sqrt{34}\\\\\\left|2\\mathbf{i}+\\mathbf{j}\\right|&amp;=\\sqrt{2^2+1^2}=\\sqrt{5}\\\\\\cos\\theta&amp;=\\dfrac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}||\\mathbf{b}|}=\\dfrac{1}{\\sqrt{34}\\sqrt{5}}\\\\\\theta&amp;=85.6^\\circ\\ (1\\text{ d.p.})\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad (\\mathbf{i}-2\\mathbf{j}+3\\mathbf{k})\\cdot(2\\mathbf{i}+\\mathbf{j}-\\mathbf{k})&amp;=(1\\times2)+(-2\\times1)+(3\\times-1)=2-2-3=-3\\\\\\left|\\mathbf{i}-2\\mathbf{j}+3\\mathbf{k}\\right|&amp;=\\sqrt{1^2+(-2)^2+3^2}=\\sqrt{14}\\\\\\left|2\\mathbf{i}+\\mathbf{j}-\\mathbf{k}\\right|&amp;=\\sqrt{2^2+1^2+(-1)^2}=\\sqrt{6}\\\\\\cos\\theta&amp;=\\dfrac{-3}{\\sqrt{14}\\sqrt{6}}\\\\\\theta&amp;=109.1^\\circ\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-the-scalar-product/level-1/q5",
+    "question": "<p>Three points have coordinates A <span data-math=\"(2, 3, -1)\"></span>, B <span data-math=\"(1, 4, 0)\"></span> and C <span data-math=\"(1, 8, -3)\"></span>.</p><ol type=\"i\"><li>Find <span data-math=\"\\overrightarrow{AB}\"></span> and <span data-math=\"\\overrightarrow{AC}\"></span></li><li>Find <span data-math=\"\\overrightarrow{AB}\\cdot\\overrightarrow{AC}\"></span></li><li>Find the angle between <span data-math=\"\\overrightarrow{AB}\"></span> and <span data-math=\"\\overrightarrow{AC}\"></span>.</li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad \\overrightarrow{AB}&amp;=\\begin{pmatrix}1\\\\4\\\\0\\end{pmatrix}-\\begin{pmatrix}2\\\\3\\\\-1\\end{pmatrix}=\\begin{pmatrix}-1\\\\1\\\\1\\end{pmatrix}\\\\\\overrightarrow{AC}&amp;=\\begin{pmatrix}1\\\\8\\\\-3\\end{pmatrix}-\\begin{pmatrix}2\\\\3\\\\-1\\end{pmatrix}=\\begin{pmatrix}-1\\\\5\\\\-2\\end{pmatrix}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\overrightarrow{AB}\\cdot\\overrightarrow{AC}&amp;=\\begin{pmatrix}-1\\\\1\\\\1\\end{pmatrix}\\cdot\\begin{pmatrix}-1\\\\5\\\\-2\\end{pmatrix}\\\\&amp;=(-1\\times-1)+(1\\times5)+(1\\times-2)\\\\&amp;=1+5-2\\\\&amp;=4\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iii)}\\quad \\left|\\overrightarrow{AB}\\right|&amp;=\\sqrt{(-1)^2+1^2+1^2}=\\sqrt{3}\\\\\\left|\\overrightarrow{AC}\\right|&amp;=\\sqrt{1^2+(-5)^2+2^2}=\\sqrt{30}\\\\\\cos\\theta&amp;=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{\\left|\\overrightarrow{AB}\\right|\\left|\\overrightarrow{AC}\\right|}\\\\&amp;=\\dfrac{4}{\\sqrt{3}\\sqrt{30}}\\\\\\theta&amp;=65.1^\\circ\\end{aligned}\"></span></p>"
+    ]
+  }
+]

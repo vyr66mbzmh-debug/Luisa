@@ -1,0 +1,16 @@
+[
+  {
+    "id": "im/fcp1-summing-series/level-3/q1",
+    "question": "<p>Find an expression, in its simplest form, for the sum of the first <span data-math=\"n\"></span> terms of the series</p><p><span data-math=\"2^2+5^2+8^2+11^2+\\cdots\"></span></p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}2^2+5^2+8^2+11^2+\\cdots&amp;=\\sum_{r=1}^{n}(3r-1)^2=\\sum_{r=1}^{n}\\left(9r^2-6r+1\\right)\\\\&amp;=9\\sum_{r=1}^{n}r^2-6\\sum_{r=1}^{n}r+\\sum_{r=1}^{n}1\\\\&amp;=9\\times\\tfrac16n(n+1)(2n+1)-6\\times\\tfrac12n(n+1)+n\\\\&amp;=\\tfrac32n(n+1)(2n+1)-3n(n+1)+n\\\\&amp;=\\tfrac12n[3(n+1)(2n+1)-6(n+1)+2]\\\\&amp;=\\tfrac12n\\left(6n^2+9n+3-6n-6+2\\right)\\\\&amp;=\\tfrac12n\\left(6n^2+3n-1\\right)\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-summing-series/level-3/q2",
+    "question": "<p>The <span data-math=\"r\"></span>th term of a finite series is denoted <span data-math=\"u_r\"></span>, and the sum of <span data-math=\"n\"></span> terms is denoted by <span data-math=\"S_n\"></span> such that <span data-math=\"S_n=\\displaystyle\\sum_{r=1}^{n}u_r\"></span>.</p><p>If <span data-math=\"S_n=2n^2+7n\"></span>, express <span data-math=\"u_r\"></span> in terms of <span data-math=\"r\"></span> and find <span data-math=\"\\displaystyle\\sum_{r=n}^{2n}u_r\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}u_r&amp;=S_r-S_{r-1}\\\\&amp;=2r^2+7r-\\left(2(r-1)^2+7(r-1)\\right)\\\\&amp;=2r^2+7r-\\left(2r^2-4r+2+7r-7\\right)\\\\&amp;=2r^2+7r-\\left(2r^2+3r-5\\right)\\\\&amp;=2r^2+7r-2r^2-3r+5\\\\&amp;=4r+5\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}\\sum_{r=n}^{2n}u_r&amp;=\\sum_{r=1}^{2n}u_r-\\sum_{r=1}^{n-1}u_r\\\\&amp;=S_{2n}-S_{n-1}\\\\&amp;=2(2n)^2+7(2n)-\\left(2(n-1)^2+7(n-1)\\right)\\\\&amp;=8n^2+14n-\\left(2n^2-4n+2+7n-7\\right)\\\\&amp;=8n^2+14n-\\left(2n^2+3n-5\\right)\\\\&amp;=6n^2+11n+5\\\\&amp;=(6n+5)(n+1)\\end{aligned}\"></span></p>"
+    ]
+  }
+]

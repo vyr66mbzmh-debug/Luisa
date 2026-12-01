@@ -7157,6 +7157,47 @@
         "tests/test_papers_selection.py",
         "tests/papers_print_browser.py"
       ]
+    },
+    {
+      "id": "PAP-103-IM",
+      "requirement": "Import Integral Maths FM Core Pure 1 exercises and topic assessments with solutions, map them to Further Maths A Level Pure Core 1 and classify their difficulty.",
+      "scope": "Papers, Cloudflare and ADA editions",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 1 December 2026, GitHub issue #191",
+      "acceptance": [
+        "Import only exercises and topic assessments with their solutions: 62 files, 323 questions, preserving the book, topic and exercise-level hierarchy, worked mathematics and diagrams.",
+        "List the material under Further Maths A Level, Pure Core 1 in the course, book and topic selectors, with A Level behaviour unchanged.",
+        "Classify exercise Levels 1, 2 and 3 as Easy, Medium and Difficult; classify assessment first two questions Easy, last Difficult and the rest Medium.",
+        "Keep the visible source label as Integral and typeset all mathematics natively in LaTeX."
+      ],
+      "evidence": [
+        "GitHub issue #191",
+        "tests/test_im_catalogue.py",
+        "tests/test_papers_selection.py"
+      ]
+    },
+    {
+      "id": "PAP-104-IM",
+      "requirement": "Give FM Core Pure 1 assessment questions suggested Edexcel-style marking, keep them eligible for teacher exam papers and print them with their diagrams and tables.",
+      "scope": "Papers, Cloudflare and ADA editions",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 1 December 2026, GitHub issue #191",
+      "acceptance": [
+        "Give every eligible assessment question a suggested allocation of M, A and B marks that sums to its printed total: 50 of the 51 assessment questions.",
+        "Exclude an item from teacher exams only when it has no reliable scheme: the Complex numbers assessment Q5 is excluded, and the existing exclusions are unchanged.",
+        "Preserve teacher Exam mode behaviour: practice generator disabled and each assessment's solution and marking shown once.",
+        "Print every FM Core Pure 1 exercise and assessment, including diagrams and long tables, without clipping."
+      ],
+      "evidence": [
+        "GitHub issue #191",
+        "tests/test_im_catalogue.py",
+        "tests/test_papers_selection.py",
+        "tests/papers_print_browser.py"
+      ]
     }
   ]
 }

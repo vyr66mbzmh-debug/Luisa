@@ -1,0 +1,40 @@
+[
+  {
+    "id": "im/fcp1-complex-roots-of-polynomials/level-2/q1",
+    "question": "<p>An equation is of the form <span data-math=\"\\mathrm f(z)=0\"></span>, where <span data-math=\"\\mathrm f(z)\"></span> is a polynomial of degree 4 with real coefficients.</p><p>Two of the roots of the equation are <span data-math=\"(3+\\mathrm{i})\"></span> and <span data-math=\"(1+3\\mathrm{i})\"></span>.</p><p>Find the equation.</p>",
+    "steps": [
+      "<p><span data-math=\"3+\\mathrm{i}\"></span> is a root, so <span data-math=\"3-\\mathrm{i}\"></span> is also a root.<br>Therefore a quadratic factor is<br><span data-math=\"\\begin{aligned}(z-3-\\mathrm{i})(z-3+\\mathrm{i})&amp;=(z-3)^2+1\\\\&amp;=z^2-6z+10\\end{aligned}\"></span></p><p><span data-math=\"1+3\\mathrm{i}\"></span> is a root, so <span data-math=\"1-3\\mathrm{i}\"></span> is also a root.<br>Therefore a quadratic factor is<br><span data-math=\"\\begin{aligned}(z-1-3\\mathrm{i})(z-1+3\\mathrm{i})&amp;=(z-1)^2+9\\\\&amp;=z^2-2z+10\\end{aligned}\"></span></p><p>So the equation is <span data-math=\"(z^2-6z+10)(z^2-2z+10)=0\"></span><br><span data-math=\"z^4-8z^3+32z^2-80z+100=0\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-roots-of-polynomials/level-2/q2",
+    "question": "<p>Given that <span data-math=\"1+\\mathrm{i}\"></span> is a root of the equation <span data-math=\"z^3-2z+k=0\"></span> find the other roots and a value for <span data-math=\"k\"></span>.</p>",
+    "steps": [
+      "<p>Since <span data-math=\"1+\\mathrm{i}\"></span> is a root, <span data-math=\"1-\\mathrm{i}\"></span> is also a root.<br>The sum of the roots is 0 since the coefficient of <span data-math=\"z^2\"></span> is zero<br><span data-math=\"\\begin{aligned}1+\\mathrm{i}+1-\\mathrm{i}+\\alpha&amp;=0\\\\\\alpha&amp;=-2\\end{aligned}\"></span><br>So the three roots are <span data-math=\"1+\\mathrm{i}\"></span>, <span data-math=\"1-\\mathrm{i}\"></span> and <span data-math=\"-2\"></span>.</p><p>The product of the roots is <span data-math=\"-2(1+\\mathrm{i})(1-\\mathrm{i})=-k\"></span><br><span data-math=\"\\begin{aligned}\\Rightarrow\\ k&amp;=2(1+1)\\\\\\Rightarrow\\ k&amp;=4\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-roots-of-polynomials/level-2/q3",
+    "question": "<p>Show that <span data-math=\"z=-1+\\mathrm{i}\"></span> is a root of the equation <span data-math=\"z^4-2z^3-z^2+2z+10=0\"></span> and find the remaining roots.</p>",
+    "steps": [
+      "<p><span data-math=\"z=-1+\\mathrm{i}\"></span><br><span data-math=\"\\begin{aligned}z^2&amp;=(-1+\\mathrm{i})^2=1-2\\mathrm{i}-1=-2\\mathrm{i}\\\\z^3&amp;=-2\\mathrm{i}(-1+\\mathrm{i})=2\\mathrm{i}+2=2+2\\mathrm{i}\\\\z^4&amp;=(2+2\\mathrm{i})(-1+\\mathrm{i})=-2-2=-4\\end{aligned}\"></span></p><p>Substituting into <span data-math=\"z^4-2z^3-z^2+2z+10\"></span>:<br><span data-math=\"\\begin{aligned}&amp;-4-2(2+2\\mathrm{i})-(-2\\mathrm{i})+2(-1+\\mathrm{i})+10\\\\&amp;=-4-4-4\\mathrm{i}+2\\mathrm{i}-2+2\\mathrm{i}+10\\\\&amp;=0\\end{aligned}\"></span><br>so <span data-math=\"-1+\\mathrm{i}\"></span> is a root.</p><p>Since <span data-math=\"-1+\\mathrm{i}\"></span> is a root, <span data-math=\"-1-\\mathrm{i}\"></span> is also a root<br>So a quadratic factor is<br><span data-math=\"\\begin{aligned}(z+1-\\mathrm{i})(z+1+\\mathrm{i})&amp;=(z+1)^2+1\\\\&amp;=z^2+2z+2\\end{aligned}\"></span><br><span data-math=\"\\begin{aligned}z^4-2z^3-z^2+2z+10&amp;=(z^2+2z+2)(z^2-4z+5)\\end{aligned}\"></span><br>The other roots of the quartic are the roots of the quadratic equation <span data-math=\"z^2-4z+5=0\"></span><br><span data-math=\"\\begin{aligned}z&amp;=\\dfrac{4\\pm\\sqrt{16-4\\times1\\times5}}{2}\\\\&amp;=\\dfrac{4\\pm\\sqrt{-4}}{2}\\\\&amp;=\\dfrac{4\\pm2\\mathrm{i}}{2}\\\\&amp;=2\\pm\\mathrm{i}\\end{aligned}\"></span><br>So the other roots are <span data-math=\"-1-\\mathrm{i}\"></span>, <span data-math=\"2+\\mathrm{i}\"></span> and <span data-math=\"2-\\mathrm{i}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-roots-of-polynomials/level-2/q4",
+    "question": "<p>One root of the equation <span data-math=\"z^4-6z^3+18z^2-30z+25=0\"></span> is <span data-math=\"1+2\\mathrm{i}\"></span>.</p><p>Solve the equation.</p>",
+    "steps": [
+      "<p><span data-math=\"1+2\\mathrm{i}\"></span> is a root so <span data-math=\"1-2\\mathrm{i}\"></span> is another root<br>A quadratic factor is<br><span data-math=\"\\begin{aligned}(z-1-2\\mathrm{i})(z-1+2\\mathrm{i})&amp;=(z-1)^2+4\\\\&amp;=z^2-2z+5\\end{aligned}\"></span></p><p><span data-math=\"\\begin{aligned}z^4-6z^3+18z^2-30z+25&amp;=0\\\\(z^2-2z+5)(z^2-4z+5)&amp;=0\\end{aligned}\"></span><br><span data-math=\"\\begin{aligned}z^2-4z+5=0\\ \\Rightarrow\\ z&amp;=\\dfrac{-(-4)\\pm\\sqrt{(-4)^2-4\\times1\\times5}}{2\\times1}\\\\\\Rightarrow\\ z&amp;=\\dfrac{4\\pm\\sqrt{-4}}{2}=\\dfrac{4\\pm2\\mathrm{i}}{2}=2\\pm\\mathrm{i}\\end{aligned}\"></span><br>So the roots are <span data-math=\"z=1\\pm2\\mathrm{i}\"></span> and <span data-math=\"z=2\\pm\\mathrm{i}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-complex-roots-of-polynomials/level-2/q5",
+    "question": "<p>Given that one root of the equation <span data-math=\"z^3+az+b=0\"></span> is <span data-math=\"p+q\\mathrm{i}\"></span> where <span data-math=\"a\"></span> and <span data-math=\"b\"></span> are real and <span data-math=\"b\"></span> is not zero, prove that</p><ol type=\"i\"><li><span data-math=\"2p(p^2+q^2)=b\"></span></li><li><span data-math=\"-3p^2+q^2=a\"></span></li><li><span data-math=\"p\"></span> is a root of the equation <span data-math=\"8x^3+2ax-b=0\"></span>.</li></ol>",
+    "steps": [
+      "<p>Since <span data-math=\"p+q\\mathrm{i}\"></span> is a root, <span data-math=\"p-q\\mathrm{i}\"></span> is also a root.<br>The sum of the roots is 0 since the coefficient of <span data-math=\"z^2\"></span> is zero<br><span data-math=\"\\begin{aligned}p+q\\mathrm{i}+p-q\\mathrm{i}+\\alpha&amp;=0\\\\\\alpha&amp;=-2p\\end{aligned}\"></span><br>So the three roots are <span data-math=\"p+q\\mathrm{i}\"></span>, <span data-math=\"p-q\\mathrm{i}\"></span> and <span data-math=\"-2p\"></span>.</p>",
+      "<p>(i) <span data-math=\"\\alpha\\beta\\gamma=-b\"></span><br><span data-math=\"\\begin{aligned}-2p(p+q\\mathrm{i})(p-q\\mathrm{i})&amp;=-b\\\\2p(p^2+q^2)&amp;=b\\end{aligned}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\sum\\alpha\\beta=a\"></span><br><span data-math=\"\\begin{aligned}-2p(p+q\\mathrm{i})-2p(p-q\\mathrm{i})+(p-q\\mathrm{i})(p+q\\mathrm{i})&amp;=a\\\\-2p^2-2p^2+p^2+q^2&amp;=a\\\\-3p^2+q^2&amp;=a\\end{aligned}\"></span></p>",
+      "<p>(iii) From (ii), <span data-math=\"q^2=3p^2+a\"></span><br>Substituting into the result from (i):<br><span data-math=\"\\begin{aligned}2p(p^2+3p^2+a)&amp;=b\\\\2p(4p^2+a)&amp;=b\\\\8p^3+2ap-b&amp;=0\\end{aligned}\"></span><br>so <span data-math=\"p\"></span> is a root of the equation <span data-math=\"8x^3+2ax-b=0\"></span></p>"
+    ]
+  }
+]

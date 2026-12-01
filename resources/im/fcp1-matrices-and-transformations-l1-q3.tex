@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\small]
+\draw[step=1,gray!40,very thin] (-2,-7) grid (8,3);
+\draw[blue!85!black,thick] (0,0) -- (1,1) -- (0,2) -- (-1,1) -- cycle;
+\draw[magenta!85!black,thick] (0,0) -- (7,-5) -- (6,-4) -- (-1,1) -- cycle;
+\draw[-{Stealth[length=2mm]}] (-2,0)--(8.35,0) node[right]{$x$};
+\draw[-{Stealth[length=2mm]}] (0,-7)--(0,3.35) node[above]{$y$};
+\draw (-2,0.07)--(-2,-0.07) node[below,inner sep=2pt,font=\scriptsize]{$-2$};
+\draw (-1,0.07)--(-1,-0.07) node[below,inner sep=2pt,font=\scriptsize]{$-1$};
+\draw (1,0.07)--(1,-0.07) node[below,inner sep=2pt,font=\scriptsize]{$1$};
+\draw (2,0.07)--(2,-0.07) node[below,inner sep=2pt,font=\scriptsize]{$2$};
+\draw (3,0.07)--(3,-0.07) node[below,inner sep=2pt,font=\scriptsize]{$3$};
+\draw (4,0.07)--(4,-0.07) node[below,inner sep=2pt,font=\scriptsize]{$4$};
+\draw (5,0.07)--(5,-0.07) node[below,inner sep=2pt,font=\scriptsize]{$5$};
+\draw (6,0.07)--(6,-0.07) node[below,inner sep=2pt,font=\scriptsize]{$6$};
+\draw (7,0.07)--(7,-0.07) node[below,inner sep=2pt,font=\scriptsize]{$7$};
+\draw (8,0.07)--(8,-0.07) node[below,inner sep=2pt,font=\scriptsize]{$8$};
+\draw (0.07,-7)--(-0.07,-7) node[left,inner sep=2pt,font=\scriptsize]{$-7$};
+\draw (0.07,-6)--(-0.07,-6) node[left,inner sep=2pt,font=\scriptsize]{$-6$};
+\draw (0.07,-5)--(-0.07,-5) node[left,inner sep=2pt,font=\scriptsize]{$-5$};
+\draw (0.07,-4)--(-0.07,-4) node[left,inner sep=2pt,font=\scriptsize]{$-4$};
+\draw (0.07,-3)--(-0.07,-3) node[left,inner sep=2pt,font=\scriptsize]{$-3$};
+\draw (0.07,-2)--(-0.07,-2) node[left,inner sep=2pt,font=\scriptsize]{$-2$};
+\draw (0.07,-1)--(-0.07,-1) node[left,inner sep=2pt,font=\scriptsize]{$-1$};
+\draw (0.07,1)--(-0.07,1) node[left,inner sep=2pt,font=\scriptsize]{$1$};
+\draw (0.07,2)--(-0.07,2) node[left,inner sep=2pt,font=\scriptsize]{$2$};
+\draw (0.07,3)--(-0.07,3) node[left,inner sep=2pt,font=\scriptsize]{$3$};
+\fill[blue!85!black] (0,0) circle (1.6pt);
+\fill[blue!85!black] (1,1) circle (1.6pt);
+\fill[blue!85!black] (0,2) circle (1.6pt);
+\fill[blue!85!black] (-1,1) circle (1.6pt);
+\fill[magenta!85!black] (7,-5) circle (1.6pt);
+\fill[magenta!85!black] (6,-4) circle (1.6pt);
+\fill[magenta!85!black] (-1,1) circle (1.6pt);
+\end{tikzpicture}
+\end{document}

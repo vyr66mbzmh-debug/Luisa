@@ -1,0 +1,58 @@
+[
+  {
+    "id": "im/fcp1-modulus-and-argument/level-1/q1",
+    "question": "<p>Given that <span data-math=\"z=4-3\\mathrm{i}\"></span> and <span data-math=\"w=1+2\\mathrm{i}\"></span> find</p><ol type=\"i\"><li><span data-math=\"|z|\"></span></li><li><span data-math=\"|2w|\"></span></li><li><span data-math=\"\\left|\\dfrac{z}{w}\\right|\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad |z|&amp;=|4-3\\mathrm{i}|=\\sqrt{4^2+(-3)^2}=\\sqrt{16+9}=\\sqrt{25}=5\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad 2w&amp;=2(1+2\\mathrm{i})=2+4\\mathrm{i}\\\\|2w|&amp;=|2+4\\mathrm{i}|=\\sqrt{2^2+4^2}=\\sqrt{4+16}=\\sqrt{20}=2\\sqrt5\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iii)}\\quad \\dfrac{z}{w}&amp;=\\dfrac{4-3\\mathrm{i}}{1+2\\mathrm{i}}=\\dfrac{(4-3\\mathrm{i})(1-2\\mathrm{i})}{(1+2\\mathrm{i})(1-2\\mathrm{i})}=\\dfrac{4-3\\mathrm{i}-8\\mathrm{i}-6}{1+4}=\\dfrac{-2-11\\mathrm{i}}{5}\\\\\\left|\\dfrac{z}{w}\\right|&amp;=\\left|\\dfrac{-2-11\\mathrm{i}}{5}\\right|=\\dfrac15\\left|-2-11\\mathrm{i}\\right|\\\\&amp;=\\dfrac15\\sqrt{(-2)^2+(-11)^2}=\\dfrac15\\sqrt{4+121}=\\dfrac15\\sqrt{125}=\\sqrt5\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-modulus-and-argument/level-1/q2",
+    "question": "<p>Find the exact value of the following</p><ol type=\"i\"><li><span data-math=\"\\arg(1+\\mathrm{i})\"></span></li><li><span data-math=\"\\arg(-\\mathrm{i})\"></span></li><li><span data-math=\"\\arg(3-3\\mathrm{i})\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\arg(1+\\mathrm{i})=\\dfrac{\\pi}{4}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\arg(-\\mathrm{i})=-\\dfrac{\\pi}{2}\"></span></p>",
+      "<p>(iii) <span data-math=\"\\arg(3-3\\mathrm{i})=-\\dfrac{\\pi}{4}\"></span></p><img src=\"resources/im/fcp1-modulus-and-argument-l1-q2.svg\" alt=\"Argand diagram with unlabelled axes showing the points (1, 1), (0, -1) and (3, -3), each joined to the origin by a line segment.\">"
+    ]
+  },
+  {
+    "id": "im/fcp1-modulus-and-argument/level-1/q3",
+    "question": "<p>Write each of the following in modulus-argument form</p><ol type=\"i\"><li><span data-math=\"3+4\\mathrm{i}\"></span></li><li><span data-math=\"1-\\mathrm{i}\"></span></li><li><span data-math=\"-\\sqrt3-\\mathrm{i}\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"|3+4\\mathrm{i}|=\\sqrt{3^2+4^2}=5\"></span><br><span data-math=\"3+4\\mathrm{i}\"></span> is in the first quadrant, so <span data-math=\"\\arg(3+4\\mathrm{i})=\\tan^{-1}\\tfrac43=0.927\"></span> rad<br><span data-math=\"3+4\\mathrm{i}=5(\\cos0.927+\\mathrm{i}\\sin0.927)\"></span></p>",
+      "<p>(ii) <span data-math=\"|1-\\mathrm{i}|=\\sqrt{1^2+(-1)^2}=\\sqrt2\"></span><br><span data-math=\"1-\\mathrm{i}\"></span> is in the fourth quadrant, so <span data-math=\"\\arg(1-\\mathrm{i})=-\\tan^{-1}\\tfrac11=-\\tfrac{\\pi}{4}\"></span><br><span data-math=\"1-\\mathrm{i}=\\sqrt2\\left(\\cos\\left(-\\tfrac{\\pi}{4}\\right)+\\mathrm{i}\\sin\\left(-\\tfrac{\\pi}{4}\\right)\\right)\"></span></p>",
+      "<p>(iii) <span data-math=\"\\left|-\\sqrt3-\\mathrm{i}\\right|=\\sqrt{\\left(-\\sqrt3\\right)^2+(-1)^2}=2\"></span><br><span data-math=\"-\\sqrt3-\\mathrm{i}\"></span> is in the third quadrant, so <span data-math=\"\\arg\\left(-\\sqrt3-\\mathrm{i}\\right)=\\tan^{-1}\\tfrac{1}{\\sqrt3}-\\pi=-\\tfrac{5\\pi}{6}\"></span><br><span data-math=\"-\\sqrt3-\\mathrm{i}=2\\left(\\cos\\left(-\\tfrac{5\\pi}{6}\\right)+\\mathrm{i}\\sin\\left(-\\tfrac{5\\pi}{6}\\right)\\right)\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-modulus-and-argument/level-1/q4",
+    "question": "<p>Write each complex number in the form <span data-math=\"x+y\\mathrm{i}\"></span>.</p><ol type=\"i\"><li><span data-math=\"|z|=3,\\ \\arg z=\\dfrac{\\pi}{4}\"></span></li><li><span data-math=\"|z|=6,\\ \\arg z=\\dfrac{2\\pi}{3}\"></span></li><li><span data-math=\"|z|=2,\\ \\arg z=-\\dfrac{\\pi}{6}\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad r&amp;=3,\\quad\\theta=\\dfrac{\\pi}{4}\\\\x&amp;=r\\cos\\theta=3\\cos\\dfrac{\\pi}{4}=\\dfrac{3}{\\sqrt2}\\\\y&amp;=r\\sin\\theta=3\\sin\\dfrac{\\pi}{4}=\\dfrac{3}{\\sqrt2}\\\\z&amp;=\\dfrac{3}{\\sqrt2}+\\dfrac{3}{\\sqrt2}\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad r&amp;=6,\\quad\\theta=\\dfrac{2\\pi}{3}\\\\x&amp;=r\\cos\\theta=6\\cos\\left(\\dfrac{2\\pi}{3}\\right)=6\\times\\left(-\\dfrac12\\right)=-3\\\\y&amp;=r\\sin\\theta=6\\sin\\left(\\dfrac{2\\pi}{3}\\right)=6\\times\\dfrac{\\sqrt3}{2}=3\\sqrt3\\\\z&amp;=-3+3\\sqrt3\\mathrm{i}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iii)}\\quad r&amp;=2,\\quad\\theta=-\\dfrac{\\pi}{6}\\\\x&amp;=r\\cos\\theta=2\\cos\\left(-\\dfrac{\\pi}{6}\\right)=2\\times\\dfrac{\\sqrt3}{2}=\\sqrt3\\\\y&amp;=r\\sin\\theta=2\\sin\\left(-\\dfrac{\\pi}{6}\\right)=2\\times\\left(-\\dfrac12\\right)=-1\\\\z&amp;=\\sqrt3-\\mathrm{i}\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-modulus-and-argument/level-1/q5",
+    "question": "<p>The complex numbers <span data-math=\"z\"></span> and <span data-math=\"w\"></span> are defined as<br><span data-math=\"z=2(\\cos1.2+\\mathrm{i}\\sin1.2)\"></span> and <span data-math=\"w=3(\\cos0.5+\\mathrm{i}\\sin0.5)\"></span>.</p><p>Write the following complex numbers in the form <span data-math=\"r(\\cos\\theta+\\mathrm{i}\\sin\\theta)\"></span>, where <span data-math=\"r&gt;0\"></span> and <span data-math=\"-\\pi&lt;\\theta\\le\\pi\"></span>.</p><ol type=\"i\"><li><span data-math=\"zw\"></span></li><li><span data-math=\"\\dfrac{z}{w}\"></span></li><li><span data-math=\"\\dfrac{w}{z}\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}|z|&amp;=2\\qquad\\arg z=1.2\\\\|w|&amp;=3\\qquad\\arg w=0.5\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad |zw|&amp;=|z||w|=2\\times3=6\\\\\\arg(zw)&amp;=\\arg z+\\arg w=1.2+0.5=1.7\\\\zw&amp;=6\\left(\\cos1.7+\\mathrm{i}\\sin1.7\\right)\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\left|\\dfrac{z}{w}\\right|&amp;=\\dfrac{|z|}{|w|}=\\dfrac23\\\\\\arg\\left(\\dfrac{z}{w}\\right)&amp;=\\arg z-\\arg w=1.2-0.5=0.7\\\\\\dfrac{z}{w}&amp;=\\tfrac23\\left(\\cos0.7+\\mathrm{i}\\sin0.7\\right)\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iii)}\\quad \\left|\\dfrac{w}{z}\\right|&amp;=\\dfrac{|w|}{|z|}=\\dfrac32\\\\\\arg\\left(\\dfrac{w}{z}\\right)&amp;=\\arg w-\\arg z=0.5-1.2=-0.7\\\\\\dfrac{w}{z}&amp;=\\tfrac32\\left(\\cos(-0.7)+\\mathrm{i}\\sin(-0.7)\\right)\\end{aligned}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/fcp1-modulus-and-argument/level-1/q6",
+    "question": "<p>The complex numbers <span data-math=\"z\"></span> and <span data-math=\"w\"></span> are defined as<br><span data-math=\"z=6\\left(\\cos\\tfrac{5\\pi}{6}+\\mathrm{i}\\sin\\tfrac{5\\pi}{6}\\right)\"></span> and <span data-math=\"w=4\\left(\\cos\\left(-\\tfrac{\\pi}{4}\\right)+\\mathrm{i}\\sin\\left(-\\tfrac{\\pi}{4}\\right)\\right)\"></span>.</p><p>Write the following complex numbers in the form <span data-math=\"r(\\cos\\theta+\\mathrm{i}\\sin\\theta)\"></span>, where <span data-math=\"r&gt;0\"></span> and <span data-math=\"-\\pi&lt;\\theta\\le\\pi\"></span>.</p><ol type=\"i\"><li><span data-math=\"zw\"></span></li><li><span data-math=\"\\dfrac{z}{w}\"></span></li><li><span data-math=\"\\dfrac{w}{z}\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"\\begin{aligned}|z|&amp;=6\\qquad\\arg z=\\tfrac{5\\pi}{6}\\\\|w|&amp;=4\\qquad\\arg w=-\\tfrac{\\pi}{4}\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(i)}\\quad |zw|&amp;=|z||w|=6\\times4=24\\\\\\arg(zw)&amp;=\\arg z+\\arg w=\\tfrac{5\\pi}{6}+\\left(-\\tfrac{\\pi}{4}\\right)=\\tfrac{7\\pi}{12}\\\\zw&amp;=24\\left(\\cos\\tfrac{7\\pi}{12}+\\mathrm{i}\\sin\\tfrac{7\\pi}{12}\\right)\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(ii)}\\quad \\left|\\dfrac{z}{w}\\right|&amp;=\\dfrac{|z|}{|w|}=\\dfrac64=\\dfrac32\\\\\\arg z-\\arg w&amp;=\\tfrac{5\\pi}{6}-\\left(-\\tfrac{\\pi}{4}\\right)=\\tfrac{13\\pi}{12}\\end{aligned}\"></span></p><p>Since <span data-math=\"\\tfrac{13}{12}\\pi\"></span> does not lie in the range <span data-math=\"-\\pi&lt;\\theta\\le\\pi\"></span>,</p><p><span data-math=\"\\begin{aligned}\\arg\\dfrac{z}{w}&amp;=\\tfrac{13}{12}\\pi-2\\pi=-\\tfrac{11}{12}\\pi\\\\\\dfrac{z}{w}&amp;=\\tfrac32\\left(\\cos\\left(-\\tfrac{11\\pi}{12}\\right)+\\mathrm{i}\\sin\\left(-\\tfrac{11\\pi}{12}\\right)\\right)\\end{aligned}\"></span></p>",
+      "<p><span data-math=\"\\begin{aligned}\\text{(iii)}\\quad \\left|\\dfrac{w}{z}\\right|&amp;=\\dfrac{|w|}{|z|}=\\dfrac46=\\dfrac23\\\\\\arg w-\\arg z&amp;=-\\tfrac{\\pi}{4}-\\tfrac{5\\pi}{6}=-\\tfrac{13\\pi}{12}\\end{aligned}\"></span></p><p>Since <span data-math=\"-\\tfrac{13}{12}\\pi\"></span> does not lie in the range <span data-math=\"-\\pi&lt;\\theta\\le\\pi\"></span>,</p><p><span data-math=\"\\begin{aligned}\\arg\\dfrac{w}{z}&amp;=-\\tfrac{13}{12}\\pi+2\\pi=\\tfrac{11}{12}\\pi\\\\\\dfrac{w}{z}&amp;=\\tfrac23\\left(\\cos\\tfrac{11\\pi}{12}+\\mathrm{i}\\sin\\tfrac{11\\pi}{12}\\right)\\end{aligned}\"></span></p>"
+    ]
+  }
+]
