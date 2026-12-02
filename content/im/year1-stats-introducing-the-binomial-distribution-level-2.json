@@ -1,0 +1,69 @@
+[
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-2/q1",
+    "question": "<p>A multiple choice test consists of ten questions, each of which has five possible answers. A particular student decides to select her answers at random. Find the probability of obtaining</p><ol type=\"a\"><li>only one correct answer</li><li>exactly five correct answers</li><li>fewer than three correct answers</li><li>at least two correct answers.</li></ol>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of correct answers, so <span data-math=\"X\\sim \\mathrm{B}(10, 0.2)\"></span></p>",
+      "<p>(a) <span data-math=\"\\mathrm{P}(X=1)=10\\times0.2^1\\times0.8^9=0.268\"></span> (3 s.f.)</p>",
+      "<p>(b) Using a calculator, <span data-math=\"\\mathrm{P}(X=5)=0.0264\"></span> (3 s.f.)</p>",
+      "<p>(c) Using a calculator, <span data-math=\"\\mathrm{P}(X&lt;3)=\\mathrm{P}(X\\le2)=0.678\"></span> (3 s.f.)</p>",
+      "<p>(d) Using a calculator, <span data-math=\"\\mathrm{P}(X\\ge2)=1-\\mathrm{P}(X\\le1)=1-0.376=0.624\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-2/q2",
+    "question": "<p>In an experiment, a biased coin is thrown ten times. If the probability of obtaining a head on any throw is 0.4, find the probability of obtaining</p><ol type=\"a\"><li>fewer than five heads</li><li>exactly five heads</li><li>more than three heads.</li><li>If the above experiment is performed seven times, what is the probability that exactly five heads are obtained on exactly two occasions?</li></ol>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of heads obtained, so <span data-math=\"X\\sim \\mathrm{B}(10, 0.4)\"></span></p>",
+      "<p>(a) <span data-math=\"\\mathrm{P}(X&lt;5)=\\mathrm{P}(X\\le4)=0.633\"></span> (3 s.f.)</p>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(X=5)=0.201\"></span> (3 s.f.)</p>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(X&gt;3)=1-\\mathrm{P}(X\\le3)=1-0.382=0.618\"></span> (3 s.f.)</p>",
+      "<p>(d) Let <span data-math=\"Y\"></span> be the number of occasions on which exactly 5 heads are obtained,<br>so <span data-math=\"Y\\sim \\mathrm{B}(7, 0.201)\"></span><br><span data-math=\"\\mathrm{P}(Y=2)=0.276\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-2/q3",
+    "question": "<p>A box contains a large number of bulbs. 20% of the bulbs are white, the rest are red. Bulbs are selected at random.</p><p>How many bulbs must be selected so that the probability that there is at least one white bulb is greater than 0.95?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of white bulbs.<br><span data-math=\"X\\sim \\mathrm{B}(n, 0.2)\"></span><br><span data-math=\"\\mathrm{P}(X\\ge1)&gt;0.95\"></span><br><span data-math=\"1-\\mathrm{P}(X=0)&gt;0.95\"></span><br><span data-math=\"\\mathrm{P}(X=0)&lt;0.05\"></span><br><span data-math=\"0.8^n&lt;0.05\"></span><br><span data-math=\"0.8^{13}=0.055\"></span> and <span data-math=\"0.8^{14}=0.044\"></span><br>The least number of bulbs that must be selected is 14.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-2/q4",
+    "question": "<p>Using recent data provided by the low-cost airline Sleezyjet, the probability that a passenger loses his suitcase on a flight is estimated to be 0.15.</p><p>Each week I make six different flights with Sleezyjet.</p><ol type=\"a\"><li><p>In a particular week, find the probability that</p><ol type=\"i\"><li>I arrive with my suitcase on all flights,</li><li>I lose my suitcase exactly once,</li><li>I lose my suitcase more than once,</li><li>I lose my suitcase exactly three times.</li></ol></li><li>If I fly for four weeks with six flights each week, what is the probability that I arrive with my suitcase on all flights for three weeks out of the four?</li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"X\\sim \\mathrm{B}(6, 0.15)\"></span></p>",
+      "<p>(i) <span data-math=\"\\mathrm{P}(X=0)=0.85^6=0.377\"></span> (3 s.f.)</p>",
+      "<p>(ii) <span data-math=\"\\mathrm{P}(X=1)=6\\times0.15\\times(0.85)^5=0.399\"></span> (3 s.f.)</p>",
+      "<p>(iii) <span data-math=\"\\mathrm{P}(X&gt;1)=1-\\mathrm{P}(X\\le1)\"></span><br><span data-math=\"=1-0.776\"></span><br><span data-math=\"=0.224\"></span> (3 s.f.)</p>",
+      "<p>(iv) Using calculator functions <span data-math=\"\\mathrm{P}(X=3)=0.0415\"></span> (3 s.f.)</p>",
+      "<p>(b) Let <span data-math=\"Y\"></span> be the number of weeks in which I arrive with my suitcase on all flights.<br><span data-math=\"Y\\sim \\mathrm{B}(4, 0.85^6)\"></span><br><span data-math=\"\\mathrm{P}(Y=3)=4\\times(0.85^6)^3\\times(1-0.85^6)=0.134\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-2/q5",
+    "question": "<p>Past records show that a particular basketball player scores on 35% of her free shots. In practice the player takes sets of 10 free shots.</p><ol type=\"a\"><li>Comment on the suitability of using the binomial distribution for modelling the number of times she will score from a set of 10 free shots.</li><li>Assuming that the binomial distribution is appropriate, find the probability that she will score fewer than four times in a set of 10 free shots.</li><li>One day the player takes five sets of 10 free shots. Find the probability that she scores fewer than four times in exactly three of the sets.</li></ol>",
+    "steps": [
+      "<p>(a) Could be argued either way – either that it is reasonable to assume that each trial is independent and the probability of success is constant, or that it is not reasonable as the outcome of each trial could affect the next (improving with practice, or loss of confidence).</p>",
+      "<p>(b) Let <span data-math=\"X\"></span> be the number of scores in 10 free shots, so <span data-math=\"X\\sim \\mathrm{B}(10, 0.35)\"></span><br><span data-math=\"\\mathrm{P}(X&lt;4)=\\mathrm{P}(X\\le3)=0.514\"></span> (3 s.f.)</p>",
+      "<p>(c) Let <span data-math=\"Y\"></span> be the number of times that she scores fewer than 4 times in a set,<br>so <span data-math=\"Y\\sim \\mathrm{B}(5, 0.514)\"></span><br>Using calculator functions, <span data-math=\"\\mathrm{P}(Y=3)=0.321\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-2/q6",
+    "question": "<p>The random variable <span data-math=\"X\"></span> has the distribution <span data-math=\"X\\sim \\mathrm{B}(21, p)\"></span> where <span data-math=\"0&lt;p&lt;1\"></span>.<br>Given that <span data-math=\"\\mathrm{P}(X=10)=\\mathrm{P}(X=9)\"></span>, find the value of <span data-math=\"p\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathrm{P}(X=10)={}^{21}\\mathrm{C}_{10}\\times p^{10}(1-p)^{11}\"></span><br><span data-math=\"\\mathrm{P}(X=9)={}^{21}\\mathrm{C}_{9}\\times p^{9}(1-p)^{12}\"></span><br><span data-math=\"{}^{21}\\mathrm{C}_{10}\\times p^{10}(1-p)^{11}={}^{21}\\mathrm{C}_{9}\\times p^{9}(1-p)^{12}\"></span><br><span data-math=\"\\dfrac{21!}{10!\\,11!}p^{10}(1-p)^{11}=\\dfrac{21!}{9!\\,12!}p^{9}(1-p)^{12}\"></span><br><span data-math=\"\\dfrac{12!}{11!}p=\\dfrac{10!}{9!}(1-p)\"></span><br><span data-math=\"12p=10-10p\"></span><br><span data-math=\"22p=10\"></span><br><span data-math=\"p=\\dfrac{5}{11}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-2/q7",
+    "question": "<p>In a large city one person in five is left-handed.</p><ol type=\"a\"><li>Find the probability that in a random sample of ten people, exactly 3 will be left-handed.</li><li>Find the probability that in a random sample of fifteen people, more than half of them will be left-handed.</li><li>Find the most likely number of left-handed people in a random sample of twelve people.</li><li>How large must a random sample be if the probability that it contains no left-handed people is to be less than 0.05?</li></ol>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"X\"></span> be the number of left-handed people in a sample of 10, so <span data-math=\"X\\sim \\mathrm{B}(10, 0.2)\"></span><br>Using a calculator, <span data-math=\"\\mathrm{P}(X=3)=0.201\"></span> (3 s.f.)</p>",
+      "<p>(b) Let <span data-math=\"Y\"></span> be the number of left-handed people in a sample of 15, so <span data-math=\"Y\\sim \\mathrm{B}(15, 0.2)\"></span><br><span data-math=\"\\mathrm{P}(Y&gt;7.5)=1-\\mathrm{P}(Y\\le7)=1-0.99576=0.00424\"></span> (3 s.f.)</p>",
+      "<p>(c) Let <span data-math=\"Z\"></span> be the number of left-handed people in a sample of 12, so <span data-math=\"Z\\sim \\mathrm{B}(12, 0.2)\"></span><br><span data-math=\"\\mathrm{P}(Z=1)=0.206\"></span> (3 s.f.)<br><span data-math=\"\\mathrm{P}(Z=2)=0.283\"></span> (3 s.f.)<br><span data-math=\"\\mathrm{P}(Z=3)=0.236\"></span> (3 s.f.)<br>so the most likely number is 2.</p>",
+      "<p>(d) Let <span data-math=\"W\\sim \\mathrm{B}(n, 0.2)\"></span><br><span data-math=\"\\mathrm{P}(W=0)=0.8^n\"></span><br><span data-math=\"0.8^n&lt;0.05\"></span><br><span data-math=\"0.8^{13}=0.055\"></span> and <span data-math=\"0.8^{14}=0.044\"></span><br>so the sample must be at least 14 people.</p>"
+    ]
+  }
+]

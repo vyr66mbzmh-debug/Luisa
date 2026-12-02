@@ -1,0 +1,168 @@
+[
+  {
+    "id": "im/year1-stats-binomial-distribution/assessment/q1",
+    "question": "<p>A fair six-sided die is rolled six times. Which of the following is/are given by <span data-math=\"{}_{6}\\mathrm{C}_{2}\\left(\\dfrac{1}{6}\\right)^2\\left(\\dfrac{5}{6}\\right)^4\"></span>?</p><p>A: The probability of getting exactly one 2.<br>B: The probability of getting exactly two 1s.<br>C: The probability of getting exactly four 5s.<br>D: The probability of getting exactly five 4s.<br>E: The probability of getting exactly two scores less than 6.<br>F: The probability of getting exactly four scores greater than 1.</p><p><span class=\"marks\">(3)</span></p>",
+    "steps": [
+      "<p>B and F only</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>B and F only</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>B <strong>[B1]</strong></p>",
+      "<p>F <strong>[B1]</strong></p>",
+      "<p>No other options (A, C, D and E not chosen) <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>B and F only</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p>B <strong>[B1]</strong></p><p>F <strong>[B1]</strong></p><p>No other options (A, C, D and E not chosen) <strong>[B1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-binomial-distribution/assessment/q2",
+    "question": "<p>A discrete random variable X is modelled by the binomial distribution. Khunsha uses the binomial cumulative probability feature of her calculator to find <span data-math=\"\\mathrm{P}(X\\le4)\"></span> and <span data-math=\"\\mathrm{P}(X\\le8)\"></span>.</p><p>Which one of the following is the same as <span data-math=\"\\mathrm{P}(X\\le8)-\\mathrm{P}(X\\le4)\"></span>?</p><p><span data-math=\"\\mathrm{P}(4\\le X\\le8)\"></span>,   <span data-math=\"\\mathrm{P}(4\\le X\\le7)\"></span>,   <span data-math=\"\\mathrm{P}(5\\le X\\le8)\"></span>,   <span data-math=\"\\mathrm{P}(5\\le X\\le7)\"></span></p><p>Explain your answer.</p><p><span class=\"marks\">(3)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\mathrm{P}(5\\le X\\le8)\"></span></p>",
+      "<p>Clear explanation includes why 4 is not included but 8 is</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\mathrm{P}(5\\le X\\le8)\"></span></p>",
+      "<p>Clear explanation includes why 4 is not included but 8 is</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\mathrm{P}(5\\le X\\le8)\"></span> <strong>[B1]</strong></p>",
+      "<p>Explains why 4 is not included <strong>[B1]</strong></p>",
+      "<p>Explains why 8 is included <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\mathrm{P}(5\\le X\\le8)\"></span></p>",
+      "<p>Clear explanation includes why 4 is not included but 8 is</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p><span data-math=\"\\mathrm{P}(5\\le X\\le8)\"></span> <strong>[B1]</strong></p><p>Explains why 4 is not included <strong>[B1]</strong></p><p>Explains why 8 is included <strong>[B1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-binomial-distribution/assessment/q3",
+    "question": "<p>The probability that Annie hits the target with a shot is 0.28. Find the least number of shots Annie must fire so that the probability of at least one successful shot is greater than 0.99.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p>Let X be the number of successful shots.<br><span data-math=\"X\\sim \\mathrm{B}(n, 0.28)\"></span><br><span data-math=\"\\mathrm{P}(X\\ge1)&gt;0.99\"></span><br><span data-math=\"1-\\mathrm{P}(X=0)&gt;0.99\"></span><br><span data-math=\"\\mathrm{P}(X=0)&lt;0.01\"></span><br><span data-math=\"(0.72)^n&lt;0.01\"></span><br><span data-math=\"0.72^{14}=0.0101\"></span> and <span data-math=\"0.72^{15}=0.00724\"></span><br>So the least number of shots is 15.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Let X be the number of successful shots.<br><span data-math=\"X\\sim \\mathrm{B}(n, 0.28)\"></span><br><span data-math=\"\\mathrm{P}(X\\ge1)&gt;0.99\"></span><br><span data-math=\"1-\\mathrm{P}(X=0)&gt;0.99\"></span><br><span data-math=\"\\mathrm{P}(X=0)&lt;0.01\"></span><br><span data-math=\"(0.72)^n&lt;0.01\"></span><br><span data-math=\"0.72^{14}=0.0101\"></span> and <span data-math=\"0.72^{15}=0.00724\"></span><br>So the least number of shots is 15.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"1-\\mathrm{P}(X=0)&gt;0.99\"></span>, i.e. <span data-math=\"\\mathrm{P}(X=0)&lt;0.01\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"(0.72)^n&lt;0.01\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"0.72^{14}=0.0101\"></span> and <span data-math=\"0.72^{15}=0.00724\"></span> <strong>[A1]</strong></p>",
+      "<p>Least number of shots is 15 <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>Let X be the number of successful shots.<br><span data-math=\"X\\sim \\mathrm{B}(n, 0.28)\"></span><br><span data-math=\"\\mathrm{P}(X\\ge1)&gt;0.99\"></span><br><span data-math=\"1-\\mathrm{P}(X=0)&gt;0.99\"></span><br><span data-math=\"\\mathrm{P}(X=0)&lt;0.01\"></span><br><span data-math=\"(0.72)^n&lt;0.01\"></span><br><span data-math=\"0.72^{14}=0.0101\"></span> and <span data-math=\"0.72^{15}=0.00724\"></span><br>So the least number of shots is 15.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1] [A1]</summary><p><span data-math=\"1-\\mathrm{P}(X=0)&gt;0.99\"></span>, i.e. <span data-math=\"\\mathrm{P}(X=0)&lt;0.01\"></span> <strong>[M1]</strong></p><p><span data-math=\"(0.72)^n&lt;0.01\"></span> <strong>[M1]</strong></p><p><span data-math=\"0.72^{14}=0.0101\"></span> and <span data-math=\"0.72^{15}=0.00724\"></span> <strong>[A1]</strong></p><p>Least number of shots is 15 <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-binomial-distribution/assessment/q4",
+    "question": "<p>The probability that a newborn baby is a boy is 0.52. Find the probability that in a family of 6 children there are more girls than boys.</p><p><span class=\"marks\">(3)</span></p>",
+    "steps": [
+      "<p>Let X be the number of boys<br><span data-math=\"X\\sim \\mathrm{B}(6, 0.52)\"></span><br>There are more girls than boys if X = 0, 1 or 2.<br>Probability <span data-math=\"=\\mathrm{P}(X\\le2)\"></span><br><span data-math=\"=0.307\"></span> (3 s.f.)</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Let X be the number of boys<br><span data-math=\"X\\sim \\mathrm{B}(6, 0.52)\"></span><br>There are more girls than boys if X = 0, 1 or 2.<br>Probability <span data-math=\"=\\mathrm{P}(X\\le2)\"></span><br><span data-math=\"=0.307\"></span> (3 s.f.)</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"X\\sim \\mathrm{B}(6, 0.52)\"></span> <strong>[B1]</strong></p>",
+      "<p>More girls than boys if X = 0, 1 or 2: <span data-math=\"\\mathrm{P}(X\\le2)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"0.307\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>Let X be the number of boys<br><span data-math=\"X\\sim \\mathrm{B}(6, 0.52)\"></span><br>There are more girls than boys if X = 0, 1 or 2.<br>Probability <span data-math=\"=\\mathrm{P}(X\\le2)\"></span><br><span data-math=\"=0.307\"></span> (3 s.f.)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1]</summary><p><span data-math=\"X\\sim \\mathrm{B}(6, 0.52)\"></span> <strong>[B1]</strong></p><p>More girls than boys if X = 0, 1 or 2: <span data-math=\"\\mathrm{P}(X\\le2)\"></span> <strong>[M1]</strong></p><p><span data-math=\"0.307\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-binomial-distribution/assessment/q5",
+    "question": "<p>A discrete random variable <span data-math=\"X\"></span> is such that <span data-math=\"X\\sim \\mathrm{B}(n, 0.4)\"></span> and <span data-math=\"\\mathrm{P}(X\\ge1)=0.8704\"></span>. Find <span data-math=\"n\"></span>.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"X\\sim \\mathrm{B}(n, 0.4)\"></span><br><span data-math=\"\\mathrm{P}(X\\ge1)=0.8704\"></span><br><span data-math=\"1-\\mathrm{P}(X=0)=0.8704\"></span><br><span data-math=\"\\mathrm{P}(X=0)=0.1296\"></span><br><span data-math=\"0.6^n=0.1296\"></span><br><span data-math=\"n=4\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"X\\sim \\mathrm{B}(n, 0.4)\"></span><br><span data-math=\"\\mathrm{P}(X\\ge1)=0.8704\"></span><br><span data-math=\"1-\\mathrm{P}(X=0)=0.8704\"></span><br><span data-math=\"\\mathrm{P}(X=0)=0.1296\"></span><br><span data-math=\"0.6^n=0.1296\"></span><br><span data-math=\"n=4\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"1-\\mathrm{P}(X=0)=0.8704\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(X=0)=0.1296\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"0.6^n=0.1296\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"n=4\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"X\\sim \\mathrm{B}(n, 0.4)\"></span><br><span data-math=\"\\mathrm{P}(X\\ge1)=0.8704\"></span><br><span data-math=\"1-\\mathrm{P}(X=0)=0.8704\"></span><br><span data-math=\"\\mathrm{P}(X=0)=0.1296\"></span><br><span data-math=\"0.6^n=0.1296\"></span><br><span data-math=\"n=4\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p><span data-math=\"1-\\mathrm{P}(X=0)=0.8704\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\mathrm{P}(X=0)=0.1296\"></span> <strong>[A1]</strong></p><p><span data-math=\"0.6^n=0.1296\"></span> <strong>[M1]</strong></p><p><span data-math=\"n=4\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-binomial-distribution/assessment/q6",
+    "question": "<p>The random variable X represents the score after a single roll of a biased six-sided die for which <span data-math=\"P(X=n)=kn\"></span> for <span data-math=\"n=1, 2, 3, 4, 5, 6\"></span> and constant <span data-math=\"k\"></span>.</p><ol type=\"a\"><li>Find the value of the constant <span data-math=\"k\"></span>. [2]</li><li>The die is rolled 20 times. Calculate the probability that the score is greater than 4 on more than half of the rolls. [4]</li></ol><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"k(1+2+3+4+5+6)=1\\Rightarrow k=\\dfrac{1}{21}\"></span></p>",
+      "<p>(b) Let the random variable Y represent the number of 5s and 6s.<br>Then <span data-math=\"Y\\sim \\mathrm{B}(20, \\tfrac{11}{21})\"></span><br><span data-math=\"\\mathrm{P}(Y&gt;10)=1-\\mathrm{P}(Y\\le10)\"></span><br><span data-math=\"=1-0.5028\"></span><br><span data-math=\"=0.497\"></span> (3 s.f.)</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"k(1+2+3+4+5+6)=1\\Rightarrow k=\\dfrac{1}{21}\"></span></p>",
+      "<p>(b) Let the random variable Y represent the number of 5s and 6s.<br>Then <span data-math=\"Y\\sim \\mathrm{B}(20, \\tfrac{11}{21})\"></span><br><span data-math=\"\\mathrm{P}(Y&gt;10)=1-\\mathrm{P}(Y\\le10)\"></span><br><span data-math=\"=1-0.5028\"></span><br><span data-math=\"=0.497\"></span> (3 s.f.)</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"k(1+2+3+4+5+6)=1\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"k=\\dfrac{1}{21}\"></span> <strong>[A1]</strong></p>",
+      "<p>Probability of a 5 or a 6 is <span data-math=\"\\dfrac{11}{21}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"Y\\sim \\mathrm{B}(20, \\tfrac{11}{21})\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(Y&gt;10)=1-\\mathrm{P}(Y\\le10)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"0.497\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"k(1+2+3+4+5+6)=1\\Rightarrow k=\\dfrac{1}{21}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p><span data-math=\"k(1+2+3+4+5+6)=1\"></span> <strong>[M1]</strong></p><p><span data-math=\"k=\\dfrac{1}{21}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(b) Let the random variable Y represent the number of 5s and 6s.<br>Then <span data-math=\"Y\\sim \\mathrm{B}(20, \\tfrac{11}{21})\"></span><br><span data-math=\"\\mathrm{P}(Y&gt;10)=1-\\mathrm{P}(Y\\le10)\"></span><br><span data-math=\"=1-0.5028\"></span><br><span data-math=\"=0.497\"></span> (3 s.f.)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [M1] [A1]</summary><p>Probability of a 5 or a 6 is <span data-math=\"\\dfrac{11}{21}\"></span> <strong>[B1]</strong></p><p><span data-math=\"Y\\sim \\mathrm{B}(20, \\tfrac{11}{21})\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\mathrm{P}(Y&gt;10)=1-\\mathrm{P}(Y\\le10)\"></span> <strong>[M1]</strong></p><p><span data-math=\"0.497\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-binomial-distribution/assessment/q7",
+    "question": "<p>Every weekday Mr Bullar, a teacher, leaves home early in the hope that his favourite car parking spot is available at school. On average he finds that he gets this spot on one day out of three. Let the random variable X represent the number of days in a working week of 5 days that Mr Bullar parks in his favourite spot.</p><ol type=\"a\"><li>In order to use a binomial distribution model for X, state one assumption you will need to make. [1]</li><li>Calculate the probability that Mr Bullar parks in his favourite spot on at least 2 weekdays in a given week. [3]</li></ol><p>There are seven school weeks in the next half term. Mr Bullar thinks it’s a good week if he parks in his favourite spot on more than one day in the week, otherwise he calls it a bad week.</p><ol type=\"a\" start=\"3\"><li>Calculate the probability that Mr Bullar has more good weeks than bad weeks next half term. [5]</li></ol><p><span class=\"marks\">(9)</span></p>",
+    "steps": [
+      "<p>(a) events are independent from one day to the next</p>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(X\\ge2)=1-\\mathrm{P}(X\\le1)\"></span><br><span data-math=\"=1-0.4609\"></span><br><span data-math=\"=0.539\"></span> (3 s.f.)</p>",
+      "<p>(c) Let the random variable Y represent the number of good weeks.<br>Then <span data-math=\"Y\\sim \\mathrm{B}(7, 0.539)\"></span><br><span data-math=\"\\mathrm{P}(Y\\ge4)=1-\\mathrm{P}(Y\\le3)\"></span><br><span data-math=\"=1-0.4152\"></span><br><span data-math=\"=0.585\"></span> (3 s.f.)</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) events are independent from one day to the next</p>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(X\\ge2)=1-\\mathrm{P}(X\\le1)\"></span><br><span data-math=\"=1-0.4609\"></span><br><span data-math=\"=0.539\"></span> (3 s.f.)</p>",
+      "<p>(c) Let the random variable Y represent the number of good weeks.<br>Then <span data-math=\"Y\\sim \\mathrm{B}(7, 0.539)\"></span><br><span data-math=\"\\mathrm{P}(Y\\ge4)=1-\\mathrm{P}(Y\\le3)\"></span><br><span data-math=\"=1-0.4152\"></span><br><span data-math=\"=0.585\"></span> (3 s.f.)</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Events are independent from one day to the next <strong>[B1]</strong></p>",
+      "<p><span data-math=\"X\\sim \\mathrm{B}(5, \\tfrac{1}{3})\"></span> and <span data-math=\"\\mathrm{P}(X\\ge2)=1-\\mathrm{P}(X\\le1)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(X\\le1)=0.4609\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"0.539\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"Y\\sim \\mathrm{B}(7, 0.539)\"></span> (their (b)) <strong>[B1]</strong></p>",
+      "<p>More good weeks than bad weeks: <span data-math=\"\\mathrm{P}(Y\\ge4)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1-\\mathrm{P}(Y\\le3)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(Y\\le3)=0.4152\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"0.585\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) events are independent from one day to the next</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1]</summary><p>Events are independent from one day to the next <strong>[B1]</strong></p></details>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(X\\ge2)=1-\\mathrm{P}(X\\le1)\"></span><br><span data-math=\"=1-0.4609\"></span><br><span data-math=\"=0.539\"></span> (3 s.f.)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p><span data-math=\"X\\sim \\mathrm{B}(5, \\tfrac{1}{3})\"></span> and <span data-math=\"\\mathrm{P}(X\\ge2)=1-\\mathrm{P}(X\\le1)\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\mathrm{P}(X\\le1)=0.4609\"></span> <strong>[A1]</strong></p><p><span data-math=\"0.539\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(c) Let the random variable Y represent the number of good weeks.<br>Then <span data-math=\"Y\\sim \\mathrm{B}(7, 0.539)\"></span><br><span data-math=\"\\mathrm{P}(Y\\ge4)=1-\\mathrm{P}(Y\\le3)\"></span><br><span data-math=\"=1-0.4152\"></span><br><span data-math=\"=0.585\"></span> (3 s.f.)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [M1] [A1] [A1]</summary><p><span data-math=\"Y\\sim \\mathrm{B}(7, 0.539)\"></span> (their (b)) <strong>[B1]</strong></p><p>More good weeks than bad weeks: <span data-math=\"\\mathrm{P}(Y\\ge4)\"></span> <strong>[M1]</strong></p><p><span data-math=\"1-\\mathrm{P}(Y\\le3)\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\mathrm{P}(Y\\le3)=0.4152\"></span> <strong>[A1]</strong></p><p><span data-math=\"0.585\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  }
+]
