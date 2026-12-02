@@ -1,0 +1,61 @@
+[
+  {
+    "id": "im/year1-stats-introducing-hypothesis-testing/level-2/q1",
+    "question": "<p>A school estimates the probability that a student gets an A or B pass in a Statistics exam to be 0.4. The school appoints a new teacher, who has never taught statistics before. The Head of Maths is concerned that the A and B pass-rate may decrease. Although all students passed in the following year, out of a group of 19 students only 2 got an A or B grade. Comment on the Head of Department’s concerns, by using a hypothesis test with a 5% significance level.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"p\"></span> be the probability that a student gets an A or B grade.</p>",
+      "<p><span data-math=\"\\mathrm{H}_0: p=0.4\"></span><br><span data-math=\"\\mathrm{H}_1: p&lt;0.4\"></span></p>",
+      "<p>Significance level = 5%</p>",
+      "<p>Let <span data-math=\"X\"></span> be the number of students who get an A or B grade<br>For <span data-math=\"X\\sim \\mathrm{B}(19, 0.4)\"></span>, <span data-math=\"\\mathrm{P}(X\\le2)=0.0055&lt;0.05\"></span><br>Reject <span data-math=\"\\mathrm{H}_0\"></span>. There is evidence to suggest that the A and B pass-rate has decreased.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-hypothesis-testing/level-2/q2",
+    "question": "<p>A coin is tossed 8 times and 6 heads come up. Test at the 5% significance level the hypothesis whether the coin is biased towards heads.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"p\"></span> be the probability of obtaining a head</p>",
+      "<p><span data-math=\"\\mathrm{H}_0: p=0.5\"></span><br><span data-math=\"\\mathrm{H}_1: p&gt;0.5\"></span></p>",
+      "<p>Significance level = 5%</p>",
+      "<p>Let <span data-math=\"X\"></span> be the number of heads obtained<br>For <span data-math=\"X\\sim \\mathrm{B}(8, 0.5)\"></span>, <span data-math=\"\\mathrm{P}(X\\ge6)=1-\\mathrm{P}(X\\le5)=1-0.8555=0.1445&gt;0.05\"></span><br>Do not reject <span data-math=\"\\mathrm{H}_0\"></span>. There is not sufficient evidence to suggest that the coin is biased towards heads.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-hypothesis-testing/level-2/q3",
+    "question": "<p>Repeat question 2 when the results give 12 heads from 16 throws of the coin.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"p\"></span> be the probability of obtaining a head</p>",
+      "<p><span data-math=\"\\mathrm{H}_0: p=0.5\"></span><br><span data-math=\"\\mathrm{H}_1: p&gt;0.5\"></span></p>",
+      "<p>Significance level = 5%</p>",
+      "<p>Let <span data-math=\"X\"></span> be the number of heads obtained<br>For <span data-math=\"X\\sim \\mathrm{B}(16, 0.5)\"></span>, <span data-math=\"\\mathrm{P}(X\\ge12)=1-\\mathrm{P}(X\\le11)=1-0.9616=0.0384&lt;0.05\"></span><br>Reject <span data-math=\"\\mathrm{H}_0\"></span>. There is evidence to suggest that the coin is biased towards heads.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-hypothesis-testing/level-2/q4",
+    "question": "<p>The probability that a certain type of seed germinates is estimated to be 0.75. A new batch of seeds is produced which appear to have a lower probability.<br>To check this, a sample of 16 seeds is tested and 8 germinate.<br>Is this evidence, at a 5% significance level of a reduction in the probability?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"p\"></span> be the probability that a seed germinates</p>",
+      "<p><span data-math=\"\\mathrm{H}_0: p=0.75\"></span><br><span data-math=\"\\mathrm{H}_1: p&lt;0.75\"></span><br>Significance level = 5%</p>",
+      "<p>Let <span data-math=\"X\"></span> be the number of seeds which germinate<br>For <span data-math=\"X\\sim \\mathrm{B}(16, 0.75)\"></span>, <span data-math=\"\\mathrm{P}(X\\le8)=0.0271&lt;0.05\"></span><br>Reject <span data-math=\"\\mathrm{H}_0\"></span>. There is evidence to suggest that the new batch has a lower germination rate.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-hypothesis-testing/level-2/q5",
+    "question": "<p>Using recent data provided by the low-cost airline Brianair, it is estimated that the probability that a passenger loses his suitcase on a flight is 0.05. From newspaper reports I think the figure is higher. On 25 different occasions I take a flight with Brianair. My luggage does not arrive on 3 occasions. Using a hypothesis test, with a significance level of 5%, does this data confirm my suspicions?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"p\"></span> be the probability that a passenger loses his suitcase</p>",
+      "<p><span data-math=\"\\mathrm{H}_0: p=0.05\"></span><br><span data-math=\"\\mathrm{H}_1: p&gt;0.05\"></span></p>",
+      "<p>Significance level = 5%.</p>",
+      "<p>Let <span data-math=\"X\"></span> be the number of times a passenger loses his suitcase<br>For <span data-math=\"X\\sim \\mathrm{B}(25, 0.05)\"></span>:<br><span data-math=\"\\mathrm{P}(X\\ge3)=1-\\mathrm{P}(X=0)-\\mathrm{P}(X=1)-\\mathrm{P}(X=2)\"></span><br><span data-math=\"=1-(0.95)^{25}-25(0.05)(0.95)^{24}-\\dfrac{25\\times24}{1\\times2}(0.05)^2(0.95)^{23}\"></span><br><span data-math=\"=0.1271\"></span><br><span data-math=\"&gt;0.05\"></span><br>Do not reject <span data-math=\"\\mathrm{H}_0\"></span>. There is not sufficient evidence to suggest that the true probability is greater than 0.05.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-hypothesis-testing/level-2/q6",
+    "question": "<p>Over a long period of time, it is found that a particular bus service is on time in 80% of journeys. The bus company claims that it has made improvements to the service and that the bus is now on time more often. I decide to test this at the 5% significance level.</p><ol type=\"i\"><li>Write down the null and alternative hypotheses that I should use.</li></ol><p>In my next 10 journeys, the bus is on time every time.</p><ol type=\"i\" start=\"2\"><li>Find the <span data-math=\"p\"></span>-value for this hypothesis test.</li><li>What is my conclusion?</li><li>Explain why this hypothesis test is unfair on the bus company, and state how many journeys I need to make so that it is possible that the null hypothesis could be rejected using the same significance level.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathrm{H}_0: p=0.8\"></span><br><span data-math=\"\\mathrm{H}_1: p&gt;0.8\"></span></p>",
+      "<p>(ii) Let <span data-math=\"X\"></span> be the number of times the bus is on time in 10 journeys<br><span data-math=\"X\\sim \\mathrm{B}(10, 0.8)\"></span><br><span data-math=\"\\mathrm{P}(X\\ge10)=\\mathrm{P}(X=10)\"></span><br><span data-math=\"=0.8^{10}\"></span><br><span data-math=\"=0.107\"></span><br>The p-value is 0.107</p>",
+      "<p>(iii) <span data-math=\"0.107&gt;0.05\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>. There is insufficient evidence that the bus is on time more than 80% of the time.</p>",
+      "<p>(iv) The null hypothesis was not rejected even though the bus was on time on every occasion, so it is not possible with this number of journeys to conclude that the service has improved.<br>The minimum number of journeys should be 14 since <span data-math=\"0.8^{14}&lt;0.05\"></span>, so it would then be possible to reject <span data-math=\"\\mathrm{H}_0\"></span> if the bus is on time on every occasion.</p>"
+    ]
+  }
+]

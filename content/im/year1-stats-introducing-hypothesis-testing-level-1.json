@@ -1,0 +1,38 @@
+[
+  {
+    "id": "im/year1-stats-introducing-hypothesis-testing/level-1/q1",
+    "question": "<p>Jessica complains that a dice she is using is biased so that she is less likely to get a 6. She decides to test at the 5% significance level the hypothesis that the dice is biased against a six.</p><ol type=\"i\"><li>Write down the null and alternative hypothesis that Jessica will use.</li></ol><p>Jessica throws the dice 20 times and gets just one six.</p><ol type=\"i\" start=\"2\"><li>Find the <span data-math=\"p\"></span>-value for this test.</li><li>What is Jessica’s conclusion?</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathrm{H}_0: p=\\tfrac{1}{6}\"></span><br><span data-math=\"\\mathrm{H}_1: p&lt;\\tfrac{1}{6}\"></span></p>",
+      "<p>(ii) Let <span data-math=\"X\"></span> be the number of sixes in 20 throws<br><span data-math=\"X\\sim \\mathrm{B}(20, \\tfrac{1}{6})\"></span><br><span data-math=\"\\mathrm{P}(X\\le1)=0.130\"></span><br>The p-value is 0.130</p>",
+      "<p>(iii) <span data-math=\"0.130&gt;0.05\"></span> so do not reject <span data-math=\"\\mathrm{H}_0\"></span>. There is insufficient evidence to suggest that the dice is biased.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-hypothesis-testing/level-1/q2",
+    "question": "<p>Hassan complains that a dice he is using is biased so that he is more likely to get a 1 than any other number. He decides to test at the 10% significance level the hypothesis that the dice is biased towards a 1.</p><ol type=\"i\"><li>Write down the null and alternative hypothesis that Hassan will use.</li></ol><p>Hassan throws the dice 12 times and gets 5 ones.</p><ol type=\"i\" start=\"2\"><li>Find the <span data-math=\"p\"></span>-value for this test.</li><li>What is Hassan’s conclusion?</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathrm{H}_0: p=\\tfrac{1}{6}\"></span><br><span data-math=\"\\mathrm{H}_1: p&gt;\\tfrac{1}{6}\"></span></p>",
+      "<p>(ii) Let <span data-math=\"X\"></span> be the number of ones in 12 throws<br><span data-math=\"X\\sim \\mathrm{B}(12, \\tfrac{1}{6})\"></span><br><span data-math=\"\\mathrm{P}(X\\ge5)=1-\\mathrm{P}(X\\le4)\"></span><br><span data-math=\"=1-0.9636\"></span><br><span data-math=\"=0.0364\"></span><br>The p-value is 0.0364</p>",
+      "<p>(iii) <span data-math=\"0.0364&lt;0.1\"></span> so reject <span data-math=\"\\mathrm{H}_0\"></span>. The evidence suggests that the dice is biased towards a 1.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-hypothesis-testing/level-1/q3",
+    "question": "<p>A bus company claims that a particular service is on time in 90% of journeys. I think it is less than this. I decide to test this at the 5% significance level.</p><ol type=\"i\"><li>Write down the null and alternative hypothesis that I should use.</li></ol><p>In my next 15 journeys, the bus is on time 10 times.</p><ol type=\"i\" start=\"2\"><li>Find the <span data-math=\"p\"></span>-value for this test.</li><li>What is my conclusion?</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathrm{H}_0: p=0.9\"></span><br><span data-math=\"\\mathrm{H}_1: p&lt;0.9\"></span></p>",
+      "<p>(ii) Let <span data-math=\"X\"></span> be the number of times the bus is on time in 15 journeys<br><span data-math=\"X\\sim \\mathrm{B}(15, 0.9)\"></span><br><span data-math=\"\\mathrm{P}(X\\le10)=0.012\"></span><br>The p-value is 0.012</p>",
+      "<p>(iii) <span data-math=\"0.012&lt;0.05\"></span> so reject <span data-math=\"\\mathrm{H}_0\"></span>. The evidence suggests that the bus is on time in less than 90% of journeys.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-hypothesis-testing/level-1/q4",
+    "question": "<p>Over a long period of time, it is found that a particular bus service is on time in 80% of journeys. The bus company claims that it has made improvements to the service and that the bus is now on time more often. I decide to test this at the 10% significance level.</p><ol type=\"i\"><li>Write down the null and alternative hypotheses that I should use.</li></ol><p>In my next 16 journeys, the bus is on time 15 times.</p><ol type=\"i\" start=\"2\"><li>Find the <span data-math=\"p\"></span>-value for this hypothesis test.</li><li>What is my conclusion?</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathrm{H}_0: p=0.8\"></span><br><span data-math=\"\\mathrm{H}_1: p&gt;0.8\"></span></p>",
+      "<p>(ii) Let <span data-math=\"X\"></span> be the number of times the bus is on time in 16 journeys<br><span data-math=\"X\\sim \\mathrm{B}(16, 0.8)\"></span><br><span data-math=\"\\mathrm{P}(X\\ge15)=1-\\mathrm{P}(X\\le14)\"></span><br><span data-math=\"=1-0.859\"></span><br><span data-math=\"=0.141\"></span><br>The p-value is 0.141</p>",
+      "<p>(iii) <span data-math=\"0.141&gt;0.1\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>. There is insufficient evidence that the bus is on time more than 80% of the time.</p>"
+    ]
+  }
+]
