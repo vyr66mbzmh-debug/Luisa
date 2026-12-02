@@ -18,6 +18,24 @@ app = load('luisa')
 usage = load('usage')
 
 class ToolingAcceptance(unittest.TestCase):
+    def test_pages_upload_preserves_duplicate_image_urls_and_manifest(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'assets').mkdir()
+            files = {}
+            for name, data in [('a.png', b'one'), ('b.png', b'one'), ('c.png', b'two')]:
+                key = 'assets/' + name
+                (root / key).write_bytes(data)
+                files[key] = {'sha256': app.digest(root / key)}
+            manifest = json.dumps({'edition': 'owner', 'files': files})
+            (root / 'build-manifest.json').write_text(manifest)
+            app.compact_pages_upload(root)
+            self.assertEqual((root / '_redirects').read_text(), '/assets/b.png /assets/a.png 200\n')
+            self.assertFalse((root / 'assets/b.png').exists())
+            self.assertEqual(app.digest(root / 'assets/a.png'), files['assets/b.png']['sha256'])
+            self.assertEqual((root / 'assets/c.png').read_bytes(), b'two')
+            self.assertEqual((root / 'build-manifest.json').read_text(), manifest)
+
     def test_public_boundary_excludes_docs_secrets_and_private_materials_DEV_006(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
