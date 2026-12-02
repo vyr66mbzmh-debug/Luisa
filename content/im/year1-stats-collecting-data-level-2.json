@@ -1,0 +1,39 @@
+[
+  {
+    "id": "im/year1-stats-collecting-data/level-2/q1",
+    "question": "<p>In the UK National Lottery, players choose six numbers from 1 to 59. There is a Lucky Dip option which allows the player to have six numbers chosen at random.</p><ol type=\"a\"><li>The population being sampled from is the numbers 1 to 59. What is the population mean?</li><li><p>A particular Lucky Dip selection consists of the numbers 1, 5, 8, 11, 15, 18.</p><ol type=\"i\"><li>What is the sample mean?</li><li>Is this sample biased? Give a reason for your answer.</li></ol></li></ol>",
+    "steps": [
+      "<p>(a) The median is 30. Because the set of numbers is symmetrically distributed about 30, the mean will also be 30.</p><p>OR The mean is <span data-math=\"\\dfrac{1+2+3+\\ldots+57+58+59}{59}=\\dfrac{\\dfrac{59}{2}\\times60}{59}=30\"></span></p>",
+      "<p>(b) (i) <span data-math=\"9\\tfrac{2}{3}\"></span></p>",
+      "<p>(ii) It is not possible to tell whether the sample is biased. It could have been chosen at random.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-collecting-data/level-2/q2",
+    "question": "<p>A researcher wants to find out what people who live in a particular town think about the local recycling facilities. Each of the following methods of taking a sample is biased. For each one, explain why it is biased.</p><ol type=\"a\"><li>Call people chosen at random from the telephone directory for the town.</li><li>Put an advert in the local paper asking for volunteers and choose at random from the volunteers.</li><li>Choose all people who come out of the local supermarket between 9am and 10am on a Monday.</li></ol>",
+    "steps": [
+      "<p>(a) This will not sample those who are ex-directory OR will not sample those without landlines.</p>",
+      "<p>(b) This will not sample those who do not read the local paper OR will only sample those who want to volunteer.</p>",
+      "<p>(c) This will not sample people who work at that time OR will not sample people who do not use the supermarket or shop online.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-collecting-data/level-2/q3",
+    "question": "<p>The NHAMCS survey collects information from a large random sample of hospital records for visits to emergency departments in the United States. The survey shows that 15.9% of such visits are by patients aged 65 and over. Four possible conclusions based on this information are given below. For each conclusion, decide whether it is justified and give a reason for your answer.</p><ol type=\"a\"><li>About 16% of the population of the United States is aged 65 and over.</li><li>About 16% of all visits to hospital emergency departments in the United States are made by people aged 65 and over.</li><li>About 16% of all visits to hospital emergency departments in the UK are made by people aged 65 and over.</li><li>About 8% of all visits to hospital emergency departments in the United States are made by females aged 65 and over.</li></ol>",
+    "steps": [
+      "<p>(a) Not justified, over 65s may be more (or less) likely than average to go to an emergency department.</p>",
+      "<p>(b) Justified, the sample is a large random sample and so is likely to be representative of the population.</p>",
+      "<p>(c) Not justified, the sample was from the US population, not the UK population – things may be different in the UK.</p>",
+      "<p>(d) Not justified, females may be more (or less) likely to visit an emergency department than males.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-collecting-data/level-2/q4",
+    "question": "<p>An inspector is responsible for inspecting the care homes for the elderly in a particular area. There are 500 care homes in the area. The inspector can inspect one care home each day. She has the right to visit any care home in the area without giving notice of her visit. For each of the following methods of deciding which care homes to visit, give one advantage and one disadvantage of the method.</p><ol type=\"a\"><li>List the care homes in alphabetical order and visit them in that order, one each day.</li><li>Each morning, choose a care home at random to visit.</li><li>If there have been complaints about any care home, visit it as soon as possible. On days when there are no care homes with complaints to visit, choose a care home at random from those which have not been inspected in the past year.</li></ol>",
+    "steps": [
+      "<p>(a) Advantage: all homes will be visited regularly.<br>Disadvantage: the pattern of visits may become known and the inspector might not see care homes as they usually are if they are expecting a visit.</p>",
+      "<p>(b) Advantage: prevents anyone knowing which home will be inspected next.<br>Disadvantage: some homes may not be visited for a long time.</p>",
+      "<p>(c) Advantage: concentrates on care homes which are more likely to have problems.<br>Disadvantage: if there are a lot of complaints, it may be a long time for some places with potential problems to be visited/ homes without complaints may not get visited at all and just because no-one has complained it does not mean that all is well.</p>"
+    ]
+  }
+]

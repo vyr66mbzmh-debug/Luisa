@@ -427,6 +427,145 @@ class PapersSelection(unittest.TestCase):
         cards.filter(has_text='Q3').locator('button[data-add]').click()
         self.assertIn('14 marks', self.page.locator('#papers-exam-summary').inner_text())
 
+    def test_integral_statistics_course_chapters_sections_resume_and_teacher_exam_assessments(self):
+        catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())['questions']
+        books = {
+            'Year 1 Statistics': dict(key='maths-a-level/maths-statistics-year-1', total=107, assessments=21, marks=147,
+                                      sections=(23, 4), chapters=[12, 5, 10, 8, 24, 34, 14],
+                                      section='Year 1 Statistics · Probability · working with probability · Level 3',
+                                      level='difficult', topic='Year 1 Statistics · Probability · Topic assessment'),
+            'Year 2 Statistics': dict(key='maths-a-level/maths-statistics-year-2', total=61, assessments=18, marks=133,
+                                      sections=(12, 3), chapters=[19, 15, 27],
+                                      section='Year 2 Statistics · Statistical hypothesis testing · testing for correlation · Level 3',
+                                      level='difficult', topic='Year 2 Statistics · Probability · Topic assessment'),
+        }
+        label = lambda q: q['imBook'] + ' · ' + (q['topicSummary'] + ' · Topic assessment' if q['kind'] == 'assessment' else q['topicSummary'])
+        statistics = [q for q in catalogue if q['imBook'] in books]
+        self.assertEqual(len(statistics), 168)
+        self.assertTrue(all(q['markScheme'] == 'editorial' for q in statistics if q['kind'] == 'assessment'))
+        self.assertEqual(len({q['sourceLabel'] for q in statistics}), 168)
+        self.page.unroute('**/papers-print.js')
+        self.page.unroute('**/im-catalogue.json')
+        self.page.reload()
+        self.page.wait_for_selector('#papers-source-im:enabled')
+        for source in ('practice', 'exam-style', 'past-papers'):
+            self.page.locator('#papers-source-' + source).uncheck()
+        self.page.locator('#papers-source-im').check()
+        options = lambda: self.page.locator('#papers-im-section option').all_text_contents()
+        pool = lambda: self.page.evaluate('LUISA_PAPERS_BUILDER.pool().map(q => q.id)')
+        # Further Maths never lists the Statistics books.
+        self.page.locator('#papers-course').select_option(label='Further Maths A Level')
+        self.assertFalse([o for o in options() if o.split(' · ')[0] in books])
+        self.page.locator('#papers-course').select_option(label='Maths A Level')
+        # The Pure and Mechanics books still list their own material only.
+        for key, title in (('maths-a-level/maths-pure-year-1', 'Year 1 Pure'), ('maths-a-level/maths-pure-year-2', 'Year 2 Pure'),
+                           ('maths-a-level/maths-mechanics-year-1', 'Year 1 Mechanics'),
+                           ('maths-a-level/maths-mechanics-year-2', 'Year 2 Mechanics')):
+            self.page.locator('#papers-book').select_option(key)
+            expected = [q for q in catalogue if any(k.startswith(key + '/') for k in q['chapterKeys'])]
+            self.assertCountEqual(pool(), [q['id'] for q in expected])
+            self.assertEqual({q['imBook'] for q in expected}, {title})
+        for book, spec in books.items():
+            with self.subTest(book=book):
+                own = [q for q in statistics if q['imBook'] == book]
+                practice_labels = {label(q) for q in own}
+                exam_labels = {label(q) for q in own if q['kind'] == 'assessment'}
+                self.assertEqual((len(own), len(practice_labels), len(exam_labels)), (spec['total'], *spec['sections']))
+                self.page.locator('#papers-book').select_option(spec['key'])
+                self.assertEqual(set(options()[1:]), practice_labels)
+                self.assertCountEqual(pool(), [q['id'] for q in own])
+                # Each textbook chapter filter returns exactly its mapped questions.
+                counts = []
+                for number in range(1, len(spec['chapters']) + 1):
+                    key = f"{spec['key']}/{number}"
+                    box = self.page.locator(f'#papers-topics input[value="{key}"]')
+                    box.check()
+                    mapped = [q for q in own if key in q['chapterKeys']]
+                    self.assertCountEqual(pool(), [q['id'] for q in mapped])
+                    self.assertEqual(set(options()[1:]), {label(q) for q in mapped})
+                    counts.append(len(mapped))
+                    box.uncheck()
+                self.assertEqual(counts, spec['chapters'])
+                self.page.locator('#papers-im-section').select_option(label=spec['section'])
+                rows = self.page.evaluate('LUISA_PAPERS_BUILDER.pool().map(q => [q.sourceKind, q.imBook, q.difficulty])')
+                self.assertTrue(rows)
+                self.assertTrue(all(row == ['im', book, spec['level']] for row in rows))
+                # The Integral checkbox hides and restores the book's material.
+                self.page.locator('#papers-im-section').select_option('')
+                self.page.locator('#papers-source-im').uncheck()
+                self.assertEqual(pool(), [])
+                self.assertTrue(self.page.locator('#papers-im-section-field').is_hidden())
+                self.page.locator('#papers-source-im').check()
+                self.assertCountEqual(pool(), [q['id'] for q in own])
+                # Last-visited course, book, chapter and section reopen after leaving the page.
+                number = len(spec['chapters'])
+                self.page.locator(f'#papers-topics input[value="{spec["key"]}/{number}"]').check()
+                section = self.page.locator('#papers-im-section option').nth(1).get_attribute('value')
+                self.page.locator('#papers-im-section').select_option(section)
+                remembered = pool()
+                self.page.goto(self.url)
+                self.page.wait_for_selector('#papers-source-im:enabled')
+                self.page.wait_for_function('LUISA_PAPERS_BUILDER.pool().length > 0')
+                self.assertEqual(self.page.locator('#papers-course').input_value(), 'maths-a-level')
+                self.assertEqual(self.page.locator('#papers-book').input_value(), spec['key'])
+                self.assertEqual(self.page.locator('#papers-im-section').input_value(), section)
+                self.assertTrue(self.page.locator(f'#papers-topics input[value="{spec["key"]}/{number}"]').is_checked())
+                self.assertEqual(pool(), remembered)
+                self.page.locator(f'#papers-topics input[value="{spec["key"]}/{number}"]').uncheck()
+                self.page.locator('#papers-im-section').select_option('')
+        # Teacher Exam mode lists only the topic assessments, all of them marked.
+        self.page.locator('#papers-exam > summary').click()
+        self.page.wait_for_function("document.querySelector('.generate-panel').inert")
+        self.assertTrue(self.page.locator('#papers-source-practice').is_disabled())
+        self.assertTrue(self.page.locator('#papers-source-exam-style').is_disabled())
+        for book, spec in books.items():
+            with self.subTest(teacher_exam=book):
+                own = [q for q in statistics if q['imBook'] == book]
+                marked = [q for q in own if q['kind'] == 'assessment']
+                self.assertEqual((len(marked), sum(q['marks'] for q in marked)), (spec['assessments'], spec['marks']))
+                self.page.locator('#papers-book').select_option(spec['key'])
+                self.assertEqual(set(options()[1:]), {label(q) for q in marked})
+                self.assertIn(f"{len(marked)} of {len(own)} questions", self.page.locator('#papers-exam-eligible').inner_text())
+                self.page.locator('#papers-im-section').select_option(label=spec['topic'])
+                chosen = sorted((q for q in marked if label(q) == spec['topic']), key=lambda q: q['questionNumber'])
+                self.page.locator('#papers-browse').click()
+                self.page.wait_for_function("document.querySelector('#papers-questions').getAttribute('aria-busy') === 'false'")
+                self.page.wait_for_selector('.question-card details summary')
+                cards = self.page.locator('.question-card')
+                self.assertEqual(cards.count(), len(chosen))
+                self.assertTrue(all(f'Probability {book} topic assessment' in text for text in cards.locator('.source-label').all_text_contents()))
+                for index in range(len(chosen)):
+                    self.assertEqual(cards.nth(index).locator('details summary').all_text_contents()[:1], ['Worked solution / Mark scheme'])
+                    self.assertEqual(cards.nth(index).locator('details').count(), 1 + cards.nth(index).locator('details details').count())
+                cards.filter(has_text='Q3').locator('button[data-add]').click()
+                self.assertIn(f"{chosen[2]['marks']} marks", self.page.locator('#papers-exam-summary').inner_text())
+                cards.filter(has_text='Q3').locator('button[data-add]').click()
+                self.page.locator('#papers-im-section').select_option('')
+
+    def test_integral_solution_tables_are_bordered_and_scroll_on_a_phone(self):
+        self.page.set_viewport_size({'width': 390, 'height': 844})
+        self.page.unroute('**/papers-print.js')
+        self.page.unroute('**/im-catalogue.json')
+        self.page.reload()
+        self.page.wait_for_selector('#papers-source-im:enabled')
+        for source in ('practice', 'exam-style', 'past-papers'):
+            self.page.locator('#papers-source-' + source).uncheck()
+        self.page.locator('#papers-source-im').check()
+        self.page.locator('#papers-course').select_option('maths-a-level')
+        self.page.locator('#papers-book').select_option('maths-a-level/maths-statistics-year-1')
+        self.page.locator('#papers-im-section').select_option(
+            label='Year 1 Statistics · Collecting and interpreting data · single variable data · Level 1')
+        self.page.locator('#papers-browse').click()
+        self.page.wait_for_function("document.querySelector('#papers-questions').getAttribute('aria-busy') === 'false'")
+        card = self.page.locator('.question-card').filter(has=self.page.locator('button[data-add="im/year1-stats-single-variable-data/level-1/q5"]'))
+        card.locator('details > summary').first.click()
+        tables = card.locator('details table')
+        tables.first.wait_for()
+        self.assertTrue(tables.evaluate_all("ns => ns.every(n => n.closest('.math-table') && parseFloat(getComputedStyle(n.querySelector('td')).paddingLeft) > 0)"))
+        lists = self.page.locator('.question-card').filter(has=self.page.locator('button[data-add="im/year1-stats-single-variable-data/level-1/q1"]'))
+        self.assertTrue(lists.evaluate("c => [...c.querySelectorAll('.katex-html')].every(n => n.getBoundingClientRect().right <= c.getBoundingClientRect().right + 1)"))
+        self.assertTrue(card.evaluate("c => [...c.querySelectorAll('table')].every(t => t.closest('.math-table').getBoundingClientRect().right <= c.getBoundingClientRect().right + 1)"))
+
     def test_old_madas_copies_and_difficulty_restore_to_their_survivors(self):
         self.page.unroute('**/madas-catalogue.json')
         self.page.unroute('**/papers-print.js')

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "im/year1-stats-probability-distributions/level-2/q1",
+    "question": "<p>A bag contains 2 red discs and 3 yellow discs. Two discs are removed without replacement. Let <span data-math=\"X\"></span> be the number of yellow discs removed.<br>Tabulate the probability distribution of <span data-math=\"X\"></span>.</p>",
+    "steps": [
+      "<img src=\"resources/im/year1-stats-probability-distributions-l2-q1-solution.svg\" alt=\"Tree diagram. First disc: R 2/5, Y 3/5. Second disc after R: R 1/4, Y 3/4. After Y: R 1/2, Y 1/2.\">",
+      "<p>P(0 yellow discs) = P(RR) <span data-math=\"=\\dfrac{2}{5}\\times\\dfrac{1}{4}=\\dfrac{1}{10}\"></span></p><p>P(1 yellow disc) = P(RY) + P(YR) <span data-math=\"=\\left(\\dfrac{2}{5}\\times\\dfrac{3}{4}\\right)+\\left(\\dfrac{3}{5}\\times\\dfrac{1}{2}\\right)=\\dfrac{3}{10}+\\dfrac{3}{10}=\\dfrac{3}{5}\"></span></p><p>P(2 yellow discs) = P(YY) <span data-math=\"=\\dfrac{3}{5}\\times\\dfrac{1}{2}=\\dfrac{3}{10}\"></span></p>",
+      "<table><thead><tr><th><span data-math=\"r\"></span></th><th>0</th><th>1</th><th>2</th></tr></thead><tbody><tr><td><span data-math=\"\\mathrm{P}(X=r)\"></span></td><td><span data-math=\"\\dfrac{1}{10}\"></span></td><td><span data-math=\"\\dfrac{3}{5}\"></span></td><td><span data-math=\"\\dfrac{3}{10}\"></span></td></tr></tbody></table>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-probability-distributions/level-2/q2",
+    "question": "<p>The probability distribution of a discrete random variable <span data-math=\"X\"></span> is given by</p><p><span data-math=\"\\mathrm{P}(X=r)=\\dfrac{r}{10}\"></span> for <span data-math=\"r=1, 2, 3, 4\"></span></p><p>Tabulate the probability distribution of <span data-math=\"X\"></span>.</p>",
+    "steps": [
+      "<table><thead><tr><th><span data-math=\"r\"></span></th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td><span data-math=\"\\mathrm{P}(X=r)\"></span></td><td><span data-math=\"\\dfrac{1}{10}\"></span></td><td><span data-math=\"\\dfrac{1}{5}\"></span></td><td><span data-math=\"\\dfrac{3}{10}\"></span></td><td><span data-math=\"\\dfrac{2}{5}\"></span></td></tr></tbody></table>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-probability-distributions/level-2/q3",
+    "question": "<p>The probability distribution of a discrete random variable <span data-math=\"Y\"></span> is given by</p><p><span data-math=\"\\mathrm{P}(Y=r)=kr\"></span> for <span data-math=\"r=2, 4, 6, 8\"></span></p><p>Find the value of <span data-math=\"k\"></span> and tabulate the probability distribution of <span data-math=\"Y\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"2k+4k+6k+8k=1\"></span><br><span data-math=\"20k=1\"></span><br><span data-math=\"k=\\dfrac{1}{20}\"></span></p>",
+      "<table><thead><tr><th><span data-math=\"r\"></span></th><th>2</th><th>4</th><th>6</th><th>8</th></tr></thead><tbody><tr><td><span data-math=\"\\mathrm{P}(Y=r)\"></span></td><td><span data-math=\"\\dfrac{1}{10}\"></span></td><td><span data-math=\"\\dfrac{1}{5}\"></span></td><td><span data-math=\"\\dfrac{3}{10}\"></span></td><td><span data-math=\"\\dfrac{2}{5}\"></span></td></tr></tbody></table>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-probability-distributions/level-2/q4",
+    "question": "<p>The probability distribution of a discrete random variable <span data-math=\"Z\"></span> is given by</p><p><span data-math=\"\\mathrm{P}(Z=r)=kr^2\"></span> for <span data-math=\"r=1, 2, 3, 4\"></span></p><p>Find the value of <span data-math=\"k\"></span> and tabulate the probability distribution of <span data-math=\"Z\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"k+4k+9k+16k=1\"></span><br><span data-math=\"30k=1\"></span><br><span data-math=\"k=\\dfrac{1}{30}\"></span></p>",
+      "<table><thead><tr><th><span data-math=\"r\"></span></th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td><span data-math=\"\\mathrm{P}(Z=r)\"></span></td><td><span data-math=\"\\dfrac{1}{30}\"></span></td><td><span data-math=\"\\dfrac{2}{15}\"></span></td><td><span data-math=\"\\dfrac{3}{10}\"></span></td><td><span data-math=\"\\dfrac{8}{15}\"></span></td></tr></tbody></table>"
+    ]
+  }
+]

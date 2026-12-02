@@ -446,6 +446,33 @@ def build(root=ROOT, output=None, profile='owner'):
     return output
 
 
+def compact_pages_upload(directory):
+    """Keep every public image URL and its manifest hash, using Pages' same-origin rewrites."""
+    manifest = json.loads((directory / 'build-manifest.json').read_text())
+    if manifest['edition'] != 'owner':
+        raise ValueError('Pages packaging requires the owner edition')
+    canonical = {}
+    aliases = {}
+    for name, metadata in sorted(manifest['files'].items()):
+        if re.fullmatch(r'assets/[a-zA-Z0-9_./-]+\.png', name):
+            original = canonical.setdefault(metadata['sha256'], name)
+            if name != original:
+                aliases[name] = original
+    redirects = directory / '_redirects'
+    if redirects.exists():
+        raise ValueError('Existing Pages routing rules must be preserved before adding image aliases')
+    if len(aliases) > 2000:
+        raise ValueError('Too many static Pages rewrite rules')
+    count = sum(p.is_file() for p in directory.rglob('*')) - len(aliases) + bool(aliases)
+    if count > 20000:
+        raise ValueError(f'Pages upload exceeds 20000 files after sharing duplicate images: {count}')
+    if aliases:
+        redirects.write_text(''.join(f'/{alias} /{original} 200\n' for alias, original in aliases.items()))
+        for alias in aliases:
+            (directory / alias).unlink()
+    emit('pages_upload_ready', files=count, image_aliases=len(aliases))
+
+
 def check_artifact(directory, profile, root=ROOT):
     directory = Path(directory).resolve()
     manifest_path = directory / 'build-manifest.json'
@@ -756,7 +783,9 @@ def main():
         import doctor
         raise SystemExit(doctor.main())
     if args.command in ('build', 'gate'):
-        build(output=args.output, profile=args.profile)
+        directory = build(output=args.output, profile=args.profile)
+        if os.environ.get('CF_PAGES') == '1' and args.profile == 'owner':
+            compact_pages_upload(directory)
     if args.command == 'serve':
         serve(args.directory, args.port)
     if args.command == 'check-artifact':

@@ -1,0 +1,208 @@
+[
+  {
+    "id": "im/year2-stats-statistical-hypothesis-testing/assessment/q1",
+    "question": "<ol type=\"a\"><li>State what is measured by the product moment correlation coefficient. [1]</li><li><p>Describe in words the correlation in the following three diagrams, and suggest a value for <span data-math=\"r\"></span> in each case:</p><p>(i)</p><img src=\"resources/im/year2-stats-statistical-hypothesis-testing-ta-q1-1.svg\" alt=\"Scatter diagram (i): eight points plotted on a squared grid with axes x and y.\"><p>(ii)</p><img src=\"resources/im/year2-stats-statistical-hypothesis-testing-ta-q1-2.svg\" alt=\"Scatter diagram (ii): eight points plotted on a squared grid with axes x and y.\"><p>(iii)</p><img src=\"resources/im/year2-stats-statistical-hypothesis-testing-ta-q1-3.svg\" alt=\"Scatter diagram (iii): eight points plotted on a squared grid with axes x and y.\"><p>[3]</p></li></ol><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p>(a) The PMCC measures a linear association between two variables.</p>",
+      "<p>(b) (i) Perfect negative correlation, <span data-math=\"r=-1\"></span><br>(ii) No correlation, <span data-math=\"r=0\"></span><br>(iii) Strong positive correlation, <span data-math=\"r=0.8\"></span> (accept <span data-math=\"0.6\\leq r\\leq 0.9\"></span>)</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) The PMCC measures a linear association between two variables.</p>",
+      "<p>(b) (i) Perfect negative correlation, <span data-math=\"r=-1\"></span><br>(ii) No correlation, <span data-math=\"r=0\"></span><br>(iii) Strong positive correlation, <span data-math=\"r=0.8\"></span> (accept <span data-math=\"0.6\\leq r\\leq 0.9\"></span>)</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>The PMCC measures a linear association between two variables <strong>[B1]</strong></p>",
+      "<p>(i) Perfect negative correlation, <span data-math=\"r=-1\"></span> <strong>[B1]</strong></p>",
+      "<p>(ii) No correlation, <span data-math=\"r=0\"></span> <strong>[B1]</strong></p>",
+      "<p>(iii) Strong positive correlation, <span data-math=\"r=0.8\"></span> (accept <span data-math=\"0.6\\leq r\\leq 0.9\"></span>) <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) The PMCC measures a linear association between two variables.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1]</summary><p>The PMCC measures a linear association between two variables <strong>[B1]</strong></p></details>",
+      "<p>(b) (i) Perfect negative correlation, <span data-math=\"r=-1\"></span><br>(ii) No correlation, <span data-math=\"r=0\"></span><br>(iii) Strong positive correlation, <span data-math=\"r=0.8\"></span> (accept <span data-math=\"0.6\\leq r\\leq 0.9\"></span>)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p>(i) Perfect negative correlation, <span data-math=\"r=-1\"></span> <strong>[B1]</strong></p><p>(ii) No correlation, <span data-math=\"r=0\"></span> <strong>[B1]</strong></p><p>(iii) Strong positive correlation, <span data-math=\"r=0.8\"></span> (accept <span data-math=\"0.6\\leq r\\leq 0.9\"></span>) <strong>[B1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-statistical-hypothesis-testing/assessment/q2",
+    "question": "<p>A survey of weather in a tropical region is undertaken and the data analysed. The product moment correlation coefficient between the daily mean temperature and the daily rainfall is calculated as 0.267 with a <span data-math=\"p\"></span>-value of 0.035. Stating your hypotheses clearly, use a 2.5% significance level to test whether or not there is evidence of a positive correlation between the daily mean temperature and the daily rainfall in the region.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho&gt;0\"></span><br>where <span data-math=\"\\rho\"></span> is the population correlation coefficient.</p>",
+      "<p><span data-math=\"0.025&lt;0.035\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>.</p>",
+      "<p>There is not enough evidence to say that there is a positive correlation between the daily mean temperature and the daily rainfall in the region.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho&gt;0\"></span><br>where <span data-math=\"\\rho\"></span> is the population correlation coefficient.</p>",
+      "<p><span data-math=\"0.025&lt;0.035\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>.</p>",
+      "<p>There is not enough evidence to say that there is a positive correlation between the daily mean temperature and the daily rainfall in the region.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span>, <span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho&gt;0\"></span>, where <span data-math=\"\\rho\"></span> is the population correlation coefficient <strong>[B1]</strong></p>",
+      "<p>Compares the significance level with the <span data-math=\"p\"></span>-value: <span data-math=\"0.025&lt;0.035\"></span> <strong>[M1]</strong></p>",
+      "<p>Do not reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[A1]</strong></p>",
+      "<p>There is not enough evidence to say that there is a positive correlation between the daily mean temperature and the daily rainfall in the region <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho&gt;0\"></span><br>where <span data-math=\"\\rho\"></span> is the population correlation coefficient.</p>",
+      "<p><span data-math=\"0.025&lt;0.035\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>.</p>",
+      "<p>There is not enough evidence to say that there is a positive correlation between the daily mean temperature and the daily rainfall in the region.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1] [A1]</summary><p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span>, <span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho&gt;0\"></span>, where <span data-math=\"\\rho\"></span> is the population correlation coefficient <strong>[B1]</strong></p><p>Compares the significance level with the <span data-math=\"p\"></span>-value: <span data-math=\"0.025&lt;0.035\"></span> <strong>[M1]</strong></p><p>Do not reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[A1]</strong></p><p>There is not enough evidence to say that there is a positive correlation between the daily mean temperature and the daily rainfall in the region <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-statistical-hypothesis-testing/assessment/q3",
+    "question": "<p>A sports scientist wishes to test whether those who are good at sprinting are also good at long jump. For a sample of 30 athletes, she records the time, <span data-math=\"t\"></span>, taken for them to run 100 m, and the distance, <span data-math=\"d\"></span>, jumped at long jump. She calculates the correlation coefficient, <span data-math=\"r\"></span>, for <span data-math=\"d\"></span> against <span data-math=\"t\"></span>, and finds that <span data-math=\"r=-0.35\"></span>.</p><ol type=\"a\"><li>Write down the null and alternative hypotheses for her test. Explain why the alternative hypothesis takes the form that it does. [3]</li><li>The critical value for a one-tailed test with <span data-math=\"n=30\"></span> at 5% significance level is 0.3061. Explain whether or not there is evidence for correlation in the population. [3]</li></ol><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho&lt;0\"></span><br>where <span data-math=\"\\rho\"></span> is the population correlation coefficient.</p>",
+      "<p>This is a one-tailed test as the scientist is looking for correlation in one direction.<br>She is looking for evidence that low sprinting times are associated with high jumping distances, so she is looking for negative correlation.</p>",
+      "<p>(b) <span data-math=\"0.35&gt;0.3061\"></span>, so reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is evidence to suggest there is negative correlation between sprinting times and jumping distances.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho&lt;0\"></span><br>where <span data-math=\"\\rho\"></span> is the population correlation coefficient.</p>",
+      "<p>This is a one-tailed test as the scientist is looking for correlation in one direction.<br>She is looking for evidence that low sprinting times are associated with high jumping distances, so she is looking for negative correlation.</p>",
+      "<p>(b) <span data-math=\"0.35&gt;0.3061\"></span>, so reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is evidence to suggest there is negative correlation between sprinting times and jumping distances.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span>, <span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho&lt;0\"></span>, where <span data-math=\"\\rho\"></span> is the population correlation coefficient <strong>[B1]</strong></p>",
+      "<p>This is a one-tailed test as the scientist is looking for correlation in one direction <strong>[B1]</strong></p>",
+      "<p>Low sprinting times associated with high jumping distances, so negative correlation <strong>[B1]</strong></p>",
+      "<p>Compares with the critical value: <span data-math=\"0.35&gt;0.3061\"></span> <strong>[M1]</strong></p>",
+      "<p>Reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[A1]</strong></p>",
+      "<p>There is evidence to suggest there is negative correlation between sprinting times and jumping distances <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho&lt;0\"></span><br>where <span data-math=\"\\rho\"></span> is the population correlation coefficient.</p>",
+      "<p>This is a one-tailed test as the scientist is looking for correlation in one direction.<br>She is looking for evidence that low sprinting times are associated with high jumping distances, so she is looking for negative correlation.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span>, <span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho&lt;0\"></span>, where <span data-math=\"\\rho\"></span> is the population correlation coefficient <strong>[B1]</strong></p><p>This is a one-tailed test as the scientist is looking for correlation in one direction <strong>[B1]</strong></p><p>Low sprinting times associated with high jumping distances, so negative correlation <strong>[B1]</strong></p></details>",
+      "<p>(b) <span data-math=\"0.35&gt;0.3061\"></span>, so reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is evidence to suggest there is negative correlation between sprinting times and jumping distances.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p>Compares with the critical value: <span data-math=\"0.35&gt;0.3061\"></span> <strong>[M1]</strong></p><p>Reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[A1]</strong></p><p>There is evidence to suggest there is negative correlation between sprinting times and jumping distances <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-statistical-hypothesis-testing/assessment/q4",
+    "question": "<p>The manufacturer claims that packets of pasta have a mass of 500 g. The masses are normally distributed and the standard deviation is known to be 5 g. An inspector wants to find out if the packets are underweight. She weighs 16 packets of cereal and finds that they have a total mass of 7955 g. Carry out a hypothesis test at the 2% level.</p><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}\\left(500,5^2\\right)\"></span><br><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(500,\\dfrac{5^2}{16}\\right)\"></span></p>",
+      "<p><span data-math=\"\\bar{x}=\\dfrac{7955}{16}=497.19\"></span></p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=500\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&lt;500\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean</p>",
+      "<p><em>Method 1 (p-values)</em><br><span data-math=\"\\mathrm{P}\\left(\\bar{X}&lt;497.19\\right)=0.012\"></span><br><span data-math=\"0.012&lt;0.02\"></span></p>",
+      "<p><em>Method 2 (critical region)</em><br>Using a calculator, the inverse normal for 0.02 is 497.43<br>Critical region is <span data-math=\"\\bar{X}&lt;497.43\"></span><br>The sample mean lies in the critical region.</p>",
+      "<p>Reject <span data-math=\"\\mathrm{H}_0\"></span><br>There is sufficient evidence to say that the packets are underweight.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}\\left(500,5^2\\right)\"></span><br><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(500,\\dfrac{5^2}{16}\\right)\"></span></p>",
+      "<p><span data-math=\"\\bar{x}=\\dfrac{7955}{16}=497.19\"></span></p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=500\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&lt;500\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean</p>",
+      "<p><em>Method 1 (p-values)</em><br><span data-math=\"\\mathrm{P}\\left(\\bar{X}&lt;497.19\\right)=0.012\"></span><br><span data-math=\"0.012&lt;0.02\"></span></p>",
+      "<p><em>Method 2 (critical region)</em><br>Using a calculator, the inverse normal for 0.02 is 497.43<br>Critical region is <span data-math=\"\\bar{X}&lt;497.43\"></span><br>The sample mean lies in the critical region.</p>",
+      "<p>Reject <span data-math=\"\\mathrm{H}_0\"></span><br>There is sufficient evidence to say that the packets are underweight.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(500,\\dfrac{5^2}{16}\\right)\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\bar{x}=\\dfrac{7955}{16}=497.19\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=500\"></span>, <span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&lt;500\"></span>, where <span data-math=\"\\mu\"></span> is the population mean <strong>[B1]</strong></p>",
+      "<p>Method 1: attempts <span data-math=\"\\mathrm{P}\\left(\\bar{X}&lt;497.19\\right)\"></span>. Method 2: uses the inverse normal for 0.02 <strong>[M1]</strong></p>",
+      "<p>Method 1: 0.012. Method 2: critical region <span data-math=\"\\bar{X}&lt;497.43\"></span> <strong>[A1]</strong></p>",
+      "<p>Method 1: <span data-math=\"0.012&lt;0.02\"></span>. Method 2: the sample mean lies in the critical region. Reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[M1]</strong></p>",
+      "<p>There is sufficient evidence to say that the packets are underweight <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}\\left(500,5^2\\right)\"></span><br><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(500,\\dfrac{5^2}{16}\\right)\"></span></p>",
+      "<p><span data-math=\"\\bar{x}=\\dfrac{7955}{16}=497.19\"></span></p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=500\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&lt;500\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean</p>",
+      "<p><em>Method 1 (p-values)</em><br><span data-math=\"\\mathrm{P}\\left(\\bar{X}&lt;497.19\\right)=0.012\"></span><br><span data-math=\"0.012&lt;0.02\"></span></p>",
+      "<p><em>Method 2 (critical region)</em><br>Using a calculator, the inverse normal for 0.02 is 497.43<br>Critical region is <span data-math=\"\\bar{X}&lt;497.43\"></span><br>The sample mean lies in the critical region.</p>",
+      "<p>Reject <span data-math=\"\\mathrm{H}_0\"></span><br>There is sufficient evidence to say that the packets are underweight.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1] [M1] [A1] [M1] [A1]</summary><p><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(500,\\dfrac{5^2}{16}\\right)\"></span> <strong>[B1]</strong></p><p><span data-math=\"\\bar{x}=\\dfrac{7955}{16}=497.19\"></span> <strong>[B1]</strong></p><p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=500\"></span>, <span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&lt;500\"></span>, where <span data-math=\"\\mu\"></span> is the population mean <strong>[B1]</strong></p><p>Method 1: attempts <span data-math=\"\\mathrm{P}\\left(\\bar{X}&lt;497.19\\right)\"></span>. Method 2: uses the inverse normal for 0.02 <strong>[M1]</strong></p><p>Method 1: 0.012. Method 2: critical region <span data-math=\"\\bar{X}&lt;497.43\"></span> <strong>[A1]</strong></p><p>Method 1: <span data-math=\"0.012&lt;0.02\"></span>. Method 2: the sample mean lies in the critical region. Reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[M1]</strong></p><p>There is sufficient evidence to say that the packets are underweight <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-statistical-hypothesis-testing/assessment/q5",
+    "question": "<p>A driver wishes to improve his reaction time, which is a normally distributed random variable with mean 0.34 seconds and standard deviation 0.06 seconds.</p><p>The driver undertakes a training course. Afterwards, a random sample of 8 reaction times is taken and the times are as follows (in seconds).</p><table><tbody><tr><td>0.323</td><td>0.266</td><td>0.319</td><td>0.338</td><td>0.304</td><td>0.296</td><td>0.284</td><td>0.354</td></tr></tbody></table><p>Assuming that the underlying standard deviation has not changed, test at the 1% level whether the driver’s mean reaction time has decreased after the training course.</p><p><span class=\"marks\">(8)</span></p>",
+    "steps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}\\left(0.34,0.06^2\\right)\"></span><br><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(0.34,\\dfrac{0.06^2}{8}\\right)\"></span></p>",
+      "<p><span data-math=\"\\bar{x}=\\dfrac{2.484}{8}=0.3105\"></span></p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=0.34\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&lt;0.34\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean</p>",
+      "<p><em>Method 1 (p-values)</em><br><span data-math=\"\\mathrm{P}\\left(\\bar{X}&lt;0.3105\\right)=0.082\"></span><br><span data-math=\"0.01&lt;0.082\"></span></p>",
+      "<p><em>Method 2 (critical region)</em><br>Using a calculator, the inverse normal for 0.01 is 0.29<br>Critical region is <span data-math=\"\\bar{X}&lt;0.29\"></span><br>The sample mean does not lie in the critical region.</p>",
+      "<p>Do not reject <span data-math=\"\\mathrm{H}_0\"></span><br>There is insufficient evidence to say that the reaction time has decreased.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}\\left(0.34,0.06^2\\right)\"></span><br><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(0.34,\\dfrac{0.06^2}{8}\\right)\"></span></p>",
+      "<p><span data-math=\"\\bar{x}=\\dfrac{2.484}{8}=0.3105\"></span></p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=0.34\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&lt;0.34\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean</p>",
+      "<p><em>Method 1 (p-values)</em><br><span data-math=\"\\mathrm{P}\\left(\\bar{X}&lt;0.3105\\right)=0.082\"></span><br><span data-math=\"0.01&lt;0.082\"></span></p>",
+      "<p><em>Method 2 (critical region)</em><br>Using a calculator, the inverse normal for 0.01 is 0.29<br>Critical region is <span data-math=\"\\bar{X}&lt;0.29\"></span><br>The sample mean does not lie in the critical region.</p>",
+      "<p>Do not reject <span data-math=\"\\mathrm{H}_0\"></span><br>There is insufficient evidence to say that the reaction time has decreased.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(0.34,\\dfrac{0.06^2}{8}\\right)\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\bar{x}=\\dfrac{2.484}{8}=0.3105\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=0.34\"></span>, <span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&lt;0.34\"></span>, where <span data-math=\"\\mu\"></span> is the population mean <strong>[B1]</strong></p>",
+      "<p>Method 1: attempts <span data-math=\"\\mathrm{P}\\left(\\bar{X}&lt;0.3105\\right)\"></span>. Method 2: uses the inverse normal for 0.01 <strong>[M1]</strong></p>",
+      "<p>Method 1: 0.082. Method 2: critical region <span data-math=\"\\bar{X}&lt;0.29\"></span> <strong>[A1]</strong></p>",
+      "<p>Method 1: <span data-math=\"0.01&lt;0.082\"></span>. Method 2: the sample mean does not lie in the critical region <strong>[M1]</strong></p>",
+      "<p>Do not reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[A1]</strong></p>",
+      "<p>There is insufficient evidence to say that the reaction time has decreased <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}\\left(0.34,0.06^2\\right)\"></span><br><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(0.34,\\dfrac{0.06^2}{8}\\right)\"></span></p>",
+      "<p><span data-math=\"\\bar{x}=\\dfrac{2.484}{8}=0.3105\"></span></p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=0.34\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&lt;0.34\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean</p>",
+      "<p><em>Method 1 (p-values)</em><br><span data-math=\"\\mathrm{P}\\left(\\bar{X}&lt;0.3105\\right)=0.082\"></span><br><span data-math=\"0.01&lt;0.082\"></span></p>",
+      "<p><em>Method 2 (critical region)</em><br>Using a calculator, the inverse normal for 0.01 is 0.29<br>Critical region is <span data-math=\"\\bar{X}&lt;0.29\"></span><br>The sample mean does not lie in the critical region.</p>",
+      "<p>Do not reject <span data-math=\"\\mathrm{H}_0\"></span><br>There is insufficient evidence to say that the reaction time has decreased.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1] [M1] [A1] [M1] [A1] [A1]</summary><p><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(0.34,\\dfrac{0.06^2}{8}\\right)\"></span> <strong>[B1]</strong></p><p><span data-math=\"\\bar{x}=\\dfrac{2.484}{8}=0.3105\"></span> <strong>[B1]</strong></p><p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=0.34\"></span>, <span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&lt;0.34\"></span>, where <span data-math=\"\\mu\"></span> is the population mean <strong>[B1]</strong></p><p>Method 1: attempts <span data-math=\"\\mathrm{P}\\left(\\bar{X}&lt;0.3105\\right)\"></span>. Method 2: uses the inverse normal for 0.01 <strong>[M1]</strong></p><p>Method 1: 0.082. Method 2: critical region <span data-math=\"\\bar{X}&lt;0.29\"></span> <strong>[A1]</strong></p><p>Method 1: <span data-math=\"0.01&lt;0.082\"></span>. Method 2: the sample mean does not lie in the critical region <strong>[M1]</strong></p><p>Do not reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[A1]</strong></p><p>There is insufficient evidence to say that the reaction time has decreased <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-statistical-hypothesis-testing/assessment/q6",
+    "question": "<p>The heights of three year old children are thought to be normally distributed, with a mean of 90 cm and a standard deviation of 5 cm. A scientist wishes to determine whether the mean height has changed, using a sample of 15 children.</p><ol type=\"a\"><li>Stating your hypotheses clearly, find the critical region for a two-tailed test at the 10% significance level. [5]</li><li><p>A random sample of 15 children is taken and the following heights are measured:</p><table><tbody><tr><td>88</td><td>94</td><td>90</td><td>92</td><td>91</td></tr><tr><td>89</td><td>93</td><td>87</td><td>95</td><td>90</td></tr><tr><td>96</td><td>93</td><td>89</td><td>91</td><td>93</td></tr></tbody></table><p>Using your answer to (a), decide what conclusion the scientist should draw. [3]</p></li><li>Another scientist repeats the experiment with a larger sample, and tests for a change in mean height at both the 10% level and the 5% level. She finds that at the 10% level she should reject the null hypothesis but at the 5% level she should not reject the null hypothesis. Explain, with reference to the two significance levels, how it is possible for the same data to give two different conclusions. [3]</li></ol><p><span class=\"marks\">(11)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"X\\sim\\mathrm{N}\\left(90,5^2\\right)\"></span><br><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(90,\\dfrac{5^2}{15}\\right)\"></span></p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=90\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu\\neq 90\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean</p>",
+      "<p>Using a calculator, the inverse normal for 0.05 is 87.88 for the lower tail and 92.12 for the upper tail.<br>Critical region is <span data-math=\"\\bar{X}&lt;87.88\"></span> and <span data-math=\"\\bar{X}&gt;92.12\"></span></p>",
+      "<p>(b) <span data-math=\"\\bar{x}=\\dfrac{1371}{15}=91.4\"></span></p>",
+      "<p>The sample mean does not lie in the critical region.<br>Do not reject <span data-math=\"\\mathrm{H}_0\"></span><br>There is insufficient evidence to say that the mean height has changed.</p>",
+      "<p>(c) A hypothesis test does not give a definitive answer about whether the null hypothesis is true, instead it looks at the evidence about how likely it is to be true. The conclusion drawn depends upon the standard of evidence required. Rejecting the null hypothesis at the 10% level but not rejecting it at the 5% level means that there is a probability of between 5% and 10% of getting that sample mean if the null hypothesis is true.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"X\\sim\\mathrm{N}\\left(90,5^2\\right)\"></span><br><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(90,\\dfrac{5^2}{15}\\right)\"></span></p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=90\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu\\neq 90\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean</p>",
+      "<p>Using a calculator, the inverse normal for 0.05 is 87.88 for the lower tail and 92.12 for the upper tail.<br>Critical region is <span data-math=\"\\bar{X}&lt;87.88\"></span> and <span data-math=\"\\bar{X}&gt;92.12\"></span></p>",
+      "<p>(b) <span data-math=\"\\bar{x}=\\dfrac{1371}{15}=91.4\"></span></p>",
+      "<p>The sample mean does not lie in the critical region.<br>Do not reject <span data-math=\"\\mathrm{H}_0\"></span><br>There is insufficient evidence to say that the mean height has changed.</p>",
+      "<p>(c) A hypothesis test does not give a definitive answer about whether the null hypothesis is true, instead it looks at the evidence about how likely it is to be true. The conclusion drawn depends upon the standard of evidence required. Rejecting the null hypothesis at the 10% level but not rejecting it at the 5% level means that there is a probability of between 5% and 10% of getting that sample mean if the null hypothesis is true.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(90,\\dfrac{5^2}{15}\\right)\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=90\"></span>, <span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu\\neq 90\"></span>, where <span data-math=\"\\mu\"></span> is the population mean <strong>[B1]</strong></p>",
+      "<p>Uses the inverse normal for 0.05 in each tail <strong>[M1]</strong></p>",
+      "<p>87.88 for the lower tail and 92.12 for the upper tail <strong>[A1]</strong></p>",
+      "<p>Critical region is <span data-math=\"\\bar{X}&lt;87.88\"></span> and <span data-math=\"\\bar{X}&gt;92.12\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\bar{x}=\\dfrac{1371}{15}=91.4\"></span> <strong>[B1]</strong></p>",
+      "<p>The sample mean does not lie in the critical region, so do not reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[M1]</strong></p>",
+      "<p>There is insufficient evidence to say that the mean height has changed <strong>[A1]</strong></p>",
+      "<p>A hypothesis test does not give a definitive answer about whether the null hypothesis is true; it looks at the evidence about how likely it is to be true <strong>[B1]</strong></p>",
+      "<p>The conclusion drawn depends upon the standard of evidence required <strong>[B1]</strong></p>",
+      "<p>Rejecting at the 10% level but not at the 5% level means that there is a probability of between 5% and 10% of getting that sample mean if the null hypothesis is true <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"X\\sim\\mathrm{N}\\left(90,5^2\\right)\"></span><br><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(90,\\dfrac{5^2}{15}\\right)\"></span></p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=90\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu\\neq 90\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean</p>",
+      "<p>Using a calculator, the inverse normal for 0.05 is 87.88 for the lower tail and 92.12 for the upper tail.<br>Critical region is <span data-math=\"\\bar{X}&lt;87.88\"></span> and <span data-math=\"\\bar{X}&gt;92.12\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [M1] [A1] [A1]</summary><p><span data-math=\"\\bar{X}\\sim\\mathrm{N}\\left(90,\\dfrac{5^2}{15}\\right)\"></span> <strong>[B1]</strong></p><p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=90\"></span>, <span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu\\neq 90\"></span>, where <span data-math=\"\\mu\"></span> is the population mean <strong>[B1]</strong></p><p>Uses the inverse normal for 0.05 in each tail <strong>[M1]</strong></p><p>87.88 for the lower tail and 92.12 for the upper tail <strong>[A1]</strong></p><p>Critical region is <span data-math=\"\\bar{X}&lt;87.88\"></span> and <span data-math=\"\\bar{X}&gt;92.12\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(b) <span data-math=\"\\bar{x}=\\dfrac{1371}{15}=91.4\"></span></p>",
+      "<p>The sample mean does not lie in the critical region.<br>Do not reject <span data-math=\"\\mathrm{H}_0\"></span><br>There is insufficient evidence to say that the mean height has changed.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1]</summary><p><span data-math=\"\\bar{x}=\\dfrac{1371}{15}=91.4\"></span> <strong>[B1]</strong></p><p>The sample mean does not lie in the critical region, so do not reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[M1]</strong></p><p>There is insufficient evidence to say that the mean height has changed <strong>[A1]</strong></p></details>",
+      "<p>(c) A hypothesis test does not give a definitive answer about whether the null hypothesis is true, instead it looks at the evidence about how likely it is to be true. The conclusion drawn depends upon the standard of evidence required. Rejecting the null hypothesis at the 10% level but not rejecting it at the 5% level means that there is a probability of between 5% and 10% of getting that sample mean if the null hypothesis is true.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p>A hypothesis test does not give a definitive answer about whether the null hypothesis is true; it looks at the evidence about how likely it is to be true <strong>[B1]</strong></p><p>The conclusion drawn depends upon the standard of evidence required <strong>[B1]</strong></p><p>Rejecting at the 10% level but not at the 5% level means that there is a probability of between 5% and 10% of getting that sample mean if the null hypothesis is true <strong>[B1]</strong></p></details>"
+    ]
+  }
+]

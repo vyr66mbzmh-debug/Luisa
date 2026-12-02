@@ -1,0 +1,165 @@
+[
+  {
+    "id": "im/year1-stats-hypothesis-testing/assessment/q1",
+    "question": "<p><em>Planets</em> is the name given to a new box of chocolates. Each box contains 18 chocolates and each chocolate is one of four types: <em>Venus</em>, <em>Saturn</em>, <em>Jupiter</em> and <em>Neptune</em>. The same number of each type is manufactured but a random process is used to fill the boxes.</p><ol type=\"a\"><li>Find the probability that a box contains no more than 7 <em>Saturns</em>. [2]</li></ol><p>Through online forums it is clear that <em>Saturn</em> is the most popular. In order to increase sales, the manufacturer claims to have increased the proportion of <em>Saturns</em>. You decide to test the manufacturer’s claim by purchasing a box of <em>Planets</em>.</p><ol type=\"a\" start=\"2\"><li>The box contains 8 <em>Saturns</em>. Does this support the manufacturer’s claim at the 5% significance level? Write down your hypotheses clearly, state the p-value and show your working in full. [6]</li></ol><p><span class=\"marks\">(8)</span></p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"X\"></span> be the number of Saturns in a box.<br><span data-math=\"X\\sim \\mathrm{B}(18, 0.25)\"></span><br>From a calculator, <span data-math=\"\\mathrm{P}(X\\le7)=0.9431\"></span></p>",
+      "<p>(b) Let <span data-math=\"p\"></span> be the probability that a chocolate is a Saturn<br><span data-math=\"\\mathrm{H}_0: p=0.25\"></span><br><span data-math=\"\\mathrm{H}_1: p&gt;0.25\"></span><br>Significance level = 5%</p>",
+      "<p>For <span data-math=\"\\mathrm{B}(18, 0.25)\"></span>, <span data-math=\"\\mathrm{P}(X\\ge8)=1-\\mathrm{P}(X\\le7)\"></span><br><span data-math=\"=1-0.9431\"></span><br><span data-math=\"=0.0569\"></span></p>",
+      "<p>The p-value is 0.0569. This is greater than 0.05, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is not sufficient evidence to support the manufacturer’s claim to have increased the proportion of Saturns.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Let <span data-math=\"X\"></span> be the number of Saturns in a box.<br><span data-math=\"X\\sim \\mathrm{B}(18, 0.25)\"></span><br>From a calculator, <span data-math=\"\\mathrm{P}(X\\le7)=0.9431\"></span></p>",
+      "<p>(b) Let <span data-math=\"p\"></span> be the probability that a chocolate is a Saturn<br><span data-math=\"\\mathrm{H}_0: p=0.25\"></span><br><span data-math=\"\\mathrm{H}_1: p&gt;0.25\"></span><br>Significance level = 5%</p>",
+      "<p>For <span data-math=\"\\mathrm{B}(18, 0.25)\"></span>, <span data-math=\"\\mathrm{P}(X\\ge8)=1-\\mathrm{P}(X\\le7)\"></span><br><span data-math=\"=1-0.9431\"></span><br><span data-math=\"=0.0569\"></span></p>",
+      "<p>The p-value is 0.0569. This is greater than 0.05, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is not sufficient evidence to support the manufacturer’s claim to have increased the proportion of Saturns.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"X\\sim \\mathrm{B}(18, 0.25)\"></span> used <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(X\\le7)=0.9431\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{H}_0: p=0.25\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{H}_1: p&gt;0.25\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(X\\ge8)=1-\\mathrm{P}(X\\le7)\"></span> <strong>[M1]</strong></p>",
+      "<p>p-value <span data-math=\"0.0569\"></span> <strong>[A1]</strong></p>",
+      "<p>Compares <span data-math=\"0.0569\"></span> with <span data-math=\"0.05\"></span>: do not reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[M1]</strong></p>",
+      "<p>Not sufficient evidence to support the manufacturer’s claim to have increased the proportion of Saturns (in context) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) Let <span data-math=\"X\"></span> be the number of Saturns in a box.<br><span data-math=\"X\\sim \\mathrm{B}(18, 0.25)\"></span><br>From a calculator, <span data-math=\"\\mathrm{P}(X\\le7)=0.9431\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p><span data-math=\"X\\sim \\mathrm{B}(18, 0.25)\"></span> used <strong>[M1]</strong></p><p><span data-math=\"\\mathrm{P}(X\\le7)=0.9431\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(b) Let <span data-math=\"p\"></span> be the probability that a chocolate is a Saturn<br><span data-math=\"\\mathrm{H}_0: p=0.25\"></span><br><span data-math=\"\\mathrm{H}_1: p&gt;0.25\"></span><br>Significance level = 5%</p>",
+      "<p>For <span data-math=\"\\mathrm{B}(18, 0.25)\"></span>, <span data-math=\"\\mathrm{P}(X\\ge8)=1-\\mathrm{P}(X\\le7)\"></span><br><span data-math=\"=1-0.9431\"></span><br><span data-math=\"=0.0569\"></span></p>",
+      "<p>The p-value is 0.0569. This is greater than 0.05, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is not sufficient evidence to support the manufacturer’s claim to have increased the proportion of Saturns.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [M1] [A1] [M1] [A1]</summary><p><span data-math=\"\\mathrm{H}_0: p=0.25\"></span> <strong>[B1]</strong></p><p><span data-math=\"\\mathrm{H}_1: p&gt;0.25\"></span> <strong>[B1]</strong></p><p><span data-math=\"\\mathrm{P}(X\\ge8)=1-\\mathrm{P}(X\\le7)\"></span> <strong>[M1]</strong></p><p>p-value <span data-math=\"0.0569\"></span> <strong>[A1]</strong></p><p>Compares <span data-math=\"0.0569\"></span> with <span data-math=\"0.05\"></span>: do not reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[M1]</strong></p><p>Not sufficient evidence to support the manufacturer’s claim to have increased the proportion of Saturns (in context) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-hypothesis-testing/assessment/q2",
+    "question": "<p>The figures released by a social media platform said that 40% of Year 9 students in England had a registered username on the platform.</p><p>A school wishes to investigate whether or not the proportion of its Year 9 students signed up to the platform is 40%. A random sample of 20 Year 9 students was found to contain 12 who had a username.</p><p>Carry out a suitable hypothesis test at the 5% significance level, stating your hypothesis and conclusions carefully. Find the critical region for the test.</p><p><span class=\"marks\">(9)</span></p>",
+    "steps": [
+      "<p>Let <span data-math=\"p\"></span> be the probability that a Year 9 student has a username for the platform.</p>",
+      "<p><span data-math=\"\\mathrm{H}_0: p=0.4\"></span><br><span data-math=\"\\mathrm{H}_1: p\\ne0.4\"></span></p>",
+      "<p>Significance level = 5%</p>",
+      "<p>12 Year 9s registered, which is in the upper tail.<br>For <span data-math=\"\\mathrm{B}(20, 0.4)\"></span>, <span data-math=\"\\mathrm{P}(X\\ge12)=1-\\mathrm{P}(X\\le11)\"></span><br><span data-math=\"=1-0.9435\"></span><br><span data-math=\"=0.0565\"></span><br><span data-math=\"0.0565&gt;0.025\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is not sufficient evidence to suggest that the proportion of Year 9s in the school registered on the platform is different from 40%.</p>",
+      "<p>For the lower tail critical region, need the highest value of <span data-math=\"a\"></span> such that <span data-math=\"\\mathrm{P}(X\\le a)&lt;0.025\"></span>.<br>From a calculator, <span data-math=\"\\mathrm{P}(X\\le3)=0.0160\"></span><br><span data-math=\"\\mathrm{P}(X\\le4)=0.0510\"></span><br>so the highest value of <span data-math=\"a\"></span> is 3.</p>",
+      "<p>For the upper tail critical region, need the lowest value of <span data-math=\"b\"></span> such that<br><span data-math=\"\\mathrm{P}(X\\ge b)&lt;0.025\\Rightarrow1-\\mathrm{P}(X\\le b-1)&lt;0.025\"></span><br><span data-math=\"\\Rightarrow\\mathrm{P}(X\\le b-1)&gt;0.975\"></span><br>From a calculator, <span data-math=\"\\mathrm{P}(X\\le11)=0.9435\"></span><br><span data-math=\"\\mathrm{P}(X\\le12)=0.9790\"></span><br>The lowest value of <span data-math=\"b-1\"></span> is 12, so the lowest value of <span data-math=\"b\"></span> is 13.</p>",
+      "<p>The critical region is <span data-math=\"X\\le3\"></span> or <span data-math=\"X\\ge13\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Let <span data-math=\"p\"></span> be the probability that a Year 9 student has a username for the platform.</p>",
+      "<p><span data-math=\"\\mathrm{H}_0: p=0.4\"></span><br><span data-math=\"\\mathrm{H}_1: p\\ne0.4\"></span></p>",
+      "<p>Significance level = 5%</p>",
+      "<p>12 Year 9s registered, which is in the upper tail.<br>For <span data-math=\"\\mathrm{B}(20, 0.4)\"></span>, <span data-math=\"\\mathrm{P}(X\\ge12)=1-\\mathrm{P}(X\\le11)\"></span><br><span data-math=\"=1-0.9435\"></span><br><span data-math=\"=0.0565\"></span><br><span data-math=\"0.0565&gt;0.025\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is not sufficient evidence to suggest that the proportion of Year 9s in the school registered on the platform is different from 40%.</p>",
+      "<p>For the lower tail critical region, need the highest value of <span data-math=\"a\"></span> such that <span data-math=\"\\mathrm{P}(X\\le a)&lt;0.025\"></span>.<br>From a calculator, <span data-math=\"\\mathrm{P}(X\\le3)=0.0160\"></span><br><span data-math=\"\\mathrm{P}(X\\le4)=0.0510\"></span><br>so the highest value of <span data-math=\"a\"></span> is 3.</p>",
+      "<p>For the upper tail critical region, need the lowest value of <span data-math=\"b\"></span> such that<br><span data-math=\"\\mathrm{P}(X\\ge b)&lt;0.025\\Rightarrow1-\\mathrm{P}(X\\le b-1)&lt;0.025\"></span><br><span data-math=\"\\Rightarrow\\mathrm{P}(X\\le b-1)&gt;0.975\"></span><br>From a calculator, <span data-math=\"\\mathrm{P}(X\\le11)=0.9435\"></span><br><span data-math=\"\\mathrm{P}(X\\le12)=0.9790\"></span><br>The lowest value of <span data-math=\"b-1\"></span> is 12, so the lowest value of <span data-math=\"b\"></span> is 13.</p>",
+      "<p>The critical region is <span data-math=\"X\\le3\"></span> or <span data-math=\"X\\ge13\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\mathrm{H}_0: p=0.4\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{H}_1: p\\ne0.4\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(X\\ge12)=1-\\mathrm{P}(X\\le11)\"></span> for <span data-math=\"\\mathrm{B}(20, 0.4)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"0.0565\"></span> <strong>[A1]</strong></p>",
+      "<p>Compares with <span data-math=\"0.025\"></span> (two-tailed test): do not reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[M1]</strong></p>",
+      "<p>Not sufficient evidence that the proportion of Year 9s in the school registered on the platform is different from 40% (in context) <strong>[A1]</strong></p>",
+      "<p>Lower tail: <span data-math=\"\\mathrm{P}(X\\le3)=0.0160\"></span> and <span data-math=\"\\mathrm{P}(X\\le4)=0.0510\"></span> compared with <span data-math=\"0.025\"></span> <strong>[M1]</strong></p>",
+      "<p>Upper tail: <span data-math=\"\\mathrm{P}(X\\le11)=0.9435\"></span> and <span data-math=\"\\mathrm{P}(X\\le12)=0.9790\"></span> compared with <span data-math=\"0.975\"></span> <strong>[M1]</strong></p>",
+      "<p>Critical region <span data-math=\"X\\le3\"></span> or <span data-math=\"X\\ge13\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>Let <span data-math=\"p\"></span> be the probability that a Year 9 student has a username for the platform.</p>",
+      "<p><span data-math=\"\\mathrm{H}_0: p=0.4\"></span><br><span data-math=\"\\mathrm{H}_1: p\\ne0.4\"></span></p>",
+      "<p>Significance level = 5%</p>",
+      "<p>12 Year 9s registered, which is in the upper tail.<br>For <span data-math=\"\\mathrm{B}(20, 0.4)\"></span>, <span data-math=\"\\mathrm{P}(X\\ge12)=1-\\mathrm{P}(X\\le11)\"></span><br><span data-math=\"=1-0.9435\"></span><br><span data-math=\"=0.0565\"></span><br><span data-math=\"0.0565&gt;0.025\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is not sufficient evidence to suggest that the proportion of Year 9s in the school registered on the platform is different from 40%.</p>",
+      "<p>For the lower tail critical region, need the highest value of <span data-math=\"a\"></span> such that <span data-math=\"\\mathrm{P}(X\\le a)&lt;0.025\"></span>.<br>From a calculator, <span data-math=\"\\mathrm{P}(X\\le3)=0.0160\"></span><br><span data-math=\"\\mathrm{P}(X\\le4)=0.0510\"></span><br>so the highest value of <span data-math=\"a\"></span> is 3.</p>",
+      "<p>For the upper tail critical region, need the lowest value of <span data-math=\"b\"></span> such that<br><span data-math=\"\\mathrm{P}(X\\ge b)&lt;0.025\\Rightarrow1-\\mathrm{P}(X\\le b-1)&lt;0.025\"></span><br><span data-math=\"\\Rightarrow\\mathrm{P}(X\\le b-1)&gt;0.975\"></span><br>From a calculator, <span data-math=\"\\mathrm{P}(X\\le11)=0.9435\"></span><br><span data-math=\"\\mathrm{P}(X\\le12)=0.9790\"></span><br>The lowest value of <span data-math=\"b-1\"></span> is 12, so the lowest value of <span data-math=\"b\"></span> is 13.</p>",
+      "<p>The critical region is <span data-math=\"X\\le3\"></span> or <span data-math=\"X\\ge13\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [M1] [A1] [M1] [A1] [M1] [M1] [A1]</summary><p><span data-math=\"\\mathrm{H}_0: p=0.4\"></span> <strong>[B1]</strong></p><p><span data-math=\"\\mathrm{H}_1: p\\ne0.4\"></span> <strong>[B1]</strong></p><p><span data-math=\"\\mathrm{P}(X\\ge12)=1-\\mathrm{P}(X\\le11)\"></span> for <span data-math=\"\\mathrm{B}(20, 0.4)\"></span> <strong>[M1]</strong></p><p><span data-math=\"0.0565\"></span> <strong>[A1]</strong></p><p>Compares with <span data-math=\"0.025\"></span> (two-tailed test): do not reject <span data-math=\"\\mathrm{H}_0\"></span> <strong>[M1]</strong></p><p>Not sufficient evidence that the proportion of Year 9s in the school registered on the platform is different from 40% (in context) <strong>[A1]</strong></p><p>Lower tail: <span data-math=\"\\mathrm{P}(X\\le3)=0.0160\"></span> and <span data-math=\"\\mathrm{P}(X\\le4)=0.0510\"></span> compared with <span data-math=\"0.025\"></span> <strong>[M1]</strong></p><p>Upper tail: <span data-math=\"\\mathrm{P}(X\\le11)=0.9435\"></span> and <span data-math=\"\\mathrm{P}(X\\le12)=0.9790\"></span> compared with <span data-math=\"0.975\"></span> <strong>[M1]</strong></p><p>Critical region <span data-math=\"X\\le3\"></span> or <span data-math=\"X\\ge13\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-hypothesis-testing/assessment/q3",
+    "question": "<p>The school tombola at the Christmas Fayre displays a sign saying ‘1 in every 5 tickets is a winner’. Meghana, an A level Maths student, decides to test this claim.</p><ol type=\"a\"><li>State suitable null and alternative hypotheses for the test. [2]</li></ol><p>Meghana buys 12 tickets for the tombola and finds none of them are winning tickets.</p><ol type=\"a\" start=\"2\"><li>Carry out the hypothesis test at the 5% significance level, clearly stating the conclusion you draw. [5]</li><li>How many tickets would Meghana have to buy for the critical region to have a non-empty lower tail? [2]</li></ol><p><span class=\"marks\">(9)</span></p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"p\"></span> be the probability that a ticket is a winning ticket.<br><span data-math=\"\\mathrm{H}_0: p=\\tfrac{1}{5}\"></span><br><span data-math=\"\\mathrm{H}_1: p\\ne\\tfrac{1}{5}\"></span><br>Significance level = 5%</p>",
+      "<p>(b) Let <span data-math=\"Y\"></span> be the number of tickets that are winning tickets.<br><span data-math=\"Y\\sim \\mathrm{B}(12, 0.2)\"></span></p>",
+      "<p>For the lower tail, need the highest possible value of <span data-math=\"a\"></span> for which <span data-math=\"\\mathrm{P}(Y\\le a)&lt;0.025\"></span>.<br>From a calculator, <span data-math=\"\\mathrm{P}(Y\\le0)=0.0687\"></span>.<br>So the lower tail is empty.</p>",
+      "<p>For the upper tail, need the lowest possible value of <span data-math=\"b\"></span> for which<br><span data-math=\"\\mathrm{P}(Y\\ge b)&lt;0.025\\Rightarrow1-\\mathrm{P}(Y\\le b-1)&lt;0.025\"></span><br><span data-math=\"\\Rightarrow\\mathrm{P}(Y\\le b-1)&gt;0.975\"></span><br>From a calculator, <span data-math=\"\\mathrm{P}(Y\\le4)=0.9274\"></span><br><span data-math=\"\\mathrm{P}(Y\\le5)=0.9806\"></span><br>The lowest possible value of <span data-math=\"b-1\"></span> is 5, so the lowest possible value of <span data-math=\"b\"></span> is 6.</p>",
+      "<p>The critical region is <span data-math=\"Y\\ge6\"></span>.</p>",
+      "<p><span data-math=\"Y=0\"></span> which does not lie in the critical region, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>. There is not sufficient evidence to suggest that the proportion of winning tickets is different from <span data-math=\"\\tfrac{1}{5}\"></span>.</p>",
+      "<p>(c) For the lower tail to be non-empty, <span data-math=\"\\mathrm{P}(Y=0)&lt;0.025\"></span><br><span data-math=\"\\Rightarrow(0.8)^n&lt;0.025\"></span><br><span data-math=\"(0.8)^{16}=0.028\"></span><br><span data-math=\"(0.8)^{17}=0.023\"></span><br>so she would need to buy at least 17 tickets.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Let <span data-math=\"p\"></span> be the probability that a ticket is a winning ticket.<br><span data-math=\"\\mathrm{H}_0: p=\\tfrac{1}{5}\"></span><br><span data-math=\"\\mathrm{H}_1: p\\ne\\tfrac{1}{5}\"></span><br>Significance level = 5%</p>",
+      "<p>(b) Let <span data-math=\"Y\"></span> be the number of tickets that are winning tickets.<br><span data-math=\"Y\\sim \\mathrm{B}(12, 0.2)\"></span></p>",
+      "<p>For the lower tail, need the highest possible value of <span data-math=\"a\"></span> for which <span data-math=\"\\mathrm{P}(Y\\le a)&lt;0.025\"></span>.<br>From a calculator, <span data-math=\"\\mathrm{P}(Y\\le0)=0.0687\"></span>.<br>So the lower tail is empty.</p>",
+      "<p>For the upper tail, need the lowest possible value of <span data-math=\"b\"></span> for which<br><span data-math=\"\\mathrm{P}(Y\\ge b)&lt;0.025\\Rightarrow1-\\mathrm{P}(Y\\le b-1)&lt;0.025\"></span><br><span data-math=\"\\Rightarrow\\mathrm{P}(Y\\le b-1)&gt;0.975\"></span><br>From a calculator, <span data-math=\"\\mathrm{P}(Y\\le4)=0.9274\"></span><br><span data-math=\"\\mathrm{P}(Y\\le5)=0.9806\"></span><br>The lowest possible value of <span data-math=\"b-1\"></span> is 5, so the lowest possible value of <span data-math=\"b\"></span> is 6.</p>",
+      "<p>The critical region is <span data-math=\"Y\\ge6\"></span>.</p>",
+      "<p><span data-math=\"Y=0\"></span> which does not lie in the critical region, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>. There is not sufficient evidence to suggest that the proportion of winning tickets is different from <span data-math=\"\\tfrac{1}{5}\"></span>.</p>",
+      "<p>(c) For the lower tail to be non-empty, <span data-math=\"\\mathrm{P}(Y=0)&lt;0.025\"></span><br><span data-math=\"\\Rightarrow(0.8)^n&lt;0.025\"></span><br><span data-math=\"(0.8)^{16}=0.028\"></span><br><span data-math=\"(0.8)^{17}=0.023\"></span><br>so she would need to buy at least 17 tickets.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\mathrm{H}_0: p=\\tfrac{1}{5}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{H}_1: p\\ne\\tfrac{1}{5}\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"Y\\sim \\mathrm{B}(12, 0.2)\"></span> <strong>[B1]</strong></p>",
+      "<p>Lower tail: <span data-math=\"\\mathrm{P}(Y\\le0)=0.0687\"></span> compared with <span data-math=\"0.025\"></span>, so the lower tail is empty <strong>[M1]</strong></p>",
+      "<p>Upper tail: <span data-math=\"\\mathrm{P}(Y\\le4)=0.9274\"></span> and <span data-math=\"\\mathrm{P}(Y\\le5)=0.9806\"></span> compared with <span data-math=\"0.975\"></span> <strong>[M1]</strong></p>",
+      "<p>Critical region <span data-math=\"Y\\ge6\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"Y=0\"></span> not in the critical region: do not reject <span data-math=\"\\mathrm{H}_0\"></span>; not sufficient evidence that the proportion of winning tickets is different from <span data-math=\"\\tfrac{1}{5}\"></span> (in context) <strong>[A1]</strong></p>",
+      "<p><span data-math=\"(0.8)^n&lt;0.025\"></span>, with <span data-math=\"(0.8)^{16}=0.028\"></span> and <span data-math=\"(0.8)^{17}=0.023\"></span> <strong>[M1]</strong></p>",
+      "<p>At least 17 tickets <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) Let <span data-math=\"p\"></span> be the probability that a ticket is a winning ticket.<br><span data-math=\"\\mathrm{H}_0: p=\\tfrac{1}{5}\"></span><br><span data-math=\"\\mathrm{H}_1: p\\ne\\tfrac{1}{5}\"></span><br>Significance level = 5%</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1]</summary><p><span data-math=\"\\mathrm{H}_0: p=\\tfrac{1}{5}\"></span> <strong>[B1]</strong></p><p><span data-math=\"\\mathrm{H}_1: p\\ne\\tfrac{1}{5}\"></span> <strong>[B1]</strong></p></details>",
+      "<p>(b) Let <span data-math=\"Y\"></span> be the number of tickets that are winning tickets.<br><span data-math=\"Y\\sim \\mathrm{B}(12, 0.2)\"></span></p>",
+      "<p>For the lower tail, need the highest possible value of <span data-math=\"a\"></span> for which <span data-math=\"\\mathrm{P}(Y\\le a)&lt;0.025\"></span>.<br>From a calculator, <span data-math=\"\\mathrm{P}(Y\\le0)=0.0687\"></span>.<br>So the lower tail is empty.</p>",
+      "<p>For the upper tail, need the lowest possible value of <span data-math=\"b\"></span> for which<br><span data-math=\"\\mathrm{P}(Y\\ge b)&lt;0.025\\Rightarrow1-\\mathrm{P}(Y\\le b-1)&lt;0.025\"></span><br><span data-math=\"\\Rightarrow\\mathrm{P}(Y\\le b-1)&gt;0.975\"></span><br>From a calculator, <span data-math=\"\\mathrm{P}(Y\\le4)=0.9274\"></span><br><span data-math=\"\\mathrm{P}(Y\\le5)=0.9806\"></span><br>The lowest possible value of <span data-math=\"b-1\"></span> is 5, so the lowest possible value of <span data-math=\"b\"></span> is 6.</p>",
+      "<p>The critical region is <span data-math=\"Y\\ge6\"></span>.</p>",
+      "<p><span data-math=\"Y=0\"></span> which does not lie in the critical region, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>. There is not sufficient evidence to suggest that the proportion of winning tickets is different from <span data-math=\"\\tfrac{1}{5}\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [M1] [A1] [A1]</summary><p><span data-math=\"Y\\sim \\mathrm{B}(12, 0.2)\"></span> <strong>[B1]</strong></p><p>Lower tail: <span data-math=\"\\mathrm{P}(Y\\le0)=0.0687\"></span> compared with <span data-math=\"0.025\"></span>, so the lower tail is empty <strong>[M1]</strong></p><p>Upper tail: <span data-math=\"\\mathrm{P}(Y\\le4)=0.9274\"></span> and <span data-math=\"\\mathrm{P}(Y\\le5)=0.9806\"></span> compared with <span data-math=\"0.975\"></span> <strong>[M1]</strong></p><p>Critical region <span data-math=\"Y\\ge6\"></span> <strong>[A1]</strong></p><p><span data-math=\"Y=0\"></span> not in the critical region: do not reject <span data-math=\"\\mathrm{H}_0\"></span>; not sufficient evidence that the proportion of winning tickets is different from <span data-math=\"\\tfrac{1}{5}\"></span> (in context) <strong>[A1]</strong></p></details>",
+      "<p>(c) For the lower tail to be non-empty, <span data-math=\"\\mathrm{P}(Y=0)&lt;0.025\"></span><br><span data-math=\"\\Rightarrow(0.8)^n&lt;0.025\"></span><br><span data-math=\"(0.8)^{16}=0.028\"></span><br><span data-math=\"(0.8)^{17}=0.023\"></span><br>so she would need to buy at least 17 tickets.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p><span data-math=\"(0.8)^n&lt;0.025\"></span>, with <span data-math=\"(0.8)^{16}=0.028\"></span> and <span data-math=\"(0.8)^{17}=0.023\"></span> <strong>[M1]</strong></p><p>At least 17 tickets <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-hypothesis-testing/assessment/q4",
+    "question": "<p>Two Year 12 students, Jade and Yunus, are the cycling safety officers for their school. One day they examined the bicycle tyres of all the bikes in the school bike shed and were disappointed to find that 20% had at least one tyre with an unsafe tread. As a result, they decided to undertake a campaign, presenting assemblies to all students on the importance of road-safety and arranging for a related email to be sent to all parents.<br>At the start of the following term, 18 bikes were stopped at random on the way in to school and their tyres were inspected. Just one of the bikes had an unsafe tyre.</p><p>Jade and Yunus ask you to carry out a suitable hypothesis test to examine whether their campaign appears to have been successful.</p><ol type=\"a\"><li>State your hypotheses clearly, justifying the form of the alternative hypothesis. [2]</li><li>Carry out the test at the 5% significance level, stating your conclusions clearly. [3]</li><li>State, with a reason, the critical value for the test. [2]</li><li>Give a level of significance such that you would come to the opposite conclusion for your test. Explain your reasoning. [2]</li></ol><p><span class=\"marks\">(9)</span></p>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"p\"></span> be the probability that a bike has an unsafe tyre<br><span data-math=\"\\mathrm{H}_0: p=0.2\"></span><br><span data-math=\"\\mathrm{H}_1: p&lt;0.2\"></span><br>The alternative hypothesis takes this form because we are looking only at a possible decrease in the proportion of bikes with unsafe tyres.</p>",
+      "<p>(b) Significance level = 5%<br>Let <span data-math=\"Y\"></span> be the number of bikes with an unsafe tyre<br><span data-math=\"Y\\sim \\mathrm{B}(18, 0.2)\"></span><br><span data-math=\"\\mathrm{P}(Y\\le1)=0.0991\"></span><br>Probability <span data-math=\"&gt;0.05\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>. There is not sufficient evidence to suggest that there has been a reduction in the proportion of bikes with unsafe tyres.</p>",
+      "<p>(c) The critical value is 0, since <span data-math=\"\\mathrm{P}(Y=0)&lt;0.05\"></span>.</p>",
+      "<p>(d) For <span data-math=\"\\mathrm{H}_0\"></span> to be rejected, <span data-math=\"\\mathrm{P}(Y\\le1)\"></span> must be less than the significance level. So the significance level must be above 9.91%. So at the 10% level, <span data-math=\"\\mathrm{H}_0\"></span> would be rejected.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Let <span data-math=\"p\"></span> be the probability that a bike has an unsafe tyre<br><span data-math=\"\\mathrm{H}_0: p=0.2\"></span><br><span data-math=\"\\mathrm{H}_1: p&lt;0.2\"></span><br>The alternative hypothesis takes this form because we are looking only at a possible decrease in the proportion of bikes with unsafe tyres.</p>",
+      "<p>(b) Significance level = 5%<br>Let <span data-math=\"Y\"></span> be the number of bikes with an unsafe tyre<br><span data-math=\"Y\\sim \\mathrm{B}(18, 0.2)\"></span><br><span data-math=\"\\mathrm{P}(Y\\le1)=0.0991\"></span><br>Probability <span data-math=\"&gt;0.05\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>. There is not sufficient evidence to suggest that there has been a reduction in the proportion of bikes with unsafe tyres.</p>",
+      "<p>(c) The critical value is 0, since <span data-math=\"\\mathrm{P}(Y=0)&lt;0.05\"></span>.</p>",
+      "<p>(d) For <span data-math=\"\\mathrm{H}_0\"></span> to be rejected, <span data-math=\"\\mathrm{P}(Y\\le1)\"></span> must be less than the significance level. So the significance level must be above 9.91%. So at the 10% level, <span data-math=\"\\mathrm{H}_0\"></span> would be rejected.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\mathrm{H}_0: p=0.2\"></span> and <span data-math=\"\\mathrm{H}_1: p&lt;0.2\"></span> <strong>[B1]</strong></p>",
+      "<p>Justification: looking only at a possible decrease in the proportion of bikes with unsafe tyres <strong>[B1]</strong></p>",
+      "<p><span data-math=\"Y\\sim \\mathrm{B}(18, 0.2)\"></span> and <span data-math=\"\\mathrm{P}(Y\\le1)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(Y\\le1)=0.0991\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"0.0991&gt;0.05\"></span>: do not reject <span data-math=\"\\mathrm{H}_0\"></span>; not sufficient evidence of a reduction in the proportion of bikes with unsafe tyres (in context) <strong>[A1]</strong></p>",
+      "<p>Critical value is 0 <strong>[B1]</strong></p>",
+      "<p>Reason: <span data-math=\"\\mathrm{P}(Y=0)&lt;0.05\"></span> <strong>[B1]</strong></p>",
+      "<p>For <span data-math=\"\\mathrm{H}_0\"></span> to be rejected, <span data-math=\"\\mathrm{P}(Y\\le1)\"></span> must be less than the significance level, so the significance level must be above 9.91% <strong>[M1]</strong></p>",
+      "<p>A significance level above 9.91% given, e.g. at the 10% level <span data-math=\"\\mathrm{H}_0\"></span> would be rejected <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) Let <span data-math=\"p\"></span> be the probability that a bike has an unsafe tyre<br><span data-math=\"\\mathrm{H}_0: p=0.2\"></span><br><span data-math=\"\\mathrm{H}_1: p&lt;0.2\"></span><br>The alternative hypothesis takes this form because we are looking only at a possible decrease in the proportion of bikes with unsafe tyres.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1]</summary><p><span data-math=\"\\mathrm{H}_0: p=0.2\"></span> and <span data-math=\"\\mathrm{H}_1: p&lt;0.2\"></span> <strong>[B1]</strong></p><p>Justification: looking only at a possible decrease in the proportion of bikes with unsafe tyres <strong>[B1]</strong></p></details>",
+      "<p>(b) Significance level = 5%<br>Let <span data-math=\"Y\"></span> be the number of bikes with an unsafe tyre<br><span data-math=\"Y\\sim \\mathrm{B}(18, 0.2)\"></span><br><span data-math=\"\\mathrm{P}(Y\\le1)=0.0991\"></span><br>Probability <span data-math=\"&gt;0.05\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>. There is not sufficient evidence to suggest that there has been a reduction in the proportion of bikes with unsafe tyres.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p><span data-math=\"Y\\sim \\mathrm{B}(18, 0.2)\"></span> and <span data-math=\"\\mathrm{P}(Y\\le1)\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\mathrm{P}(Y\\le1)=0.0991\"></span> <strong>[A1]</strong></p><p><span data-math=\"0.0991&gt;0.05\"></span>: do not reject <span data-math=\"\\mathrm{H}_0\"></span>; not sufficient evidence of a reduction in the proportion of bikes with unsafe tyres (in context) <strong>[A1]</strong></p></details>",
+      "<p>(c) The critical value is 0, since <span data-math=\"\\mathrm{P}(Y=0)&lt;0.05\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1]</summary><p>Critical value is 0 <strong>[B1]</strong></p><p>Reason: <span data-math=\"\\mathrm{P}(Y=0)&lt;0.05\"></span> <strong>[B1]</strong></p></details>",
+      "<p>(d) For <span data-math=\"\\mathrm{H}_0\"></span> to be rejected, <span data-math=\"\\mathrm{P}(Y\\le1)\"></span> must be less than the significance level. So the significance level must be above 9.91%. So at the 10% level, <span data-math=\"\\mathrm{H}_0\"></span> would be rejected.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>For <span data-math=\"\\mathrm{H}_0\"></span> to be rejected, <span data-math=\"\\mathrm{P}(Y\\le1)\"></span> must be less than the significance level, so the significance level must be above 9.91% <strong>[M1]</strong></p><p>A significance level above 9.91% given, e.g. at the 10% level <span data-math=\"\\mathrm{H}_0\"></span> would be rejected <strong>[A1]</strong></p></details>"
+    ]
+  }
+]

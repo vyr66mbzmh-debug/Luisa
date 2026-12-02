@@ -1,0 +1,229 @@
+[
+  {
+    "id": "im/year2-stats-probability/assessment/q1",
+    "question": "<p>When Charlie and Robin play a game, they toss a coin to see who goes first. If it is a head then Charlie goes first; if it is a tail then Robin goes first. Charlie and Robin play four games and each time the coin shows a head. Robin claims that the coin is definitely biased. Calculate a relevant probability, and discuss the validity of Robin’s claim.</p><p><span class=\"marks\">(3)</span></p>",
+    "steps": [
+      "<p>The probability that the coin is a head on all four occasions is <span data-math=\"\\left(\\dfrac{1}{2}\\right)^{4}=\\dfrac{1}{16}\"></span>.</p>",
+      "<p>This is quite unlikely and therefore there is some evidence to suggest that the coin is biased. However, Robin claims that the coin is definitely biased, and this is not true. Once in every 16 times you would expect to get 4 heads (and once in every 8 times you would expect the coin to give the same result every time) even if the coin is not biased.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>The probability that the coin is a head on all four occasions is <span data-math=\"\\left(\\dfrac{1}{2}\\right)^{4}=\\dfrac{1}{16}\"></span>.</p>",
+      "<p>This is quite unlikely and therefore there is some evidence to suggest that the coin is biased. However, Robin claims that the coin is definitely biased, and this is not true. Once in every 16 times you would expect to get 4 heads (and once in every 8 times you would expect the coin to give the same result every time) even if the coin is not biased.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Attempts a relevant probability, e.g. <span data-math=\"\\left(\\frac{1}{2}\\right)^{4}\"></span> for a head on all four occasions <strong>[M1]</strong></p>",
+      "<p>Correct probability, e.g. <span data-math=\"\\frac{1}{16}\"></span> <strong>[A1]</strong></p>",
+      "<p>Discusses the claim: there is some evidence that the coin is biased, but it is not true that it is definitely biased, since this result would be expected sometimes even if the coin is not biased <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>The probability that the coin is a head on all four occasions is <span data-math=\"\\left(\\dfrac{1}{2}\\right)^{4}=\\dfrac{1}{16}\"></span>.</p>",
+      "<p>This is quite unlikely and therefore there is some evidence to suggest that the coin is biased. However, Robin claims that the coin is definitely biased, and this is not true. Once in every 16 times you would expect to get 4 heads (and once in every 8 times you would expect the coin to give the same result every time) even if the coin is not biased.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [B1]</summary><p>Attempts a relevant probability, e.g. <span data-math=\"\\left(\\frac{1}{2}\\right)^{4}\"></span> for a head on all four occasions <strong>[M1]</strong></p><p>Correct probability, e.g. <span data-math=\"\\frac{1}{16}\"></span> <strong>[A1]</strong></p><p>Discusses the claim: there is some evidence that the coin is biased, but it is not true that it is definitely biased, since this result would be expected sometimes even if the coin is not biased <strong>[B1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-probability/assessment/q2",
+    "question": "<p>The events <span data-math=\"A\"></span> and <span data-math=\"B\"></span> are such that <span data-math=\"\\mathrm{P}(A)=0.5\"></span>, <span data-math=\"\\mathrm{P}(B)=0.4\"></span>, <span data-math=\"\\mathrm{P}(A\\cup B)=0.7\"></span>. Find</p><ol type=\"a\"><li><span data-math=\"\\mathrm{P}(A\\cap B)\"></span> [1]</li><li><span data-math=\"\\mathrm{P}(A&#x27;\\cap B&#x27;)\"></span> [2]</li><li><span data-math=\"\\mathrm{P}(A&#x27;\\cup B)\"></span> [2]</li></ol><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<img src=\"resources/im/year2-stats-probability-ta-q2-solution.svg\" alt=\"Venn diagram with overlapping circles A and B inside a rectangle: 0.3 in A only, 0.2 in both, 0.2 in B only and 0.3 outside both circles.\">",
+      "<p>(a) <span data-math=\"\\mathrm{P}(A\\cup B)=\\mathrm{P}(A)+\\mathrm{P}(B)-\\mathrm{P}(A\\cap B)\"></span><br><span data-math=\"\\mathrm{P}(A\\cap B)=0.4+0.5-0.7=0.2\"></span></p>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(A&#x27;\\cap B&#x27;)=1-\\mathrm{P}(A\\cup B)\"></span><br><span data-math=\"\\mathrm{P}(A&#x27;\\cap B&#x27;)=1-0.7=0.3\"></span></p>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(A&#x27;\\cup B)=1-0.3=0.7\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<img src=\"resources/im/year2-stats-probability-ta-q2-solution.svg\" alt=\"Venn diagram with overlapping circles A and B inside a rectangle: 0.3 in A only, 0.2 in both, 0.2 in B only and 0.3 outside both circles.\">",
+      "<p>(a) <span data-math=\"\\mathrm{P}(A\\cup B)=\\mathrm{P}(A)+\\mathrm{P}(B)-\\mathrm{P}(A\\cap B)\"></span><br><span data-math=\"\\mathrm{P}(A\\cap B)=0.4+0.5-0.7=0.2\"></span></p>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(A&#x27;\\cap B&#x27;)=1-\\mathrm{P}(A\\cup B)\"></span><br><span data-math=\"\\mathrm{P}(A&#x27;\\cap B&#x27;)=1-0.7=0.3\"></span></p>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(A&#x27;\\cup B)=1-0.3=0.7\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\mathrm{P}(A\\cap B)=0.2\"></span> <strong>[B1]</strong></p>",
+      "<p>Uses <span data-math=\"1-\\mathrm{P}(A\\cup B)\"></span>, or identifies the region outside both circles <strong>[M1]</strong></p>",
+      "<p>0.3 <strong>[A1]</strong></p>",
+      "<p>A correct method for <span data-math=\"\\mathrm{P}(A&#x27;\\cup B)\"></span>, e.g. <span data-math=\"1-\"></span> their <span data-math=\"\\mathrm{P}(A\\cap B&#x27;)\"></span>, or adding the three relevant regions <strong>[M1]</strong></p>",
+      "<p>0.7 <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<img src=\"resources/im/year2-stats-probability-ta-q2-solution.svg\" alt=\"Venn diagram with overlapping circles A and B inside a rectangle: 0.3 in A only, 0.2 in both, 0.2 in B only and 0.3 outside both circles.\">",
+      "<p>(a) <span data-math=\"\\mathrm{P}(A\\cup B)=\\mathrm{P}(A)+\\mathrm{P}(B)-\\mathrm{P}(A\\cap B)\"></span><br><span data-math=\"\\mathrm{P}(A\\cap B)=0.4+0.5-0.7=0.2\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1]</summary><p><span data-math=\"\\mathrm{P}(A\\cap B)=0.2\"></span> <strong>[B1]</strong></p></details>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(A&#x27;\\cap B&#x27;)=1-\\mathrm{P}(A\\cup B)\"></span><br><span data-math=\"\\mathrm{P}(A&#x27;\\cap B&#x27;)=1-0.7=0.3\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>Uses <span data-math=\"1-\\mathrm{P}(A\\cup B)\"></span>, or identifies the region outside both circles <strong>[M1]</strong></p><p>0.3 <strong>[A1]</strong></p></details>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(A&#x27;\\cup B)=1-0.3=0.7\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>A correct method for <span data-math=\"\\mathrm{P}(A&#x27;\\cup B)\"></span>, e.g. <span data-math=\"1-\"></span> their <span data-math=\"\\mathrm{P}(A\\cap B&#x27;)\"></span>, or adding the three relevant regions <strong>[M1]</strong></p><p>0.7 <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-probability/assessment/q3",
+    "question": "<p>A delivery company charge differently for three sizes of parcel – small, medium and large – based on volume. They are considering changing the pricing structure to take into account the weight of the parcels, and do a survey to determine the weight distribution of the parcels of different sizes. The results are shown below.</p><table><thead><tr><th></th><th>Small weight</th><th>Medium weight</th><th>Large weight</th><th>Total</th></tr></thead><tbody><tr><td>Small volume</td><td>63</td><td>12</td><td>2</td><td>77</td></tr><tr><td>Medium volume</td><td>11</td><td>89</td><td>22</td><td>122</td></tr><tr><td>Large volume</td><td>5</td><td>37</td><td>51</td><td>93</td></tr><tr><td>Total</td><td>79</td><td>138</td><td>75</td><td>292</td></tr></tbody></table><ol type=\"a\"><li>Show that the probability that the parcel is in the same category for volume as it is for weight is <span data-math=\"\\dfrac{203}{292}\"></span>. [1]</li><li>Find the probability that the parcel is in the same category for weight as it is for volume given that it is in the category of medium for volume. [2]</li><li>Find the probability that the parcel is in the same category for weight as it is for volume given that it is in the category of small for weight. [2]</li><li>Find the probability that the parcel is in the category of large for volume given that it is in the same category for volume as it is for weight. [2]</li></ol><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p>(a) Number of parcels where the two categories match is <span data-math=\"63+89+51=203\"></span><br>There are a total of 292 parcels.<br>Therefore, probability of being in the same category is <span data-math=\"\\dfrac{203}{292}\"></span></p>",
+      "<p>(b) There are 122 parcels in the category of medium for volume.<br>Of these, 89 are in the same category for weight.<br>Therefore, probability is <span data-math=\"\\dfrac{89}{122}\"></span>.</p>",
+      "<p>(c) There are 79 parcels in the category of small by weight.<br>Of these, 63 are small by volume.<br>Therefore, probability is <span data-math=\"\\dfrac{63}{79}\"></span>.</p>",
+      "<p>(d) There are 203 parcels in the same category for both.<br>Of these, 51 are in the category of large.<br>Therefore, probability is <span data-math=\"\\dfrac{51}{203}\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) Number of parcels where the two categories match is <span data-math=\"63+89+51=203\"></span><br>There are a total of 292 parcels.<br>Therefore, probability of being in the same category is <span data-math=\"\\dfrac{203}{292}\"></span></p>",
+      "<p>(b) There are 122 parcels in the category of medium for volume.<br>Of these, 89 are in the same category for weight.<br>Therefore, probability is <span data-math=\"\\dfrac{89}{122}\"></span>.</p>",
+      "<p>(c) There are 79 parcels in the category of small by weight.<br>Of these, 63 are small by volume.<br>Therefore, probability is <span data-math=\"\\dfrac{63}{79}\"></span>.</p>",
+      "<p>(d) There are 203 parcels in the same category for both.<br>Of these, 51 are in the category of large.<br>Therefore, probability is <span data-math=\"\\dfrac{51}{203}\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Shows <span data-math=\"63+89+51=203\"></span> matching parcels out of a total of 292 <strong>[B1]</strong></p>",
+      "<p>Uses the 122 medium volume parcels as the total <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{89}{122}\"></span> <strong>[A1]</strong></p>",
+      "<p>Uses the 79 small weight parcels as the total <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{63}{79}\"></span> <strong>[A1]</strong></p>",
+      "<p>Uses the 203 parcels in the same category as the total <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{51}{203}\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) Number of parcels where the two categories match is <span data-math=\"63+89+51=203\"></span><br>There are a total of 292 parcels.<br>Therefore, probability of being in the same category is <span data-math=\"\\dfrac{203}{292}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1]</summary><p>Shows <span data-math=\"63+89+51=203\"></span> matching parcels out of a total of 292 <strong>[B1]</strong></p></details>",
+      "<p>(b) There are 122 parcels in the category of medium for volume.<br>Of these, 89 are in the same category for weight.<br>Therefore, probability is <span data-math=\"\\dfrac{89}{122}\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>Uses the 122 medium volume parcels as the total <strong>[M1]</strong></p><p><span data-math=\"\\dfrac{89}{122}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(c) There are 79 parcels in the category of small by weight.<br>Of these, 63 are small by volume.<br>Therefore, probability is <span data-math=\"\\dfrac{63}{79}\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>Uses the 79 small weight parcels as the total <strong>[M1]</strong></p><p><span data-math=\"\\dfrac{63}{79}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(d) There are 203 parcels in the same category for both.<br>Of these, 51 are in the category of large.<br>Therefore, probability is <span data-math=\"\\dfrac{51}{203}\"></span>.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>Uses the 203 parcels in the same category as the total <strong>[M1]</strong></p><p><span data-math=\"\\dfrac{51}{203}\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-probability/assessment/q4",
+    "question": "<p>A survey was done of a group of students, and it was found that <span data-math=\"\\dfrac{1}{3}\"></span> of them walked to school, and <span data-math=\"\\dfrac{2}{5}\"></span> of them always ate breakfast. Of those that walked to school, <span data-math=\"\\dfrac{11}{30}\"></span> always ate breakfast.</p><ol type=\"a\"><li>Find the probability that a student chosen at random from the group walks to school and always eats breakfast. [2]</li><li>Find the probability that a student chosen at random from the group always has breakfast given that they do not walk to school. [2]</li><li>Find the probability that a student chosen at random from the group does not walk to school and does not always eat breakfast. [2]</li><li>Determine with a reason whether the events of always eating breakfast and walking to school are independent. [2]</li></ol><p><span class=\"marks\">(8)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\mathrm{P}(W\\cap B)=\\mathrm{P}(W)\\times\\mathrm{P}(B\\mid W)\"></span><br><span data-math=\"\\mathrm{P}(W\\cap B)=\\dfrac{1}{3}\\times\\dfrac{11}{30}=\\dfrac{11}{90}\"></span></p>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(B)=\\mathrm{P}(W\\cap B)+\\mathrm{P}(W&#x27;\\cap B)\"></span><br><span data-math=\"\\mathrm{P}(W&#x27;\\cap B)=\\dfrac{2}{5}-\\dfrac{11}{90}=\\dfrac{5}{18}\"></span><br><span data-math=\"\\mathrm{P}(B\\mid W&#x27;)=\\dfrac{\\mathrm{P}(W&#x27;\\cap B)}{\\mathrm{P}(W&#x27;)}\"></span><br><span data-math=\"\\mathrm{P}(B\\mid W&#x27;)=\\dfrac{\\left(\\dfrac{5}{18}\\right)}{\\left(\\dfrac{2}{3}\\right)}=\\dfrac{5}{12}\"></span></p>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(W&#x27;\\cap B&#x27;)=\\mathrm{P}(W&#x27;)\\times\\mathrm{P}(B&#x27;\\mid W&#x27;)\"></span><br><span data-math=\"\\mathrm{P}(W&#x27;\\cap B&#x27;)=\\dfrac{2}{3}\\times\\dfrac{7}{12}=\\dfrac{7}{18}\"></span></p>",
+      "<p>(d) The events are not independent.</p>",
+      "<p>METHOD 1: <span data-math=\"\\mathrm{P}(W\\cap B)=\\dfrac{11}{90}\"></span><br><span data-math=\"\\mathrm{P}(W)\\times\\mathrm{P}(B)=\\dfrac{1}{3}\\times\\dfrac{2}{5}=\\dfrac{2}{15}\"></span><br><span data-math=\"\\mathrm{P}(W\\cap B)\\neq\\mathrm{P}(W)\\times\\mathrm{P}(B)\"></span></p>",
+      "<p>METHOD 2: <span data-math=\"\\mathrm{P}(B\\mid W)=\\dfrac{11}{30}\"></span><br><span data-math=\"\\mathrm{P}(B)=\\dfrac{2}{5}\"></span><br><span data-math=\"\\mathrm{P}(B\\mid W)\\neq\\mathrm{P}(B)\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mathrm{P}(W\\cap B)=\\mathrm{P}(W)\\times\\mathrm{P}(B\\mid W)\"></span><br><span data-math=\"\\mathrm{P}(W\\cap B)=\\dfrac{1}{3}\\times\\dfrac{11}{30}=\\dfrac{11}{90}\"></span></p>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(B)=\\mathrm{P}(W\\cap B)+\\mathrm{P}(W&#x27;\\cap B)\"></span><br><span data-math=\"\\mathrm{P}(W&#x27;\\cap B)=\\dfrac{2}{5}-\\dfrac{11}{90}=\\dfrac{5}{18}\"></span><br><span data-math=\"\\mathrm{P}(B\\mid W&#x27;)=\\dfrac{\\mathrm{P}(W&#x27;\\cap B)}{\\mathrm{P}(W&#x27;)}\"></span><br><span data-math=\"\\mathrm{P}(B\\mid W&#x27;)=\\dfrac{\\left(\\dfrac{5}{18}\\right)}{\\left(\\dfrac{2}{3}\\right)}=\\dfrac{5}{12}\"></span></p>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(W&#x27;\\cap B&#x27;)=\\mathrm{P}(W&#x27;)\\times\\mathrm{P}(B&#x27;\\mid W&#x27;)\"></span><br><span data-math=\"\\mathrm{P}(W&#x27;\\cap B&#x27;)=\\dfrac{2}{3}\\times\\dfrac{7}{12}=\\dfrac{7}{18}\"></span></p>",
+      "<p>(d) The events are not independent.</p>",
+      "<p>METHOD 1: <span data-math=\"\\mathrm{P}(W\\cap B)=\\dfrac{11}{90}\"></span><br><span data-math=\"\\mathrm{P}(W)\\times\\mathrm{P}(B)=\\dfrac{1}{3}\\times\\dfrac{2}{5}=\\dfrac{2}{15}\"></span><br><span data-math=\"\\mathrm{P}(W\\cap B)\\neq\\mathrm{P}(W)\\times\\mathrm{P}(B)\"></span></p>",
+      "<p>METHOD 2: <span data-math=\"\\mathrm{P}(B\\mid W)=\\dfrac{11}{30}\"></span><br><span data-math=\"\\mathrm{P}(B)=\\dfrac{2}{5}\"></span><br><span data-math=\"\\mathrm{P}(B\\mid W)\\neq\\mathrm{P}(B)\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\mathrm{P}(W)\\times\\mathrm{P}(B\\mid W)=\\dfrac{1}{3}\\times\\dfrac{11}{30}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{11}{90}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{\\mathrm{P}(W&#x27;\\cap B)}{\\mathrm{P}(W&#x27;)}\"></span> with <span data-math=\"\\mathrm{P}(W&#x27;\\cap B)=\\dfrac{2}{5}-\"></span> their <span data-math=\"\\dfrac{11}{90}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{5}{12}\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(W&#x27;)\\times\\mathrm{P}(B&#x27;\\mid W&#x27;)\"></span> using their (b), or an equivalent complete method <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{7}{18}\"></span> <strong>[A1]</strong></p>",
+      "<p>Compares <span data-math=\"\\mathrm{P}(W\\cap B)\"></span> with <span data-math=\"\\mathrm{P}(W)\\times\\mathrm{P}(B)\"></span>, or <span data-math=\"\\mathrm{P}(B\\mid W)\"></span> with <span data-math=\"\\mathrm{P}(B)\"></span> <strong>[M1]</strong></p>",
+      "<p>Correct values compared and the conclusion that the events are not independent <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mathrm{P}(W\\cap B)=\\mathrm{P}(W)\\times\\mathrm{P}(B\\mid W)\"></span><br><span data-math=\"\\mathrm{P}(W\\cap B)=\\dfrac{1}{3}\\times\\dfrac{11}{30}=\\dfrac{11}{90}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p><span data-math=\"\\mathrm{P}(W)\\times\\mathrm{P}(B\\mid W)=\\dfrac{1}{3}\\times\\dfrac{11}{30}\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\dfrac{11}{90}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(B)=\\mathrm{P}(W\\cap B)+\\mathrm{P}(W&#x27;\\cap B)\"></span><br><span data-math=\"\\mathrm{P}(W&#x27;\\cap B)=\\dfrac{2}{5}-\\dfrac{11}{90}=\\dfrac{5}{18}\"></span><br><span data-math=\"\\mathrm{P}(B\\mid W&#x27;)=\\dfrac{\\mathrm{P}(W&#x27;\\cap B)}{\\mathrm{P}(W&#x27;)}\"></span><br><span data-math=\"\\mathrm{P}(B\\mid W&#x27;)=\\dfrac{\\left(\\dfrac{5}{18}\\right)}{\\left(\\dfrac{2}{3}\\right)}=\\dfrac{5}{12}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p><span data-math=\"\\dfrac{\\mathrm{P}(W&#x27;\\cap B)}{\\mathrm{P}(W&#x27;)}\"></span> with <span data-math=\"\\mathrm{P}(W&#x27;\\cap B)=\\dfrac{2}{5}-\"></span> their <span data-math=\"\\dfrac{11}{90}\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\dfrac{5}{12}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(W&#x27;\\cap B&#x27;)=\\mathrm{P}(W&#x27;)\\times\\mathrm{P}(B&#x27;\\mid W&#x27;)\"></span><br><span data-math=\"\\mathrm{P}(W&#x27;\\cap B&#x27;)=\\dfrac{2}{3}\\times\\dfrac{7}{12}=\\dfrac{7}{18}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p><span data-math=\"\\mathrm{P}(W&#x27;)\\times\\mathrm{P}(B&#x27;\\mid W&#x27;)\"></span> using their (b), or an equivalent complete method <strong>[M1]</strong></p><p><span data-math=\"\\dfrac{7}{18}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(d) The events are not independent.</p>",
+      "<p>METHOD 1: <span data-math=\"\\mathrm{P}(W\\cap B)=\\dfrac{11}{90}\"></span><br><span data-math=\"\\mathrm{P}(W)\\times\\mathrm{P}(B)=\\dfrac{1}{3}\\times\\dfrac{2}{5}=\\dfrac{2}{15}\"></span><br><span data-math=\"\\mathrm{P}(W\\cap B)\\neq\\mathrm{P}(W)\\times\\mathrm{P}(B)\"></span></p>",
+      "<p>METHOD 2: <span data-math=\"\\mathrm{P}(B\\mid W)=\\dfrac{11}{30}\"></span><br><span data-math=\"\\mathrm{P}(B)=\\dfrac{2}{5}\"></span><br><span data-math=\"\\mathrm{P}(B\\mid W)\\neq\\mathrm{P}(B)\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>Compares <span data-math=\"\\mathrm{P}(W\\cap B)\"></span> with <span data-math=\"\\mathrm{P}(W)\\times\\mathrm{P}(B)\"></span>, or <span data-math=\"\\mathrm{P}(B\\mid W)\"></span> with <span data-math=\"\\mathrm{P}(B)\"></span> <strong>[M1]</strong></p><p>Correct values compared and the conclusion that the events are not independent <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-probability/assessment/q5",
+    "question": "<p>Each month a couple go to one of the two Italian restaurants on the High Street, the pizzeria or the trattoria. If they visit the pizzeria one month, the probability that they visit the pizzeria the next month is 0.6. If they visit the trattoria one month, then the probability that they visit the trattoria the next month is 0.5. In January, they go to the trattoria.</p><ol type=\"a\"><li>Draw a tree diagram to illustrate the possible choice of restaurants in February, March and April. [3]</li><li>Find the probability that the couple go to the same restaurant in February and March. [2]</li><li>Find the probability that the couple go to the trattoria exactly once in February, March and April. [3]</li><li>Find the probability that the couple go to the pizzeria in February, given that they go to the pizzeria in April. [4]</li></ol><p><span class=\"marks\">(12)</span></p>",
+    "steps": [
+      "<p>(a)</p>",
+      "<img src=\"resources/im/year2-stats-probability-ta-q5-solution.svg\" alt=\"Tree diagram from T in January through February, March and April, T for trattoria and P for pizzeria. February: T 0.5, P 0.5. After T, the next month is T 0.5, P 0.5. After P, the next month is T 0.4, P 0.6. These probabilities apply on every March and April branch.\">",
+      "<p>(b) <span data-math=\"\\mathrm{P}(TT)+\\mathrm{P}(PP)=0.5\\times0.5+0.5\\times0.6=0.55\"></span></p>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(TPP)+\\mathrm{P}(PTP)+\\mathrm{P}(PPT)\"></span><br><span data-math=\"=0.5\\times0.5\\times0.6+0.5\\times0.4\\times0.5+0.5\\times0.6\\times0.4\"></span><br><span data-math=\"=0.37\"></span></p>",
+      "<p>(d) P(P in April)<br><span data-math=\"=0.5\\times0.5\\times0.5+0.5\\times0.5\\times0.6+0.5\\times0.4\\times0.5+0.5\\times0.6\\times0.6\"></span><br><span data-math=\"=0.125+0.15+0.1+0.18\"></span><br><span data-math=\"=0.555\"></span></p>",
+      "<p>P(P in April and P in Feb)<br><span data-math=\"=0.5\\times0.4\\times0.5+0.5\\times0.6\\times0.6\"></span><br><span data-math=\"=0.28\"></span></p>",
+      "<p>P(P in Feb | P in April)<br><span data-math=\"=\\dfrac{0.28}{0.555}=\\dfrac{56}{111}\"></span> (or 0.505 to 3 s.f.)</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a)</p>",
+      "<img src=\"resources/im/year2-stats-probability-ta-q5-solution.svg\" alt=\"Tree diagram from T in January through February, March and April, T for trattoria and P for pizzeria. February: T 0.5, P 0.5. After T, the next month is T 0.5, P 0.5. After P, the next month is T 0.4, P 0.6. These probabilities apply on every March and April branch.\">",
+      "<p>(b) <span data-math=\"\\mathrm{P}(TT)+\\mathrm{P}(PP)=0.5\\times0.5+0.5\\times0.6=0.55\"></span></p>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(TPP)+\\mathrm{P}(PTP)+\\mathrm{P}(PPT)\"></span><br><span data-math=\"=0.5\\times0.5\\times0.6+0.5\\times0.4\\times0.5+0.5\\times0.6\\times0.4\"></span><br><span data-math=\"=0.37\"></span></p>",
+      "<p>(d) P(P in April)<br><span data-math=\"=0.5\\times0.5\\times0.5+0.5\\times0.5\\times0.6+0.5\\times0.4\\times0.5+0.5\\times0.6\\times0.6\"></span><br><span data-math=\"=0.125+0.15+0.1+0.18\"></span><br><span data-math=\"=0.555\"></span></p>",
+      "<p>P(P in April and P in Feb)<br><span data-math=\"=0.5\\times0.4\\times0.5+0.5\\times0.6\\times0.6\"></span><br><span data-math=\"=0.28\"></span></p>",
+      "<p>P(P in Feb | P in April)<br><span data-math=\"=\\dfrac{0.28}{0.555}=\\dfrac{56}{111}\"></span> (or 0.505 to 3 s.f.)</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Tree with three stages (February, March, April), each branch splitting into T and P <strong>[B1]</strong></p>",
+      "<p>Correct probabilities for February and March <strong>[B1]</strong></p>",
+      "<p>Correct probabilities for April <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(TT)+\\mathrm{P}(PP)\"></span> from the tree <strong>[M1]</strong></p>",
+      "<p>0.55 <strong>[A1]</strong></p>",
+      "<p>A correct product of three probabilities for an outcome with exactly one visit to the trattoria <strong>[M1]</strong></p>",
+      "<p>Adds the products for TPP, PTP and PPT only <strong>[M1]</strong></p>",
+      "<p>0.37 <strong>[A1]</strong></p>",
+      "<p>Adds the four products for the pizzeria in April <strong>[M1]</strong></p>",
+      "<p>0.555 <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{\\text{P(P in April and P in Feb)}}{\\text{P(P in April)}}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{56}{111}\"></span> or 0.505 <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a)</p>",
+      "<img src=\"resources/im/year2-stats-probability-ta-q5-solution.svg\" alt=\"Tree diagram from T in January through February, March and April, T for trattoria and P for pizzeria. February: T 0.5, P 0.5. After T, the next month is T 0.5, P 0.5. After P, the next month is T 0.4, P 0.6. These probabilities apply on every March and April branch.\">",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p>Tree with three stages (February, March, April), each branch splitting into T and P <strong>[B1]</strong></p><p>Correct probabilities for February and March <strong>[B1]</strong></p><p>Correct probabilities for April <strong>[B1]</strong></p></details>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(TT)+\\mathrm{P}(PP)=0.5\\times0.5+0.5\\times0.6=0.55\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p><span data-math=\"\\mathrm{P}(TT)+\\mathrm{P}(PP)\"></span> from the tree <strong>[M1]</strong></p><p>0.55 <strong>[A1]</strong></p></details>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(TPP)+\\mathrm{P}(PTP)+\\mathrm{P}(PPT)\"></span><br><span data-math=\"=0.5\\times0.5\\times0.6+0.5\\times0.4\\times0.5+0.5\\times0.6\\times0.4\"></span><br><span data-math=\"=0.37\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1]</summary><p>A correct product of three probabilities for an outcome with exactly one visit to the trattoria <strong>[M1]</strong></p><p>Adds the products for TPP, PTP and PPT only <strong>[M1]</strong></p><p>0.37 <strong>[A1]</strong></p></details>",
+      "<p>(d) P(P in April)<br><span data-math=\"=0.5\\times0.5\\times0.5+0.5\\times0.5\\times0.6+0.5\\times0.4\\times0.5+0.5\\times0.6\\times0.6\"></span><br><span data-math=\"=0.125+0.15+0.1+0.18\"></span><br><span data-math=\"=0.555\"></span></p>",
+      "<p>P(P in April and P in Feb)<br><span data-math=\"=0.5\\times0.4\\times0.5+0.5\\times0.6\\times0.6\"></span><br><span data-math=\"=0.28\"></span></p>",
+      "<p>P(P in Feb | P in April)<br><span data-math=\"=\\dfrac{0.28}{0.555}=\\dfrac{56}{111}\"></span> (or 0.505 to 3 s.f.)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Adds the four products for the pizzeria in April <strong>[M1]</strong></p><p>0.555 <strong>[A1]</strong></p><p><span data-math=\"\\dfrac{\\text{P(P in April and P in Feb)}}{\\text{P(P in April)}}\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\dfrac{56}{111}\"></span> or 0.505 <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-probability/assessment/q6",
+    "question": "<p>A test for a virus gives a positive result 98% of the time if a person has the virus, but it also gives a false positive result 1% of the time if the person does not have the virus. Random testing is carried out on the population.</p><ol type=\"a\"><li><p>Calculate the probability that a person who tests positive for the virus has the virus when the proportion of people in the population with the virus is:</p><ol type=\"i\"><li>1 in 1000 [2]</li><li>1 in 10 [2]</li></ol></li><li>Comment on the usefulness of the test in the two different situations. [2]</li><li>If it is equally likely that someone who tests positive for the virus has the virus as it is that they do not have the virus, what is the proportion of people in the population with the virus? [4]</li></ol><p><span class=\"marks\">(10)</span></p>",
+    "steps": [
+      "<img src=\"resources/im/year2-stats-probability-ta-q6-solution.svg\" alt=\"Tree diagram. Has the virus with probability p, does not have the virus with probability 1 − p. With the virus: positive result 0.98, negative result 0.02. Without the virus: positive result 0.01, negative result 0.99.\">",
+      "<p>(a)(i) <span data-math=\"p=0.001\"></span><br><span data-math=\"\\mathrm{P}(\\text{test positive})=0.001\\times0.98+0.999\\times0.01=0.01097\"></span><br><span data-math=\"\\mathrm{P}(\\text{test positive and has virus})=0.001\\times0.98=0.00098\"></span><br><span data-math=\"\\mathrm{P}(\\text{has virus}\\mid\\text{positive test})=\\dfrac{0.00098}{0.01097}=0.0893\"></span></p>",
+      "<p>(ii) <span data-math=\"p=0.1\"></span><br><span data-math=\"\\mathrm{P}(\\text{test positive})=0.1\\times0.98+0.9\\times0.01=0.107\"></span><br><span data-math=\"\\mathrm{P}(\\text{test positive and has virus})=0.1\\times0.98=0.098\"></span><br><span data-math=\"\\mathrm{P}(\\text{has virus}\\mid\\text{positive test})=\\dfrac{0.098}{0.107}=0.916\"></span></p>",
+      "<p>(b) When <span data-math=\"p=0.001\"></span> the probability of someone who tests positive actually having the virus is very low (only 9% of people who test positive have the virus). The test is probably not very useful by itself in this situation. However, when <span data-math=\"p=0.1\"></span>, most people (92%) who test positive do actually have the virus, and the test is much more useful.</p>",
+      "<p>(c) <span data-math=\"0.98p=0.01(1-p)\"></span><br><span data-math=\"0.99p=0.01\"></span><br><span data-math=\"p=\\dfrac{1}{99}\"></span><br>1 in 99 people have the virus</p>"
+    ],
+    "workedSolutionSteps": [
+      "<img src=\"resources/im/year2-stats-probability-ta-q6-solution.svg\" alt=\"Tree diagram. Has the virus with probability p, does not have the virus with probability 1 − p. With the virus: positive result 0.98, negative result 0.02. Without the virus: positive result 0.01, negative result 0.99.\">",
+      "<p>(a)(i) <span data-math=\"p=0.001\"></span><br><span data-math=\"\\mathrm{P}(\\text{test positive})=0.001\\times0.98+0.999\\times0.01=0.01097\"></span><br><span data-math=\"\\mathrm{P}(\\text{test positive and has virus})=0.001\\times0.98=0.00098\"></span><br><span data-math=\"\\mathrm{P}(\\text{has virus}\\mid\\text{positive test})=\\dfrac{0.00098}{0.01097}=0.0893\"></span></p>",
+      "<p>(ii) <span data-math=\"p=0.1\"></span><br><span data-math=\"\\mathrm{P}(\\text{test positive})=0.1\\times0.98+0.9\\times0.01=0.107\"></span><br><span data-math=\"\\mathrm{P}(\\text{test positive and has virus})=0.1\\times0.98=0.098\"></span><br><span data-math=\"\\mathrm{P}(\\text{has virus}\\mid\\text{positive test})=\\dfrac{0.098}{0.107}=0.916\"></span></p>",
+      "<p>(b) When <span data-math=\"p=0.001\"></span> the probability of someone who tests positive actually having the virus is very low (only 9% of people who test positive have the virus). The test is probably not very useful by itself in this situation. However, when <span data-math=\"p=0.1\"></span>, most people (92%) who test positive do actually have the virus, and the test is much more useful.</p>",
+      "<p>(c) <span data-math=\"0.98p=0.01(1-p)\"></span><br><span data-math=\"0.99p=0.01\"></span><br><span data-math=\"p=\\dfrac{1}{99}\"></span><br>1 in 99 people have the virus</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\dfrac{0.001\\times0.98}{0.001\\times0.98+0.999\\times0.01}\"></span> <strong>[M1]</strong></p>",
+      "<p>0.0893 <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{0.1\\times0.98}{0.1\\times0.98+0.9\\times0.01}\"></span> <strong>[M1]</strong></p>",
+      "<p>0.916 <strong>[A1]</strong></p>",
+      "<p>Comment for <span data-math=\"p=0.001\"></span>: the probability that someone who tests positive has the virus is very low, so the test is probably not very useful by itself (or equivalent) <strong>[B1]</strong></p>",
+      "<p>Comment for <span data-math=\"p=0.1\"></span>: most people who test positive do have the virus, so the test is much more useful (or equivalent) <strong>[B1]</strong></p>",
+      "<p>Sets the probability of a positive test with the virus equal to that without the virus (or the conditional probability equal to 0.5) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"0.98p=0.01(1-p)\"></span> or an equivalent correct equation <strong>[A1]</strong></p>",
+      "<p>Solves their linear equation for <span data-math=\"p\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"p=\\dfrac{1}{99}\"></span> (1 in 99) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<img src=\"resources/im/year2-stats-probability-ta-q6-solution.svg\" alt=\"Tree diagram. Has the virus with probability p, does not have the virus with probability 1 − p. With the virus: positive result 0.98, negative result 0.02. Without the virus: positive result 0.01, negative result 0.99.\">",
+      "<p>(a)(i) <span data-math=\"p=0.001\"></span><br><span data-math=\"\\mathrm{P}(\\text{test positive})=0.001\\times0.98+0.999\\times0.01=0.01097\"></span><br><span data-math=\"\\mathrm{P}(\\text{test positive and has virus})=0.001\\times0.98=0.00098\"></span><br><span data-math=\"\\mathrm{P}(\\text{has virus}\\mid\\text{positive test})=\\dfrac{0.00098}{0.01097}=0.0893\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p><span data-math=\"\\dfrac{0.001\\times0.98}{0.001\\times0.98+0.999\\times0.01}\"></span> <strong>[M1]</strong></p><p>0.0893 <strong>[A1]</strong></p></details>",
+      "<p>(ii) <span data-math=\"p=0.1\"></span><br><span data-math=\"\\mathrm{P}(\\text{test positive})=0.1\\times0.98+0.9\\times0.01=0.107\"></span><br><span data-math=\"\\mathrm{P}(\\text{test positive and has virus})=0.1\\times0.98=0.098\"></span><br><span data-math=\"\\mathrm{P}(\\text{has virus}\\mid\\text{positive test})=\\dfrac{0.098}{0.107}=0.916\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p><span data-math=\"\\dfrac{0.1\\times0.98}{0.1\\times0.98+0.9\\times0.01}\"></span> <strong>[M1]</strong></p><p>0.916 <strong>[A1]</strong></p></details>",
+      "<p>(b) When <span data-math=\"p=0.001\"></span> the probability of someone who tests positive actually having the virus is very low (only 9% of people who test positive have the virus). The test is probably not very useful by itself in this situation. However, when <span data-math=\"p=0.1\"></span>, most people (92%) who test positive do actually have the virus, and the test is much more useful.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1]</summary><p>Comment for <span data-math=\"p=0.001\"></span>: the probability that someone who tests positive has the virus is very low, so the test is probably not very useful by itself (or equivalent) <strong>[B1]</strong></p><p>Comment for <span data-math=\"p=0.1\"></span>: most people who test positive do have the virus, so the test is much more useful (or equivalent) <strong>[B1]</strong></p></details>",
+      "<p>(c) <span data-math=\"0.98p=0.01(1-p)\"></span><br><span data-math=\"0.99p=0.01\"></span><br><span data-math=\"p=\\dfrac{1}{99}\"></span><br>1 in 99 people have the virus</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>Sets the probability of a positive test with the virus equal to that without the virus (or the conditional probability equal to 0.5) <strong>[M1]</strong></p><p><span data-math=\"0.98p=0.01(1-p)\"></span> or an equivalent correct equation <strong>[A1]</strong></p><p>Solves their linear equation for <span data-math=\"p\"></span> <strong>[M1]</strong></p><p><span data-math=\"p=\\dfrac{1}{99}\"></span> (1 in 99) <strong>[A1]</strong></p></details>"
+    ]
+  }
+]

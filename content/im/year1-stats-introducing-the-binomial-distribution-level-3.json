@@ -1,0 +1,35 @@
+[
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-3/q1",
+    "question": "<p>It is known that, on average, one matchbox in ten contains fewer than 42 matches. Eight boxes are selected at random from a large batch, and the number of boxes that contain fewer than 42 matches is denoted by <span data-math=\"Y\"></span>.</p><ol type=\"a\"><li>State two conditions needed to model <span data-math=\"Y\"></span> by a binomial distribution.</li><li><p>Assume now that a binomial model is valid.</p><p>On Wednesday eight boxes are selected and on Thursday another eight boxes are selected. Find the probability that on one of these days there are no boxes containing fewer than 42 matches and on the other day there are 2 or more boxes that contain fewer than 42 matches.</p></li></ol>",
+    "steps": [
+      "<p>(a) The number of matches in a box is independent of the numbers of matches in other boxes<br>The probability that a matchbox contains fewer than 42 matches is constant.</p>",
+      "<p>(b) <span data-math=\"Y\\sim \\mathrm{B}(8, 0.1)\"></span><br><span data-math=\"\\mathrm{P}(Y=0)=0.9^8=0.4305\"></span> (4 s.f.)<br><span data-math=\"\\mathrm{P}(Y\\ge2)=1-\\mathrm{P}(Y\\le1)=1-0.8131=0.1869\"></span><br>Probability <span data-math=\"=2\\times0.4305\\times0.1869=0.161\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-3/q2",
+    "question": "<p>Experience shows that when seeds of a certain type are planted, on average 90% of the seeds will germinate. A gardener plants ten of these seeds in a tray and waits to see how many will germinate.</p><ol type=\"a\"><li>Find the probability that fewer seeds germinate than expected.</li><li>The gardener then plants 20 trays of seeds, each with ten seeds. Find the probability that there are at least 19 trays in each of which at least 8 seeds germinate.</li></ol>",
+    "steps": [
+      "<p>(a) Let <span data-math=\"X\"></span> be the number of seeds that germinate, so <span data-math=\"X\\sim \\mathrm{B}(10, 0.9)\"></span><br>Expected number to germinate is 9<br><span data-math=\"\\mathrm{P}(X&lt;9)=\\mathrm{P}(X\\le8)=0.2639\"></span> (4 s.f.)</p>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(X\\ge8)=1-\\mathrm{P}(X\\le7)=1-0.0702=0.9298\"></span> (4 s.f.)<br>Let <span data-math=\"Y\"></span> be the number of trays in which at least 8 seeds germinate,<br>so <span data-math=\"Y\\sim \\mathrm{B}(20, 0.9298)\"></span><br><span data-math=\"\\mathrm{P}(Y\\ge19)=\\mathrm{P}(Y=19)+\\mathrm{P}(Y=20)\"></span><br><span data-math=\"=20\\times0.9298^{19}\\times0.0702+0.9298^{20}\"></span><br><span data-math=\"=0.5854\"></span> (4 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-3/q3",
+    "question": "<p>The random variable <span data-math=\"W\"></span> has a binomial distribution with parameters <span data-math=\"n\"></span> and <span data-math=\"p\"></span>.<br>If <span data-math=\"p=0.27\"></span>, find the smallest value of <span data-math=\"n\"></span> such that <span data-math=\"\\mathrm{P}(W\\ge1)&gt;0.95\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"W\\sim \\mathrm{B}(n, 0.27)\"></span><br><span data-math=\"\\mathrm{P}(W\\ge1)&gt;0.95\"></span><br><span data-math=\"1-\\mathrm{P}(W=0)&gt;0.95\"></span><br><span data-math=\"\\mathrm{P}(W=0)&lt;0.05\"></span><br><span data-math=\"0.73^n&lt;0.05\"></span><br><span data-math=\"0.73^9=0.059\"></span> and <span data-math=\"0.73^{10}=0.043\"></span><br>so the smallest value of <span data-math=\"n\"></span> is 10.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-3/q4",
+    "question": "<p><em>In this question you may use the result that the mean of the binomial distribution</em> <span data-math=\"\\mathrm{B}(n, p)\"></span> <em>is given by</em> <span data-math=\"np\"></span> <em>and its variance is given by</em> <span data-math=\"np(1-p)\"></span><em>.</em></p><p>Claire travels to and from college by bus on the five days of the week that she attends college. She believes that the probability of having to wait more than six minutes to catch a bus is 0.4 and is independent of the time of day and the direction of travel.</p><ol type=\"a\"><li><p>Assuming Claire’s beliefs are correct, find the probability that, during a particular week, the number of times she has to wait more than six minutes is</p><ol type=\"i\"><li>3 or fewer</li><li>more than 4.</li></ol></li><li>Assuming Claire’s beliefs are correct, calculate values of the mean and standard deviation of the number of times she has to wait more than six minutes to catch a bus in a week.</li><li><p>During a thirteen-week period, the number of times (per week) Claire had to wait more than six minutes to catch a bus were as follows:</p><table><tbody><tr><td>4</td><td>8</td><td>8</td><td>9</td><td>3</td><td>2</td><td>2</td></tr><tr><td>7</td><td>0</td><td>1</td><td>5</td><td>2</td><td>0</td><td></td></tr></tbody></table><ol type=\"i\"><li>Calculate the mean and standard deviation of this data.</li><li>State, with reasons, whether your answers to (c) (i) support Claire’s belief that the probability of having to wait more than six minutes to catch a bus is 0.4 and is independent of the time of day and direction of travel.</li></ol></li></ol>",
+    "steps": [
+      "<p>(a) Let number of times waiting more than six minutes be <span data-math=\"X\"></span>, so <span data-math=\"X\\sim \\mathrm{B}(10, 0.4)\"></span><br>(i) <span data-math=\"\\mathrm{P}(X\\le3)=0.3823\"></span> (4 s.f.)<br>(ii) <span data-math=\"\\mathrm{P}(X&gt;4)=1-\\mathrm{P}(X\\le4)=1-0.6331=0.3669\"></span> (4 s.f.)</p>",
+      "<p>(b) Mean <span data-math=\"=np=10\\times0.4=4\"></span><br>Standard deviation <span data-math=\"=\\sqrt{npq}=\\sqrt{10\\times0.4\\times0.6}=1.549\"></span> (4 s.f.)</p>",
+      "<p>(c) (i) Mean <span data-math=\"=\\dfrac{51}{13}=3.923\"></span> (4 s.f.)<br>Standard deviation <span data-math=\"=\\sqrt{\\dfrac{321-13\\left(\\frac{51}{13}\\right)^2}{12}}=3.174\"></span> (4 s.f.)</p>",
+      "<p>(ii) The data do not support Claire’s beliefs, as although the theoretical mean and the sample mean are close (3.9 is close to 4), there is quite a large difference between the theoretical standard deviation of 1.5 and the sample standard deviation of 3.2. This suggests that a binomial model is not appropriate.</p>"
+    ]
+  }
+]

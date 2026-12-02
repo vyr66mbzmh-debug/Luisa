@@ -1,0 +1,224 @@
+[
+  {
+    "id": "im/year1-stats-probability/assessment/q1",
+    "question": "<p>Which is more likely, never getting a 6 when rolling a fair die six times, or never getting a double 6 when rolling a pair of fair dice 36 times?<br>Fully justify your answer.</p><p><span class=\"marks\">(4)</span></p>",
+    "steps": [
+      "<p>P(no 6s with one die in six rolls) <span data-math=\"=\\left(\\dfrac{5}{6}\\right)^6=0.335\"></span></p>",
+      "<p>P(no double 6s with two dice in 36 rolls) <span data-math=\"=\\left(\\dfrac{35}{36}\\right)^{36}=0.363\"></span></p>",
+      "<p>So no double 6s is more likely.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>P(no 6s with one die in six rolls) <span data-math=\"=\\left(\\dfrac{5}{6}\\right)^6=0.335\"></span></p>",
+      "<p>P(no double 6s with two dice in 36 rolls) <span data-math=\"=\\left(\\dfrac{35}{36}\\right)^{36}=0.363\"></span></p>",
+      "<p>So no double 6s is more likely.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"\\left(\\dfrac{5}{6}\\right)^6\"></span> for no 6s in six rolls <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\left(\\dfrac{35}{36}\\right)^{36}\"></span> for no double 6s in 36 rolls <strong>[M1]</strong></p>",
+      "<p>Both values correct: <span data-math=\"0.335\"></span> and <span data-math=\"0.363\"></span> (or more accurate) <strong>[A1]</strong></p>",
+      "<p>Conclusion: no double 6s is more likely (dependent on both M marks) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>P(no 6s with one die in six rolls) <span data-math=\"=\\left(\\dfrac{5}{6}\\right)^6=0.335\"></span></p>",
+      "<p>P(no double 6s with two dice in 36 rolls) <span data-math=\"=\\left(\\dfrac{35}{36}\\right)^{36}=0.363\"></span></p>",
+      "<p>So no double 6s is more likely.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1] [A1]</summary><p><span data-math=\"\\left(\\dfrac{5}{6}\\right)^6\"></span> for no 6s in six rolls <strong>[M1]</strong></p><p><span data-math=\"\\left(\\dfrac{35}{36}\\right)^{36}\"></span> for no double 6s in 36 rolls <strong>[M1]</strong></p><p>Both values correct: <span data-math=\"0.335\"></span> and <span data-math=\"0.363\"></span> (or more accurate) <strong>[A1]</strong></p><p>Conclusion: no double 6s is more likely (dependent on both M marks) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-probability/assessment/q2",
+    "question": "<p>In the sixth form at Eastport School, there are 45 students studying at least one of the three sciences, Biology, Chemistry and Physics.</p><p>The diagram below shows the number of students studying each science.</p><img src=\"resources/im/year1-stats-probability-ta-q2.svg\" alt=\"Venn diagram with three overlapping circles Biology, Chemistry and Physics inside a rectangle. Biology only 12; Biology and Chemistry only 15; Chemistry only 2; all three 4; Biology and Physics only 3; Chemistry and Physics only 6; Physics only 3.\"><ol type=\"a\"><li><p>Find the probability that one of these students, selected at random, is studying</p><ol type=\"i\"><li>Physics</li><li>Chemistry</li><li>both Physics and Chemistry. [3]</li></ol></li><li>Two students are selected at random. Find the probability that both are studying just one science and that they are not both studying the same science. [4]</li></ol><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p>(a) (i) Total number studying Physics = 4+3+6+3 = 16<br>P(Physics) <span data-math=\"=\\dfrac{16}{45}\"></span></p>",
+      "<p>(ii) Total number studying Chemistry = 15+2+4+6 = 27<br>P(Chemistry) <span data-math=\"=\\dfrac{27}{45}=\\dfrac{3}{5}\"></span></p>",
+      "<p>(iii) Total number studying both Physics and Chemistry = 4+6 = 10<br>P(Physics and Chemistry) <span data-math=\"=\\dfrac{10}{45}=\\dfrac{2}{9}\"></span></p>",
+      "<p>(b) P(P, C) = P(C, P) <span data-math=\"=\\dfrac{3}{45}\\times\\dfrac{2}{44}=\\dfrac{6}{1980}\"></span></p>",
+      "<p>P(P, B) = P(B, P) <span data-math=\"=\\dfrac{3}{45}\\times\\dfrac{12}{44}=\\dfrac{36}{1980}\"></span></p>",
+      "<p>P(C, B) = P(B, C) <span data-math=\"=\\dfrac{2}{45}\\times\\dfrac{12}{44}=\\dfrac{24}{1980}\"></span></p>",
+      "<p>Probability <span data-math=\"=2\\times\\dfrac{6+36+24}{1980}=\\dfrac{66}{990}=\\dfrac{1}{15}\"></span> (<span data-math=\"=0.0667\"></span> to 3 s.f.)</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) (i) Total number studying Physics = 4+3+6+3 = 16<br>P(Physics) <span data-math=\"=\\dfrac{16}{45}\"></span></p>",
+      "<p>(ii) Total number studying Chemistry = 15+2+4+6 = 27<br>P(Chemistry) <span data-math=\"=\\dfrac{27}{45}=\\dfrac{3}{5}\"></span></p>",
+      "<p>(iii) Total number studying both Physics and Chemistry = 4+6 = 10<br>P(Physics and Chemistry) <span data-math=\"=\\dfrac{10}{45}=\\dfrac{2}{9}\"></span></p>",
+      "<p>(b) P(P, C) = P(C, P) <span data-math=\"=\\dfrac{3}{45}\\times\\dfrac{2}{44}=\\dfrac{6}{1980}\"></span></p>",
+      "<p>P(P, B) = P(B, P) <span data-math=\"=\\dfrac{3}{45}\\times\\dfrac{12}{44}=\\dfrac{36}{1980}\"></span></p>",
+      "<p>P(C, B) = P(B, C) <span data-math=\"=\\dfrac{2}{45}\\times\\dfrac{12}{44}=\\dfrac{24}{1980}\"></span></p>",
+      "<p>Probability <span data-math=\"=2\\times\\dfrac{6+36+24}{1980}=\\dfrac{66}{990}=\\dfrac{1}{15}\"></span> (<span data-math=\"=0.0667\"></span> to 3 s.f.)</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) <span data-math=\"\\dfrac{16}{45}\"></span> <strong>[B1]</strong></p>",
+      "<p>(ii) <span data-math=\"\\dfrac{27}{45}=\\dfrac{3}{5}\"></span> <strong>[B1]</strong></p>",
+      "<p>(iii) <span data-math=\"\\dfrac{10}{45}=\\dfrac{2}{9}\"></span> <strong>[B1]</strong></p>",
+      "<p>Uses the numbers studying just one science: 12 (Biology), 2 (Chemistry), 3 (Physics) <strong>[B1]</strong></p>",
+      "<p>Product of probabilities without replacement for one pair of different sciences, e.g. <span data-math=\"\\dfrac{3}{45}\\times\\dfrac{2}{44}\"></span> <strong>[M1]</strong></p>",
+      "<p>Adds the products for all three pairs of different sciences and doubles for the two orders (dependent on the previous M1) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{1}{15}\"></span> (<span data-math=\"0.0667\"></span>) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) (i) Total number studying Physics = 4+3+6+3 = 16<br>P(Physics) <span data-math=\"=\\dfrac{16}{45}\"></span></p>",
+      "<p>(ii) Total number studying Chemistry = 15+2+4+6 = 27<br>P(Chemistry) <span data-math=\"=\\dfrac{27}{45}=\\dfrac{3}{5}\"></span></p>",
+      "<p>(iii) Total number studying both Physics and Chemistry = 4+6 = 10<br>P(Physics and Chemistry) <span data-math=\"=\\dfrac{10}{45}=\\dfrac{2}{9}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p>(i) <span data-math=\"\\dfrac{16}{45}\"></span> <strong>[B1]</strong></p><p>(ii) <span data-math=\"\\dfrac{27}{45}=\\dfrac{3}{5}\"></span> <strong>[B1]</strong></p><p>(iii) <span data-math=\"\\dfrac{10}{45}=\\dfrac{2}{9}\"></span> <strong>[B1]</strong></p></details>",
+      "<p>(b) P(P, C) = P(C, P) <span data-math=\"=\\dfrac{3}{45}\\times\\dfrac{2}{44}=\\dfrac{6}{1980}\"></span></p>",
+      "<p>P(P, B) = P(B, P) <span data-math=\"=\\dfrac{3}{45}\\times\\dfrac{12}{44}=\\dfrac{36}{1980}\"></span></p>",
+      "<p>P(C, B) = P(B, C) <span data-math=\"=\\dfrac{2}{45}\\times\\dfrac{12}{44}=\\dfrac{24}{1980}\"></span></p>",
+      "<p>Probability <span data-math=\"=2\\times\\dfrac{6+36+24}{1980}=\\dfrac{66}{990}=\\dfrac{1}{15}\"></span> (<span data-math=\"=0.0667\"></span> to 3 s.f.)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [M1] [A1]</summary><p>Uses the numbers studying just one science: 12 (Biology), 2 (Chemistry), 3 (Physics) <strong>[B1]</strong></p><p>Product of probabilities without replacement for one pair of different sciences, e.g. <span data-math=\"\\dfrac{3}{45}\\times\\dfrac{2}{44}\"></span> <strong>[M1]</strong></p><p>Adds the products for all three pairs of different sciences and doubles for the two orders (dependent on the previous M1) <strong>[M1]</strong></p><p><span data-math=\"\\dfrac{1}{15}\"></span> (<span data-math=\"0.0667\"></span>) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-probability/assessment/q3",
+    "question": "<p>The probability distribution of a discrete random variable <span data-math=\"X\"></span> is given by:</p><p><span data-math=\"\\mathrm{P}(X=r)=k(6r^2-r^3)\"></span> for <span data-math=\"r=1, 2, 3, 4, 5\"></span><br><span data-math=\"\\mathrm{P}(X=r)=0\"></span> otherwise</p><ol type=\"a\"><li>Show that <span data-math=\"k=\\dfrac{1}{105}\"></span>. [3]</li></ol><p>Two values of <span data-math=\"X\"></span> are chosen at random.</p><ol type=\"a\" start=\"2\"><li>Find the probability that the product of the two values is even. [3]</li></ol><p><span class=\"marks\">(6)</span></p>",
+    "steps": [
+      "<p>(a)</p>",
+      "<table><thead><tr><th><span data-math=\"r\"></span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td><span data-math=\"\\mathrm{P}(X=r)\"></span></td><td><span data-math=\"5k\"></span></td><td><span data-math=\"16k\"></span></td><td><span data-math=\"27k\"></span></td><td><span data-math=\"32k\"></span></td><td><span data-math=\"25k\"></span></td></tr></tbody></table>",
+      "<p><span data-math=\"5k+16k+27k+32k+25k=1\"></span><br><span data-math=\"105k=1\"></span><br><span data-math=\"k=\\dfrac{1}{105}\"></span></p>",
+      "<p>(b) P(product is even) = 1 - P(both numbers are odd)<br><span data-math=\"=1-(5k+27k+25k)^2\"></span><br><span data-math=\"=1-\\left(\\dfrac{57}{105}\\right)^2\"></span><br><span data-math=\"=\\dfrac{864}{1225}\"></span> (<span data-math=\"=0.705\"></span> to 3 sig. figs.)</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a)</p>",
+      "<table><thead><tr><th><span data-math=\"r\"></span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td><span data-math=\"\\mathrm{P}(X=r)\"></span></td><td><span data-math=\"5k\"></span></td><td><span data-math=\"16k\"></span></td><td><span data-math=\"27k\"></span></td><td><span data-math=\"32k\"></span></td><td><span data-math=\"25k\"></span></td></tr></tbody></table>",
+      "<p><span data-math=\"5k+16k+27k+32k+25k=1\"></span><br><span data-math=\"105k=1\"></span><br><span data-math=\"k=\\dfrac{1}{105}\"></span></p>",
+      "<p>(b) P(product is even) = 1 - P(both numbers are odd)<br><span data-math=\"=1-(5k+27k+25k)^2\"></span><br><span data-math=\"=1-\\left(\\dfrac{57}{105}\\right)^2\"></span><br><span data-math=\"=\\dfrac{864}{1225}\"></span> (<span data-math=\"=0.705\"></span> to 3 sig. figs.)</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>All five probabilities correct: <span data-math=\"5k\"></span>, <span data-math=\"16k\"></span>, <span data-math=\"27k\"></span>, <span data-math=\"32k\"></span>, <span data-math=\"25k\"></span> <strong>[B1]</strong></p>",
+      "<p>Sum of the probabilities equated to 1 <strong>[M1]</strong></p>",
+      "<p><span data-math=\"105k=1\"></span> so <span data-math=\"k=\\dfrac{1}{105}\"></span> (dependent on the M1) <strong>[A1]</strong></p>",
+      "<p>P(odd value) <span data-math=\"=(5+27+25)k=\\dfrac{57}{105}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"1-\\left(\\text{P(odd)}\\right)^2\"></span>, or the sum of the probabilities of all pairs with an even product <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{864}{1225}\"></span> (<span data-math=\"0.705\"></span>) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a)</p>",
+      "<table><thead><tr><th><span data-math=\"r\"></span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td><span data-math=\"\\mathrm{P}(X=r)\"></span></td><td><span data-math=\"5k\"></span></td><td><span data-math=\"16k\"></span></td><td><span data-math=\"27k\"></span></td><td><span data-math=\"32k\"></span></td><td><span data-math=\"25k\"></span></td></tr></tbody></table>",
+      "<p><span data-math=\"5k+16k+27k+32k+25k=1\"></span><br><span data-math=\"105k=1\"></span><br><span data-math=\"k=\\dfrac{1}{105}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1]</summary><p>All five probabilities correct: <span data-math=\"5k\"></span>, <span data-math=\"16k\"></span>, <span data-math=\"27k\"></span>, <span data-math=\"32k\"></span>, <span data-math=\"25k\"></span> <strong>[B1]</strong></p><p>Sum of the probabilities equated to 1 <strong>[M1]</strong></p><p><span data-math=\"105k=1\"></span> so <span data-math=\"k=\\dfrac{1}{105}\"></span> (dependent on the M1) <strong>[A1]</strong></p></details>",
+      "<p>(b) P(product is even) = 1 - P(both numbers are odd)<br><span data-math=\"=1-(5k+27k+25k)^2\"></span><br><span data-math=\"=1-\\left(\\dfrac{57}{105}\\right)^2\"></span><br><span data-math=\"=\\dfrac{864}{1225}\"></span> (<span data-math=\"=0.705\"></span> to 3 sig. figs.)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1]</summary><p>P(odd value) <span data-math=\"=(5+27+25)k=\\dfrac{57}{105}\"></span> <strong>[M1]</strong></p><p><span data-math=\"1-\\left(\\text{P(odd)}\\right)^2\"></span>, or the sum of the probabilities of all pairs with an even product <strong>[M1]</strong></p><p><span data-math=\"\\dfrac{864}{1225}\"></span> (<span data-math=\"0.705\"></span>) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-probability/assessment/q4",
+    "question": "<p>The Venn diagram shows two events, A and B, and their associated probabilities.</p><img src=\"resources/im/year1-stats-probability-ta-q4.svg\" alt=\"Venn diagram with two overlapping circles A and B inside a rectangle. A only p; A and B q; B only 0.6; outside both 0.2.\"><p>Given that events A and B are independent, find the values of <span data-math=\"p\"></span> and <span data-math=\"q\"></span>.</p><p><span class=\"marks\">(3)</span></p>",
+    "steps": [
+      "<p><span data-math=\"p+q+0.6+0.2=1\"></span> so <span data-math=\"p+q=0.2\"></span></p>",
+      "<p>Events are independent; using <span data-math=\"P(A\\cap B)=P(A)P(B)\"></span>: <span data-math=\"q=(p+q)(0.6+q)\"></span></p>",
+      "<p><span data-math=\"q=0.2(0.6+q)\"></span><br><span data-math=\"5q=0.6+q\"></span><br><span data-math=\"4q=0.6\"></span><br><span data-math=\"q=0.15\"></span><br><span data-math=\"\\Rightarrow p=0.2-0.15=0.05\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"p+q+0.6+0.2=1\"></span> so <span data-math=\"p+q=0.2\"></span></p>",
+      "<p>Events are independent; using <span data-math=\"P(A\\cap B)=P(A)P(B)\"></span>: <span data-math=\"q=(p+q)(0.6+q)\"></span></p>",
+      "<p><span data-math=\"q=0.2(0.6+q)\"></span><br><span data-math=\"5q=0.6+q\"></span><br><span data-math=\"4q=0.6\"></span><br><span data-math=\"q=0.15\"></span><br><span data-math=\"\\Rightarrow p=0.2-0.15=0.05\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"p+q=0.2\"></span> <strong>[B1]</strong></p>",
+      "<p>Uses independence: <span data-math=\"q=(p+q)(0.6+q)\"></span> or equivalent <strong>[M1]</strong></p>",
+      "<p><span data-math=\"q=0.15\"></span> and <span data-math=\"p=0.05\"></span> (dependent on the M1) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"p+q+0.6+0.2=1\"></span> so <span data-math=\"p+q=0.2\"></span></p>",
+      "<p>Events are independent; using <span data-math=\"P(A\\cap B)=P(A)P(B)\"></span>: <span data-math=\"q=(p+q)(0.6+q)\"></span></p>",
+      "<p><span data-math=\"q=0.2(0.6+q)\"></span><br><span data-math=\"5q=0.6+q\"></span><br><span data-math=\"4q=0.6\"></span><br><span data-math=\"q=0.15\"></span><br><span data-math=\"\\Rightarrow p=0.2-0.15=0.05\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1]</summary><p><span data-math=\"p+q=0.2\"></span> <strong>[B1]</strong></p><p>Uses independence: <span data-math=\"q=(p+q)(0.6+q)\"></span> or equivalent <strong>[M1]</strong></p><p><span data-math=\"q=0.15\"></span> and <span data-math=\"p=0.05\"></span> (dependent on the M1) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-probability/assessment/q5",
+    "question": "<p>The students in a school sixth form were asked for their most common mode of transport to school. The replies are summarised in the table below.</p><p><strong>Mode of transport</strong></p><table><thead><tr><th>Year Group</th><th>Walk/Cycle</th><th>Public transport</th><th>Private car</th><th>Total</th></tr></thead><tbody><tr><td>Year 12</td><td>44</td><td>72</td><td>16</td><td>132</td></tr><tr><td>Year 13</td><td>40</td><td>63</td><td>17</td><td>120</td></tr><tr><td>Total</td><td>84</td><td>135</td><td>33</td><td>252</td></tr></tbody></table><ol type=\"a\"><li>Two students are randomly selected. What is the probability that they are in different year groups? [2]</li><li>Two students are randomly selected. What is the probability that they are in different year groups but are in the same ‘mode of transport’ category? [3]</li><li>Based on the data given in the table, are the events ‘in Year 12’ and ‘walk/cycle to school’ independent? Clearly explain your reasoning. [3]</li></ol><p><span class=\"marks\">(8)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\mathrm{P}(Y12\\cap Y13)+\\mathrm{P}(Y13\\cap Y12)=2\\times\\dfrac{132}{252}\\times\\dfrac{120}{251}=\\dfrac{880}{1757}=0.501\"></span> (3 s.f.)</p>",
+      "<p>(b) <span data-math=\"2\\times\\dfrac{44\\times40}{252\\times251}+2\\times\\dfrac{72\\times63}{252\\times251}+2\\times\\dfrac{16\\times17}{252\\times251}=0.208\"></span> (3 s.f.)</p>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(Y12)=\\dfrac{132}{252}\"></span>, P(walk/cycle to school) <span data-math=\"=\\dfrac{84}{252}\"></span></p>",
+      "<p>P(<span data-math=\"Y12\"></span> and walk/cycle to school) <span data-math=\"=\\dfrac{44}{252}\"></span></p>",
+      "<p><span data-math=\"\\dfrac{132}{252}\\times\\dfrac{84}{252}=\\dfrac{44}{252}\"></span><br>Therefore the events are independent.</p>",
+      "<p>Alternatively show that</p>",
+      "<p><span data-math=\"\\mathrm{P}(Y12\\mid\\text{walk/cycle to school})=\\mathrm{P}(Y12)\"></span>: <span data-math=\"\\dfrac{44}{84}=\\dfrac{132}{252}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mathrm{P}(Y12\\cap Y13)+\\mathrm{P}(Y13\\cap Y12)=2\\times\\dfrac{132}{252}\\times\\dfrac{120}{251}=\\dfrac{880}{1757}=0.501\"></span> (3 s.f.)</p>",
+      "<p>(b) <span data-math=\"2\\times\\dfrac{44\\times40}{252\\times251}+2\\times\\dfrac{72\\times63}{252\\times251}+2\\times\\dfrac{16\\times17}{252\\times251}=0.208\"></span> (3 s.f.)</p>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(Y12)=\\dfrac{132}{252}\"></span>, P(walk/cycle to school) <span data-math=\"=\\dfrac{84}{252}\"></span></p>",
+      "<p>P(<span data-math=\"Y12\"></span> and walk/cycle to school) <span data-math=\"=\\dfrac{44}{252}\"></span></p>",
+      "<p><span data-math=\"\\dfrac{132}{252}\\times\\dfrac{84}{252}=\\dfrac{44}{252}\"></span><br>Therefore the events are independent.</p>",
+      "<p>Alternatively show that</p>",
+      "<p><span data-math=\"\\mathrm{P}(Y12\\mid\\text{walk/cycle to school})=\\mathrm{P}(Y12)\"></span>: <span data-math=\"\\dfrac{44}{84}=\\dfrac{132}{252}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"2\\times\\dfrac{132}{252}\\times\\dfrac{120}{251}\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\dfrac{880}{1757}\"></span> or <span data-math=\"0.501\"></span> <strong>[A1]</strong></p>",
+      "<p>One product for the same mode of transport and different year groups, e.g. <span data-math=\"\\dfrac{44\\times40}{252\\times251}\"></span> <strong>[M1]</strong></p>",
+      "<p>Sum of the three products, each doubled (dependent on the previous M1) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"0.208\"></span> <strong>[A1]</strong></p>",
+      "<p>Compares <span data-math=\"\\mathrm{P}(Y12)\\times\\mathrm{P}(\\text{walk/cycle})\"></span> with <span data-math=\"\\mathrm{P}(Y12\\text{ and walk/cycle})\"></span>, or <span data-math=\"\\mathrm{P}(Y12\\mid\\text{walk/cycle})\"></span> with <span data-math=\"\\mathrm{P}(Y12)\"></span> <strong>[M1]</strong></p>",
+      "<p>Correct values shown equal: <span data-math=\"\\dfrac{132}{252}\\times\\dfrac{84}{252}=\\dfrac{44}{252}\"></span>, or <span data-math=\"\\dfrac{44}{84}=\\dfrac{132}{252}\"></span> <strong>[A1]</strong></p>",
+      "<p>Therefore the events are independent (dependent on the M1) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mathrm{P}(Y12\\cap Y13)+\\mathrm{P}(Y13\\cap Y12)=2\\times\\dfrac{132}{252}\\times\\dfrac{120}{251}=\\dfrac{880}{1757}=0.501\"></span> (3 s.f.)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p><span data-math=\"2\\times\\dfrac{132}{252}\\times\\dfrac{120}{251}\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\dfrac{880}{1757}\"></span> or <span data-math=\"0.501\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(b) <span data-math=\"2\\times\\dfrac{44\\times40}{252\\times251}+2\\times\\dfrac{72\\times63}{252\\times251}+2\\times\\dfrac{16\\times17}{252\\times251}=0.208\"></span> (3 s.f.)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1]</summary><p>One product for the same mode of transport and different year groups, e.g. <span data-math=\"\\dfrac{44\\times40}{252\\times251}\"></span> <strong>[M1]</strong></p><p>Sum of the three products, each doubled (dependent on the previous M1) <strong>[M1]</strong></p><p><span data-math=\"0.208\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(Y12)=\\dfrac{132}{252}\"></span>, P(walk/cycle to school) <span data-math=\"=\\dfrac{84}{252}\"></span></p>",
+      "<p>P(<span data-math=\"Y12\"></span> and walk/cycle to school) <span data-math=\"=\\dfrac{44}{252}\"></span></p>",
+      "<p><span data-math=\"\\dfrac{132}{252}\\times\\dfrac{84}{252}=\\dfrac{44}{252}\"></span><br>Therefore the events are independent.</p>",
+      "<p>Alternatively show that</p>",
+      "<p><span data-math=\"\\mathrm{P}(Y12\\mid\\text{walk/cycle to school})=\\mathrm{P}(Y12)\"></span>: <span data-math=\"\\dfrac{44}{84}=\\dfrac{132}{252}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p>Compares <span data-math=\"\\mathrm{P}(Y12)\\times\\mathrm{P}(\\text{walk/cycle})\"></span> with <span data-math=\"\\mathrm{P}(Y12\\text{ and walk/cycle})\"></span>, or <span data-math=\"\\mathrm{P}(Y12\\mid\\text{walk/cycle})\"></span> with <span data-math=\"\\mathrm{P}(Y12)\"></span> <strong>[M1]</strong></p><p>Correct values shown equal: <span data-math=\"\\dfrac{132}{252}\\times\\dfrac{84}{252}=\\dfrac{44}{252}\"></span>, or <span data-math=\"\\dfrac{44}{84}=\\dfrac{132}{252}\"></span> <strong>[A1]</strong></p><p>Therefore the events are independent (dependent on the M1) <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-probability/assessment/q6",
+    "question": "<p>A practical music examination can be taken once or twice. Those candidates who fail it on the first occasion take it a second time.</p><p>For those having their first attempt, 25% pass with distinction and 45% gain an ordinary pass. For those taking the examination for a second time, the corresponding figures are 5% and 70% respectively. The tree diagram below illustrates the situation.</p><img src=\"resources/im/year1-stats-probability-ta-q6.svg\" alt=\"Tree diagram without probabilities. First attempt: Pass with Distinction, Ordinary Pass, Fail. After Fail, second attempt: Pass with Distinction, Ordinary Pass, Fail.\"><ol type=\"a\"><li><p>Find the probability that, following a second attempt if needed, a randomly chosen candidate:</p><ol type=\"i\"><li>fails the examination</li><li>passes the examination (with or without distinction) [4]</li></ol></li><li><p>Jill and Jo are two randomly chosen entrants for the examination. Find the probabilities that</p><ol type=\"i\"><li>both pass (with or without distinction), but just one of them needs a second attempt,</li><li>Jill gets a better result than Jo. [8]</li></ol></li></ol><p><span class=\"marks\">(12)</span></p>",
+    "steps": [
+      "<img src=\"resources/im/year1-stats-probability-ta-q6-solution.svg\" alt=\"Tree diagram. First attempt: Pass with Distinction 0.25, Ordinary Pass 0.45, Fail 0.3. After Fail, second attempt: Pass with Distinction 0.05, Ordinary Pass 0.7, Fail 0.25.\">",
+      "<p>(a) (i) P(FF) <span data-math=\"=0.3\\times0.25=0.075\"></span> or <span data-math=\"\\frac{3}{40}\"></span></p>",
+      "<p>(ii) P(passes) <span data-math=\"=1-0.075=0.925\"></span> or <span data-math=\"\\frac{37}{40}\"></span></p>",
+      "<p>(b) (i) P(passing on first attempt) = 0.7<br>P(passing on second attempt) <span data-math=\"=0.3\\times0.75=0.225\"></span></p>",
+      "<p>P(Jill passes on first attempt and Jo passes on second attempt)<br><span data-math=\"=0.7\\times0.225=0.1575\"></span><br>P(Jill passes on second attempt and Jo passes on first attempt)<br><span data-math=\"=0.7\\times0.225=0.1575\"></span><br>P(both pass but just one needs a second attempt)<br><span data-math=\"=0.1575+0.1575\"></span><br><span data-math=\"=0.315\"></span> or <span data-math=\"\\frac{63}{200}\"></span></p>",
+      "<p>(ii) P(passes with distinction) <span data-math=\"=0.25+0.3\\times0.05=0.265\"></span><br>P(passes with ordinary pass) = 0.925 – 0.265 = 0.66<br>P(fails) = 0.075</p>",
+      "<p>P(Jo fails and Jill passes) <span data-math=\"=0.075\\times0.925=0.069375\"></span><br>P(Jo gets an ordinary pass and Jill passes with distinction)<br><span data-math=\"=0.66\\times0.265=0.1749\"></span><br>P(Jill gets a better result than Jo) <span data-math=\"=0.069375+0.1749\"></span><br><span data-math=\"=0.244\"></span> (3 s.f.)</p>"
+    ],
+    "workedSolutionSteps": [
+      "<img src=\"resources/im/year1-stats-probability-ta-q6-solution.svg\" alt=\"Tree diagram. First attempt: Pass with Distinction 0.25, Ordinary Pass 0.45, Fail 0.3. After Fail, second attempt: Pass with Distinction 0.05, Ordinary Pass 0.7, Fail 0.25.\">",
+      "<p>(a) (i) P(FF) <span data-math=\"=0.3\\times0.25=0.075\"></span> or <span data-math=\"\\frac{3}{40}\"></span></p>",
+      "<p>(ii) P(passes) <span data-math=\"=1-0.075=0.925\"></span> or <span data-math=\"\\frac{37}{40}\"></span></p>",
+      "<p>(b) (i) P(passing on first attempt) = 0.7<br>P(passing on second attempt) <span data-math=\"=0.3\\times0.75=0.225\"></span></p>",
+      "<p>P(Jill passes on first attempt and Jo passes on second attempt)<br><span data-math=\"=0.7\\times0.225=0.1575\"></span><br>P(Jill passes on second attempt and Jo passes on first attempt)<br><span data-math=\"=0.7\\times0.225=0.1575\"></span><br>P(both pass but just one needs a second attempt)<br><span data-math=\"=0.1575+0.1575\"></span><br><span data-math=\"=0.315\"></span> or <span data-math=\"\\frac{63}{200}\"></span></p>",
+      "<p>(ii) P(passes with distinction) <span data-math=\"=0.25+0.3\\times0.05=0.265\"></span><br>P(passes with ordinary pass) = 0.925 – 0.265 = 0.66<br>P(fails) = 0.075</p>",
+      "<p>P(Jo fails and Jill passes) <span data-math=\"=0.075\\times0.925=0.069375\"></span><br>P(Jo gets an ordinary pass and Jill passes with distinction)<br><span data-math=\"=0.66\\times0.265=0.1749\"></span><br>P(Jill gets a better result than Jo) <span data-math=\"=0.069375+0.1749\"></span><br><span data-math=\"=0.244\"></span> (3 s.f.)</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) <span data-math=\"0.3\\times0.25\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"0.075\"></span> or <span data-math=\"\\dfrac{3}{40}\"></span> <strong>[A1]</strong></p>",
+      "<p>(ii) <span data-math=\"1-\"></span> their (i), or <span data-math=\"0.25+0.45+0.3\\times(0.05+0.7)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"0.925\"></span> or <span data-math=\"\\dfrac{37}{40}\"></span> <strong>[A1]</strong></p>",
+      "<p>(i) P(passing on first attempt) <span data-math=\"=0.7\"></span> <strong>[B1]</strong></p>",
+      "<p>P(passing on second attempt) <span data-math=\"=0.3\\times0.75=0.225\"></span> <strong>[B1]</strong></p>",
+      "<p><span data-math=\"2\\times0.7\\times0.225\"></span>, or <span data-math=\"0.1575+0.1575\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"0.315\"></span> or <span data-math=\"\\dfrac{63}{200}\"></span> <strong>[A1]</strong></p>",
+      "<p>(ii) P(passes with distinction) <span data-math=\"=0.25+0.3\\times0.05=0.265\"></span> (with P(ordinary pass) <span data-math=\"=0.66\"></span>) <strong>[B1]</strong></p>",
+      "<p>P(Jo fails and Jill passes) <span data-math=\"=0.075\\times0.925\"></span> <strong>[M1]</strong></p>",
+      "<p>P(Jo ordinary pass and Jill distinction) <span data-math=\"=0.66\\times0.265\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"0.244\"></span> (3 s.f.) (dependent on both M marks) <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<img src=\"resources/im/year1-stats-probability-ta-q6-solution.svg\" alt=\"Tree diagram. First attempt: Pass with Distinction 0.25, Ordinary Pass 0.45, Fail 0.3. After Fail, second attempt: Pass with Distinction 0.05, Ordinary Pass 0.7, Fail 0.25.\">",
+      "<p>(a) (i) P(FF) <span data-math=\"=0.3\\times0.25=0.075\"></span> or <span data-math=\"\\frac{3}{40}\"></span></p>",
+      "<p>(ii) P(passes) <span data-math=\"=1-0.075=0.925\"></span> or <span data-math=\"\\frac{37}{40}\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [A1]</summary><p>(i) <span data-math=\"0.3\\times0.25\"></span> <strong>[M1]</strong></p><p><span data-math=\"0.075\"></span> or <span data-math=\"\\dfrac{3}{40}\"></span> <strong>[A1]</strong></p><p>(ii) <span data-math=\"1-\"></span> their (i), or <span data-math=\"0.25+0.45+0.3\\times(0.05+0.7)\"></span> <strong>[M1]</strong></p><p><span data-math=\"0.925\"></span> or <span data-math=\"\\dfrac{37}{40}\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(b) (i) P(passing on first attempt) = 0.7<br>P(passing on second attempt) <span data-math=\"=0.3\\times0.75=0.225\"></span></p>",
+      "<p>P(Jill passes on first attempt and Jo passes on second attempt)<br><span data-math=\"=0.7\\times0.225=0.1575\"></span><br>P(Jill passes on second attempt and Jo passes on first attempt)<br><span data-math=\"=0.7\\times0.225=0.1575\"></span><br>P(both pass but just one needs a second attempt)<br><span data-math=\"=0.1575+0.1575\"></span><br><span data-math=\"=0.315\"></span> or <span data-math=\"\\frac{63}{200}\"></span></p>",
+      "<p>(ii) P(passes with distinction) <span data-math=\"=0.25+0.3\\times0.05=0.265\"></span><br>P(passes with ordinary pass) = 0.925 – 0.265 = 0.66<br>P(fails) = 0.075</p>",
+      "<p>P(Jo fails and Jill passes) <span data-math=\"=0.075\\times0.925=0.069375\"></span><br>P(Jo gets an ordinary pass and Jill passes with distinction)<br><span data-math=\"=0.66\\times0.265=0.1749\"></span><br>P(Jill gets a better result than Jo) <span data-math=\"=0.069375+0.1749\"></span><br><span data-math=\"=0.244\"></span> (3 s.f.)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [M1] [A1] [B1] [M1] [M1] [A1]</summary><p>(i) P(passing on first attempt) <span data-math=\"=0.7\"></span> <strong>[B1]</strong></p><p>P(passing on second attempt) <span data-math=\"=0.3\\times0.75=0.225\"></span> <strong>[B1]</strong></p><p><span data-math=\"2\\times0.7\\times0.225\"></span>, or <span data-math=\"0.1575+0.1575\"></span> <strong>[M1]</strong></p><p><span data-math=\"0.315\"></span> or <span data-math=\"\\dfrac{63}{200}\"></span> <strong>[A1]</strong></p><p>(ii) P(passes with distinction) <span data-math=\"=0.25+0.3\\times0.05=0.265\"></span> (with P(ordinary pass) <span data-math=\"=0.66\"></span>) <strong>[B1]</strong></p><p>P(Jo fails and Jill passes) <span data-math=\"=0.075\\times0.925\"></span> <strong>[M1]</strong></p><p>P(Jo ordinary pass and Jill distinction) <span data-math=\"=0.66\\times0.265\"></span> <strong>[M1]</strong></p><p><span data-math=\"0.244\"></span> (3 s.f.) (dependent on both M marks) <strong>[A1]</strong></p></details>"
+    ]
+  }
+]

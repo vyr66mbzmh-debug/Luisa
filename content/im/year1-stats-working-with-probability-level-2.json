@@ -1,0 +1,88 @@
+[
+  {
+    "id": "im/year1-stats-working-with-probability/level-2/q1",
+    "question": "<p>An octahedral die (eight sided, numbered 1 to 8) is thrown twice.<br>The score is the difference between the 2 scores, always subtracting the smaller from the larger, so that the score is 0 or a positive value.<br>e.g. if the dice shows 4 and 6, the score is <span data-math=\"6-4=2\"></span>.</p><p>Show on a sample space diagram all the possible outcomes and show in a table all the possible scores and associated probabilities.</p>",
+    "steps": [
+      "<table><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td>2</td><td>1</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>3</td><td>2</td><td>1</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td><td>1</td><td>2</td></tr><tr><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td><td>1</td></tr><tr><td>8</td><td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td></tr></tbody></table>",
+      "<table><thead><tr><th>Outcome</th><th>Probability</th></tr></thead><tbody><tr><td>0</td><td><span data-math=\"\\frac{8}{64}=\\frac{1}{8}\"></span></td></tr><tr><td>1</td><td><span data-math=\"\\frac{14}{64}=\\frac{7}{32}\"></span></td></tr><tr><td>2</td><td><span data-math=\"\\frac{12}{64}=\\frac{3}{16}\"></span></td></tr><tr><td>3</td><td><span data-math=\"\\frac{10}{64}=\\frac{5}{32}\"></span></td></tr><tr><td>4</td><td><span data-math=\"\\frac{8}{64}=\\frac{1}{8}\"></span></td></tr><tr><td>5</td><td><span data-math=\"\\frac{6}{64}=\\frac{3}{32}\"></span></td></tr><tr><td>6</td><td><span data-math=\"\\frac{4}{64}=\\frac{1}{16}\"></span></td></tr><tr><td>7</td><td><span data-math=\"\\frac{2}{64}=\\frac{1}{32}\"></span></td></tr></tbody></table>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-2/q2",
+    "question": "<p>Over a long period of time I have worked out the probability that my train is late on a Sunday is 0.3. Train journey times are independent.</p><ol type=\"i\"><li>Draw a tree diagram to show the possible outcomes for my next 2 journeys on a Sunday.</li><li><p>From the tree diagram calculate the probability that<br>(<span data-math=\"A\"></span>) both journeys are on time,<br>(<span data-math=\"B\"></span>) only one journey is on time.</p></li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/year1-stats-working-with-probability-l2-q2-solution.svg\" alt=\"Tree diagram for two journeys. First journey: late 0.3, not 0.7. Second journey after each: late 0.3, not 0.7.\">",
+      "<p>(ii)(A) P(both on time) <span data-math=\"=0.7\\times0.7=0.49\"></span></p><p>(B) P(one on time) <span data-math=\"=0.7\\times0.3+0.3\\times0.7=0.42\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-2/q3",
+    "question": "<p>In the build up to the Olympics a high jumper measured his success at a particular height. He has a maximum of 3 attempts at this height; once he has jumped successfully he does not jump that height again.</p><p>On 60% of occasions he clears it at the first attempt.<br>When he attempts the height for the second time he is successful in 75% of the attempts.<br>When he attempts the height for the third time he is successful in only 30% of the attempts.</p><ol type=\"i\"><li>Draw a tree diagram to show the possible outcomes for his next 3 attempts.</li><li><p>From the tree diagram calculate the probability that<br>(<span data-math=\"A\"></span>) he fails on all 3 attempts,<br>(<span data-math=\"B\"></span>) he fails at the first attempt but passes on the second or third attempt,<br>(<span data-math=\"C\"></span>) he successfully clears the height.</p></li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/year1-stats-working-with-probability-l2-q3-solution.svg\" alt=\"Tree diagram for the high jumper. First attempt: clears 0.6, fails 0.4. After a fail, second attempt: clears 0.75, fails 0.25. After a second fail, third attempt: clears 0.3, fails 0.7.\">",
+      "<p>(ii) (A) P(FFF) <span data-math=\"=0.4\\times0.25\\times0.7=0.07\"></span></p>",
+      "<p>(B) P(FP) + P(FFP) <span data-math=\"=(0.4\\times0.75)+(0.4\\times0.25\\times0.3)\"></span><br><span data-math=\"=0.3+0.03=0.33\"></span></p>",
+      "<p>(C) P(successfully clears) = 1 – P(FFF) = 1 – 0.07 = 0.93</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-2/q4",
+    "question": "<p>Redditch is well known for its number of roundabouts, to connect sections of the new town.<br>A hassled Head of Mathematics travels to work by car and often gets delayed at 3 roundabouts.</p><p>The probability of a delay at the first roundabout is 0.4.<br>The probability of a delay at the second roundabout is 0.6.<br>The probability of a delay at the third roundabout is 0.7.</p><ol type=\"i\"><li>Draw a tree diagram to show the possible outcomes and probabilities for the next journey.</li><li><p>Find the probability that the Head of Mathematics is<br>(A) delayed at all 3 roundabouts,<br>(B) delayed at only 1 roundabout,<br>(C) delayed at 2 or more roundabouts.</p></li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/year1-stats-working-with-probability-l2-q4-solution.svg\" alt=\"Tree diagram for three roundabouts. First: delay 0.4, not 0.6. Second, after either: delay 0.6, not 0.4. Third, after any: delay 0.7, not 0.3.\">",
+      "<p>(ii) (A) P(DDD) <span data-math=\"=0.4\\times0.6\\times0.7=0.168\"></span></p>",
+      "<p>(B) P(delayed at one) = P(DNN) + P(NDN) + P(NND)<br><span data-math=\"=(0.4\\times0.4\\times0.3)+(0.6\\times0.6\\times0.3)+(0.6\\times0.4\\times0.7)\"></span><br><span data-math=\"=0.324\"></span></p>",
+      "<p>(C) P(delayed at none) <span data-math=\"=0.6\\times0.4\\times0.3=0.072\"></span><br>P(delayed at one) = 0.324 (from (ii))<br>P(delayed at two or more) = 1 – 0.072 – 0.324 = 0.604</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-2/q5",
+    "question": "<p>A bag contains 2 red discs and 3 blue discs. Two discs are drawn at random, with replacement, from the bag. Calculate the probability that</p><ol type=\"i\"><li>the first disc is red and the second disc is blue.</li><li>both discs are blue</li><li>the two discs are the same colour.</li></ol>",
+    "steps": [
+      "<p>(i) P(RB) <span data-math=\"=\\dfrac{2}{5}\\times\\dfrac{3}{5}=\\dfrac{6}{25}\"></span></p>",
+      "<p>(ii) P(BB) <span data-math=\"=\\dfrac{3}{5}\\times\\dfrac{3}{5}=\\dfrac{9}{25}\"></span></p>",
+      "<p>(iii) P(same colours) = P(RR or BB) = P(RR) + P(BB) <span data-math=\"=\\dfrac{2}{5}\\times\\dfrac{2}{5}+\\dfrac{9}{25}=\\dfrac{13}{25}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-2/q6",
+    "question": "<p>A popular car is available in a variety of models with 30% of them being three-door hatchbacks, 55% of them being five-door hatchbacks and the remainder being convertibles.<br>Of the three-door hatchbacks, 60% are fitted with a 1.1-litre petrol engine, 15% are fitted with a 1.4-litre petrol engine and the remaining 25% are fitted with a diesel engine.<br>The corresponding figures for the five-door hatchbacks are 15%, 55% and 30% respectively, and for the convertibles are 5%, 85% and 10% respectively.</p><ol type=\"i\"><li><p>One of these popular cars is chosen at random. Find the probability that</p><ol type=\"a\"><li>it is a five-door hatchback fitted with a 1.4-litre petrol engine</li><li>it has a diesel engine</li><li>it is a convertible or it is fitted with a 1.4-litre petrol engine</li></ol></li><li>Two of these popular cars are chosen at random. Find the probability that they have the same type of engine.</li></ol>",
+    "steps": [
+      "<img src=\"resources/im/year1-stats-working-with-probability-l2-q6-solution.svg\" alt=\"Tree diagram. Model: H3 0.3, H5 0.55, C 0.15. Engine after H3: 1.1 0.6, 1.4 0.15, D 0.25. After H5: 1.1 0.15, 1.4 0.55, D 0.3. After C: 1.1 0.05, 1.4 0.85, D 0.1.\">",
+      "<p>(i) (a) P(5 door hatchback, 1.4 petrol) <span data-math=\"=0.55\\times0.55=0.3025\"></span></p>",
+      "<p>(b) P(Diesel) = P(H3D) + P(H5D) + P(CD)<br><span data-math=\"=0.3\\times0.25+0.55\\times0.3+0.15\\times0.1=0.255\"></span></p>",
+      "<p>(c) P(Convertible or 1.4-litre) = P(C) + P(1.4)<br>= P(C) + P(H3 1.4) + P(H5 1.4)<br><span data-math=\"=0.15+0.3\\times0.15+0.3025=0.4975\"></span></p>",
+      "<p>(ii) P(same engine) = P(DD) + P(1.4 , 1.4) + P(1.1 , 1.1)<br><span data-math=\"=0.255^2+0.475^2+(0.3\\times0.6+0.55\\times0.15+0.15\\times0.05)^2\"></span><br><span data-math=\"=0.364\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-2/q7",
+    "question": "<p>Three fair dice are thrown. What is the probability that exactly two of the scores are sixes?</p>",
+    "steps": [
+      "<img src=\"resources/im/year1-stats-working-with-probability-l2-q7-solution.svg\" alt=\"Tree diagram for three dice: six with probability 1/6 and not with probability 5/6 on every branch. The outcomes six-six-not, six-not-six and not-six-six are marked 2 sixes.\">",
+      "<p>P(exactly 2 sixes) <span data-math=\"=\\left(\\frac{1}{6}\\times\\frac{1}{6}\\times\\frac{5}{6}\\right)+\\left(\\frac{1}{6}\\times\\frac{5}{6}\\times\\frac{1}{6}\\right)+\\left(\\frac{5}{6}\\times\\frac{1}{6}\\times\\frac{1}{6}\\right)\"></span><br><span data-math=\"=\\frac{5}{216}+\\frac{5}{216}+\\frac{5}{216}\"></span><br><span data-math=\"=\\frac{15}{216}\"></span><br><span data-math=\"=\\frac{5}{72}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-2/q8",
+    "question": "<p>The probability that a light bulb is faulty is 0.05. In a pack of 10 light bulbs, what is the probability that there will be at least one faulty light bulb?</p>",
+    "steps": [
+      "<p>P(a bulb is not faulty) <span data-math=\"=0.95\"></span><br>P(all 10 are not faulty) <span data-math=\"=(0.95)^{10}=0.599\"></span> (3 s.f.)<br>P(at least one is faulty) <span data-math=\"=1-0.599=0.401\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-2/q9",
+    "question": "<p>A biased coin with P(H) = 0.47 is tossed three times. What is the most likely outcome?</p>",
+    "steps": [
+      "<img src=\"resources/im/year1-stats-working-with-probability-l2-q9-solution.svg\" alt=\"Tree diagram for three tosses: H with probability 0.47 and T with probability 0.53 on every branch.\">",
+      "<p>P(three heads) <span data-math=\"=0.47\\times0.47\\times0.47=0.103823\"></span><br>P(three tails) <span data-math=\"=0.53\\times0.53\\times0.53=0.148877\"></span></p><p>P(two heads and one tail) <span data-math=\"=(0.47\\times0.47\\times0.53)+(0.47\\times0.53\\times0.47)+(0.53\\times0.47\\times0.47)\"></span><br><span data-math=\"=0.351231\"></span></p><p>P(two tails and one head) <span data-math=\"=(0.53\\times0.53\\times0.47)+(0.53\\times0.47\\times0.53)+(0.47\\times0.53\\times0.53)\"></span><br><span data-math=\"=0.396069\"></span></p><p><em>Clearly 2 tails and 1 head will have a larger probability than 1 tail and 2 heads, since 0.53 is greater than 0.47.</em></p><p>The most likely outcome is two tails and one head.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-2/q10",
+    "question": "<p>At a fair it is estimated that the probability of winning a particular game is 0.05. The entry fee is 50p, and there is a £10 prize, plus the entry fee refunded, for a win. What is the expectation of my winnings per game?</p>",
+    "steps": [
+      "<p>Win: I gain £10, probability 0.05<br>Lose: I lose 50p, probability 0.95<br>Expected winnings <span data-math=\"=10\\times0.05+(-0.5\\times0.95)=0.025\"></span><br>Expected winnings = 2.5p gain.</p>"
+    ]
+  }
+]

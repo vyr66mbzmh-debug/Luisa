@@ -1,0 +1,54 @@
+[
+  {
+    "id": "im/year1-stats-working-with-probability/level-1/q1",
+    "question": "<p>A fair octahedral die (eight sided, numbered 1 to 8) is thrown.<br>Find the probability that it shows:</p><ol type=\"i\"><li>a 5</li><li>5 or more</li><li>less than 5</li><li>a multiple of 2.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathrm{P}(5)=\\frac{1}{8}\"></span></p>",
+      "<p>(ii) P(5 or more) = P(5, 6, 7 or 8) <span data-math=\"=\\frac{4}{8}=\\frac{1}{2}\"></span></p>",
+      "<p>(iii) P(less than 5) = 1 – P(5 or more) <span data-math=\"=1-\\frac{1}{2}=\\frac{1}{2}\"></span></p>",
+      "<p>(iv) P(multiple of 2) = P(2, 4, 6 or 8) <span data-math=\"=\\frac{4}{8}=\\frac{1}{2}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-1/q2",
+    "question": "<p>A fair dodecahedral die (twelve sided, numbered 1 to 12) is thrown.<br>Find the probability that it shows:</p><ol type=\"i\"><li>a 3</li><li>an even number</li><li>a multiple of 3 and an even number</li><li>a multiple of 3 or an even number</li><li>neither a multiple of three, nor an even number</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathrm{P}(3)=\\frac{1}{12}\"></span></p>",
+      "<p>(ii) P(even number) = P(2, 4, 6, 8, 10 or 12) <span data-math=\"=\\frac{6}{12}=\\frac{1}{2}\"></span></p>",
+      "<p>(iii) P(multiple of 3 and even number) = P(6, 12) <span data-math=\"=\\frac{2}{12}=\\frac{1}{6}\"></span></p>",
+      "<p>(iv) P(multiple of 3 or even number) = P(2, 3, 4, 6, 8, 9, 10 or 12) <span data-math=\"=\\frac{8}{12}=\\frac{2}{3}\"></span></p>",
+      "<p>(v) P(neither multiple of 3 or even number) <span data-math=\"=1-\\frac{2}{3}=\\frac{1}{3}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-1/q3",
+    "question": "<p>Two dice are rolled at the same time. The numbers shown on each of the dice are added together to give a total score. Complete the sample space diagram below:</p><p><strong>Dice 1</strong></p><table><thead><tr><th>Dice 2</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>1</td><td>2</td><td></td><td></td><td></td><td></td><td>7</td></tr><tr><td>2</td><td></td><td>4</td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td>8</td><td></td><td></td><td>11</td><td>12</td></tr></tbody></table><p>If the two dice are rolled, use the diagram to calculate</p><ol type=\"i\"><li>the probability of getting a total score of 6.</li><li>the probability of getting a total score of 7.</li><li>the probability of getting a total score of 3 or 4.</li><li>the probability of getting a total score which is even.</li></ol>",
+    "steps": [
+      "<p><strong>Dice 1</strong></p><table><thead><tr><th>Dice 2</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr><tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr></tbody></table>",
+      "<p>(i) P(total = 6) <span data-math=\"=\\dfrac{5}{36}\"></span></p>",
+      "<p>(ii) P(total = 7) <span data-math=\"=\\dfrac{6}{36}=\\dfrac{1}{6}\"></span></p>",
+      "<p>(iii) P(total = 3 or 4) <span data-math=\"=\\dfrac{5}{36}\"></span></p>",
+      "<p>(iv) P(total score is even) <span data-math=\"=\\dfrac{18}{36}=\\dfrac{1}{2}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-1/q4",
+    "question": "<p>100 adults and 60 children are asked whether they own a dog or not. The results are shown in the table below.<br>Complete the table.</p><table><thead><tr><th></th><th>Dog owner</th><th>Not a dog owner</th><th>Total</th></tr></thead><tbody><tr><td>Child</td><td></td><td>32</td><td>60</td></tr><tr><td>Adult</td><td>67</td><td></td><td>100</td></tr><tr><td>Total</td><td></td><td></td><td></td></tr></tbody></table><p>If one person is chosen at random, use the table to calculate the probability that the person is</p><ol type=\"i\"><li>A child who owns a dog</li><li>An adult who does not own a dog</li><li>A person who owns a dog.</li></ol>",
+    "steps": [
+      "<table><thead><tr><th></th><th>Dog owner</th><th>Not a dog owner</th><th>Total</th></tr></thead><tbody><tr><td>Child</td><td>28</td><td>32</td><td>60</td></tr><tr><td>Adult</td><td>67</td><td>33</td><td>100</td></tr><tr><td>Total</td><td>95</td><td>65</td><td>160</td></tr></tbody></table>",
+      "<p>(i) P(A child who owns a dog) <span data-math=\"=\\dfrac{28}{160}=\\dfrac{7}{40}\"></span></p>",
+      "<p>(ii) P(An adult who does not own a dog) <span data-math=\"=\\dfrac{33}{160}\"></span></p>",
+      "<p>(iii) P(A person who owns a dog) <span data-math=\"=\\dfrac{95}{160}=\\dfrac{19}{32}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-1/q5",
+    "question": "<p>The probability that a student will pass a Science test is <span data-math=\"\\frac{3}{5}\"></span>. The same student has probability <span data-math=\"\\frac{7}{10}\"></span> of passing a Geography test.</p><p>Complete the tree diagram to illustrate this information.</p><img src=\"resources/im/year1-stats-working-with-probability-l1-q5.svg\" alt=\"Tree diagram with Science then Geography. Science: Pass with probability 3/5, Fail with probability ?. After a Science pass, Geography: Pass with probability 7/10, Fail with probability ?. After a Science fail, Geography: Pass ?, Fail ?.\"><p>Calculate the following probabilities:</p><ol type=\"i\"><li>The student will pass both tests.</li><li>The student will fail both tests.</li><li>The student will pass one test and fail one test.</li></ol>",
+    "steps": [
+      "<img src=\"resources/im/year1-stats-working-with-probability-l1-q5-solution.svg\" alt=\"Completed tree diagram. Science: Pass 3/5, Fail 2/5. After a Science pass, Geography: Pass 7/10, Fail 3/10. After a Science fail, Geography: Pass 7/10, Fail 3/10.\">",
+      "<p>(i) P(The student will pass both tests) <span data-math=\"=\\dfrac{3}{5}\\times\\dfrac{7}{10}=\\dfrac{21}{50}\"></span></p>",
+      "<p>(ii) P(The student will fail both tests) <span data-math=\"=\\dfrac{2}{5}\\times\\dfrac{3}{10}=\\dfrac{6}{50}=\\dfrac{3}{25}\"></span></p>",
+      "<p>(iii) P(The student will pass one test and fail one test) <span data-math=\"=\\mathrm{P}(PF)+\\mathrm{P}(FP)\"></span><br><span data-math=\"=\\dfrac{3}{5}\\times\\dfrac{3}{10}+\\dfrac{2}{5}\\times\\dfrac{7}{10}\"></span><br><span data-math=\"=\\dfrac{23}{50}\"></span></p>"
+    ]
+  }
+]

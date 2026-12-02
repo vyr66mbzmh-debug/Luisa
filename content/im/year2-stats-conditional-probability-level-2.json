@@ -1,0 +1,43 @@
+[
+  {
+    "id": "im/year2-stats-conditional-probability/level-2/q1",
+    "question": "<p>Probabilities relating to the events <span data-math=\"A\"></span> and <span data-math=\"B\"></span> are given in the diagram below:</p><img src=\"resources/im/year2-stats-conditional-probability-l2-q1.svg\" alt=\"Venn diagram with overlapping circles A and B inside a rectangle, labelled P(A) = 0.5, P(B) = 0.35 and P(A&#x27; ∩ B&#x27;) = 0.2.\"><p>Find the probability that both <span data-math=\"A\"></span> and <span data-math=\"B\"></span> occur.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathrm{P}(A\\cup B)=1-\\mathrm{P}(A&#x27;\\cap B&#x27;)=1-0.2=0.8\"></span><br><span data-math=\"\\mathrm{P}(A\\cup B)=\\mathrm{P}(A)+\\mathrm{P}(B)-\\mathrm{P}(A\\cap B)\"></span><br><span data-math=\"0.8=0.5+0.35-\\mathrm{P}(A\\cap B)\"></span><br><span data-math=\"\\mathrm{P}(A\\cap B)=0.05\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-conditional-probability/level-2/q2",
+    "question": "<p>The number of students selecting English and History is as follows:</p><table><thead><tr><th></th><th>History</th><th>Not History</th><th>Total</th></tr></thead><tbody><tr><td>English</td><td>9</td><td>21</td><td>30</td></tr><tr><td>Not English</td><td>6</td><td>14</td><td>20</td></tr><tr><td>Total</td><td>15</td><td>35</td><td>50</td></tr></tbody></table><p>Let E be the event that the student studies English.<br>Let H be the event that the student studies History.<br>Are E and H independent events?</p>",
+    "steps": [
+      "<p>30 students select English, so <span data-math=\"\\mathrm{P}(E)=\\dfrac{30}{50}=\\dfrac{3}{5}\"></span><br>15 students select History, so <span data-math=\"\\mathrm{P}(H)=\\dfrac{15}{50}=\\dfrac{3}{10}\"></span><br><span data-math=\"\\mathrm{P}(E)\\times\\mathrm{P}(H)=\\dfrac{3}{5}\\times\\dfrac{3}{10}=\\dfrac{9}{50}\"></span></p><p>9 students select both English and History, so <span data-math=\"\\mathrm{P}(E\\cap H)=\\dfrac{9}{50}=\\mathrm{P}(E)\\times\\mathrm{P}(H)\"></span><br>so E and H are independent events.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-conditional-probability/level-2/q3",
+    "question": "<p>A student regularly has to take two train journeys on a Sunday.<br>Over a long period of time she has worked out the probability that the first train is late is 0.4.<br>If the first train is late, the probability that the second train is late is 0.5.<br>If the first train is not late, the probability that the second train is late is 0.3.</p><ol type=\"i\"><li>Draw a tree diagram to show the possible outcomes for her next 2 journeys on a Sunday.</li><li><p>Using the tree diagram calculate the probability<br>(A) that exactly one journey is on time,<br>(B) that both trains are on time, given that the second journey is on time.</p></li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/year2-stats-conditional-probability-l2-q3-solution.svg\" alt=\"Tree diagram for two journeys, L for late and O for on time. First journey: L 0.4, O 0.6. Second journey after L: L 0.5, O 0.5. After O: L 0.3, O 0.7.\">",
+      "<p>(ii) (A) P(exactly one journey is on time) <span data-math=\"=(0.4\\times0.5)+(0.6\\times0.3)\"></span><br><span data-math=\"=0.2+0.18\"></span><br><span data-math=\"=0.38\"></span></p>",
+      "<p>(B) Let A be the event that the first journey is on time<br>Let B be the event that the second journey is on time<br><span data-math=\"\\mathrm{P}(A\\cap B)=0.6\\times0.7=0.42\"></span><br><span data-math=\"\\mathrm{P}(B)=0.4\\times0.5+0.6\\times0.7=0.2+0.42=0.62\"></span><br><span data-math=\"\\mathrm{P}(A\\mid B)=\\dfrac{\\mathrm{P}(A\\cap B)}{\\mathrm{P}(B)}=\\dfrac{0.42}{0.62}=0.677\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-conditional-probability/level-2/q4",
+    "question": "<p>Of a group of students studying at a particular college, 56% are male. The probability that a male student is studying maths is <span data-math=\"\\frac{1}{5}\"></span> and the probability that a female student is studying maths is <span data-math=\"\\frac{1}{11}\"></span>.</p><p>A student is chosen at random from the college. Find the probability that this student is</p><ol type=\"i\"><li>a female student who is studying maths</li><li>a student who does not study maths</li><li>a male student given that it is a student who is studying maths.</li></ol>",
+    "steps": [
+      "<p>(i) P(female studying maths) <span data-math=\"=0.44\\times\\frac{1}{11}=0.04\"></span></p>",
+      "<p>(ii) P(male not studying maths or female not studying maths)<br><span data-math=\"=0.56\\times\\frac{4}{5}+0.44\\times\\frac{10}{11}\"></span><br><span data-math=\"=0.448+0.4\"></span><br><span data-math=\"=0.848\"></span></p>",
+      "<p>(iii) P(male given maths) <span data-math=\"=\\dfrac{\\text{P(male studying maths)}}{\\text{P(studying maths)}}\"></span><br><span data-math=\"=\\dfrac{0.56\\times\\frac{1}{5}}{1-0.848}\"></span><br><span data-math=\"=0.737\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-conditional-probability/level-2/q5",
+    "question": "<p>In the build up to the Olympics a high jumper measured her success at a particular height. She has a maximum of 3 attempts at this height; once she has jumped successfully she does not jump that height again.<br>On 60% of occasions she clears it at the first attempt.<br>When she attempts the height for the second time, she is successful in 75% of the attempts.<br>When she attempts the height for the third time, she is successful in only 30% of the attempts.</p><ol type=\"i\"><li>Draw a tree diagram to show the possible outcomes.</li><li><p>From the tree diagram calculate the probability<br>(A) that she successfully clears the height in her three attempts,<br>(B) that, given she clears the height, that she does so successfully at the first attempt.</p></li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/year2-stats-conditional-probability-l2-q5-solution.svg\" alt=\"Tree diagram for the high jumper. First attempt: clears 0.6, fails 0.4. After a fail, second attempt: clears 0.75, fails 0.25. After a second fail, third attempt: clears 0.3, fails 0.7.\">",
+      "<p>(ii)(A) P(fails on all 3 attempts) <span data-math=\"=0.4\\times0.25\\times0.7=0.07\"></span><br>P(clears height) <span data-math=\"=1-0.07=0.93\"></span></p>",
+      "<p>(B) Let A be the event that she clears the height<br>Let B be the event that she clears the height on the first attempt<br><span data-math=\"\\mathrm{P}(A\\cap B)=0.6\"></span><br><span data-math=\"\\mathrm{P}(A)=0.93\"></span> (from part (A))<br><span data-math=\"\\mathrm{P}(B\\mid A)=\\dfrac{\\mathrm{P}(A\\cap B)}{\\mathrm{P}(A)}=\\dfrac{0.6}{0.93}=0.645\"></span> (3 s.f.)</p>"
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "im/year2-stats-testing-for-correlation/level-2/q1",
+    "question": "<p>A random sample of 18 pairs of bivariate data <span data-math=\"(x,y)\"></span> produce a product moment correlation coefficient of 0.42.<br>Testing for the significance of positive correlation in the population at the 5% level:<br>Write down the critical value and the acceptance region.<br>Stating your hypotheses clearly, test at the 5% significance level whether there is positive correlation between <span data-math=\"x\"></span> and <span data-math=\"y\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho&gt;0\"></span><br>So 1-tail test.<br>From tables, for 5% significance level and <span data-math=\"n=18\"></span>, critical value <span data-math=\"=0.4000\"></span><br>Acceptance region: <span data-math=\"\\quad r\\leq 0.4000\"></span></p>",
+      "<p>Test correlation coefficient, <span data-math=\"r=0.42&gt;\"></span> c.v.<br>So significant result. Reject <span data-math=\"\\mathrm{H}_0\"></span><br>There is sufficient evidence to suggest there is a positive correlation between values <span data-math=\"x\"></span> and <span data-math=\"y\"></span> in the parent population.</p><p>(Context is so important here, if you had wanted to test for any correlation at 5%, the 2-tail test is stronger, as only rejects <span data-math=\"\\mathrm{H}_0\"></span> at 2.5% at either end and <span data-math=\"\\mathrm{H}_0\"></span> would not be rejected)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-testing-for-correlation/level-2/q2",
+    "question": "<p>A random sample of 15 pairs of bivariate data <span data-math=\"(x,y)\"></span> produce a product moment correlation coefficient of <span data-math=\"-0.6\"></span>.<br>Testing for the significance of any correlation in the population at the 1% level:<br>Write down the critical region.<br>Stating your hypotheses clearly, test at the 1% significance level whether there is any correlation between <span data-math=\"x\"></span> and <span data-math=\"y\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho\\neq 0\"></span><br>So 2-tail test.<br>From tables, for 1% significance level and <span data-math=\"n=15\"></span>, critical value <span data-math=\"=0.6411\"></span><br>Critical region: <span data-math=\"r&lt;-0.6411\"></span>, <span data-math=\"r&gt;0.6411\"></span></p>",
+      "<p>Test correlation coefficient, <span data-math=\"r=-0.6\"></span><br><span data-math=\"0.6&lt;0.6411\"></span> (or <span data-math=\"-0.6&gt;-0.6411\"></span>)<br>So the result is not significant. Do not reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is insufficient evidence to suggest there is any correlation between <span data-math=\"x\"></span> and <span data-math=\"y\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-testing-for-correlation/level-2/q3",
+    "question": "<p>A random sample of 50 pairs of bivariate data <span data-math=\"(x,y)\"></span> produce a product moment correlation coefficient of <span data-math=\"-0.3\"></span>. This gives a 1-tail value <span data-math=\"p\"></span>-value of 0.0171.<br>What is the 2-tail <span data-math=\"p\"></span>-value?<br>Stating your hypotheses clearly, test at the 5% significance level whether there is negative correlation between <span data-math=\"x\"></span> and <span data-math=\"y\"></span> within the parent population from which the values are drawn.</p>",
+    "steps": [
+      "<p>A 1-tail p-value of 0.0171 means there is 1.71% chance of obtaining any sample size 50 with such an extreme negative value or worse from a population with no correlation.</p><p>The 2-tail p-value is <span data-math=\"2\\times 0.0171=0.0342\"></span>. So there is 3.42% chance of obtaining such an extreme value (positive or negative) from a population with no correlation.</p>",
+      "<p><span data-math=\"\\mathrm{H}_0\"></span> <span data-math=\"\\ \\rho=0\"></span><br><span data-math=\"\\mathrm{H}_1\"></span> <span data-math=\"\\ \\rho&lt;0\"></span><br>1-tail test<br>p-value is 1.71%<br><span data-math=\"1.71\\%&lt;5\\%\"></span>.<br>So the result is significant. Reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is sufficient evidence to suggest there is a negative correlation between <span data-math=\"x\"></span> and <span data-math=\"y\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-testing-for-correlation/level-2/q4",
+    "question": "<p>A random sample of 25 pairs of bivariate data <span data-math=\"(x,y)\"></span> are taken. The product moment correlation coefficient is 0.48. Stating your hypotheses clearly, test at the 1% significance level whether there is positive correlation between <span data-math=\"x\"></span> and <span data-math=\"y\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\rho=0\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\rho&gt;0\"></span><br>So 1-tail test.<br>From tables, for 1% significance level and <span data-math=\"n=25\"></span>, critical value <span data-math=\"=0.4622\"></span></p>",
+      "<p>Test correlation coefficient, <span data-math=\"r=0.48&gt;\"></span> c.v.<br>So significant result. Reject <span data-math=\"\\mathrm{H}_0\"></span><br>There is sufficient evidence to suggest there is a positive linear correlation between <span data-math=\"x\"></span> and <span data-math=\"y\"></span>.</p>"
+    ]
+  }
+]

@@ -7238,6 +7238,47 @@
         "tests/test_papers_selection.py",
         "tests/papers_print_browser.py"
       ]
+    },
+    {
+      "id": "PAP-107-IM",
+      "requirement": "Import Integral Maths Year 1 Statistics and Year 2 Statistics exercises and topic assessments with solutions as one release, map them to the A Level Statistics textbook chapters and classify their difficulty.",
+      "scope": "Papers, Cloudflare and ADA editions",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 2 December 2026, GitHub issue #195",
+      "acceptance": [
+        "Import only exercises and topic assessments with their solutions for these two books: 35 files, 168 questions (Year 1 Statistics 107: 86 exercise and 21 assessment; Year 2 Statistics 61: 43 exercise and 18 assessment), preserving the book, chapter, subsection and level hierarchy, worked mathematics, tables and diagrams.",
+        "Follow the A Level course structure, textbook-chapter filters, Integral source checkbox and last-visited navigation established for the Pure and Mechanics books, with existing behaviour unchanged.",
+        "Classify exercise Levels 1, 2 and 3 as Easy, Medium and Difficult; classify assessment first two questions Easy, last Difficult and the rest Medium.",
+        "Keep the visible source label as Integral and typeset all mathematics natively in LaTeX.",
+        "Further Mechanics 1 and Further Statistics 1 are outside this release and remain outstanding."
+      ],
+      "evidence": [
+        "GitHub issue #195",
+        "tests/test_im_catalogue.py",
+        "tests/test_papers_selection.py"
+      ]
+    },
+    {
+      "id": "PAP-108-IM",
+      "requirement": "Give Statistics assessment questions suggested Edexcel-style marking, keep them eligible for teacher exam papers and print both books with their tables and diagrams.",
+      "scope": "Papers, Cloudflare and ADA editions",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 2 December 2026, GitHub issue #195",
+      "acceptance": [
+        "Give all 39 assessment questions a suggested allocation of M, A and B marks that sums to its printed total (Year 1 Statistics 147 marks, Year 2 Statistics 133 marks), with none excluded from teacher exams; existing exclusions are unchanged.",
+        "Preserve teacher Exam mode behaviour: practice generator disabled and each assessment's solution and marking shown once.",
+        "Print every Statistics exercise and assessment, including data tables, diagrams, long working and mark schemes, without clipping or overflow."
+      ],
+      "evidence": [
+        "GitHub issue #195",
+        "tests/test_im_catalogue.py",
+        "tests/test_papers_selection.py",
+        "tests/papers_print_browser.py"
+      ]
     }
   ]
 }

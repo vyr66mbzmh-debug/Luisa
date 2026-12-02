@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+\coordinate (r) at (0.000,-1.275);
+\node[align=center,inner sep=2pt,] (n1) at (2.800,-0.425) {late};
+\node[align=center,inner sep=2pt,] (n2) at (5.600,0.000) {late};
+\draw (n1.east) -- (n2.west) node[midway,above left,inner sep=2pt,font=\small] {0.3};
+\node[align=center,inner sep=2pt,] (n3) at (5.600,-0.850) {not};
+\draw (n1.east) -- (n3.west) node[midway,below left,inner sep=2pt,font=\small] {0.7};
+\draw (r) -- (n1.west) node[midway,above left,inner sep=2pt,font=\small] {0.3};
+\node[align=center,inner sep=2pt,] (n4) at (2.800,-2.125) {not};
+\node[align=center,inner sep=2pt,] (n5) at (5.600,-1.700) {late};
+\draw (n4.east) -- (n5.west) node[midway,above left,inner sep=2pt,font=\small] {0.3};
+\node[align=center,inner sep=2pt,] (n6) at (5.600,-2.550) {not};
+\draw (n4.east) -- (n6.west) node[midway,below left,inner sep=2pt,font=\small] {0.7};
+\draw (r) -- (n4.west) node[midway,below left,inner sep=2pt,font=\small] {0.7};
+\end{tikzpicture}
+\end{document}

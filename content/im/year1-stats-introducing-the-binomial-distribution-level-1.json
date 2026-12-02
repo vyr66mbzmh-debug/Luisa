@@ -1,0 +1,69 @@
+[
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-1/q1",
+    "question": "<p><span data-math=\"X\\sim \\mathrm{B}(8, 0.6)\"></span>. Without using binomial calculator functions, find the following probabilities.</p><ol type=\"a\"><li><span data-math=\"\\mathrm{P}(X=0)\"></span></li><li><span data-math=\"\\mathrm{P}(X=3)\"></span></li><li><span data-math=\"\\mathrm{P}(X=6)\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"X\\sim \\mathrm{B}(8, 0.6)\"></span></p>",
+      "<p>(a) <span data-math=\"\\mathrm{P}(X=0)=(0.4)^8=0.000655\"></span> (3 s.f.)</p>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(X=3)={}^{8}\\mathrm{C}_{3}(0.6)^3(0.4)^5=\\dfrac{8\\times7\\times6}{1\\times2\\times3}(0.6)^3(0.4)^5=0.124\"></span> (3 s.f.)</p>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(X=6)={}^{8}\\mathrm{C}_{6}(0.6)^6(0.4)^2=\\dfrac{8\\times7}{1\\times2}(0.6)^6(0.4)^2=0.209\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-1/q2",
+    "question": "<p><span data-math=\"X\\sim \\mathrm{B}(10, 0.7)\"></span>. Without using binomial calculator functions, find the following probabilities:</p><ol type=\"a\"><li><span data-math=\"\\mathrm{P}(X=0)\"></span></li><li><span data-math=\"\\mathrm{P}(X=1)\"></span></li><li><span data-math=\"\\mathrm{P}(X&gt;1)\"></span></li><li><span data-math=\"\\mathrm{P}(X&lt;3)\"></span></li></ol>",
+    "steps": [
+      "<p><span data-math=\"X\\sim \\mathrm{B}(10, 0.7)\"></span></p>",
+      "<p>(a) <span data-math=\"\\mathrm{P}(X=0)=(0.3)^{10}=0.00000590\"></span> (3 s.f.)</p>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(X=1)={}^{10}\\mathrm{C}_{1}\\times0.7\\times(0.3)^9=10\\times0.7\\times(0.3)^9=0.000138\"></span> (3 s.f.)</p>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(X&gt;1)=1-\\mathrm{P}(X\\le1)\"></span><br><span data-math=\"=1-0.000143\"></span><br><span data-math=\"=0.9999\"></span> (4 s.f.)</p>",
+      "<p>(d) <span data-math=\"\\mathrm{P}(X=2)={}^{10}\\mathrm{C}_{2}(0.7)^2(0.3)^8=\\dfrac{10\\times9}{1\\times2}(0.7)^2(0.3)^8=0.00145\"></span> (3 s.f.)<br><span data-math=\"\\mathrm{P}(X&lt;3)=\\mathrm{P}(X=0)+\\mathrm{P}(X=1)+\\mathrm{P}(X=2)\"></span><br><span data-math=\"=0.00159\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-1/q3",
+    "question": "<p><span data-math=\"X\\sim \\mathrm{B}(12, 0.4)\"></span>.</p><p>What is the most likely outcome for <span data-math=\"X\"></span>?</p>",
+    "steps": [
+      "<p><span data-math=\"X\\sim \\mathrm{B}(12, 0.4)\"></span></p>",
+      "<p>Using binomial calculator functions: <span data-math=\"\\mathrm{P}(X=4)=0.213\"></span><br><span data-math=\"\\mathrm{P}(X=5)=0.227\"></span><br><span data-math=\"\\mathrm{P}(X=6)=0.177\"></span></p><p>The most likely outcome for <span data-math=\"X\"></span> is 5.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-1/q4",
+    "question": "<p><span data-math=\"X\\sim \\mathrm{B}(8, 0.4)\"></span>.</p><p>What is the most likely outcome for <span data-math=\"X\"></span>?</p>",
+    "steps": [
+      "<p><span data-math=\"X\\sim \\mathrm{B}(8, 0.4)\"></span></p>",
+      "<p>Using binomial calculator functions: <span data-math=\"\\mathrm{P}(X=3)=0.279\"></span><br><span data-math=\"\\mathrm{P}(X=4)=0.232\"></span></p><p>The most likely outcome for <span data-math=\"X\"></span> is 3.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-1/q5",
+    "question": "<p>A school estimates the probability that a student passes an exam to be 0.9. Only 5 students are taking the exam.</p><ol type=\"a\"><li>What is the probability that all 5 students pass?</li><li>What is the probability that only 2 students pass?</li><li>What is the probability that at least 3 students pass?</li><li>What is the most likely number of students who pass?</li></ol>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of students who pass<br><span data-math=\"X\\sim \\mathrm{B}(5, 0.9)\"></span></p>",
+      "<p>(a) <span data-math=\"\\mathrm{P}(X=5)=(0.9)^5=0.590\"></span> (3 s.f.)</p>",
+      "<p>(b) Using calculator functions: <span data-math=\"\\mathrm{P}(X=2)=0.0081\"></span></p>",
+      "<p>(c) Using calculator functions: <span data-math=\"\\mathrm{P}(X\\ge3)=1-\\mathrm{P}(X\\le2)\"></span><br><span data-math=\"=1-0.00856\"></span><br><span data-math=\"=0.991\"></span> (3 s.f.)</p>",
+      "<p>(d) Since the probability that all five students pass is more than 0.5, this must be the greatest probability. So the most likely number of students who pass is 5.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-1/q6",
+    "question": "<p>Using recent data provided by the low-cost airline Brianair, the probability that a passenger loses his suitcase on a flight is estimated to be 0.05. On six different occasions I am taking a flight with Brianair.</p><ol type=\"a\"><li>What is the probability that I arrive with my suitcase on all flights?</li><li>What is the probability that I lose my suitcase on at least 1 occasion?</li><li>What is the probability that I lose my suitcase exactly once?</li></ol>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of times I lose my suitcase.<br><span data-math=\"X\\sim \\mathrm{B}(6, 0.05)\"></span></p>",
+      "<p>(a) <span data-math=\"\\mathrm{P}(X=0)=(0.95)^6=0.735\"></span> (3 s.f.)</p>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(X\\ge1)=1-\\mathrm{P}(X=0)=1-0.735=0.265\"></span> (3 s.f.)</p>",
+      "<p>(c) <span data-math=\"\\mathrm{P}(X=1)=6(0.05)(0.95)^5=0.232\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-introducing-the-binomial-distribution/level-1/q7",
+    "question": "<p>An online store claims that 75% of orders are dispatched on the next working day.<br>I use this online store regularly, and only 4 of my last 10 orders were dispatched on the next working day.</p><ol type=\"a\"><li>What is the probability using the store’s figures that exactly 4 out of 10 orders are dispatched on the next working day?</li><li>What is the probability using the store’s figures that fewer than 4 out of 10 orders are dispatched on the next working day?</li></ol>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of orders dispatched on the next working day.<br><span data-math=\"X\\sim \\mathrm{B}(10, 0.75)\"></span></p>",
+      "<p>(a) Using calculator functions: <span data-math=\"\\mathrm{P}(X=4)=0.0162\"></span> (3 s.f.)</p>",
+      "<p>(b) Using calculator functions: <span data-math=\"\\mathrm{P}(X&lt;4)=\\mathrm{P}(X\\le3)=0.00351\"></span> (3 s.f.)</p>"
+    ]
+  }
+]
