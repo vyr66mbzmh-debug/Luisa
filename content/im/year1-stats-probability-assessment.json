@@ -1,7 +1,7 @@
 [
   {
     "id": "im/year1-stats-probability/assessment/q1",
-    "question": "<p>Which is more likely, never getting a 6 when rolling a fair die six times, or never getting a double 6 when rolling a pair of fair dice 36 times?<br>Fully justify your answer. [4]</p><p><span class=\"marks\">(4)</span></p>",
+    "question": "<p>Which is more likely, never getting a 6 when rolling a fair die six times, or never getting a double 6 when rolling a pair of fair dice 36 times?<br>Fully justify your answer.</p><p><span class=\"marks\">(4)</span></p>",
     "steps": [
       "<p>P(no 6s with one die in six rolls) <span data-math=\"=\\left(\\dfrac{5}{6}\\right)^6=0.335\"></span></p>",
       "<p>P(no double 6s with two dice in 36 rolls) <span data-math=\"=\\left(\\dfrac{35}{36}\\right)^{36}=0.363\"></span></p>",
@@ -104,7 +104,7 @@
   },
   {
     "id": "im/year1-stats-probability/assessment/q4",
-    "question": "<p>The Venn diagram shows two events, A and B, and their associated probabilities.</p><img src=\"resources/im/year1-stats-probability-ta-q4.svg\" alt=\"Venn diagram with two overlapping circles A and B inside a rectangle. A only p; A and B q; B only 0.6; outside both 0.2.\"><p>Given that events A and B are independent, find the values of <span data-math=\"p\"></span> and <span data-math=\"q\"></span>. [3]</p><p><span class=\"marks\">(3)</span></p>",
+    "question": "<p>The Venn diagram shows two events, A and B, and their associated probabilities.</p><img src=\"resources/im/year1-stats-probability-ta-q4.svg\" alt=\"Venn diagram with two overlapping circles A and B inside a rectangle. A only p; A and B q; B only 0.6; outside both 0.2.\"><p>Given that events A and B are independent, find the values of <span data-math=\"p\"></span> and <span data-math=\"q\"></span>.</p><p><span class=\"marks\">(3)</span></p>",
     "steps": [
       "<p><span data-math=\"p+q+0.6+0.2=1\"></span> so <span data-math=\"p+q=0.2\"></span></p>",
       "<p>Events are independent; using <span data-math=\"P(A\\cap B)=P(A)P(B)\"></span>: <span data-math=\"q=(p+q)(0.6+q)\"></span></p>",
