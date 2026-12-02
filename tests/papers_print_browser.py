@@ -1216,8 +1216,10 @@ class PapersPrintTests(unittest.TestCase):
                         self.assertEqual(len(pdf), 1 + result['pageCount'] + result['schemePageCount'])
                         text = ' '.join(page.get_text() for page in pdf)
                         self.assertIn('Mark scheme', text)
+                        # PDF extraction inserts a newline when an existing ID hyphen ends a line.
+                        reference_text = text.replace('-\n', '-')
                         for row in rows:
-                            self.assertIn(row['id'], text)
+                            self.assertIn(row['id'], reference_text)
                 finally:
                     preview.close()
 
