@@ -1,0 +1,193 @@
+[
+  {
+    "id": "im/year2-stats-statistical-distributions/assessment/q1",
+    "question": "<p><span data-math=\"X\\sim\\mathrm{N}(5,16)\"></span></p><ol type=\"a\"><li>Draw a sketch of the distribution of <span data-math=\"X\"></span>, indicating clearly the positions of the mean and the points of inflection. [3]</li><li>Write down the value of <span data-math=\"\\mathrm{P}(X\\neq 2)\"></span>. [1]</li><li>Find <span data-math=\"\\mathrm{P}(6&lt;X&lt;8)\"></span>. [1]</li></ol><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p>(a)</p>",
+      "<img src=\"resources/im/year2-stats-statistical-distributions-ta-q1-solution.svg\" alt=\"Sketch of a bell-shaped normal curve on an x-axis from -7 to 20, with the mean at 5 marked at the peak and the points of inflection marked at 1 and at 9.\">",
+      "<p>(b) <span data-math=\"\\mathrm{P}(X\\neq 2)=1\"></span></p>",
+      "<p>(c) 0.1747</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a)</p>",
+      "<img src=\"resources/im/year2-stats-statistical-distributions-ta-q1-solution.svg\" alt=\"Sketch of a bell-shaped normal curve on an x-axis from -7 to 20, with the mean at 5 marked at the peak and the points of inflection marked at 1 and at 9.\">",
+      "<p>(b) <span data-math=\"\\mathrm{P}(X\\neq 2)=1\"></span></p>",
+      "<p>(c) 0.1747</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Bell-shaped curve, symmetrical, approaching the horizontal axis at both ends <strong>[B1]</strong></p>",
+      "<p>Mean shown at 5, at the maximum of the curve <strong>[B1]</strong></p>",
+      "<p>Points of inflection shown at 1 and 9 <strong>[B1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(X\\neq 2)=1\"></span> <strong>[B1]</strong></p>",
+      "<p>0.1747 <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a)</p>",
+      "<img src=\"resources/im/year2-stats-statistical-distributions-ta-q1-solution.svg\" alt=\"Sketch of a bell-shaped normal curve on an x-axis from -7 to 20, with the mean at 5 marked at the peak and the points of inflection marked at 1 and at 9.\">",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [B1]</summary><p>Bell-shaped curve, symmetrical, approaching the horizontal axis at both ends <strong>[B1]</strong></p><p>Mean shown at 5, at the maximum of the curve <strong>[B1]</strong></p><p>Points of inflection shown at 1 and 9 <strong>[B1]</strong></p></details>",
+      "<p>(b) <span data-math=\"\\mathrm{P}(X\\neq 2)=1\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1]</summary><p><span data-math=\"\\mathrm{P}(X\\neq 2)=1\"></span> <strong>[B1]</strong></p></details>",
+      "<p>(c) 0.1747</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1]</summary><p>0.1747 <strong>[B1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-statistical-distributions/assessment/q2",
+    "question": "<p>The weights of avocados are normally distributed normally with mean 204 g and standard deviation 25 g. The avocados are classified as small, medium or large. Large avocados weigh more than 220 g, small avocados weigh less than 180g. All other avocados are classified as medium. Calculate, to one decimal place, the percentage of avocados in each grade.</p><p><span class=\"marks\">(5)</span></p>",
+    "steps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}(204,25^{2})\"></span><br><span data-math=\"\\mathrm{P}(X&lt;180)=0.1685\"></span><br><span data-math=\"\\mathrm{P}(180\\leq X\\leq 220)=0.5704\"></span><br><span data-math=\"\\mathrm{P}(X&gt;220)=0.2611\"></span></p>",
+      "<p>16.9% of avocados are classified as small<br>57.0% of avocados are classified as medium<br>26.1% of avocados are classified as large, to 1 decimal place.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}(204,25^{2})\"></span><br><span data-math=\"\\mathrm{P}(X&lt;180)=0.1685\"></span><br><span data-math=\"\\mathrm{P}(180\\leq X\\leq 220)=0.5704\"></span><br><span data-math=\"\\mathrm{P}(X&gt;220)=0.2611\"></span></p>",
+      "<p>16.9% of avocados are classified as small<br>57.0% of avocados are classified as medium<br>26.1% of avocados are classified as large, to 1 decimal place.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Uses <span data-math=\"X\\sim\\mathrm{N}(204,25^{2})\"></span> to find a relevant probability, e.g. <span data-math=\"\\mathrm{P}(X&lt;180)\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(X&lt;180)=0.1685\"></span>, or small 16.9% <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(X&gt;220)=0.2611\"></span>, or large 26.1% <strong>[A1]</strong></p>",
+      "<p>Method for the medium grade: <span data-math=\"\\mathrm{P}(180\\leq X\\leq 220)\"></span>, or 1 minus the other two probabilities <strong>[M1]</strong></p>",
+      "<p>Medium 57.0%, with all three percentages given to 1 decimal place <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}(204,25^{2})\"></span><br><span data-math=\"\\mathrm{P}(X&lt;180)=0.1685\"></span><br><span data-math=\"\\mathrm{P}(180\\leq X\\leq 220)=0.5704\"></span><br><span data-math=\"\\mathrm{P}(X&gt;220)=0.2611\"></span></p>",
+      "<p>16.9% of avocados are classified as small<br>57.0% of avocados are classified as medium<br>26.1% of avocados are classified as large, to 1 decimal place.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1] [M1] [A1]</summary><p>Uses <span data-math=\"X\\sim\\mathrm{N}(204,25^{2})\"></span> to find a relevant probability, e.g. <span data-math=\"\\mathrm{P}(X&lt;180)\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\mathrm{P}(X&lt;180)=0.1685\"></span>, or small 16.9% <strong>[A1]</strong></p><p><span data-math=\"\\mathrm{P}(X&gt;220)=0.2611\"></span>, or large 26.1% <strong>[A1]</strong></p><p>Method for the medium grade: <span data-math=\"\\mathrm{P}(180\\leq X\\leq 220)\"></span>, or 1 minus the other two probabilities <strong>[M1]</strong></p><p>Medium 57.0%, with all three percentages given to 1 decimal place <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-statistical-distributions/assessment/q3",
+    "question": "<p>Components produced by a factory machine have masses that are normally distributed.</p><ol type=\"a\"><li>The machine is initially set so that the mean mass is 0.249 kg and standard deviation 0.005 kg. A component is required to have a mass within the limits 0.247 kg and 0.252 kg. Calculate to the nearest whole number the percentage of components produced that are outside the required limits. [3]</li><li>The machine is now set so that the mean mass is <span data-math=\"\\mu\"></span> kg, the standard deviation still being 0.005 kg. Given that 10% of the components now have masses greater than 0.252 kg, find <span data-math=\"\\mu\"></span> to 3 decimal places. [4]</li></ol><p><span class=\"marks\">(7)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"X\\sim\\mathrm{N}(0.249,0.005^{2})\"></span><br><span data-math=\"\\mathrm{P}(0.247&lt;X&lt;0.252)=0.3812\"></span><br>Percentage outside the required limits is 62%</p>",
+      "<p>(b) <span data-math=\"X\\sim\\mathrm{N}(\\mu,0.005^{2})\"></span><br><span data-math=\"\\mathrm{P}(X&gt;0.252)=0.1\"></span><br><span data-math=\"Z=\\dfrac{X-\\mu}{0.005}\"></span><br><span data-math=\"\\mathrm{P}\\left(Z&gt;\\dfrac{0.252-\\mu}{0.005}\\right)=0.1\"></span><br><span data-math=\"\\dfrac{0.252-\\mu}{0.005}=1.28155\"></span><br><span data-math=\"\\mu=0.246\"></span> (3 decimal places)</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"X\\sim\\mathrm{N}(0.249,0.005^{2})\"></span><br><span data-math=\"\\mathrm{P}(0.247&lt;X&lt;0.252)=0.3812\"></span><br>Percentage outside the required limits is 62%</p>",
+      "<p>(b) <span data-math=\"X\\sim\\mathrm{N}(\\mu,0.005^{2})\"></span><br><span data-math=\"\\mathrm{P}(X&gt;0.252)=0.1\"></span><br><span data-math=\"Z=\\dfrac{X-\\mu}{0.005}\"></span><br><span data-math=\"\\mathrm{P}\\left(Z&gt;\\dfrac{0.252-\\mu}{0.005}\\right)=0.1\"></span><br><span data-math=\"\\dfrac{0.252-\\mu}{0.005}=1.28155\"></span><br><span data-math=\"\\mu=0.246\"></span> (3 decimal places)</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Uses <span data-math=\"\\mathrm{N}(0.249,0.005^{2})\"></span> to find <span data-math=\"\\mathrm{P}(0.247&lt;X&lt;0.252)\"></span>, or the two tail probabilities <strong>[M1]</strong></p>",
+      "<p>0.3812 (or 0.6188 outside the limits) <strong>[A1]</strong></p>",
+      "<p>62% <strong>[A1]</strong></p>",
+      "<p>Standardises 0.252 with <span data-math=\"\\mu\"></span> and 0.005 and relates it to a probability of 0.1 <strong>[M1]</strong></p>",
+      "<p><span data-math=\"z=1.28155\"></span> (or 1.2816) <strong>[B1]</strong></p>",
+      "<p>Equates the standardised value to their <span data-math=\"z\"></span>-value and solves for <span data-math=\"\\mu\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mu=0.246\"></span> <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"X\\sim\\mathrm{N}(0.249,0.005^{2})\"></span><br><span data-math=\"\\mathrm{P}(0.247&lt;X&lt;0.252)=0.3812\"></span><br>Percentage outside the required limits is 62%</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [A1]</summary><p>Uses <span data-math=\"\\mathrm{N}(0.249,0.005^{2})\"></span> to find <span data-math=\"\\mathrm{P}(0.247&lt;X&lt;0.252)\"></span>, or the two tail probabilities <strong>[M1]</strong></p><p>0.3812 (or 0.6188 outside the limits) <strong>[A1]</strong></p><p>62% <strong>[A1]</strong></p></details>",
+      "<p>(b) <span data-math=\"X\\sim\\mathrm{N}(\\mu,0.005^{2})\"></span><br><span data-math=\"\\mathrm{P}(X&gt;0.252)=0.1\"></span><br><span data-math=\"Z=\\dfrac{X-\\mu}{0.005}\"></span><br><span data-math=\"\\mathrm{P}\\left(Z&gt;\\dfrac{0.252-\\mu}{0.005}\\right)=0.1\"></span><br><span data-math=\"\\dfrac{0.252-\\mu}{0.005}=1.28155\"></span><br><span data-math=\"\\mu=0.246\"></span> (3 decimal places)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [B1] [M1] [A1]</summary><p>Standardises 0.252 with <span data-math=\"\\mu\"></span> and 0.005 and relates it to a probability of 0.1 <strong>[M1]</strong></p><p><span data-math=\"z=1.28155\"></span> (or 1.2816) <strong>[B1]</strong></p><p>Equates the standardised value to their <span data-math=\"z\"></span>-value and solves for <span data-math=\"\\mu\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\mu=0.246\"></span> <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-statistical-distributions/assessment/q4",
+    "question": "<p>A survey of 200 workers to look at their commuting time, <span data-math=\"X\"></span> minutes, had the following results:<br><span data-math=\"\\sum x=10840,\\ \\sum x^{2}=597610\"></span></p><ol type=\"a\"><li>Calculate the mean and the standard deviation of <span data-math=\"X\"></span> [3]</li><li><p>It is initially assumed that <span data-math=\"X\"></span> can be modelled as a normal distribution.</p><ol type=\"i\"><li>Calculate, to 3 significant figures, the probability that a commuter chosen at random has a commuting time of less than 45 minutes. [2]</li><li>The 200 commuters are put into groups of 20. Calculate, to 2 significant figures, the probability that in a randomly selected group, fewer than 5 of them will have a commuting time of less than 45 minutes. [3]</li></ol></li><li>When an additional question is asked in the survey it is found that 10 of the 200 workers have a commuting time of more than an hour and a half. Determine with a reason whether the normal distribution is suitable to model this data. [3]</li></ol><p><span class=\"marks\">(11)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\mu=\\dfrac{\\sum x}{n}\"></span><br><span data-math=\"\\mu=\\dfrac{10840}{200}=54.2\"></span><br><span data-math=\"\\sigma=\\sqrt{\\dfrac{\\sum x^{2}}{n}-\\mu^{2}}\"></span><br><span data-math=\"\\sigma=\\sqrt{\\dfrac{597610}{200}-54.2^{2}}=7.1\"></span></p>",
+      "<p>(b) <span data-math=\"X\\sim\\mathrm{N}(54.2,7.1^{2})\"></span><br>(i) <span data-math=\"\\mathrm{P}(X&lt;45)=0.0975\"></span> (3 significant figures)</p>",
+      "<p>(ii) <span data-math=\"Y\\sim\\mathrm{B}(20,0.0975)\"></span><br><span data-math=\"\\mathrm{P}(Y&lt;5)=0.96\"></span> (2 significant figures)</p>",
+      "<p>(c) Using the normal distribution, <span data-math=\"\\mathrm{P}(X&gt;90)=2.3\\times 10^{-7}\"></span>. We would not expect any of the 200 workers to have a commuting time this long. Therefore, the normal distribution is not suitable to model this distribution.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mu=\\dfrac{\\sum x}{n}\"></span><br><span data-math=\"\\mu=\\dfrac{10840}{200}=54.2\"></span><br><span data-math=\"\\sigma=\\sqrt{\\dfrac{\\sum x^{2}}{n}-\\mu^{2}}\"></span><br><span data-math=\"\\sigma=\\sqrt{\\dfrac{597610}{200}-54.2^{2}}=7.1\"></span></p>",
+      "<p>(b) <span data-math=\"X\\sim\\mathrm{N}(54.2,7.1^{2})\"></span><br>(i) <span data-math=\"\\mathrm{P}(X&lt;45)=0.0975\"></span> (3 significant figures)</p>",
+      "<p>(ii) <span data-math=\"Y\\sim\\mathrm{B}(20,0.0975)\"></span><br><span data-math=\"\\mathrm{P}(Y&lt;5)=0.96\"></span> (2 significant figures)</p>",
+      "<p>(c) Using the normal distribution, <span data-math=\"\\mathrm{P}(X&gt;90)=2.3\\times 10^{-7}\"></span>. We would not expect any of the 200 workers to have a commuting time this long. Therefore, the normal distribution is not suitable to model this distribution.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Mean <span data-math=\"=54.2\"></span> <strong>[B1]</strong></p>",
+      "<p>Correct method for the standard deviation, using <span data-math=\"\\sum x^{2}\"></span>, <span data-math=\"n=200\"></span> and their mean <strong>[M1]</strong></p>",
+      "<p>Standard deviation <span data-math=\"=7.1\"></span> <strong>[A1]</strong></p>",
+      "<p>Finds <span data-math=\"\\mathrm{P}(X&lt;45)\"></span> using a normal distribution with their mean and standard deviation <strong>[M1]</strong></p>",
+      "<p>0.0975 <strong>[A1]</strong></p>",
+      "<p>Uses <span data-math=\"Y\\sim\\mathrm{B}(20,p)\"></span> with their <span data-math=\"p\"></span> from (i) <strong>[M1]</strong></p>",
+      "<p>Finds <span data-math=\"\\mathrm{P}(Y&lt;5)=\\mathrm{P}(Y\\leq 4)\"></span> <strong>[M1]</strong></p>",
+      "<p>0.96 <strong>[A1]</strong></p>",
+      "<p>Finds <span data-math=\"\\mathrm{P}(X&gt;90)\"></span> using their normal model <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\mathrm{P}(X&gt;90)=2.3\\times 10^{-7}\"></span> <strong>[A1]</strong></p>",
+      "<p>Concludes that the normal distribution is not suitable, because none of the 200 workers would be expected to have a commuting time this long <strong>[B1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"\\mu=\\dfrac{\\sum x}{n}\"></span><br><span data-math=\"\\mu=\\dfrac{10840}{200}=54.2\"></span><br><span data-math=\"\\sigma=\\sqrt{\\dfrac{\\sum x^{2}}{n}-\\mu^{2}}\"></span><br><span data-math=\"\\sigma=\\sqrt{\\dfrac{597610}{200}-54.2^{2}}=7.1\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1]</summary><p>Mean <span data-math=\"=54.2\"></span> <strong>[B1]</strong></p><p>Correct method for the standard deviation, using <span data-math=\"\\sum x^{2}\"></span>, <span data-math=\"n=200\"></span> and their mean <strong>[M1]</strong></p><p>Standard deviation <span data-math=\"=7.1\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(b) <span data-math=\"X\\sim\\mathrm{N}(54.2,7.1^{2})\"></span><br>(i) <span data-math=\"\\mathrm{P}(X&lt;45)=0.0975\"></span> (3 significant figures)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1]</summary><p>Finds <span data-math=\"\\mathrm{P}(X&lt;45)\"></span> using a normal distribution with their mean and standard deviation <strong>[M1]</strong></p><p>0.0975 <strong>[A1]</strong></p></details>",
+      "<p>(ii) <span data-math=\"Y\\sim\\mathrm{B}(20,0.0975)\"></span><br><span data-math=\"\\mathrm{P}(Y&lt;5)=0.96\"></span> (2 significant figures)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [M1] [A1]</summary><p>Uses <span data-math=\"Y\\sim\\mathrm{B}(20,p)\"></span> with their <span data-math=\"p\"></span> from (i) <strong>[M1]</strong></p><p>Finds <span data-math=\"\\mathrm{P}(Y&lt;5)=\\mathrm{P}(Y\\leq 4)\"></span> <strong>[M1]</strong></p><p>0.96 <strong>[A1]</strong></p></details>",
+      "<p>(c) Using the normal distribution, <span data-math=\"\\mathrm{P}(X&gt;90)=2.3\\times 10^{-7}\"></span>. We would not expect any of the 200 workers to have a commuting time this long. Therefore, the normal distribution is not suitable to model this distribution.</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [B1]</summary><p>Finds <span data-math=\"\\mathrm{P}(X&gt;90)\"></span> using their normal model <strong>[M1]</strong></p><p><span data-math=\"\\mathrm{P}(X&gt;90)=2.3\\times 10^{-7}\"></span> <strong>[A1]</strong></p><p>Concludes that the normal distribution is not suitable, because none of the 200 workers would be expected to have a commuting time this long <strong>[B1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-statistical-distributions/assessment/q5",
+    "question": "<ol type=\"a\"><li>The volume, <span data-math=\"L\"></span> litres, of a tub of one brand of paint may be assumed to be normally distributed. 40% of the tubs contain less than 10.2 litres of paint and 98% of tubs contain more than 10 litres of emulsion paint. Find the mean and the standard deviation to 2 decimal places. [7]</li><li>The volume, <span data-math=\"P\"></span> litres, of a tub of another brand of paint is normally distributed with a mean of 10.15 and a standard deviation of 0.1. A case contains 12 tubs of paint. Find, to 2 decimal places, the probability that fewer than 3 tubs contain less than 10 litres of paint. [5]</li></ol><p><span class=\"marks\">(12)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"L\\sim\\mathrm{N}(\\mu,\\sigma^{2})\"></span><br><span data-math=\"\\mathrm{P}(L&lt;10.2)=0.4\"></span><br><span data-math=\"\\mathrm{P}(L&gt;10)=0.98\"></span><br><span data-math=\"Z=\\dfrac{L-\\mu}{\\sigma}\"></span><br><span data-math=\"\\dfrac{10.2-\\mu}{\\sigma}=-0.25335\"></span><br><span data-math=\"\\dfrac{10-\\mu}{\\sigma}=-2.05375\"></span><br><span data-math=\"0.2=1.8004\\sigma\"></span><br><span data-math=\"\\sigma=0.11\"></span><br><span data-math=\"\\mu=10.23\"></span></p>",
+      "<p>(b) <span data-math=\"M\\sim\\mathrm{N}(10.15,0.1^{2})\"></span><br><span data-math=\"\\mathrm{P}(M&lt;10)=0.0668\"></span><br><span data-math=\"Y\\sim\\mathrm{B}(12,0.0668)\"></span><br><span data-math=\"\\mathrm{P}(Y&lt;3)=0.96\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"L\\sim\\mathrm{N}(\\mu,\\sigma^{2})\"></span><br><span data-math=\"\\mathrm{P}(L&lt;10.2)=0.4\"></span><br><span data-math=\"\\mathrm{P}(L&gt;10)=0.98\"></span><br><span data-math=\"Z=\\dfrac{L-\\mu}{\\sigma}\"></span><br><span data-math=\"\\dfrac{10.2-\\mu}{\\sigma}=-0.25335\"></span><br><span data-math=\"\\dfrac{10-\\mu}{\\sigma}=-2.05375\"></span><br><span data-math=\"0.2=1.8004\\sigma\"></span><br><span data-math=\"\\sigma=0.11\"></span><br><span data-math=\"\\mu=10.23\"></span></p>",
+      "<p>(b) <span data-math=\"M\\sim\\mathrm{N}(10.15,0.1^{2})\"></span><br><span data-math=\"\\mathrm{P}(M&lt;10)=0.0668\"></span><br><span data-math=\"Y\\sim\\mathrm{B}(12,0.0668)\"></span><br><span data-math=\"\\mathrm{P}(Y&lt;3)=0.96\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p><span data-math=\"z=\\pm 0.25335\"></span> (or <span data-math=\"\\pm 0.2533\"></span>), sign consistent with the equation used <strong>[B1]</strong></p>",
+      "<p><span data-math=\"z=\\pm 2.05375\"></span> (or <span data-math=\"\\pm 2.0537\"></span>), sign consistent with the equation used <strong>[B1]</strong></p>",
+      "<p>Standardises both 10.2 and 10 with <span data-math=\"\\mu\"></span> and <span data-math=\"\\sigma\"></span> and sets each equal to a <span data-math=\"z\"></span>-value <strong>[M1]</strong></p>",
+      "<p>Both equations correct, with correct signs <strong>[A1]</strong></p>",
+      "<p>Solves the two simultaneous equations for <span data-math=\"\\mu\"></span> or <span data-math=\"\\sigma\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\sigma=0.11\"></span> <strong>[A1]</strong></p>",
+      "<p><span data-math=\"\\mu=10.23\"></span> <strong>[A1]</strong></p>",
+      "<p>Finds the probability that a tub contains less than 10 litres using <span data-math=\"\\mathrm{N}(10.15,0.1^{2})\"></span> <strong>[M1]</strong></p>",
+      "<p>0.0668 <strong>[A1]</strong></p>",
+      "<p>Uses <span data-math=\"Y\\sim\\mathrm{B}(12,p)\"></span> with their <span data-math=\"p\"></span> <strong>[M1]</strong></p>",
+      "<p>Finds <span data-math=\"\\mathrm{P}(Y&lt;3)=\\mathrm{P}(Y\\leq 2)\"></span> <strong>[M1]</strong></p>",
+      "<p>0.96 <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"L\\sim\\mathrm{N}(\\mu,\\sigma^{2})\"></span><br><span data-math=\"\\mathrm{P}(L&lt;10.2)=0.4\"></span><br><span data-math=\"\\mathrm{P}(L&gt;10)=0.98\"></span><br><span data-math=\"Z=\\dfrac{L-\\mu}{\\sigma}\"></span><br><span data-math=\"\\dfrac{10.2-\\mu}{\\sigma}=-0.25335\"></span><br><span data-math=\"\\dfrac{10-\\mu}{\\sigma}=-2.05375\"></span><br><span data-math=\"0.2=1.8004\\sigma\"></span><br><span data-math=\"\\sigma=0.11\"></span><br><span data-math=\"\\mu=10.23\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [B1] [M1] [A1] [M1] [A1] [A1]</summary><p><span data-math=\"z=\\pm 0.25335\"></span> (or <span data-math=\"\\pm 0.2533\"></span>), sign consistent with the equation used <strong>[B1]</strong></p><p><span data-math=\"z=\\pm 2.05375\"></span> (or <span data-math=\"\\pm 2.0537\"></span>), sign consistent with the equation used <strong>[B1]</strong></p><p>Standardises both 10.2 and 10 with <span data-math=\"\\mu\"></span> and <span data-math=\"\\sigma\"></span> and sets each equal to a <span data-math=\"z\"></span>-value <strong>[M1]</strong></p><p>Both equations correct, with correct signs <strong>[A1]</strong></p><p>Solves the two simultaneous equations for <span data-math=\"\\mu\"></span> or <span data-math=\"\\sigma\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\sigma=0.11\"></span> <strong>[A1]</strong></p><p><span data-math=\"\\mu=10.23\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(b) <span data-math=\"M\\sim\\mathrm{N}(10.15,0.1^{2})\"></span><br><span data-math=\"\\mathrm{P}(M&lt;10)=0.0668\"></span><br><span data-math=\"Y\\sim\\mathrm{B}(12,0.0668)\"></span><br><span data-math=\"\\mathrm{P}(Y&lt;3)=0.96\"></span></p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [M1] [A1]</summary><p>Finds the probability that a tub contains less than 10 litres using <span data-math=\"\\mathrm{N}(10.15,0.1^{2})\"></span> <strong>[M1]</strong></p><p>0.0668 <strong>[A1]</strong></p><p>Uses <span data-math=\"Y\\sim\\mathrm{B}(12,p)\"></span> with their <span data-math=\"p\"></span> <strong>[M1]</strong></p><p>Finds <span data-math=\"\\mathrm{P}(Y&lt;3)=\\mathrm{P}(Y\\leq 2)\"></span> <strong>[M1]</strong></p><p>0.96 <strong>[A1]</strong></p></details>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-statistical-distributions/assessment/q6",
+    "question": "<p>Each cup receiving hot water from a hot drinks machine has a capacity of 500 ml. The volume of water delivered <span data-math=\"V\"></span> ml follows a normal distribution with a mean of 490 ml. The cups overflow on 15% of occasions.</p><ol type=\"a\"><li>Find, to 1 decimal place, the value of <span data-math=\"a\"></span> such that <span data-math=\"\\mathrm{P}(490-a&lt;V&lt;490+a)=0.55\"></span> [5]</li><li>Using a normal approximation, find, to 3 significant figures, the probability that, in a random sample of 100 drinks, the volume of water dispensed is between <span data-math=\"490-a\"></span> and <span data-math=\"490+a\"></span> in more than half of them. [3]</li></ol><p><span class=\"marks\">(8)</span></p>",
+    "steps": [
+      "<p>(a) <span data-math=\"V\\sim\\mathrm{N}(490,\\sigma^{2})\"></span><br><span data-math=\"\\mathrm{P}(V&gt;500)=0.15\"></span><br><span data-math=\"Z=\\dfrac{V-490}{\\sigma}\"></span><br><span data-math=\"\\dfrac{500-490}{\\sigma}=1.03643\"></span><br><span data-math=\"\\sigma=9.6485\"></span></p>",
+      "<p><span data-math=\"\\mathrm{P}(490-a&lt;V&lt;490+a)=0.55\"></span><br><span data-math=\"\\mathrm{P}(V&lt;490-a)=0.225\"></span><br><span data-math=\"490-a=482.711\"></span><br><span data-math=\"a=7.3\"></span> (1 decimal place)</p>",
+      "<p>(b) <span data-math=\"X\\sim\\mathrm{B}(100,0.55)\"></span><br><span data-math=\"\\mathrm{P}(X&gt;50)\"></span><br>Using an approximation <span data-math=\"X\\sim\\mathrm{N}(55,24.75)\"></span>:<br><span data-math=\"\\mathrm{P}(X\\geq 50.5)=0.817\"></span> (3 significant figures)</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(a) <span data-math=\"V\\sim\\mathrm{N}(490,\\sigma^{2})\"></span><br><span data-math=\"\\mathrm{P}(V&gt;500)=0.15\"></span><br><span data-math=\"Z=\\dfrac{V-490}{\\sigma}\"></span><br><span data-math=\"\\dfrac{500-490}{\\sigma}=1.03643\"></span><br><span data-math=\"\\sigma=9.6485\"></span></p>",
+      "<p><span data-math=\"\\mathrm{P}(490-a&lt;V&lt;490+a)=0.55\"></span><br><span data-math=\"\\mathrm{P}(V&lt;490-a)=0.225\"></span><br><span data-math=\"490-a=482.711\"></span><br><span data-math=\"a=7.3\"></span> (1 decimal place)</p>",
+      "<p>(b) <span data-math=\"X\\sim\\mathrm{B}(100,0.55)\"></span><br><span data-math=\"\\mathrm{P}(X&gt;50)\"></span><br>Using an approximation <span data-math=\"X\\sim\\mathrm{N}(55,24.75)\"></span>:<br><span data-math=\"\\mathrm{P}(X\\geq 50.5)=0.817\"></span> (3 significant figures)</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>Standardises 500 and uses <span data-math=\"\\mathrm{P}(V&gt;500)=0.15\"></span> to form an equation in <span data-math=\"\\sigma\"></span> <strong>[M1]</strong></p>",
+      "<p><span data-math=\"\\sigma=9.6485\"></span> <strong>[A1]</strong></p>",
+      "<p>Uses symmetry to obtain <span data-math=\"\\mathrm{P}(V&lt;490-a)=0.225\"></span> (or <span data-math=\"\\mathrm{P}(V&lt;490+a)=0.775\"></span>) <strong>[M1]</strong></p>",
+      "<p>Uses the inverse normal distribution with their <span data-math=\"\\sigma\"></span> to find <span data-math=\"490-a\"></span> (or <span data-math=\"490+a\"></span>) <strong>[M1]</strong></p>",
+      "<p><span data-math=\"a=7.3\"></span> <strong>[A1]</strong></p>",
+      "<p>Normal approximation with mean 55 and variance 24.75 <strong>[B1]</strong></p>",
+      "<p>Applies a continuity correction: <span data-math=\"\\mathrm{P}(X\\geq 50.5)\"></span> <strong>[M1]</strong></p>",
+      "<p>0.817 <strong>[A1]</strong></p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<p>(a) <span data-math=\"V\\sim\\mathrm{N}(490,\\sigma^{2})\"></span><br><span data-math=\"\\mathrm{P}(V&gt;500)=0.15\"></span><br><span data-math=\"Z=\\dfrac{V-490}{\\sigma}\"></span><br><span data-math=\"\\dfrac{500-490}{\\sigma}=1.03643\"></span><br><span data-math=\"\\sigma=9.6485\"></span></p>",
+      "<p><span data-math=\"\\mathrm{P}(490-a&lt;V&lt;490+a)=0.55\"></span><br><span data-math=\"\\mathrm{P}(V&lt;490-a)=0.225\"></span><br><span data-math=\"490-a=482.711\"></span><br><span data-math=\"a=7.3\"></span> (1 decimal place)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[M1] [A1] [M1] [M1] [A1]</summary><p>Standardises 500 and uses <span data-math=\"\\mathrm{P}(V&gt;500)=0.15\"></span> to form an equation in <span data-math=\"\\sigma\"></span> <strong>[M1]</strong></p><p><span data-math=\"\\sigma=9.6485\"></span> <strong>[A1]</strong></p><p>Uses symmetry to obtain <span data-math=\"\\mathrm{P}(V&lt;490-a)=0.225\"></span> (or <span data-math=\"\\mathrm{P}(V&lt;490+a)=0.775\"></span>) <strong>[M1]</strong></p><p>Uses the inverse normal distribution with their <span data-math=\"\\sigma\"></span> to find <span data-math=\"490-a\"></span> (or <span data-math=\"490+a\"></span>) <strong>[M1]</strong></p><p><span data-math=\"a=7.3\"></span> <strong>[A1]</strong></p></details>",
+      "<p>(b) <span data-math=\"X\\sim\\mathrm{B}(100,0.55)\"></span><br><span data-math=\"\\mathrm{P}(X&gt;50)\"></span><br>Using an approximation <span data-math=\"X\\sim\\mathrm{N}(55,24.75)\"></span>:<br><span data-math=\"\\mathrm{P}(X\\geq 50.5)=0.817\"></span> (3 significant figures)</p>",
+      "<details class=\"im-mark-criteria\"><summary>[B1] [M1] [A1]</summary><p>Normal approximation with mean 55 and variance 24.75 <strong>[B1]</strong></p><p>Applies a continuity correction: <span data-math=\"\\mathrm{P}(X\\geq 50.5)\"></span> <strong>[M1]</strong></p><p>0.817 <strong>[A1]</strong></p></details>"
+    ]
+  }
+]

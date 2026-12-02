@@ -1,0 +1,64 @@
+[
+  {
+    "id": "im/year2-stats-normal-distribution/level-2/q1",
+    "question": "<p>The results of an intelligence test may be approximated by a Normal distribution with mean 100 and standard deviation 15. What percentage of the candidates will score</p><ol type=\"i\"><li>less than 120;</li><li>at least 110;</li><li>between 85 and 105 inclusive.</li></ol>",
+    "steps": [
+      "<p>Distribution of scores is <span data-math=\"X\\sim\\mathrm{N}(100,\\,15^{2})\"></span></p>",
+      "<p>(i) Probability of scoring less than 120 is <span data-math=\"\\mathrm{P}(X&lt;119.5)\"></span><br><span data-math=\"\\mathrm{P}(X&lt;119.5)=0.9032\"></span></p>",
+      "<p>(ii) Probability of scoring at least 110 is <span data-math=\"\\mathrm{P}(X\\geq 109.5)\"></span><br><span data-math=\"\\mathrm{P}(X\\geq 109.5)=0.2633\"></span></p>",
+      "<p>(iii) Probability of scoring between 85 and 105 inclusive is<br><span data-math=\"\\mathrm{P}(84.5\\leq X&lt;105.5)\"></span><br><span data-math=\"\\mathrm{P}(84.5\\leq X&lt;105.5)=0.4923\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-normal-distribution/level-2/q2",
+    "question": "<p>The length of a component may be modelled by a Normal distribution with standard deviation 3 cm. 15% of the components are longer than 16 cm. Calculate the mean length and the percentage longer than 12 cm.</p>",
+    "steps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}(\\mu,\\,3^{2})\"></span><br><span data-math=\"Z=\\dfrac{X-\\mu}{3}\\sim\\mathrm{N}(0,1)\"></span><br><span data-math=\"\\mathrm{P}(X&gt;16)=0.15\"></span><br><span data-math=\"\\mathrm{P}(X&lt;16)=0.85\"></span></p><img src=\"resources/im/year2-stats-normal-distribution-l2-q2-solution.svg\" alt=\"Sketch of a normal curve with a vertical line at the mean, labelled x = μ and z = 0. The area to the right of x = 16 is shaded and labelled 15%.\"><p><span data-math=\"\\Phi\\left(\\dfrac{16-\\mu}{3}\\right)=0.85\\;\\Rightarrow\\;\\dfrac{16-\\mu}{3}=1.0364\\;\\Rightarrow\\;\\mu=12.89\"></span></p>",
+      "<p><span data-math=\"\\mathrm{P}(X&gt;12)=0.617\"></span> (3 s.f.)</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-normal-distribution/level-2/q3",
+    "question": "<p>The weight of the contents of a jar may be modelled by a Normal distribution. 18% weigh more than 428g and 30% more than 416g. Find the mean and standard deviation of the weight.</p>",
+    "steps": [
+      "<p><span data-math=\"Z=\\dfrac{X-\\mu}{\\sigma}\\sim\\mathrm{N}(0,1)\"></span><br><span data-math=\"\\mathrm{P}(X&gt;428)=0.18\"></span><br><span data-math=\"\\mathrm{P}(X&lt;428)=0.82\"></span></p><img src=\"resources/im/year2-stats-normal-distribution-l2-q3-solution-1.svg\" alt=\"Sketch of a normal curve with a vertical line at the mean, labelled x = μ and z = 0. The area to the right of x = 428 is shaded and labelled 18%.\"><p><span data-math=\"\\Phi\\left(\\dfrac{428-\\mu}{\\sigma}\\right)=0.82\\;\\Rightarrow\\;\\dfrac{428-\\mu}{\\sigma}=0.9154\"></span></p>",
+      "<p><span data-math=\"\\mathrm{P}(X&gt;416)=0.3\"></span><br><span data-math=\"\\mathrm{P}(X&lt;416)=0.7\"></span></p><img src=\"resources/im/year2-stats-normal-distribution-l2-q3-solution-2.svg\" alt=\"Sketch of a normal curve with a vertical line at the mean, labelled x = μ and z = 0. The area to the right of x = 416 is shaded and labelled 30%.\"><p><span data-math=\"\\Phi\\left(\\dfrac{416-\\mu}{\\sigma}\\right)=0.7\\;\\Rightarrow\\;\\dfrac{416-\\mu}{\\sigma}=0.5244\"></span></p>",
+      "<p><span data-math=\"428-\\mu=0.9154\\sigma\"></span><br><span data-math=\"416-\\mu=0.5244\\sigma\"></span><br>Subtracting: <span data-math=\"12=0.391\\sigma\"></span><br><span data-math=\"\\sigma=30.7\"></span><br><span data-math=\"428-\\mu=0.9154\\times 30.7\\;\\Rightarrow\\;\\mu=400\"></span> (3 s.f.)<br>The mean is 400 g and the standard deviation is 30.7 g.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-normal-distribution/level-2/q4",
+    "question": "<p>Assume that the lifetime of a certain type of light bulb may be modelled by a Normal distribution. It is found that 7% of the bulbs last for more than 1230 hours and 12% for less than 1070 hours. What are the mean and standard deviation of the lifetime of these bulbs?</p>",
+    "steps": [
+      "<p><span data-math=\"Z=\\dfrac{X-\\mu}{\\sigma}\\sim\\mathrm{N}(0,1)\"></span><br><span data-math=\"\\mathrm{P}(X&gt;1230)=0.07\"></span><br><span data-math=\"\\mathrm{P}(X&lt;1230)=0.93\"></span></p><img src=\"resources/im/year2-stats-normal-distribution-l2-q4-solution-1.svg\" alt=\"Sketch of a normal curve with a vertical line at the mean, labelled x = μ and z = 0. The area to the right of x = 1230 is shaded and labelled 7%.\"><p><span data-math=\"\\Phi\\left(\\dfrac{1230-\\mu}{\\sigma}\\right)=0.93\"></span><br><span data-math=\"\\dfrac{1230-\\mu}{\\sigma}=1.4758\"></span></p>",
+      "<p><span data-math=\"\\mathrm{P}(X&lt;1070)=0.12\"></span></p><img src=\"resources/im/year2-stats-normal-distribution-l2-q4-solution-2.svg\" alt=\"Sketch of a normal curve with a vertical line at the mean, labelled x = μ and z = 0. The area to the left of x = 1070 is shaded and labelled 12%.\"><p><span data-math=\"\\Phi\\left(\\dfrac{1070-\\mu}{\\sigma}\\right)=0.12\"></span><br><span data-math=\"\\Phi\\left(\\dfrac{\\mu-1070}{\\sigma}\\right)=0.88\"></span><br><span data-math=\"\\dfrac{\\mu-1070}{\\sigma}=1.1750\"></span></p>",
+      "<p><span data-math=\"1230-\\mu=1.4758\\sigma\"></span><br><span data-math=\"\\mu-1070=1.1750\\sigma\"></span><br>Adding: <span data-math=\"160=2.6508\\sigma\"></span><br><span data-math=\"\\sigma=60.36\"></span><br><span data-math=\"1230-\\mu=1.4758\\times 60.36\\;\\Rightarrow\\;\\mu=1141\"></span><br>The mean is 1141 hours and the standard deviation is 60.4 hours.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-normal-distribution/level-2/q5",
+    "question": "<p>The quartiles of a Normal distribution are known to be 35 and 53. Find the mean and variance of the distribution.</p>",
+    "steps": [
+      "<p><span data-math=\"Z=\\dfrac{X-\\mu}{\\sigma}\\sim\\mathrm{N}(0,1)\"></span><br>By symmetry mean <span data-math=\"=\\dfrac{35+53}{2}=44\"></span><br><span data-math=\"\\mathrm{P}(X&lt;53)=0.75\"></span></p><img src=\"resources/im/year2-stats-normal-distribution-l2-q5-solution.svg\" alt=\"Sketch of a normal curve with a vertical line at the mean, labelled x = 44 and z = 0. The area to the left of x = 53 is shaded and labelled 75%.\"><p><span data-math=\"\\Phi\\left(\\dfrac{53-44}{\\sigma}\\right)=0.75\\;\\Rightarrow\\;\\dfrac{9}{\\sigma}=0.6745\\;\\Rightarrow\\;\\sigma=13.34\"></span><br>The mean is 44 and the variance is 178 (3 s.f.).</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-normal-distribution/level-2/q6",
+    "question": "<p>Packets of currants are nominally 500g in weight. The actual weights may be modelled by a Normal distribution with mean 508.3g and standard deviation 4.8g. What is the probability that a packet is underweight?<br>If an adjustment can be made to the machine which alters the mean but leaves the standard deviation unchanged, what should be the new mean weight if less than <span data-math=\"\\frac{1}{2}\\%\"></span> of the packets are to be underweight?</p>",
+    "steps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}(508.3,\\,4.8^{2})\"></span><br><span data-math=\"\\mathrm{P}(X&lt;500)=0.0419\"></span></p>",
+      "<p><span data-math=\"\\mathrm{P}(X&lt;500)=0.005\"></span></p><img src=\"resources/im/year2-stats-normal-distribution-l2-q6-solution.svg\" alt=\"Sketch of a normal curve with a vertical line at the mean, labelled x = μ and z = 0. The area to the left of x = 500 is shaded and labelled 0.5%.\"><p><span data-math=\"\\Phi\\left(\\dfrac{500-\\mu}{4.8}\\right)=0.005\"></span><br><span data-math=\"\\Phi\\left(\\dfrac{\\mu-500}{4.8}\\right)=0.995\"></span><br><span data-math=\"\\dfrac{\\mu-500}{4.8}=2.576\"></span><br><span data-math=\"\\mu=512.4\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-normal-distribution/level-2/q7",
+    "question": "<p>A factory produces a very large number of rods. The lengths of these rods may be modelled by a Normal distribution with 30% of them measuring 30.6 cm or more and 15% of them measuring 29.2 cm or less.</p><ol type=\"i\"><li>Write down two simultaneous equations for the mean and standard deviation and solve them.</li><li>Hence estimate the proportion of rods which measure 29.9 cm or more.</li><li>The rods are acceptable if they measure between 29.8 cm and 30.5 cm. What percentage are rejected as being outside the acceptable range?</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"Z=\\dfrac{X-\\mu}{\\sigma}\\sim\\mathrm{N}(0,1)\"></span><br><span data-math=\"\\mathrm{P}(X&gt;30.6)=0.3\"></span><br><span data-math=\"\\mathrm{P}(X&lt;30.6)=0.7\"></span><br><span data-math=\"\\Phi\\left(\\dfrac{30.6-\\mu}{\\sigma}\\right)=0.7\"></span><br><span data-math=\"\\dfrac{30.6-\\mu}{\\sigma}=0.5244\"></span></p>",
+      "<p><span data-math=\"\\mathrm{P}(X&lt;29.2)=0.15\"></span><br><span data-math=\"\\Phi\\left(\\dfrac{29.2-\\mu}{\\sigma}\\right)=0.15\"></span><br><span data-math=\"\\Phi\\left(\\dfrac{\\mu-29.2}{\\sigma}\\right)=0.85\"></span><br><span data-math=\"\\dfrac{\\mu-29.2}{\\sigma}=1.0364\"></span></p>",
+      "<p><span data-math=\"30.6-\\mu=0.5244\\sigma\"></span><br><span data-math=\"\\mu-29.2=1.0364\\sigma\"></span><br>Adding: <span data-math=\"1.4=1.5608\\sigma\"></span><br><span data-math=\"\\sigma=0.897\"></span><br><span data-math=\"30.6-\\mu=0.52\\times 0.897\\;\\Rightarrow\\;\\mu=30.1\"></span><br>The mean is 30.1 cm and the standard deviation is 0.897 cm.</p>",
+      "<p>(ii) Using <span data-math=\"\\mu=30.1\"></span> and <span data-math=\"\\sigma=0.897\"></span><br><span data-math=\"\\mathrm{P}(X&gt;29.9)=0.588\"></span></p>",
+      "<p>(iii) <span data-math=\"\\mathrm{P}(29.8&lt;X&lt;30.5)=0.303\"></span><br>Percentage rejected = 69.7%</p>"
+    ]
+  }
+]

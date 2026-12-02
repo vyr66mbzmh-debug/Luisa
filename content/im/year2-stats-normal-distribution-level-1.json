@@ -1,0 +1,34 @@
+[
+  {
+    "id": "im/year2-stats-normal-distribution/level-1/q1",
+    "question": "<p>Assuming that the distribution of heights of girls at a particular age may be modelled by a Normal distribution with mean 144.0 cm and standard deviation 5.0 cm, find the probability that a girl selected at random is</p><ol type=\"i\"><li>under 150 cm</li><li>over 146 cm</li><li>at least 136 cm</li><li>under 140 cm</li></ol>",
+    "steps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}(144,\\,5^{2})\"></span></p>",
+      "<p>(i) <span data-math=\"\\mathrm{P}(X&lt;150)=0.8849\"></span></p>",
+      "<p>(ii) <span data-math=\"\\mathrm{P}(X&gt;146)=0.3446\"></span></p>",
+      "<p>(iii) <span data-math=\"\\mathrm{P}(X&gt;136)=0.9452\"></span></p>",
+      "<p>(iv) <span data-math=\"\\mathrm{P}(X&lt;140)=0.2119\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-normal-distribution/level-1/q2",
+    "question": "<p>The lengths of a machined component may be modelled by a Normal distribution with mean 12.7 cm and standard deviation 0.75 cm. Find</p><ol type=\"i\"><li>the proportion shorter than 12.0 cm</li><li>the proportion within 0.4 cm of the mean</li><li>the proportion between 12.5 cm and 13.5 cm.</li></ol>",
+    "steps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}(12.7,\\,0.75^{2})\"></span></p>",
+      "<p>(i) <span data-math=\"\\mathrm{P}(X&lt;12)=0.1753\"></span></p>",
+      "<p>(ii) <span data-math=\"\\mathrm{P}(12.3&lt;X&lt;13.1)=0.4062\"></span></p>",
+      "<p>(iii) <span data-math=\"\\mathrm{P}(12.5&lt;X&lt;13.5)=0.4621\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-normal-distribution/level-1/q3",
+    "question": "<p>The lifetime of an electrical component may be modelled by a Normal distribution with mean 2500 hours and variance 900 <span data-math=\"\\text{hour}^{2}\"></span>.</p><ol type=\"i\"><li><p>Find the probability that a component lasts</p><ol type=\"a\"><li>more than 2520 hours</li><li>less than 2470 hours</li><li>between 2488 and 2509 hours</li></ol></li><li><p>How long would you expect</p><ol type=\"a\"><li>35% of the components to last</li><li>50% of the components to last</li><li>80% of the components to last.</li></ol></li></ol>",
+    "steps": [
+      "<p><span data-math=\"X\\sim\\mathrm{N}(2500,\\,30^{2})\"></span></p>",
+      "<p>(i) (a) <span data-math=\"\\mathrm{P}(X&gt;2520)=0.2525\"></span><br>(b) <span data-math=\"\\mathrm{P}(X&lt;2470)=0.1587\"></span><br>(c) <span data-math=\"\\mathrm{P}(2488&lt;X&lt;2509)=0.2733\"></span></p>",
+      "<p>(ii) (a) Need <span data-math=\"a\"></span> such that 35% of the components have lifetimes greater than <span data-math=\"a\"></span>.<br><span data-math=\"\\mathrm{P}(X&gt;a)=0.35\"></span><br><span data-math=\"\\mathrm{P}(X&lt;a)=0.65\"></span><br><span data-math=\"a=2512\"></span> hours</p>",
+      "<p>(b) 50% of the components have lifetimes greater than the mean.<br>So 50% of the components would last 2500 hours.</p>",
+      "<p>(c) Need <span data-math=\"b\"></span> such that 80% of the components have lifetimes greater than <span data-math=\"b\"></span>.<br><span data-math=\"\\mathrm{P}(X&gt;b)=0.8\"></span><br><span data-math=\"\\mathrm{P}(X&lt;b)=0.2\"></span><br><span data-math=\"b=2475\"></span> hours</p>"
+    ]
+  }
+]
