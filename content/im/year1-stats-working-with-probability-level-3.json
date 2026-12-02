@@ -1,0 +1,36 @@
+[
+  {
+    "id": "im/year1-stats-working-with-probability/level-3/q1",
+    "question": "<p>Over a long period of time I have worked out the probability that my train is late on a Friday is 0.1.</p><ol type=\"i\"><li>What is the probability that in my next 4 journeys at least one of the trains is late?</li><li>What is the probability that in my next 10 journeys at least one of the trains is late?</li><li>What assumption have you made in these calculations?</li></ol>",
+    "steps": [
+      "<p>(i) P(train not late) = 0.9<br>P(train not late on four journeys) <span data-math=\"=0.9^4=0.6561\"></span><br>P(at least one train late) = 1 – 0.6561 = 0.3439</p>",
+      "<p>(ii) P(train not late on 10 journeys) <span data-math=\"=0.9^{10}=0.3487\"></span><br>P(at least one train late) = 1 – 0.3487 = 0.6513 (4 s.f.)</p>",
+      "<p>(iii) Assume that the train journey times are independent.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-3/q2",
+    "question": "<p>A washing-up bowl contains 6 spoons, 5 forks and 3 knives. Three of these items are removed at random, without replacement. Find the probability that</p><ol type=\"i\"><li>all three items are of different kinds.</li><li>all three items are of the same kind.</li></ol>",
+    "steps": [
+      "<p>(i) P(all different) = P(SFK or SKF or KFS or KSF or FKS or FSK)<br><span data-math=\"=\\dfrac{6}{14}\\times\\dfrac{5}{13}\\times\\dfrac{3}{12}\\times6\"></span><br><span data-math=\"=\\dfrac{45}{182}\"></span></p>",
+      "<p>(ii) P(all the same) = P(SSS) + P(FFF) + P(KKK)<br><span data-math=\"=\\left(\\dfrac{6}{14}\\times\\dfrac{5}{13}\\times\\dfrac{4}{12}\\right)+\\left(\\dfrac{5}{14}\\times\\dfrac{4}{13}\\times\\dfrac{3}{12}\\right)+\\left(\\dfrac{3}{14}\\times\\dfrac{2}{13}\\times\\dfrac{1}{12}\\right)\"></span><br><span data-math=\"=\\dfrac{120+60+6}{2184}\"></span><br><span data-math=\"=\\dfrac{31}{364}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-3/q3",
+    "question": "<p>A purse contains three 1p coins and seven 2p coins. Coins are removed at random one at a time, without replacement, until the total value of the coins is at least 3p. Then no more coins are removed.</p><ol type=\"i\"><li>Draw a tree diagram to show the possible outcomes.</li><li>Find the probability that exactly two coins are removed.</li><li>Find the probability that the total value of the coins removed is 4p.</li></ol>",
+    "steps": [
+      "<p>(i)</p><img src=\"resources/im/year1-stats-working-with-probability-l3-q3-solution.svg\" alt=\"Tree diagram for the coins. First coin: 1p 3/10, 2p 7/10. After 1p: 1p 2/9, 2p 7/9; after 1p then 1p: 1p 1/8, 2p 7/8. After 2p: 1p 3/9, 2p 6/9.\">",
+      "<p>(ii) P(2 coins) = P(1,2) + P(2,1) + P(2,2)<br><span data-math=\"=\\left(\\dfrac{3}{10}\\times\\dfrac{7}{9}\\right)+\\left(\\dfrac{7}{10}\\times\\dfrac{3}{9}\\right)+\\left(\\dfrac{7}{10}\\times\\dfrac{6}{9}\\right)=\\dfrac{14}{15}\"></span></p>",
+      "<p>(iii) P(4p total) = P(2,2) + P(1,1,2)<br><span data-math=\"=\\left(\\dfrac{7}{10}\\times\\dfrac{6}{9}\\right)+\\left(\\dfrac{3}{10}\\times\\dfrac{2}{9}\\times\\dfrac{7}{8}\\right)=\\dfrac{21}{40}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-working-with-probability/level-3/q4",
+    "question": "<p>Bag A contains 4 white and 4 black balls. Bag B contains 2 white and 3 black balls. A ball is taken at random from bag A and placed in bag B. A ball is now chosen at random from bag B. What is the probability that the ball taken from bag B is black?</p>",
+    "steps": [
+      "<img src=\"resources/im/year1-stats-working-with-probability-l3-q4-solution.svg\" alt=\"Tree diagram. Bag A: white 1/2, black 1/2. Bag B after white: white 3/6, black 3/6. Bag B after black: white 2/6, black 4/6.\"><p><em>If the ball from A is white, B now has 3 white and 3 black.</em></p><p><em>If the ball from A is black, B now has 2 white and 4 black.</em></p>",
+      "<p>P(white from A, black from B) <span data-math=\"=\\frac{1}{2}\\times\\frac{3}{6}=\\frac{1}{2}\\times\\frac{1}{2}=\\frac{1}{4}\"></span><br>P(black from A, black from B) <span data-math=\"=\\frac{1}{2}\\times\\frac{4}{6}=\\frac{1}{2}\\times\\frac{2}{3}=\\frac{2}{6}=\\frac{1}{3}\"></span><br>P(black from B) <span data-math=\"=\\frac{1}{4}+\\frac{1}{3}=\\frac{3}{12}+\\frac{4}{12}=\\frac{7}{12}\"></span></p>"
+    ]
+  }
+]

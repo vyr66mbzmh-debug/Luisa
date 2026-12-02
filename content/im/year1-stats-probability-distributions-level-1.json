@@ -1,0 +1,31 @@
+[
+  {
+    "id": "im/year1-stats-probability-distributions/level-1/q1",
+    "question": "<p>A fair octahedral die numbered 1, 2, 3, 4, 5, 6, 7, 8 is thrown. The number shown on the die is the random variable <span data-math=\"X\"></span>.<br>Tabulate the probability distribution of <span data-math=\"X\"></span>.</p>",
+    "steps": [
+      "<table><thead><tr><th><span data-math=\"r\"></span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td><span data-math=\"\\mathrm{P}(X=r)\"></span></td><td><span data-math=\"\\dfrac{1}{8}\"></span></td><td><span data-math=\"\\dfrac{1}{8}\"></span></td><td><span data-math=\"\\dfrac{1}{8}\"></span></td><td><span data-math=\"\\dfrac{1}{8}\"></span></td><td><span data-math=\"\\dfrac{1}{8}\"></span></td><td><span data-math=\"\\dfrac{1}{8}\"></span></td><td><span data-math=\"\\dfrac{1}{8}\"></span></td><td><span data-math=\"\\dfrac{1}{8}\"></span></td></tr></tbody></table>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-probability-distributions/level-1/q2",
+    "question": "<p>The table shows the probability distribution of the random variable <span data-math=\"X\"></span>.<br>Find the value of the constant <span data-math=\"k\"></span>.</p><table><thead><tr><th><span data-math=\"x\"></span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td><span data-math=\"\\mathrm{P}(X=x)\"></span></td><td><span data-math=\"k\"></span></td><td><span data-math=\"2k\"></span></td><td><span data-math=\"3k\"></span></td><td><span data-math=\"2k\"></span></td><td><span data-math=\"k\"></span></td></tr></tbody></table>",
+    "steps": [
+      "<p><span data-math=\"k+2k+3k+2k+k=1\"></span><br><span data-math=\"9k=1\"></span><br><span data-math=\"k=\\frac{1}{9}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-probability-distributions/level-1/q3",
+    "question": "<p>A fair octahedral die numbered 1, 2, 1, 1, 2, 6, 6, 6 is thrown. The number on the die is the random variable <span data-math=\"Y\"></span>.<br>Tabulate the probability distribution of <span data-math=\"Y\"></span>.</p>",
+    "steps": [
+      "<table><thead><tr><th><span data-math=\"r\"></span></th><th>1</th><th>2</th><th>6</th></tr></thead><tbody><tr><td><span data-math=\"\\mathrm{P}(Y=r)\"></span></td><td><span data-math=\"\\dfrac{3}{8}\"></span></td><td><span data-math=\"\\dfrac{1}{4}\"></span></td><td><span data-math=\"\\dfrac{3}{8}\"></span></td></tr></tbody></table>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-probability-distributions/level-1/q4",
+    "question": "<p>Two unbiased spinners, each numbered 1, 2, 3, 4, 5 are spun. Let <span data-math=\"Z\"></span> be the sum of the two results.<br>Tabulate the probability distribution of <span data-math=\"Z\"></span>.</p>",
+    "steps": [
+      "<table><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr></tbody></table>",
+      "<table><thead><tr><th><span data-math=\"r\"></span></th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody><tr><td><span data-math=\"\\mathrm{P}(Z=r)\"></span></td><td><span data-math=\"\\dfrac{1}{25}\"></span></td><td><span data-math=\"\\dfrac{2}{25}\"></span></td><td><span data-math=\"\\dfrac{3}{25}\"></span></td><td><span data-math=\"\\dfrac{4}{25}\"></span></td><td><span data-math=\"\\dfrac{1}{5}\"></span></td><td><span data-math=\"\\dfrac{4}{25}\"></span></td><td><span data-math=\"\\dfrac{3}{25}\"></span></td><td><span data-math=\"\\dfrac{2}{25}\"></span></td><td><span data-math=\"\\dfrac{1}{25}\"></span></td></tr></tbody></table>"
+    ]
+  }
+]
