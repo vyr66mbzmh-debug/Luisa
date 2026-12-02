@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[gray!35,very thin] (0.0,0.0)--(0.0,5.4);
+\draw[gray!35,very thin] (1.4286,0.0)--(1.4286,5.4);
+\draw[gray!35,very thin] (2.8571,0.0)--(2.8571,5.4);
+\draw[gray!35,very thin] (4.2857,0.0)--(4.2857,5.4);
+\draw[gray!35,very thin] (5.7143,0.0)--(5.7143,5.4);
+\draw[gray!35,very thin] (7.1429,0.0)--(7.1429,5.4);
+\draw[gray!35,very thin] (8.5714,0.0)--(8.5714,5.4);
+\draw[gray!35,very thin] (10.0,0.0)--(10.0,5.4);
+\draw[gray!35,very thin] (0.0,0.0)--(10.0,0.0);
+\draw[gray!35,very thin] (0.0,1.08)--(10.0,1.08);
+\draw[gray!35,very thin] (0.0,2.16)--(10.0,2.16);
+\draw[gray!35,very thin] (0.0,3.24)--(10.0,3.24);
+\draw[gray!35,very thin] (0.0,4.32)--(10.0,4.32);
+\draw[gray!35,very thin] (0.0,5.4)--(10.0,5.4);
+\draw[gray!90] (0.0,0.0)--(10.0,0.0);
+\draw[gray!90] (0.0,0.0)--(0.0,5.4);
+\node[below=2pt,inner sep=1pt] at (0.0,0.0) {0.0};
+\node[below=2pt,inner sep=1pt] at (1.4286,0.0) {1.0};
+\node[below=2pt,inner sep=1pt] at (2.8571,0.0) {2.0};
+\node[below=2pt,inner sep=1pt] at (4.2857,0.0) {3.0};
+\node[below=2pt,inner sep=1pt] at (5.7143,0.0) {4.0};
+\node[below=2pt,inner sep=1pt] at (7.1429,0.0) {5.0};
+\node[below=2pt,inner sep=1pt] at (8.5714,0.0) {6.0};
+\node[below=2pt,inner sep=1pt] at (10.0,0.0) {7.0};
+\node[left=2pt,inner sep=1pt] at (0.0,0.0) {126.0};
+\node[left=2pt,inner sep=1pt] at (0.0,1.08) {128.0};
+\node[left=2pt,inner sep=1pt] at (0.0,2.16) {130.0};
+\node[left=2pt,inner sep=1pt] at (0.0,3.24) {132.0};
+\node[left=2pt,inner sep=1pt] at (0.0,4.32) {134.0};
+\node[left=2pt,inner sep=1pt] at (0.0,5.4) {136.0};
+\draw[blue!70!black!70,line width=0.7pt] (3.5714,2.2005)--(8.5714,4.4145);
+\fill[blue!60!cyan!80!black] (3.5714,0.864) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (4.2857,2.268) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (5.0,3.618) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (5.7143,4.104) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (6.4286,4.266) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (7.1429,4.212) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (7.8571,3.942) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (8.5714,3.186) circle[radius=2pt];
+\node[below=16pt] at (5.0,0) {\%additive};
+\node[rotate=90,anchor=south] at (-1.2,2.7) {yield};
+\node[anchor=south,align=center] at (5.0,5.65) {diagram of yield (kg/h) against \%additive};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,51 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[gray!35,very thin] (0.0,0.0)--(0.0,5.4);
+\draw[gray!35,very thin] (1.6667,0.0)--(1.6667,5.4);
+\draw[gray!35,very thin] (3.3333,0.0)--(3.3333,5.4);
+\draw[gray!35,very thin] (5.0,0.0)--(5.0,5.4);
+\draw[gray!35,very thin] (6.6667,0.0)--(6.6667,5.4);
+\draw[gray!35,very thin] (8.3333,0.0)--(8.3333,5.4);
+\draw[gray!35,very thin] (10.0,0.0)--(10.0,5.4);
+\draw[gray!35,very thin] (0.0,0.0)--(10.0,0.0);
+\draw[gray!35,very thin] (0.0,0.675)--(10.0,0.675);
+\draw[gray!35,very thin] (0.0,1.35)--(10.0,1.35);
+\draw[gray!35,very thin] (0.0,2.025)--(10.0,2.025);
+\draw[gray!35,very thin] (0.0,2.7)--(10.0,2.7);
+\draw[gray!35,very thin] (0.0,3.375)--(10.0,3.375);
+\draw[gray!35,very thin] (0.0,4.05)--(10.0,4.05);
+\draw[gray!35,very thin] (0.0,4.725)--(10.0,4.725);
+\draw[gray!35,very thin] (0.0,5.4)--(10.0,5.4);
+\draw[gray!90] (0.0,0.0)--(10.0,0.0);
+\draw[gray!90] (0.0,0.0)--(0.0,5.4);
+\node[below=2pt,inner sep=1pt] at (0.0,0.0) {0};
+\node[below=2pt,inner sep=1pt] at (1.6667,0.0) {1};
+\node[below=2pt,inner sep=1pt] at (3.3333,0.0) {2};
+\node[below=2pt,inner sep=1pt] at (5.0,0.0) {3};
+\node[below=2pt,inner sep=1pt] at (6.6667,0.0) {4};
+\node[below=2pt,inner sep=1pt] at (8.3333,0.0) {5};
+\node[below=2pt,inner sep=1pt] at (10.0,0.0) {6};
+\node[left=2pt,inner sep=1pt] at (0.0,0.0) {0};
+\node[left=2pt,inner sep=1pt] at (0.0,0.675) {2};
+\node[left=2pt,inner sep=1pt] at (0.0,1.35) {4};
+\node[left=2pt,inner sep=1pt] at (0.0,2.025) {6};
+\node[left=2pt,inner sep=1pt] at (0.0,2.7) {8};
+\node[left=2pt,inner sep=1pt] at (0.0,3.375) {10};
+\node[left=2pt,inner sep=1pt] at (0.0,4.05) {12};
+\node[left=2pt,inner sep=1pt] at (0.0,4.725) {14};
+\node[left=2pt,inner sep=1pt] at (0.0,5.4) {16};
+\fill[blue!60!cyan!80!black] (1.0,1.6875) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (1.6667,3.375) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (3.3333,5.0625) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (4.1667,3.375) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (4.6667,0.8438) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (6.0,2.5312) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (6.6667,0.8438) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (6.6667,1.6875) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (6.6667,5.0625) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (8.3333,3.375) circle[radius=2pt];
+\node[below=16pt] at (5.0,0) {$x$};
+\node[rotate=90,anchor=south] at (-1.0,2.7) {$y$};
+\end{tikzpicture}
+\end{document}

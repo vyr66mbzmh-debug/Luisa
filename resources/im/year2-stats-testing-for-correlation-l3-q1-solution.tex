@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize]
+\draw[gray!35,very thin] (0.0,0.0)--(0.0,5.4);
+\draw[gray!35,very thin] (2.5,0.0)--(2.5,5.4);
+\draw[gray!35,very thin] (5.0,0.0)--(5.0,5.4);
+\draw[gray!35,very thin] (7.5,0.0)--(7.5,5.4);
+\draw[gray!35,very thin] (10.0,0.0)--(10.0,5.4);
+\draw[gray!35,very thin] (0.0,0.0)--(10.0,0.0);
+\draw[gray!35,very thin] (0.0,0.7714)--(10.0,0.7714);
+\draw[gray!35,very thin] (0.0,1.5429)--(10.0,1.5429);
+\draw[gray!35,very thin] (0.0,2.3143)--(10.0,2.3143);
+\draw[gray!35,very thin] (0.0,3.0857)--(10.0,3.0857);
+\draw[gray!35,very thin] (0.0,3.8571)--(10.0,3.8571);
+\draw[gray!35,very thin] (0.0,4.6286)--(10.0,4.6286);
+\draw[gray!35,very thin] (0.0,5.4)--(10.0,5.4);
+\draw[gray!90] (0.0,0.0)--(10.0,0.0);
+\draw[gray!90] (0.0,0.0)--(0.0,5.4);
+\node[below=2pt,inner sep=1pt] at (0.0,0.0) {0};
+\node[below=2pt,inner sep=1pt] at (2.5,0.0) {100};
+\node[below=2pt,inner sep=1pt] at (5.0,0.0) {200};
+\node[below=2pt,inner sep=1pt] at (7.5,0.0) {300};
+\node[below=2pt,inner sep=1pt] at (10.0,0.0) {400};
+\node[left=2pt,inner sep=1pt] at (0.0,0.0) {5};
+\node[left=2pt,inner sep=1pt] at (0.0,0.7714) {6};
+\node[left=2pt,inner sep=1pt] at (0.0,1.5429) {7};
+\node[left=2pt,inner sep=1pt] at (0.0,2.3143) {8};
+\node[left=2pt,inner sep=1pt] at (0.0,3.0857) {9};
+\node[left=2pt,inner sep=1pt] at (0.0,3.8571) {10};
+\node[left=2pt,inner sep=1pt] at (0.0,4.6286) {11};
+\node[left=2pt,inner sep=1pt] at (0.0,5.4) {12};
+\draw[blue!70!black!70,line width=0.7pt] (0.05,4.0494)--(7.675,2.2017);
+\fill[blue!60!cyan!80!black] (0.05,3.6257) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (0.175,4.3971) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (0.3,3.78) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (1.0,4.1657) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (1.9,3.4714) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (2.475,3.24) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (3.375,3.24) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (4.075,3.3943) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (5.875,2.8543) circle[radius=2pt];
+\fill[blue!60!cyan!80!black] (7.675,1.9286) circle[radius=2pt];
+\node[below=16pt] at (5.0,0) {altitude};
+\node[rotate=90,anchor=south] at (-1.0,2.7) {temperature};
+\node[anchor=south,align=center] at (5.0,5.65) {Mean air temperature and altitude above sea level};
+\end{tikzpicture}
+\end{document}

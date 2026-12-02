@@ -1,0 +1,46 @@
+[
+  {
+    "id": "im/year2-stats-using-the-normal-distribution/level-2/q1",
+    "question": "<p>Packets of cereal are claimed to have a weight of 500 g. The standard deviation is known to be 5 g. An inspector wants to find out if the packets are underweight. She weighs 15 packets of cereal and finds that they have a total weight of 7458 g. Carry out a hypothesis test at the 2% level.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=500\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&lt;500\"></span><br>where <span data-math=\"\\mu\"></span> is the true population mean weight.</p><p><span data-math=\"\\bar{x}=\\dfrac{7458}{15}=497.2\"></span></p><p>One-tailed test at 2% significance level</p>",
+      "<p>EITHER:<br>from calculator using inverse normal of 0.02 for <span data-math=\"\\mathrm{N}\\left(500,\\dfrac{5^2}{15}\\right)\"></span> gives critical value of 497.35, so critical region is <span data-math=\"\\bar{X}&lt;497.35\"></span><br>Sample mean is in the critical region, so reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>The evidence suggests that the packets are underweight.</p>",
+      "<p>OR:<br>For <span data-math=\"\\mathrm{N}\\left(500,\\dfrac{5^2}{15}\\right)\"></span>, p-value <span data-math=\"=\\mathrm{P}(\\bar{X}&lt;497.2)=0.015\"></span><br>p-value <span data-math=\"&lt;0.02\"></span>, so reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>The evidence suggests that the packets are underweight.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-using-the-normal-distribution/level-2/q2",
+    "question": "<p>A machine is set to produce rods of length <span data-math=\"L\"></span> cm, with the distribution <span data-math=\"L\\sim\\mathrm{N}(10.6,\\,0.8)\"></span>. A quality control check on 50 rods showed a mean length of 10.79 cm. Carry out a test at the 10% significance level to find out whether the machine should be recalibrated.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=10.6\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu\\neq 10.6\"></span><br>where <span data-math=\"\\mu\"></span> is the true population mean length.</p><p>Two-tailed test at 10% significance level</p>",
+      "<p>EITHER:<br>from calculator using inverse normal of 0.95 for <span data-math=\"\\mathrm{N}\\left(10.6,\\dfrac{0.8}{50}\\right)\"></span> gives critical value of 10.81, so right-hand part of critical region is <span data-math=\"\\bar{X}&gt;10.81\"></span><br>Sample mean is not in the critical region, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is not sufficient evidence to suggest that the mean length has changed, so the machine should not be recalibrated.</p>",
+      "<p>OR:<br>For <span data-math=\"\\mathrm{N}\\left(10.6,\\dfrac{0.8}{50}\\right)\"></span>, p-value <span data-math=\"=\\mathrm{P}(\\bar{X}&gt;10.79)=0.067\"></span><br>p-value <span data-math=\"&gt;0.05\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is not sufficient evidence to suggest that the mean length has changed, so the machine should not be recalibrated.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-using-the-normal-distribution/level-2/q3",
+    "question": "<p>The lengths of metal rods produced by a particular machine have been Normally distributed with mean 65 cm and standard deviation 6 cm. A statistical test is conducted on a randomly chosen sample of 25 rods. What would be the critical regions in testing</p><ol type=\"i\"><li>whether the rods are now shorter, using the 5% significance level?</li><li>whether the lengths of the rods have altered, using the 2% significance level?</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=65\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&lt;65\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean length of the metal rods.</p><p>For a one-tailed test at the 5% significance level<br>from calculator using inverse normal of 0.05 for <span data-math=\"\\mathrm{N}\\left(65,\\dfrac{6^2}{25}\\right)\"></span> gives critical value of 63.03, so critical region is <span data-math=\"\\bar{X}&lt;63.03\"></span></p>",
+      "<p>(ii) <span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=65\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu\\neq 65\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean length of the metal rods.</p><p>For a two-tailed test at the 2% significance level<br>from calculator using inverse normal of 0.01 for <span data-math=\"\\mathrm{N}\\left(65,\\dfrac{6^2}{25}\\right)\"></span> gives critical value of 62.21<br>and using inverse normal of 0.99 gives critical value of 67.79<br>so critical region is <span data-math=\"\\bar{X}&lt;62.21\"></span> and <span data-math=\"\\bar{X}&gt;67.79\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-using-the-normal-distribution/level-2/q4",
+    "question": "<p>A particular type of light bulb is supposed to last on average for 1050 hours. The manufacturer claims that he has improved the quality of the light bulbs so that on average they now last for more than 1050 hours. In order to test this claim, at the 5% significance level, the retailer takes a random sample of 50 bulbs, which gave a sample mean lifetime of 1065 hours. Assume that the lifetimes of the bulbs are Normally distributed with standard deviation 69 hours.</p><ol type=\"i\"><li>State the null and alternative hypotheses.</li><li>Calculate the <span data-math=\"p\"></span>-value.</li><li>State whether the manufacturer’s claim is justified.</li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=1050\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu&gt;1050\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean lifetime of the bulbs.</p>",
+      "<p>(ii) For <span data-math=\"\\mathrm{N}\\left(1050,\\dfrac{69^2}{50}\\right)\"></span>, p-value <span data-math=\"=\\mathrm{P}(\\bar{X}&gt;1065)=0.062\"></span></p>",
+      "<p>(iii) 1 tailed test at 5% significance level<br>p-value <span data-math=\"&gt;0.05\"></span>, so do not reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is not sufficient evidence to suggest that the mean lifetime is greater than 1050 hours, so the manufacturer’s claim is not justified at the 5% level.</p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-using-the-normal-distribution/level-2/q5",
+    "question": "<p>It has been found from experience that a particular type of thread has breaking strengths that are Normally distributed with mean 11.9 N and variance <span data-math=\"4.3\\,\\mathrm{N}^2\"></span>. In a random sample of 40 threads, taken from a large batch of recently produced threads, the mean breaking strength was found to be 11.2 N. Test, at the 5% significance level, whether there has been a change in the breaking strength of this type of thread.</p>",
+    "steps": [
+      "<p><span data-math=\"\\mathrm{H}_0\"></span>: <span data-math=\"\\mu=11.9\"></span><br><span data-math=\"\\mathrm{H}_1\"></span>: <span data-math=\"\\mu\\neq 11.9\"></span><br>where <span data-math=\"\\mu\"></span> is the population mean breaking strength of the thread.</p>",
+      "<p>EITHER:<br>from calculator using inverse normal of 0.025 for <span data-math=\"\\mathrm{N}\\left(11.9,\\dfrac{4.3}{40}\\right)\"></span> gives critical value of 11.26, so left-hand part of critical region is <span data-math=\"\\bar{X}&lt;11.26\"></span><br>Sample mean is in the critical region, so reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is evidence to suggest that the mean breaking strength has changed.</p>",
+      "<p>OR:<br>For <span data-math=\"\\mathrm{N}\\left(11.9,\\dfrac{4.3}{40}\\right)\"></span>, p-value <span data-math=\"=\\mathrm{P}(\\bar{X}&lt;11.2)=0.016\"></span><br>p-value <span data-math=\"&lt;0.025\"></span>, so reject <span data-math=\"\\mathrm{H}_0\"></span>.<br>There is evidence to suggest that the mean breaking strength has changed.</p>"
+    ]
+  }
+]
