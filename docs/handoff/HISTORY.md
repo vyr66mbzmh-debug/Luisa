@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.02 -->
+**Release 1.02 · GitHub #193.**
+
+Integral Maths FM Core Pure 2 adds 225 exercise and assessment questions for Further Maths, with worked solutions and diagrams. Chapters: sequences and series, further calculus, Maclaurin series, polar coordinates, hyperbolic functions, applications of integration, first order differential equations, complex numbers, and second order differential equations.
+
+Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult, and the one exercise without a level as Medium; each topic assessment is classified by question order.
+
+All 35 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
+
+Teacher Exam mode, the Integral source label and printing are unchanged.
+
+Cloudflare and ADA carry the release. See issue #193 for production verification.
+
 <!-- LUISA-REPORT-HANDOFF v1.01 -->
 **Release 1.01 · GitHub #191.**
 

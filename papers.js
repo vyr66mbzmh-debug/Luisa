@@ -390,6 +390,16 @@
     }
     return [Number.isInteger(row.marks) && row.marks > 0 ? `${row.marks} marks` : '', row.difficulty ? `${(row.difficulty[0].toUpperCase() + row.difficulty.slice(1).replace('-', ' '))} · difficulty guide` : ''].filter(Boolean).join(' · ');
   }
+  function wrapTables(root, name) {
+    root.querySelectorAll('table').forEach(table => {
+      if (table.closest('.math-table')) return;
+      const scroll = element('div', undefined, 'math-table');
+      scroll.tabIndex = 0;
+      scroll.setAttribute('role', 'region');
+      scroll.setAttribute('aria-label', name + '; scroll horizontally if needed');
+      table.before(scroll); scroll.append(table);
+    });
+  }
   function fillPreview(container, row) {
     container.innerHTML = (row.contextHtml || '') + row.question;
     if (row.bank === 'old-spec' || row.sourceKind === 'past-exam' || row.sourceKind === 'im') {
@@ -408,19 +418,14 @@
         details.addEventListener('toggle', () => {
           if (details.open && !body.childNodes.length) {
             body.innerHTML = steps.join('');
+            // Integral data tables in solutions get the same cell borders and sideways scrolling as question tables.
+            if (row.sourceKind === 'im') wrapTables(body, 'Solution table');
             renderMath(body);
           }
         });
       }
     }
-    container.querySelectorAll('table').forEach(table => {
-      if (table.closest('.math-table')) return;
-      const scroll = element('div', undefined, 'math-table');
-      scroll.tabIndex = 0;
-      scroll.setAttribute('role', 'region');
-      scroll.setAttribute('aria-label', 'Question table; scroll horizontally if needed');
-      table.before(scroll); scroll.append(table);
-    });
+    wrapTables(container, 'Question table');
     window.LUISA_PAPERS_PRINT?.normaliseMarks?.(container);
     try { renderMath(container); }
     catch (_) { container.replaceChildren(element('p', 'This mathematical preview could not be rendered. Reload the page before printing.', 'preview-error')); }

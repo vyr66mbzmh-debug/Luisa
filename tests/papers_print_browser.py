@@ -1141,7 +1141,7 @@ class PapersPrintTests(unittest.TestCase):
         for meta in catalogue:
             if meta['kind'] == 'exercise':
                 by_path.setdefault(meta['dataPath'], []).append(meta)
-        self.assertEqual(len(by_path), 309)
+        self.assertEqual(len(by_path), 337)
         for path, metas in sorted(by_path.items()):
             payload = {row['id']: row for row in json.loads((ROOT / path).read_text())}
             rows = [dict(meta, **{k:v for k,v in payload[meta['id']].items() if k != 'id'},
@@ -1174,6 +1174,22 @@ class PapersPrintTests(unittest.TestCase):
         finally:
             preview.close()
 
+    def test_im_statistics_graphs_print_at_a_readable_size(self):
+        catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())['questions']
+        meta = next(q for q in catalogue if q['id'] == 'im/year1-stats-single-variable-data/level-1/q5')
+        payload = next(q for q in json.loads((ROOT / meta['dataPath']).read_text()) if q['id'] == meta['id'])
+        row = dict(meta, **{k:v for k,v in payload.items() if k != 'id'}, sourceKind='im',
+                   courseTitle='Mathematics A level', bookTitle='Statistics Year 1')
+        preview, result = self.preview([row], layout='condensed', includeAnswers=False)
+        try:
+            self.assertTrue(result['ready'], result)
+            # An eight-line cap would shrink this histogram to 42mm and make its scales unreadable.
+            image = preview.locator('.print-question img[src$="single-variable-data-l1-q5.svg"]')
+            self.assertGreater(image.evaluate('n => n.getBoundingClientRect().height * 25.4 / 96'), 75)
+            self.assertTrue(preview.locator('.print-page .page-content').evaluate_all('ns=>ns.every(n=>n.scrollHeight<=n.clientHeight+1&&n.scrollWidth<=n.clientWidth+1)'))
+        finally:
+            preview.close()
+
     def test_im_assessments_print_with_mark_schemes(self):
         import fitz
         catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())['questions']
@@ -1181,7 +1197,7 @@ class PapersPrintTests(unittest.TestCase):
         for meta in catalogue:
             if meta['kind'] == 'assessment' and meta['markScheme'] == 'editorial':
                 by_path.setdefault(meta['dataPath'], []).append(meta)
-        self.assertEqual(len(by_path), 51)
+        self.assertEqual(len(by_path), 58)
         self.assertEqual(sum(q['kind'] == 'assessment' and q['markScheme'] == 'none' for q in catalogue), 4)
         for path, metas in sorted(by_path.items()):
             payload = {row['id']: row for row in json.loads((ROOT / path).read_text())}

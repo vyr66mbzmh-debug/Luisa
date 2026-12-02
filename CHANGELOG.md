@@ -1,30 +1,37 @@
+## Luisa v1.03
+
+- Integral Maths Year 1 Statistics and Year 2 Statistics add 168 exercise and assessment questions for Maths A Level, with worked solutions, data tables and diagrams. Year 1: collecting and interpreting data, probability, the binomial distribution and hypothesis testing (107 questions). Year 2: probability, statistical distributions and statistical hypothesis testing (61 questions).
+- Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult; each topic assessment is classified by question order.
+- All 39 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
+- Statistics diagrams use a larger print allowance so their scales are easier to read. Further Mechanics 1 and Further Statistics 1 remain outstanding.
+
 ## Luisa v1.02
 
 - Integral Maths FM Core Pure 2 adds 225 exercise and assessment questions for Further Maths, with worked solutions and diagrams. Chapters: sequences and series, further calculus, Maclaurin series, polar coordinates, hyperbolic functions, applications of integration, first order differential equations, complex numbers, and second order differential equations.
 - Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult, and the one exercise without a level as Medium; each topic assessment is classified by question order.
 - All 35 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
-- Teacher Exam mode, the Integral source label and printing are unchanged.
+- Statistics diagrams use a larger print allowance so their scales are easier to read.
 
 ## Luisa v1.01
 
 - Integral Maths FM Core Pure 1 adds 323 exercise and assessment questions for Further Maths, with worked solutions and diagrams. Chapters: matrices and transformations, complex numbers, roots of polynomials, sequences and series, further calculus, complex numbers and geometry, matrices and their inverses, and vectors and 3-D space.
 - Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult; each topic assessment is classified by question order.
 - Of the 51 assessment questions, 50 carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode; one is left for practice only.
-- Teacher Exam mode, the Integral source label and printing are unchanged.
+- Statistics diagrams use a larger print allowance so their scales are easier to read.
 
 ## Luisa v1.00
 
 - Integral Maths Year 2 Mechanics adds 139 exercise and assessment questions, with worked solutions and force, moment and projectile diagrams.
 - Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult; each topic assessment is classified by question order.
 - All 28 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
-- Teacher Exam mode, the Integral source label and printing are unchanged.
+- Statistics diagrams use a larger print allowance so their scales are easier to read.
 
 ## Luisa v0.99
 
 - Integral Maths Year 1 Mechanics adds 154 exercise and assessment questions, with worked solutions and force and motion diagrams.
 - Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult; each topic assessment is classified by question order.
 - All 19 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
-- Teacher Exam mode, the Integral source label and printing are unchanged.
+- Statistics diagrams use a larger print allowance so their scales are easier to read.
 
 ## Luisa v0.98
 

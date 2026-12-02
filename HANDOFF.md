@@ -1,17 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.02 -->
-**Release 1.02 · GitHub #193.**
+<!-- LUISA-REPORT-HANDOFF v1.03 -->
+**Release 1.03 · GitHub #195.**
 
-Integral Maths FM Core Pure 2 adds 225 exercise and assessment questions for Further Maths, with worked solutions and diagrams. Chapters: sequences and series, further calculus, Maclaurin series, polar coordinates, hyperbolic functions, applications of integration, first order differential equations, complex numbers, and second order differential equations.
+Integral Maths Year 1 Statistics and Year 2 Statistics add 168 exercise and assessment questions for Maths A Level, with worked solutions, data tables and diagrams. Year 1: collecting and interpreting data, probability, the binomial distribution and hypothesis testing (107 questions). Year 2: probability, statistical distributions and statistical hypothesis testing (61 questions).
 
-Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult, and the one exercise without a level as Medium; each topic assessment is classified by question order.
+Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult; each topic assessment is classified by question order.
 
-All 35 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
+All 39 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
 
-Teacher Exam mode, the Integral source label and printing are unchanged.
+Statistics diagrams use a larger print allowance so their scales are easier to read. Further Mechanics 1 and Further Statistics 1 remain outstanding.
 
-Cloudflare and ADA carry the release. See issue #193 for production verification.
+Cloudflare and ADA carry the release. See issue #195 for production verification.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
