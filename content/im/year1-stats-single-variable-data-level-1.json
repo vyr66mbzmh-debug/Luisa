@@ -1,0 +1,52 @@
+[
+  {
+    "id": "im/year1-stats-single-variable-data/level-1/q1",
+    "question": "<p>Find the median and interquartile range of each of the sets of data below.</p><ol type=\"a\"><li><span data-math=\"2\\;\\;5\\;\\;3\\;\\;8\\;\\;1\\;\\;7\\;\\;2\\;\\;4\\;\\;6\\;\\;8\\;\\;4\"></span></li><li><span data-math=\"17\\;\\;13\\;\\;14\\;\\;19\\;\\;12\\;\\;13\\;\\;18\\;\\;16\\;\\;22\\;\\;18\\;\\;11\\;\\;20\"></span></li><li><span data-math=\"52\\;\\;71\\;\\;32\\;\\;28\\;\\;44\\;\\;58\\;\\;36\\;\\;29\\;\\;48\\;\\;56\\;\\;78\\;\\;32\\;\\;16\"></span></li><li><span data-math=\"74\\;\\;81\\;\\;63\\;\\;72\\;\\;88\\;\\;79\\;\\;92\\;\\;68\\;\\;75\\;\\;81\\;\\;89\\;\\;76\\;\\;78\\;\\;65\"></span></li></ol>",
+    "steps": [
+      "<p>(a)</p><p><em>The number of items is odd, so the median is the central value. To find the quartiles, find the median of the data each side, not including the median</em></p><p><span data-math=\"1\\;\\;2\\;\\;\\boxed{2}\\;\\;3\\;\\;4\\;\\;\\boxed{4}\\;\\;5\\;\\;6\\;\\;\\boxed{7}\\;\\;8\\;\\;8\"></span></p><p>Median = 4<br>LQ = 2, UQ = 7<br>Interquartile range = 5</p>",
+      "<p>(b)</p><p><em>The number of items is even, so split the list into two equal halves. The median is halfway between 16 and 17</em></p><p><span data-math=\"\\boxed{11\\;\\;12\\;\\;13\\;\\;13\\;\\;14\\;\\;16}\\;\\;\\boxed{17\\;\\;18\\;\\;18\\;\\;19\\;\\;20\\;\\;22}\"></span></p><p>Median = 16.5<br>LQ = 13, UQ = 18.5<br>Interquartile range = 5.5</p>",
+      "<p>(c)</p><p><span data-math=\"16\\;\\;28\\;\\;29\\;\\;32\\;\\;32\\;\\;36\\;\\;\\boxed{44}\\;\\;48\\;\\;52\\;\\;56\\;\\;58\\;\\;71\\;\\;78\"></span></p><p>Median = 44<br>LQ = 30.5, UQ = 57<br>Interquartile range = 26.5</p>",
+      "<p>(d)</p><p><span data-math=\"\\boxed{63\\;\\;65\\;\\;68\\;\\;72\\;\\;74\\;\\;75\\;\\;76}\\;\\;\\boxed{78\\;\\;79\\;\\;81\\;\\;81\\;\\;88\\;\\;89\\;\\;92}\"></span></p><p>Median = 77<br>LQ = 72, UQ = 81<br>Interquartile range = 9</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-single-variable-data/level-1/q2",
+    "question": "<p>The frequency table below shows the number of pets owned by 100 primary school children.</p><table><thead><tr><th>Number of pets</th><th>Frequency</th></tr></thead><tbody><tr><td>0</td><td>44</td></tr><tr><td>1</td><td>33</td></tr><tr><td>2</td><td>16</td></tr><tr><td>3</td><td>5</td></tr><tr><td>4</td><td>1</td></tr><tr><td>6</td><td>1</td></tr></tbody></table><ol type=\"a\"><li>Find the mean, median and mode for the data.</li><li>Comment on how representative of the data each of these measures are.</li></ol>",
+    "steps": [
+      "<p>(a)<br><span data-math=\"\\begin{aligned}\\text{Mean}&amp;=\\dfrac{(0\\times44)+(1\\times33)+(2\\times16)+(3\\times5)+(4\\times1)+(6\\times1)}{100}\\\\ &amp;=0.9\\end{aligned}\"></span></p><p>Median is halfway between 50th and 51st values. Both of these are 1 so the median is 1.<br>Mode = 0</p>",
+      "<p>(b) The mode, median and mean are all fairly representative.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-single-variable-data/level-1/q3",
+    "question": "<p>The box-and-whisker diagram shows the age distribution of the people watching the screening of a football match in a pub.</p><img src=\"resources/im/year1-stats-single-variable-data-l1-q3.svg\" alt=\"Box-and-whisker diagram of ages on a scale marked every 10 with unit gridlines: minimum 2, lower quartile 15, median 27, upper quartile 43, maximum 93.\"><p>The two oldest people were aged 82 and 93, and the two youngest were aged 2 and 3. Which of these, if any, are outliers?<br>(Use the definition that an outlier is more than 1.5 times the interquartile range below the lower quartile or above the upper quartile).</p>",
+    "steps": [
+      "<p>IQR <span data-math=\"=43-15=28\"></span></p><p>UQ <span data-math=\"+\\,1.5\\times\"></span> IQR <span data-math=\"=43+1.5\\times28=85\"></span></p><p>LQ <span data-math=\"-\\,1.5\\times\"></span> IQR <span data-math=\"=15-1.5\\times28=-27\"></span></p><p>So the only outlier is 93.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-single-variable-data/level-1/q4",
+    "question": "<p>The data below shows the weights of 15 babies born on the same day in a particular hospital.</p><p><span data-math=\"\\begin{array}{cccccccc}3.61&amp;4.85&amp;3.47&amp;2.53&amp;3.07&amp;3.39&amp;1.36&amp;3.84\\\\ 4.21&amp;3.73&amp;2.84&amp;3.22&amp;4.15&amp;5.81&amp;4.79&amp;\\end{array}\"></span></p><ol type=\"a\"><li>Find the mean and standard deviation of the weights of this group of babies.</li><li>Which of these weights are outliers for this sample?<br>(Use the definition that an outlier is more than two standard deviations from the mean).</li></ol>",
+    "steps": [
+      "<p>(a) Using a calculator, mean = 3.65 kg (3 s.f.)<br>Standard deviation = 1.03 kg (3 s.f.)</p>",
+      "<p>(b) Mean <span data-math=\"+\\,2\\times\"></span> sd <span data-math=\"=5.71\"></span><br>Mean <span data-math=\"-\\,2\\times\"></span> sd <span data-math=\"=1.59\"></span></p><p>So 5.81 kg and 1.36 kg are outliers.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-single-variable-data/level-1/q5",
+    "question": "<p>The histogram below shows the heights of 146 12-year old boys.</p><img src=\"resources/im/year1-stats-single-variable-data-l1-q5.svg\" alt=\"Histogram of heights in cm against frequency density. Bars: 120 to 130 at 1, 130 to 140 at 5.2, 140 to 145 at 8.2, 145 to 150 at 6.6, 150 to 160 at 0.8, 160 to 170 at 0.2.\"><ol type=\"a\"><li><p>Copy and complete the grouped frequency table below.</p><table><thead><tr><th>Height <span data-math=\"h\"></span> (cm)</th><th>Frequency</th></tr></thead><tbody><tr><td><span data-math=\"120\\le h&lt;130\"></span></td><td>10</td></tr><tr><td><span data-math=\"130\\le h&lt;140\"></span></td><td></td></tr><tr><td><span data-math=\"140\\le h&lt;145\"></span></td><td></td></tr><tr><td><span data-math=\"145\\le h&lt;150\"></span></td><td></td></tr><tr><td><span data-math=\"150\\le h&lt;160\"></span></td><td></td></tr><tr><td><span data-math=\"160\\le h&lt;170\"></span></td><td></td></tr><tr><td>Total</td><td>146</td></tr></tbody></table></li><li>Estimate the mean and standard deviation of the heights.</li><li>Estimate the median height.</li></ol>",
+    "steps": [
+      "<p>(a)</p><table><thead><tr><th>Height <span data-math=\"h\"></span> (cm)</th><th>Frequency</th></tr></thead><tbody><tr><td><span data-math=\"120\\le h&lt;130\"></span></td><td>10</td></tr><tr><td><span data-math=\"130\\le h&lt;140\"></span></td><td>52</td></tr><tr><td><span data-math=\"140\\le h&lt;145\"></span></td><td>41</td></tr><tr><td><span data-math=\"145\\le h&lt;150\"></span></td><td>33</td></tr><tr><td><span data-math=\"150\\le h&lt;160\"></span></td><td>8</td></tr><tr><td><span data-math=\"160\\le h&lt;170\"></span></td><td>2</td></tr><tr><td>Total</td><td>146</td></tr></tbody></table>",
+      "<p>(b)</p><table><thead><tr><th>Mid-interval <span data-math=\"h\"></span></th><th>Frequency</th><th><span data-math=\"hf\"></span></th><th><span data-math=\"h^2f\"></span></th></tr></thead><tbody><tr><td>125</td><td>10</td><td>1250</td><td>156250</td></tr><tr><td>135</td><td>52</td><td>7020</td><td>947700</td></tr><tr><td>142.5</td><td>41</td><td>5842.5</td><td>832556.25</td></tr><tr><td>147.5</td><td>33</td><td>4867.5</td><td>717956.25</td></tr><tr><td>155</td><td>8</td><td>1240</td><td>192200</td></tr><tr><td>165</td><td>2</td><td>330</td><td>54450</td></tr><tr><td>Total</td><td>146</td><td>20550</td><td>2901112.5</td></tr></tbody></table><p><em>You can enter the mid-interval values and frequencies into your calculator and use the statistical functions to find the mean and standard deviation directly, rather than writing out the whole table like this.</em></p><p>Estimate of mean <span data-math=\"=\\dfrac{20550}{146}=140.8\"></span> (1 d.p.)</p><p>Estimate of standard deviation <span data-math=\"=\\sqrt{\\dfrac{2901112.5-146\\times140.753^2}{146}}\"></span><br><span data-math=\"=7.7\"></span> (1 d.p.)</p>",
+      "<p>(c)</p><p><em>Need to split the histogram so that each part has area 73.</em></p><p>First two bars have total area 62.<br>Third bar (140 – 145) has area 41.</p><p><em>Need to split this bar so that the left-hand part has area 11.</em></p><p>The height is 8.2 so the width of this part is <span data-math=\"\\dfrac{11}{8.2}=1.34\"></span></p><p>The bar starts at 140 cm so the split is at 141.34<br>The median is 141.3 cm (1 d.p.)</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-single-variable-data/level-1/q6",
+    "question": "<p>At a fete, 200 people guess the weight of a cake.<br>The frequency table below shows the results.</p><table><thead><tr><th>Weight <span data-math=\"w\"></span> (kg)</th><th>Frequency</th></tr></thead><tbody><tr><td><span data-math=\"1.0\\le w&lt;1.5\"></span></td><td>2</td></tr><tr><td><span data-math=\"1.5\\le w&lt;1.8\"></span></td><td>8</td></tr><tr><td><span data-math=\"1.8\\le w&lt;2.0\"></span></td><td>15</td></tr><tr><td><span data-math=\"2.0\\le w&lt;2.2\"></span></td><td>24</td></tr><tr><td><span data-math=\"2.2\\le w&lt;2.4\"></span></td><td>47</td></tr><tr><td><span data-math=\"2.4\\le w&lt;2.6\"></span></td><td>53</td></tr><tr><td><span data-math=\"2.6\\le w&lt;2.8\"></span></td><td>39</td></tr><tr><td><span data-math=\"2.8\\le w&lt;3.0\"></span></td><td>11</td></tr><tr><td><span data-math=\"3.0\\le w&lt;3.5\"></span></td><td>1</td></tr><tr><td>Total</td><td>200</td></tr></tbody></table><ol type=\"a\"><li>Draw a cumulative frequency graph and use it to estimate the median and interquartile range of the guesses.</li><li>The cake actually weighed 2.35 kg. What percentage of those who took part overestimated the weight?</li></ol>",
+    "steps": [
+      "<p>(a)</p><img src=\"resources/im/year1-stats-single-variable-data-l1-q6-solution.svg\" alt=\"Cumulative frequency graph with points at w = 1, 1.5, 1.8, 2, 2.2, 2.4, 2.6, 2.8, 3 and 3.5 joined by straight lines. Dashed lines from cumulative frequencies 50, 100 and 150 read off about 2.2, 2.4 and 2.6; a solid line at w = 2.35 meets the graph just above 80.\"><p>Median = 2.4<br>LQ = 2.2, UQ = 2.6 so IQR = 0.4</p>",
+      "<p>(b) From the graph approximately 80 people estimated less than 2.35, so 120 people overestimated. This is 60%.</p><p>By linear interpolation, <span data-math=\"49+\\dfrac{0.15}{0.2}\\times47\\approx84\"></span> people estimated less than 2.35 kg, which gives about 58% overestimating.</p>"
+    ]
+  }
+]

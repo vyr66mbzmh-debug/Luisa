@@ -1,0 +1,28 @@
+[
+  {
+    "id": "im/year1-stats-collecting-data/level-3/q1",
+    "question": "<p>The population of Tower Hamlets aged 16 and over is shown in the table below.</p><table><thead><tr><th>Age</th><th>Number</th></tr></thead><tbody><tr><td>16 to 17</td><td>4,953</td></tr><tr><td>18 to 19</td><td>7,010</td></tr><tr><td>20 to 24</td><td>30,818</td></tr><tr><td>25 to 29</td><td>40,157</td></tr><tr><td>30 to 44</td><td>70,245</td></tr><tr><td>45 to 59</td><td>29,337</td></tr><tr><td>60 to 64</td><td>5,863</td></tr><tr><td>65 to 74</td><td>8,169</td></tr><tr><td>75 to 84</td><td>5,611</td></tr><tr><td>85 to 89</td><td>1,256</td></tr><tr><td>90 and over</td><td>534</td></tr><tr><td>Total</td><td>203,953</td></tr></tbody></table><ol type=\"a\"><li>A researcher wants to take a sample of 200 people aged 16 and over from Tower Hamlets. Calculate how many should be taken from each of the 11 groups in the table to get a sample where the number in each group is proportional to the population.</li><li><ol type=\"i\"><li>Explain why the researcher might want to sample more people from each of the 85 to 89 and 90 and over groups than your figures in (a) suggest.</li><li>The researcher asks whether people are satisfied with recycling facilities in their area. She samples 5 people from each of the 85 to 89 and 90 and over groups. What should she multiply the number who say “yes” by in each of these groups to make the overall sample representative of the population?</li></ol></li></ol>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\dfrac{200}{203953}\"></span> is the fraction of the population required. Calculating this fraction for each group and rounding to the nearest person gives the following numbers.</p><table><thead><tr><th>Age</th><th>Unrounded</th><th>Number</th></tr></thead><tbody><tr><td>16 to 17</td><td>4.857001</td><td>5</td></tr><tr><td>18 to 19</td><td>6.874133</td><td>7</td></tr><tr><td>20 to 24</td><td>30.22069</td><td>30</td></tr><tr><td>25 to 29</td><td>39.37868</td><td>39</td></tr><tr><td>30 to 44</td><td>68.88352</td><td>69</td></tr><tr><td>45 to 59</td><td>28.76839</td><td>29</td></tr><tr><td>60 to 64</td><td>5.749364</td><td>6</td></tr><tr><td>65 to 74</td><td>8.010669</td><td>8</td></tr><tr><td>75 to 84</td><td>5.502248</td><td>6</td></tr><tr><td>85 to 89</td><td>1.231656</td><td>1</td></tr><tr><td>90 and over</td><td>0.52365</td><td>1</td></tr><tr><td>Total</td><td>200</td><td>201</td></tr></tbody></table><p>To achieve a sample size of exactly 200, the 75 to 84 group could be 5 in the sample as the figure was only just big enough to round up to 6.</p>",
+      "<p>(b) (i) A sample of size 1 cannot be representative.</p><p><em>Note: this technique of sampling a disproportionately large number of people from small groups is sometimes called oversampling.</em></p>",
+      "<p>(ii) She has sampled 5 times as many people in each of these groups as the proportional sample would contain so she should multiply the frequencies by 0.2.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-collecting-data/level-3/q2",
+    "question": "<p>A website which sells books allows customers to rate books from 1 star to 4 stars. 4 stars is the top rating. The ratings for the three books in a fiction series are shown below.</p><table><thead><tr><th></th><th>Book 1</th><th>Book 2</th><th>Book 3</th></tr></thead><tbody><tr><td>4 star</td><td>45</td><td>38</td><td>34</td></tr><tr><td>3 star</td><td>47</td><td>10</td><td>9</td></tr><tr><td>2 star</td><td>15</td><td>1</td><td>0</td></tr><tr><td>1 star</td><td>15</td><td>0</td><td>0</td></tr></tbody></table><ol type=\"a\"><li>Explain whether this sample is likely to be representative of all readers of each book.</li><li><p>Decide whether each of the following statements is true and justify your decisions.</p><ol type=\"i\"><li>The mean rating is increasing as the series goes on.</li><li>This shows that the books are getting better.</li></ol></li></ol>",
+    "steps": [
+      "<p>(a) The sample may not be representative, as not all readers choose to submit ratings, and for example younger (or older) readers may be more likely to submit ratings.</p>",
+      "<p>(b) (i) The mean rating is increasing – there are no one star ratings for book 2 and no one or two star ratings for book 3.</p>",
+      "<p>(ii) The books might not be getting better – if someone did not like book 1 much then they are unlikely to buy book 2.</p>"
+    ]
+  },
+  {
+    "id": "im/year1-stats-collecting-data/level-3/q3",
+    "question": "<p>A researcher wants to find out the average number of occupants in a car on a particular road. Two different sampling methods are used to estimate this number.</p><p>Method 1: There are an estimated 10 000 cars on the road in a week. 500 random numbers from 1 to 10 000 are chosen. A camera photographs the cars corresponding to these random numbers. The researcher counts the occupants in each car and the average is taken.</p><p>Method 2: The road leads to a large shopping centre. At 15 different times in the week, people ask all those going into the shopping centre to tell them how many occupants were in the car they came in. The average is taken.</p><ol type=\"a\"><li>Method 2 produces a larger average than method 1. Explain why.</li><li>Which method is likely to give the best estimate of the average number of occupants in a car on the road? Justify your choice.</li></ol>",
+    "steps": [
+      "<p>(a) In method 2, each occupant in the car is responding so cars with two occupants will be counted twice, cars with three occupants will be counted three times etc. In method 1, each car is only counted once.</p>",
+      "<p>(b) Method 1 because it only counts each car once.</p>"
+    ]
+  }
+]
