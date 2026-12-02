@@ -1,0 +1,33 @@
+[
+  {
+    "id": "im/year2-stats-conditional-probability/level-1/q1",
+    "question": "<p><span data-math=\"A\"></span> and <span data-math=\"B\"></span> are 2 events such that:<br><span data-math=\"\\mathrm{P}(A)=0.3\"></span><br><span data-math=\"\\mathrm{P}(B)=0.5\"></span><br>and <span data-math=\"\\mathrm{P}(A\\cap B)=0.15\"></span><br>Find:</p><ol type=\"i\"><li><span data-math=\"\\mathrm{P}(A&#x27;)\"></span></li><li><span data-math=\"\\mathrm{P}(B&#x27;)\"></span></li><li><span data-math=\"\\mathrm{P}(A\\cup B)\"></span></li></ol>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathrm{P}(A&#x27;)=1-\\mathrm{P}(A)=1-0.3=0.7\"></span></p>",
+      "<p>(ii) <span data-math=\"\\mathrm{P}(B&#x27;)=1-\\mathrm{P}(B)=1-0.5=0.5\"></span></p>",
+      "<p>(iii) <span data-math=\"\\mathrm{P}(A\\cup B)=\\mathrm{P}(A)+\\mathrm{P}(B)-\\mathrm{P}(A\\cap B)\"></span><br><span data-math=\"=0.3+0.5-0.15\"></span><br><span data-math=\"=0.65\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-conditional-probability/level-1/q2",
+    "question": "<p>The table shows the numbers of male and female members of a vintage car club who own either a Jaguar or a Bentley. No member owns both makes of car.</p><table><thead><tr><th></th><th>Female</th><th>Male</th><th>Total</th></tr></thead><tbody><tr><td>Jaguar</td><td>15</td><td>25</td><td></td></tr><tr><td>Bentley</td><td>8</td><td>12</td><td></td></tr><tr><td>Total</td><td></td><td></td><td></td></tr></tbody></table><ol type=\"i\"><li>Complete the table.</li><li>One person is chosen at random from these 60 members. Given that this person is male, find the probability that he owns a Jaguar.</li></ol>",
+    "steps": [
+      "<p>(i)</p><table><thead><tr><th></th><th>Female</th><th>Male</th><th>Total</th></tr></thead><tbody><tr><td>Jaguar</td><td>15</td><td><span data-math=\"\\textcolor{red}{25}\"></span></td><td>40</td></tr><tr><td>Bentley</td><td>8</td><td>12</td><td>20</td></tr><tr><td>Total</td><td>23</td><td><span data-math=\"\\textcolor{red}{37}\"></span></td><td>60</td></tr></tbody></table>",
+      "<p>(ii) <span data-math=\"\\mathrm{P}(J\\mid M)=\\dfrac{\\mathrm{P}(J\\cap M)}{\\mathrm{P}(M)}=\\dfrac{25}{37}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-conditional-probability/level-1/q3",
+    "question": "<p>In a small sixth form of 60 students Maths and English are the two most popular subjects.</p><p>24 students are studying Maths.<br>35 students are studying English.<br>15 students are studying both Maths and English.</p><p>Find the probability of a student studying English given that they study Maths.</p>",
+    "steps": [
+      "<img src=\"resources/im/year2-stats-conditional-probability-l1-q3-solution.svg\" alt=\"Venn diagram with overlapping circles M and E inside a rectangle: 9 in M only, 15 in both M and E, 20 in E only and 16 outside both circles.\"><p>There are 24 students who study Maths. Of these, 15 study English.<br><span data-math=\"\\mathrm{P}(E\\mid M)=\\dfrac{15}{24}=\\dfrac{5}{8}\"></span></p>"
+    ]
+  },
+  {
+    "id": "im/year2-stats-conditional-probability/level-1/q4",
+    "question": "<p>A satellite TV company, to research why people chose to subscribe, undertook 35 interviews.</p><p>Of the 15 men interviewed, 10 preferred sports to films.<br>8 women preferred films to sports.</p><p>A person is chosen at random from those who prefer films. What is the probability that this person is a man?</p>",
+    "steps": [
+      "<p>5 men and 8 women prefer films, so 13 people prefer films.<br>P(man | prefer films) <span data-math=\"=\\dfrac{5}{13}\"></span></p>"
+    ]
+  }
+]

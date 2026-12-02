@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[font=\small]
+\coordinate (r) at (0.000,-3.325);
+\node[align=center,inner sep=2pt,] (n1) at (2.800,-1.425) {T};
+\node[align=center,inner sep=2pt,] (n2) at (5.600,-0.475) {T};
+\node[align=center,inner sep=2pt,] (n3) at (8.400,0.000) {T};
+\draw (n2.east) -- (n3.west) node[midway,above left,inner sep=2pt,font=\footnotesize] {0.5};
+\node[align=center,inner sep=2pt,] (n4) at (8.400,-0.950) {P};
+\draw (n2.east) -- (n4.west) node[midway,below left,inner sep=2pt,font=\footnotesize] {0.5};
+\draw (n1.east) -- (n2.west) node[midway,above left,inner sep=2pt,font=\footnotesize] {0.5};
+\node[align=center,inner sep=2pt,] (n5) at (5.600,-2.375) {P};
+\node[align=center,inner sep=2pt,] (n6) at (8.400,-1.900) {T};
+\draw (n5.east) -- (n6.west) node[midway,above left,inner sep=2pt,font=\footnotesize] {0.4};
+\node[align=center,inner sep=2pt,] (n7) at (8.400,-2.850) {P};
+\draw (n5.east) -- (n7.west) node[midway,below left,inner sep=2pt,font=\footnotesize] {0.6};
+\draw (n1.east) -- (n5.west) node[midway,below left,inner sep=2pt,font=\footnotesize] {0.5};
+\draw (r) -- (n1.west) node[midway,above left,inner sep=2pt,font=\footnotesize] {0.5};
+\node[align=center,inner sep=2pt,] (n8) at (2.800,-5.225) {P};
+\node[align=center,inner sep=2pt,] (n9) at (5.600,-4.275) {T};
+\node[align=center,inner sep=2pt,] (n10) at (8.400,-3.800) {T};
+\draw (n9.east) -- (n10.west) node[midway,above left,inner sep=2pt,font=\footnotesize] {0.5};
+\node[align=center,inner sep=2pt,] (n11) at (8.400,-4.750) {P};
+\draw (n9.east) -- (n11.west) node[midway,below left,inner sep=2pt,font=\footnotesize] {0.5};
+\draw (n8.east) -- (n9.west) node[midway,above left,inner sep=2pt,font=\footnotesize] {0.4};
+\node[align=center,inner sep=2pt,] (n12) at (5.600,-6.175) {P};
+\node[align=center,inner sep=2pt,] (n13) at (8.400,-5.700) {T};
+\draw (n12.east) -- (n13.west) node[midway,above left,inner sep=2pt,font=\footnotesize] {0.4};
+\node[align=center,inner sep=2pt,] (n14) at (8.400,-6.650) {P};
+\draw (n12.east) -- (n14.west) node[midway,below left,inner sep=2pt,font=\footnotesize] {0.6};
+\draw (n8.east) -- (n12.west) node[midway,below left,inner sep=2pt,font=\footnotesize] {0.6};
+\draw (r) -- (n8.west) node[midway,below left,inner sep=2pt,font=\footnotesize] {0.5};
+\node[align=center,] at (2.800,1.045) {Feb};
+\node[align=center,] at (5.600,1.045) {March};
+\node[align=center,] at (8.400,1.045) {April};
+\node[anchor=east,inner sep=3pt] at (r) {T};
+\end{tikzpicture}
+\end{document}
