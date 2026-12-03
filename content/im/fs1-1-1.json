@@ -1,0 +1,69 @@
+[
+  {
+    "question": "<p>The random variable <span data-math=\"X\"></span> has the probability distribution shown below.</p><p><span data-math=\"\\begin{array}{c|ccc}x&amp;1&amp;2&amp;3\\\\\\hline P(X=x)&amp;0.1&amp;0.6&amp;0.3\\end{array}\"></span></p><p>Find <span data-math=\"\\mathrm E(X)\"></span> and <span data-math=\"\\operatorname{Var}(X)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{array}{c|cccc}x&amp;1&amp;2&amp;3&amp;\\text{Total}\\\\\\hline P(X=x)&amp;0.1&amp;0.6&amp;0.3&amp;1\\\\\\hline xP(X=x)&amp;0.1&amp;1.2&amp;0.9&amp;2.2\\\\\\hline x^2P(X=x)&amp;0.1&amp;2.4&amp;2.7&amp;5.2\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\mathrm E(X)=\\sum xP(X=x)=2.2\"></span>.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X)=\\sum x^2P(X=x)-[\\mathrm E(X)]^2\"></span>.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X)=5.2-2.2^2=0.36\"></span>.</p>"
+    ],
+    "id": "im/fs1-1-1/level-1/q1",
+    "number": 1,
+    "level": 1,
+    "sourceNumber": 1
+  },
+  {
+    "question": "<p>The table shows the probability distribution of the random variable <span data-math=\"X\"></span>.</p><p><span data-math=\"\\begin{array}{c|ccccc}x&amp;1&amp;2&amp;3&amp;4&amp;5\\\\\\hline P(X=x)&amp;k&amp;2k&amp;3k&amp;2k&amp;k\\end{array}\"></span></p><p>Find the value of the constant <span data-math=\"k\"></span>.</p><p>State the value of <span data-math=\"\\mathrm E(X)\"></span>.</p><p>Find the value of <span data-math=\"\\operatorname{Var}(X)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{array}{c|cccccc}x&amp;1&amp;2&amp;3&amp;4&amp;5&amp;\\text{Total}\\\\\\hline P(X=x)&amp;k&amp;2k&amp;3k&amp;2k&amp;k&amp;9k\\\\\\hline xP(X=x)&amp;k&amp;4k&amp;9k&amp;8k&amp;5k&amp;27k\\\\\\hline x^2P(X=x)&amp;k&amp;8k&amp;27k&amp;32k&amp;25k&amp;93k\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\sum P(X=x)=1\\Rightarrow9k=1\\Rightarrow k=\\frac19\"></span>.</p>",
+      "<p><span data-math=\"\\mathrm E(X)=\\sum xP(X=x)=27k=27\\times\\frac19=3\"></span>. Symmetry about <span data-math=\"3\"></span> gives the same mean.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X)=\\sum x^2P(X=x)-[\\mathrm E(X)]^2=93k-3^2\"></span>.</p>",
+      "<p><span data-math=\"93\\times\\frac19-9=\\frac43\"></span>.</p>"
+    ],
+    "id": "im/fs1-1-1/level-1/q2",
+    "number": 2,
+    "level": 1,
+    "sourceNumber": 2
+  },
+  {
+    "question": "<p>A fair die in the shape of a tetrahedron has faces marked <span data-math=\"1\"></span>, <span data-math=\"2\"></span>, <span data-math=\"3\"></span>, <span data-math=\"4\"></span>. If the die is thrown and the number shown on the die is the random variable <span data-math=\"Y\"></span>, find <span data-math=\"\\mathrm E(Y)\"></span> and <span data-math=\"\\operatorname{Var}(Y)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{array}{c|ccccc}y&amp;1&amp;2&amp;3&amp;4&amp;\\text{Total}\\\\\\hline P(Y=y)&amp;0.25&amp;0.25&amp;0.25&amp;0.25&amp;1\\\\\\hline yP(Y=y)&amp;0.25&amp;0.5&amp;0.75&amp;1&amp;2.5\\\\\\hline y^2P(Y=y)&amp;0.25&amp;1&amp;2.25&amp;4&amp;7.5\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\mathrm E(Y)=\\sum yP(Y=y)=2.5\"></span>. Symmetry gives the same result.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(Y)=\\sum y^2P(Y=y)-[\\mathrm E(Y)]^2\"></span>.</p>",
+      "<p><span data-math=\"7.5-2.5^2=1.25\"></span>.</p>"
+    ],
+    "id": "im/fs1-1-1/level-1/q3",
+    "number": 3,
+    "level": 1,
+    "sourceNumber": 3
+  },
+  {
+    "question": "<p>A roulette wheel is divided into six sections of unequal area marked with the numbers <span data-math=\"1\"></span>, <span data-math=\"2\"></span>, <span data-math=\"3\"></span>, <span data-math=\"4\"></span>, <span data-math=\"5\"></span> and <span data-math=\"6\"></span>. The wheel is spun and <span data-math=\"X\"></span> is the random variable ‘the number on which the wheel stops’ with the probability distribution shown below.</p><p><span data-math=\"\\begin{array}{c|cccccc}x&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6\\\\\\hline P(X=x)&amp;\\frac1{16}&amp;\\frac3{16}&amp;\\frac14&amp;\\frac14&amp;\\frac3{16}&amp;\\frac1{16}\\end{array}\"></span></p><p>Find <span data-math=\"\\mathrm E(X)\"></span>, <span data-math=\"\\operatorname{Var}(X)\"></span> and the standard deviation of <span data-math=\"X\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{array}{c|ccccccc}x&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;\\text{Total}\\\\\\hline P(X=x)&amp;\\frac1{16}&amp;\\frac3{16}&amp;\\frac14&amp;\\frac14&amp;\\frac3{16}&amp;\\frac1{16}&amp;1\\\\\\hline xP(X=x)&amp;\\frac1{16}&amp;\\frac38&amp;\\frac34&amp;1&amp;\\frac{15}{16}&amp;\\frac38&amp;3.5\\\\\\hline x^2P(X=x)&amp;\\frac1{16}&amp;\\frac34&amp;\\frac94&amp;4&amp;\\frac{75}{16}&amp;\\frac94&amp;14\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\mathrm E(X)=\\sum xP(X=x)=3.5\"></span>, also given by symmetry.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X)=\\sum x^2P(X=x)-[\\mathrm E(X)]^2=14-3.5^2=1.75\"></span>.</p>",
+      "<p>The standard deviation is <span data-math=\"\\sqrt{1.75}=1.32\"></span> (3 s.f.).</p>"
+    ],
+    "id": "im/fs1-1-1/level-1/q4",
+    "number": 4,
+    "level": 1,
+    "sourceNumber": 4
+  },
+  {
+    "question": "<p>The table shows the probability distribution of the random variable <span data-math=\"X\"></span>.</p><p><span data-math=\"\\begin{array}{c|ccccc}x&amp;-2&amp;-1&amp;0&amp;1&amp;2\\\\\\hline P(X=x)&amp;\\frac14&amp;\\frac15&amp;k&amp;\\frac25&amp;\\frac1{10}\\end{array}\"></span></p><p>Find the value of <span data-math=\"k\"></span>.</p><p>Show that <span data-math=\"\\mathrm E(X)=-0.1\"></span> and find <span data-math=\"\\operatorname{Var}(X)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\sum P(X=x)=1\\Rightarrow \\frac14+\\frac15+k+\\frac25+\\frac1{10}=1\"></span>.</p>",
+      "<p><span data-math=\"k=\\frac1{20}\"></span>.</p>",
+      "<p><span data-math=\"\\begin{array}{c|cccccc}x&amp;-2&amp;-1&amp;0&amp;1&amp;2&amp;\\text{Total}\\\\\\hline P(X=x)&amp;\\frac14&amp;\\frac15&amp;\\frac1{20}&amp;\\frac25&amp;\\frac1{10}&amp;1\\\\\\hline xP(X=x)&amp;-\\frac12&amp;-\\frac15&amp;0&amp;\\frac25&amp;\\frac15&amp;-\\frac1{10}\\\\\\hline x^2P(X=x)&amp;1&amp;\\frac15&amp;0&amp;\\frac25&amp;\\frac25&amp;2\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\mathrm E(X)=\\sum xP(X=x)=-0.1\"></span>.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X)=\\sum x^2P(X=x)-[\\mathrm E(X)]^2=2-(-0.1)^2=1.99\"></span>.</p>"
+    ],
+    "id": "im/fs1-1-1/level-1/q5",
+    "number": 5,
+    "level": 1,
+    "sourceNumber": 5
+  }
+]

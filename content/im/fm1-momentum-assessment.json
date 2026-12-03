@@ -1,0 +1,40 @@
+[
+  {
+    "id": "im/fm1-momentum/assessment/q2",
+    "number": 1,
+    "sourceNumber": 2,
+    "question": "<p>A particle <span data-math=\"Q\"></span> of mass <span data-math=\"m\"></span> is moving in a straight line on a rough horizontal table. The particle collides with a fixed vertical wall.</p><p>Immediately before <span data-math=\"Q\"></span> collides with the wall, it is moving with speed <span data-math=\"u\"></span> in a direction that is perpendicular to the wall. In the collision, it receives an impulse of magnitude <span data-math=\"\\frac95mu\"></span>.</p><p>(i) Find the coefficient of restitution between the particle and the wall. <span data-math=\"[2]\"></span></p><p>(ii) After the collision, the total resistance to the motion of <span data-math=\"Q\"></span> is modelled as a constant force of magnitude <span data-math=\"\\frac13mg\"></span>.</p><p>Find, in terms of <span data-math=\"u\"></span> and <span data-math=\"g\"></span>, the distance of <span data-math=\"Q\"></span> from the wall when it comes to rest. <span data-math=\"[3]\"></span></p>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q2.svg\" alt=\"The particle approaches the wall at speed u and rebounds at speed v in the opposite direction.\"></figure>",
+      "<p>(i) Take the positive direction away from the wall. The impulse equals the change in momentum, so <span data-math=\"mv-(-mu)=\\frac95mu\"></span>.</p>",
+      "<p><span data-math=\"v=\\frac45u\"></span>. For a fixed wall, Newton’s law gives <span data-math=\"e=\\frac vu=\\frac45\"></span>.</p>",
+      "<p>(ii) The work done against the resistance equals the kinetic energy lost: <span data-math=\"\\frac{mg}{3}d=\\frac12mv^2\"></span>.</p>",
+      "<p><span data-math=\"\\frac{mg}{3}d=\\frac12m\\left(\\frac45u\\right)^2\"></span>.</p>",
+      "<p><span data-math=\"d=\\frac{24u^2}{25g}\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q2.svg\" alt=\"The particle approaches the wall at speed u and rebounds at speed v in the opposite direction.\"></figure>",
+      "<p>(i) Take the positive direction away from the wall. The impulse equals the change in momentum, so <span data-math=\"mv-(-mu)=\\frac95mu\"></span>.</p>",
+      "<p><span data-math=\"v=\\frac45u\"></span>. For a fixed wall, Newton’s law gives <span data-math=\"e=\\frac vu=\\frac45\"></span>.</p>",
+      "<p>(ii) The work done against the resistance equals the kinetic energy lost: <span data-math=\"\\frac{mg}{3}d=\\frac12mv^2\"></span>.</p>",
+      "<p><span data-math=\"\\frac{mg}{3}d=\\frac12m\\left(\\frac45u\\right)^2\"></span>.</p>",
+      "<p><span data-math=\"d=\\frac{24u^2}{25g}\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) [M1] Use impulse as the signed change in momentum, allowing for the rebound.</p>",
+      "<p>(i) [A1] Deduce the coefficient of restitution from the correct rebound speed.</p>",
+      "<p>(ii) [M1] Equate work against resistance to the kinetic energy lost, or use constant acceleration with the resistance.</p>",
+      "<p>(ii) [M1] Substitute the rebound speed and the specified resistance consistently into the stopping-distance equation.</p>",
+      "<p>(ii) [A1] Obtain the stated expression for the stopping distance from a valid method.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q2.svg\" alt=\"The particle approaches the wall at speed u and rebounds at speed v in the opposite direction.\"></figure>",
+      "<details><summary>[M1]</summary><p>(i) Take the positive direction away from the wall. The impulse equals the change in momentum, so <span data-math=\"mv-(-mu)=\\frac95mu\"></span>.</p><p>(i) [M1] Use impulse as the signed change in momentum, allowing for the rebound.</p></details>",
+      "<details><summary>[A1]</summary><p><span data-math=\"v=\\frac45u\"></span>. For a fixed wall, Newton’s law gives <span data-math=\"e=\\frac vu=\\frac45\"></span>.</p><p>(i) [A1] Deduce the coefficient of restitution from the correct rebound speed.</p></details>",
+      "<details><summary>[M1]</summary><p>(ii) The work done against the resistance equals the kinetic energy lost: <span data-math=\"\\frac{mg}{3}d=\\frac12mv^2\"></span>.</p><p>(ii) [M1] Equate work against resistance to the kinetic energy lost, or use constant acceleration with the resistance.</p></details>",
+      "<details><summary>[M1]</summary><p><span data-math=\"\\frac{mg}{3}d=\\frac12m\\left(\\frac45u\\right)^2\"></span>.</p><p>(ii) [M1] Substitute the rebound speed and the specified resistance consistently into the stopping-distance equation.</p></details>",
+      "<details><summary>[A1]</summary><p><span data-math=\"d=\\frac{24u^2}{25g}\"></span>.</p><p>(ii) [A1] Obtain the stated expression for the stopping distance from a valid method.</p></details>"
+    ]
+  }
+]

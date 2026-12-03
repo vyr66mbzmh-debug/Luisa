@@ -54,12 +54,24 @@ async function showQuestion(record,questions){
  $('question-title').textContent=record.label;$('original-question').href=skillURL(record);if(!state.fromSkill)$('skill-view').href=skillURL(record);
  $('mapping-status').textContent=record.mapping==='question-reviewed'?'Individually mapped to this chapter'+(record.targets.find(t=>matches(record,t.book,t.chapter,'')&&t.book===state.book&&t.chapter===state.chapter)?.subtopics.length?' and subtopic.':'.'):'Chapter-level practice group. Individual question and subtopic mapping is pending.';
  try{
-  let data=cache.get(record.skill);if(!data){const response=await fetch(`content/${encodeURIComponent(record.skill)}.json`);if(!response.ok)throw Error('Question file unavailable');data=await response.json();cache.set(record.skill,data);}
+  let data=cache.get(record.skill);if(!data){const response=await fetch(`content/${record.skill.split('/').map(encodeURIComponent).join('/')}.json`);if(!response.ok)throw Error('Question file unavailable');data=await response.json();cache.set(record.skill,data);}
   if(token!==revision)return;const q=data[record.question-1];if(!q?.question)throw Error('Question not found');
-  $('question').innerHTML=q.question;renderMath($('question'));steps=q.steps||[];
+  $('question').innerHTML=q.question;appendChapterNotes($('question'),record.targets);renderMath($('question'));steps=q.steps||[];
   for(const id of ['reveal','show-all','hide'])$(id).disabled=!steps.length;
   if(!steps.length)$('solution-hint').textContent=q.reference?'This is a reference entry.':'No worked solution is available for this entry.';
  }catch(error){if(token!==revision)return;$('question').textContent='This question could not be loaded. Please reload or open it in skill view.';$('question').classList.add('load-error');console.error(error);}
+}
+function appendChapterNotes(question,targets){
+ const notes=[];
+ for(const target of targets){
+  for(const part of target.parts||[])notes.push('(Part '+part+' covers chapter '+target.chapter+'.)');
+ }
+ if(notes.length){
+  const note=document.createElement('p');
+  note.className='chapter-part-note';
+  note.textContent=notes.join(' ');
+  question.append(note);
+ }
 }
 function solution(){const container=$('solution');container.replaceChildren();for(const step of steps.slice(0,shown)){const div=document.createElement('div');div.className='solution-step';div.innerHTML=step;container.append(div);}renderMath(container);$('solution-hint').hidden=shown>0;$('reveal').disabled=shown>=steps.length;$('show-all').disabled=shown>=steps.length;$('hide').disabled=shown===0;}
 $('reveal').onclick=()=>{shown=Math.min(shown+1,steps.length);solution();};$('show-all').onclick=()=>{shown=steps.length;solution();};$('hide').onclick=()=>{shown=0;solution();};

@@ -759,7 +759,8 @@
       catalogue.push(Object.freeze({...row, chapterKeys: Object.freeze(chapterKeys)}));
     }
     // The source skill retains its library identity, even for cross-book targets.
-    const eligible = new Map(textbook.questions.map(q => [q.skill + '/' + q.question, q]));
+    // Integral has its own source, difficulty and assessment eligibility in the paper catalogue.
+    const eligible = new Map(textbook.questions.filter(q => q.eligibility !== 'integral').map(q => [q.skill + '/' + q.question, q]));
     for (const course of window.FMQ_LIBRARY.courses) for (const book of course.books) for (const topic of book.topics) for (const skill of topic.skills) {
       if (skill.reference || skill.available === false) continue;
       for (const question of skill.questions) {

@@ -1,0 +1,12 @@
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[>=stealth]
+\filldraw[fill=blue!12,draw=black] (4.6,-.6) rectangle (4.76,1.05);
+\draw (0,0)--(4.6,0);
+\filldraw[fill=blue!30] (.65,0) circle (.15) node[above left] {$m$};
+\draw[->,thick] (2.9,.14)--(4.45,.14) node[midway,above] {$u$};
+\draw[->,thick] (4.58,.73)--(3,.73) node[midway,above] {$v$};
+\end{tikzpicture}
+\end{document}
