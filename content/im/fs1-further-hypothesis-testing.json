@@ -1,0 +1,72 @@
+[
+  {
+    "question": "<p>A coin is tossed <span data-math=\"18\"></span> times and <span data-math=\"11\"></span> heads come up.</p><p>(i) Using the binomial distribution, construct a critical region for a hypothesis test with a <span data-math=\"5\\%\"></span> significance level, in order to test the hypothesis that the coin is unbiased as opposed to being biased towards heads. Comment on the results.</p><p>(ii) Find the size of the test.</p><p>(iii) Find the power of the test</p><p>(a) if the probability of getting a head is in fact <span data-math=\"0.6\"></span>.</p><p>(b) if the probability of getting a head is in fact <span data-math=\"0.8\"></span>.</p>",
+    "steps": [
+      "<p>(i) Let <span data-math=\"p\"></span> be the probability of a head. Test <span data-math=\"H_0:p=0.5\"></span> against <span data-math=\"H_1:p&gt;0.5\"></span> at the <span data-math=\"5\\%\"></span> level.</p>",
+      "<p>Under <span data-math=\"H_0\"></span>, the number of heads is <span data-math=\"X\\sim\\mathrm B(18,0.5)\"></span>. Find the smallest <span data-math=\"a\"></span> with <span data-math=\"P(X\\ge a)&lt;0.05\"></span>, equivalently <span data-math=\"1-P(X\\le a-1)&lt;0.05\"></span>, or <span data-math=\"P(X\\le a-1)&gt;0.95\"></span>.</p>",
+      "<p><span data-math=\"P(X\\le11)=0.8811\"></span> and <span data-math=\"P(X\\le12)=0.9519\"></span>. Hence <span data-math=\"a-1=12\"></span>, giving the critical region <span data-math=\"X\\ge13\"></span>.</p>",
+      "<p>The observed <span data-math=\"11\"></span> lies outside that region. Do not reject <span data-math=\"H_0\"></span>; there is insufficient evidence of bias towards heads.</p>",
+      "<p>(ii) Size <span data-math=\"=P_{0.5}(X\\ge13)=1-P_{0.5}(X\\le12)=1-0.9519=0.0481\"></span>.</p>",
+      "<p>(iii)(a) For <span data-math=\"X\\sim\\mathrm B(18,0.6)\"></span>, the Type II error probability is <span data-math=\"P(X\\le12)=0.7912\"></span>. Power <span data-math=\"=1-0.7912=0.2088\"></span>.</p>",
+      "<p>(iii)(b) For <span data-math=\"X\\sim\\mathrm B(18,0.8)\"></span>, <span data-math=\"P(X\\le12)=0.1329\"></span>. Power <span data-math=\"=1-0.1329=0.8671\"></span>.</p>"
+    ],
+    "id": "im/fs1-further-hypothesis-testing/q1",
+    "number": 1,
+    "sourceNumber": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "<p>A coin is tossed until a tail is obtained. A tail is obtained on the <span data-math=\"8\"></span>th turn.</p><p>(i) Using the geometric distribution, construct a critical region for a hypothesis test with a <span data-math=\"5\\%\"></span> significance level, in order to test the hypothesis that the coin is unbiased as opposed to being biased towards heads. Comment on the results.</p><p>(ii) Find the probability of a Type I error for this test.</p><p>(iii) Find the probability of a Type II error for this test</p><p>(a) if the probability of getting a head is in fact <span data-math=\"0.6\"></span>.</p><p>(b) if the probability of getting a head is in fact <span data-math=\"0.8\"></span>.</p><p>(iv) Write down the power function as a function of <span data-math=\"p\"></span>, the probability of getting a head, for this test.</p>",
+    "steps": [
+      "<p>(i) Let <span data-math=\"p\"></span> be the probability of heads. Test <span data-math=\"H_0:p=0.5\"></span> against <span data-math=\"H_1:p&gt;0.5\"></span> at <span data-math=\"5\\%\"></span>.</p>",
+      "<p>Let <span data-math=\"X\"></span> be the turn on which the first tail appears. To have <span data-math=\"X\\ge a\"></span>, the first <span data-math=\"a-1\"></span> tosses must be heads. Under <span data-math=\"H_0\"></span>, require <span data-math=\"(\\tfrac12)^{a-1}&lt;0.05\"></span>.</p>",
+      "<p><span data-math=\"(\\tfrac12)^4=0.0625\"></span> and <span data-math=\"(\\tfrac12)^5=0.03125\"></span>, so the least <span data-math=\"a-1\"></span> is <span data-math=\"5\"></span>. The critical region is <span data-math=\"X\\ge6\"></span>.</p>",
+      "<p>The observed <span data-math=\"X=8\"></span> is in the critical region. Reject <span data-math=\"H_0\"></span>; there is evidence of bias towards heads.</p>",
+      "<p>(ii) The Type I error probability is <span data-math=\"P_{0.5}(X\\ge6)=0.03125\"></span>.</p>",
+      "<p>(iii)(a) The acceptance region is <span data-math=\"X\\le5\"></span>. For <span data-math=\"p=0.6\"></span>, <span data-math=\"P(X\\le5)=1-P(X\\ge6)=1-0.6^5=0.922\"></span> (3 s.f.).</p>",
+      "<p>(iii)(b) For <span data-math=\"p=0.8\"></span>, <span data-math=\"P(X\\le5)=1-0.8^5=0.67232=0.6723\"></span> (4 s.f.).</p>",
+      "<p>(iv) In general <span data-math=\"P(\\text{Type II error})=1-p^5\"></span>. The power function is <span data-math=\"1-(1-p^5)=p^5\"></span>.</p>"
+    ],
+    "id": "im/fs1-further-hypothesis-testing/q2",
+    "number": 2,
+    "sourceNumber": 2,
+    "difficulty": "difficult"
+  },
+  {
+    "question": "<p>Packets of cereal are claimed to have a weight of <span data-math=\"500\"></span> g. The standard deviation is known to be <span data-math=\"5\"></span> g. An inspector wants to find out if the packets are underweight. She weighs <span data-math=\"15\"></span> packets of cereal and finds that they have a total weight of <span data-math=\"7458\"></span> g.</p><p>(i) Carry out a hypothesis test at the <span data-math=\"2\\%\"></span> level.</p><p>(ii) Write down the probability of a Type I error for this test.</p><p>(iii) Find the probability of a Type II error, given that the mean weight is in fact <span data-math=\"496\"></span> g.</p>",
+    "steps": [
+      "<p>(i) Let <span data-math=\"\\mu\"></span> be the true population mean weight in grams. Test <span data-math=\"H_0:\\mu=500\"></span> against <span data-math=\"H_1:\\mu&lt;500\"></span> using the normal model for the sample mean.</p>",
+      "<p><span data-math=\"\\bar x=7458/15=497.2\"></span>. The standard error is <span data-math=\"5/\\sqrt{15}\"></span>.</p>",
+      "<p><span data-math=\"z=\\frac{\\bar x-\\mu}{\\sigma/\\sqrt{15}}=\\frac{497.2-500}{5/\\sqrt{15}}=-2.169\"></span> (3 d.p.).</p>",
+      "<p>The lower <span data-math=\"2\\%\"></span> critical value is <span data-math=\"-2.054\"></span>. Since <span data-math=\"-2.169&lt;-2.054\"></span>, reject <span data-math=\"H_0\"></span>. There is evidence that the packets are underweight.</p>",
+      "<p>(ii) The Type I error probability is <span data-math=\"0.02\"></span>.</p>",
+      "<p>(iii) Find the critical sample mean <span data-math=\"c\"></span> using <span data-math=\"(c-500)/(5/\\sqrt{15})=-2.054\"></span>. This gives <span data-math=\"c\\approx497.35\"></span> g.</p>",
+      "<p>Under <span data-math=\"\\mu=496\"></span>, standardise the same threshold: <span data-math=\"(497.35-496)/(5/\\sqrt{15})\\approx1.046\"></span>.</p>",
+      "<p>A Type II error means failing to reject: <span data-math=\"P(Z&gt;1.046)=1-0.8522=0.1478\"></span> using the rounded cutoff. Using full precision gives approximately <span data-math=\"0.1481\"></span>. Both give <span data-math=\"0.148\"></span> to 3 d.p.</p>"
+    ],
+    "id": "im/fs1-further-hypothesis-testing/q3",
+    "number": 3,
+    "sourceNumber": 3,
+    "difficulty": "difficult"
+  },
+  {
+    "question": "<p>Records from a school show that <span data-math=\"2\"></span> out of <span data-math=\"3\"></span> students got grades A to C in Mathematics. In the following year <span data-math=\"16\"></span> out of <span data-math=\"20\"></span> students get grades A to C.</p><p>(i) The Head of Sixth form claimed at the start of the year that the results would be different because of a new tutor team.</p><p>(a) Test this claim at the <span data-math=\"5\\%\"></span> level.</p><p>(b) Find the probability of a Type I error</p><p>(c) Find the probability of a Type II error if in fact the proportion of grades A to C has risen to <span data-math=\"0.8\"></span>.</p><p>(ii) The Head of Mathematics claims this improvement is due to the appointment of a brilliant new teacher.</p><p>(a) Test this claim at the <span data-math=\"5\\%\"></span> level.</p><p>(b) Find the probability of a Type I error</p><p>(c) Find the probability of a Type II error if in fact the proportion of grades A to C has risen to <span data-math=\"0.8\"></span>.</p>",
+    "steps": [
+      "<p>(i)(a) Let <span data-math=\"p\"></span> be the probability of a grade A to C. Test <span data-math=\"H_0:p=\\frac23\"></span> against <span data-math=\"H_1:p\\ne\\frac23\"></span> at <span data-math=\"5\\%\"></span>. Under <span data-math=\"H_0\"></span>, the number obtaining those grades is <span data-math=\"X\\sim\\mathrm B(20,\\frac23)\"></span>.</p>",
+      "<p>The observed <span data-math=\"16\"></span> lies above the null mean. <span data-math=\"P(X\\ge16)=1-P(X\\le15)=1-0.8485=0.1515\"></span>.</p>",
+      "<p>Compare with <span data-math=\"0.025\"></span> in this tail. Do not reject <span data-math=\"H_0\"></span>; the evidence is insufficient to conclude that the proportion has changed.</p>",
+      "<p>(i)(b) Allocate <span data-math=\"0.025\"></span> to each tail. <span data-math=\"P(X\\le8)=0.0130\"></span> and <span data-math=\"P(X\\le9)=0.0376\"></span>, so the lower critical region is <span data-math=\"X\\le8\"></span>.</p>",
+      "<p><span data-math=\"P(X\\le16)=0.9396\"></span> and <span data-math=\"P(X\\le17)=0.9824\"></span>. Hence <span data-math=\"P(X\\ge17)=0.0604\"></span> and <span data-math=\"P(X\\ge18)=0.0176\"></span>. The upper critical region is <span data-math=\"X\\ge18\"></span>.</p>",
+      "<p><span data-math=\"P(\\text{Type I error})=P(X\\le8)+P(X\\ge18)=0.0130+0.0176=0.0306\"></span>.</p>",
+      "<p>(i)(c) For <span data-math=\"X\\sim\\mathrm B(20,0.8)\"></span>, <span data-math=\"P(\\text{Type II error})=P(9\\le X\\le17)=P(X\\le17)-P(X\\le8)=0.7939-0.0001=0.7938\"></span>.</p>",
+      "<p>(ii)(a) Use <span data-math=\"H_0:p=\\frac23\"></span> and <span data-math=\"H_1:p&gt;\\frac23\"></span> at <span data-math=\"5\\%\"></span>. Under <span data-math=\"H_0\"></span>, <span data-math=\"X\\sim\\mathrm B(20,\\frac23)\"></span> and <span data-math=\"P(X\\ge16)=1-P(X\\le15)=1-0.8485=0.1515\"></span>.</p>",
+      "<p>Since <span data-math=\"0.1515&gt;0.05\"></span>, do not reject <span data-math=\"H_0\"></span>. There is insufficient evidence of an increase.</p>",
+      "<p>(ii)(b) <span data-math=\"P(X\\ge17)=1-0.9396=0.0604\"></span> and <span data-math=\"P(X\\ge18)=1-0.9824=0.0176\"></span>. Only the upper tail is used. The critical region is <span data-math=\"X\\ge18\"></span> and the Type I error probability is <span data-math=\"0.0176\"></span>.</p>",
+      "<p>(ii)(c) Under <span data-math=\"p=0.8\"></span> the acceptance region is <span data-math=\"X\\le17\"></span>, giving <span data-math=\"P(\\text{Type II error})=P(X\\le17)=0.7939\"></span>.</p>"
+    ],
+    "id": "im/fs1-further-hypothesis-testing/q4",
+    "number": 4,
+    "sourceNumber": 4,
+    "difficulty": "difficult"
+  }
+]

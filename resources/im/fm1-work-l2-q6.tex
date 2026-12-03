@@ -1,0 +1,10 @@
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[>=stealth]
+\coordinate (T) at (3.354,3); \draw (0,0)--(4,0); \draw (0,0)--(T);
+\draw[dashed] (T)--(3.354,0) node[midway,right] {$h$};
+\draw[<->] (-.15,.16)--(3.204,3.16) node[midway,above left] {$4.5\,\mathrm m$};
+\draw (.7,0) arc(0:41.81:.7); \node at (20:1) {$\alpha$};
+\node[right] at (3.65,2.4) {$\sin\alpha=\frac23$};
+\end{tikzpicture}\end{document}

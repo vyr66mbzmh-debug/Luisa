@@ -1,0 +1,9 @@
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[tikz,border=4pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[>=stealth]
+\draw (-1.6,-.5) rectangle (0,.5);
+\draw[dashed] (0,0)--(2,0);
+\draw[thick,->] (0,0)--(60:2) node[above right] {$25\,\mathrm N$};
+\draw (.53,0) arc(0:60:.53); \node at (28:.85) {$60^\circ$};
+\end{tikzpicture}\end{document}

@@ -112,8 +112,8 @@
     const imNote = $('papers-im-difficulty-note');
     imNote.hidden = !$('papers-source-im').checked;
     imNote.textContent = examFilter
-      ? 'Integral topic assessments: first two questions Easy, last Difficult, others Medium.'
-      : 'Integral exercises: Level 1 = Easy, Level 2 = Medium, Level 3 = Difficult.';
+      ? 'Most Integral topic assessments start with two Easy questions and end with a Difficult question. The two-question FS1 Central Limit Theorem assessment is graded by demand.'
+      : 'Integral exercises: Level 1 = Easy, Level 2 = Medium, Level 3 = Difficult. Exercises without a source level are graded by question.';
     const topics = [...chapters.values()].filter(inHierarchy);
     const idsByChapter = new Map();
     for (const row of catalogue) if ((!examFilter || examFilter(row)) && sourceMatches(row, examFilter ? examMadas : undefined)) for (const key of row.chapterKeys) {

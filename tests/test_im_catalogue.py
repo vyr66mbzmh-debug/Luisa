@@ -18,9 +18,19 @@ class IntegralCatalogue(unittest.TestCase):
         for path, questions in assessments.items():
             questions.sort(key=lambda question: question['questionNumber'])
             with self.subTest(assessment=path):
+                if path == 'content/im/fs1-clt-assessment.json':
+                    self.assertEqual([(q['questionNumber'], q['difficulty']) for q in questions],
+                                     [(1, 'medium'), (2, 'difficult')])
+                    continue
                 self.assertGreaterEqual(len(questions), 3)
                 self.assertEqual([q['difficulty'] for q in questions],
                                  ['easy', 'easy'] + ['medium'] * (len(questions) - 3) + ['difficult'])
+
+    def test_fs1_unlevelled_exercise_difficulty(self):
+        catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())
+        questions = sorted((q['questionNumber'], q['difficulty']) for q in catalogue['questions']
+                           if q['dataPath'] == 'content/im/fs1-further-hypothesis-testing.json')
+        self.assertEqual(questions, [(1, 'medium'), (2, 'difficult'), (3, 'difficult'), (4, 'difficult')])
 
     def test_tikz_even_powers_preserve_negative_input(self):
         # PGF math treats -3^2 as -(3^2); a plotted negative input must be parenthesised.

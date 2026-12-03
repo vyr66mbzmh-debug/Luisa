@@ -4,8 +4,8 @@
     "steps": [
       "<p>(i) The force acts in the direction of travel, so <span data-math=\"W=Fs\"></span>.</p>",
       "<p><span data-math=\"W=2\\times3.5=7\\ \\mathrm{J}\"></span>.</p>",
-      "<p>(ii) The lifting force balances the weight. <span data-math=\"W=mgh=\\frac1{14}\\times9.8\\times10=7\\ \\mathrm{J}\"></span>.</p>",
-      "<p>(iii) Gravity acts along the displacement. <span data-math=\"W=mgh=0.5\\times9.8\\times8=39.2\\ \\mathrm{J}\"></span>.</p>"
+      "<p>(ii) The work done against gravity equals weight times vertical rise. <span data-math=\"W=Fs=\\frac1{14}g\\times10=\\frac1{14}\\times9.8\\times10=7\\ \\mathrm{J}\"></span>.</p>",
+      "<p>(iii) Gravity acts along the displacement. <span data-math=\"W=Fs=0.5g\\times8=0.5\\times9.8\\times8=39.2\\ \\mathrm{J}\"></span>.</p>"
     ],
     "id": "im/fm1-1-1/level-1/q1",
     "number": 1,
@@ -29,9 +29,9 @@
     "question": "<p>Take <span data-math=\"g=9.8\\,\\mathrm{m\\,s^{-2}}\"></span> throughout this exercise.</p><p>Find the change in potential energy of each of the following, stating in each case whether it is a loss or a gain</p><p>(i) A lift of mass <span data-math=\"600\\ \\mathrm{kg}\"></span> descending a vertical distance of <span data-math=\"5\\ \\mathrm m\"></span>.</p><p>(ii) A man of mass <span data-math=\"75\\ \\mathrm{kg}\"></span> ascending a vertical distance of <span data-math=\"3\\ \\mathrm m\"></span>.</p><p>(iii) A ball of mass <span data-math=\"0.3\\ \\mathrm{kg}\"></span> falling a vertical distance of <span data-math=\"2\\ \\mathrm m\"></span>.</p>",
     "steps": [
       "<p>Use <span data-math=\"\\Delta E_{\\mathrm p}=mg\\Delta h\"></span>, taking upwards as positive.</p>",
-      "<p>(i) The lift descends. Loss <span data-math=\"=600\\times9.8\\times5=29\\,400\\ \\mathrm J=29.4\\ \\mathrm{kJ}\"></span>.</p>",
-      "<p>(ii) The man ascends. Gain <span data-math=\"=75\\times9.8\\times3=2205\\ \\mathrm J\"></span>.</p>",
-      "<p>(iii) The ball falls. Loss <span data-math=\"=0.3\\times9.8\\times2=5.88\\ \\mathrm J\"></span>.</p>"
+      "<p>(i) The lift descends. Loss <span data-math=\"=600g\\times5=600\\times9.8\\times5=29\\,400\\ \\mathrm J=29.4\\ \\mathrm{kJ}\"></span>.</p>",
+      "<p>(ii) The man ascends. Gain <span data-math=\"=75g\\times3=75\\times9.8\\times3=2205\\ \\mathrm J\"></span>.</p>",
+      "<p>(iii) The ball falls. Loss <span data-math=\"=0.3g\\times2=0.3\\times9.8\\times2=5.88\\ \\mathrm J\"></span>.</p>"
     ],
     "id": "im/fm1-1-1/level-1/q3",
     "number": 3,
@@ -41,7 +41,7 @@
   {
     "question": "<p>Take <span data-math=\"g=9.8\\,\\mathrm{m\\,s^{-2}}\"></span> throughout this exercise.</p><p>A ball of mass <span data-math=\"0.6\\ \\mathrm{kg}\"></span> falls a vertical distance of <span data-math=\"3\\ \\mathrm m\"></span> from rest.</p><p>(i) Calculate the loss in potential energy</p><p>(ii) By assuming air resistance can be neglected, calculate the final speed of the ball.</p>",
     "steps": [
-      "<p>(i) Loss in potential energy <span data-math=\"=mgh=0.6\\times9.8\\times3=17.64\\ \\mathrm J\"></span>.</p>",
+      "<p>(i) Loss in potential energy <span data-math=\"=mgh=0.6g\\times3=0.6\\times9.8\\times3=17.64\\ \\mathrm J\"></span>.</p>",
       "<p>(ii) The loss in potential energy equals the gain in kinetic energy. The ball starts from rest, so <span data-math=\"\\frac12mv^2=17.64\"></span>.</p>",
       "<p><span data-math=\"\\frac12\\times0.6v^2=17.64\\;\\Rightarrow\\;v^2=58.8\"></span>.</p>",
       "<p><span data-math=\"v=\\sqrt{58.8}=7.67\\ \\mathrm{m\\,s^{-1}}\"></span> (3 s.f.).</p>"
@@ -63,5 +63,96 @@
     "number": 5,
     "level": 1,
     "sourceNumber": 5
+  },
+  {
+    "id": "im/fm1-1-1/level-2/q1",
+    "number": 6,
+    "sourceNumber": 1,
+    "level": 2,
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span> throughout this exercise.</p><p>A car of mass <span data-math=\"1200\"></span> kg travelling on a straight horizontal road accelerates uniformly from <span data-math=\"10\\ \\mathrm{m\\,s^{-1}}\"></span> to <span data-math=\"15\\ \\mathrm{m\\,s^{-1}}\"></span> in a distance of <span data-math=\"200\"></span> m. If the driving force is <span data-math=\"500\"></span> N find the resistance to motion.</p>",
+    "steps": [
+      "<p>Let the resistance be <span data-math=\"R\"></span> newtons. The net forward force is <span data-math=\"500-R\"></span>.</p>",
+      "<p>Net work done equals kinetic energy gained: <span data-math=\"(500-R)\\times200=\\frac12\\times1200(15^2-10^2)\"></span>.</p>",
+      "<p><span data-math=\"500-R=375\"></span>. Hence the resistance is <span data-math=\"R=125\\ \\mathrm N\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fm1-1-1/level-2/q2",
+    "number": 7,
+    "sourceNumber": 2,
+    "level": 2,
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span> throughout this exercise.</p><p>A railway truck of mass <span data-math=\"2\"></span> tonnes moving on a straight horizontal track is brought to rest from <span data-math=\"3\\ \\mathrm{m\\,s^{-1}}\"></span> by a force <span data-math=\"P\"></span> N.</p><p>(i) Find the work done by the force.</p><p>(ii) Given that the truck travels <span data-math=\"20\"></span> m before coming to rest find the value of <span data-math=\"P\"></span>.</p>",
+    "steps": [
+      "<p>(i) The kinetic energy lost is <span data-math=\"\\frac12\\times2000\\times3^2=9000\\ \\mathrm J\"></span>.</p>",
+      "<p>The work done against the braking force has magnitude <span data-math=\"9000\\ \\mathrm J\"></span>. Its signed work on the truck is <span data-math=\"W=\\Delta E_{\\mathrm k}=0-9000=-9000\\ \\mathrm J\"></span>.</p>",
+      "<p>(ii) Using the magnitude, <span data-math=\"20P=9000\"></span>, so <span data-math=\"P=450\"></span>. The force has magnitude <span data-math=\"450\\ \\mathrm N\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fm1-1-1/level-2/q3",
+    "number": 8,
+    "sourceNumber": 3,
+    "level": 2,
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span> throughout this exercise.</p><p>A carton of mass <span data-math=\"16\"></span> kg is pulled from rest a distance of <span data-math=\"5\"></span> m across a smooth horizontal floor by a cable inclined at <span data-math=\"60^\\circ\"></span> to the horizontal. Find the work done by the tension in the cable given that it has a magnitude of <span data-math=\"25\"></span> N.</p>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-work-l2-q3.svg\" alt=\"A cable pulls a carton at 60 degrees above a horizontal reference line.\"></figure>",
+      "<p>Resolve the tension in the direction of motion: <span data-math=\"25\\cos60^\\circ=12.5\\ \\mathrm N\"></span>.</p>",
+      "<p>Work done <span data-math=\"=12.5\\times5=62.5\\ \\mathrm J\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fm1-1-1/level-2/q4",
+    "number": 9,
+    "sourceNumber": 4,
+    "level": 2,
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span> throughout this exercise.</p><p>A pin-ball machine has a spring powered launcher. The launcher is composed of a spring with a plunger on the end. When compressed the spring stores <span data-math=\"20\"></span> J of energy. As it extends it transfers energy to the plunger and the ball that rests against it. If the plunger has a mass of <span data-math=\"200\"></span> g and the ball a mass of <span data-math=\"50\"></span> g find the speed of the plunger and the ball when the spring is fully extended.</p>",
+    "steps": [
+      "<p>The kinetic energy gained by the plunger and the ball together is <span data-math=\"20\\ \\mathrm J\"></span>. Their common speed is <span data-math=\"v\"></span>.</p>",
+      "<p><span data-math=\"\\frac12(0.2+0.05)v^2=20\"></span>, so <span data-math=\"v^2=160\"></span>.</p>",
+      "<p><span data-math=\"v=\\sqrt{160}=12.6\\ \\mathrm{m\\,s^{-1}}\"></span> (3 s.f.).</p>"
+    ]
+  },
+  {
+    "id": "im/fm1-1-1/level-2/q5",
+    "number": 10,
+    "sourceNumber": 5,
+    "level": 2,
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span> throughout this exercise.</p><p>A parachutist of mass <span data-math=\"70\"></span> kg falls <span data-math=\"30\"></span> m vertically through the air before opening her parachute.</p><p>(i) Assuming air resistance is negligible, find the speed reached by the parachutist after <span data-math=\"30\"></span> m and her kinetic energy.</p><p>(ii) How much potential energy is lost in the fall to this point?</p><p>(iii) If in fact the parachutist only reaches a speed of <span data-math=\"10\\ \\mathrm{m\\,s^{-1}}\"></span>, how much potential energy has not been converted to kinetic energy and what has happened to the ‘lost energy’?</p>",
+    "steps": [
+      "<p>(i) Taking the fall to start from rest, the potential energy lost equals the kinetic energy gained: <span data-math=\"mgh=\\frac12mv^2\"></span>.</p>",
+      "<p><span data-math=\"9.8\\times30=\\frac12v^2\"></span>, so <span data-math=\"v^2=588\"></span> and <span data-math=\"v=24.2\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p><span data-math=\"E_{\\mathrm k}=\\frac12\\times70\\times588=20\\,580\\ \\mathrm J\"></span>.</p>",
+      "<p>(ii) The loss of potential energy is <span data-math=\"mgh=70\\times9.8\\times30=20\\,580\\ \\mathrm J\"></span>.</p>",
+      "<p>(iii) The actual kinetic energy gained is <span data-math=\"\\frac12mv^2=\\frac12\\times70\\times10^2=3500\\ \\mathrm J\"></span>.</p>",
+      "<p>The difference is <span data-math=\"20\\,580-3500=17\\,080\\ \\mathrm J\"></span>. Work against air resistance dissipates this energy.</p>"
+    ]
+  },
+  {
+    "id": "im/fm1-1-1/level-2/q6",
+    "number": 11,
+    "sourceNumber": 6,
+    "level": 2,
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span> throughout this exercise.</p><p>A tile slides down a roof inclined at angle <span data-math=\"\\alpha\"></span> to the horizontal with <span data-math=\"\\sin\\alpha=\\frac23\"></span>. It reaches the edge of the roof after <span data-math=\"4.5\"></span> m and then falls <span data-math=\"7\"></span> m to the ground below.</p><p>(i) Find the speed of the tile as it reaches the edge of the roof.</p><p>(ii) Find the speed at which it hits the ground.</p>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-work-l2-q6.svg\" alt=\"A slope of length 4.5 metres at angle alpha gives vertical drop h.\"></figure>",
+      "<p>(i) The vertical drop on the roof is <span data-math=\"h=4.5\\sin\\alpha=4.5\\times\\frac23=3\\ \\mathrm m\"></span>.</p>",
+      "<p>The source model takes the tile to start from rest and neglects resistance. Potential energy lost equals kinetic energy gained: <span data-math=\"mgh=\\frac12mv^2\"></span>.</p>",
+      "<p><span data-math=\"9.8\\times3=\\frac12v^2\\Rightarrow v^2=58.8\"></span>. The edge speed is <span data-math=\"v=7.67\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p>(ii) The total vertical drop is <span data-math=\"3+7=10\\ \\mathrm m\"></span>. Again <span data-math=\"mgh=\\frac12mv^2\"></span>.</p>",
+      "<p><span data-math=\"9.8\\times10=\\frac12v^2\\Rightarrow v^2=196\"></span>. The impact speed is <span data-math=\"14\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>"
+    ]
+  },
+  {
+    "id": "im/fm1-1-1/level-2/q7",
+    "number": 12,
+    "sourceNumber": 7,
+    "level": 2,
+    "question": "<p>Take <span data-math=\"g=9.8\\ \\mathrm{m\\,s^{-2}}\"></span> throughout this exercise.</p><p>On a roller coaster ride, a car of mass <span data-math=\"500\"></span> kg starts from rest at <span data-math=\"A\"></span>, <span data-math=\"30\"></span> m above the ground. It travels <span data-math=\"73\"></span> m along the track against a constant resistance of <span data-math=\"600\"></span> N to <span data-math=\"B\"></span> where it has a speed of <span data-math=\"16\\ \\mathrm{m\\,s^{-1}}\"></span>. How high above the ground is <span data-math=\"B\"></span>?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"h\"></span> be the height lost. Work done against resistance equals the potential energy lost minus the kinetic energy gained.</p>",
+      "<p><span data-math=\"73\\times600=500\\times9.8h-\\frac12\\times500\\times16^2\"></span>.</p>",
+      "<p><span data-math=\"43\\,800=4900h-64\\,000\\Rightarrow4900h=107\\,800\\Rightarrow h=22\\ \\mathrm m\"></span>.</p>",
+      "<p>The height of <span data-math=\"B\"></span> above the ground is <span data-math=\"30-22=8\\ \\mathrm m\"></span>.</p>"
+    ]
   }
 ]

@@ -63,7 +63,7 @@ async function navigate(s,record=true){
   }else choices.append(option);
  }
  $('choose').replaceChildren(choices);$('choose').value=next.question;
- if(selected?.sourceNumber)$('qtitle').textContent=$('focus-question-number').textContent=(selected.level?'Level '+selected.level+' · ':'')+'Question '+selected.sourceNumber;
+ if(selected?.sourceNumber)$('qtitle').textContent=$('focus-question-number').textContent=(selected.level?'Level '+selected.level+' · ':'')+'Question '+selected.sourceNumber+(selected.difficulty?' · '+selected.difficulty[0].toUpperCase()+selected.difficulty.slice(1):'');
  const q=r.skill.questions[next.question-1]||{question:'<p>This skill is awaiting LaTeX conversion.</p>',steps:[]};$('question').innerHTML=q.question;$('question').parentElement.scrollTop=0;
  $('solution').innerHTML=q.steps.map((html,i)=>`<div class="solution-step" data-step="${i}">${html}</div>`).join('');$('solution').parentElement.parentElement.scrollTop=0;
  $('previous').disabled=!r.skill.available||(!history.length&&next.question===1);for(const id of ['skip','random','choose','full','hide'])$(id).disabled=!r.skill.available||r.skill.reference;
