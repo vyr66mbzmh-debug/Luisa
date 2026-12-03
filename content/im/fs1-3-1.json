@@ -1,0 +1,185 @@
+[
+  {
+    "question": "<p>The data in the following contingency table was used to investigate whether A and B are independent categories.</p><p><span data-math=\"\\begin{array}{ccccc}{} &amp; A_1 &amp; A_2 &amp; A_3 &amp; A_4 \\\\ B_1 &amp; 53 &amp; 39 &amp; 64 &amp; 24 \\\\ B_2 &amp; 27 &amp; 31 &amp; 36 &amp; 26\\end{array}\"></span></p><p>(i) Explain why the expected frequency in the cell <span data-math=\"(B_1, A_1)\"></span> is 48.</p><p>(ii) Calculate the value of the <span data-math=\"X^2\"></span> statistic.</p>",
+    "steps": [
+      "<p>(i) Observed frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{c c c c c c} &amp; A_1 &amp; A_2 &amp; A_3 &amp; A_4 &amp; \\text{Marginal totals for B variables} \\\\ B_1 &amp; 53 &amp; 39 &amp; 64 &amp; 24 &amp; 180 \\\\ B_2 &amp; 27 &amp; 31 &amp; 36 &amp; 26 &amp; 120 \\\\ \\text{Marginal totals for A variables} &amp; 80 &amp; 70 &amp; 100 &amp; 50 &amp; 300 \\end{array}\"></span></p>",
+      "<p><span data-math=\"P(B_1) = \\frac{180}{300} \\text{ and } P(A_1) = \\frac{80}{300}\"></span></p>",
+      "<p>If A and B are independent categories,</p>",
+      "<p>then <span data-math=\"P(B_1 \\text{ and } A_1) = \\frac{180}{300} \\times \\frac{80}{300}\"></span></p>",
+      "<p>so expected frequency in cell <span data-math=\"(B_1, A_1) = 300 \\times \\frac{180}{300} \\times \\frac{80}{300} = 48\"></span></p>",
+      "<p>(ii) Expected frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{c c c c c c} &amp; A_1 &amp; A_2 &amp; A_3 &amp; A_4 &amp; \\text{Marginal totals for B variables} \\\\ B_1 &amp; 48 &amp; 42 &amp; 60 &amp; 30 &amp; 180 \\\\ B_2 &amp; 32 &amp; 28 &amp; 40 &amp; 20 &amp; 120 \\\\ \\text{Marginal totals for A variables} &amp; 80 &amp; 70 &amp; 100 &amp; 50 &amp; 300 \\end{array}\"></span></p>",
+      "<p><span data-math=\"\\chi^2 = \\frac{(48 - 53)^2}{48} + \\frac{(42 - 39)^2}{42} + \\frac{(60 - 64)^2}{60} + \\frac{(30 - 24)^2}{30} + \\frac{(32 - 27)^2}{32}\"></span></p>",
+      "<p><span data-math=\"+ \\frac{(28 - 31)^2}{28} + \\frac{(40 - 36)^2}{40} + \\frac{(20 - 26)^2}{20}\"></span></p>",
+      "<p><span data-math=\"= 5.50\"></span></p>"
+    ],
+    "id": "im/fs1-3-1/level-1/q1",
+    "sourceNumber": 1,
+    "level": 1,
+    "number": 1
+  },
+  {
+    "question": "<p>When the <span data-math=\"\\chi^2\"></span> test is applied to the data in a <span data-math=\"3 \\times 4\"></span> contingency table, the value of the <span data-math=\"X^2\"></span> statistic is 13.86.</p><p>(i) Write down the null and alternative hypotheses for this test.</p><p>(ii) Write down the number of degrees of freedom, <span data-math=\"\\nu\"></span>.</p><p>(iii) What is the critical value for the <span data-math=\"\\chi^2\"></span> test carried out at the 5% significance level?</p><p>(iv) Is the null hypothesis rejected or not?</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"H_0\"></span>: there is no association between the variables</p>",
+      "<p><span data-math=\"H_1\"></span>: there is some association between the variables</p>",
+      "<p>(ii) Degrees of freedom <span data-math=\"= (3 - 1)(4 - 1) = 2 \\times 3 = 6\"></span></p>",
+      "<p>(iii) At the 5% significance level with <span data-math=\"\\nu=6\"></span>, the critical value is 12.59.</p>",
+      "<p>(iv) <span data-math=\"\\chi^2 = 13.86 &gt; \\text{critical value}\"></span>, so reject <span data-math=\"H_0\"></span>.</p>",
+      "<p>The evidence suggests that there is some association between the variables.</p>"
+    ],
+    "id": "im/fs1-3-1/level-1/q2",
+    "sourceNumber": 2,
+    "level": 1,
+    "number": 2
+  },
+  {
+    "question": "<p>The admissions statistics for a college in 2004 were:</p><p><span data-math=\"\\begin{array}{ccc}{} &amp; \\text{Admitted} &amp; \\text{Refused} \\\\ \\text{Male applicants} &amp; 435 &amp; 140 \\\\ \\text{Female applicants} &amp; 302 &amp; 123\\end{array}\"></span></p><p>A <span data-math=\"\\chi^2\"></span> test, using the 5% significance level, is used in order to investigate these admissions statistics.</p><p>(i) State the null and alternative hypotheses.</p><p>(ii) What is the number of degrees of freedom?</p><p>(iii) Calculate the <span data-math=\"X^2\"></span> statistic for the data.</p><p>(iv) Software gives a <span data-math=\"p\"></span>-value for the data of 0.1029. What is the conclusion?</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"H_0\"></span>: there is no association between gender and result of application</p>",
+      "<p><span data-math=\"H_1\"></span>: there is some association between gender and result of application</p>",
+      "<p>(ii) Degrees of freedom <span data-math=\"= (2 - 1)(2 - 1) = 1\"></span></p>",
+      "<p>(iii) Observed frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{cccc}{} &amp; \\text{Admitted} &amp; \\text{Refused} &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for gender}\\end{array} \\\\ \\text{Male} &amp; 435 &amp; 140 &amp; 575 \\\\ \\text{Female} &amp; 302 &amp; 123 &amp; 425 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for success of} \\\\ \\text{application}\\end{array} &amp; 737 &amp; 263 &amp; 1000\\end{array}\"></span></p>",
+      "<p>Expected frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{cccc}{} &amp; \\text{Admitted} &amp; \\text{Refused} &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for gender}\\end{array} \\\\ \\text{Male} &amp; 423.775 &amp; 151.225 &amp; 575 \\\\ \\text{Female} &amp; 313.225 &amp; 111.775 &amp; 425 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for success of} \\\\ \\text{application}\\end{array} &amp; 737 &amp; 263 &amp; 1000\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\chi^2 = \\frac{(423.775 - 435)^2}{423.775} + \\frac{(151.225 - 140)^2}{151.225} + \\frac{(313.225 - 302)^2}{313.225}\"></span></p>",
+      "<p><span data-math=\"+ \\frac{(111.775 - 123)^2}{111.775}\"></span></p>",
+      "<p><span data-math=\"= 2.66\"></span></p>",
+      "<p>(iv) The <span data-math=\"p\"></span>-value is 0.1029 which is greater than 0.05, so do not reject <span data-math=\"H_0\"></span>. There is not sufficient evidence to suggest an association between gender and result of application.</p>"
+    ],
+    "id": "im/fs1-3-1/level-1/q3",
+    "sourceNumber": 3,
+    "level": 1,
+    "number": 3
+  },
+  {
+    "question": "<p>Explain why the number of degrees of freedom, <span data-math=\"\\nu\"></span>, for a <span data-math=\"4 \\times 3\"></span> contingency table is 6.</p>",
+    "steps": [
+      "<p>There are four rows and three columns. In each of the first three rows, there are just two independent values, since the third value in each row can be deduced from the marginal row totals. In the fourth row, there are no independent values, since the values in this row can all be deduced from the marginal column totals. Therefore there are <span data-math=\"2 \\times 3 = 6\"></span> independent values in the table, and so there are 6 degrees of freedom.</p>"
+    ],
+    "id": "im/fs1-3-1/level-2/q1",
+    "sourceNumber": 1,
+    "level": 2,
+    "number": 4
+  },
+  {
+    "question": "<p>A manufacturer of a particular sort of vitamin tablets claims that people who take a daily dose have a reduced incidence of colds during the winter. The manufacturer published the following figures in order to support their claim.</p><p><span data-math=\"\\begin{array}{ccc}{} &amp; \\begin{array}{c}\\text{Took vitamin} \\\\ \\text{tablets}\\end{array} &amp; \\begin{array}{c}\\text{Did not take} \\\\ \\text{vitamin tablets}\\end{array} \\\\ \\begin{array}{c}\\text{Did not have a} \\\\ \\text{cold last winter}\\end{array} &amp; 40 &amp; 40 \\\\ \\begin{array}{c}\\text{Had at least one} \\\\ \\text{cold last winter}\\end{array} &amp; 42 &amp; 78\\end{array}\"></span></p><p>Test, at the 5% level, whether these figures support the claim that taking vitamin tablets helps to prevent colds.</p>",
+    "steps": [
+      "<p><span data-math=\"H_0\"></span>: there is no association between taking vitamins and having a cold</p>",
+      "<p><span data-math=\"H_1\"></span>: there is some association between taking vitamins and having a cold.</p>",
+      "<p>Observed frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{cccc}{} &amp; \\text{Took vitamins} &amp; \\begin{array}{c}\\text{Did not take} \\\\ \\text{vitamins}\\end{array} &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for having a cold} \\\\ \\text{or not}\\end{array} \\\\ \\text{Did not have a cold} &amp; 40 &amp; 40 &amp; 80 \\\\ \\begin{array}{c}\\text{Had at least one} \\\\ \\text{cold}\\end{array} &amp; 42 &amp; 78 &amp; 120 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for taking} \\\\ \\text{vitamins or not}\\end{array} &amp; 82 &amp; 118 &amp; 200\\end{array}\"></span></p>",
+      "<p>Expected frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{cccc}{} &amp; \\text{Took vitamins} &amp; \\begin{array}{c}\\text{Did not take} \\\\ \\text{vitamins}\\end{array} &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for having a cold} \\\\ \\text{or not}\\end{array} \\\\ \\text{Did not have a cold} &amp; 32.8 &amp; 47.2 &amp; 80 \\\\ \\begin{array}{c}\\text{Had at least one} \\\\ \\text{cold}\\end{array} &amp; 49.2 &amp; 70.8 &amp; 120 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for taking} \\\\ \\text{vitamins or not}\\end{array} &amp; 82 &amp; 118 &amp; 200\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\chi^2 = \\frac{(32.8 - 40)^2}{32.8} + \\frac{(47.2 - 40)^2}{47.2} + \\frac{(49.2 - 42)^2}{49.2} + \\frac{(70.8 - 78)^2}{70.8}\"></span></p>",
+      "<p><span data-math=\"= 4.465\"></span></p>",
+      "<p>Degrees of freedom <span data-math=\"= (2 - 1)(2 - 1) = 1\"></span></p>",
+      "<p>Critical value for <span data-math=\"\\nu = 1\"></span> at 5% significance level <span data-math=\"= 3.841\"></span></p>",
+      "<p><span data-math=\"\\chi^2 &gt;\"></span> critical value so reject <span data-math=\"H_0\"></span>.</p>",
+      "<p>There is evidence to suggest that there is an association between taking vitamins and incidence of colds.</p>",
+      "<p>However, this does NOT imply that taking vitamins helps to prevent colds. Having an association does not mean that one attribute causes the other – there could be a third factor affecting both.</p>"
+    ],
+    "id": "im/fs1-3-1/level-2/q2",
+    "sourceNumber": 2,
+    "level": 2,
+    "number": 5
+  },
+  {
+    "question": "<p>Does age have any effect on the number of accidents drivers have in a year? The table below shows the frequencies from a survey.</p><p><span data-math=\"\\begin{array}{ccccc}\\text{Age} &amp; 17-25 &amp; 26-40 &amp; 41-55 &amp; 56-70 \\\\ \\text{No accidents} &amp; 483 &amp; 695 &amp; 718 &amp; 416 \\\\ \\text{One accident} &amp; 87 &amp; 96 &amp; 85 &amp; 50 \\\\ \\begin{array}{c}\\text{More than one} \\\\ \\text{accident}\\end{array} &amp; 35 &amp; 40 &amp; 22 &amp; 20\\end{array}\"></span></p><p>Carry out a <span data-math=\"\\chi^2\"></span> test at the 2.5% significance level to examine if there is an association between age and number of accidents. State clearly the null and alternative hypotheses and the critical value of the test statistic.</p>",
+    "steps": [
+      "<p><span data-math=\"H_0\"></span>: there is no association between age and number of accidents</p>",
+      "<p><span data-math=\"H_1\"></span>: there is some association between age and number of accidents.</p>",
+      "<p>Observed frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{cccccc}{} &amp; 17-25 &amp; 26-40 &amp; 41-55 &amp; 56-70 &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for number of} \\\\ \\text{accidents}\\end{array} \\\\ \\text{No accidents} &amp; 483 &amp; 695 &amp; 718 &amp; 416 &amp; 2312 \\\\ \\text{One accident} &amp; 87 &amp; 96 &amp; 85 &amp; 50 &amp; 318 \\\\ \\begin{array}{c}\\text{More than one} \\\\ \\text{accident}\\end{array} &amp; 35 &amp; 40 &amp; 22 &amp; 20 &amp; 117 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for age groups}\\end{array} &amp; 605 &amp; 831 &amp; 825 &amp; 486 &amp; 2747\\end{array}\"></span></p>",
+      "<p>Expected frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{cccccc}{} &amp; 17-25 &amp; 26-40 &amp; 41-55 &amp; 56-70 &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for number of} \\\\ \\text{accidents}\\end{array} \\\\ \\text{No accidents} &amp; 509.20 &amp; 699.41 &amp; 694.36 &amp; 409.04 &amp; 2312 \\\\ \\text{One accident} &amp; 70.04 &amp; 96.20 &amp; 95.50 &amp; 56.26 &amp; 318 \\\\ \\begin{array}{c}\\text{More than one} \\\\ \\text{accident}\\end{array} &amp; 25.77 &amp; 35.39 &amp; 35.14 &amp; 20.70 &amp; 117 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for age groups}\\end{array} &amp; 605 &amp; 831 &amp; 825 &amp; 486 &amp; 2747\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\chi^2 = \\frac{(509.20 - 483)^2}{509.20} + \\frac{(699.41 - 695)^2}{699.41} + \\frac{(694.36 - 718)^2}{694.36} + \\frac{(409.04 - 416)^2}{409.04}\"></span></p>",
+      "<p><span data-math=\"+ \\frac{(70.04 - 87)^2}{70.04} + \\frac{(96.20 - 96)^2}{96.20} + \\frac{(95.50 - 85)^2}{95.50} + \\frac{(56.26 - 50)^2}{56.26}\"></span></p>",
+      "<p><span data-math=\"+ \\frac{(25.77 - 35)^2}{25.77} + \\frac{(35.39 - 40)^2}{35.39} + \\frac{(35.14 - 22)^2}{35.14} + \\frac{(20.70 - 20)^2}{20.70}\"></span></p>",
+      "<p><span data-math=\"= 17.1\"></span></p>",
+      "<p>Degrees of freedom <span data-math=\"= (4 - 1)(3 - 1) = 6\"></span></p>",
+      "<p>Critical value for <span data-math=\"\\nu = 6\"></span> at 2.5% significance level <span data-math=\"= 14.45\"></span></p>",
+      "<p><span data-math=\"\\chi^2 &gt;\"></span> critical value so reject <span data-math=\"H_0\"></span>.</p>",
+      "<p>There is evidence to suggest that there is an association between age and number of accidents.</p>"
+    ],
+    "id": "im/fs1-3-1/level-2/q3",
+    "sourceNumber": 3,
+    "level": 2,
+    "number": 6
+  },
+  {
+    "question": "<p>There is a proposal for a bypass round Avonford, but views are divided. The results of a recent survey were:</p><p><span data-math=\"\\begin{array}{ccccc}{} &amp; \\text{In favour} &amp; \\text{Opposed} &amp; \\text{Undecided} &amp; \\text{TOTALS} \\\\ \\text{Men} &amp; 143 &amp; b &amp; 27 &amp; 273 \\\\ \\text{Women} &amp; a &amp; c &amp; 25 &amp; e \\\\ \\text{TOTALS} &amp; 215 &amp; 183 &amp; d &amp; f\\end{array}\"></span></p><p>(i) Find <span data-math=\"a, b, c, d, e\"></span> and <span data-math=\"f\"></span></p><p>(ii) Examine at the 5% significance level whether men and women have different views.</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"a = 72, b = 103, c = 80, d = 52, e = 177, f = 450\"></span></p>",
+      "<p>(ii) Observed frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{ccccc}{} &amp; \\text{In favour} &amp; \\text{Opposed} &amp; \\text{Undecided} &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for gender}\\end{array} \\\\ \\text{Men} &amp; 143 &amp; 103 &amp; 27 &amp; 273 \\\\ \\text{Women} &amp; 72 &amp; 80 &amp; 25 &amp; 177 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for opinions}\\end{array} &amp; 215 &amp; 183 &amp; 52 &amp; 450\\end{array}\"></span></p>",
+      "<p>Expected frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{ccccc}{} &amp; \\text{In favour} &amp; \\text{Opposed} &amp; \\text{Undecided} &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for gender}\\end{array} \\\\ \\text{Men} &amp; 130.43 &amp; 111.02 &amp; 31.55 &amp; 273 \\\\ \\text{Women} &amp; 84.57 &amp; 71.98 &amp; 20.45 &amp; 177 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for opinions}\\end{array} &amp; 215 &amp; 183 &amp; 52 &amp; 450\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\chi^2 = \\frac{(130.43 - 143)^2}{130.43} + \\frac{(111.02 - 103)^2}{111.02} + \\frac{(31.55 - 27)^2}{31.55} + \\frac{(84.57 - 72)^2}{84.57}\"></span></p>",
+      "<p><span data-math=\"+ \\frac{(71.98 - 80)^2}{71.98} + \\frac{(20.45 - 25)^2}{20.45}\"></span></p>",
+      "<p><span data-math=\"= 6.22\"></span></p>",
+      "<p><span data-math=\"H_0\"></span>: there is no association between gender and opinion on the bypass</p>",
+      "<p><span data-math=\"H_1\"></span>: there is some association between gender and opinion on the bypass.</p>",
+      "<p>Degrees of freedom <span data-math=\"= (3 - 1)(2 - 1) = 2\"></span></p>",
+      "<p>Critical value for <span data-math=\"\\nu = 2\"></span> at 5% significance level <span data-math=\"= 5.991\"></span></p>",
+      "<p><span data-math=\"\\chi^2 &gt;\"></span> critical value so reject <span data-math=\"H_0\"></span>.</p>",
+      "<p>There is evidence to suggest that there is an association between gender and opinion on the bypass.</p>"
+    ],
+    "id": "im/fs1-3-1/level-2/q4",
+    "sourceNumber": 4,
+    "level": 2,
+    "number": 7
+  },
+  {
+    "question": "<p>The following is the analysis of 200 machine breakdowns during the first three months of this year.</p><p><span data-math=\"\\begin{array}{ccccc}{} &amp; \\text{Machine A} &amp; \\text{Machine B} &amp; \\text{Machine C} &amp; \\text{Machine D} \\\\ \\text{Shift 1} &amp; 18 &amp; 8 &amp; 14 &amp; 22 \\\\ \\text{Shift 2} &amp; 10 &amp; 12 &amp; 19 &amp; 21 \\\\ \\text{Shift 3} &amp; 13 &amp; 24 &amp; 23 &amp; 16\\end{array}\"></span></p><p>Carry out a <span data-math=\"\\chi^2\"></span> test at the 5% significance level to examine if there is any connection between the shift and which machine has a breakdown.</p>",
+    "steps": [
+      "<p><span data-math=\"H_0\"></span>: there is no association between shift and which machine has a breakdown</p>",
+      "<p><span data-math=\"H_1\"></span>: there is some association between shift and which machine has a breakdown.</p>",
+      "<p>Observed frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{cccccc}{} &amp; \\text{Machine A} &amp; \\text{Machine B} &amp; \\text{Machine C} &amp; \\text{Machine D} &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for shifts}\\end{array} \\\\ \\text{Shift 1} &amp; 18 &amp; 8 &amp; 14 &amp; 22 &amp; 62 \\\\ \\text{Shift 2} &amp; 10 &amp; 12 &amp; 19 &amp; 21 &amp; 62 \\\\ \\text{Shift 3} &amp; 13 &amp; 24 &amp; 23 &amp; 16 &amp; 76 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for machines}\\end{array} &amp; 41 &amp; 44 &amp; 56 &amp; 59 &amp; 200\\end{array}\"></span></p>",
+      "<p>Expected frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{cccccc}{} &amp; \\text{Machine A} &amp; \\text{Machine B} &amp; \\text{Machine C} &amp; \\text{Machine D} &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for shifts}\\end{array} \\\\ \\text{Shift 1} &amp; 12.71 &amp; 13.64 &amp; 17.36 &amp; 18.29 &amp; 62 \\\\ \\text{Shift 2} &amp; 12.71 &amp; 13.64 &amp; 17.36 &amp; 18.29 &amp; 62 \\\\ \\text{Shift 3} &amp; 15.58 &amp; 16.72 &amp; 21.28 &amp; 22.42 &amp; 76 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for machines}\\end{array} &amp; 41 &amp; 44 &amp; 56 &amp; 59 &amp; 200\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\chi^2 = \\frac{(12.71 - 18)^2}{12.71} + \\frac{(13.64 - 8)^2}{13.64} + \\frac{(17.36 - 14)^2}{17.36} + \\frac{(18.29 - 22)^2}{18.29}\"></span></p>",
+      "<p><span data-math=\"+\\frac{(12.71 - 10)^2}{12.71} + \\frac{(13.64 - 12)^2}{13.64} + \\frac{(17.36 - 19)^2}{17.36} + \\frac{(18.29 - 21)^2}{18.29}\"></span></p>",
+      "<p><span data-math=\"+ \\frac{(15.58 - 13)^2}{15.58} + \\frac{(16.72 - 24)^2}{16.72} + \\frac{(21.28 - 23)^2}{21.28} + \\frac{(22.42 - 16)^2}{22.42}\"></span></p>",
+      "<p><span data-math=\"= 12.84\"></span></p>",
+      "<p>Degrees of freedom <span data-math=\"= (4 - 1)(3 - 1) = 6\"></span></p>",
+      "<p>Critical value for <span data-math=\"\\nu = 6\"></span> at 5% significance level <span data-math=\"= 12.59\"></span></p>",
+      "<p><span data-math=\"\\chi^2 &gt;\"></span> critical value so reject <span data-math=\"H_0\"></span>.</p>",
+      "<p>There is evidence to suggest that there is an association between shift and which machine breaks down.</p>"
+    ],
+    "id": "im/fs1-3-1/level-2/q5",
+    "sourceNumber": 5,
+    "level": 2,
+    "number": 8
+  },
+  {
+    "question": "<p>The following data shows the performance of boys and girls in a college in a statistics examination.</p><p><span data-math=\"\\begin{array}{ccccc}{} &amp; \\text{Grade 1} &amp; \\text{Grade 2} &amp; \\text{Grade 3} &amp; \\text{Grade 4} \\\\ \\text{Girls} &amp; 20 &amp; 40 &amp; 23 &amp; 6 \\\\ \\text{Boys} &amp; 27 &amp; 19 &amp; 18 &amp; 5\\end{array}\"></span></p><p>Carry out a <span data-math=\"\\chi^2\"></span> test at the 5% significance level to examine if there is any connection between the gender and grade in this examination.</p>",
+    "steps": [
+      "<p><span data-math=\"H_0\"></span>: there is no association between gender and examination grade</p>",
+      "<p><span data-math=\"H_1\"></span>: there is some association between gender and examination grade.</p>",
+      "<p>Observed frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{cccccc}{} &amp; \\text{Grade 1} &amp; \\text{Grade 2} &amp; \\text{Grade 3} &amp; \\text{Grade 4} &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for gender}\\end{array} \\\\ \\text{Girls} &amp; 20 &amp; 40 &amp; 23 &amp; 6 &amp; 89 \\\\ \\text{Boys} &amp; 27 &amp; 19 &amp; 18 &amp; 5 &amp; 69 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for grades}\\end{array} &amp; 47 &amp; 59 &amp; 41 &amp; 11 &amp; 158\\end{array}\"></span></p>",
+      "<p>Expected frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{cccccc}{} &amp; \\text{Grade 1} &amp; \\text{Grade 2} &amp; \\text{Grade 3} &amp; \\text{Grade 4} &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for gender}\\end{array} \\\\ \\text{Girls} &amp; 26.47 &amp; 33.23 &amp; 23.09 &amp; 6.20 &amp; 89 \\\\ \\text{Boys} &amp; 20.53 &amp; 25.77 &amp; 17.91 &amp; 4.80 &amp; 69 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for grades}\\end{array} &amp; 47 &amp; 59 &amp; 41 &amp; 11 &amp; 158\\end{array}\"></span></p>",
+      "<p>Since not all the expected frequencies are greater than 5, combine the columns for grade 3 and grade 4.</p>",
+      "<p>Observed frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{ccccc}{} &amp; \\text{Grade 1} &amp; \\text{Grade 2} &amp; \\text{Grades 3-4} &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for gender}\\end{array} \\\\ \\text{Girls} &amp; 20 &amp; 40 &amp; 29 &amp; 89 \\\\ \\text{Boys} &amp; 27 &amp; 19 &amp; 23 &amp; 69 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for grades}\\end{array} &amp; 47 &amp; 59 &amp; 52 &amp; 158\\end{array}\"></span></p>",
+      "<p>Expected frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{ccccc}{} &amp; \\text{Grade 1} &amp; \\text{Grade 2} &amp; \\text{Grades 3-4} &amp; \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for gender}\\end{array} \\\\ \\text{Girls} &amp; 26.47 &amp; 33.23 &amp; 29.29 &amp; 89 \\\\ \\text{Boys} &amp; 20.53 &amp; 25.77 &amp; 22.71 &amp; 69 \\\\ \\begin{array}{c}\\text{Marginal totals} \\\\ \\text{for grades}\\end{array} &amp; 47 &amp; 59 &amp; 52 &amp; 158\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\chi^2 = \\frac{(26.47 - 20)^2}{26.47} + \\frac{(33.23 - 40)^2}{33.23} + \\frac{(29.29 - 29)^2}{29.29} + \\frac{(20.53 - 27)^2}{20.53}\"></span></p>",
+      "<p><span data-math=\"+ \\frac{(25.77 - 19)^2}{25.77} + \\frac{(22.71 - 23)^2}{22.71}\"></span></p>",
+      "<p><span data-math=\"= 6.78\"></span></p>",
+      "<p>Degrees of freedom <span data-math=\"= (3 - 1)(2 - 1) = 2\"></span></p>",
+      "<p>Critical value for <span data-math=\"\\nu=2\"></span> at 5% significance level <span data-math=\"= 5.991\"></span></p>",
+      "<p><span data-math=\"\\chi^2 &gt;\"></span> critical value so reject <span data-math=\"H_0\"></span>.</p>",
+      "<p>There is evidence to suggest that there is an association between gender and exam grade.</p>"
+    ],
+    "id": "im/fs1-3-1/level-2/q6",
+    "sourceNumber": 6,
+    "level": 2,
+    "number": 9
+  }
+]

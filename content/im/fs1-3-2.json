@@ -1,0 +1,161 @@
+[
+  {
+    "question": "<p>A hypothesis test for goodness of fit is being carried out using the chi-squared distribution. State whether or not there is sufficient evidence to reject the null hypothesis in each of the following cases.</p><p>(i) the test statistic is 7.65, the number of degrees of freedom is 4 and the significance level is 1%.</p><p>(ii) the test statistic is 7.82, the number of degrees of freedom is 3 and the significance level is 5%.</p><p>(iii) the <span data-math=\"p\"></span>-value for the test statistic, as given by software and determined by the number of degrees of freedom, is 0.021 and the significance level is 5%.</p><p>(iv) the <span data-math=\"p\"></span>-value for the test statistic, as given by software and determined by the number of degrees of freedom, is 0.321 and the significance level is 1%.</p>",
+    "steps": [
+      "<p>(i) The test statistic is 7.65, the number of degrees of freedom is 4 and the significance level is 1%:</p>",
+      "<p>The critical value for this is 13.277. This means that the probability of a test statistic greater than 13.277 is 0.01. Since the test statistic is less than the critical value there is not sufficient evidence to reject the null hypothesis.</p>",
+      "<p>(ii) The test statistic is 7.82, the number of degrees of freedom is 3 and the significance level is 5%:</p>",
+      "<p>The critical value for this is 7.815. This means that the probability of a test statistic greater than 7.815 is 0.05. Since the test statistic is greater than the critical value so there is evidence to reject the null hypothesis.</p>",
+      "<p>(iii) The p-value for the test statistic, as given by software and determined by the number of degrees of freedom is 0.021 and the significance level is 5%:</p>",
+      "<p>Under the null hypothesis, the p-value is the probability of getting the observed test statistic or a higher value. Since this is less than the significance level there is sufficient evidence to reject the null hypothesis.</p>",
+      "<p>(iv) The p-value for the test statistic, as given by software and determined by the number of degrees of freedom is 0.321 and the significance level is 1%.</p>",
+      "<p>Under the null hypothesis, the p-value is the probability of getting the observed test statistic or a higher value. Since this is greater than the significance level there is not sufficient evidence to reject the null hypothesis.</p>"
+    ],
+    "id": "im/fs1-3-2/level-1/q1",
+    "sourceNumber": 1,
+    "level": 1,
+    "number": 1
+  },
+  {
+    "question": "<p>A company claims that flavours of fruit sweets are evenly distributed in packets of sweets it manufactures. The possible flavours are orange, lemon and strawberry. To test this, 10 packets of sweets were opened and the number of sweets of each flavour were counted. The results are given below.</p><p><span data-math=\"\\begin{array}{cccc}\\text{Flavour} &amp; \\text{Orange} &amp; \\text{Lemon} &amp; \\text{Strawberry} \\\\ \\text{Number of sweets} &amp; 59 &amp; 70 &amp; 72\\end{array}\"></span></p><p>The following hypotheses are made</p><p><span data-math=\"H_0\"></span>: flavours of sweets are evenly distributed in the packets</p><p><span data-math=\"H_1\"></span>: flavours of sweets are not evenly distributed in the packets</p><p>(i) What are the expected frequencies if <span data-math=\"H_0\"></span> is true? Set your results out in a table.</p><p>(ii) Calculate the test statistic, <span data-math=\"\\chi^2 = \\sum \\frac{(O - E)^2}{E}\"></span>.</p><p>(iii) At the 1% significance level state whether or not the null hypothesis is rejected. Justify your answer.</p>",
+    "steps": [
+      "<p>Observed values:</p>",
+      "<p><span data-math=\"\\begin{array}{cccc}\\text{Flavour} &amp; \\text{Orange} &amp; \\text{Lemon} &amp; \\text{Strawberry} \\\\ \\text{Number of sweets} &amp; 59 &amp; 70 &amp; 72\\end{array}\"></span></p>",
+      "<p>(i) If <span data-math=\"H_0\"></span> is true there should be an equal number of each sweet. Since there were 201 sweets in the sample this gives expected values of</p>",
+      "<p><span data-math=\"\\begin{array}{cccc}\\text{Flavour} &amp; \\text{Orange} &amp; \\text{Lemon} &amp; \\text{Strawberry} \\\\ \\text{Number of sweets} &amp; 67 &amp; 67 &amp; 67\\end{array}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\chi^2 = \\sum \\frac{(O - E)^2}{E}\"></span></p>",
+      "<p><span data-math=\"= \\frac{(59 - 67)^2}{67} + \\frac{(70 - 67)^2}{67} + \\frac{(72 - 67)^2}{67}\"></span></p>",
+      "<p><span data-math=\"= 1.46\"></span> (to 2 d.p.)</p>",
+      "<p>(iii) The number of degrees of freedom is <span data-math=\"3 - 1 = 2\"></span>. At the 1% significance level the critical value is 9.21. Since the test statistic is less than the critical value there is not sufficient evidence to reject the null hypothesis. The data are consistent with the company’s claim.</p>",
+      "<p>Alternative version using <span data-math=\"p\"></span>-values:</p>",
+      "<p>Using software, the <span data-math=\"p\"></span>-value for a test statistic of 1.46 with 2 degrees of freedom is 0.482. This means that the probability of obtaining the test statistic 1.46 or a larger value if <span data-math=\"H_0\"></span> is true is 0.482. Since 0.482 &gt; 0.01 there is not sufficient evidence to reject the null hypothesis. The data are consistent with the company’s claim.</p>"
+    ],
+    "id": "im/fs1-3-2/level-1/q2",
+    "sourceNumber": 2,
+    "level": 1,
+    "number": 2
+  },
+  {
+    "question": "<p>The percentage of households in the UK which have either 0, 1, 2, 3, 4 or 5 or more televisions is as follows.</p><p><span data-math=\"\\begin{array}{ccccccc}\\begin{array}{c}\\text{Number of} \\\\ \\text{televisions}\\end{array} &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; \\geq 5 \\\\ \\begin{array}{c}\\text{Percentage of} \\\\ \\text{households}\\end{array} &amp; \\text{4.3\\%} &amp; \\text{39.4\\%} &amp; \\text{31.3\\%} &amp; \\text{15.2\\%} &amp; \\text{6.5\\%} &amp; \\text{3.3\\%}\\end{array}\"></span></p><p>A survey about this was conducted for 300 houses in a street. Here are the results.</p><p><span data-math=\"\\begin{array}{ccccccc}\\begin{array}{c}\\text{Number of} \\\\ \\text{televisions}\\end{array} &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; \\geq 5 \\\\ \\begin{array}{c}\\text{Number of houses} \\\\ \\text{in the street}\\end{array} &amp; 30 &amp; 135 &amp; 99 &amp; 24 &amp; 6 &amp; 6\\end{array}\"></span></p><p>Test at the 5% significance level whether the number of televisions by household in the street is in line with the national average.</p>",
+    "steps": [
+      "<p>Number of televisions by household in the UK is as follows.</p>",
+      "<p><span data-math=\"\\begin{array}{ccccccc}\\begin{array}{c}\\text{Number of} \\\\ \\text{televisions}\\end{array} &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; \\geq5 \\\\ \\begin{array}{c}\\text{Percentage of} \\\\ \\text{households}\\end{array} &amp; \\text{4.3\\%} &amp; \\text{39.4\\%} &amp; \\text{31.3\\%} &amp; \\text{15.2\\%} &amp; \\text{6.5\\%} &amp; \\text{3.3\\%}\\end{array}\"></span></p>",
+      "<p>A survey of 300 houses in a street gave the following results</p>",
+      "<p><span data-math=\"\\begin{array}{ccccccc}\\begin{array}{c}\\text{Number of} \\\\ \\text{televisions}\\end{array} &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; \\geq5 \\\\ \\begin{array}{c}\\text{Number of houses} \\\\ \\text{in the street}\\end{array} &amp; 30 &amp; 135 &amp; 99 &amp; 24 &amp; 6 &amp; 6\\end{array}\"></span></p>",
+      "<p>The following hypotheses are made</p>",
+      "<p><span data-math=\"H_0\"></span>: the number of televisions in houses in the street is in line with the national average.</p>",
+      "<p><span data-math=\"H_1\"></span>: the number of televisions in houses in the street is not in line with the national average.</p>",
+      "<p>The expected values for the street if <span data-math=\"H_0\"></span> is true are given in the table below</p>",
+      "<p><span data-math=\"\\begin{array}{ccccccc}\\begin{array}{c}\\text{Number of} \\\\ \\text{televisions}\\end{array} &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; \\geq5 \\\\ \\begin{array}{c}\\text{Expected number} \\\\ \\text{of houses in the} \\\\ \\text{street}\\end{array} &amp; 12.9 &amp; 118.2 &amp; 93.9 &amp; 45.6 &amp; 19.5 &amp; 9.9\\end{array}\"></span></p>",
+      "<p>The test statistic is</p>",
+      "<p><span data-math=\"\\chi^2 = \\sum \\frac{(O - E)^2}{E}\"></span></p>",
+      "<p><span data-math=\"= \\frac{(30 - 12.9)^2}{12.9} + \\frac{(135 - 118.2)^2}{118.2} + \\frac{(99 - 93.9)^2}{93.9} + \\frac{(24 - 45.6)^2}{45.6} + \\frac{(6 - 19.5)^2}{19.5} + \\frac{(6 - 9.9)^2}{9.9}\"></span></p>",
+      "<p><span data-math=\"= 46.45 \\text{ (to 2 d.p.)}\"></span></p>",
+      "<p>The number of degrees of freedom is <span data-math=\"6 - 1 = 5\"></span>. At the 5% significance level the critical value is 11.07. Since the test statistic is greater than the critical value there is sufficient evidence to reject the null hypothesis. There is evidence that the number of television in each household is not in line with the national average in this street.</p>",
+      "<p>Alternative version using <span data-math=\"p\"></span>-values:</p>",
+      "<p>Using software, the <span data-math=\"p\"></span>-value for a test statistic of 46.45 with 5 degrees of freedom is less than 0.00001. This means that the probability of obtaining the test statistic 46.45 or a larger value if <span data-math=\"H_0\"></span> is true less than 0.00001. Since 0.00001 &lt; 0.05 there is sufficient evidence to reject the null hypothesis. There is evidence that the number of televisions in houses in the street is not in line with the national average.</p>"
+    ],
+    "id": "im/fs1-3-2/level-1/q3",
+    "sourceNumber": 3,
+    "level": 1,
+    "number": 3
+  },
+  {
+    "question": "<p>The number of complaints received in a day at branches in a major chain of high street banks is given in the table below</p><p><span data-math=\"\\begin{array}{cccccc}\\begin{array}{c}\\text{Number of} \\\\ \\text{complaints}\\end{array} &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; \\text{4 or more} \\\\ \\text{Frequency} &amp; 250 &amp; 130 &amp; 59 &amp; 15 &amp; 7\\end{array}\"></span></p><p>It is hypothesised that the number of complaints is modelled by a Poisson distribution with mean 0.7.</p><p>(i) Show that for this model, the expected number of days for which there are 4 or more complaints is 2.65 to 2 d.p.</p><p>(ii) Using classes for 0, 1, 2 and 3 or more, test, at the 5% level, the hypothesis that the number of complaints is modelled by a Poisson distribution with mean 0.7.</p>",
+    "steps": [
+      "<p>(i) Using <span data-math=\"X \\sim \\text{Po}(0.7)\"></span>, a calculator gives <span data-math=\"P(X \\geq 4) = 1 - P(X \\leq 3) = 0.005753\"></span>.</p>",
+      "<p>The total number of days is 461, so the expected number of days for which there are 4 or more complaints is <span data-math=\"0.005753 \\times 461 = 2.65\"></span> (2 d.p.).</p>",
+      "<p>(ii) Combining the last two classes gives the following observed frequencies:</p>",
+      "<p><span data-math=\"\\begin{array}{ccccc}\\begin{array}{c}\\text{Number of} \\\\ \\text{complaints}\\end{array} &amp; 0 &amp; 1 &amp; 2 &amp; \\text{3 or more} \\\\ \\text{Observed Frequency} &amp; 250 &amp; 130 &amp; 59 &amp; 22\\end{array}\"></span></p>",
+      "<p>The following hypotheses are made</p>",
+      "<p><span data-math=\"H_0\"></span>: the number of complaints is modelled by a Poisson distribution with mean 0.7</p>",
+      "<p><span data-math=\"H_1\"></span>: the number of complaints is not modelled by a Poisson distribution with mean 0.7</p>",
+      "<p>If <span data-math=\"H_0\"></span> is true then the expected frequencies are given below where <span data-math=\"X \\sim \\text{Poisson}(0.7)\"></span></p>",
+      "<p><span data-math=\"\\begin{array}{cc}\\begin{array}{c}\\text{Number of} \\\\ \\text{complaints}\\end{array} &amp; \\text{Expected Frequency} \\\\ 0 &amp; P(X=0) \\times 461 = 228.9 \\\\ 1 &amp; P(X=1) \\times 461 = 160.2 \\\\ 2 &amp; P(X=2) \\times 461 = 56.1 \\\\ \\text{3 or more} &amp; P(X \\geq 3) \\times 461 = 15.7\\end{array}\"></span></p>",
+      "<p>The test statistic is</p>",
+      "<p><span data-math=\"\\chi^2 = \\sum \\frac{(O - E)^2}{E}\"></span></p>",
+      "<p><span data-math=\"= \\frac{(250 - 228.9)^2}{228.9} + \\frac{(130 - 160.2)^2}{160.2} + \\frac{(59 - 56.1)^2}{56.1} + \\frac{(22 - 15.7)^2}{15.7}\"></span></p>",
+      "<p>= 10.3 (to 1 d.p.)</p>",
+      "<p>The number of degrees of freedom is 4 - 1 = 3. At the 5% significance level the critical value is 7.815. Since the test statistic is greater than the critical value there is sufficient evidence to reject the null hypothesis. There is evidence that Poisson distribution with a mean of 0.7 is not a good model for the data.</p>",
+      "<p>Alternative version using p-values:</p>",
+      "<p>Using software, the p-value for a test statistic of 10.3 with 3 degrees of freedom is 0.0162. This means that the probability of obtaining the test statistic 10.3 or a larger value if <span data-math=\"H_0\"></span> is true is 0.0162. Since 0.0162 &lt; 0.05 there is sufficient evidence to reject the null hypothesis. There is evidence that Poisson distribution with a mean of 0.7 is not a good model for the data.</p>"
+    ],
+    "id": "im/fs1-3-2/level-1/q4",
+    "sourceNumber": 4,
+    "level": 1,
+    "number": 4
+  },
+  {
+    "question": "<p>A statistical software package claims to have a random number generator that can simulate a fair die. To investigate this claim the computer generates the outcomes of 600 ‘rolls’ of the so-called fair virtual die. The outcomes are shown in the table below.</p><p><span data-math=\"\\begin{array}{ccccccc}\\text{Outcome} &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 \\\\ \\text{Observed frequency} &amp; 91 &amp; 95 &amp; 110 &amp; 95 &amp; 111 &amp; 98\\end{array}\"></span></p><p>Carry out a hypothesis test at the 1% level to test the claim of the software company.</p>",
+    "steps": [
+      "<p>The following hypotheses are made</p>",
+      "<p><span data-math=\"H_0\"></span>: the software package simulates a fair die</p>",
+      "<p><span data-math=\"H_1\"></span>: the software package does not simulate a fair die</p>",
+      "<p>Expected frequencies if <span data-math=\"H_0\"></span> is true have been added in the last row of the table below.</p>",
+      "<p><span data-math=\"\\begin{array}{ccccccc}\\text{Outcome} &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 \\\\ \\text{Observed Frequency} &amp; 91 &amp; 95 &amp; 110 &amp; 95 &amp; 111 &amp; 98 \\\\ \\text{Expected frequency} &amp; 100 &amp; 100 &amp; 100 &amp; 100 &amp; 100 &amp; 100\\end{array}\"></span></p>",
+      "<p>The test statistic is</p>",
+      "<p><span data-math=\"\\chi^2 = \\sum \\frac{(O - E)^2}{E}\"></span></p>",
+      "<p><span data-math=\"= \\frac{(91 - 100)^2}{100} + \\frac{(95 - 100)^2}{100} + \\frac{(110 - 100)^2}{100} + \\frac{(95 - 100)^2}{100} + \\frac{(111 - 100)^2}{100} + \\frac{(98 - 100)^2}{100}\"></span></p>",
+      "<p><span data-math=\"= 3.56\"></span></p>",
+      "<p>The number of degrees of freedom is 6 - 1 = 5. At the 1% significance level the critical value is 15.09. Since the test statistic is less than the critical value there is not sufficient evidence to reject the null hypothesis. The outcomes are consistent with a fair die.</p>",
+      "<p>Alternative version using <span data-math=\"p\"></span>-values:</p>",
+      "<p>Using software, the <span data-math=\"p\"></span>-value for a test statistic of 3.56 with 5 degrees of freedom is 0.614. This means that the probability of obtaining the test statistic 3.56 or a larger value if <span data-math=\"H_0\"></span> is true is 0.614. Since 0.614 &gt; 0.01 there is not sufficient evidence to reject the null hypothesis. The outcomes are consistent with a fair die.</p>"
+    ],
+    "id": "im/fs1-3-2/level-2/q1",
+    "sourceNumber": 1,
+    "level": 2,
+    "number": 5
+  },
+  {
+    "question": "<p>Clare’s journey to work by car takes her through 5 sets of traffic lights.</p><p>Over a 5 week period, travelling to and from work, she makes 50 journeys. The frequency table for the number of times she has to stop for traffic lights for these journeys is given below.</p><p><span data-math=\"\\begin{array}{ccccccc}\\begin{array}{c}\\text{No of traffic} \\\\ \\text{lights she had to} \\\\ \\text{stop for}\\end{array} &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\\\ \\text{Frequency} &amp; 3 &amp; 7 &amp; 10 &amp; 20 &amp; 7 &amp; 3\\end{array}\"></span></p><p>Test at the 5% significance level whether this can be modelled by a binomial distribution.</p>",
+    "steps": [
+      "<p>The following hypotheses are made</p>",
+      "<p><span data-math=\"H_0\"></span>: the number of traffic lights she has to stop for can be modelled by a binomial distribution</p>",
+      "<p><span data-math=\"H_1\"></span>: the number of traffic lights she has to stop for cannot be modelled by a binomial distribution</p>",
+      "<p>The data itself is used to estimate the probability of success in the binomial distribution. Over the five week period Clare passed through 250 traffic lights. The number at which she had to stop can be calculated using the table below.</p>",
+      "<p><span data-math=\"\\begin{array}{ccccccc}\\begin{array}{c}\\text{No of traffic} \\\\ \\text{lights she had to} \\\\ \\text{stop for}\\end{array} &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\\\ \\text{Frequency} &amp; 3 &amp; 7 &amp; 10 &amp; 20 &amp; 7 &amp; 3\\end{array}\"></span></p>",
+      "<p>as <span data-math=\"(0 \\times 3) + (1 \\times 7) + (2 \\times 10) + (3 \\times 20) + (4 \\times 7) + (5 \\times 3) = 130\"></span>.</p>",
+      "<p>From this, the probability that she has to stop at any given traffic light can be estimated to be <span data-math=\"\\frac{130}{250} = \\frac{13}{25} = 0.52\"></span>.</p>",
+      "<p>The expected frequencies below are therefore calculated using the binomial distribution <span data-math=\"X \\sim \\text{Binomial}(5,0.52)\"></span>. Notice also that the ‘0’ and ‘5’ categories have an expected frequency less than 5 and so are combined with the neighbouring category.</p>",
+      "<p><span data-math=\"\\begin{array}{ccc}\\begin{array}{c}\\text{No of traffic} \\\\ \\text{lights she had to} \\\\ \\text{stop for}\\end{array} &amp; \\text{Observed frequency} &amp; \\text{Expected frequency} \\\\ \\text{less than or equal to 1} &amp; 10 &amp; P(X \\leq 1) \\times 50 = 8.17 \\\\ 2 &amp; 10 &amp; P(X=2) \\times 50 = 14.95 \\\\ 3 &amp; 20 &amp; P(X=3) \\times 50 = 16.20 \\\\ \\text{greater than or equal to 4} &amp; 10 &amp; P(X \\geq 4) \\times 50 = 10.67\\end{array}\"></span></p>",
+      "<p>The test statistic is</p>",
+      "<p><span data-math=\"\\chi^2 = \\sum \\frac{(O - E)^2}{E}\"></span></p>",
+      "<p><span data-math=\"= \\frac{(10 - 8.17)^2}{8.17} + \\frac{(10 - 14.95)^2}{14.95} + \\frac{(20 - 16.2)^2}{16.2} + \\frac{(10 - 10.67)^2}{10.67}\"></span></p>",
+      "<p><span data-math=\"= 2.98\"></span></p>",
+      "<p>Since the probability of success has been estimated using the data and the number of categories after merging is 4, the number of degrees of freedom is <span data-math=\"4 - 1 - 1 = 2\"></span>. At the 5% significance level the critical value is 5.99. Since the test statistic is less than the critical value there is not sufficient evidence to reject the null hypothesis. The counts are consistent with the fitted binomial model.</p>",
+      "<p>Alternative version using <span data-math=\"p\"></span>-values:</p>",
+      "<p>Using software, the <span data-math=\"p\"></span>-value for a test statistic of 2.98 with 2 degrees of freedom is 0.225. This means that the probability of obtaining the test statistic 2.98 or a larger value if <span data-math=\"H_0\"></span> is true is 0.225. Since 0.225 &gt; 0.05 there is not sufficient evidence to reject the null hypothesis. The counts are consistent with the fitted binomial model.</p>"
+    ],
+    "id": "im/fs1-3-2/level-2/q2",
+    "sourceNumber": 2,
+    "level": 2,
+    "number": 6
+  },
+  {
+    "question": "<p>A substance is bombarded with radioactive particles for 200 minutes. It is observed that between 0 and 7 hits are made in any one minute interval with frequencies as shown in the table below.</p><p><span data-math=\"\\begin{array}{ccccccccc}\\text{Hits per minute} &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 \\\\ \\text{Frequency} &amp; 8 &amp; 33 &amp; 43 &amp; 40 &amp; 34 &amp; 22 &amp; 13 &amp; 7\\end{array}\"></span></p><p>Test at the 5% significance level whether this can be modelled by a Poisson distribution.</p>",
+    "steps": [
+      "<p>The following hypotheses are made</p>",
+      "<p><span data-math=\"H_0\"></span>: the number of hits per minute can be modelled by a Poisson distribution</p>",
+      "<p><span data-math=\"H_1\"></span>: the number of hits per minute cannot be modelled by a Poisson distribution</p>",
+      "<p>The data has to be used to estimate the parameter <span data-math=\"\\lambda\"></span> to be used in the Poisson distribution. Using the table below</p>",
+      "<p><span data-math=\"\\begin{array}{ccccccccc}\\text{Hits per minute} &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 \\\\ \\text{Frequency} &amp; 8 &amp; 33 &amp; 43 &amp; 40 &amp; 34 &amp; 22 &amp; 13 &amp; 7\\end{array}\"></span></p>",
+      "<p>the total number of hits was</p>",
+      "<p><span data-math=\"(0 \\times 8) + (1 \\times 33) + (2 \\times 43) + (3 \\times 40) + (4 \\times 34) + (5 \\times 22) + (6 \\times 13) + (7 \\times 7) = 612.\"></span></p>",
+      "<p>So the average number of hits per minute was <span data-math=\"\\frac{612}{200} = 3.06\"></span>.</p>",
+      "<p>The expected frequencies below are therefore calculated using the Poisson distribution <span data-math=\"X \\sim \\text{Poisson}(3.06)\"></span>.</p>",
+      "<p><span data-math=\"\\begin{array}{ccccccccc}\\text{Hits per minute} &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; \\geq7 \\\\ \\text{Observed frequency} &amp; 8 &amp; 33 &amp; 43 &amp; 40 &amp; 34 &amp; 22 &amp; 13 &amp; 7 \\\\ \\text{Expected frequency} &amp; 9.38 &amp; 28.70 &amp; 43.90 &amp; 44.78 &amp; 34.26 &amp; 20.97 &amp; 10.69 &amp; 7.32\\end{array}\"></span></p>",
+      "<p>The test statistic is</p>",
+      "<p><span data-math=\"\\chi^2 = \\sum \\frac{(O - E)^2}{E}\"></span></p>",
+      "<p><span data-math=\"= \\frac{(8 - 9.38)^2}{9.38} + \\frac{(33 - 28.7)^2}{28.7} + \\frac{(43 - 43.9)^2}{43.9} + \\frac{(40 - 44.78)^2}{44.78}\"></span></p>",
+      "<p><span data-math=\"+ \\frac{(34 - 34.26)^2}{34.26} + \\frac{(22 - 20.97)^2}{20.97} + \\frac{(13 - 10.69)^2}{10.69} + \\frac{(7 - 7.32)^2}{7.32}\"></span></p>",
+      "<p><span data-math=\"= 1.94 \\text{ (to 2 d.p.)}\"></span></p>",
+      "<p>Since the mean value for the Poisson distribution has been estimated using the data and the number of categories is 8, the number of degrees of freedom is <span data-math=\"8 - 1 - 1 = 6\"></span>. At the 5% significance level the critical value is 12.592. Since the test statistic is less than the critical value there is not sufficient evidence to reject the null hypothesis. The counts are consistent with the fitted Poisson model.</p>",
+      "<p>Alternative version using <span data-math=\"p\"></span>-values:</p>",
+      "<p>Using software, the <span data-math=\"p\"></span>-value for a test statistic of 1.94 with 6 degrees of freedom is 0.925. This means that the probability of obtaining the test statistic 1.94 or a larger value if <span data-math=\"H_0\"></span> is true is 0.925133. Since 0.925133 &gt; 0.05 there is not sufficient evidence to reject the null hypothesis. The counts are consistent with the fitted Poisson model.</p>"
+    ],
+    "id": "im/fs1-3-2/level-2/q3",
+    "sourceNumber": 3,
+    "level": 2,
+    "number": 7
+  }
+]

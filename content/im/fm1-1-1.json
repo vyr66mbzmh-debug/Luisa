@@ -154,5 +154,42 @@
       "<p><span data-math=\"43\\,800=4900h-64\\,000\\Rightarrow4900h=107\\,800\\Rightarrow h=22\\ \\mathrm m\"></span>.</p>",
       "<p>The height of <span data-math=\"B\"></span> above the ground is <span data-math=\"30-22=8\\ \\mathrm m\"></span>.</p>"
     ]
+  },
+  {
+    "question": "<p>Take <span data-math=\"g = 9.8 \\text{ ms}^{-2}\"></span> throughout this exercise.</p><p>Hardraw Force is a waterfall on the Hardraw Beck in Hardraw Scar, a wooded ravine just outside the hamlet of Hardraw at the foot of Buttertubs Pass and the head of Wensleydale in the Yorkshire Dales. Comprising a single drop of 30 metres from a rocky overhang, Hardraw Force is claimed to be England&#x27;s highest unbroken waterfall – at least discounting underground falls.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch01-s01-l3-waterfall.svg\" alt=\"The water falls vertically through 30 metres.\"></figure><p>If the potential energy lost by the water is all converted to heat, how much warmer is the water at the bottom of the fall than that at the top?</p><p>(It takes 4200 joules of energy to heat 1 kilogram of water by 1 degree Celsius.)</p>",
+    "steps": [
+      "<p>Potential energy lost by each kg of water <span data-math=\"= 1 \\times 9.8 \\times 30 = 294\"></span> J</p>",
+      "<p>4200 J raises temperature by 1 degree Celsius</p>",
+      "<p>so 294 J raises temperature by <span data-math=\"\\frac{294}{4200} = 0.07\"></span> degrees Celsius.</p>"
+    ],
+    "id": "im/fm1-1-1/level-3/q1",
+    "sourceNumber": 1,
+    "level": 3,
+    "number": 13
+  },
+  {
+    "question": "<p>Take <span data-math=\"g = 9.8 \\text{ ms}^{-2}\"></span> throughout this exercise.</p><p>Two designs (P1 and P2) are under consideration for a new underground railway which connects two stations (below A and F) at the same height. For comparison purposes the line is divided into sections as shown in the figure, and the letters <span data-math=\"h, k\"></span> and <span data-math=\"m\"></span> denote the section lengths.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch01-s01-l3-railway.svg\" alt=\"Level and dipped railway tracks between stations A and F, with the five section lengths labelled.\"></figure><p>The first proposal is simply a straight and level line (P1) directly between the two stations (from left to right in the figure); the second (P2, shown below P1 in the figure for comparison purposes, but actually starting and finishing at the same height) entails a loss of height and regain over the sections from B to C and from D to E respectively. In each case the train is accelerated to the speed <span data-math=\"u\"></span> over the first section from A to B and allowed to proceed under gravity between B, C, D and E, after which it brakes smoothly from E to the station stop F.</p><p>(a) Model a train as a particle which travels along the line with negligible resistance except when braking and discount the time over the sections BC and DE. Use energy to find the speed on the straight section CD on the second model (P2), and hence find an expression for how much faster the second proposal is for the journey time than the first.</p><p>(b) Use constant acceleration equations to find the time for the sloping sections (inclined in both cases at angle <span data-math=\"\\alpha\"></span> to the horizontal) and hence correct your estimate for (a).</p><p>(c) Comment on the validity of the particle model for a complete train in such a context.</p>",
+    "steps": [
+      "<p>(a) P.E. lost between B and C <span data-math=\"= mgk \\tan \\alpha\"></span></p>",
+      "<p>K.E. gained between B and C <span data-math=\"= \\frac{1}{2} m(v^2 - u^2)\"></span></p>",
+      "<p><span data-math=\"\\frac{1}{2} m(v^2 - u^2) = mgk \\tan \\alpha\"></span></p>",
+      "<p><span data-math=\"v^2 = u^2 + 2gk \\tan \\alpha\"></span></p>",
+      "<p>Time taken along CD for P1 <span data-math=\"= \\frac{m}{u}\"></span></p>",
+      "<p>Time taken along CD for P2 <span data-math=\"= \\frac{m}{\\sqrt{u^2 + 2gk \\tan \\alpha}}\"></span></p>",
+      "<p>Time saved <span data-math=\"= m \\left( \\frac{1}{u} - \\frac{1}{\\sqrt{u^2 + 2gk \\tan \\alpha}} \\right)\"></span></p>",
+      "<p>(b) For BC for P1, acceleration is zero so <span data-math=\"t = \\frac{k}{u}\"></span></p>",
+      "<p>For BC for P2, <span data-math=\"a = g \\sin \\alpha\"></span></p>",
+      "<p>so <span data-math=\"v = u + at\"></span></p>",
+      "<p><span data-math=\"t = \\frac{\\sqrt{u^2 + 2gk \\tan \\alpha} - u}{g \\sin \\alpha}\"></span></p>",
+      "<p>Time difference <span data-math=\"= \\frac{k}{u} - \\frac{\\sqrt{u^2 + 2gk \\tan \\alpha} - u}{g \\sin \\alpha}\"></span></p>",
+      "<p>This is the same for section DE</p>",
+      "<p>So total time saved</p>",
+      "<p><span data-math=\"= m \\left( \\frac{1}{u} - \\frac{1}{\\sqrt{u^2 + 2gk \\tan \\alpha}} \\right) + 2 \\left( \\frac{k}{u} - \\frac{\\sqrt{u^2 + 2gk \\tan \\alpha} - u}{g \\sin \\alpha} \\right)\"></span></p>",
+      "<p>(c) The particle model is not realistic at the points of transition between sections, but provided that <span data-math=\"k\"></span> and <span data-math=\"m\"></span> are large in comparison with the train’s length, the model will give realistic results.</p>"
+    ],
+    "id": "im/fm1-1-1/level-3/q2",
+    "sourceNumber": 2,
+    "level": 3,
+    "number": 14
   }
 ]

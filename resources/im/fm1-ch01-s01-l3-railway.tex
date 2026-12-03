@@ -1,0 +1,9 @@
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}\begin{tikzpicture}[>=stealth]
+\draw[green!45!black, thick] (0,1)--(8,1) node[right]{P1};
+\draw[blue,thick] (0,0)--(1.4,0)--(2.8,-.7)--(5.2,-.7)--(6.6,0)--(8,0) node[right]{P2};
+\foreach \x/\t in {0/A,1.4/B,2.8/C,5.2/D,6.6/E,8/F}{\draw[dashed,gray] (\x,-.85)--(\x,1.35) node[above,black]{\t};}
+\foreach \x/\t in {.7/h,2.1/k,4/m,5.9/k,7.3/h}{\node[above] at (\x,1){$\t$};}
+\draw[dotted] (1.4,0)--(2.8,0) (5.2,0)--(6.6,0);
+\node at (2.32,-.18){$\alpha$};\node at (5.64,-.18){$\alpha$};
+\end{tikzpicture}\end{document}

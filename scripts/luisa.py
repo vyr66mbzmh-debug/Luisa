@@ -446,8 +446,8 @@ def build(root=ROOT, output=None, profile='owner'):
     return output
 
 
-def compact_pages_upload(directory):
-    """Keep every public image URL and its manifest hash, using Pages' same-origin rewrites."""
+def compact_pages_upload(directory, file_limit=20000):
+    """Preserve public URLs and manifest hashes with same-origin Pages rewrites."""
     manifest = json.loads((directory / 'build-manifest.json').read_text())
     if manifest['edition'] != 'owner':
         raise ValueError('Pages packaging requires the owner edition')
@@ -461,16 +461,32 @@ def compact_pages_upload(directory):
     redirects = directory / '_redirects'
     if redirects.exists():
         raise ValueError('Existing Pages routing rules must be preserved before adding image aliases')
-    if len(aliases) > 2000:
-        raise ValueError('Too many static Pages rewrite rules')
-    count = sum(p.is_file() for p in directory.rglob('*')) - len(aliases) + bool(aliases)
-    if count > 20000:
-        raise ValueError(f'Pages upload exceeds 20000 files after sharing duplicate images: {count}')
+    image_count = len(aliases)
+    physical_count = sum(p.is_file() for p in directory.rglob('*'))
+    if physical_count - image_count + bool(aliases) > file_limit:
+        files = manifest['files']
+        library = json.loads((directory / 'data.js').read_text().split('=', 1)[1].strip().rstrip(';'))
+        downloads = library['printDownloads']
+        for source in sorted(downloads, key=lambda path: (files[path]['bytes'], path)):
+            target = downloads[source]
+            if (not re.fullmatch(r'printouts/[a-zA-Z0-9_./-]+\.pdf', source)
+                    or source.startswith('printouts/named/')
+                    or not re.fullmatch(r'printouts/named/[a-zA-Z0-9_. -]+\.pdf', target)):
+                continue
+            if files[source] != files[target]:
+                raise ValueError('Named PDF differs from its source: ' + source)
+            aliases[source] = target
+            if physical_count - len(aliases) + 1 <= file_limit:
+                break
+    count = physical_count - len(aliases) + bool(aliases)
+    if count > file_limit or len(aliases) > 2000:
+        raise ValueError(f'Pages upload requires {count} files and {len(aliases)} rewrite rules')
     if aliases:
-        redirects.write_text(''.join(f'/{alias} /{original} 200\n' for alias, original in aliases.items()))
+        redirects.write_text(''.join(
+            f'/{alias} /{urllib.parse.quote(original)} 200\n' for alias, original in aliases.items()))
         for alias in aliases:
             (directory / alias).unlink()
-    emit('pages_upload_ready', files=count, image_aliases=len(aliases))
+    emit('pages_upload_ready', files=count, image_aliases=image_count, pdf_aliases=len(aliases) - image_count)
 
 
 def check_artifact(directory, profile, root=ROOT):

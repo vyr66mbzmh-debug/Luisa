@@ -202,7 +202,7 @@ class PapersPrintTests(unittest.TestCase):
 
     def test_all_eligible_long_sources_preserve_content_and_fit(self):
         rejected = {r['id'] for r in json.loads((ROOT / 'docs/evidence/v057-papers-print.json').read_text())['promptAudit']['rejections']}
-        allowed = {(r['skill'], r['question']) for r in json.loads((ROOT / 'textbook-catalogue.json').read_text())['questions']}
+        allowed = {(r['skill'], r['question']) for r in json.loads((ROOT / 'textbook-catalogue.json').read_text())['questions'] if r.get('eligibility') != 'integral'}
         rows = [row(skill, number) for skill, number in sorted(allowed) if row(skill, number)['id'] in rejected]
         self.assertEqual(len(rows), 271)
         for layout, offset in [(layout, offset) for layout in ('one', 'condensed') for offset in range(0, len(rows), 10)]:
@@ -1141,7 +1141,7 @@ class PapersPrintTests(unittest.TestCase):
         for meta in catalogue:
             if meta['kind'] == 'exercise':
                 by_path.setdefault(meta['dataPath'], []).append(meta)
-        self.assertEqual(len(by_path), 337)
+        self.assertEqual(len(by_path), 337 + 18)
         for path, metas in sorted(by_path.items()):
             payload = {row['id']: row for row in json.loads((ROOT / path).read_text())}
             rows = [dict(meta, **{k:v for k,v in payload[meta['id']].items() if k != 'id'},
@@ -1197,7 +1197,7 @@ class PapersPrintTests(unittest.TestCase):
         for meta in catalogue:
             if meta['kind'] == 'assessment' and meta['markScheme'] == 'editorial':
                 by_path.setdefault(meta['dataPath'], []).append(meta)
-        self.assertEqual(len(by_path), 58)
+        self.assertEqual(len(by_path), 58 + 10)
         self.assertEqual(sum(q['kind'] == 'assessment' and q['markScheme'] == 'none' for q in catalogue), 4)
         for path, metas in sorted(by_path.items()):
             payload = {row['id']: row for row in json.loads((ROOT / path).read_text())}

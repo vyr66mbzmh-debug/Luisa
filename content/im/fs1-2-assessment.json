@@ -1,0 +1,258 @@
+[
+  {
+    "question": "<p>The number of hits on a website is recorded. Over a long period of time the mean number of hits per hour is 6.9.</p><p>(i) Explain briefly why the number of hits per unit time could be modelled by a Poisson distribution. [2]</p><p>(ii) Assuming a Poisson model, calculate the probability that the website has</p><p>(A) exactly 6 hits in an hour,</p><p>(B) exactly 3 hits in each of two successive 30-minute intervals. [6]</p>",
+    "steps": [
+      "<p>(i) The hits on the website are random, independent events. There is a uniform mean rate of occurrence of hits.</p>",
+      "<p>(ii) (A) Mean number of hits per hour = 6.9</p>",
+      "<p><span data-math=\"P(\\text{exactly 6 hits in one hour}) = e^{-6.9} \\frac{6.9^6}{6!} = 0.151\"></span></p>",
+      "<p>(B) Mean number of hits in a 30-minute interval = 3.45</p>",
+      "<p><span data-math=\"P(\\text{exactly 3 hits in 30 minutes}) = e^{-3.45} \\frac{3.45^3}{3!}\"></span></p>",
+      "<p><span data-math=\"P(\\text{exactly 3 hits in each of two 30-min intervals}) = \\left( e^{-3.45} \\frac{3.45^3}{3!} \\right)^2 = 0.0472\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i) The hits on the website are random, independent events. There is a uniform mean rate of occurrence of hits.</p>",
+      "<p>(ii) (A) Mean number of hits per hour = 6.9</p>",
+      "<p><span data-math=\"P(\\text{exactly 6 hits in one hour}) = e^{-6.9} \\frac{6.9^6}{6!} = 0.151\"></span></p>",
+      "<p>(B) Mean number of hits in a 30-minute interval = 3.45</p>",
+      "<p><span data-math=\"P(\\text{exactly 3 hits in 30 minutes}) = e^{-3.45} \\frac{3.45^3}{3!}\"></span></p>",
+      "<p><span data-math=\"P(\\text{exactly 3 hits in each of two 30-min intervals}) = \\left( e^{-3.45} \\frac{3.45^3}{3!} \\right)^2 = 0.0472\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) [B1] Random independent hits.</p><p>[B1] Constant average rate.</p>",
+      "<p>(ii) [M1] Model one hour as Po(6.9).</p><p>[A1] Suitable mass for 6.</p><p>[A1] 0.151.</p><p>[M1] Rescale to Po(3.45).</p><p>[M1] Multiply independent equal half-hour probabilities.</p><p>[A1] [exp(−3.45)3.45³/3!]²≈0.0472.</p>"
+    ],
+    "combinedSolutionSteps": [
+      "<p>(i) The hits on the website are random, independent events. There is a uniform mean rate of occurrence of hits.</p><details><summary>[B1] [B1]</summary><p>(i) [B1] Random independent hits.</p><p>[B1] Constant average rate.</p></details>",
+      "<p>(ii) (A) Mean number of hits per hour = 6.9</p>",
+      "<p><span data-math=\"P(\\text{exactly 6 hits in one hour}) = e^{-6.9} \\frac{6.9^6}{6!} = 0.151\"></span></p>",
+      "<p>(B) Mean number of hits in a 30-minute interval = 3.45</p>",
+      "<p><span data-math=\"P(\\text{exactly 3 hits in 30 minutes}) = e^{-3.45} \\frac{3.45^3}{3!}\"></span></p>",
+      "<p><span data-math=\"P(\\text{exactly 3 hits in each of two 30-min intervals}) = \\left( e^{-3.45} \\frac{3.45^3}{3!} \\right)^2 = 0.0472\"></span></p><details><summary>[M1] [A1] [A1] [M1] [M1] [A1]</summary><p>(ii) [M1] Model one hour as Po(6.9).</p><p>[A1] Suitable mass for 6.</p><p>[A1] 0.151.</p><p>[M1] Rescale to Po(3.45).</p><p>[M1] Multiply independent equal half-hour probabilities.</p><p>[A1] [exp(−3.45)3.45³/3!]²≈0.0472.</p></details>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "id": "im/fs1-2/assessment/q1",
+    "sourceNumber": 1,
+    "difficulty": "easy",
+    "number": 1
+  },
+  {
+    "question": "<p>A student keeps a record of the number of items of junk mail which she receives each day in the post. She does not include Sundays or public holidays when there is no mail delivery.</p><p>(i) Explain why a Poisson distribution might provide a suitable model for the number of items of junk mail which arrive on a particular day. [2]</p><p>(ii) The results recorded by the student over a randomly selected sample of 100 days are given below.</p><p><span data-math=\"\\begin{array}{ccccccc}\\begin{array}{c}\\text{Number of items} \\\\ \\text{of junk mail}\\end{array} &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; \\geq 5 \\\\ \\text{Number of days} &amp; 29 &amp; 31 &amp; 25 &amp; 11 &amp; 4 &amp; 0\\end{array}\"></span></p><p>Show that the mean of these data is 1.3 and calculate the variance. [3]</p><p>(iii) Do your calculations in part (ii) support the suggestion that a Poisson distribution is a suitable model? Explain your answer. [1]</p><p>(iv) Use suitable Poisson distributions to find the probability of</p><p>(A) receiving exactly 2 items of junk mail on a particular day,</p><p>(B) receiving more than 8 items of junk mail in a period of five days. [5]</p>",
+    "steps": [
+      "<p>(i) There is a constant mean rate of arrival. Junk mail is likely to arrive randomly and independently.</p>",
+      "<p>(ii) Mean = <span data-math=\"\\frac{(0 \\times 29) + (1 \\times 31) + (2 \\times 25) + (3 \\times 11) + (4 \\times 4)}{100} = \\frac{130}{100} = 1.3\"></span></p>",
+      "<p>Variance = <span data-math=\"\\frac{(0^2 \\times 29) + (1^2 \\times 31) + (2^2 \\times 25) + (3^2 \\times 11) + (4^2 \\times 4)}{100} - 1.3^2\"></span></p>",
+      "<p><span data-math=\"= \\frac{294}{100} - 1.3^2\"></span></p>",
+      "<p><span data-math=\"= 1.25\"></span></p>",
+      "<p>(iii) Yes, since the mean and the variance are quite close, and the mean and variance of a Poisson distribution are equal.</p>",
+      "<p>(iv) (A) Let <span data-math=\"X\"></span> be the number of items of junk mail on a particular day <span data-math=\"X \\sim \\text{Po}(1.3)\"></span></p>",
+      "<p><span data-math=\"P(X = 2) = \\frac{e^{-1.3} \\times 1.3^2}{2!} = 0.230 \\text{ (3 s.f.)}\"></span></p>",
+      "<p>(B) Let <span data-math=\"Y\"></span> be the number of items of junk mail in a period of five days <span data-math=\"Y \\sim \\text{Po}(6.5)\"></span></p>",
+      "<p><span data-math=\"P(Y &gt; 8) = 1 - P(Y \\leq 8) = 1 - 0.7916 = 0.2084 \\text{ (4 d.p.)}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i) There is a constant mean rate of arrival. Junk mail is likely to arrive randomly and independently.</p>",
+      "<p>(ii) Mean = <span data-math=\"\\frac{(0 \\times 29) + (1 \\times 31) + (2 \\times 25) + (3 \\times 11) + (4 \\times 4)}{100} = \\frac{130}{100} = 1.3\"></span></p>",
+      "<p>Variance = <span data-math=\"\\frac{(0^2 \\times 29) + (1^2 \\times 31) + (2^2 \\times 25) + (3^2 \\times 11) + (4^2 \\times 4)}{100} - 1.3^2\"></span></p>",
+      "<p><span data-math=\"= \\frac{294}{100} - 1.3^2\"></span></p>",
+      "<p><span data-math=\"= 1.25\"></span></p>",
+      "<p>(iii) Yes, since the mean and the variance are quite close, and the mean and variance of a Poisson distribution are equal.</p>",
+      "<p>(iv) (A) Let <span data-math=\"X\"></span> be the number of items of junk mail on a particular day <span data-math=\"X \\sim \\text{Po}(1.3)\"></span></p>",
+      "<p><span data-math=\"P(X = 2) = \\frac{e^{-1.3} \\times 1.3^2}{2!} = 0.230 \\text{ (3 s.f.)}\"></span></p>",
+      "<p>(B) Let <span data-math=\"Y\"></span> be the number of items of junk mail in a period of five days <span data-math=\"Y \\sim \\text{Po}(6.5)\"></span></p>",
+      "<p><span data-math=\"P(Y &gt; 8) = 1 - P(Y \\leq 8) = 1 - 0.7916 = 0.2084 \\text{ (4 d.p.)}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) [B1] Constant rate.</p><p>[B1] Random independent arrivals.</p>",
+      "<p>(ii) [M1] Weighted sum and divide by 100.</p><p>[A1] Derive 1.3.</p><p>[A1] Variance 294/100−1.3²=1.25.</p>",
+      "<p>(iii) [B1] Mean and variance are close, supporting the Poisson model.</p>",
+      "<p>(iv) [M1] Model one day by Po(1.3).</p><p>[A1] P(X=2)=0.230.</p><p>[M1] Use Po(6.5) for five days.</p><p>[M1] Use upper complement past 8.</p><p>[A1] 0.2084.</p>"
+    ],
+    "combinedSolutionSteps": [
+      "<p>(i) There is a constant mean rate of arrival. Junk mail is likely to arrive randomly and independently.</p><details><summary>[B1] [B1]</summary><p>(i) [B1] Constant rate.</p><p>[B1] Random independent arrivals.</p></details>",
+      "<p>(ii) Mean = <span data-math=\"\\frac{(0 \\times 29) + (1 \\times 31) + (2 \\times 25) + (3 \\times 11) + (4 \\times 4)}{100} = \\frac{130}{100} = 1.3\"></span></p>",
+      "<p>Variance = <span data-math=\"\\frac{(0^2 \\times 29) + (1^2 \\times 31) + (2^2 \\times 25) + (3^2 \\times 11) + (4^2 \\times 4)}{100} - 1.3^2\"></span></p>",
+      "<p><span data-math=\"= \\frac{294}{100} - 1.3^2\"></span></p>",
+      "<p><span data-math=\"= 1.25\"></span></p><details><summary>[M1] [A1] [A1]</summary><p>(ii) [M1] Weighted sum and divide by 100.</p><p>[A1] Derive 1.3.</p><p>[A1] Variance 294/100−1.3²=1.25.</p></details>",
+      "<p>(iii) Yes, since the mean and the variance are quite close, and the mean and variance of a Poisson distribution are equal.</p><details><summary>[B1]</summary><p>(iii) [B1] Mean and variance are close, supporting the Poisson model.</p></details>",
+      "<p>(iv) (A) Let <span data-math=\"X\"></span> be the number of items of junk mail on a particular day <span data-math=\"X \\sim \\text{Po}(1.3)\"></span></p>",
+      "<p><span data-math=\"P(X = 2) = \\frac{e^{-1.3} \\times 1.3^2}{2!} = 0.230 \\text{ (3 s.f.)}\"></span></p>",
+      "<p>(B) Let <span data-math=\"Y\"></span> be the number of items of junk mail in a period of five days <span data-math=\"Y \\sim \\text{Po}(6.5)\"></span></p>",
+      "<p><span data-math=\"P(Y &gt; 8) = 1 - P(Y \\leq 8) = 1 - 0.7916 = 0.2084 \\text{ (4 d.p.)}\"></span></p><details><summary>[M1] [A1] [M1] [M1] [A1]</summary><p>(iv) [M1] Model one day by Po(1.3).</p><p>[A1] P(X=2)=0.230.</p><p>[M1] Use Po(6.5) for five days.</p><p>[M1] Use upper complement past 8.</p><p>[A1] 0.2084.</p></details>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "id": "im/fs1-2/assessment/q2",
+    "sourceNumber": 2,
+    "difficulty": "easy",
+    "number": 2
+  },
+  {
+    "question": "<p>A pharmaceutical company has developed a new drug which is effective for 94% of patients. The drug is administered to various groups of patients. For any group of patients, let <span data-math=\"X\"></span> represent the number for whom the drug is effective and <span data-math=\"Y\"></span> represent the number for whom the drug is not effective.</p><p>(i) In one week, 10 patients are given the drug. State the exact distribution of <span data-math=\"X\"></span>. Hence calculate the probability that the drug is effective for at least 9 of the patients. [4]</p><p>(ii) In one month, 50 patients are given the drug. Use a Poisson approximation for <span data-math=\"Y\"></span> to calculate the probability that the drug is not effective for 5 or fewer patients. [3]</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"X \\sim B(10, 0.94)\"></span></p>",
+      "<p><span data-math=\"P(X \\geq 9) = P(X = 9) + P(X = 10)\"></span></p>",
+      "<p><span data-math=\"= 10(0.94)^9(0.06)^{1} + 0.94^{10}\"></span></p>",
+      "<p><span data-math=\"= 0.882\"></span></p>",
+      "<p>(ii) Mean <span data-math=\"= 50 \\times 0.06 = 3\"></span></p>",
+      "<p>Approximating distribution is <span data-math=\"Y \\sim Po(3)\"></span></p>",
+      "<p>Using tables <span data-math=\"P(Y \\leq 5) = 0.9161\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i) <span data-math=\"X \\sim B(10, 0.94)\"></span></p>",
+      "<p><span data-math=\"P(X \\geq 9) = P(X = 9) + P(X = 10)\"></span></p>",
+      "<p><span data-math=\"= 10(0.94)^9(0.06)^{1} + 0.94^{10}\"></span></p>",
+      "<p><span data-math=\"= 0.882\"></span></p>",
+      "<p>(ii) Mean <span data-math=\"= 50 \\times 0.06 = 3\"></span></p>",
+      "<p>Approximating distribution is <span data-math=\"Y \\sim Po(3)\"></span></p>",
+      "<p>Using tables <span data-math=\"P(Y \\leq 5) = 0.9161\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) [B1] X~B(10,0.94).</p><p>[M1] P(X≥9) as sum of final two masses.</p><p>[A1] Correct expression including coefficient 10.</p><p>[A1] 0.882.</p>",
+      "<p>(ii) [M1] Approximate failures at p=.06.</p><p>[A1] Po(3).</p><p>[A1] P(Y≤5)=0.9161.</p>"
+    ],
+    "combinedSolutionSteps": [
+      "<p>(i) <span data-math=\"X \\sim B(10, 0.94)\"></span></p>",
+      "<p><span data-math=\"P(X \\geq 9) = P(X = 9) + P(X = 10)\"></span></p>",
+      "<p><span data-math=\"= 10(0.94)^9(0.06)^{1} + 0.94^{10}\"></span></p>",
+      "<p><span data-math=\"= 0.882\"></span></p><details><summary>[B1] [M1] [A1] [A1]</summary><p>(i) [B1] X~B(10,0.94).</p><p>[M1] P(X≥9) as sum of final two masses.</p><p>[A1] Correct expression including coefficient 10.</p><p>[A1] 0.882.</p></details>",
+      "<p>(ii) Mean <span data-math=\"= 50 \\times 0.06 = 3\"></span></p>",
+      "<p>Approximating distribution is <span data-math=\"Y \\sim Po(3)\"></span></p>",
+      "<p>Using tables <span data-math=\"P(Y \\leq 5) = 0.9161\"></span></p><details><summary>[M1] [A1] [A1]</summary><p>(ii) [M1] Approximate failures at p=.06.</p><p>[A1] Po(3).</p><p>[A1] P(Y≤5)=0.9161.</p></details>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "id": "im/fs1-2/assessment/q3",
+    "sourceNumber": 3,
+    "difficulty": "medium",
+    "number": 3
+  },
+  {
+    "question": "<p>A manufacturer produces computer monitor screens in which the picture is composed of 780 000 pixels. On average 1 in 500 000 of these pixels is faulty. Let <span data-math=\"X\"></span> represent the number of faulty pixels in one monitor screen.</p><p>(i) State the condition required for <span data-math=\"X\"></span> to be binomially distributed. [1]</p><p>(ii) Explain why a Poisson distribution provides a good approximation for <span data-math=\"X\"></span>. State the mean of this Poisson distribution. [2]</p><p>(iii) Hence find the probability that a randomly selected monitor screen has</p><p>(A) exactly one faulty pixel,</p><p>(B) at least two faulty pixels. [5]</p><p>(iv) A retailer orders a batch of five monitor screens from the manufacturer. (The batch may be regarded as a random sample.) Find the probability that exactly one of the five monitor screens has at least two faulty pixels. [3]</p><p>(v) The manufacturer wishes to improve quality so that 90% of the monitor screens have no faulty pixels at all. To what value must the manufacturer reduce the probability of a pixel being faulty in order to achieve this? [3]</p>",
+    "steps": [
+      "<p>(i) The event that any given pixel is faulty is independent of whether any other pixel is faulty.</p>",
+      "<p>(ii) The number of pixels, <span data-math=\"n\"></span>, is large, and the probability, <span data-math=\"p\"></span>, that a pixel is faulty is small, and <span data-math=\"np\"></span> is not large.</p>",
+      "<p><span data-math=\"\\text{Mean} = np = 780000 \\times \\frac{1}{500000} = 1.56\"></span></p>",
+      "<p>(iii) (A) <span data-math=\"P(\\text{exactly one faulty pixel}) = e^{-1.56} \\frac{1.56}{1} = 0.328\"></span></p>",
+      "<p>(B) <span data-math=\"P(\\text{at least two faulty pixels}) = 1 - e^{-1.56} - e^{-1.56} \\frac{1.56}{1}\"></span></p>",
+      "<p><span data-math=\"= 0.462\"></span></p>",
+      "<p>(iv) <span data-math=\"P(\\text{exactly one has at least two faulty pixels}) = 5 \\times 0.462 \\times 0.538^4\"></span></p>",
+      "<p><span data-math=\"\\approx 0.194\"></span> using rounded component probabilities. With <span data-math=\"q=1-e^{-1.56}(1+1.56)\"></span> retained throughout, <span data-math=\"5q(1-q)^4=0.193474\\ldots\"></span>.</p>",
+      "<p>(v) <span data-math=\"P(X = 0) = 0.9\"></span></p>",
+      "<p><span data-math=\"e^{-\\lambda} = 0.9\"></span></p>",
+      "<p><span data-math=\"-\\lambda = \\ln 0.9\"></span></p>",
+      "<p><span data-math=\"\\lambda = 0.105\"></span></p>",
+      "<p><span data-math=\"p \\times 780000 = 0.105\"></span></p>",
+      "<p><span data-math=\"p = 0.000000135\"></span> or <span data-math=\"1.35 \\times 10^{-7}\"></span></p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i) The event that any given pixel is faulty is independent of whether any other pixel is faulty.</p>",
+      "<p>(ii) The number of pixels, <span data-math=\"n\"></span>, is large, and the probability, <span data-math=\"p\"></span>, that a pixel is faulty is small, and <span data-math=\"np\"></span> is not large.</p>",
+      "<p><span data-math=\"\\text{Mean} = np = 780000 \\times \\frac{1}{500000} = 1.56\"></span></p>",
+      "<p>(iii) (A) <span data-math=\"P(\\text{exactly one faulty pixel}) = e^{-1.56} \\frac{1.56}{1} = 0.328\"></span></p>",
+      "<p>(B) <span data-math=\"P(\\text{at least two faulty pixels}) = 1 - e^{-1.56} - e^{-1.56} \\frac{1.56}{1}\"></span></p>",
+      "<p><span data-math=\"= 0.462\"></span></p>",
+      "<p>(iv) <span data-math=\"P(\\text{exactly one has at least two faulty pixels}) = 5 \\times 0.462 \\times 0.538^4\"></span></p>",
+      "<p><span data-math=\"\\approx 0.194\"></span> using rounded component probabilities. With <span data-math=\"q=1-e^{-1.56}(1+1.56)\"></span> retained throughout, <span data-math=\"5q(1-q)^4=0.193474\\ldots\"></span>.</p>",
+      "<p>(v) <span data-math=\"P(X = 0) = 0.9\"></span></p>",
+      "<p><span data-math=\"e^{-\\lambda} = 0.9\"></span></p>",
+      "<p><span data-math=\"-\\lambda = \\ln 0.9\"></span></p>",
+      "<p><span data-math=\"\\lambda = 0.105\"></span></p>",
+      "<p><span data-math=\"p \\times 780000 = 0.105\"></span></p>",
+      "<p><span data-math=\"p = 0.000000135\"></span> or <span data-math=\"1.35 \\times 10^{-7}\"></span></p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) [B1] Independent faulty-pixel indicators with the common stated probability.</p>",
+      "<p>(ii) [B1] Large n and small p.</p><p>[B1] Np=1.56.</p>",
+      "<p>(iii) [M1] Poisson mass at 1.</p><p>[A1] 0.328.</p><p>[M1] Complement for ≥2.</p><p>[A1] Subtract masses at 0 and 1.</p><p>[A1] Q≈0.462052.</p>",
+      "<p>(iv) [M1] Binomial model for five screens.</p><p>[M1] One affected screen in any position.</p><p>[A1] 5q(1−q)⁴.</p>",
+      "<p>(v) [M1] Solve exp(−λ)=0.9.</p><p>[A1] Λ=−ln(0.9).</p><p>[A1] Fault probability ≈1.35×10⁻⁷.</p>"
+    ],
+    "combinedSolutionSteps": [
+      "<p>(i) The event that any given pixel is faulty is independent of whether any other pixel is faulty.</p><details><summary>[B1]</summary><p>(i) [B1] Independent faulty-pixel indicators with the common stated probability.</p></details>",
+      "<p>(ii) The number of pixels, <span data-math=\"n\"></span>, is large, and the probability, <span data-math=\"p\"></span>, that a pixel is faulty is small, and <span data-math=\"np\"></span> is not large.</p>",
+      "<p><span data-math=\"\\text{Mean} = np = 780000 \\times \\frac{1}{500000} = 1.56\"></span></p><details><summary>[B1] [B1]</summary><p>(ii) [B1] Large n and small p.</p><p>[B1] Np=1.56.</p></details>",
+      "<p>(iii) (A) <span data-math=\"P(\\text{exactly one faulty pixel}) = e^{-1.56} \\frac{1.56}{1} = 0.328\"></span></p>",
+      "<p>(B) <span data-math=\"P(\\text{at least two faulty pixels}) = 1 - e^{-1.56} - e^{-1.56} \\frac{1.56}{1}\"></span></p>",
+      "<p><span data-math=\"= 0.462\"></span></p><details><summary>[M1] [A1] [M1] [A1] [A1]</summary><p>(iii) [M1] Poisson mass at 1.</p><p>[A1] 0.328.</p><p>[M1] Complement for ≥2.</p><p>[A1] Subtract masses at 0 and 1.</p><p>[A1] Q≈0.462052.</p></details>",
+      "<p>(iv) <span data-math=\"P(\\text{exactly one has at least two faulty pixels}) = 5 \\times 0.462 \\times 0.538^4\"></span></p>",
+      "<p><span data-math=\"\\approx 0.194\"></span> using rounded component probabilities. With <span data-math=\"q=1-e^{-1.56}(1+1.56)\"></span> retained throughout, <span data-math=\"5q(1-q)^4=0.193474\\ldots\"></span>.</p><details><summary>[M1] [M1] [A1]</summary><p>(iv) [M1] Binomial model for five screens.</p><p>[M1] One affected screen in any position.</p><p>[A1] 5q(1−q)⁴.</p></details>",
+      "<p>(v) <span data-math=\"P(X = 0) = 0.9\"></span></p>",
+      "<p><span data-math=\"e^{-\\lambda} = 0.9\"></span></p>",
+      "<p><span data-math=\"-\\lambda = \\ln 0.9\"></span></p>",
+      "<p><span data-math=\"\\lambda = 0.105\"></span></p>",
+      "<p><span data-math=\"p \\times 780000 = 0.105\"></span></p>",
+      "<p><span data-math=\"p = 0.000000135\"></span> or <span data-math=\"1.35 \\times 10^{-7}\"></span></p><details><summary>[M1] [A1] [A1]</summary><p>(v) [M1] Solve exp(−λ)=0.9.</p><p>[A1] Λ=−ln(0.9).</p><p>[A1] Fault probability ≈1.35×10⁻⁷.</p></details>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "id": "im/fs1-2/assessment/q4",
+    "sourceNumber": 4,
+    "difficulty": "medium",
+    "number": 4
+  },
+  {
+    "question": "<p>A roller coaster ride has a safety system to detect faults.</p><p>(i) State conditions for a Poisson distribution to be a suitable model for the number of faults occurring on a randomly selected day. [2]</p><p>Faults are detected at an average rate of 0.15 per day. You may assume that a Poisson distribution is a suitable model.</p><p>(ii) Find the probability that on a randomly chosen day there are</p><p>(A) no faults</p><p>(B) at least 2 faults. [4]</p><p>(iii) Find the probability that, in a randomly chosen period of 30 days, there are at most 3 faults. [3]</p><p>The ride is given a complete overhaul, which the operator hopes will result in a reduction in the number of faults detected.</p><p>(iv) Over a period of 30 days following the overhaul, just one fault is detected. Test, at the 5% level, whether there has been a reduction in the mean number of faults in a 30 day period. [6]</p>",
+    "steps": [
+      "<p>(i) The faults must occur randomly and independently.</p>",
+      "<p>The mean rate at which the faults occurs must be uniform.</p>",
+      "<p>(ii) Let <span data-math=\"X\"></span> be the number of faults in a randomly chosen day.</p>",
+      "<p><span data-math=\"X \\sim Po(0.15)\"></span></p>",
+      "<p>(A) <span data-math=\"P(X = 0) = e^{-0.15} = 0.861\"></span> (3 s.f.)</p>",
+      "<p>(B) <span data-math=\"P(X \\geq 2) = 1 - P(X \\leq 1) = 1 - e^{-0.15} - 0.15e^{-0.15} = 0.0102\"></span> (3 s.f.)</p>",
+      "<p>(iii) Let <span data-math=\"Y\"></span> be the number of faults in a randomly chosen 30-day period.</p>",
+      "<p>Mean of <span data-math=\"Y = 30 \\times 0.15 = 4.5\"></span></p>",
+      "<p><span data-math=\"Y \\sim Po(4.5)\"></span></p>",
+      "<p>From tables, <span data-math=\"P(Y \\leq 3) = 0.3423\"></span>.</p>",
+      "<p>(iv) Let <span data-math=\"\\lambda\"></span> be the mean number of faults in a 30-day period.</p>",
+      "<p><span data-math=\"H_0 : \\lambda = 4.5\"></span></p>",
+      "<p><span data-math=\"H_1 : \\lambda &lt; 4.5\"></span></p>",
+      "<p>Significance level = 5%</p>",
+      "<p>If null hypothesis is true, <span data-math=\"P(Y \\leq 1) = 0.0611\"></span></p>",
+      "<p><span data-math=\"0.0611 &gt; 0.05\"></span>, so do not reject <span data-math=\"H_0\"></span>. There is not sufficient evidence to suggest that the mean number of faults in a 30-day period has been reduced.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i) The faults must occur randomly and independently.</p>",
+      "<p>The mean rate at which the faults occurs must be uniform.</p>",
+      "<p>(ii) Let <span data-math=\"X\"></span> be the number of faults in a randomly chosen day.</p>",
+      "<p><span data-math=\"X \\sim Po(0.15)\"></span></p>",
+      "<p>(A) <span data-math=\"P(X = 0) = e^{-0.15} = 0.861\"></span> (3 s.f.)</p>",
+      "<p>(B) <span data-math=\"P(X \\geq 2) = 1 - P(X \\leq 1) = 1 - e^{-0.15} - 0.15e^{-0.15} = 0.0102\"></span> (3 s.f.)</p>",
+      "<p>(iii) Let <span data-math=\"Y\"></span> be the number of faults in a randomly chosen 30-day period.</p>",
+      "<p>Mean of <span data-math=\"Y = 30 \\times 0.15 = 4.5\"></span></p>",
+      "<p><span data-math=\"Y \\sim Po(4.5)\"></span></p>",
+      "<p>From tables, <span data-math=\"P(Y \\leq 3) = 0.3423\"></span>.</p>",
+      "<p>(iv) Let <span data-math=\"\\lambda\"></span> be the mean number of faults in a 30-day period.</p>",
+      "<p><span data-math=\"H_0 : \\lambda = 4.5\"></span></p>",
+      "<p><span data-math=\"H_1 : \\lambda &lt; 4.5\"></span></p>",
+      "<p>Significance level = 5%</p>",
+      "<p>If null hypothesis is true, <span data-math=\"P(Y \\leq 1) = 0.0611\"></span></p>",
+      "<p><span data-math=\"0.0611 &gt; 0.05\"></span>, so do not reject <span data-math=\"H_0\"></span>. There is not sufficient evidence to suggest that the mean number of faults in a 30-day period has been reduced.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) [B1] Random independent faults.</p><p>[B1] Constant mean rate.</p>",
+      "<p>(ii) [M1] Use one-day parameter 0.15.</p><p>[A1] P(0)=0.861.</p><p>[M1] 1−P(0)−P(1).</p><p>[A1] 0.0102.</p>",
+      "<p>(iii) [M1] Rescale 30×0.15.</p><p>[A1] Po(4.5).</p><p>[A1] P(Y≤3)=0.3423.</p>",
+      "<p>(iv) [B1] Null mean 4.5 per 30 days.</p><p>[B1] Alternative smaller than 4.5.</p><p>[M1] Select lower tail at observed 1.</p><p>[A1] P(Y≤1)=0.0611.</p><p>[M1] Compare with 0.05.</p><p>[A1] Insufficient evidence that the fault rate fell.</p>"
+    ],
+    "combinedSolutionSteps": [
+      "<p>(i) The faults must occur randomly and independently.</p>",
+      "<p>The mean rate at which the faults occurs must be uniform.</p><details><summary>[B1] [B1]</summary><p>(i) [B1] Random independent faults.</p><p>[B1] Constant mean rate.</p></details>",
+      "<p>(ii) Let <span data-math=\"X\"></span> be the number of faults in a randomly chosen day.</p>",
+      "<p><span data-math=\"X \\sim Po(0.15)\"></span></p>",
+      "<p>(A) <span data-math=\"P(X = 0) = e^{-0.15} = 0.861\"></span> (3 s.f.)</p>",
+      "<p>(B) <span data-math=\"P(X \\geq 2) = 1 - P(X \\leq 1) = 1 - e^{-0.15} - 0.15e^{-0.15} = 0.0102\"></span> (3 s.f.)</p><details><summary>[M1] [A1] [M1] [A1]</summary><p>(ii) [M1] Use one-day parameter 0.15.</p><p>[A1] P(0)=0.861.</p><p>[M1] 1−P(0)−P(1).</p><p>[A1] 0.0102.</p></details>",
+      "<p>(iii) Let <span data-math=\"Y\"></span> be the number of faults in a randomly chosen 30-day period.</p>",
+      "<p>Mean of <span data-math=\"Y = 30 \\times 0.15 = 4.5\"></span></p>",
+      "<p><span data-math=\"Y \\sim Po(4.5)\"></span></p>",
+      "<p>From tables, <span data-math=\"P(Y \\leq 3) = 0.3423\"></span>.</p><details><summary>[M1] [A1] [A1]</summary><p>(iii) [M1] Rescale 30×0.15.</p><p>[A1] Po(4.5).</p><p>[A1] P(Y≤3)=0.3423.</p></details>",
+      "<p>(iv) Let <span data-math=\"\\lambda\"></span> be the mean number of faults in a 30-day period.</p>",
+      "<p><span data-math=\"H_0 : \\lambda = 4.5\"></span></p>",
+      "<p><span data-math=\"H_1 : \\lambda &lt; 4.5\"></span></p>",
+      "<p>Significance level = 5%</p>",
+      "<p>If null hypothesis is true, <span data-math=\"P(Y \\leq 1) = 0.0611\"></span></p>",
+      "<p><span data-math=\"0.0611 &gt; 0.05\"></span>, so do not reject <span data-math=\"H_0\"></span>. There is not sufficient evidence to suggest that the mean number of faults in a 30-day period has been reduced.</p><details><summary>[B1] [B1] [M1] [A1] [M1] [A1]</summary><p>(iv) [B1] Null mean 4.5 per 30 days.</p><p>[B1] Alternative smaller than 4.5.</p><p>[M1] Select lower tail at observed 1.</p><p>[A1] P(Y≤1)=0.0611.</p><p>[M1] Compare with 0.05.</p><p>[A1] Insufficient evidence that the fault rate fell.</p></details>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "id": "im/fs1-2/assessment/q5",
+    "sourceNumber": 5,
+    "difficulty": "difficult",
+    "number": 5
+  }
+]

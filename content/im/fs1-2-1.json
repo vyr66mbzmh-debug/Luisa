@@ -1,0 +1,230 @@
+[
+  {
+    "question": "<p>Find the mean and variance of the following random variable:</p><p>(i) <span data-math=\"X \\sim B(10, 0.4)\"></span></p><p>(ii) <span data-math=\"Y \\sim B(40, 0.25)\"></span></p><p>(iii) <span data-math=\"Z \\sim Po(2.6)\"></span></p>",
+    "steps": [
+      "<p>(i) <span data-math=\"E(X) = 10 \\times 0.4 = 4\"></span></p>",
+      "<p><span data-math=\"var(X) = 10 \\times 0.4 \\times 0.6 = 2.4\"></span></p>",
+      "<p>(ii) <span data-math=\"E(Y) = 40 \\times 0.25 = 10\"></span></p>",
+      "<p><span data-math=\"var(Y) = 40 \\times 0.25 \\times 0.75 = 7.5\"></span></p>",
+      "<p>(iii) <span data-math=\"E(Z) = 2.6\"></span></p>",
+      "<p><span data-math=\"var(Z) = 2.6\"></span></p>"
+    ],
+    "id": "im/fs1-2-1/level-1/q1",
+    "sourceNumber": 1,
+    "level": 1,
+    "number": 1
+  },
+  {
+    "question": "<p>Given that <span data-math=\"X \\sim B(12, 0.6)\"></span>, find</p><p>(i) <span data-math=\"P(X = 8)\"></span></p><p>(ii) <span data-math=\"P(X \\leq 5)\"></span></p><p>(iii) <span data-math=\"P(X &lt; 7)\"></span></p><p>(iv) <span data-math=\"P(X &gt; 4)\"></span></p><p>(v) <span data-math=\"P(X \\geq 9)\"></span></p>",
+    "steps": [
+      "<p><span data-math=\"X \\sim B(12, 0.6)\"></span></p>",
+      "<p>(i) <span data-math=\"P(X = 8) = 0.2128\"></span></p>",
+      "<p>(ii) <span data-math=\"P(X \\leq 5) = 0.1582\"></span></p>",
+      "<p>(iii) <span data-math=\"P(X &lt; 7) = P(X \\leq 6) = 0.3348\"></span></p>",
+      "<p>(iv) <span data-math=\"P(X &gt; 4) = 1 - P(X \\leq 4) = 1 - 0.0573 = 0.9427\"></span></p>",
+      "<p>(v) <span data-math=\"P(X \\geq 9) = 1 - P(X \\leq 8) = 1 - 0.7747 = 0.2253\"></span></p>"
+    ],
+    "id": "im/fs1-2-1/level-1/q2",
+    "sourceNumber": 2,
+    "level": 1,
+    "number": 2
+  },
+  {
+    "question": "<p>You are given that <span data-math=\"X \\sim Po(6.5)\"></span>. Find:</p><p>(i) <span data-math=\"P(X = 6)\"></span></p><p>(ii) <span data-math=\"P(X \\leq 4)\"></span></p><p>(iii) <span data-math=\"P(X &lt; 10)\"></span></p><p>(iv) <span data-math=\"P(X \\geq 7)\"></span></p><p>(v) <span data-math=\"P(X &gt; 3)\"></span></p>",
+    "steps": [
+      "<p><span data-math=\"X \\sim \\operatorname{Po}(6.5)\"></span></p>",
+      "<p>(i) <span data-math=\"P(X = 6) = 0.1575\"></span></p>",
+      "<p>(ii) <span data-math=\"P(X \\leq 4) = 0.2237\"></span></p>",
+      "<p>(iii) <span data-math=\"P(X &lt; 10) = P(X \\leq 9) = 0.8774\"></span></p>",
+      "<p>(iv) <span data-math=\"P(X \\geq 7) = 1 - P(X \\leq 6) = 1 - 0.5265 = 0.4735\"></span></p>",
+      "<p>(v) <span data-math=\"P(X &gt; 3) = 1 - P(X \\leq 3) = 1 - 0.1118 = 0.8882\"></span></p>"
+    ],
+    "id": "im/fs1-2-1/level-1/q3",
+    "sourceNumber": 3,
+    "level": 1,
+    "number": 3
+  },
+  {
+    "question": "<p>A dice is rolled 8 times. <span data-math=\"X\"></span> is the number of sixes obtained.</p><p>(i) Explain why <span data-math=\"X\"></span> can be modelled by a binomial distribution.</p><p>(ii) Find the probability that at least two sixes are obtained.</p>",
+    "steps": [
+      "<p>(i) There are a fixed number of independent trials (<span data-math=\"n = 8\"></span>) each of which has a fixed probability (<span data-math=\"p = \\frac{1}{6}\"></span>) of success.</p>",
+      "<p>(ii) <span data-math=\"X \\sim B(8, \\frac{1}{6})\"></span></p>",
+      "<p><span data-math=\"P(X \\ge 2) = 1 - P(X \\le 1) = 1 - 0.6047 = 0.3953\"></span></p>"
+    ],
+    "id": "im/fs1-2-1/level-1/q4",
+    "sourceNumber": 4,
+    "level": 1,
+    "number": 4
+  },
+  {
+    "question": "<p>The mean number of texts that Anna receives each day is 12. Let <span data-math=\"Y\"></span> be the number of texts that Anna receives on any given day.</p><p>(i) Using the Poisson distribution, find the probability that Anna receives more than 15 texts on a particular day.</p><p>(ii) Explain why the Poisson distribution may not be a good model for this situation.</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"Y \\sim \\operatorname{Po}(12)\"></span></p>",
+      "<p><span data-math=\"P(Y &gt; 15) = 1 - P(Y \\le 15) = 1 - 0.8444 = 0.1556\"></span></p>",
+      "<p>(ii) The arrival of the texts may not be independent, if she is exchanging several texts with one person</p>"
+    ],
+    "id": "im/fs1-2-1/level-1/q5",
+    "sourceNumber": 5,
+    "level": 1,
+    "number": 5
+  },
+  {
+    "question": "<p>The average number of misprints on a page is 1.8. What is the most likely number of misprints in a four sided leaflet?</p>",
+    "steps": [
+      "<p>Average number of misprints on page = 1.8</p>",
+      "<p>Average number of misprints on four pages = 7.2</p>",
+      "<p>Let <span data-math=\"X\"></span> be the number of misprints in a four sided leaflet</p>",
+      "<p><span data-math=\"X \\sim \\operatorname{Po}(7.2)\"></span></p>",
+      "<p><span data-math=\"P(X = r) = P(X = r - 1) \\times \\frac{\\lambda}{r}\"></span></p>",
+      "<p>so we require <span data-math=\"r\"></span> to be the greatest integer for which <span data-math=\"\\frac{\\lambda}{r} &gt; 1\"></span>.</p>",
+      "<p>Here, <span data-math=\"\\lambda = 7.2\"></span>, so <span data-math=\"r = 7\"></span>. After this the fraction is less than 1 so the probabilities decrease.</p>",
+      "<p>The most likely number of misprints is 7.</p>"
+    ],
+    "id": "im/fs1-2-1/level-1/q6",
+    "sourceNumber": 6,
+    "level": 1,
+    "number": 6
+  },
+  {
+    "question": "<p>Over a long period it was found that faults on a width of cloth occur independently, randomly and at a constant average rate of 2.45 per metre. What is the probability that a metre of cloth will contain</p><p>(i) three faults;</p><p>(ii) at most two faults;</p><p>(iii) four or more faults?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of faults in a metre of cloth. <span data-math=\"X \\sim \\operatorname{Po}(2.45)\"></span></p>",
+      "<p>(i) <span data-math=\"P(X = 3) = \\frac{e^{-2.45} \\times 2.45^3}{3!} = 0.2115\"></span> (4 s.f.)</p>",
+      "<p>(ii) <span data-math=\"P(X \\leq 2) = e^{-2.45} + \\frac{e^{-2.45} \\times 2.45^1}{1!} + \\frac{e^{-2.45} \\times 2.45^2}{2!} = 0.5567\"></span> (4 s.f.)</p>",
+      "<p>(iii) Using answer to (i) and (ii):</p>",
+      "<p><span data-math=\"P(X \\geq 4) = 1 - P(X = 3) - P(X \\leq 2)\"></span></p>",
+      "<p><span data-math=\"= 1 - 0.2115 - 0.5567\"></span></p>",
+      "<p><span data-math=\"= 0.2318\"></span> (4 s.f.)</p>"
+    ],
+    "id": "im/fs1-2-1/level-2/q1",
+    "sourceNumber": 1,
+    "level": 2,
+    "number": 7
+  },
+  {
+    "question": "<p>The number of accidents per month at a dangerous junction has a Poisson distribution with mean 2. What is the probability that</p><p>(i) there are exactly four accidents in a month;</p><p>(ii) there are at least ten accidents in a four month period?</p>",
+    "steps": [
+      "<p>(i) Let the number of accidents in a month be <span data-math=\"X\"></span></p>",
+      "<p><span data-math=\"X \\sim \\operatorname{Po}(2)\"></span></p>",
+      "<p><span data-math=\"P(X = 4) = \\frac{e^{-2} \\times 2^4}{4!} = 0.0902\"></span></p>",
+      "<p>(ii) Let the number of accidents in four months be <span data-math=\"Y\"></span></p>",
+      "<p><span data-math=\"Y \\sim \\operatorname{Po}(8)\"></span></p>",
+      "<p><span data-math=\"P(Y \\geq 10) = 1 - P(Y \\leq 9)\"></span></p>",
+      "<p><span data-math=\"= 1 - 0.7166\"></span></p>",
+      "<p><span data-math=\"= 0.2834\"></span></p>"
+    ],
+    "id": "im/fs1-2-1/level-2/q2",
+    "sourceNumber": 2,
+    "level": 2,
+    "number": 8
+  },
+  {
+    "question": "<p>In a large consignment of eggs the average number of broken eggs in a crate is 3.65. Estimate the probability of a crate containing</p><p>(i) no broken eggs; (ii) more than four broken eggs.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of broken eggs in a crate</p>",
+      "<p><span data-math=\"X \\sim \\operatorname{Po}(3.65)\"></span></p>",
+      "<p>(i) <span data-math=\"P(X = 0) = e^{-3.65} = 0.02599\"></span></p>",
+      "<p>(ii) <span data-math=\"P(X &gt; 4) = 1 - P(X \\leq 4)\"></span></p>",
+      "<p><span data-math=\"= 1 - e^{-3.65} - \\frac{e^{-3.65} \\times 3.65^1}{1!} - \\frac{e^{-3.65} \\times 3.65^2}{2!} - \\frac{e^{-3.65} \\times 3.65^3}{3!} - \\frac{e^{-3.65} \\times 3.65^4}{4!}\"></span></p>",
+      "<p><span data-math=\"= 0.3031\"></span></p>"
+    ],
+    "id": "im/fs1-2-1/level-2/q3",
+    "sourceNumber": 3,
+    "level": 2,
+    "number": 9
+  },
+  {
+    "question": "<p>You are given that <span data-math=\"X \\sim \\text{Poisson}(\\lambda)\"></span> and <span data-math=\"\\text{P}(X=3) = \\frac{5}{9} \\text{P}(X=5)\"></span>.</p><p>(i) Calculate <span data-math=\"\\lambda\"></span>;</p><p>(ii) What is <span data-math=\"\\text{P}(X=\\lambda)\"></span>?</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"P(X = 3) = \\frac{e^{-\\lambda} \\times \\lambda^3}{3!}\"></span></p>",
+      "<p><span data-math=\"P(X = 5) = \\frac{e^{-\\lambda} \\times \\lambda^5}{5!}\"></span></p>",
+      "<p><span data-math=\"\\frac{e^{-\\lambda} \\times \\lambda^3}{3!} = \\frac{5}{9} \\times \\frac{e^{-\\lambda} \\times \\lambda^5}{5!}\"></span></p>",
+      "<p><span data-math=\"5 \\times 4 \\times \\frac{9}{5} = \\lambda^2\"></span></p>",
+      "<p><span data-math=\"\\lambda^2 = 36\"></span></p>",
+      "<p><span data-math=\"\\lambda = 6\"></span></p>",
+      "<p>(ii) <span data-math=\"P(X = 6) = \\frac{e^{-6} \\times 6^6}{6!} = 0.1606\"></span></p>"
+    ],
+    "id": "im/fs1-2-1/level-2/q4",
+    "sourceNumber": 4,
+    "level": 2,
+    "number": 10
+  },
+  {
+    "question": "<p>Cars travel along a road at a constant average rate of <span data-math=\"\\lambda\"></span> a minute. In a given two minute interval, the probability that there are no cars is 0.00823. What is the value of <span data-math=\"\\lambda\"></span>?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of cars in a two minute interval</p>",
+      "<p><span data-math=\"X \\sim \\operatorname{Po} (2\\lambda)\"></span></p>",
+      "<p><span data-math=\"P(X = 0) = e^{-2\\lambda}\"></span></p>",
+      "<p><span data-math=\"e^{-2\\lambda} = 0.00823\"></span></p>",
+      "<p><span data-math=\"-2\\lambda = \\ln(0.00823)\"></span></p>",
+      "<p><span data-math=\"\\lambda = 2.400\"></span></p>"
+    ],
+    "id": "im/fs1-2-1/level-2/q5",
+    "sourceNumber": 5,
+    "level": 2,
+    "number": 11
+  },
+  {
+    "question": "<p>In a small business, on average there are 2 incoming calls per minute. It can be assumed that the incoming and outgoing calls are independent, random and occur at a constant mean rate.</p><p>(i) Calculate the probability that in a given one minute period there are exactly three incoming calls.</p><p>(ii) What is the probability that in a given five minute period there are at least six incoming calls?</p>",
+    "steps": [
+      "<p>(i) Let <span data-math=\"X\"></span> be the number of incoming calls in a one-minute period.</p>",
+      "<p><span data-math=\"X \\sim \\operatorname{Po} (2)\"></span></p>",
+      "<p><span data-math=\"P(X = 3) = \\frac{e^{-2} \\times 2^3}{3!} = 0.180\"></span></p>",
+      "<p>(ii) Let <span data-math=\"Y\"></span> be the number of incoming calls in a five-minute period.</p>",
+      "<p><span data-math=\"Y \\sim \\operatorname{Po} (10)\"></span></p>",
+      "<p><span data-math=\"P(Y \\geq 6) = 1 - P(Y \\leq 5)\"></span></p>",
+      "<p><span data-math=\"= 1 - 0.0671\"></span></p>",
+      "<p><span data-math=\"= 0.9329\"></span></p>"
+    ],
+    "id": "im/fs1-2-1/level-2/q6",
+    "sourceNumber": 6,
+    "level": 2,
+    "number": 12
+  },
+  {
+    "question": "<p>Cars pass a census point independently and at random. The mean rate is 25 during a five-minute period. Find the probability that</p><p>(i) there will be at least six cars passing the census point in a one minute period;</p><p>(ii) at least one car will pass in a given fifteen second interval;</p><p>(iii) there will be exactly five cars passing the census point during a specified thirty second interval.</p>",
+    "steps": [
+      "<p>(i) Let <span data-math=\"X\"></span> be the number of cars passing in a one-minute period.</p>",
+      "<p><span data-math=\"X \\sim \\operatorname{Po} (5)\"></span></p>",
+      "<p><span data-math=\"P(X \\geq 6) = 1 - P(X \\leq 5)\"></span></p>",
+      "<p><span data-math=\"= 1 - 0.6160\"></span></p>",
+      "<p><span data-math=\"= 0.3840\"></span></p>",
+      "<p>(ii) Let <span data-math=\"Y\"></span> be the number of cars passing in a fifteen-second period.</p>",
+      "<p><span data-math=\"Y \\sim \\operatorname{Po} (1.25)\"></span></p>",
+      "<p><span data-math=\"P(Y \\geq 1) = 1 - P(Y = 0)\"></span></p>",
+      "<p><span data-math=\"= 1 - e^{-1.25}\"></span></p>",
+      "<p><span data-math=\"= 0.713\"></span></p>",
+      "<p>(iii) Let <span data-math=\"Z\"></span> be the number of cars passing in a thirty-second period.</p>",
+      "<p><span data-math=\"Z \\sim \\operatorname{Po}(2.5)\"></span></p>",
+      "<p><span data-math=\"P(Z = 5) = \\frac{e^{-2.5} \\times 2.5^5}{5!}\"></span></p>",
+      "<p><span data-math=\"= 0.0668\"></span></p>"
+    ],
+    "id": "im/fs1-2-1/level-2/q7",
+    "sourceNumber": 7,
+    "level": 2,
+    "number": 13
+  },
+  {
+    "question": "<p>The number of vehicles arriving at a petrol station has a Poisson distribution with mean 1.2 vehicles per minute. Find the probability that</p><p>(i) exactly three cars arrive in a given one-minute interval</p><p>(ii) more than two cars arrive in a given two-minute interval</p><p>(iii) more than 8 cars arrive in a given five-minute interval.</p>",
+    "steps": [
+      "<p>(i) Let <span data-math=\"X\"></span> be the number of vehicles arriving in a one-minute period.</p>",
+      "<p><span data-math=\"X \\sim \\operatorname{Po} (1.2)\"></span></p>",
+      "<p><span data-math=\"P(X = 3) = \\frac{e^{-1.2} \\times 1.2^3}{3!}\"></span></p>",
+      "<p><span data-math=\"= 0.0867\"></span></p>",
+      "<p>(ii) Let <span data-math=\"Y\"></span> be the number of vehicles arriving in a two-minute period.</p>",
+      "<p><span data-math=\"Y \\sim \\operatorname{Po} (2.4)\"></span></p>",
+      "<p><span data-math=\"P(Y &gt; 2) = 1 - P(Y = 0) - P(Y = 1) - P(Y = 2)\"></span></p>",
+      "<p><span data-math=\"= 1 - e^{-2.4} - \\frac{e^{-2.4} \\times 2.4}{1!} - \\frac{e^{-2.4} \\times 2.4^2}{2!}\"></span></p>",
+      "<p><span data-math=\"= 0.430\"></span></p>",
+      "<p>(iii) Let <span data-math=\"Z\"></span> be the number of vehicles arriving in a five-minute period.</p>",
+      "<p><span data-math=\"Z \\sim \\operatorname{Po} (6)\"></span></p>",
+      "<p><span data-math=\"P(Z &gt; 8) = 1 - P(Z \\leq 8)\"></span></p>",
+      "<p><span data-math=\"= 1 - 0.8472\"></span></p>",
+      "<p><span data-math=\"= 0.1528\"></span></p>"
+    ],
+    "id": "im/fs1-2-1/level-2/q8",
+    "sourceNumber": 8,
+    "level": 2,
+    "number": 14
+  }
+]

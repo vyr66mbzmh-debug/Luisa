@@ -24,6 +24,12 @@ function resolve(s={}){
 }
 function populate(id,items,selected){$(id).replaceChildren(...items.map(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.title;return o;}));$(id).value=selected;}
 async function navigate(s,record=true){
+ const textbookEntries=library.textbookOnlySkills?.[s.skill];
+ if(textbookEntries?.length){
+  const entry=textbookEntries[Number(s.question||1)-1]||textbookEntries[0];
+  const query=new URLSearchParams({course:s.course,book:s.book,chapter:entry.chapter,entry:entry.entry});
+  location.replace('textbook-view.html#'+query);return;
+ }
  const revision=++navigationRevision,r=resolve(s),next=r.state;
  $('question').setAttribute('aria-busy','true');
  try{if(r.skill.available)await loadSkill(r.skill);}catch(error){console.error('FMQ skill load failed:',error);if(revision!==navigationRevision)return;$('question').textContent='This skill could not be loaded. Please check the prototype folder and try again.';$('question').removeAttribute('aria-busy');return;}

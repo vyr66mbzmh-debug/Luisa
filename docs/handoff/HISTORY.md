@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.03 -->
+**Release 1.03 · GitHub #195.**
+
+Integral Maths Year 1 Statistics and Year 2 Statistics add 168 exercise and assessment questions for Maths A Level, with worked solutions, data tables and diagrams. Year 1: collecting and interpreting data, probability, the binomial distribution and hypothesis testing (107 questions). Year 2: probability, statistical distributions and statistical hypothesis testing (61 questions).
+
+Exercise Levels 1, 2 and 3 appear as Easy, Medium and Difficult; each topic assessment is classified by question order.
+
+All 39 assessment questions carry a suggested Edexcel-style mark scheme and are available in teacher Exam mode.
+
+Statistics diagrams use a larger print allowance so their scales are easier to read. Further Mechanics 1 and Further Statistics 1 remain outstanding.
+
+Cloudflare and ADA carry the release. See issue #195 for production verification.
+
 <!-- LUISA-REPORT-HANDOFF v1.02 -->
 **Release 1.02 · GitHub #193.**
 

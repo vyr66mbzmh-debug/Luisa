@@ -36,6 +36,31 @@ class ToolingAcceptance(unittest.TestCase):
             self.assertEqual((root / 'assets/c.png').read_bytes(), b'two')
             self.assertEqual((root / 'build-manifest.json').read_text(), manifest)
 
+    def test_pages_upload_serves_original_pdf_from_its_named_download(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = 'printouts/q1.pdf'
+            named = 'printouts/named/Core Pure Q1.pdf'
+            (root / named).parent.mkdir(parents=True)
+            files = {}
+            for path in (source, named):
+                (root / path).write_bytes(b'%PDF-test')
+                files[path] = {'sha256': app.digest(root / path), 'bytes': 9}
+            (root / 'data.js').write_text('window.library=' + json.dumps({'printDownloads': {source: named}}))
+            (root / 'assets').mkdir()
+            for name in ('a.png', 'b.png'):
+                path = 'assets/' + name
+                (root / path).write_bytes(b'img')
+                files[path] = {'sha256': app.digest(root / path), 'bytes': 3}
+            manifest = json.dumps({'edition': 'owner', 'files': files})
+            (root / 'build-manifest.json').write_text(manifest)
+            app.compact_pages_upload(root, file_limit=5)
+            self.assertIn('/printouts/q1.pdf /printouts/named/Core%20Pure%20Q1.pdf 200',
+                          (root / '_redirects').read_text().splitlines())
+            self.assertFalse((root / source).exists())
+            self.assertEqual(app.digest(root / named), files[source]['sha256'])
+            self.assertEqual((root / 'build-manifest.json').read_text(), manifest)
+
     def test_public_boundary_excludes_docs_secrets_and_private_materials_DEV_006(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

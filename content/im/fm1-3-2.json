@@ -1,0 +1,151 @@
+[
+  {
+    "question": "<p>Take <span data-math=\"g = 9.8 \\text{ ms}^{-2}\"></span> throughout this exercise.</p><p>An elastic string of natural length 1.8 m and modulus 30 N is extended by 0.3 m. Find the energy stored in the string.</p>",
+    "steps": [
+      "<p>Energy stored in string <span data-math=\"= \\frac{\\lambda x^2}{2l} = \\frac{30 \\times 0.3^2}{2 \\times 1.8} = 0.75 \\text{ J}\"></span></p>"
+    ],
+    "id": "im/fm1-3-2/level-1/q1",
+    "sourceNumber": 1,
+    "level": 1,
+    "number": 1
+  },
+  {
+    "question": "<p>Take <span data-math=\"g = 9.8 \\text{ ms}^{-2}\"></span> throughout this exercise.</p><p>A particle of weight 10 N is suspended from a fixed point O by a light elastic string of natural length 1.5 m. When hanging in equilibrium the length of the string is 2 m. Find the modulus of elasticity of the string and the work done in stretching the string to 2 m.</p>",
+    "steps": [
+      "<p>Tension in string when in equilibrium is 10 N.</p>",
+      "<p>Extension <span data-math=\"= 0.5 \\text{ m}\"></span>.</p>",
+      "<p>Hooke&#x27;s Law: <span data-math=\"T = \\frac{\\lambda x}{l}\"></span></p>",
+      "<p><span data-math=\"10 = \\frac{\\lambda \\times 0.5}{1.5}\"></span></p>",
+      "<p><span data-math=\"\\lambda = 30 \\text{ N}\"></span></p>",
+      "<p>Work done in stretching string <span data-math=\"= \\frac{\\lambda x^2}{2l} = \\frac{30 \\times 0.5^2}{2 \\times 1.5} = 2.5 \\text{ J}\"></span></p>"
+    ],
+    "id": "im/fm1-3-2/level-1/q2",
+    "sourceNumber": 2,
+    "level": 1,
+    "number": 2
+  },
+  {
+    "question": "<p>Take <span data-math=\"g = 9.8 \\text{ ms}^{-2}\"></span> throughout this exercise.</p><p>A particle of mass 8 kg is suspended from a fixed point by a string of natural length 0.5 m and modulus 140 N. The particle is released from rest with the string vertical and unstretched. Find the distance that the particle falls before coming instantaneously to rest.</p>",
+    "steps": [
+      "<p>Let the distance fallen be <span data-math=\"x\"></span>, so the extension of the string is <span data-math=\"x\"></span>.</p>",
+      "<p>E.P.E. gained <span data-math=\"= \\frac{\\lambda x^2}{2l} = \\frac{140x^2}{2 \\times 0.5} = 140x^2\"></span></p>",
+      "<p>G.P.E. lost <span data-math=\"= mgh = 8 \\times 9.8 \\times x = 78.4 \\times x\"></span></p>",
+      "<p>No change in K.E. since particle is at rest at both extremes of the motion.</p>",
+      "<p>Conservation of energy: E.P.E. gained <span data-math=\"= G.P.E. \\text{ lost}\"></span></p>",
+      "<p><span data-math=\"140x^2 = 78.4x\"></span></p>",
+      "<p><span data-math=\"x(140x - 78.4) = 0\"></span></p>",
+      "<p><span data-math=\"x = 0 \\text{ or } x = 0.56\"></span></p>",
+      "<p>The particle falls 0.56 m before coming to rest.</p>"
+    ],
+    "id": "im/fm1-3-2/level-1/q3",
+    "sourceNumber": 3,
+    "level": 1,
+    "number": 3
+  },
+  {
+    "question": "<p>Take <span data-math=\"g = 9.8 \\text{ ms}^{-2}\"></span> throughout this exercise.</p><p>A particle of mass 2 kg is suspended from a fixed point by a spring of natural length 20 cm and modulus of elasticity 10 N.</p><p>(i) Find the extension of the spring when the particle hangs in equilibrium.</p><p>(ii) The particle is released from rest with the spring vertical and unstretched. Find the speed of the particle as it passes through the equilibrium position.</p>",
+    "steps": [
+      "<p>(i) When in equilibrium, tension in spring = 2g.</p>",
+      "<p>Hooke’s Law: <span data-math=\"T = \\frac{\\lambda x}{l}\"></span></p>",
+      "<p><span data-math=\"2g = \\frac{10x}{0.2}\"></span></p>",
+      "<p><span data-math=\"x = 0.392 \\text{ m}\"></span></p>",
+      "<p>(ii) G.P.E. lost = <span data-math=\"mgh = 2 \\times 9.8 \\times 0.392 = 7.6832\"></span></p>",
+      "<p>E.P.E. gained = <span data-math=\"\\frac{\\lambda x^2}{2l} = \\frac{10 \\times 0.392^2}{2 \\times 0.2} = 3.8416\"></span></p>",
+      "<p>K.E. gained = <span data-math=\"\\frac{1}{2} m v^2 = \\frac{1}{2} \\times 2 v^2 = v^2\"></span></p>",
+      "<p>Conservation of energy: <span data-math=\"G.P.E. \\text{ lost} = E.P.E. \\text{ gained} + K.E. \\text{ gained}\"></span></p>",
+      "<p><span data-math=\"7.6832 = 3.8416 + v^2\"></span></p>",
+      "<p><span data-math=\"v^2 = 3.8416\"></span></p>",
+      "<p><span data-math=\"v = 1.96\"></span></p>",
+      "<p>The speed is <span data-math=\"1.96 \\text{ ms}^{-1}\"></span>.</p>"
+    ],
+    "id": "im/fm1-3-2/level-2/q1",
+    "sourceNumber": 1,
+    "level": 2,
+    "number": 4
+  },
+  {
+    "question": "<p>Take <span data-math=\"g = 9.8 \\text{ ms}^{-2}\"></span> throughout this exercise.</p><p>A light elastic string has a natural length of 2 m and a modulus of <span data-math=\"15g\"></span> N. One end of the string is attached to a fixed point O and a mass of 3 kg hangs in equilibrium from the other end. The mass is pulled down by 10 cm and then released. Find</p><p>(i) The extension in the equilibrium position,</p><p>(ii) The energy stored in the string just before release,</p><p>(iii) The speed of the body as it passes through the equilibrium position.</p>",
+    "steps": [
+      "<p>(i) In equilibrium position, tension in string = 3g N</p>",
+      "<p>Hooke’s Law: <span data-math=\"T = \\frac{\\lambda x}{l}\"></span></p>",
+      "<p><span data-math=\"3g = \\frac{15g x}{2}\"></span></p>",
+      "<p><span data-math=\"x = 0.4 \\text{ m}\"></span></p>",
+      "<p>(ii) When it is pulled down by an additional 10 cm, extension = 0.5 m.</p>",
+      "<p>Energy stored = <span data-math=\"\\frac{\\lambda x^2}{2l} = \\frac{15g \\times 0.5^2}{2 \\times 2} = 0.9375g\"></span></p>",
+      "<p>(iii) E.P.E. lost = <span data-math=\"\\frac{\\lambda \\left(x_2^2 - x_1^2\\right)}{2l} = \\frac{15g \\left(0.5^2 - 0.4^2\\right)}{2 \\times 2} = 0.3375g\"></span></p>",
+      "<p>G.P.E. gained = <span data-math=\"mgh = 3g \\times 0.1 = 0.3g\"></span></p>",
+      "<p>K.E. gained = <span data-math=\"\\frac{1}{2} m v^2 = \\frac{1}{2} \\times 3 v^2 = \\frac{3}{2} v^2\"></span></p>",
+      "<p>Conservation of energy: <span data-math=\"E.P.E. \\text{ lost} = G.P.E. \\text{ gained} + K.E. \\text{ gained}\"></span></p>",
+      "<p><span data-math=\"0.3375g = 0.3g + \\frac{3}{2} v^2\"></span></p>",
+      "<p><span data-math=\"0.0375g = \\frac{3}{2} v^2\"></span></p>",
+      "<p><span data-math=\"v^2 = 0.245\"></span></p>",
+      "<p><span data-math=\"v = 0.495\"></span></p>",
+      "<p>The speed is <span data-math=\"0.495 \\text{ ms}^{-1}\"></span> (3 s.f.).</p>"
+    ],
+    "id": "im/fm1-3-2/level-2/q2",
+    "sourceNumber": 2,
+    "level": 2,
+    "number": 5
+  },
+  {
+    "question": "<p>Take <span data-math=\"g = 9.8 \\text{ ms}^{-2}\"></span> throughout this exercise.</p><p>A pop–up toy has a mass of 30 grams and jumps when a spring suddenly expands. It jumps 30 cm.</p><p>(i) Find the gravitational potential energy when the toy is at a height of 30 cm.</p><p>(ii) Find the elastic potential energy stored in the spring when compressed.</p><p>(iii) Given that the spring is compressed by 1 cm before the toy jumped, calculate the stiffness of the spring.</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"G.P.E. = mgh = 0.03 \\times 9.8 \\times 0.3 = 0.0882 \\text{ J}\"></span></p>",
+      "<p>(ii) <span data-math=\"E.P.E. \\text{ lost} = G.P.E. \\text{ gained} = 0.0882\"></span></p>",
+      "<p>so elastic potential energy stored in the spring <span data-math=\"= 0.0882 \\text{ J}\"></span></p>",
+      "<p>(iii) <span data-math=\"E.P.E. = \\frac{1}{2} kx^2\"></span></p>",
+      "<p><span data-math=\"0.0882 = \\frac{1}{2} k \\times 0.01^2 \\Rightarrow k = 1764\"></span></p>",
+      "<p>The stiffness of the spring is <span data-math=\"1764 \\text{ Nm}^{-1}\"></span>.</p>"
+    ],
+    "id": "im/fm1-3-2/level-2/q3",
+    "sourceNumber": 3,
+    "level": 2,
+    "number": 6
+  },
+  {
+    "question": "<p>Take <span data-math=\"g = 9.8 \\text{ ms}^{-2}\"></span> throughout this exercise.</p><p>A mass of 7 kg is attached to one end of an elastic string of modulus <span data-math=\"9g\"></span> N and natural length 1.8 m. The other end of the string is attached to a fixed point A. B is the point at which the mass hangs in equilibrium. The mass is released from rest at A. Find its speed as it passes through B.</p>",
+    "steps": [
+      "<p>When in equilibrium, tension in string <span data-math=\"= 7g \\text{ N}\"></span>.</p>",
+      "<p>Hooke&#x27;s Law: <span data-math=\"T = \\frac{\\lambda x}{l}\"></span></p>",
+      "<p><span data-math=\"7g = \\frac{9gx}{1.8}\"></span></p>",
+      "<p><span data-math=\"x = 1.4\"></span></p>",
+      "<p>When mass passes through B:</p>",
+      "<p><span data-math=\"G.P.E. \\text{ lost} = mgh = 7g \\times 3.2 = 22.4g\"></span></p>",
+      "<p><span data-math=\"E.P.E. \\text{ gained} = \\frac{\\lambda x^2}{2l} = \\frac{9g \\times 1.4^2}{2 \\times 1.8} = 4.9g\"></span></p>",
+      "<p><span data-math=\"K.E. \\text{ gained} = \\frac{1}{2} mv^2 = \\frac{1}{2} \\times 7v^2 = \\frac{7}{2} v^2\"></span></p>",
+      "<p>Conservation of energy: <span data-math=\"G.P.E. \\text{ lost} = E.P.E. \\text{ gained} + K.E. \\text{ gained}\"></span></p>",
+      "<p><span data-math=\"22.4g = 4.9g + \\frac{7}{2} v^2\"></span></p>",
+      "<p><span data-math=\"\\frac{7}{2} v^2 = 17.5g\"></span></p>",
+      "<p><span data-math=\"v^2=5g=49\"></span></p>",
+      "<p><span data-math=\"v = 7\"></span></p>",
+      "<p>The speed as it passes through B is <span data-math=\"7 \\text{ ms}^{-1}\"></span>.</p>"
+    ],
+    "id": "im/fm1-3-2/level-2/q4",
+    "sourceNumber": 4,
+    "level": 2,
+    "number": 7
+  },
+  {
+    "question": "<p>Take <span data-math=\"g = 9.8 \\text{ ms}^{-2}\"></span> throughout this exercise.</p><p>A particle of mass 1 kg moves on a smooth horizontal plane and is attached to a fixed point A on the plane by a spring of natural length 2 m and modulus 4 N. Initially the particle has a velocity of <span data-math=\"-2 \\text{ ms}^{-1}\"></span> (i.e. towards A) and the spring is extended by 0.5 m.</p><p>(i) Find the maximum speed attained by the particle in the subsequent motion.</p><p>(ii) Find the position where the particle comes instantaneously to rest.</p>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch03-s02-l2-q5-s-1.svg\" alt=\"Horizontal elastic string and motion towards A\"></figure>",
+      "<p>(i) Maximum speed occurs when all elastic potential energy has been released,</p>",
+      "<p>i.e. when the spring is unstretched.</p>",
+      "<p><span data-math=\"E.P.E. \\text{ lost} = K.E. \\text{ gained}\"></span></p>",
+      "<p><span data-math=\"\\frac{\\lambda x^2}{2l} = \\frac{1}{2} m(v^2 - u^2)\"></span></p>",
+      "<p><span data-math=\"\\frac{4 \\times 0.5^2}{2 \\times 2} = \\frac{1}{2}(v^2 - (-2)^2)\"></span></p>",
+      "<p><span data-math=\"0.5 = v^2 - 4\"></span></p>",
+      "<p><span data-math=\"v = \\sqrt{4.5}\"></span></p>",
+      "<p>The maximum speed attained is <span data-math=\"\\sqrt{4.5} = 2.12 \\text{ ms}^{-1}\"></span>.</p>",
+      "<p>(ii) When the particle comes instantaneously to rest, the spring is compressed. E.P.E. gained = K.E. lost</p>",
+      "<p><span data-math=\"\\frac{\\lambda x^2}{2l} = \\frac{1}{2} mv^2 - 0\"></span></p>",
+      "<p><span data-math=\"\\frac{4 x^2}{2 \\times 2} = \\frac{1}{2} \\times 4.5\"></span></p>",
+      "<p><span data-math=\"x = \\sqrt{2.25} = 1.5\"></span></p>",
+      "<p>Particle comes to rest when spring is compressed by 1.5 m (i.e. 2 m from its original position, 0.5 m from A).</p>"
+    ],
+    "id": "im/fm1-3-2/level-2/q5",
+    "sourceNumber": 5,
+    "level": 2,
+    "number": 8
+  }
+]

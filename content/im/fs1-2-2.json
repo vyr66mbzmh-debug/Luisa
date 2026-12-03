@@ -1,0 +1,210 @@
+[
+  {
+    "question": "<p>You are given that <span data-math=\"X \\sim B(1000, 0.004)\"></span>. Use</p><p>(a) the binomial distribution,</p><p>(b) the Poisson approximation to the binomial distribution,</p><p>to compare</p><p>(i) <span data-math=\"P(X = 0)\"></span></p><p>(ii) <span data-math=\"P(X = 3)\"></span></p><p>(iii) <span data-math=\"P(X = 5)\"></span></p><p>Comment on your results.</p>",
+    "steps": [
+      "<p><span data-math=\"X \\sim B(1000, 0.004)\"></span></p>",
+      "<p><span data-math=\"E(X) = 1000 \\times 0.004 = 4\"></span></p>",
+      "<p>The Poisson approximation is <span data-math=\"X \\sim Po(4)\"></span></p>",
+      "<p>(i) (a) using the binomial distribution <span data-math=\"X \\sim B(1000, 0.004)\"></span>:</p>",
+      "<p><span data-math=\"P(X = 0) = 0.996^{1000} = 0.0182\"></span> (4 d.p.)</p>",
+      "<p>(b) using the Poisson approximation <span data-math=\"X \\sim Po(4)\"></span></p>",
+      "<p><span data-math=\"P(X = 0) = e^{-4} = 0.0183\"></span> (4 d.p.)</p>",
+      "<p>(ii) (a) using the binomial distribution <span data-math=\"X \\sim B(1000, 0.004)\"></span>:</p>",
+      "<p><span data-math=\"P(X = 3) = \\binom{1000}{3} \\times 0.004^3 \\times 0.996^{997} = 0.1956\"></span> (4 d.p.)</p>",
+      "<p>(b) using the Poisson approximation <span data-math=\"X \\sim Po(4)\"></span></p>",
+      "<p><span data-math=\"P(X = 3) = \\frac{e^{-4} \\times 4^3}{3!} = 0.1954\"></span> (4 d.p.)</p>",
+      "<p>(iii) (a) using the binomial distribution <span data-math=\"X \\sim B(1000, 0.004)\"></span>:</p>",
+      "<p><span data-math=\"P(X = 5) = \\binom{1000}{5} \\times 0.004^5 \\times 0.996^{995} = 0.1566\"></span> (4 d.p.)</p>",
+      "<p>(b) using the Poisson approximation <span data-math=\"X \\sim Po(4)\"></span></p>",
+      "<p><span data-math=\"P(X = 5) = \\frac{e^{-4} \\times 4^5}{5!} = 0.1563\"></span> (4 d.p.)</p>",
+      "<p>The approximation is good in this case, although it appears to become slightly less accurate for larger value of <span data-math=\"X\"></span>.</p>"
+    ],
+    "id": "im/fs1-2-2/level-1/q1",
+    "sourceNumber": 1,
+    "level": 1,
+    "number": 1
+  },
+  {
+    "question": "<p>You are given that <span data-math=\"X \\sim B(500, 0.015)\"></span>. Use a Poisson approximation to find:</p><p>(i) <span data-math=\"P(X &lt; 10)\"></span></p><p>(ii) <span data-math=\"P(X \\geq 12)\"></span></p>",
+    "steps": [
+      "<p><span data-math=\"X \\sim B(500, 0.015)\"></span>.</p>",
+      "<p><span data-math=\"E(X) = 500 \\times 0.015 = 7.5\"></span></p>",
+      "<p>The Poisson approximation is <span data-math=\"X \\sim Po(7.5)\"></span></p>",
+      "<p>(i) <span data-math=\"P(X &lt; 10) = P(X \\leq 9) = 0.7764\"></span></p>",
+      "<p>(ii) <span data-math=\"P(X \\geq 12) = 1 - P(X \\leq 11) = 1 - 0.9208 = 0.0792\"></span></p>"
+    ],
+    "id": "im/fs1-2-2/level-1/q2",
+    "sourceNumber": 2,
+    "level": 1,
+    "number": 2
+  },
+  {
+    "question": "<p>Assuming that 7% of the population are left-handed, use the Poisson distribution to estimate the probability that in a random sample of 80 people there will be more than three left-handed people.</p>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of left-handed people in a sample of 80</p>",
+      "<p><span data-math=\"X \\sim B(80, 0.07)\"></span></p>",
+      "<p><span data-math=\"E(X) = 80 \\times 0.07 = 5.6\"></span></p>",
+      "<p>Poisson approximation is <span data-math=\"X \\sim Poisson(5.6)\"></span></p>",
+      "<p><span data-math=\"P(X &gt; 3) = 1 - P(X = 0) - P(X = 1) - P(X = 2) - P(X = 3)\"></span></p>",
+      "<p><span data-math=\"= 1 - e^{-5.6} - 5.6e^{-5.6} - \\frac{e^{-5.6} \\times 5.6^2}{2!} - \\frac{e^{-5.6} \\times 5.6^3}{3!}\"></span></p>",
+      "<p><span data-math=\"= 0.8094\"></span></p>"
+    ],
+    "id": "im/fs1-2-2/level-1/q3",
+    "sourceNumber": 3,
+    "level": 1,
+    "number": 3
+  },
+  {
+    "question": "<p>0.5% of the articles produced by a certain process are found to be defective. Using the Poisson approximation, what is the probability that in a random sample of 500 articles there will be</p><p>(i) three defective;</p><p>(ii) fewer than six defective;</p><p>(iii) four or more defective?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of defective articles in a sample of 500</p>",
+      "<p><span data-math=\"X \\sim B(500, 0.005)\"></span></p>",
+      "<p><span data-math=\"E(X) = 500 \\times 0.005 = 2.5\"></span></p>",
+      "<p>Poisson approximation is <span data-math=\"X \\sim \\text{Poisson}(2.5)\"></span></p>",
+      "<p>(i) <span data-math=\"P(X = 3) = \\frac{e^{-2.5} \\times 2.5^3}{3!} = 0.2138\"></span></p>",
+      "<p>(ii) <span data-math=\"P(X &lt; 6) = P(X \\leq 5) = 0.9580\"></span></p>",
+      "<p>(iii) <span data-math=\"P(X \\geq 4) = 1 - P(X \\leq 3) = 1 - 0.7576 = 0.2424\"></span></p>"
+    ],
+    "id": "im/fs1-2-2/level-1/q4",
+    "sourceNumber": 4,
+    "level": 1,
+    "number": 4
+  },
+  {
+    "question": "<p>It is estimated that 4% of cars on the road have at least one faulty tyre. 125 cars were stopped during a random check. What is the probability that</p><p>(i) there were no cars with faulty tyres;</p><p>(ii) there were more than eight cars with faulty tyres?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of cars with at least one faulty tyre in a sample of 125.</p>",
+      "<p><span data-math=\"X \\sim B(125, 0.04)\"></span></p>",
+      "<p><span data-math=\"E(X) = 125 \\times 0.04 = 5\"></span></p>",
+      "<p>Poisson approximation is <span data-math=\"X \\sim \\text{Poisson}(5)\"></span></p>",
+      "<p>(i) <span data-math=\"P(X = 0) = e^{-5} = 0.00674\"></span></p>",
+      "<p>(ii) <span data-math=\"P(X &gt; 8) = 1 - P(X \\leq 8) = 1 - 0.9319 = 0.0681\"></span></p>"
+    ],
+    "id": "im/fs1-2-2/level-1/q5",
+    "sourceNumber": 5,
+    "level": 1,
+    "number": 5
+  },
+  {
+    "question": "<p>Assume that birthdays are uniformly distributed throughout the year. In a random sample of 750 people who were born in 1975, what is the probability that there were</p><p>(i) exactly three people born on 1st June 1975;</p><p>(ii) more than three people born on 1st March 1975?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of people in a sample of 750 born on a particular day in 1975. This was not a leap year so it had 365 days.</p>",
+      "<p><span data-math=\"X \\sim B(750, \\frac{1}{365})\"></span></p>",
+      "<p><span data-math=\"E(X) = 750 \\times \\frac{1}{365} = \\frac{150}{73}\"></span></p>",
+      "<p>Poisson approximation is <span data-math=\"X \\sim \\text{Poisson}\\left(\\frac{150}{73}\\right)\"></span></p>",
+      "<p>(i) <span data-math=\"P(X = 3) = \\frac{e^{-\\frac{150}{73}} \\times \\left(\\frac{150}{73}\\right)^3}{3!} = 0.1853\"></span></p>",
+      "<p>(ii) <span data-math=\"P(X &gt; 3) = 1 - P(X = 0) - P(X = 1) - P(X = 2) - P(X = 3)\"></span></p>",
+      "<p><span data-math=\"= 1 - e^{-\\frac{150}{73}} - \\frac{e^{-\\frac{150}{73}} \\times \\left(\\frac{150}{73}\\right)}{1!} - \\frac{e^{-\\frac{150}{73}} \\times \\left(\\frac{150}{73}\\right)^2}{2!} - \\frac{e^{-\\frac{150}{73}} \\times \\left(\\frac{150}{73}\\right)^3}{3!}\"></span></p>",
+      "<p><span data-math=\"= 0.1529\"></span></p>"
+    ],
+    "id": "im/fs1-2-2/level-2/q1",
+    "sourceNumber": 1,
+    "level": 2,
+    "number": 6
+  },
+  {
+    "question": "<p>It is found than on average 3.5% of passengers for a particular flight do not turn up on time. 200 tickets are sold for a flight where there are 195 seats available. Using a suitable approximation, what is the probability that there will be seats for all the passengers who turn up on time?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of passengers who turn up late.</p>",
+      "<p><span data-math=\"X \\sim B(200, 0.035)\"></span></p>",
+      "<p><span data-math=\"E(X) = 200 \\times 0.035 = 7\"></span></p>",
+      "<p>Poisson approximation is <span data-math=\"X \\sim \\text{Po}(7)\"></span></p>",
+      "<p>There will be seats for all passengers who turn up on time if at least 5 passengers turn up late.</p>",
+      "<p><span data-math=\"P(X \\geq 5) = 1 - P(X \\leq 4) = 1 - 0.1730 = 0.8270\"></span></p>"
+    ],
+    "id": "im/fs1-2-2/level-2/q2",
+    "sourceNumber": 2,
+    "level": 2,
+    "number": 7
+  },
+  {
+    "question": "<p>On average one person in 200 suffers from a particular allergy. Using the Poisson approximation to the binomial distribution, what is the minimum size of sample needed for the probability of finding at least one person suffering from the allergy to be greater than 0.975?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"X\"></span> be the number of people in a sample of size <span data-math=\"n\"></span> who suffer from the allergy.</p>",
+      "<p><span data-math=\"X \\sim B(n, 0.005)\"></span></p>",
+      "<p>Poisson approximation is <span data-math=\"X \\sim \\text{Poisson}(\\lambda)\"></span>, where <span data-math=\"\\lambda = 0.005n\"></span></p>",
+      "<p><span data-math=\"P(X \\geq 1) &gt; 0.975\"></span></p>",
+      "<p><span data-math=\"P(X = 0) &lt; 0.025\"></span></p>",
+      "<p><span data-math=\"e^{-\\lambda} &lt; 0.025\"></span></p>",
+      "<p><span data-math=\"-\\lambda &lt; \\ln(0.025)\"></span></p>",
+      "<p><span data-math=\"\\lambda &gt; 3.6889\"></span></p>",
+      "<p><span data-math=\"0.005n &gt; 3.6889\"></span></p>",
+      "<p><span data-math=\"n &gt; 737.78\"></span></p>",
+      "<p>The sample must be at least 738.</p>"
+    ],
+    "id": "im/fs1-2-2/level-2/q3",
+    "sourceNumber": 3,
+    "level": 2,
+    "number": 8
+  },
+  {
+    "question": "<p>The probability that a particular light bulb is faulty is 0.015. These light bulbs are packed in boxes of 200.</p><p>(i) State the conditions under which a binomial distribution may be approximated by a Poisson distribution. Do these apply in this example?</p><p>(ii) Find the probability that in a randomly chosen box there are</p><p>(a) no faulty light bulbs;</p><p>(b) more than four faulty light bulbs.</p><p>(iii) What is the most likely number of faulty light bulbs in a box?</p>",
+    "steps": [
+      "<p>(i) A binomial distribution <span data-math=\"B(n, p)\"></span> can be approximated by a Poisson distribution if <span data-math=\"n\"></span> is large, <span data-math=\"p\"></span> is small, and <span data-math=\"np\"></span> is not large. In this example <span data-math=\"n = 200\"></span>, which is large, <span data-math=\"p = 0.015\"></span>, which is small, and <span data-math=\"np = 3\"></span>, which is not large.</p>",
+      "<p>(ii) Let <span data-math=\"X\"></span> be the number of faulty bulbs in a box. The Poisson approximation is <span data-math=\"X \\sim Po(3)\"></span></p>",
+      "<p>(a) <span data-math=\"P(X = 0) = e^{-3} = 0.0498\"></span></p>",
+      "<p>(b) <span data-math=\"P(X &gt; 4) = 1 - P(X \\leq 4) = 1 - 0.8153 = 0.1847\"></span></p>",
+      "<p>(iii) <span data-math=\"P(X = r) = P(X = r - 1) \\times \\frac{\\lambda}{r}\"></span></p>",
+      "<p>so we require <span data-math=\"r\"></span> to be the greatest integer for which <span data-math=\"\\frac{\\lambda}{r} &gt; 1\"></span>.</p>",
+      "<p>Here, <span data-math=\"\\lambda = 3\"></span>, so the fraction is 1 when <span data-math=\"r = 3\"></span>, so <span data-math=\"P(X = 2) = P(X = 3)\"></span>.</p>",
+      "<p>After this the fraction is less than 1 so the probabilities decrease.</p>",
+      "<p>The most likely number of faulty bulbs is 2 or 3 (these are equally likely)</p>"
+    ],
+    "id": "im/fs1-2-2/level-2/q4",
+    "sourceNumber": 4,
+    "level": 2,
+    "number": 9
+  },
+  {
+    "question": "<p>Letters posted with a first class stamp should be delivered the next day. Records show that on average 5% of first class letters are delivered late. A firm sends out <span data-math=\"n\"></span> letters using first class post. Let <span data-math=\"X\"></span> represent the number of letters which are delivered late.</p><p>(i) State the exact distribution for <span data-math=\"X\"></span>.</p><p>(ii) Give a suitable approximating distribution for <span data-math=\"X\"></span> when <span data-math=\"n = 150\"></span>. Justify your answer.</p><p>(iii) Use your approximating distribution to estimate the probability that</p><p>(a) no more than 10 letters will be delivered late;</p><p>(b) exactly 8 letters will be delivered late;</p><p>(c) at least 6 but no more than 12 letters will be delivered late.</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"X \\sim B(n, 0.05)\"></span></p>",
+      "<p>(ii) <span data-math=\"E(X) = 150 \\times 0.05 = 7.5\"></span></p>",
+      "<p>so the approximating distribution is <span data-math=\"X \\sim Poisson(7.5)\"></span></p>",
+      "<p>The Poisson approximation is suitable as <span data-math=\"n = 150\"></span> which is large, <span data-math=\"p = 0.05\"></span> which is small, and <span data-math=\"np = 7.5\"></span> which is not large.</p>",
+      "<p>(iii) (a) <span data-math=\"P(X \\leq 10) = 0.8622\"></span></p>",
+      "<p>(b) <span data-math=\"P(X = 8) = \\frac{e^{-7.5} \\times 7.5^8}{8!} = 0.1373\"></span></p>",
+      "<p>(c) <span data-math=\"P(6 \\leq X \\leq 12) = P(X \\leq 12) - P(X \\leq 5)\"></span></p>",
+      "<p><span data-math=\"= 0.9573 - 0.2414\"></span></p>",
+      "<p><span data-math=\"= 0.7159\"></span></p>"
+    ],
+    "id": "im/fs1-2-2/level-2/q5",
+    "sourceNumber": 5,
+    "level": 2,
+    "number": 10
+  },
+  {
+    "question": "<p>A small estate agent is concerned that the housing market appears to be slowing down. His records in recent years show that on average, he sells 6 houses during the month of June each year. In June this year, he sells only 2 houses. Does this provide evidence, at the 5% level, that the mean number of houses he sells during the month of June has decreased?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"\\lambda\"></span> be the mean number of houses sold during the month of June.</p>",
+      "<p><span data-math=\"H_0 : \\lambda = 6\"></span></p>",
+      "<p><span data-math=\"H_1 : \\lambda &lt; 6\"></span></p>",
+      "<p>Significance level <span data-math=\"= 5\\%\"></span></p>",
+      "<p>Let <span data-math=\"X\"></span> be the number of houses sold in June.</p>",
+      "<p>For <span data-math=\"X \\sim \\operatorname{Po}(6)\"></span>, <span data-math=\"P(X \\leq 2) = 0.0620 &gt; 0.05\"></span></p>",
+      "<p>Do not reject <span data-math=\"H_0\"></span>. There is not sufficient evidence to suggest that the mean number of houses sold during June has decreased.</p>"
+    ],
+    "id": "im/fs1-2-2/level-2/q6",
+    "sourceNumber": 6,
+    "level": 2,
+    "number": 11
+  },
+  {
+    "question": "<p>Peter, who is always very concerned about his health, keeps a record of the number of colds he has each year. Over many years he has found that on average he has 4 colds each year.</p><p>Peter starts a new job and believes that his office is inadequately heated. He thinks this will result in more colds than usual. In his first year in his new job, Peter gets 7 colds.</p><p>Is there evidence to suggest that Peter has had more colds than usual this year?</p>",
+    "steps": [
+      "<p>Let <span data-math=\"\\lambda\"></span> be the mean number of colds per year.</p>",
+      "<p><span data-math=\"H_0: \\lambda = 4\"></span></p>",
+      "<p><span data-math=\"H_1: \\lambda &gt; 4\"></span></p>",
+      "<p>Significance level = 5%</p>",
+      "<p>Let <span data-math=\"X\"></span> be the colds in the first year in the new job.</p>",
+      "<p>For <span data-math=\"X \\sim \\operatorname{Po}(4)\"></span>, <span data-math=\"P(X \\geq 7) = 1 - P(X \\leq 6)\"></span></p>",
+      "<p><span data-math=\"= 1 - 0.8893\"></span></p>",
+      "<p><span data-math=\"= 0.1107 &gt; 0.05\"></span></p>",
+      "<p>Do not reject <span data-math=\"H_0\"></span>. There is not sufficient evidence to suggest that the mean number of colds per year has increased.</p>"
+    ],
+    "id": "im/fs1-2-2/level-2/q7",
+    "sourceNumber": 7,
+    "level": 2,
+    "number": 12
+  }
+]

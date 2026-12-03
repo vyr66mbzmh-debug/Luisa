@@ -31,9 +31,9 @@ function render(){
   p.textContent=from?(from.targets.length>1?'This question relates to more than one chapter. Choose where to study it:':'Showing the textbook chapter for your selected question.'):'Your selected question has not yet been mapped to an Edexcel chapter. Your original question remains available in skill view.';
   $('chapter-choices').append(p);
   if(from)for(const t of from.targets){const b=catalogue.books.find(b=>b.id===t.book),ch=b.chapters.find(c=>c.id===t.chapter),a=document.createElement('a');a.href=hash({course:b.course,book:b.id,chapter:ch.id,entry:from.id});a.textContent=`${b.title} · ${ch.id}. ${ch.title}`;$('chapter-choices').append(a);}
-  if(catalogue.skills[input.fromSkill]){const a=document.createElement('a');a.href=skillURL({skill:input.fromSkill,question:Number(input.fromQuestion)||1});a.textContent='Return to original question';$('chapter-choices').append(a);}
+  if(catalogue.skills[input.fromSkill]&&!catalogue.skills[input.fromSkill].textbookOnly){const a=document.createElement('a');a.href=skillURL({skill:input.fromSkill,question:Number(input.fromQuestion)||1});a.textContent='Return to original question';$('chapter-choices').append(a);}
  }
- $('browse-skills').href=bookURL(book);$('skill-view').href=input.fromSkill&&catalogue.skills[input.fromSkill]?skillURL({skill:input.fromSkill,question:Number(input.fromQuestion)||1}):bookURL(book);
+ $('browse-skills').href=bookURL(book);$('skill-view').href=input.fromSkill&&catalogue.skills[input.fromSkill]&&!catalogue.skills[input.fromSkill].textbookOnly?skillURL({skill:input.fromSkill,question:Number(input.fromQuestion)||1}):bookURL(book);
  const wanted=input.entry||(from?.targets.length===1?from.id:null);let record=pool.find(r=>r.id===wanted);let group=record?.skill||(pool.some(r=>r.skill===input.group)?input.group:pool[0]?.skill);
  const groups=[...new Set(pool.map(r=>r.skill))];options('practice-skill',groups.map(id=>({id,title:catalogue.skills[id].title})),group);
  const questions=pool.filter(r=>r.skill===group);record=record||questions[0];
@@ -51,7 +51,9 @@ async function showQuestion(record,questions){
  const token=++revision;selected=record;shown=0;steps=[];$('question').classList.remove('load-error');$('question').textContent='Loading question…';$('solution').replaceChildren();$('solution-hint').hidden=false;$('solution-hint').textContent='Choose Reveal next or Show full solution.';for(const id of ['reveal','show-all','hide'])$(id).disabled=true;
  const index=questions.indexOf(record);$('previous').disabled=index===0;$('next').disabled=index===questions.length-1;
  $('previous').onclick=()=>change({entry:questions[index-1].id,fromSkill:'',fromQuestion:''});$('next').onclick=()=>change({entry:questions[index+1].id,fromSkill:'',fromQuestion:''});
- $('question-title').textContent=record.label;$('original-question').href=skillURL(record);if(!state.fromSkill)$('skill-view').href=skillURL(record);
+ $('question-title').textContent=record.label;const inSkills=!catalogue.skills[record.skill].textbookOnly;
+ $('original-question').hidden=!inSkills;if(inSkills)$('original-question').href=skillURL(record);
+ if(!state.fromSkill)$('skill-view').href=inSkills?skillURL(record):bookURL({course:state.course,id:state.book});
  $('mapping-status').textContent=record.mapping==='question-reviewed'?'Individually mapped to this chapter'+(record.targets.find(t=>matches(record,t.book,t.chapter,'')&&t.book===state.book&&t.chapter===state.chapter)?.subtopics.length?' and subtopic.':'.'):'Chapter-level practice group. Individual question and subtopic mapping is pending.';
  try{
   let data=cache.get(record.skill);if(!data){const response=await fetch(`content/${record.skill.split('/').map(encodeURIComponent).join('/')}.json`);if(!response.ok)throw Error('Question file unavailable');data=await response.json();cache.set(record.skill,data);}
@@ -64,7 +66,10 @@ async function showQuestion(record,questions){
 function appendChapterNotes(question,targets){
  const notes=[];
  for(const target of targets){
-  for(const part of target.parts||[])notes.push('(Part '+part+' covers chapter '+target.chapter+'.)');
+  for(const part of target.parts||[]){
+   const subject=part.startsWith('(')?'Part '+part:'The '+part;
+   notes.push('('+subject+' covers chapter '+target.chapter+'.)');
+  }
  }
  if(notes.length){
   const note=document.createElement('p');
