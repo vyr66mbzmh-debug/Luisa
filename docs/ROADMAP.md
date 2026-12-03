@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Integral further options v1.04
+
+Further Mechanics 1 and Further Statistics 1 complete the ten-book Integral import. [Issue #197](https://github.com/vyr66mbzmh-debug/Luisa/issues/197).
+
 ## Integral Statistics v1.03
 
 Year 1 and Year 2 Statistics exercises and assessments join Integral for Maths A Level, with difficulty classification and marked teacher-paper questions. Further Mechanics 1 and Further Statistics 1 remain outstanding. [Issue #195](https://github.com/vyr66mbzmh-debug/Luisa/issues/195).

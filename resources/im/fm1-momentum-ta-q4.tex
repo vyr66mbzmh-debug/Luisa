@@ -1,0 +1,8 @@
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}\begin{tikzpicture}[>=stealth]
+\draw (0,0) circle (.6) node[above] {$A$} node[below] {$100\,\mathrm{kg}$};
+\draw (3,0) circle (.6) node[above] {$B$} node[below] {$200\,\mathrm{kg}$};
+\draw[->] (-1,0)--(4.4,0) node[above right]{line of motion};
+\node[above] at (1.5,0) {wire};
+\draw[->] (.7,1)--(2.5,1) node[midway,above] {$20\,\mathrm{m\,s^{-1}}$};
+\end{tikzpicture}\end{document}

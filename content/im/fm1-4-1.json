@@ -1,0 +1,369 @@
+[
+  {
+    "question": "<p>A particle of mass 0.2 kg is moving with velocity <span data-math=\"\\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix} \\text{ ms}^{-1}\"></span> when a force of <span data-math=\"\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} \\text{ N}\"></span> acts on it for 4 seconds. Find the new velocity of the particle in component form.</p>",
+    "steps": [
+      "<p>Impulse = <span data-math=\"Ft = mv - mu\"></span> (change in momentum)</p>",
+      "<p><span data-math=\"\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} \\times 4 = 0.2 \\underline{v} - 0.2 \\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"0.2 \\underline{v} = \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} \\times 4 + 0.2 \\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\underline{v} = \\begin{pmatrix} 20 \\\\ 40 \\end{pmatrix} + \\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\underline{v} = \\begin{pmatrix} 23 \\\\ 39 \\end{pmatrix} \\text{ms}^{-1}\"></span></p>"
+    ],
+    "id": "im/fm1-4-1/level-1/q1",
+    "sourceNumber": 1,
+    "level": 1,
+    "number": 1
+  },
+  {
+    "question": "<p>A particle of mass 0.4 kg is moving with velocity <span data-math=\"\\begin{pmatrix} -1 \\\\ -2 \\end{pmatrix} \\text{ ms}^{-1}\"></span> when a force acts on it for 10 seconds. After this its new velocity is <span data-math=\"\\begin{pmatrix} 9 \\\\ -22 \\end{pmatrix} \\text{ ms}^{-1}\"></span>. Find the magnitude and direction of the force that will cause this change.</p>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q2-s-8.svg\" alt=\"Direction of applied force\"></figure>",
+      "<p>Impulse = <span data-math=\"Ft = mv - mu\"></span> (change in momentum)</p>",
+      "<p><span data-math=\"\\underline{F} \\times 10 = 0.4 \\times \\begin{pmatrix} 9 \\\\ -22 \\end{pmatrix} - 0.4 \\times \\begin{pmatrix} -1 \\\\ -2 \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\underline{F} \\times 10 = 0.4 \\times \\begin{pmatrix} 10 \\\\ -20 \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\underline{F} = 0.4 \\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}\"></span></p>",
+      "<p>Force is of magnitude <span data-math=\"0.4\\sqrt{5} \\text{N}\"></span> at an angle of <span data-math=\"-\\arctan(2)\"></span> to the positive <span data-math=\"x\"></span>-axis (about <span data-math=\"63.4^\\circ\"></span> below it).</p>"
+    ],
+    "id": "im/fm1-4-1/level-1/q2",
+    "sourceNumber": 2,
+    "level": 1,
+    "number": 2
+  },
+  {
+    "question": "<p>A ball A, with mass 0.1 kg and velocity <span data-math=\"\\begin{pmatrix} 0 \\\\ -1 \\end{pmatrix} \\text{ ms}^{-1}\"></span> collides with another ball B, with mass 0.5 kg and velocity <span data-math=\"\\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix} \\text{ ms}^{-1}\"></span>. After the collision, ball A has velocity <span data-math=\"\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}\"></span>.</p><p>(i) Find the speed of B after the collision.</p><p>(ii) Find the impulse exerted on B by A.</p><p>(iii) Find the impulse exerted on A by B.</p>",
+    "steps": [
+      "<p>(i) By conservation of linear momentum:</p>",
+      "<p><span data-math=\"0.1 \\times \\begin{pmatrix} 0 \\\\ -1 \\end{pmatrix} + 0.5 \\times \\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix} = 0.1 \\times \\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix} + 0.5 \\times \\underline{v_B}\"></span></p>",
+      "<p><span data-math=\"0.5 \\times \\underline{v_B} = \\begin{pmatrix} 0 \\\\ -0.1 \\end{pmatrix} + \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix} - \\begin{pmatrix} 0.2 \\\\ 0.3 \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\underline{v_B} = \\begin{pmatrix} 3.6 \\\\ 1.2 \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"|\\underline{v_B}| = 1.2\\sqrt{10}\"></span></p>",
+      "<p>Speed of <span data-math=\"B \\approx 3.79 \\text{ms}^{-1}\"></span> (to 3 s.f.)</p>",
+      "<p>(ii) Impulse on <span data-math=\"B =\"></span> change in momentum of <span data-math=\"B\"></span></p>",
+      "<p><span data-math=\"= 0.5 \\times \\begin{pmatrix} 3.6 \\\\ 1.2 \\end{pmatrix} - 0.5 \\times \\begin{pmatrix} 4 \\\\ 2 \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"= \\begin{pmatrix} -0.2 \\\\ -0.4 \\end{pmatrix}\"></span></p>",
+      "<p>Impulse of A on B is <span data-math=\"\\begin{pmatrix} -0.2 \\\\ -0.4 \\end{pmatrix}\"></span> Ns.</p>",
+      "<p>(iii) As momentum is conserved the impulses must be equal and opposite, hence the impulse of B on A is <span data-math=\"\\begin{pmatrix} 0.2 \\\\ 0.4 \\end{pmatrix}\"></span> Ns</p>"
+    ],
+    "id": "im/fm1-4-1/level-1/q3",
+    "sourceNumber": 3,
+    "level": 1,
+    "number": 3
+  },
+  {
+    "question": "<p>A particle of mass <span data-math=\"M \\text{ kg}\"></span> moving with speed <span data-math=\"5 \\text{ ms}^{-1}\"></span> is projected towards a smooth plane as shown.</p><p>If the coefficient of restitution between the particle and plane is 0.2 find the speed and direction of motion of the particle after impact. Find also the loss in kinetic energy due to the impact in terms of <span data-math=\"M\"></span>.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q4-q-1.svg\" alt=\"Incident velocity and vertical wall\"></figure>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q4-s-9.svg\" alt=\"Components before and after impact\"></figure>",
+      "<p>Component of velocity parallel to plane is unchanged</p>",
+      "<p><span data-math=\"v = 5 \\cos 30^\\circ = \\frac{5\\sqrt{3}}{2}\"></span></p>",
+      "<p>Newton’s experimental law for component of velocity perpendicular to plane:</p>",
+      "<p><span data-math=\"u = 0.2 \\times 5 \\sin 30^\\circ = 0.2 \\times 5 \\times \\frac{1}{2} = 0.5\"></span></p>",
+      "<p><span data-math=\"\\alpha = \\arctan \\left( \\frac{0.5 \\times 2}{5\\sqrt{3}} \\right) \\approx 6.6^\\circ\"></span> to the plane, travelling upwards and away from it.</p>",
+      "<p><span data-math=\"V = \\sqrt{0.5^2 + \\frac{75}{4}} \\approx 4.36 \\text{ms}^{-1}\"></span></p>",
+      "<p>Loss in KE <span data-math=\"= \\frac{1}{2} \\times M \\times 5^2 - \\frac{1}{2} \\times M \\times 4.36^2\"></span></p>",
+      "<p>Loss in KE <span data-math=\"=3.00M\\,\\mathrm{J}\"></span>.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q4-s-10.svg\" alt=\"Outgoing angle with plane\"></figure>"
+    ],
+    "id": "im/fm1-4-1/level-1/q4",
+    "sourceNumber": 4,
+    "level": 1,
+    "number": 4
+  },
+  {
+    "question": "<p>A particle A of mass 0.5 kg moving at <span data-math=\"\\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix} \\text{ ms}^{-1}\"></span> hits a plane which is parallel to the <span data-math=\"y\"></span>-axis and emerges with velocity <span data-math=\"\\begin{pmatrix} -1.5 \\\\ a \\end{pmatrix} \\text{ ms}^{-1}\"></span>.</p><p>Find:</p><p>(i) The value of <span data-math=\"a\"></span></p><p>(ii) The coefficient of restitution between the particle and plane</p><p>(iii) The loss in kinetic energy due to the impact.</p>",
+    "steps": [
+      "<p>(i) The y-component of the velocity is unchanged, so <span data-math=\"a = 3\"></span></p>",
+      "<p>(ii) Newton’s experimental law: <span data-math=\"4e = 1.5 \\Rightarrow e = 0.375\"></span></p>",
+      "<p>(iii) Loss in K.E. <span data-math=\"= \\frac{1}{2} \\times 0.5 \\times 5^2 - \\frac{1}{2} \\times 0.5 \\times \\left(1.5^2 + 3^2\\right) =3.4375\\,\\mathrm{J}\\approx 3.44\\,\\mathrm{J}\"></span></p>"
+    ],
+    "id": "im/fm1-4-1/level-1/q5",
+    "sourceNumber": 5,
+    "level": 1,
+    "number": 5
+  },
+  {
+    "question": "<p>Two smooth spheres A and B collide. The masses of A and B are <span data-math=\"m_A\"></span> and <span data-math=\"m_B\"></span> respectively and the coefficient of restitution between the spheres is <span data-math=\"e\"></span>.</p><p>The components of velocity immediately after impact are <span data-math=\"V_A\"></span> and <span data-math=\"V_B\"></span> perpendicular to the line joining their centres and <span data-math=\"U_A\"></span> and <span data-math=\"U_B\"></span> in the line joining their centres.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q6-q-2.svg\" alt=\"Longitudinal and transverse components\"></figure><p>The velocities before impact are shown in the diagrams below. In each of the cases (a), (b) and (c)</p><p>(i) Find values for <span data-math=\"V_A\"></span> and <span data-math=\"V_B\"></span>.</p><p>(ii) Write down two equations linking <span data-math=\"U_A\"></span> and <span data-math=\"U_B\"></span>.</p><p>(iii) Solve the simultaneous equations to evaluate <span data-math=\"U_A\"></span> and <span data-math=\"U_B\"></span>.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q6-q-3.svg\" alt=\"Collision (a)\"></figure><p>(a) <span data-math=\"m_A = m_B = 2\"></span> kg and <span data-math=\"e = 0.5\"></span>. B is stationary.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q6-q-4.svg\" alt=\"Collision (b)\"></figure><p>(b) <span data-math=\"m_A = 5\"></span> kg <span data-math=\"m_B = 3\"></span> kg and <span data-math=\"e = 0.2\"></span>. B is travelling along the line joining the centres.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q6-q-5.svg\" alt=\"Collision (c)\"></figure><p>(c) <span data-math=\"m_A = 2\"></span> kg <span data-math=\"m_B = 4\"></span> kg and <span data-math=\"e = 0.8\"></span>.</p>",
+    "steps": [
+      "<p>(a) (i) <span data-math=\"V_A = 4 \\sin 45^\\circ = 2\\sqrt{2}\"></span> and <span data-math=\"V_B = 0\"></span>.</p>",
+      "<p>(ii) Newton’s experimental law gives</p>",
+      "<p><span data-math=\"U_B - U_A = -e \\left(0 - 4 \\cos 45^\\circ\\right) = 0.5 \\times 2\\sqrt{2} = \\sqrt{2}\"></span></p>",
+      "<p>Conservation of momentum gives</p>",
+      "<p><span data-math=\"2U_B + 2U_A = 2 \\times 4 \\cos 45^\\circ = 4\\sqrt{2}\"></span></p>",
+      "<p>which simplifies to <span data-math=\"U_B + U_A = 2\\sqrt{2}\"></span></p>",
+      "<p>(iii) Using a calculator to solve the simultaneous equations</p>",
+      "<p><span data-math=\"U_A = \\frac{\\sqrt{2}}{2} \\text{ and } U_B = \\frac{3\\sqrt{2}}{2}\"></span></p>",
+      "<p>(b) (i) <span data-math=\"V_A = -6 \\sin 30^\\circ = -3\"></span> and <span data-math=\"V_B = 0\"></span>.</p>",
+      "<p>(ii) Newton’s experimental law gives</p>",
+      "<p><span data-math=\"U_B - U_A = -e \\left(-7 - 6 \\cos 30^\\circ\\right) = -0.2 \\times \\left(-7 - 3\\sqrt{3}\\right) = \\frac{7 + 3\\sqrt{3}}{5}\"></span></p>",
+      "<p>Conservation of momentum gives</p>",
+      "<p><span data-math=\"3U_B + 5U_A = 5 \\times 6 \\cos 30^\\circ - 3 \\times 7 = -21 + 15\\sqrt{3}\"></span></p>",
+      "<p>(iii) Using a calculator to solve the simultaneous equations</p>",
+      "<p><span data-math=\"U_A = \\frac{-63 + 33\\sqrt{3}}{20} = -0.292 \\text{ to 3 s.f.}\"></span></p>",
+      "<p>and <span data-math=\"U_B = \\frac{-7 + 9\\sqrt{3}}{4} = 2.15 \\text{ to 3 s.f.}\"></span></p>",
+      "<p>(c) (i) <span data-math=\"V_A = 5 \\sin 70^\\circ = 4.70 \\text{ to 3 s.f. and } V_B = -8 \\sin 30^\\circ = -4\"></span></p>",
+      "<p>(ii) Newton’s experimental law gives</p>",
+      "<p><span data-math=\"U_B - U_A = -0.8 \\times \\left(-8 \\cos 30^\\circ - 5 \\cos 70^\\circ\\right) = 6.91064\"></span></p>",
+      "<p>Conservation of momentum gives</p>",
+      "<p><span data-math=\"4U_B + 2U_A = 4 \\times \\left(-8\\cos 30^\\circ\\right) + 2 \\times 5\\cos 70^\\circ = -24.2926\"></span>...</p>",
+      "<p>(iii) Using a calculator to solve the simultaneous equations</p>",
+      "<p><span data-math=\"U_A = -8.66\"></span> to 3 s.f. and <span data-math=\"U_B = -1.75\"></span> to 3 s.f.</p>"
+    ],
+    "id": "im/fm1-4-1/level-1/q6",
+    "sourceNumber": 6,
+    "level": 1,
+    "number": 6
+  },
+  {
+    "question": "<p>Each diagram below shows the velocities of smooth spheres A (on the left) and B.</p><p>Find an expression for the speed of each of the spheres immediately after impact in terms of <span data-math=\"u\"></span>, <span data-math=\"m\"></span> and, if needed, <span data-math=\"e\"></span>.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q7-q-6.svg\" alt=\"First configuration at speed u\"></figure><p>(i) <span data-math=\"m_A = m\"></span> kg <span data-math=\"m_B = 2m\"></span> kg and <span data-math=\"e = \\frac{1}{2}\"></span>.</p><p>B is moving at right angles to the line joining the centres.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q7-q-7.svg\" alt=\"Second configuration\"></figure><p>(ii) <span data-math=\"m_A=5m\"></span> kg, <span data-math=\"m_B=m\"></span> kg.</p>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q7-s-11.svg\" alt=\"Velocity components after impact\"></figure>",
+      "<p>(i) Conservation of momentum for each sphere perpendicular to the line joining the centres gives <span data-math=\"V_A = u\\sin 60^\\circ\"></span> and <span data-math=\"V_B = u\"></span></p>",
+      "<p>Newton’s law</p>",
+      "<p><span data-math=\"U_B - U_A = -e\\left(0 - u\\cos 60^\\circ\\right) = \\frac{1}{2} \\times \\frac{1}{2} u = \\frac{u}{4}\"></span></p>",
+      "<p>Conservation of momentum</p>",
+      "<p><span data-math=\"mu\\cos 60^\\circ + 0 = mU_A + 2mU_B = \\frac{mu}{2}\"></span></p>",
+      "<p>which simplifies to <span data-math=\"U_A + 2U_B = \\frac{u}{2}\"></span></p>",
+      "<p>Solving simultaneous equations gives <span data-math=\"U_B = \\frac{u}{4}\"></span> and <span data-math=\"U_A = 0\"></span></p>",
+      "<p>So speed of A is <span data-math=\"V_A = u\\frac{\\sqrt{3}}{2}\"></span></p>",
+      "<p>Speed of B is <span data-math=\"\\sqrt{U_B^2 + V_B^2} = \\sqrt{\\left(\\frac{u}{4}\\right)^2 + u^2} = \\frac{\\sqrt{17}u}{4}\"></span></p>",
+      "<p>(ii) Conservation of momentum for each sphere perpendicular to the line joining the centres gives <span data-math=\"V_A = -3u\\sin 60^\\circ = -\\frac{3\\sqrt{3}u}{2}\"></span> and <span data-math=\"V_B = -2\\sqrt{3}u\\sin 30^\\circ = -\\sqrt{3}u\"></span></p>",
+      "<p>Newton’s law</p>",
+      "<p><span data-math=\"U_B - U_A = -e\\left(-2\\sqrt{3}u\\cos 30^\\circ - 3u\\cos 60^\\circ\\right) = \\frac{9eu}{2}\"></span></p>",
+      "<p>Conservation of momentum</p>",
+      "<p><span data-math=\"5m \\times 3u\\cos 60^\\circ - m \\times 2\\sqrt{3}u\\cos 30^\\circ = 5mU_A + mU_B\"></span></p>",
+      "<p>which simplifies to <span data-math=\"5U_A + U_B = \\frac{9u}{2}\"></span></p>",
+      "<p>Subtract to solve simultaneous equations</p>",
+      "<p><span data-math=\"6U_A = \\frac{9u}{2}(1 - e) \\text{ giving } U_A = \\frac{3u}{4}(1 - e)\"></span></p>",
+      "<p>Substituting for <span data-math=\"U_A\"></span> gives <span data-math=\"U_B = \\frac{9eu}{2} + \\frac{3}{4}u(1 - e) = \\frac{3u}{4}(1 + 5e)\"></span></p>",
+      "<p>So speed of A is <span data-math=\"u \\sqrt{\\frac{9}{16}(1 - e)^2 + \\frac{9 \\times 3}{4}} = \\frac{3u}{4}\\sqrt{(1 - e)^2 + 12} = \\frac{3u}{4}\\sqrt{13 - 2e + e^2}\"></span></p>",
+      "<p>Speed of B is <span data-math=\"u \\sqrt{\\frac{9}{16}(1 + 5e)^2 + 3} = \\frac{u}{4}\\sqrt{9(1 + 10e + 25e^2) + 48} = \\frac{u}{4}\\sqrt{57 + 90e + 225e^2}\"></span></p>"
+    ],
+    "id": "im/fm1-4-1/level-1/q7",
+    "sourceNumber": 7,
+    "level": 1,
+    "number": 7
+  },
+  {
+    "question": "<p>Data from question 7</p><p>Each diagram below shows the velocities of smooth spheres A (on the left) and B.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q7-q-6.svg\" alt=\"First configuration at speed u\"></figure><p>(i) <span data-math=\"m_A = m\"></span> kg <span data-math=\"m_B = 2m\"></span> kg and <span data-math=\"e = \\frac{1}{2}\"></span>.</p><p>B is moving at right angles to the line joining the centres.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q7-q-7.svg\" alt=\"Second configuration\"></figure><p>(ii) <span data-math=\"m_A=5m\"></span> kg, <span data-math=\"m_B=m\"></span> kg.</p><p>For each impact described in question 7, the direction of travel of A and B after the impact make angles of <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span> respectively with the line joining the centres.</p><p>(i) Find the values of <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span> for the impact in question 7(i).</p><p>(ii) Find expressions, in terms of <span data-math=\"e\"></span>, for <span data-math=\"\\tan \\alpha\"></span> and <span data-math=\"\\tan \\beta\"></span> for the impact in question 7(ii).</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\alpha=90^\\circ\"></span> since <span data-math=\"U_A=0\"></span> and <span data-math=\"V_A\\ne0\"></span>.</p>",
+      "<p><span data-math=\"\\tan \\beta = \\frac{V_B}{U_B} = \\frac{u}{\\left(\\frac{u}{4}\\right)} = 4 \\text{ so } \\beta = 76.0^\\circ\"></span></p>",
+      "<p>(ii) Both velocity vectors point downwards and to the right. Taking the angles to the line of centres as the (unsigned) angles below it,</p>",
+      "<p><span data-math=\"\\tan\\alpha=\\frac{|V_A|}{U_A}=\\frac{3\\sqrt3/2}{3(1-e)/4}=\\frac{2\\sqrt3}{1-e}\"></span>,</p>",
+      "<p><span data-math=\"\\tan\\beta=\\frac{|V_B|}{U_B}=\\frac{\\sqrt3}{3(1+5e)/4}=\\frac{4\\sqrt3}{3(1+5e)}\"></span>.</p>",
+      "<p>For directed angles measured anticlockwise from the rightward horizontal, both tangents have the opposite sign. When <span data-math=\"e=1\"></span>, A travels vertically and <span data-math=\"\\alpha=90^\\circ\"></span>.</p>"
+    ],
+    "id": "im/fm1-4-1/level-1/q8",
+    "sourceNumber": 8,
+    "level": 1,
+    "number": 8
+  },
+  {
+    "question": "<p>Data from question 7</p><p>Each diagram below shows the velocities of smooth spheres A (on the left) and B.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q7-q-6.svg\" alt=\"First configuration at speed u\"></figure><p>(i) <span data-math=\"m_A = m\"></span> kg <span data-math=\"m_B = 2m\"></span> kg and <span data-math=\"e = \\frac{1}{2}\"></span>.</p><p>B is moving at right angles to the line joining the centres.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l1-q7-q-7.svg\" alt=\"Second configuration\"></figure><p>(ii) <span data-math=\"m_A=5m\"></span> kg, <span data-math=\"m_B=m\"></span> kg.</p><p>For each impact in question 7, find the loss in kinetic energy.</p>",
+    "steps": [
+      "<p>(i) KE before impact is <span data-math=\"\\frac{1}{2}mu^2 + \\frac{1}{2}(2m)u^2 = \\frac{3}{2}mu^2\"></span></p>",
+      "<p>KE after impact is <span data-math=\"\\frac{1}{2}m\\left(\\frac{\\sqrt{3}u}{2}\\right)^2 + \\frac{1}{2}(2m)\\left(\\frac{\\sqrt{17}u}{4}\\right)^2 = \\frac{23}{16}mu^2\"></span></p>",
+      "<p>Loss in KE is <span data-math=\"\\frac{1}{16}mu^2\"></span></p>",
+      "<p>(ii) KE before impact is <span data-math=\"\\frac{1}{2}(5m)(3u)^2 + \\frac{1}{2}m\\left(2\\sqrt{3}u\\right)^2 = \\frac{57}{2}mu^2\"></span></p>",
+      "<p>KE after impact is <span data-math=\"\\frac{1}{2}(5m) \\times \\frac{9u^2}{16}(13 - 2e + e^2) + \\frac{1}{2}m \\times \\frac{u^2}{16}(57 + 90e + 225e^2)\"></span></p>",
+      "<p><span data-math=\"= \\frac{mu^2}{32} \\left( 45 \\left( 13 - 2e + e^2 \\right) + \\left( 57 + 90e + 225e^2 \\right) \\right)\"></span></p>",
+      "<p><span data-math=\"= \\frac{mu^2}{32} \\left( 642 + 270e^2 \\right)\"></span></p>",
+      "<p>Loss in KE is <span data-math=\"\\frac{1}{32} mu^2 \\left( 270 - 270e^2 \\right) = \\frac{135}{16} mu^2 \\left( 1 - e^2 \\right)\"></span></p>"
+    ],
+    "id": "im/fm1-4-1/level-1/q9",
+    "sourceNumber": 9,
+    "level": 1,
+    "number": 9
+  },
+  {
+    "question": "<p>A particle of mass 2kg is moving with velocity <span data-math=\"(4i + 3j) \\text{ ms}^{-1}\"></span> when it receives an impulse of magnitude 10 Ns. Immediately after receiving the impulse, it moves with velocity <span data-math=\"\\mu(i + j) \\text{ ms}^{-1}\"></span> where <span data-math=\"\\mu\"></span> is a positive constant.</p><p>(i) Find the impulse as a vector</p><p>(ii) Find the change in direction of the particle as an angle,</p>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q1-s-5.svg\" alt=\"Velocity triangles\"></figure>",
+      "<p>(i) Impulse = change in momentum: <span data-math=\"I = mv - mu\"></span></p>",
+      "<p><span data-math=\"I = 2 \\times \\mu \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} - 2 \\times \\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix} \\Rightarrow I = \\begin{pmatrix} 2\\mu - 8 \\\\ 2\\mu - 6 \\end{pmatrix}\"></span></p>",
+      "<p>But <span data-math=\"|I| = 10 \\Rightarrow (2\\mu - 8)^2 + (2\\mu - 6)^2 = 100\"></span></p>",
+      "<p><span data-math=\"\\Rightarrow 4\\mu^2 - 32\\mu + 64 + 4\\mu^2 - 24\\mu + 36 = 100\"></span></p>",
+      "<p><span data-math=\"\\Rightarrow 8\\mu^2 - 56\\mu + 100 = 100\"></span></p>",
+      "<p><span data-math=\"\\Rightarrow \\mu(\\mu - 7) = 0 \\Rightarrow \\mu = 0 \\text{ or } \\mu = 7\"></span></p>",
+      "<p><span data-math=\"\\mu \\neq 0\"></span> so <span data-math=\"\\mu = 7\"></span></p>",
+      "<p><span data-math=\"\\Rightarrow I = \\begin{pmatrix} 6 \\\\ 8 \\end{pmatrix}\"></span> so Impulse is <span data-math=\"\\begin{pmatrix} 6 \\\\ 8 \\end{pmatrix}\"></span> Ns</p>",
+      "<p>(ii) <span data-math=\"\\mu = 7\"></span> so <span data-math=\"v = 7 \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}\"></span> and <span data-math=\"u = \\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}\"></span></p>",
+      "<p>Change in angle <span data-math=\"= 45^\\circ - \\arctan \\frac{3}{4} = 8.1^\\circ\"></span> (anticlockwise)</p>"
+    ],
+    "id": "im/fm1-4-1/level-2/q1",
+    "sourceNumber": 1,
+    "level": 2,
+    "number": 10
+  },
+  {
+    "question": "<p>A particle A of mass 0.5 kg moving at <span data-math=\"\\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix} \\text{ ms}^{-1}\"></span> hits a second particle B of mass 0.4 kg which is moving at <span data-math=\"\\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix} \\text{ ms}^{-1}\"></span>. After the collision A is moving in the positive y-direction and B is moving at <span data-math=\"45^\\circ\"></span> to the positive x-direction.</p><p>(i) Find the new velocities of A and B</p><p>(ii) Find the energy lost in the collision.</p>",
+    "steps": [
+      "<p>(i) Conservation of momentum: <span data-math=\"0.5 \\times \\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix} + 0.4 \\times \\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix} = 0.5 \\times \\begin{pmatrix} 0 \\\\ p \\end{pmatrix} + 0.4 \\times \\begin{pmatrix} q \\\\ q \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\Rightarrow \\begin{pmatrix} 2 \\\\ 1.5 \\end{pmatrix} + \\begin{pmatrix} -0.8 \\\\ 0.4 \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0.5p \\end{pmatrix} + \\begin{pmatrix} 0.4q \\\\ 0.4q \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\Rightarrow \\begin{pmatrix} 1.2 \\\\ 1.9 \\end{pmatrix} = \\begin{pmatrix} 0.4q \\\\ 0.5p + 0.4q \\end{pmatrix} \\Rightarrow q = 3 \\text{ and } p = 1.4\"></span></p>",
+      "<p><span data-math=\"v_A = \\begin{pmatrix} 0 \\\\ 1.4 \\end{pmatrix}, v_B = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\Rightarrow\"></span> velocities of A and B are <span data-math=\"\\begin{pmatrix} 0 \\\\ 1.4 \\end{pmatrix} \\text{ ms}^{-1}\"></span> and <span data-math=\"\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix} \\text{ ms}^{-1}\"></span> respectively.</p>",
+      "<p>(ii) <span data-math=\"m_A = 0.5 \\text{ kg}\"></span></p>",
+      "<p><span data-math=\"\\underline{u}_A = \\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix} \\Rightarrow |\\underline{u}_A|^2 = 25 \\Rightarrow KE^A_{\\text{before}} = 6.25 \\text{J}\"></span></p>",
+      "<p><span data-math=\"\\underline{v}_A = \\begin{pmatrix} 0 \\\\ 1.4 \\end{pmatrix} \\Rightarrow |\\underline{v}_A|^2 = 1.96 \\Rightarrow KE^A_{\\text{after}} = 0.49 \\text{J}\"></span></p>",
+      "<p><span data-math=\"m_B = 0.4 \\text{kg}\"></span></p>",
+      "<p><span data-math=\"\\underline{u}_B = \\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix} \\Rightarrow |\\underline{u}_B|^2 = 5 \\Rightarrow KE^B_{\\text{before}} = 1.0 \\text{J}\"></span></p>",
+      "<p><span data-math=\"\\underline{v}_B = \\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix} \\Rightarrow |\\underline{v}_B|^2 = 18 \\Rightarrow KE^B_{\\text{after}} = 3.6 \\text{J}\"></span></p>",
+      "<p>Loss in KE = 6.25 + 1.0 - 0.49 - 3.6 = 3.16 <span data-math=\"\\Rightarrow\"></span> 3.16 J of energy lost.</p>"
+    ],
+    "id": "im/fm1-4-1/level-2/q2",
+    "sourceNumber": 2,
+    "level": 2,
+    "number": 11
+  },
+  {
+    "question": "<p>A particle P of mass 0.5 kg is moving with velocity <span data-math=\"(3i + 3j + 2k) \\text{ ms}^{-1}\"></span> when it receives an impulse <span data-math=\"(2i - 7j + 5k)\"></span>.</p><p>Find the kinetic energy gained by P as a result of the impulse.</p>",
+    "steps": [
+      "<p>Impulse = change in momentum: <span data-math=\"I = mv - mu\"></span></p>",
+      "<p><span data-math=\"\\begin{pmatrix} 2 \\\\ -7 \\\\ 5 \\end{pmatrix} = 0.5 \\times \\underline{v} - 0.5 \\times \\begin{pmatrix} 3 \\\\ 3 \\\\ 2 \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"\\underline{v} = \\begin{pmatrix} 4 \\\\ -14 \\\\ 10 \\end{pmatrix} + \\begin{pmatrix} 3 \\\\ 3 \\\\ 2 \\end{pmatrix} \\Rightarrow \\underline{v} = \\begin{pmatrix} 7 \\\\ -11 \\\\ 12 \\end{pmatrix}\"></span></p>",
+      "<p><span data-math=\"KE_{\\text{before}} = \\frac{1}{2} \\times 0.5 \\times \\left(3^2 + 3^2 + 2^2\\right) = 5.5\"></span></p>",
+      "<p><span data-math=\"KE_{\\text{after}} = \\frac{1}{2} \\times 0.5 \\times \\left(7^2 + \\left(-11\\right)^2 + 12^2\\right) = 78.5\"></span></p>",
+      "<p>Gain in KE is 73 J</p>"
+    ],
+    "id": "im/fm1-4-1/level-2/q3",
+    "sourceNumber": 3,
+    "level": 2,
+    "number": 12
+  },
+  {
+    "question": "<p>A particle is projected towards smooth planes as shown below. The particle is projected with a speed of <span data-math=\"9 \\text{ ms}^{-1}\"></span>. The coefficient of restitution between the particle and the first plane is <span data-math=\"\\frac{2}{3}\"></span>, and the coefficient of restitution between the particle and the second plane is <span data-math=\"\\frac{1}{3}\"></span>.</p><p>Given that <span data-math=\"\\sin \\alpha = \\frac{1}{3}\"></span>, find the final speed of the particle and its direction of motion.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q4-q-1.svg\" alt=\"Two successive impacts on perpendicular planes\"></figure>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q4-s-6.svg\" alt=\"Components at first impact\"></figure>",
+      "<p><span data-math=\"\\sin \\alpha = \\frac{1}{3} \\Rightarrow \\cos \\alpha = \\sqrt{1 - \\frac{1}{9}} = \\frac{2}{3} \\sqrt{2}\"></span></p>",
+      "<p>1st collision</p>",
+      "<p>The component parallel to the first (vertical) plane stays <span data-math=\"9\\cos\\alpha\"></span> upwards.</p>",
+      "<p><span data-math=\"v = e \\times 9 \\sin \\alpha = \\frac{2}{3} \\times 9 \\times \\frac{1}{3} = 2\"></span></p>",
+      "<p>2nd collision:</p>",
+      "<p>The horizontal component stays <span data-math=\"2\"></span> to the left. The downward component after the second collision is</p>",
+      "<p><span data-math=\"w = e \\times 9\\cos\\alpha = \\frac{1}{3} \\times 9 \\times \\frac{2}{3}\\sqrt{2} = 2\\sqrt{2}\"></span></p>",
+      "<p><span data-math=\"V = \\sqrt{12}\"></span></p>",
+      "<p><span data-math=\"\\beta = \\arctan(\\sqrt{2}) \\approx 54.7^\\circ\"></span></p>",
+      "<p>So the final speed of the particle is <span data-math=\"\\sqrt{12} \\text{ ms}^{-1}\"></span> and its direction is at an angle <span data-math=\"54.7^\\circ\"></span> below the leftward horizontal.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q4-s-7.svg\" alt=\"Components at second impact\"></figure>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q4-s-8.svg\" alt=\"Final angle\"></figure>"
+    ],
+    "id": "im/fm1-4-1/level-2/q4",
+    "sourceNumber": 4,
+    "level": 2,
+    "number": 13
+  },
+  {
+    "question": "<p>A particle strikes a fixed smooth plane while moving at <span data-math=\"24 \\text{ ms}^{-1}\"></span> in a direction making an angle of <span data-math=\"30^\\circ\"></span> with the plane. The coefficient of restitution between the particle and the plane is 0.25. At what speed does the particle rebound?</p>",
+    "steps": [
+      "<p>Horizontally: <span data-math=\"24\\cos 30^\\circ = v \\cos\\theta\"></span></p>",
+      "<p><span data-math=\"v \\cos\\theta = 12\\sqrt{3}\"></span></p>",
+      "<p>Vertically: <span data-math=\"v \\sin\\theta = e \\times 24\\sin 30^\\circ = 0.25 \\times 24\\sin 30^\\circ = 3\"></span></p>",
+      "<p>Squaring and adding: <span data-math=\"v^2 \\cos^2\\theta + v^2 \\sin^2\\theta = 432 + 9\"></span></p>",
+      "<p><span data-math=\"v^2 = 441\"></span></p>",
+      "<p><span data-math=\"v = 21\"></span></p>",
+      "<p>The particle rebounds at a speed of <span data-math=\"21 \\text{ ms}^{-1}\"></span>.</p>"
+    ],
+    "id": "im/fm1-4-1/level-2/q5",
+    "sourceNumber": 5,
+    "level": 2,
+    "number": 14
+  },
+  {
+    "question": "<p>Two smooth spheres of equal mass collide each with speed <span data-math=\"u \\text{ ms}^{-1}\"></span>, each making an angle of <span data-math=\"45^\\circ\"></span> with the line joining their centres. The coefficient of restitution in the collision is <span data-math=\"e\"></span>.</p><p>(i) Find the speed of each sphere after impact.</p><p>(ii) Show that if the collision is perfectly elastic the spheres travel in perpendicular directions after impact.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q6-q-2.svg\" alt=\"Two spheres with equal speeds\"></figure>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q6-s-9.svg\" alt=\"After-impact components\"></figure>",
+      "<p>(i) Conservation of momentum for each sphere perpendicular to the line joining the centres gives <span data-math=\"V_A = u \\sin 45^\\circ = \\frac{u\\sqrt{2}}{2}\"></span> and <span data-math=\"V_B = u \\sin 45^\\circ = \\frac{u\\sqrt{2}}{2}\"></span></p>",
+      "<p>Newton’s law <span data-math=\"U_B - U_A = -e\\left(-u\\cos 45^\\circ - u\\cos 45^\\circ\\right) = eu\\sqrt{2}\"></span></p>",
+      "<p>Conservation of momentum <span data-math=\"mU_A + mU_B = mu\\cos 45^\\circ - mu\\cos 45^\\circ = 0\"></span> which simplifies to <span data-math=\"U_A + U_B = 0\"></span></p>",
+      "<p>Adding the simultaneous equations gives <span data-math=\"2U_B = eu\\sqrt{2}\"></span> giving <span data-math=\"U_B = \\frac{eu\\sqrt{2}}{2}\"></span></p>",
+      "<p><span data-math=\"U_A = -U_B = -\\frac{eu\\sqrt{2}}{2}\"></span></p>",
+      "<p>So speed of A is <span data-math=\"\\sqrt{\\left(\\frac{u\\sqrt{2}}{2}\\right)^2 + \\left(-\\frac{eu\\sqrt{2}}{2}\\right)^2} = u\\sqrt{\\frac{1+e^2}{2}}\"></span></p>",
+      "<p>Speed of B is also <span data-math=\"u\\sqrt{\\frac{1+e^2}{2}}\"></span></p>",
+      "<p>(ii) After impact A and B make angles of <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span> respectively with the line joining the centres</p>",
+      "<p>With <span data-math=\"x\"></span> right and <span data-math=\"y\"></span> up, both transverse components point downwards. The slopes of the paths are <span data-math=\"(-V_A)/U_A=1/e\"></span> and <span data-math=\"(-V_B)/U_B=-1/e\"></span>.</p>",
+      "<p>If <span data-math=\"e=1\"></span> the two lines have inclinations <span data-math=\"45^\\circ\"></span> and <span data-math=\"-45^\\circ\"></span>.</p>",
+      "<p>So the paths are perpendicular.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q6-s-10.svg\" alt=\"Downward motion\"></figure>"
+    ],
+    "id": "im/fm1-4-1/level-2/q6",
+    "sourceNumber": 6,
+    "level": 2,
+    "number": 15
+  },
+  {
+    "question": "<p>A smooth sphere <span data-math=\"P\"></span> of mass <span data-math=\"3m\"></span> kg travelling at <span data-math=\"u \\text{ ms}^{-1}\"></span> collides with sphere <span data-math=\"Q\"></span> of mass <span data-math=\"m\"></span> kg travelling at <span data-math=\"\\sqrt{2} u \\text{ ms}^{-1}\"></span>. At the point of impact, their directions of travel make angles of <span data-math=\"60^\\circ\"></span> and <span data-math=\"45^\\circ\"></span> as shown in the diagram.</p><p>After impact, the sphere <span data-math=\"P\"></span> moves perpendicular to the line joining the centres. Find the value of <span data-math=\"e\"></span>.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q7-q-3.svg\" alt=\"Velocities of P and Q before impact\"></figure>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q7-s-11.svg\" alt=\"Components of velocity\"></figure>",
+      "<p>Newton’s law <span data-math=\"U_Q - U_P = -e\\left(-u\\sqrt{2}\\cos 45^\\circ - u\\cos 60^\\circ\\right) = \\frac{3eu}{2}\"></span></p>",
+      "<p>Conservation of momentum <span data-math=\"3m \\times u\\cos 60^\\circ - mu\\sqrt{2}\\cos 45^\\circ = 3mU_P + mU_Q = \\frac{mu}{2}\"></span> which simplifies to <span data-math=\"3U_P + U_Q = \\frac{u}{2}\"></span></p>",
+      "<p>Subtracting the simultaneous equations gives <span data-math=\"4U_P = \\frac{u}{2} - \\frac{3eu}{2} = \\frac{u}{2}(1 - 3e)\"></span></p>",
+      "<p>If P moves perpendicular to the line joining the centres, <span data-math=\"U_P = 0\"></span></p>",
+      "<p>So <span data-math=\"1 - 3e = 0\"></span> giving <span data-math=\"e = \\frac{1}{3}\"></span></p>"
+    ],
+    "id": "im/fm1-4-1/level-2/q7",
+    "sourceNumber": 7,
+    "level": 2,
+    "number": 16
+  },
+  {
+    "question": "<p>A disc of mass <span data-math=\"m\"></span> kg slides on a smooth table at <span data-math=\"u \\text{ ms}^{-1}\"></span>. It collides with a stationary disc of mass <span data-math=\"km\"></span> kg. The direction of travel of the first disc makes an angle <span data-math=\"\\alpha\"></span> with the line joining the centres of the discs. The coefficient of restitution in the collision is <span data-math=\"\\frac{1}{5}\"></span>. After impact the second disc moves with a speed of <span data-math=\"\\frac{4}{5} u \\cos \\alpha\"></span>.</p><p>(i) Find the value of <span data-math=\"k\"></span>.</p><p>In the collision, the path of the first disc is deflected through an angle of <span data-math=\"\\theta\"></span>.</p><p>(ii) Show that <span data-math=\"\\tan \\theta = \\frac{2 \\tan \\alpha}{3 + 5 \\tan^2 \\alpha}\"></span>.</p><p>(iii) Explain why the path cannot be deflected through <span data-math=\"90^\\circ\"></span>.</p><p>(iv) If <span data-math=\"\\alpha = 45^\\circ\"></span>, show that <span data-math=\"\\theta \\approx 14^\\circ\"></span>.</p>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q8-s-12.svg\" alt=\"After-impact velocities\"></figure>",
+      "<p>(i) <span data-math=\"V_A = u \\sin \\alpha\"></span> and <span data-math=\"V_B = 0\"></span></p>",
+      "<p>Newton’s experimental law gives</p>",
+      "<p><span data-math=\"U_B - U_A = -e(0 - u \\cos \\alpha) = \\frac{u}{5} \\cos \\alpha\"></span></p>",
+      "<p>Conservation of momentum gives</p>",
+      "<p><span data-math=\"mU_A + kmU_B = mu \\cos \\alpha\"></span> which simplifies to <span data-math=\"U_A + kU_B = u \\cos \\alpha\"></span></p>",
+      "<p>Add the simultaneous equations <span data-math=\"(k + 1)U_B = u \\cos \\alpha + \\frac{u}{5} \\cos \\alpha = \\frac{6u}{5} \\cos \\alpha\"></span></p>",
+      "<p>Given that <span data-math=\"U_B = \\frac{4u}{5} \\cos \\alpha\"></span></p>",
+      "<p><span data-math=\"(k + 1)\\frac{4u}{5} \\cos \\alpha = \\frac{6u}{5} \\cos \\alpha\"></span> giving <span data-math=\"(k + 1) = \\frac{6}{4}\"></span></p>",
+      "<p>So <span data-math=\"k = \\frac{1}{2}\"></span></p>",
+      "<p>(ii) <span data-math=\"U_A = U_B - \\frac{u}{5} \\cos \\alpha = \\frac{3u}{5} \\cos \\alpha\"></span></p>",
+      "<p>Direction makes angle <span data-math=\"\\beta\"></span> with the lines joining the centres</p>",
+      "<p><span data-math=\"\\tan \\beta = \\frac{V_A}{U_A} = \\frac{u \\sin \\alpha}{\\left(\\frac{3u}{5} \\cos \\alpha\\right)} = \\frac{5}{3} \\tan \\alpha\"></span></p>",
+      "<p>Diverted through <span data-math=\"\\theta = (\\beta - \\alpha)\"></span></p>",
+      "<p><span data-math=\"\\tan \\theta = \\tan(\\beta - \\alpha) = \\frac{\\tan \\beta - \\tan \\alpha}{1 + \\tan \\alpha \\tan \\beta} = \\frac{\\frac{5}{3} \\tan \\alpha - \\tan \\alpha}{1 + \\tan \\alpha \\left(\\frac{5}{3} \\tan \\alpha\\right)}\"></span></p>",
+      "<p><span data-math=\"= \\frac{\\frac{2}{3} \\tan \\alpha}{1 + \\frac{5}{3} \\tan^2 \\alpha}\"></span></p>",
+      "<p><span data-math=\"= \\frac{2 \\tan \\alpha}{3 + 5 \\tan^2 \\alpha}\"></span></p>",
+      "<p>(iii) The denominator <span data-math=\"3+5\\tan^2\\alpha\"></span> is strictly positive, so <span data-math=\"\\tan\\theta\"></span> is finite and the deflection cannot be <span data-math=\"90^\\circ\"></span>.</p>",
+      "<p>(iv) If <span data-math=\"\\tan \\alpha = 1\"></span> <span data-math=\"\\tan \\theta = \\frac{2}{3 + 5}\"></span> so <span data-math=\"\\theta = \\tan^{-1} \\frac{1}{4} = 14.04^\\circ\"></span></p>"
+    ],
+    "id": "im/fm1-4-1/level-2/q8",
+    "sourceNumber": 8,
+    "level": 2,
+    "number": 17
+  },
+  {
+    "question": "<p>The diagram shows the velocities of two spheres before and after impact. Before impact both the spheres have a speed of <span data-math=\"u \\text{ ms}^{-1}\"></span>. Sphere <span data-math=\"A\"></span> has a mass of <span data-math=\"m\"></span> kg and the direction of its velocity makes an angle of <span data-math=\"\\alpha\"></span> with the line joining the centres of the spheres. Sphere <span data-math=\"B\"></span> has a mass of <span data-math=\"2m\"></span> kg and the direction of its velocity makes an angle of <span data-math=\"\\beta\"></span> with the line joining the centres of the spheres. You are given that <span data-math=\"\\tan \\alpha = \\frac{4}{3}\"></span> and <span data-math=\"\\tan \\beta = \\frac{3}{4}\"></span>.</p><p>(i) Show that the directions of travel before the impact are at right angles.</p><p>(ii) Determine whether it is possible for the directions of travel to be at right angles after the collision.</p><figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q9-q-4.svg\" alt=\"Velocities of two vertically aligned spheres\"></figure>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q9-s-14.svg\" alt=\"Final components\"></figure>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q9-s-13.svg\" alt=\"Initial velocities\"></figure>",
+      "<p>(i) <span data-math=\"\\tan \\alpha = \\frac{1}{\\tan \\beta}\"></span> so <span data-math=\"\\alpha\"></span> and <span data-math=\"\\beta\"></span> add up to <span data-math=\"90^\\circ\"></span>.</p>",
+      "<p>So angles between directions is <span data-math=\"180^\\circ - (\\alpha + \\beta) = 90^\\circ\"></span></p>",
+      "<p>(ii) After impact</p>",
+      "<p>Perpendicular to the line joining the centres</p>",
+      "<p><span data-math=\"V_A = u \\sin \\alpha = \\frac{4u}{5}\"></span> and <span data-math=\"V_B = u \\sin \\beta = \\frac{3u}{5}\"></span></p>",
+      "<p>Conservation of momentum (down the line of centres as positive direction)</p>",
+      "<p><span data-math=\"-2mu \\cos \\beta + mu \\cos \\alpha = mU_A + 2mU_B\"></span></p>",
+      "<p>Which gives</p>",
+      "<p><span data-math=\"-2mu \\times \\frac{4}{5} + mu \\times \\frac{3}{5} = mU_A + 2mU_B\"></span></p>",
+      "<p><span data-math=\"U_A + 2U_B = -\\frac{8u}{5} + \\frac{3u}{5} = -u\"></span></p>",
+      "<p>Newton’s law <span data-math=\"U_B - U_A = -e(-u \\cos \\beta - u \\cos \\alpha) = eu\\left(\\frac{4}{5} + \\frac{3}{5}\\right) = \\frac{7eu}{5}\"></span></p>",
+      "<p>Add the simultaneous equations <span data-math=\"3U_B = -u + \\frac{7eu}{5}\"></span> giving <span data-math=\"U_B = \\frac{u}{15}(-5 + 7e)\"></span></p>",
+      "<p>Substituting gives <span data-math=\"U_A = U_B - \\frac{7eu}{5} = -\\frac{u}{15}(5 + 14e)\"></span></p>",
+      "<p><span data-math=\"\\tan \\theta_A = \\frac{-U_A}{V_A} = \\frac{\\frac{u}{15} (5 + 14e)}{\\left(\\frac{4u}{5}\\right)} = \\frac{(5 + 14e)}{12}\"></span></p>",
+      "<p><span data-math=\"\\tan \\theta_B = \\frac{U_B}{V_B} = \\frac{\\frac{u}{15} (-5 + 7e)}{\\left(\\frac{3u}{5}\\right)} = \\frac{(-5 + 7e)}{9}\"></span></p>",
+      "<p>If the paths are perpendicular, <span data-math=\"\\tan \\theta_A = \\frac{1}{\\tan \\theta_B}\"></span></p>",
+      "<p><span data-math=\"\\frac{(5 + 14e)}{12} = \\frac{9}{(-5 + 7e)}\"></span></p>",
+      "<p><span data-math=\"(5 + 14e)(-5 + 7e) = 108\"></span></p>",
+      "<p><span data-math=\"98e^2 - 35e - 133 = 0\"></span></p>",
+      "<p>Using a calculator, the roots are <span data-math=\"e=\\frac{19}{14}\"></span> and <span data-math=\"e=-1\"></span>.</p>",
+      "<p>Neither possible since <span data-math=\"0 \\leq e \\leq 1\"></span> so the paths cannot be perpendicular</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q9-s-15.svg\" alt=\"Upper velocity triangle\"></figure>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-ch04-s01-l2-q9-s-16.svg\" alt=\"Lower velocity triangle\"></figure>"
+    ],
+    "id": "im/fm1-4-1/level-2/q9",
+    "sourceNumber": 9,
+    "level": 2,
+    "number": 18
+  }
+]

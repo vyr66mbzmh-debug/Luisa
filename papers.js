@@ -112,8 +112,8 @@
     const imNote = $('papers-im-difficulty-note');
     imNote.hidden = !$('papers-source-im').checked;
     imNote.textContent = examFilter
-      ? 'Integral topic assessments: first two questions Easy, last Difficult, others Medium.'
-      : 'Integral exercises: Level 1 = Easy, Level 2 = Medium, Level 3 = Difficult.';
+      ? 'Most Integral topic assessments start with two Easy questions and end with a Difficult question. The two-question FS1 Central Limit Theorem assessment is graded by demand.'
+      : 'Integral exercises: Level 1 = Easy, Level 2 = Medium, Level 3 = Difficult. Exercises without a source level are graded by question.';
     const topics = [...chapters.values()].filter(inHierarchy);
     const idsByChapter = new Map();
     for (const row of catalogue) if ((!examFilter || examFilter(row)) && sourceMatches(row, examFilter ? examMadas : undefined)) for (const key of row.chapterKeys) {
@@ -759,7 +759,8 @@
       catalogue.push(Object.freeze({...row, chapterKeys: Object.freeze(chapterKeys)}));
     }
     // The source skill retains its library identity, even for cross-book targets.
-    const eligible = new Map(textbook.questions.map(q => [q.skill + '/' + q.question, q]));
+    // Integral has its own source, difficulty and assessment eligibility in the paper catalogue.
+    const eligible = new Map(textbook.questions.filter(q => q.eligibility !== 'integral').map(q => [q.skill + '/' + q.question, q]));
     for (const course of window.FMQ_LIBRARY.courses) for (const book of course.books) for (const topic of book.topics) for (const skill of topic.skills) {
       if (skill.reference || skill.available === false) continue;
       for (const question of skill.questions) {

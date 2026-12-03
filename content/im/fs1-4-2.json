@@ -1,0 +1,75 @@
+[
+  {
+    "question": "<p>A four sided spinner with sides numbered 1–4 is used in a game.</p><p>(i) Alice spins the spinner until she has scored a 4 five times. What is the probability that she spins it 15 times?</p><p>(ii) Mo spins the spinner until he has scored a 1 three times. What is the probability that he spins it 12 times?</p><p>(iii) Yasmin spins the spinner until she has scored a 4 twice. What is the probability that she spins it 10 times?</p>",
+    "steps": [
+      "<p>(i) Negative binomial distribution with <span data-math=\"p=\\frac14\"></span> and <span data-math=\"r=5\"></span>.</p>",
+      "<p><span data-math=\"P(X=15)=\\binom{14}{4}(\\tfrac14)^5(\\tfrac34)^{10}=0.0550\"></span> (4 d.p.).</p>",
+      "<p>(ii) Negative binomial distribution with <span data-math=\"p=\\frac14\"></span> and <span data-math=\"r=3\"></span>.</p>",
+      "<p><span data-math=\"P(X=12)=\\binom{11}{2}(\\tfrac14)^3(\\tfrac34)^9=0.0645\"></span> (4 d.p.).</p>",
+      "<p>(iii) Negative binomial distribution with <span data-math=\"p=\\frac14\"></span> and <span data-math=\"r=2\"></span>.</p>",
+      "<p><span data-math=\"P(X=10)=\\binom91(\\tfrac14)^2(\\tfrac34)^8=0.0563\"></span> (4 d.p.).</p>"
+    ],
+    "id": "im/fs1-4-2/level-1/q1",
+    "sourceNumber": 1,
+    "level": 1,
+    "number": 1
+  },
+  {
+    "question": "<p>An ordinary dice is thrown until a one is obtained three times.</p><p>(i) Find the probability that the dice is thrown 11 times.</p><p>(ii) Find the probability that the dice is thrown 12 times.</p><p>(iii) Find the probability that the dice is thrown 13 times.</p><p>(iv) What is the most likely number of throws?</p><p>(v) Find the mean and variance of the number of throws.</p>",
+    "steps": [
+      "<p>Negative binomial distribution with <span data-math=\"p=\\frac16\"></span> and <span data-math=\"r=3\"></span>.</p>",
+      "<p>(i) <span data-math=\"P(X=11)=\\binom{10}{2}(\\tfrac16)^3(\\tfrac56)^8=0.0485\"></span> (4 d.p.).</p>",
+      "<p>(ii) <span data-math=\"P(X=12)=\\binom{11}{2}(\\tfrac16)^3(\\tfrac56)^9=0.0493\"></span> (4 d.p.).</p>",
+      "<p>(iii) <span data-math=\"P(X=13)=\\binom{12}{2}(\\tfrac16)^3(\\tfrac56)^{10}=0.0493\"></span> (4 d.p.).</p>",
+      "<p>(iv) The most likely number of throws is 12 or 13. Indeed <span data-math=\"P(X=n+1)/P(X=n)=5n/[6(n-2)]\"></span> equals 1 at <span data-math=\"n=12\"></span>, exceeds 1 before then and is less than 1 afterwards.</p>",
+      "<p>(v) Mean number of throws <span data-math=\"=\\frac rp=\\frac{3}{1/6}=18\"></span>.</p>",
+      "<p>Variance <span data-math=\"=\\frac{r(1-p)}{p^2}=\\frac{3\\times5/6}{1/36}=90\"></span>.</p>"
+    ],
+    "id": "im/fs1-4-2/level-1/q2",
+    "sourceNumber": 2,
+    "level": 1,
+    "number": 2
+  },
+  {
+    "question": "<p>Sanjay is playing a game. The probability that he wins the game is 0.4. He decides to play until he has won five times.</p><p>(i) Find the probability that he plays the game 10 times.</p><p>(ii) Find the probability that he plays the game 15 times.</p><p>(iii) Find the mean and variance of the number of times he plays the game.</p><p>(iv) Find the probability that he plays the game fewer than 10 times.</p><p>(v) Find the probability that he plays the game at least 12 times.</p>",
+    "steps": [
+      "<p>Negative binomial distribution with <span data-math=\"p=0.4\"></span> and <span data-math=\"r=5\"></span>.</p>",
+      "<p>(i) <span data-math=\"P(X=10)=\\binom94(0.4)^5(0.6)^5=0.1003\"></span> (4 d.p.).</p>",
+      "<p>(ii) <span data-math=\"P(X=15)=\\binom{14}{4}(0.4)^5(0.6)^{10}=0.0620\"></span> (4 d.p.).</p>",
+      "<p>(iii) Mean number of games <span data-math=\"=r/p=5/0.4=12.5\"></span>.</p>",
+      "<p>Variance <span data-math=\"=r(1-p)/p^2=5\\times0.6/0.4^2=18.75\"></span>.</p>",
+      "<p>(iv) If he plays fewer than 10 times, he must win at least five times in the first 9 games. Let <span data-math=\"Y\\sim\\mathrm B(9,0.4)\"></span>.</p>",
+      "<p><span data-math=\"P(Y\\geq5)=1-P(Y\\leq4)=1-0.7334\\ldots=0.2666\"></span> (4 d.p.).</p>",
+      "<p>(v) If he plays at least 12 times, he must win fewer than five times in the first 11 games. Let <span data-math=\"Z\\sim\\mathrm B(11,0.4)\"></span>.</p>",
+      "<p><span data-math=\"P(Z\\leq4)=0.5328\"></span> (4 d.p.).</p>"
+    ],
+    "id": "im/fs1-4-2/level-2/q1",
+    "sourceNumber": 1,
+    "level": 2,
+    "number": 3
+  },
+  {
+    "question": "<p>In a game, a red dice and a blue dice are both thrown alternately, starting with the blue one. You win when you have scored a six on the blue dice twice. However, if at any point the red dice shows a 1, the game is over and you have lost.</p><p>(i) Find the probability that you win on the 10th throw of the blue dice.</p><p>(ii) Find the probability that you lose after no more than 3 throws of the red dice.</p><p>(iii) Find the probability that the game lasts more than 12 throws of each dice.</p><p>(iv) Find the probability that the game ends on the 6th throw of one of the dice.</p>",
+    "steps": [
+      "<p>(i) To win on the tenth turn, the second blue six must be on the tenth blue throw, with no red ones in the first nine red throws.</p>",
+      "<p>For the blue dice use the negative binomial distribution with <span data-math=\"p=1/6\"></span>, <span data-math=\"r=2\"></span>. The probability of the second six on throw 10 is <span data-math=\"\\binom91(1/6)^2(5/6)^8\"></span>.</p>",
+      "<p>For the red dice the time to the first one is geometric with <span data-math=\"p=1/6\"></span>. The probability of no one by turn 9 is <span data-math=\"(5/6)^9\"></span>.</p>",
+      "<p>By independence, the probability of winning on turn 10 is <span data-math=\"\\binom91(1/6)^2(5/6)^8(5/6)^9=0.0113\"></span> (3 s.f.).</p>",
+      "<p>(ii) The probability of losing on the first red throw is <span data-math=\"1\\times1/6=1/6\"></span>.</p>",
+      "<p>On the second turn, the probability of at most one blue six is <span data-math=\"1-(1/6)^2=35/36\"></span>. The probability of the first red one on turn 2 is <span data-math=\"(5/6)(1/6)=5/36\"></span>. The probability of losing on that turn is <span data-math=\"(35/36)(5/36)\"></span>.</p>",
+      "<p>On the third turn, the probability of at most one blue six is <span data-math=\"(5/6)^3+3(5/6)^2(1/6)=25/27\"></span>. The probability of the first red one on turn 3 is <span data-math=\"(5/6)^2(1/6)=25/216\"></span>. The probability of losing on that turn is <span data-math=\"(25/27)(25/216)\"></span>.</p>",
+      "<p>The three events are disjoint. Their total probability is <span data-math=\"1/6+(35/36)(5/36)+(25/27)(25/216)=0.4089\"></span> (4 d.p.).</p>",
+      "<p>(iii) There must be at most one blue six and no red ones in the first 12 throws of each dice.</p>",
+      "<p>For <span data-math=\"Y\\sim\\mathrm B(12,1/6)\"></span>, <span data-math=\"P(Y\\leq1)=0.38133\\ldots\"></span>. The probability of no red ones is <span data-math=\"(5/6)^{12}\"></span>.</p>",
+      "<p>The probability the game lasts beyond these throws is <span data-math=\"0.38133\\ldots\\times(5/6)^{12}=0.0428\"></span> (4 d.p.).</p>",
+      "<p>(iv) Either the second blue six comes on blue throw 6 and red has shown no one in its first five throws, or blue has at most one six in its first six throws and red shows its first one on throw 6.</p>",
+      "<p>The probability of the second blue six on turn 6 is <span data-math=\"\\binom51(1/6)^2(5/6)^4\"></span>. The probability of no ones in the first five red throws is <span data-math=\"(5/6)^5\"></span>.</p>",
+      "<p>For <span data-math=\"Z\\sim\\mathrm B(6,1/6)\"></span>, <span data-math=\"P(Z\\leq1)=0.7368\\ldots\"></span>. The probability of the first red one on turn 6 is <span data-math=\"(5/6)^5(1/6)\"></span>.</p>",
+      "<p>Adding the disjoint cases gives <span data-math=\"\\binom51(1/6)^2(5/6)^4(5/6)^5+P(Z\\leq1)(5/6)^5(1/6)=0.0762665\\ldots\"></span>, or <span data-math=\"0.0763\"></span> (4 d.p.).</p>"
+    ],
+    "id": "im/fs1-4-2/level-2/q2",
+    "sourceNumber": 2,
+    "level": 2,
+    "number": 4
+  }
+]

@@ -1,3 +1,9 @@
+## Luisa v1.04
+
+- Further Mechanics 1 adds 102 Integral questions and Further Statistics 1 adds 118. Both books have worked LaTeX solutions with step-by-step reveals.
+- By Skill offers 179 exercises at Levels 1, 2 and 3. By Textbook includes all 220 questions under their Pearson chapters. Mixed questions link to the same complete problem with chapter-specific part annotations.
+- All 37 topic assessment questions have suggested Edexcel-style mark schemes, worth 185 marks in mechanics and 247 in statistics, and can be selected in teacher Exam mode. The four unlevelled statistics exercises retain their individual difficulty ratings in practice.
+
 ## Luisa v1.03
 
 - Integral Maths Year 1 Statistics and Year 2 Statistics add 168 exercise and assessment questions for Maths A Level, with worked solutions, data tables and diagrams. Year 1: collecting and interpreting data, probability, the binomial distribution and hypothesis testing (107 questions). Year 2: probability, statistical distributions and statistical hypothesis testing (61 questions).

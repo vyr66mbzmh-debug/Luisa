@@ -1,0 +1,106 @@
+[
+  {
+    "question": "<p>A random variable <span data-math=\"X\"></span> has a Normal distribution with mean 100 and variance 15. Write down the distribution of:</p><p>(i) The mean of a random sample of size 10</p><p>(ii) The mean of a random sample of size 30</p><p>(iii) The mean of a random sample of size 88.</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\bar X\\sim\\mathrm N(100,15/10)=\\mathrm N(100,1.5)\"></span>.</p>",
+      "<p>(ii) <span data-math=\"\\bar X\\sim\\mathrm N(100,15/30)=\\mathrm N(100,0.5)\"></span>.</p>",
+      "<p>(iii) <span data-math=\"\\bar X\\sim\\mathrm N(100,15/88)\"></span>.</p>"
+    ],
+    "id": "im/fs1-5-1/level-1/q1",
+    "sourceNumber": 1,
+    "level": 1,
+    "number": 1
+  },
+  {
+    "question": "<p>A random variable <span data-math=\"Y\"></span> has a distribution with mean 50 and variance 8.</p><p>(i) Write down an approximate distribution of the mean of a random sample of size 40.</p><p>(ii) Write down an approximate distribution of the mean of a random sample of size 75.</p><p>(iii) Explain why it is not possible to give an approximate distribution for the mean of a random sample of size 10.</p>",
+    "steps": [
+      "<p>(i) By the Central Limit Theorem the approximate distribution is <span data-math=\"\\mathrm N(50,8/40)=\\mathrm N(50,0.2)\"></span>.</p>",
+      "<p>(ii) The approximate distribution is <span data-math=\"\\mathrm N(50,8/75)\"></span>.</p>",
+      "<p>(iii) The population shape is unspecified, and a sample of ten is too small by itself to justify treating the sample mean as Normal using the Central Limit Theorem.</p>"
+    ],
+    "id": "im/fs1-5-1/level-1/q2",
+    "sourceNumber": 2,
+    "level": 1,
+    "number": 2
+  },
+  {
+    "question": "<p>A continuous random variable <span data-math=\"X\"></span> has a distribution with mean 20 and variance 5. A random sample of size 50 is taken from the distribution, and the mean of the sample is denoted by <span data-math=\"\\bar X\"></span>.</p><p>(i) Write down the distribution of <span data-math=\"\\bar X\"></span>.</p><p>(ii) Find <span data-math=\"P(\\bar X&gt;20.3)\"></span></p><p>(iii) Find <span data-math=\"P(\\bar X&lt;19.5)\"></span></p><p>(iv) Find <span data-math=\"P(19.9&lt;\\bar X&lt;20.1)\"></span></p>",
+    "steps": [
+      "<p>(i) By the Central Limit Theorem <span data-math=\"\\bar X\"></span> is approximately <span data-math=\"\\mathrm N(20,5/50)=\\mathrm N(20,0.1)\"></span>.</p>",
+      "<p>(ii) From a calculator, <span data-math=\"P(\\bar X&gt;20.3)\\approx0.171\"></span> (3 s.f.).</p>",
+      "<p>(iii) From a calculator, <span data-math=\"P(\\bar X&lt;19.5)\\approx0.0569\"></span> (3 s.f.).</p>",
+      "<p>(iv) From a calculator, <span data-math=\"P(19.9&lt;\\bar X&lt;20.1)\\approx0.248\"></span> (3 s.f.).</p>"
+    ],
+    "id": "im/fs1-5-1/level-1/q3",
+    "sourceNumber": 3,
+    "level": 1,
+    "number": 3
+  },
+  {
+    "question": "<p>A continuous random variable <span data-math=\"Y\"></span> has a distribution with mean 126 and variance 18. A random sample of size 85 is taken from the distribution, and the mean of the sample is denoted by <span data-math=\"\\bar Y\"></span>.</p><p>(i) Write down the standard error of the mean.</p><p>(ii) Find <span data-math=\"P(\\bar Y&lt;125)\"></span></p><p>(iii) Find <span data-math=\"P(\\bar Y&gt;126.1)\"></span></p>",
+    "steps": [
+      "<p>(i) Standard error of the mean <span data-math=\"=\\sigma/\\sqrt n=\\sqrt{18/85}=0.460\"></span> (3 s.f.).</p>",
+      "<p>(ii) Using <span data-math=\"\\mathrm N(126,18/85)\"></span> and a calculator, <span data-math=\"P(\\bar Y&lt;125)\\approx0.0149\"></span> (3 s.f.).</p>",
+      "<p>(iii) <span data-math=\"P(\\bar Y&gt;126.1)\\approx0.414\"></span> (3 s.f.).</p>"
+    ],
+    "id": "im/fs1-5-1/level-1/q4",
+    "sourceNumber": 4,
+    "level": 1,
+    "number": 4
+  },
+  {
+    "question": "<p>Bars of chocolate have weights with mean 100.6 g and standard deviation 5 g.</p><p>(a) Find the probability that the mean weight of a sample of size 50 is less than 100 g.</p><p>(b) Find the probability that the mean weight of a sample of size 100 is less than 100 g.</p><p>(c) Find the sample size required so that the probability that the mean weight of the sample is less than 100 g is less than 1%.</p>",
+    "steps": [
+      "<p>(a) For a sample of size 50 the sample mean is approximately <span data-math=\"\\mathrm N(100.6,25/50)=\\mathrm N(100.6,0.5)\"></span>.</p>",
+      "<p>Using a calculator, <span data-math=\"P(\\bar X&lt;100)\\approx0.198\"></span> (3 s.f.).</p>",
+      "<p>(b) For a sample of size 100 the approximate distribution is <span data-math=\"\\mathrm N(100.6,25/100)=\\mathrm N(100.6,0.25)\"></span>.</p>",
+      "<p>Using a calculator, <span data-math=\"P(\\bar X&lt;100)\\approx0.115\"></span> (3 s.f.).</p>",
+      "<p>(c) For a sample of size <span data-math=\"n\"></span> the approximate distribution is <span data-math=\"\\mathrm N(100.6,25/n)\"></span>. We need <span data-math=\"P(\\bar X&lt;100)&lt;0.01\"></span>.</p>",
+      "<p>For <span data-math=\"Z\\sim\\mathrm N(0,1)\"></span> the lower 1% quantile is <span data-math=\"-2.32635\\ldots\"></span>.</p>",
+      "<p>At the boundary <span data-math=\"(100-100.6)/(5/\\sqrt n)=-2.32635\\ldots\"></span>, so <span data-math=\"0.6\\sqrt n=2.32635\\ldots\\times5\"></span> and <span data-math=\"n\\approx375.83\"></span>.</p>",
+      "<p>For the probability to be below 1% take <span data-math=\"n\"></span> above the boundary. The minimum integer sample size is 376.</p>"
+    ],
+    "id": "im/fs1-5-1/level-2/q1",
+    "sourceNumber": 1,
+    "level": 2,
+    "number": 5
+  },
+  {
+    "question": "<p>A random variable <span data-math=\"X\"></span> has a distribution with mean 20 and variance 5. The values of <span data-math=\"X\"></span> can only take integer values. A random sample of size 50 is taken from the distribution, and the mean of the sample is denoted by <span data-math=\"\\bar X\"></span>.</p><p>(a) Write down the distribution of <span data-math=\"\\bar X\"></span>.</p><p>(b) Find</p><p>(i) <span data-math=\"P(\\bar X&gt;20.3)\"></span></p><p>(ii) <span data-math=\"P(\\bar X&lt;19.5)\"></span></p><p>(iii) <span data-math=\"P(19.9\\leq\\bar X\\leq20.1)\"></span></p>",
+    "steps": [
+      "<p>(a) By the Central Limit Theorem <span data-math=\"\\bar X\"></span> is approximately <span data-math=\"\\mathrm N(20,5/50)=\\mathrm N(20,0.1)\"></span>.</p>",
+      "<p>(b) Using this Normal approximation and a calculator:</p>",
+      "<p>(i) <span data-math=\"P(\\bar X&gt;20.3)\\approx0.171\"></span> (3 s.f.).</p>",
+      "<p>(ii) <span data-math=\"P(\\bar X&lt;19.5)\\approx0.0569\"></span> (3 s.f.).</p>",
+      "<p>(iii) <span data-math=\"P(19.9\\leq\\bar X\\leq20.1)\\approx0.248\"></span> (3 s.f.).</p>"
+    ],
+    "id": "im/fs1-5-1/level-2/q2",
+    "sourceNumber": 2,
+    "level": 2,
+    "number": 6
+  },
+  {
+    "question": "<p>A random variable <span data-math=\"X\"></span> has a distribution <span data-math=\"\\mathrm B(10,0.4)\"></span>. A sample of size 40 is taken from the population.</p><p>(a) Write down an approximate distribution for the sample mean, <span data-math=\"\\bar X\"></span>.</p><p>(b) Find <span data-math=\"P(\\bar X&gt;4.1)\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\mathrm E(X)=10\\times0.4=4\"></span>, and <span data-math=\"\\mathrm{Var}(X)=10\\times0.4\\times0.6=2.4\"></span>.</p>",
+      "<p>Thus <span data-math=\"\\bar X\"></span> is approximately <span data-math=\"\\mathrm N(4,2.4/40)=\\mathrm N(4,0.06)\"></span>.</p>",
+      "<p>(b) <span data-math=\"P(\\bar X&gt;4.1)\\approx0.342\"></span> (3 s.f.).</p>"
+    ],
+    "id": "im/fs1-5-1/level-2/q3",
+    "sourceNumber": 3,
+    "level": 2,
+    "number": 7
+  },
+  {
+    "question": "<p>A random variable <span data-math=\"Y\"></span> has a Poisson distribution with mean 3.2. A sample of size 100 is taken from the population.</p><p>(a) Write down an approximate distribution for the sample mean, <span data-math=\"\\bar Y\"></span>.</p><p>(b) Find <span data-math=\"P(3.19\\leq\\bar Y\\leq3.21)\"></span>.</p>",
+    "steps": [
+      "<p>(a) <span data-math=\"\\mathrm E(Y)=3.2\"></span> and <span data-math=\"\\mathrm{Var}(Y)=3.2\"></span>.</p>",
+      "<p>Thus <span data-math=\"\\bar Y\"></span> is approximately <span data-math=\"\\mathrm N(3.2,3.2/100)=\\mathrm N(3.2,0.032)\"></span>.</p>",
+      "<p>(b) <span data-math=\"P(3.19\\leq\\bar Y\\leq3.21)\\approx0.0446\"></span> (3 s.f.).</p>"
+    ],
+    "id": "im/fs1-5-1/level-2/q4",
+    "sourceNumber": 4,
+    "level": 2,
+    "number": 8
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "question": "<p>Callum plays a game in which he tosses two coins. If he gets two heads, he scores <span data-math=\"4\"></span> points. If he gets a head and a tail, he scores <span data-math=\"1\"></span> point. If he gets two tails, he scores <span data-math=\"0\"></span> points.</p><p>(i) Find the mean and variance of Callum’s score in one game. <span data-math=\"[3]\"></span></p><p>(ii) Callum plays the game <span data-math=\"100\"></span> times. Write down the distribution of his mean score. <span data-math=\"[2]\"></span></p><p>(iii) Calculate the probability that Callum’s mean score in <span data-math=\"100\"></span> games is less than <span data-math=\"1.4\"></span>. <span data-math=\"[2]\"></span></p>",
+    "steps": [
+      "<p>(i) Let <span data-math=\"X\"></span> be the score. The four equally likely coin outcomes give <span data-math=\"\\begin{array}{c|ccc}\\text{Outcome}&amp;HH&amp;HT\\text{ or }TH&amp;TT\\\\ \\text{Score}&amp;4&amp;1&amp;0\\\\ \\text{Probability}&amp;1/4&amp;1/2&amp;1/4\\end{array}\"></span>.</p>",
+      "<p><span data-math=\"\\mathrm E(X)=4\\times\\frac14+1\\times\\frac12=\\frac32\"></span>.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X)=4^2\\times\\frac14+1^2\\times\\frac12-[\\mathrm E(X)]^2=4+\\frac12-(\\frac32)^2=\\frac94\"></span>.</p>",
+      "<p>(ii) For 100 independent games, <span data-math=\"\\mathrm E(\\bar X)=\\frac32\"></span> and <span data-math=\"\\operatorname{Var}(\\bar X)=\\frac{9/4}{100}=\\frac9{400}\"></span>.</p>",
+      "<p>By the central limit theorem, <span data-math=\"\\bar X\"></span> is approximately normal: <span data-math=\"\\bar X\\ \\dot\\sim\\ \\mathrm N(\\frac32,\\frac9{400})\"></span>.</p>",
+      "<p>(iii) Standardise using the standard error <span data-math=\"\\sqrt{9/400}=0.15\"></span>: <span data-math=\"P(\\bar X&lt;1.4)\\approx \\Phi\\!\\left(\\frac{1.4-1.5}{0.15}\\right)\"></span>.</p>",
+      "<p><span data-math=\"\\Phi(-\\frac23)=0.252\"></span> (3 s.f.).</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i) Let <span data-math=\"X\"></span> be the score. The four equally likely coin outcomes give <span data-math=\"\\begin{array}{c|ccc}\\text{Outcome}&amp;HH&amp;HT\\text{ or }TH&amp;TT\\\\ \\text{Score}&amp;4&amp;1&amp;0\\\\ \\text{Probability}&amp;1/4&amp;1/2&amp;1/4\\end{array}\"></span>.</p>",
+      "<p><span data-math=\"\\mathrm E(X)=4\\times\\frac14+1\\times\\frac12=\\frac32\"></span>.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X)=4^2\\times\\frac14+1^2\\times\\frac12-[\\mathrm E(X)]^2=4+\\frac12-(\\frac32)^2=\\frac94\"></span>.</p>",
+      "<p>(ii) For 100 independent games, <span data-math=\"\\mathrm E(\\bar X)=\\frac32\"></span> and <span data-math=\"\\operatorname{Var}(\\bar X)=\\frac{9/4}{100}=\\frac9{400}\"></span>.</p>",
+      "<p>By the central limit theorem, <span data-math=\"\\bar X\"></span> is approximately normal: <span data-math=\"\\bar X\\ \\dot\\sim\\ \\mathrm N(\\frac32,\\frac9{400})\"></span>.</p>",
+      "<p>(iii) Standardise using the standard error <span data-math=\"\\sqrt{9/400}=0.15\"></span>: <span data-math=\"P(\\bar X&lt;1.4)\\approx \\Phi\\!\\left(\\frac{1.4-1.5}{0.15}\\right)\"></span>.</p>",
+      "<p><span data-math=\"\\Phi(-\\frac23)=0.252\"></span> (3 s.f.).</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) [M1] Construct the score probabilities, or use equivalent weighting over the four equally likely outcomes.</p>",
+      "<p>(i) [A1] Expected score <span data-math=\"\\frac32\"></span> from that distribution.</p>",
+      "<p>(i) [A1] Obtain <span data-math=\"\\frac94\"></span> using the second moment minus the squared mean.</p>",
+      "<p>(ii) [B1] Give <span data-math=\"\\operatorname{Var}(\\bar X)=\\frac9{400}\"></span>.</p>",
+      "<p>(ii) [B1] Identify an approximately normal law with mean <span data-math=\"\\frac32\"></span>.</p>",
+      "<p>(iii) [M1] Standardise the threshold with the sampling mean and standard error, or use an equivalent normal CDF.</p>",
+      "<p>(iii) [A1] Obtain <span data-math=\"0.252\"></span> (3 s.f.).</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<details><summary>[M1]</summary><p>(i) Let <span data-math=\"X\"></span> be the score. The four equally likely coin outcomes give <span data-math=\"\\begin{array}{c|ccc}\\text{Outcome}&amp;HH&amp;HT\\text{ or }TH&amp;TT\\\\ \\text{Score}&amp;4&amp;1&amp;0\\\\ \\text{Probability}&amp;1/4&amp;1/2&amp;1/4\\end{array}\"></span>.</p><p>(i) [M1] Construct the score probabilities, or use equivalent weighting over the four equally likely outcomes.</p></details>",
+      "<details><summary>[A1]</summary><p><span data-math=\"\\mathrm E(X)=4\\times\\frac14+1\\times\\frac12=\\frac32\"></span>.</p><p>(i) [A1] Expected score <span data-math=\"\\frac32\"></span> from that distribution.</p></details>",
+      "<details><summary>[A1]</summary><p><span data-math=\"\\operatorname{Var}(X)=4^2\\times\\frac14+1^2\\times\\frac12-[\\mathrm E(X)]^2=4+\\frac12-(\\frac32)^2=\\frac94\"></span>.</p><p>(i) [A1] Obtain <span data-math=\"\\frac94\"></span> using the second moment minus the squared mean.</p></details>",
+      "<details><summary>[B1]</summary><p>(ii) For 100 independent games, <span data-math=\"\\mathrm E(\\bar X)=\\frac32\"></span> and <span data-math=\"\\operatorname{Var}(\\bar X)=\\frac{9/4}{100}=\\frac9{400}\"></span>.</p><p>(ii) [B1] Give <span data-math=\"\\operatorname{Var}(\\bar X)=\\frac9{400}\"></span>.</p></details>",
+      "<details><summary>[B1]</summary><p>By the central limit theorem, <span data-math=\"\\bar X\"></span> is approximately normal: <span data-math=\"\\bar X\\ \\dot\\sim\\ \\mathrm N(\\frac32,\\frac9{400})\"></span>.</p><p>(ii) [B1] Identify an approximately normal law with mean <span data-math=\"\\frac32\"></span>.</p></details>",
+      "<details><summary>[M1]</summary><p>(iii) Standardise using the standard error <span data-math=\"\\sqrt{9/400}=0.15\"></span>: <span data-math=\"P(\\bar X&lt;1.4)\\approx \\Phi\\!\\left(\\frac{1.4-1.5}{0.15}\\right)\"></span>.</p><p>(iii) [M1] Standardise the threshold with the sampling mean and standard error, or use an equivalent normal CDF.</p></details>",
+      "<details><summary>[A1]</summary><p><span data-math=\"\\Phi(-\\frac23)=0.252\"></span> (3 s.f.).</p><p>(iii) [A1] Obtain <span data-math=\"0.252\"></span> (3 s.f.).</p></details>"
+    ],
+    "id": "im/fs1-clt-assessment/q1",
+    "number": 1,
+    "sourceNumber": 1,
+    "difficulty": "medium"
+  },
+  {
+    "question": "<p>Random samples of size <span data-math=\"n\"></span> are taken repeatedly from a continuous distribution with mean <span data-math=\"50\"></span> and variance <span data-math=\"16\"></span>. Find the minimum sample size required so that the probability of the sample mean of any individual sample being less than <span data-math=\"49\"></span> is less than <span data-math=\"0.02\"></span>. i.e. <span data-math=\"P(\\bar X&lt;49)&lt;0.02\"></span>. <span data-math=\"[8]\"></span></p>",
+    "steps": [
+      "<p>Assume <span data-math=\"n\"></span> is sufficiently large for the central limit theorem to give a normal approximation for <span data-math=\"\\bar X\"></span>.</p>",
+      "<p><span data-math=\"\\bar X\\ \\dot\\sim\\ \\mathrm N(50,\\frac{16}{n})\"></span>, with standard error <span data-math=\"4/\\sqrt n\"></span>.</p>",
+      "<p>Standardise: <span data-math=\"P(\\bar X&lt;49)\\approx P\\!\\left(Z&lt;\\frac{49-50}{4/\\sqrt n}\\right)\"></span>, where <span data-math=\"Z\\sim\\mathrm N(0,1)\"></span>.</p>",
+      "<p>The lower <span data-math=\"2\\%\"></span> quantile is <span data-math=\"z_{0.02}=\\Phi^{-1}(0.02)\\approx-2.05375\"></span>.</p>",
+      "<p>The probability must be smaller, so <span data-math=\"\\frac{49-50}{4/\\sqrt n}&lt;z_{0.02}\"></span>.</p>",
+      "<p>Thus <span data-math=\"-\\frac{\\sqrt n}{4}&lt;z_{0.02}\"></span>, giving <span data-math=\"\\sqrt n&gt;-4z_{0.02}\"></span>.</p>",
+      "<p>Squaring positive quantities gives <span data-math=\"n&gt;67.486\\ldots\"></span>.</p>",
+      "<p>The smallest integer satisfying the inequality is <span data-math=\"n=68\"></span> (using the CLT approximation).</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>Assume <span data-math=\"n\"></span> is sufficiently large for the central limit theorem to give a normal approximation for <span data-math=\"\\bar X\"></span>.</p>",
+      "<p><span data-math=\"\\bar X\\ \\dot\\sim\\ \\mathrm N(50,\\frac{16}{n})\"></span>, with standard error <span data-math=\"4/\\sqrt n\"></span>.</p>",
+      "<p>Standardise: <span data-math=\"P(\\bar X&lt;49)\\approx P\\!\\left(Z&lt;\\frac{49-50}{4/\\sqrt n}\\right)\"></span>, where <span data-math=\"Z\\sim\\mathrm N(0,1)\"></span>.</p>",
+      "<p>The lower <span data-math=\"2\\%\"></span> quantile is <span data-math=\"z_{0.02}=\\Phi^{-1}(0.02)\\approx-2.05375\"></span>.</p>",
+      "<p>The probability must be smaller, so <span data-math=\"\\frac{49-50}{4/\\sqrt n}&lt;z_{0.02}\"></span>.</p>",
+      "<p>Thus <span data-math=\"-\\frac{\\sqrt n}{4}&lt;z_{0.02}\"></span>, giving <span data-math=\"\\sqrt n&gt;-4z_{0.02}\"></span>.</p>",
+      "<p>Squaring positive quantities gives <span data-math=\"n&gt;67.486\\ldots\"></span>.</p>",
+      "<p>The smallest integer satisfying the inequality is <span data-math=\"n=68\"></span> (using the CLT approximation).</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>[B1] Justify a normal approximation for the sample mean via the CLT.</p>",
+      "<p>[B1] Give mean <span data-math=\"50\"></span> and variance <span data-math=\"16/n\"></span>, or standard error <span data-math=\"4/\\sqrt n\"></span>.</p>",
+      "<p>[M1] Standardise 49 using the sampling distribution.</p>",
+      "<p>[B1] Identify the lower-tail critical value <span data-math=\"-2.05375\"></span> (approximately).</p>",
+      "<p>[M1] Compare the standardised threshold with that quantile in the correct direction.</p>",
+      "<p>[M1] Isolate the square root of the sample size, taking account of the sign.</p>",
+      "<p>[A1] Obtain <span data-math=\"n&gt;67.486\\ldots\"></span> from the valid inequality.</p>",
+      "<p>[A1] Give <span data-math=\"68\"></span> as the least sample size satisfying the strict inequality.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<details><summary>[B1]</summary><p>Assume <span data-math=\"n\"></span> is sufficiently large for the central limit theorem to give a normal approximation for <span data-math=\"\\bar X\"></span>.</p><p>[B1] Justify a normal approximation for the sample mean via the CLT.</p></details>",
+      "<details><summary>[B1]</summary><p><span data-math=\"\\bar X\\ \\dot\\sim\\ \\mathrm N(50,\\frac{16}{n})\"></span>, with standard error <span data-math=\"4/\\sqrt n\"></span>.</p><p>[B1] Give mean <span data-math=\"50\"></span> and variance <span data-math=\"16/n\"></span>, or standard error <span data-math=\"4/\\sqrt n\"></span>.</p></details>",
+      "<details><summary>[M1]</summary><p>Standardise: <span data-math=\"P(\\bar X&lt;49)\\approx P\\!\\left(Z&lt;\\frac{49-50}{4/\\sqrt n}\\right)\"></span>, where <span data-math=\"Z\\sim\\mathrm N(0,1)\"></span>.</p><p>[M1] Standardise 49 using the sampling distribution.</p></details>",
+      "<details><summary>[B1]</summary><p>The lower <span data-math=\"2\\%\"></span> quantile is <span data-math=\"z_{0.02}=\\Phi^{-1}(0.02)\\approx-2.05375\"></span>.</p><p>[B1] Identify the lower-tail critical value <span data-math=\"-2.05375\"></span> (approximately).</p></details>",
+      "<details><summary>[M1]</summary><p>The probability must be smaller, so <span data-math=\"\\frac{49-50}{4/\\sqrt n}&lt;z_{0.02}\"></span>.</p><p>[M1] Compare the standardised threshold with that quantile in the correct direction.</p></details>",
+      "<details><summary>[M1]</summary><p>Thus <span data-math=\"-\\frac{\\sqrt n}{4}&lt;z_{0.02}\"></span>, giving <span data-math=\"\\sqrt n&gt;-4z_{0.02}\"></span>.</p><p>[M1] Isolate the square root of the sample size, taking account of the sign.</p></details>",
+      "<details><summary>[A1]</summary><p>Squaring positive quantities gives <span data-math=\"n&gt;67.486\\ldots\"></span>.</p><p>[A1] Obtain <span data-math=\"n&gt;67.486\\ldots\"></span> from the valid inequality.</p></details>",
+      "<details><summary>[A1]</summary><p>The smallest integer satisfying the inequality is <span data-math=\"n=68\"></span> (using the CLT approximation).</p><p>[A1] Give <span data-math=\"68\"></span> as the least sample size satisfying the strict inequality.</p></details>"
+    ],
+    "id": "im/fs1-clt-assessment/q2",
+    "number": 2,
+    "sourceNumber": 2,
+    "difficulty": "difficult"
+  }
+]

@@ -18,9 +18,48 @@ class IntegralCatalogue(unittest.TestCase):
         for path, questions in assessments.items():
             questions.sort(key=lambda question: question['questionNumber'])
             with self.subTest(assessment=path):
+                if path == 'content/im/fs1-clt-assessment.json':
+                    self.assertEqual([(q['questionNumber'], q['difficulty']) for q in questions],
+                                     [(1, 'medium'), (2, 'difficult')])
+                    continue
                 self.assertGreaterEqual(len(questions), 3)
                 self.assertEqual([q['difficulty'] for q in questions],
                                  ['easy', 'easy'] + ['medium'] * (len(questions) - 3) + ['difficult'])
+
+    def test_further_options_by_skills_only_offer_levelled_exercises(self):
+        library = json.loads((ROOT / 'data.js').read_text().split('=', 1)[1].strip().rstrip(';'))
+        textbook = json.loads((ROOT / 'textbook-catalogue.json').read_text())
+        integral = json.loads((ROOT / 'im-catalogue.json').read_text())
+        for book_id, title, total, levelled, assessments in (
+            ('further-mechanics-1', 'Further Mechanics 1', 102, 86, 16),
+            ('further-statistics-1', 'Further Statistics 1', 118, 93, 21),
+        ):
+            with self.subTest(book=title):
+                book = next(b for c in library['courses'] for b in c['books'] if b['id'] == book_id)
+                skills = {s['id']: s for t in book['topics'] for s in t['skills'] if s['id'].startswith('im/')}
+                rows = [r for r in textbook['questions'] if r['skill'].startswith('im/') and textbook['skills'][r['skill']]['book'] == book_id]
+                descriptors = {q['id']: q for q in integral['questions'] if q.get('imBook') == title}
+                self.assertEqual(len(rows), total)
+                self.assertEqual({r['id'] for r in rows}, set(descriptors))
+                self.assertEqual(sum(s['questionCount'] for s in skills.values()), levelled)
+                self.assertEqual(sum(q['kind'] == 'assessment' for q in descriptors.values()), assessments)
+                for r in rows:
+                    descriptor = descriptors[r['id']]
+                    if r['skill'] in skills:
+                        self.assertEqual(descriptor['kind'], 'exercise')
+                        self.assertIn(skills[r['skill']]['questions'][r['question'] - 1]['level'], (1, 2, 3))
+                    else:
+                        self.assertTrue(textbook['skills'][r['skill']]['textbookOnly'])
+                        self.assertEqual(library['textbookOnlySkills'][r['skill']][r['question'] - 1]['entry'], r['id'])
+                        if descriptor['kind'] == 'assessment':
+                            self.assertEqual(descriptor['markScheme'], 'editorial')
+                            self.assertGreater(descriptor['marks'], 0)
+
+    def test_fs1_unlevelled_exercise_difficulty(self):
+        catalogue = json.loads((ROOT / 'im-catalogue.json').read_text())
+        questions = sorted((q['questionNumber'], q['difficulty']) for q in catalogue['questions']
+                           if q['dataPath'] == 'content/im/fs1-further-hypothesis-testing.json')
+        self.assertEqual(questions, [(1, 'medium'), (2, 'difficult'), (3, 'difficult'), (4, 'difficult')])
 
     def test_tikz_even_powers_preserve_negative_input(self):
         # PGF math treats -3^2 as -(3^2); a plotted negative input must be parenthesised.

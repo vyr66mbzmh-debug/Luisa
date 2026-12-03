@@ -101,6 +101,8 @@ def bank(root=ROOT):
     cache, out = {}, []
     textbook = _json(root / 'textbook-catalogue.json')
     for q in textbook['questions']:
+        if q.get('eligibility') == 'integral':
+            continue  # Textbook link to an Integral item, not a separate practice question.
         content = _payload(root, f'content/{q["skill"]}.json', cache)
         item = next((c for c in content if str(c.get('number')) == str(q['question']) and not c.get('reference')), None)
         if item:

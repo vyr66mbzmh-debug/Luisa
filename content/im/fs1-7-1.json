@@ -1,0 +1,186 @@
+[
+  {
+    "question": "<p><span data-math=\"G(t)\"></span> is the probability generating function for a discrete random variable <span data-math=\"X\"></span>:</p><p><span data-math=\"G(t) = 0.15 + pt + 0.2t^2 + 0.35t^3\"></span></p><p>(i) State <span data-math=\"P(X = 0)\"></span>.</p><p>(ii) Calculate <span data-math=\"P(X &gt; 1)\"></span>.</p><p>(iii) Find the value of <span data-math=\"p\"></span>.</p>",
+    "steps": [
+      "<p>(i) From the pgf, the coefficient of <span data-math=\"t^0\"></span> (i.e. the constant term) is 0.15</p>",
+      "<p>so <span data-math=\"P(X = 0) = 0.15\"></span></p>",
+      "<p>(ii) <span data-math=\"P(X &gt; 1) = P(X = 2) + P(X = 3) = 0.2 + 0.35 = 0.55\"></span></p>",
+      "<p>(iii) <span data-math=\"G(1) = 1\"></span></p>",
+      "<p><span data-math=\"0.15 + p + 0.2 + 0.35 = 1\"></span></p>",
+      "<p><span data-math=\"0.7 + p = 1\"></span></p>",
+      "<p><span data-math=\"p = 0.3\"></span></p>"
+    ],
+    "id": "im/fs1-7-1/level-1/q1",
+    "sourceNumber": 1,
+    "level": 1,
+    "number": 1
+  },
+  {
+    "question": "<p>The probability generating function for a random variable <span data-math=\"X\"></span>, <span data-math=\"G(t)\"></span>, is given below:</p><p><span data-math=\"G(t) = 0.2 + 0.3t + 0.3t^2 + 0.2t^3\"></span></p><p>(i) Use calculus to calculate <span data-math=\"E(X)\"></span>.</p><p>(ii) Given that <span data-math=\"Y = 2X + 3\"></span>, find the probability generating function for <span data-math=\"Y\"></span>.</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"G(t) = 0.2 + 0.3t + 0.3t^2 + 0.2t^3\"></span></p>",
+      "<p><span data-math=\"G&#x27;(t) = 0.3 + 0.6t + 0.6t^2\"></span></p>",
+      "<p><span data-math=\"E(X) = G&#x27;(1) = 0.3 + 0.6 + 0.6 = 1.5\"></span></p>",
+      "<p>(ii) <span data-math=\"Y = 2X + 3\"></span></p>",
+      "<p><span data-math=\"G_Y(t) = t^3 \\left(0.2 + 0.3(t^2) + 0.3(t^2)^2 + 0.2(t^2)^3\\right)\"></span></p>",
+      "<p><span data-math=\"= 0.2t^3 + 0.3t^5 + 0.3t^7 + 0.2t^9\"></span></p>"
+    ],
+    "id": "im/fs1-7-1/level-1/q2",
+    "sourceNumber": 2,
+    "level": 1,
+    "number": 2
+  },
+  {
+    "question": "<p>The probability generating functions of two independent discrete random variables, <span data-math=\"X\"></span> and <span data-math=\"Y\"></span>, are given below. Calculate the probability generating function of <span data-math=\"Z = X + Y\"></span>.</p><p><span data-math=\"G_X(t) = 0.6 + 0.4t \\quad G_Y(t) = 0.5 + 0.4t + 0.1t^2\"></span></p>",
+    "steps": [
+      "<p><span data-math=\"G_X(t) = 0.6 + 0.4t\"></span> and <span data-math=\"G_Y(t) = 0.5 + 0.4t + 0.1t^2\"></span></p>",
+      "<p><span data-math=\"G_Z(t) = G_X(t) \\times G_Y(t)\"></span></p>",
+      "<p><span data-math=\"= (0.6 + 0.4t) \\left(0.5 + 0.4t + 0.1t^2\\right)\"></span></p>",
+      "<p><span data-math=\"= 0.3 + 0.2t + 0.24t + 0.16t^2 + 0.06t^2 + 0.04t^3\"></span></p>",
+      "<p><span data-math=\"= 0.3 + 0.44t + 0.22t^2 + 0.04t^3\"></span></p>"
+    ],
+    "id": "im/fs1-7-1/level-1/q3",
+    "sourceNumber": 3,
+    "level": 1,
+    "number": 3
+  },
+  {
+    "question": "<p>You are given the following information about the probability generating function <span data-math=\"G(t)\"></span> for a discrete random variable <span data-math=\"X\"></span>:</p><p><span data-math=\"G&#x27;(1) = 1.2\"></span></p><p><span data-math=\"G&#x27;&#x27;(1) = 7.2\"></span></p><p>Use this information to calculate <span data-math=\"\\operatorname{Var}(X)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"G&#x27;(1) = 1.2\"></span></p>",
+      "<p><span data-math=\"G&#x27;&#x27;(1) = 7.2\"></span></p>",
+      "<p><span data-math=\"\\operatorname{Var}(X) = G&#x27;&#x27;(1) + G&#x27;(1) - [G&#x27;(1)]^2\"></span></p>",
+      "<p><span data-math=\"= 7.2 + 1.2 - 1.2^2\"></span></p>",
+      "<p><span data-math=\"= 6.96\"></span></p>"
+    ],
+    "id": "im/fs1-7-1/level-1/q4",
+    "sourceNumber": 4,
+    "level": 1,
+    "number": 4
+  },
+  {
+    "question": "<p>Given that <span data-math=\"X \\sim \\text{B}(3,0.2)\"></span> and the probability generating function for <span data-math=\"X\"></span> is given by</p><p><span data-math=\"G_X(t) = (a + 0.2t)^3\"></span></p><p>(i) State the value of <span data-math=\"a\"></span>.</p><p>(ii) Use the binomial expansion, or otherwise, to expand <span data-math=\"G_X(t)\"></span>.</p><p>(iii) Use your expanded <span data-math=\"G_X(t)\"></span> to verify:</p><p>(a) <span data-math=\"P(X = 2) = 3a \\times 0.2^2\"></span></p><p>(b) <span data-math=\"E(X) = 3 \\times 0.2\"></span></p>",
+    "steps": [
+      "<p>(i) <span data-math=\"G_X(t) = (a + 0.2t)^3\"></span></p>",
+      "<p>Since <span data-math=\"G_X(1) = 1\"></span>, <span data-math=\"a = 0.8\"></span></p>",
+      "<p>(ii) <span data-math=\"G_X(t) = (0.8 + 0.2t)^3\"></span></p>",
+      "<p><span data-math=\"= 0.8^3 + 3 \\times 0.8^2 \\times 0.2t + 3 \\times 0.8 \\times (0.2t)^2 + (0.2t)^3\"></span></p>",
+      "<p><span data-math=\"= 0.512 + 0.384t + 0.096t^2 + 0.008t^3\"></span></p>",
+      "<p>(iii) (a) <span data-math=\"P(X = 2)\"></span> is the coefficient of <span data-math=\"t^2\"></span> which is 0.096</p>",
+      "<p><span data-math=\"3a \\times 0.2^2 = 3 \\times 0.8 \\times 0.2^2 = 0.096\"></span></p>",
+      "<p>(b) <span data-math=\"G&#x27;_X(t) = 0.384 + 0.192t + 0.024t^2\"></span></p>",
+      "<p><span data-math=\"G&#x27;_X(1) = 0.384 + 0.192 + 0.024 = 0.6 = 3 \\times 0.2\"></span></p>"
+    ],
+    "id": "im/fs1-7-1/level-1/q5",
+    "sourceNumber": 5,
+    "level": 1,
+    "number": 5
+  },
+  {
+    "question": "<p>A random variable <span data-math=\"X\"></span> has a Poisson distribution with parameter 3.</p><p>(i) Write down the probability generating function for <span data-math=\"X\"></span>.</p><p>(ii) Use the probability generating function to show that <span data-math=\"E(X) = 3\"></span> and <span data-math=\"\\operatorname{Var}(X) = 3\"></span>.</p>",
+    "steps": [
+      "<p>(i) For <span data-math=\"X \\sim \\text{Poisson}(3)\"></span>, <span data-math=\"G(t) = e^{3(t-1)}\"></span></p>",
+      "<p>(ii) <span data-math=\"G&#x27;(t) = 3e^{3(t-1)} \\Rightarrow G&#x27;(1) = 3\"></span></p>",
+      "<p><span data-math=\"G&#x27;&#x27;(t) = 9e^{3(t-1)} \\Rightarrow G&#x27;&#x27;(1) = 9\"></span></p>",
+      "<p><span data-math=\"E(X) = G&#x27;(1) = 3\"></span></p>",
+      "<p><span data-math=\"\\operatorname{Var}(X) = G&#x27;&#x27;(1) + G&#x27;(1) - [G&#x27;(1)]^2 = 9 + 3 - 3^2 = 3\"></span></p>"
+    ],
+    "id": "im/fs1-7-1/level-2/q1",
+    "sourceNumber": 1,
+    "level": 2,
+    "number": 6
+  },
+  {
+    "question": "<p>A discrete random variable <span data-math=\"X\"></span> has probability generating function <span data-math=\"G(t)\"></span> where <span data-math=\"G(t) = 0.16 + p^2t + pt^2 + 0.6t^3\"></span>.</p><p>(i) Write down <span data-math=\"P(X = 3)\"></span>.</p><p>(ii) Find <span data-math=\"P(X \\geq 1)\"></span>.</p><p>(iii) Calculate the value of <span data-math=\"p\"></span>.</p><p>(iv) Use the probability generating function to find the value of <span data-math=\"E(X)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"G(t) = 0.16 + p^2t + pt^2 + 0.6t^3\"></span></p>",
+      "<p>(i) <span data-math=\"P(X = 3) = 0.6\"></span></p>",
+      "<p>(ii) <span data-math=\"P(X \\ge 1) = 1 - P(X = 0) = 1 - 0.16 = 0.84\"></span></p>",
+      "<p>(iii) <span data-math=\"G(1) = 1\"></span></p>",
+      "<p><span data-math=\"0.16 + p^2 + p + 0.6 = 1\"></span></p>",
+      "<p><span data-math=\"p^2 + p - 0.24 = 0\"></span></p>",
+      "<p><span data-math=\"(p + 1.2)(p - 0.2) = 0\"></span></p>",
+      "<p><span data-math=\"p = 0.2\"></span> (reject <span data-math=\"p = -1.2\"></span>)</p>",
+      "<p>(iv) <span data-math=\"G(t) = 0.16 + 0.04t + 0.2t^2 + 0.6t^3\"></span></p>",
+      "<p><span data-math=\"G&#x27;(t) = 0.04 + 0.4t + 1.8t^2\"></span></p>",
+      "<p><span data-math=\"G&#x27;(1) = 0.04 + 0.4 + 1.8 = 2.24\"></span></p>",
+      "<p><span data-math=\"E(X) = G&#x27;(1) = 2.24\"></span></p>"
+    ],
+    "id": "im/fs1-7-1/level-2/q2",
+    "sourceNumber": 2,
+    "level": 2,
+    "number": 7
+  },
+  {
+    "question": "<p>You are given that <span data-math=\"X \\sim B(15,0.2)\"></span> and <span data-math=\"Y = 2X + 3\"></span>.</p><p>(i) Write down the probability generating function for <span data-math=\"X\"></span>.</p><p>(ii) Find the probability generating function of <span data-math=\"Y\"></span>.</p><p>(iii) Use calculus to calculate <span data-math=\"E(Y)\"></span>.</p><p>(iv) Check that this value is what you would expect it to be from your knowledge of discrete random variables and their expected values.</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"G_X(t) = (0.8 + 0.2t)^{15}\"></span></p>",
+      "<p>(ii) <span data-math=\"Y = 2X + 3\"></span></p>",
+      "<p><span data-math=\"G_Y(t) = t^3(0.8 + 0.2t^2)^{15}\"></span></p>",
+      "<p>(iii) <span data-math=\"G&#x27;_Y(t) = 3t^2(0.8 + 0.2t^2)^{15} + t^3 \\times 15(0.8 + 0.2t^2)^{14} \\times 0.4t\"></span></p>",
+      "<p><span data-math=\"= 3t^2(0.8 + 0.2t^2)^{15} + 6t^4(0.8 + 0.2t^2)^{14}\"></span></p>",
+      "<p><span data-math=\"E(Y) = G&#x27;_Y(1) = 3 + 6 = 9\"></span></p>",
+      "<p>(iv) For <span data-math=\"X \\sim B(15, 0.2)\"></span>, <span data-math=\"E(X) = 15 \\times 0.2 = 3\"></span></p>",
+      "<p><span data-math=\"E(Y) = E(2X + 3) = 2E(X) + 3 = 2 \\times 3 + 3 = 9\"></span></p>"
+    ],
+    "id": "im/fs1-7-1/level-2/q3",
+    "sourceNumber": 3,
+    "level": 2,
+    "number": 8
+  },
+  {
+    "question": "<p>In this question the probability generating function for <span data-math=\"X\"></span> is given by</p><p><span data-math=\"G(t) = 0.2 + at + bt^2 + 0.1t^3.\"></span></p><p>You are also given that <span data-math=\"E(X) = 1.4\"></span>.</p><p>(i) Find the values of <span data-math=\"a\"></span> and <span data-math=\"b\"></span>.</p><p>(ii) Find <span data-math=\"\\operatorname{Var}(X)\"></span>, using <span data-math=\"G(t)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"G(t) = 0.2 + at + bt^2 + 0.1t^3\"></span></p>",
+      "<p>(i) <span data-math=\"G(1) = 1\"></span></p>",
+      "<p><span data-math=\"0.2 + a + b + 0.1 = 1\"></span></p>",
+      "<p><span data-math=\"a + b = 0.7\"></span></p>",
+      "<p><span data-math=\"G&#x27;(t) = a + 2bt + 0.3t^2\"></span></p>",
+      "<p><span data-math=\"E(X) = G&#x27;(1)\"></span></p>",
+      "<p><span data-math=\"1.4 = a + 2b + 0.3\"></span></p>",
+      "<p><span data-math=\"a + 2b = 1.1\"></span></p>",
+      "<p>Solving simultaneously gives <span data-math=\"a = 0.3, b = 0.4\"></span></p>",
+      "<p>(ii) <span data-math=\"G&#x27;&#x27;(t) = 2b + 0.6t \\Rightarrow G&#x27;&#x27;(1) = 0.8 + 0.6 = 1.4\"></span></p>",
+      "<p><span data-math=\"\\operatorname{Var}(X) = G&#x27;&#x27;(1) + G&#x27;(1) - [G&#x27;(1)]^2\"></span></p>",
+      "<p><span data-math=\"= 1.4 + 1.4 - 1.4^2\"></span></p>",
+      "<p><span data-math=\"= 0.84\"></span></p>"
+    ],
+    "id": "im/fs1-7-1/level-2/q4",
+    "sourceNumber": 4,
+    "level": 2,
+    "number": 9
+  },
+  {
+    "question": "<p>A random variable <span data-math=\"X\"></span> has distribution Geo(0.7).</p><p>(i) Write down the probability generating function for <span data-math=\"X\"></span>.</p><p>(ii) Use calculus to calculate its expected value and variance. Verify that these are the same as those given in the formula book.</p>",
+    "steps": [
+      "<p>(i) pgf for geometric distribution is <span data-math=\"G(t) = \\frac{pt}{1 - (1 - p)t}\"></span></p>",
+      "<p>For <span data-math=\"X \\sim \\text{Geo}(0.7)\"></span>, <span data-math=\"G_X(t) = \\frac{0.7t}{1 - (1 - 0.7)t} = \\frac{0.7t}{1 - 0.3t}\"></span></p>",
+      "<p>(ii) <span data-math=\"G&#x27;_X(t) = \\frac{0.7(1 - 0.3t) - 0.7t \\times -0.3}{(1 - 0.3t)^2} = \\frac{0.7(1 - 0.3t) + 0.21t}{(1 - 0.3t)^2} = \\frac{0.7}{(1 - 0.3t)^2}\"></span></p>",
+      "<p><span data-math=\"G&#x27;&#x27;_X(t) = \\frac{0.7 \\times -2 \\times -0.3}{(1 - 0.3t)^3} = \\frac{0.42}{(1 - 0.3t)^3}\"></span></p>",
+      "<p><span data-math=\"G&#x27;_X(1) = \\frac{0.7}{(1 - 0.3)^2} = \\frac{1}{0.7} = \\frac{10}{7}\"></span></p>",
+      "<p><span data-math=\"G&#x27;&#x27;_X(1) = \\frac{0.42}{0.7^3} = \\frac{0.6}{0.49} = \\frac{60}{49}\"></span></p>",
+      "<p><span data-math=\"E(X) = G&#x27;_X(1) = \\frac{10}{7}\"></span></p>",
+      "<p><span data-math=\"\\operatorname{Var}(X) = G&#x27;&#x27;_X(1) + G&#x27;_X(1) - [G&#x27;_X(1)]^2 = \\frac{60}{49} + \\frac{10}{7} - \\frac{100}{49} = \\frac{30}{49}\"></span></p>",
+      "<p>For the geometric distribution with parameter 0.7</p>",
+      "<p><span data-math=\"E(X) = \\frac{1}{p} = \\frac{1}{0.7} = \\frac{10}{7}\"></span></p>",
+      "<p><span data-math=\"\\operatorname{Var}(X) = \\frac{1-p}{p^2} = \\frac{0.3}{0.7^2} = \\frac{30}{49}\"></span></p>"
+    ],
+    "id": "im/fs1-7-1/level-2/q5",
+    "sourceNumber": 5,
+    "level": 2,
+    "number": 10
+  },
+  {
+    "question": "<p>A random variable <span data-math=\"Y\"></span> has a negative binomial distribution with <span data-math=\"r = 4\"></span> and <span data-math=\"p = 0.7\"></span>. Using the probability generating function given in question 5, explain why <span data-math=\"Y\"></span> has a probability generating function</p><p><span data-math=\"G_Y(t) = \\left( \\frac{0.7t}{1 - 0.3t} \\right)^4.\"></span></p>",
+    "steps": [
+      "<p><span data-math=\"X\"></span> is the number of independent trials, each with probability of success 0.7, until the first “success” occurs.</p>",
+      "<p><span data-math=\"Y\"></span> is the number of independent trials, each with probability of success 0.7, until the fourth “success” occurs.</p>",
+      "<p>So if <span data-math=\"X_1, X_2, X_3\"></span> and <span data-math=\"X_4\"></span> are all independent values where <span data-math=\"X_i \\sim \\text{Geo}(0.7)\"></span>, then <span data-math=\"Y = X_1 + X_2 + X_3 + X_4\"></span></p>",
+      "<p>so <span data-math=\"G_Y(t) = \\left(G_X(t)\\right)^4 = \\left(\\frac{0.7t}{1-0.3t}\\right)^4\"></span></p>"
+    ],
+    "id": "im/fs1-7-1/level-2/q6",
+    "sourceNumber": 6,
+    "level": 2,
+    "number": 11
+  }
+]

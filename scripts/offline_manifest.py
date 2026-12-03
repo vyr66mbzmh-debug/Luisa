@@ -104,6 +104,9 @@ def generate(root, entries, version):
         for book in course['books']:
             for topic in book['topics']:
                 for skill in topic['skills']:
+                    if skill['id'].startswith('im/'):
+                        # Integral exercises use their chapter's native question data and diagrams.
+                        continue
                     if course['id']=='maths-a-level':
                         urls=[topic.get('printoutPath'),skill.get('printoutPath'),skill.get('solutionsResource')]
                     else:
@@ -139,7 +142,7 @@ def generate(root, entries, version):
                 elif viewer=='pure2-lesson-viewer.html' or (viewer in {'v025-lesson-viewer.html','v026-lesson-viewer.html','v027-lesson-viewer.html'} and tk=='maths-pure-year-2'):
                     base=assetbase='resources/pure-year-2/v12/'
                 else:
-                    base=assetbase='resources/teaching/v003/'+BOOK_BASES[tk]+'/'
+                    base=assetbase='resources/teaching/v003/'+BOOK_BASES.get(tk,tk)+'/'
                 chapter=base+f'chapter-{number:02}.json'
                 if chapter not in entries:raise ValueError('Offline lesson missing: '+chapter)
                 try:
@@ -160,7 +163,7 @@ def generate(root, entries, version):
                 if name not in entries:raise ValueError('Offline Practice Booklet questions missing: '+name)
                 files.add(name)
                 files.update(refs(json.loads((root/name).read_text()), ('',)))
-            practice=[q for q in catalogue['questions'] if any(t['book']==book['id'] and t['chapter']==ch['id'] for t in q['targets'])]
+            practice=[q for q in catalogue['questions'] if q.get('eligibility') != 'integral' and any(t['book']==book['id'] and t['chapter']==ch['id'] for t in q['targets'])]
             chapter_key = f"{book['course']}/{book['id']}/{ch['id']}"
             exams = exams_by_chapter.get(chapter_key, [])
             covered_exams.update(q['id'] for q in exams)

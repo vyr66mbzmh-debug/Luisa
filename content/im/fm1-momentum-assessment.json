@@ -1,0 +1,218 @@
+[
+  {
+    "question": "<p>Two cars are being driven on a level skid pan on which resistances to motion, acceleration and braking may be all neglected.</p><p>Car <span data-math=\"A\"></span>, of mass <span data-math=\"1200\"></span> kg, is travelling at <span data-math=\"15\\ \\mathrm{m\\,s^{-1}}\"></span> when it collides directly with car <span data-math=\"B\"></span>, of mass <span data-math=\"800\"></span> kg, travelling at <span data-math=\"10\\ \\mathrm{m\\,s^{-1}}\"></span> in the same direction.</p><p>(i) Let the speeds of the cars <span data-math=\"A\"></span> and <span data-math=\"B\"></span> after the collision be <span data-math=\"v_A\"></span> and <span data-math=\"v_B\"></span> respectively. Draw a diagram on which you mark the velocities of the cars before and after the collision. <span data-math=\"[2]\"></span></p><p>(ii) The coefficient of restitution between the cars is <span data-math=\"0.8\"></span>. Write down equations involving the momentum of each of the cars and their relative speeds before and after impact. Solve these equations to show that car <span data-math=\"B\"></span> has a speed of <span data-math=\"15.4\\ \\mathrm{m\\,s^{-1}}\"></span> after the impact and find the new speed of car <span data-math=\"A\"></span>. <span data-math=\"[9]\"></span></p><p>Car <span data-math=\"B\"></span> now collides directly with another small car of mass <span data-math=\"740\"></span> kg which is initially at rest and becomes entangled with it.</p><p>(iii) Find the speed of car <span data-math=\"B\"></span> (and the entangled car) after this impact. <span data-math=\"[2]\"></span></p><p>(iv) There is now a final direct collision between car <span data-math=\"A\"></span> and <span data-math=\"B\"></span> (and the entangled car) after which they separate at a speed of <span data-math=\"2.55\\ \\mathrm{m\\,s^{-1}}\"></span>. Calculate the coefficient of restitution in this impact. <span data-math=\"[2]\"></span></p>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q1a.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(ii) Taking the direction of travel as positive, <span data-math=\"1200(15)+800(10)=1200v_A+800v_B\"></span>.</p>",
+      "<p>Divide by <span data-math=\"400\"></span>: <span data-math=\"65=3v_A+2v_B\"></span>.</p>",
+      "<p>Newton’s impact law gives <span data-math=\"v_B-v_A=e(15-10)=0.8(5)=4\"></span>, so <span data-math=\"v_A=v_B-4\"></span>.</p>",
+      "<p>Eliminate <span data-math=\"v_A\"></span>: <span data-math=\"65=3(v_B-4)+2v_B=3v_B-12+2v_B\"></span>. Hence <span data-math=\"77=5v_B\"></span>.</p>",
+      "<p><span data-math=\"v_B=15.4\\ \\mathrm{m\\,s^{-1}}\"></span>. Substituting back gives <span data-math=\"v_A=v_B-4=15.4-4=11.4\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q1b.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(iii) The vehicles join. <span data-math=\"800(15.4)=1540v\"></span>, so their common speed is <span data-math=\"v=8\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q1c.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(iv) The speed of approach is <span data-math=\"11.4-8=3.4\\ \\mathrm{m\\,s^{-1}}\"></span>; the speed of separation is <span data-math=\"2.55\\ \\mathrm{m\\,s^{-1}}\"></span>. <span data-math=\"e=\\frac{2.55}{3.4}=0.75\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q1a.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(ii) Taking the direction of travel as positive, <span data-math=\"1200(15)+800(10)=1200v_A+800v_B\"></span>.</p>",
+      "<p>Divide by <span data-math=\"400\"></span>: <span data-math=\"65=3v_A+2v_B\"></span>.</p>",
+      "<p>Newton’s impact law gives <span data-math=\"v_B-v_A=e(15-10)=0.8(5)=4\"></span>, so <span data-math=\"v_A=v_B-4\"></span>.</p>",
+      "<p>Eliminate <span data-math=\"v_A\"></span>: <span data-math=\"65=3(v_B-4)+2v_B=3v_B-12+2v_B\"></span>. Hence <span data-math=\"77=5v_B\"></span>.</p>",
+      "<p><span data-math=\"v_B=15.4\\ \\mathrm{m\\,s^{-1}}\"></span>. Substituting back gives <span data-math=\"v_A=v_B-4=15.4-4=11.4\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q1b.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(iii) The vehicles join. <span data-math=\"800(15.4)=1540v\"></span>, so their common speed is <span data-math=\"v=8\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q1c.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(iv) The speed of approach is <span data-math=\"11.4-8=3.4\\ \\mathrm{m\\,s^{-1}}\"></span>; the speed of separation is <span data-math=\"2.55\\ \\mathrm{m\\,s^{-1}}\"></span>. <span data-math=\"e=\\frac{2.55}{3.4}=0.75\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) [B1] Label the two initial velocities with their directions. [B1] Label the two final velocities consistently.</p>",
+      "<p>(ii) [M1] Conserve total momentum. [A1] Correct signed momentum equation.</p>",
+      "<p>(ii) [A1] Obtain the simplified momentum equation or equivalent.</p>",
+      "<p>(ii) [M1] Relate separation and approach speeds. [A1] Obtain a relative speed of 4 with the correct sign.</p>",
+      "<p>(ii) [M1] Eliminate one unknown from the two equations. [A1] Obtain a correct equation in one velocity.</p>",
+      "<p>(ii) [A1] Obtain <span data-math=\"15.4\"></span> for B from the working. [A1] Obtain <span data-math=\"11.4\"></span> for A.</p>",
+      "<p>(iii) [M1] Balance momentum with the combined mass. [A1] Common speed 8 m/s.</p>",
+      "<p>(iv) [M1] Divide separation speed by relative approach speed. [A1] Obtain 0.75.</p>"
+    ],
+    "combinedSolutionSteps": [
+      "<details><summary>[B1] [B1]</summary><figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q1a.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure><p>(i) [B1] Label the two initial velocities with their directions. [B1] Label the two final velocities consistently.</p></details>",
+      "<details><summary>[M1] [A1]</summary><p>(ii) Taking the direction of travel as positive, <span data-math=\"1200(15)+800(10)=1200v_A+800v_B\"></span>.</p><p>(ii) [M1] Conserve total momentum. [A1] Correct signed momentum equation.</p></details>",
+      "<details><summary>[A1]</summary><p>Divide by <span data-math=\"400\"></span>: <span data-math=\"65=3v_A+2v_B\"></span>.</p><p>(ii) [A1] Obtain the simplified momentum equation or equivalent.</p></details>",
+      "<details><summary>[M1] [A1]</summary><p>Newton’s impact law gives <span data-math=\"v_B-v_A=e(15-10)=0.8(5)=4\"></span>, so <span data-math=\"v_A=v_B-4\"></span>.</p><p>(ii) [M1] Relate separation and approach speeds. [A1] Obtain a relative speed of 4 with the correct sign.</p></details>",
+      "<details><summary>[M1] [A1]</summary><p>Eliminate <span data-math=\"v_A\"></span>: <span data-math=\"65=3(v_B-4)+2v_B=3v_B-12+2v_B\"></span>. Hence <span data-math=\"77=5v_B\"></span>.</p><p>(ii) [M1] Eliminate one unknown from the two equations. [A1] Obtain a correct equation in one velocity.</p></details>",
+      "<details><summary>[A1] [A1]</summary><p><span data-math=\"v_B=15.4\\ \\mathrm{m\\,s^{-1}}\"></span>. Substituting back gives <span data-math=\"v_A=v_B-4=15.4-4=11.4\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p>(ii) [A1] Obtain <span data-math=\"15.4\"></span> for B from the working. [A1] Obtain <span data-math=\"11.4\"></span> for A.</p></details>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q1b.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<details><summary>[M1] [A1]</summary><p>(iii) The vehicles join. <span data-math=\"800(15.4)=1540v\"></span>, so their common speed is <span data-math=\"v=8\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p>(iii) [M1] Balance momentum with the combined mass. [A1] Common speed 8 m/s.</p></details>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q1c.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<details><summary>[M1] [A1]</summary><p>(iv) The speed of approach is <span data-math=\"11.4-8=3.4\\ \\mathrm{m\\,s^{-1}}\"></span>; the speed of separation is <span data-math=\"2.55\\ \\mathrm{m\\,s^{-1}}\"></span>. <span data-math=\"e=\\frac{2.55}{3.4}=0.75\"></span>.</p><p>(iv) [M1] Divide separation speed by relative approach speed. [A1] Obtain 0.75.</p></details>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "id": "im/fm1-momentum/assessment/q1",
+    "sourceNumber": 1,
+    "difficulty": "easy",
+    "number": 1
+  },
+  {
+    "id": "im/fm1-momentum/assessment/q2",
+    "number": 2,
+    "sourceNumber": 2,
+    "question": "<p>A particle <span data-math=\"Q\"></span> of mass <span data-math=\"m\"></span> is moving in a straight line on a rough horizontal table. The particle collides with a fixed vertical wall.</p><p>Immediately before <span data-math=\"Q\"></span> collides with the wall, it is moving with speed <span data-math=\"u\"></span> in a direction that is perpendicular to the wall. In the collision, it receives an impulse of magnitude <span data-math=\"\\frac95mu\"></span>.</p><p>(i) Find the coefficient of restitution between the particle and the wall. <span data-math=\"[2]\"></span></p><p>(ii) After the collision, the total resistance to the motion of <span data-math=\"Q\"></span> is modelled as a constant force of magnitude <span data-math=\"\\frac13mg\"></span>.</p><p>Find, in terms of <span data-math=\"u\"></span> and <span data-math=\"g\"></span>, the distance of <span data-math=\"Q\"></span> from the wall when it comes to rest. <span data-math=\"[3]\"></span></p>",
+    "steps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q2.svg\" alt=\"The particle approaches the wall at speed u and rebounds at speed v in the opposite direction.\"></figure>",
+      "<p>(i) Take the positive direction away from the wall. The impulse equals the change in momentum, so <span data-math=\"mv-(-mu)=\\frac95mu\"></span>.</p>",
+      "<p><span data-math=\"v=\\frac45u\"></span>. For a fixed wall, Newton’s law gives <span data-math=\"e=\\frac vu=\\frac45\"></span>.</p>",
+      "<p>(ii) The work done against the resistance equals the kinetic energy lost: <span data-math=\"\\frac{mg}{3}d=\\frac12mv^2\"></span>.</p>",
+      "<p><span data-math=\"\\frac{mg}{3}d=\\frac12m\\left(\\frac45u\\right)^2\"></span>.</p>",
+      "<p><span data-math=\"d=\\frac{24u^2}{25g}\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q2.svg\" alt=\"The particle approaches the wall at speed u and rebounds at speed v in the opposite direction.\"></figure>",
+      "<p>(i) Take the positive direction away from the wall. The impulse equals the change in momentum, so <span data-math=\"mv-(-mu)=\\frac95mu\"></span>.</p>",
+      "<p><span data-math=\"v=\\frac45u\"></span>. For a fixed wall, Newton’s law gives <span data-math=\"e=\\frac vu=\\frac45\"></span>.</p>",
+      "<p>(ii) The work done against the resistance equals the kinetic energy lost: <span data-math=\"\\frac{mg}{3}d=\\frac12mv^2\"></span>.</p>",
+      "<p><span data-math=\"\\frac{mg}{3}d=\\frac12m\\left(\\frac45u\\right)^2\"></span>.</p>",
+      "<p><span data-math=\"d=\\frac{24u^2}{25g}\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) [M1] Use impulse as the signed change in momentum, allowing for the rebound.</p>",
+      "<p>(i) [A1] Obtain <span data-math=\"e=\\frac45\"></span> from the correct rebound speed.</p>",
+      "<p>(ii) [M1] Equate work against resistance to the kinetic energy lost, or use constant acceleration with the resistance.</p>",
+      "<p>(ii) [M1] Substitute the rebound speed and the specified resistance consistently into the stopping-distance equation.</p>",
+      "<p>(ii) [A1] Obtain <span data-math=\"d=\\frac{24u^2}{25g}\"></span> from a valid method.</p>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "combinedSolutionSteps": [
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q2.svg\" alt=\"The particle approaches the wall at speed u and rebounds at speed v in the opposite direction.\"></figure>",
+      "<details><summary>[M1]</summary><p>(i) Take the positive direction away from the wall. The impulse equals the change in momentum, so <span data-math=\"mv-(-mu)=\\frac95mu\"></span>.</p><p>(i) [M1] Use impulse as the signed change in momentum, allowing for the rebound.</p></details>",
+      "<details><summary>[A1]</summary><p><span data-math=\"v=\\frac45u\"></span>. For a fixed wall, Newton’s law gives <span data-math=\"e=\\frac vu=\\frac45\"></span>.</p><p>(i) [A1] Obtain <span data-math=\"e=\\frac45\"></span> from the correct rebound speed.</p></details>",
+      "<details><summary>[M1]</summary><p>(ii) The work done against the resistance equals the kinetic energy lost: <span data-math=\"\\frac{mg}{3}d=\\frac12mv^2\"></span>.</p><p>(ii) [M1] Equate work against resistance to the kinetic energy lost, or use constant acceleration with the resistance.</p></details>",
+      "<details><summary>[M1]</summary><p><span data-math=\"\\frac{mg}{3}d=\\frac12m\\left(\\frac45u\\right)^2\"></span>.</p><p>(ii) [M1] Substitute the rebound speed and the specified resistance consistently into the stopping-distance equation.</p></details>",
+      "<details><summary>[A1]</summary><p><span data-math=\"d=\\frac{24u^2}{25g}\"></span>.</p><p>(ii) [A1] Obtain <span data-math=\"d=\\frac{24u^2}{25g}\"></span> from a valid method.</p></details>"
+    ],
+    "difficulty": "easy"
+  },
+  {
+    "question": "<p>My cat Jeoffry has a mass of <span data-math=\"4\"></span> kg and is sitting on rough ground near a sledge of mass <span data-math=\"8\"></span> kg. The sledge is on smooth, horizontal ice.</p><p>Initially, the sledge is at rest and Jeoffry jumps and lands on it when moving with a horizontal speed of <span data-math=\"2.25\\ \\mathrm{m\\,s^{-1}}\"></span> parallel to the runners of the sledge. On landing, Jeoffry grips the sledge with his claws so that he does not move relative to the sledge in the subsequent motion.</p><p>(i) Show that, after Jeoffry lands on it, the sledge moves off with a speed of <span data-math=\"0.75\\ \\mathrm{m\\,s^{-1}}\"></span>. <span data-math=\"[3]\"></span></p><p>With the sledge and Jeoffry moving at <span data-math=\"0.75\\ \\mathrm{m\\,s^{-1}}\"></span>, the sledge collides directly with a stationary stone of mass <span data-math=\"3\"></span> kg. The stone may move freely on the ice. The coefficient of restitution in the collision is <span data-math=\"\\frac4{15}\"></span>.</p><p>(ii) Calculate the speed of the sledge and Jeoffry after the collision. <span data-math=\"[6]\"></span></p><p>In a new situation, Jeoffry is initially at rest on the sledge when it is stationary. He then walks from the back to the front of the sledge.</p><p>(iii) Giving a brief reason for your answer, describe the motion of the common centre of mass of Jeoffry and the sledge during his walk. <span data-math=\"[2]\"></span></p><p>Jeoffry is sitting on the sledge when it is stationary. He now jumps off. After he has left the sledge, his horizontal speed relative to the sledge is <span data-math=\"3\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p>(iv) With what speed is the sledge travelling after Jeoffry leaves it? <span data-math=\"[4]\"></span></p>",
+    "steps": [
+      "<p>(i) The cat’s initial momentum is <span data-math=\"4(2.25)=9\\ \\mathrm{kg\\,m\\,s^{-1}}\"></span>. The combined final momentum is <span data-math=\"(4+8)u=12u\"></span>.</p>",
+      "<p>Conservation of momentum gives <span data-math=\"12u=9\"></span>, hence <span data-math=\"u=0.75\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q3a.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(ii) Conservation of momentum gives <span data-math=\"12(0.75)=12v_1+3v_2\"></span>, hence <span data-math=\"3=4v_1+v_2\"></span>.</p>",
+      "<p>Newton’s law of restitution gives <span data-math=\"v_2-v_1=\\frac4{15}(0.75)=0.2\"></span>, so <span data-math=\"v_2=v_1+0.2\"></span>.</p>",
+      "<p>Substitution gives <span data-math=\"3=4v_1+v_1+0.2\"></span>, hence <span data-math=\"2.8=5v_1\"></span>. The speed of the sledge and cat is <span data-math=\"v_1=0.56\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p>(iii) The ice exerts no horizontal force on this system. Its initial horizontal momentum is zero, so the common centre of mass remains in the same position.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q3b.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(iv) Take the speeds as positive magnitudes in opposite directions. Relative speed gives <span data-math=\"v_1-(-v_2)=3\"></span>, so <span data-math=\"v_1+v_2=3\"></span>.</p>",
+      "<p>Total momentum is zero: <span data-math=\"0=4v_1-8v_2\"></span>, so <span data-math=\"v_2=\\tfrac12v_1=\\tfrac12(3-v_2)\"></span>.</p>",
+      "<p><span data-math=\"2v_2=3-v_2\"></span>, so <span data-math=\"3v_2=3\"></span>. The sledge moves at <span data-math=\"v_2=1\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i) The cat’s initial momentum is <span data-math=\"4(2.25)=9\\ \\mathrm{kg\\,m\\,s^{-1}}\"></span>. The combined final momentum is <span data-math=\"(4+8)u=12u\"></span>.</p>",
+      "<p>Conservation of momentum gives <span data-math=\"12u=9\"></span>, hence <span data-math=\"u=0.75\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q3a.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(ii) Conservation of momentum gives <span data-math=\"12(0.75)=12v_1+3v_2\"></span>, hence <span data-math=\"3=4v_1+v_2\"></span>.</p>",
+      "<p>Newton’s law of restitution gives <span data-math=\"v_2-v_1=\\frac4{15}(0.75)=0.2\"></span>, so <span data-math=\"v_2=v_1+0.2\"></span>.</p>",
+      "<p>Substitution gives <span data-math=\"3=4v_1+v_1+0.2\"></span>, hence <span data-math=\"2.8=5v_1\"></span>. The speed of the sledge and cat is <span data-math=\"v_1=0.56\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<p>(iii) The ice exerts no horizontal force on this system. Its initial horizontal momentum is zero, so the common centre of mass remains in the same position.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q3b.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(iv) Take the speeds as positive magnitudes in opposite directions. Relative speed gives <span data-math=\"v_1-(-v_2)=3\"></span>, so <span data-math=\"v_1+v_2=3\"></span>.</p>",
+      "<p>Total momentum is zero: <span data-math=\"0=4v_1-8v_2\"></span>, so <span data-math=\"v_2=\\tfrac12v_1=\\tfrac12(3-v_2)\"></span>.</p>",
+      "<p><span data-math=\"2v_2=3-v_2\"></span>, so <span data-math=\"3v_2=3\"></span>. The sledge moves at <span data-math=\"v_2=1\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) [B1] Obtain initial momentum 9.</p>",
+      "<p>(i) [M1] Equate initial and combined final momenta. [A1] Deduce the given speed from that equation.</p>",
+      "<p>(ii) [M1] Conserve momentum for the sledge, cat and stone. [A1] Correct equation.</p>",
+      "<p>(ii) [M1] Use restitution with consistent signs. [A1] Correct relative speed 0.2.</p>",
+      "<p>(ii) [M1] Eliminate one velocity. [A1] Obtain the requested speed 0.56 m/s.</p>",
+      "<p>(iii) [B1] Identify zero resultant external horizontal force. [B1] Deduce the initially stationary centre of mass remains stationary.</p>",
+      "<p>(iv) [B1] Correct relative speed equation.</p>",
+      "<p>(iv) [M1] Apply momentum conservation with opposite directions. [A1] Obtain a correct ratio or equivalent pair of equations.</p>",
+      "<p>(iv) [A1] Obtain sledge speed 1 m/s.</p>"
+    ],
+    "combinedSolutionSteps": [
+      "<details><summary>[B1]</summary><p>(i) The cat’s initial momentum is <span data-math=\"4(2.25)=9\\ \\mathrm{kg\\,m\\,s^{-1}}\"></span>. The combined final momentum is <span data-math=\"(4+8)u=12u\"></span>.</p><p>(i) [B1] Obtain initial momentum 9.</p></details>",
+      "<details><summary>[M1] [A1]</summary><p>Conservation of momentum gives <span data-math=\"12u=9\"></span>, hence <span data-math=\"u=0.75\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p>(i) [M1] Equate initial and combined final momenta. [A1] Deduce the given speed from that equation.</p></details>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q3a.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<details><summary>[M1] [A1]</summary><p>(ii) Conservation of momentum gives <span data-math=\"12(0.75)=12v_1+3v_2\"></span>, hence <span data-math=\"3=4v_1+v_2\"></span>.</p><p>(ii) [M1] Conserve momentum for the sledge, cat and stone. [A1] Correct equation.</p></details>",
+      "<details><summary>[M1] [A1]</summary><p>Newton’s law of restitution gives <span data-math=\"v_2-v_1=\\frac4{15}(0.75)=0.2\"></span>, so <span data-math=\"v_2=v_1+0.2\"></span>.</p><p>(ii) [M1] Use restitution with consistent signs. [A1] Correct relative speed 0.2.</p></details>",
+      "<details><summary>[M1] [A1]</summary><p>Substitution gives <span data-math=\"3=4v_1+v_1+0.2\"></span>, hence <span data-math=\"2.8=5v_1\"></span>. The speed of the sledge and cat is <span data-math=\"v_1=0.56\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p>(ii) [M1] Eliminate one velocity. [A1] Obtain the requested speed 0.56 m/s.</p></details>",
+      "<details><summary>[B1] [B1]</summary><p>(iii) The ice exerts no horizontal force on this system. Its initial horizontal momentum is zero, so the common centre of mass remains in the same position.</p><p>(iii) [B1] Identify zero resultant external horizontal force. [B1] Deduce the initially stationary centre of mass remains stationary.</p></details>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q3b.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<details><summary>[B1]</summary><p>(iv) Take the speeds as positive magnitudes in opposite directions. Relative speed gives <span data-math=\"v_1-(-v_2)=3\"></span>, so <span data-math=\"v_1+v_2=3\"></span>.</p><p>(iv) [B1] Correct relative speed equation.</p></details>",
+      "<details><summary>[M1] [A1]</summary><p>Total momentum is zero: <span data-math=\"0=4v_1-8v_2\"></span>, so <span data-math=\"v_2=\\tfrac12v_1=\\tfrac12(3-v_2)\"></span>.</p><p>(iv) [M1] Apply momentum conservation with opposite directions. [A1] Obtain a correct ratio or equivalent pair of equations.</p></details>",
+      "<details><summary>[A1]</summary><p><span data-math=\"2v_2=3-v_2\"></span>, so <span data-math=\"3v_2=3\"></span>. The sledge moves at <span data-math=\"v_2=1\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p>(iv) [A1] Obtain sledge speed 1 m/s.</p></details>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "id": "im/fm1-momentum/assessment/q3",
+    "sourceNumber": 3,
+    "difficulty": "medium",
+    "number": 3
+  },
+  {
+    "question": "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q4.svg\" alt=\"Two spacecraft of masses 100 kg and 200 kg linked by a wire travel forwards at 20 metres per second.\"></figure><p>Two small spacecraft, <span data-math=\"A\"></span> with mass <span data-math=\"100\"></span> kg and <span data-math=\"B\"></span> with mass <span data-math=\"200\"></span> kg, are modelled as moving in the absence of external forces. Both spacecraft are moving at <span data-math=\"20\\ \\mathrm{m\\,s^{-1}}\"></span> along the same line of motion. They are connected by a light wire in the line of motion, as shown in the diagram above.</p><p>In an attempt to bring the spacecraft together, the tension in the wire is instantaneously increased so that an impulse of magnitude <span data-math=\"1100\\ \\mathrm{N\\,s}\"></span> acts on each of the spacecraft.</p><p>(i) Show that the new velocity of <span data-math=\"A\"></span> is <span data-math=\"31\\ \\mathrm{m\\,s^{-1}}\"></span> in the original direction of motion and find the new velocity of <span data-math=\"B\"></span>. <span data-math=\"[3]\"></span></p><p>The spacecraft collide with a direct impact. The coefficient of restitution is <span data-math=\"\\frac34\"></span>.</p><p>(ii) Show that the velocity of <span data-math=\"A\"></span> after the collision is <span data-math=\"11.75\\ \\mathrm{m\\,s^{-1}}\"></span> in the original direction of motion. <span data-math=\"[6]\"></span></p><p>Before the wire becomes taut again, a component of spacecraft <span data-math=\"A\"></span> is fired off in the opposite direction to the motion of <span data-math=\"A\"></span>. The component has mass <span data-math=\"20\"></span> kg. The main part of <span data-math=\"A\"></span> and the component separate at <span data-math=\"70\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p>(iii) Show that the new velocity of the component is <span data-math=\"44.25\\ \\mathrm{m\\,s^{-1}}\"></span> in the opposite direction to the motion of <span data-math=\"A\"></span>. <span data-math=\"[4]\"></span></p><p>The two spacecraft now collide and coalesce.</p><p>(iv) Calculate the final joint velocity of the two spacecraft. <span data-math=\"[2]\"></span></p>",
+    "steps": [
+      "<p>(i) For <span data-math=\"A\"></span>, impulse equals change in momentum: <span data-math=\"1100=100(v_A-20)\"></span>. Hence <span data-math=\"11=v_A-20\"></span> and <span data-math=\"v_A=31\\ \\mathrm{m\\,s^{-1}}\"></span> forwards.</p>",
+      "<p>For <span data-math=\"B\"></span>, the impulse is reversed: <span data-math=\"-1100=200(v_B-20)\"></span>. Hence <span data-math=\"-5.5=v_B-20\"></span> and <span data-math=\"v_B=14.5\\ \\mathrm{m\\,s^{-1}}\"></span> forwards.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q4b.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(ii) Conserve momentum: <span data-math=\"100(31)+200(14.5)=100v_1+200v_2\"></span>, hence <span data-math=\"60=v_1+2v_2\"></span>.</p>",
+      "<p>Restitution gives <span data-math=\"v_2-v_1=\\frac34(31-14.5)=12.375\"></span>, hence <span data-math=\"v_2=v_1+12.375\"></span>.</p>",
+      "<p><span data-math=\"60=v_1+2(v_1+12.375)=v_1+2v_1+24.75\"></span>. Thus <span data-math=\"35.25=3v_1\"></span>, <span data-math=\"v_1=11.75\"></span> and <span data-math=\"v_2=24.125\"></span>. Spacecraft <span data-math=\"A\"></span> moves forwards at <span data-math=\"11.75\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q4c.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(iii) Let the backward component speed be <span data-math=\"v_1\"></span> and the forward speed of the remaining body be <span data-math=\"v_2\"></span>. Then <span data-math=\"v_2-(-v_1)=70\"></span>, giving <span data-math=\"v_1+v_2=70\"></span>.</p>",
+      "<p>Conservation of momentum gives <span data-math=\"100(11.75)=80v_2-20v_1\"></span>. Substitute to get <span data-math=\"1175=80(70-v_1)-20v_1=5600-80v_1-20v_1\"></span>.</p>",
+      "<p><span data-math=\"100v_1=4425\"></span>, so the component travels at <span data-math=\"44.25\\ \\mathrm{m\\,s^{-1}}\"></span> opposite to the original direction.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q4d.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(iv) Conserve momentum from the original state: <span data-math=\"100(20)+200(20)=280v-20(44.25)\"></span>. Thus <span data-math=\"2000+4000=280v-885\"></span> and <span data-math=\"280v=6885\"></span>.</p>",
+      "<p>The joint velocity is <span data-math=\"v=24.6\\ \\mathrm{m\\,s^{-1}}\"></span> (3 s.f.) in the original direction.</p>"
+    ],
+    "workedSolutionSteps": [
+      "<p>(i) For <span data-math=\"A\"></span>, impulse equals change in momentum: <span data-math=\"1100=100(v_A-20)\"></span>. Hence <span data-math=\"11=v_A-20\"></span> and <span data-math=\"v_A=31\\ \\mathrm{m\\,s^{-1}}\"></span> forwards.</p>",
+      "<p>For <span data-math=\"B\"></span>, the impulse is reversed: <span data-math=\"-1100=200(v_B-20)\"></span>. Hence <span data-math=\"-5.5=v_B-20\"></span> and <span data-math=\"v_B=14.5\\ \\mathrm{m\\,s^{-1}}\"></span> forwards.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q4b.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(ii) Conserve momentum: <span data-math=\"100(31)+200(14.5)=100v_1+200v_2\"></span>, hence <span data-math=\"60=v_1+2v_2\"></span>.</p>",
+      "<p>Restitution gives <span data-math=\"v_2-v_1=\\frac34(31-14.5)=12.375\"></span>, hence <span data-math=\"v_2=v_1+12.375\"></span>.</p>",
+      "<p><span data-math=\"60=v_1+2(v_1+12.375)=v_1+2v_1+24.75\"></span>. Thus <span data-math=\"35.25=3v_1\"></span>, <span data-math=\"v_1=11.75\"></span> and <span data-math=\"v_2=24.125\"></span>. Spacecraft <span data-math=\"A\"></span> moves forwards at <span data-math=\"11.75\\ \\mathrm{m\\,s^{-1}}\"></span>.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q4c.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(iii) Let the backward component speed be <span data-math=\"v_1\"></span> and the forward speed of the remaining body be <span data-math=\"v_2\"></span>. Then <span data-math=\"v_2-(-v_1)=70\"></span>, giving <span data-math=\"v_1+v_2=70\"></span>.</p>",
+      "<p>Conservation of momentum gives <span data-math=\"100(11.75)=80v_2-20v_1\"></span>. Substitute to get <span data-math=\"1175=80(70-v_1)-20v_1=5600-80v_1-20v_1\"></span>.</p>",
+      "<p><span data-math=\"100v_1=4425\"></span>, so the component travels at <span data-math=\"44.25\\ \\mathrm{m\\,s^{-1}}\"></span> opposite to the original direction.</p>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q4d.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<p>(iv) Conserve momentum from the original state: <span data-math=\"100(20)+200(20)=280v-20(44.25)\"></span>. Thus <span data-math=\"2000+4000=280v-885\"></span> and <span data-math=\"280v=6885\"></span>.</p>",
+      "<p>The joint velocity is <span data-math=\"v=24.6\\ \\mathrm{m\\,s^{-1}}\"></span> (3 s.f.) in the original direction.</p>"
+    ],
+    "markSchemeSteps": [
+      "<p>(i) [M1] Use signed impulse as change in momentum. [A1] Deduce A’s forward velocity of 31 m/s.</p>",
+      "<p>(i) [A1] Obtain B’s forward velocity of 14.5 m/s.</p>",
+      "<p>(ii) [M1] Conserve momentum across the collision. [A1] Obtain the correct momentum equation.</p>",
+      "<p>(ii) [M1] Apply restitution to relative velocities. [A1] Correct difference 12.375.</p>",
+      "<p>(ii) [M1] Eliminate a final velocity. [A1] Deduce 11.75 m/s in the original direction.</p>",
+      "<p>(iii) [B1] Correct separation equation for opposite velocities.</p>",
+      "<p>(iii) [M1] Conserve the momentum of A and its component. [A1] Correct signed equation and substitution.</p>",
+      "<p>(iii) [A1] Deduce the stated velocity including direction.</p>",
+      "<p>(iv) [M1] Include both the coalesced spacecraft and the detached component with the correct opposite sign.</p>",
+      "<p>(iv) [A1] Obtain 24.6 m/s forwards.</p>"
+    ],
+    "combinedSolutionSteps": [
+      "<details><summary>[M1] [A1]</summary><p>(i) For <span data-math=\"A\"></span>, impulse equals change in momentum: <span data-math=\"1100=100(v_A-20)\"></span>. Hence <span data-math=\"11=v_A-20\"></span> and <span data-math=\"v_A=31\\ \\mathrm{m\\,s^{-1}}\"></span> forwards.</p><p>(i) [M1] Use signed impulse as change in momentum. [A1] Deduce A’s forward velocity of 31 m/s.</p></details>",
+      "<details><summary>[A1]</summary><p>For <span data-math=\"B\"></span>, the impulse is reversed: <span data-math=\"-1100=200(v_B-20)\"></span>. Hence <span data-math=\"-5.5=v_B-20\"></span> and <span data-math=\"v_B=14.5\\ \\mathrm{m\\,s^{-1}}\"></span> forwards.</p><p>(i) [A1] Obtain B’s forward velocity of 14.5 m/s.</p></details>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q4b.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<details><summary>[M1] [A1]</summary><p>(ii) Conserve momentum: <span data-math=\"100(31)+200(14.5)=100v_1+200v_2\"></span>, hence <span data-math=\"60=v_1+2v_2\"></span>.</p><p>(ii) [M1] Conserve momentum across the collision. [A1] Obtain the correct momentum equation.</p></details>",
+      "<details><summary>[M1] [A1]</summary><p>Restitution gives <span data-math=\"v_2-v_1=\\frac34(31-14.5)=12.375\"></span>, hence <span data-math=\"v_2=v_1+12.375\"></span>.</p><p>(ii) [M1] Apply restitution to relative velocities. [A1] Correct difference 12.375.</p></details>",
+      "<details><summary>[M1] [A1]</summary><p><span data-math=\"60=v_1+2(v_1+12.375)=v_1+2v_1+24.75\"></span>. Thus <span data-math=\"35.25=3v_1\"></span>, <span data-math=\"v_1=11.75\"></span> and <span data-math=\"v_2=24.125\"></span>. Spacecraft <span data-math=\"A\"></span> moves forwards at <span data-math=\"11.75\\ \\mathrm{m\\,s^{-1}}\"></span>.</p><p>(ii) [M1] Eliminate a final velocity. [A1] Deduce 11.75 m/s in the original direction.</p></details>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q4c.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<details><summary>[B1]</summary><p>(iii) Let the backward component speed be <span data-math=\"v_1\"></span> and the forward speed of the remaining body be <span data-math=\"v_2\"></span>. Then <span data-math=\"v_2-(-v_1)=70\"></span>, giving <span data-math=\"v_1+v_2=70\"></span>.</p><p>(iii) [B1] Correct separation equation for opposite velocities.</p></details>",
+      "<details><summary>[M1] [A1]</summary><p>Conservation of momentum gives <span data-math=\"100(11.75)=80v_2-20v_1\"></span>. Substitute to get <span data-math=\"1175=80(70-v_1)-20v_1=5600-80v_1-20v_1\"></span>.</p><p>(iii) [M1] Conserve the momentum of A and its component. [A1] Correct signed equation and substitution.</p></details>",
+      "<details><summary>[A1]</summary><p><span data-math=\"100v_1=4425\"></span>, so the component travels at <span data-math=\"44.25\\ \\mathrm{m\\,s^{-1}}\"></span> opposite to the original direction.</p><p>(iii) [A1] Deduce the stated velocity including direction.</p></details>",
+      "<figure class=\"diagram\"><img src=\"resources/im/fm1-momentum-ta-q4d.svg\" alt=\"Before and after the impact, with masses and directed velocities.\"></figure>",
+      "<details><summary>[M1]</summary><p>(iv) Conserve momentum from the original state: <span data-math=\"100(20)+200(20)=280v-20(44.25)\"></span>. Thus <span data-math=\"2000+4000=280v-885\"></span> and <span data-math=\"280v=6885\"></span>.</p><p>(iv) [M1] Include both the coalesced spacecraft and the detached component with the correct opposite sign.</p></details>",
+      "<details><summary>[A1]</summary><p>The joint velocity is <span data-math=\"v=24.6\\ \\mathrm{m\\,s^{-1}}\"></span> (3 s.f.) in the original direction.</p><p>(iv) [A1] Obtain 24.6 m/s forwards.</p></details>"
+    ],
+    "schemeNote": "Suggested Edexcel-style allocation",
+    "id": "im/fm1-momentum/assessment/q4",
+    "sourceNumber": 4,
+    "difficulty": "difficult",
+    "number": 4
+  }
+]

@@ -42,6 +42,10 @@ class ChapterSolutions(unittest.TestCase):
         seen = set()
         for book in textbook['books']:
             key = BOOK_ALIASES.get(book['id'], book['id'])
+            if key in {'further-mechanics-1', 'further-statistics-1'}:
+                # These v1.04 chapter links introduce question practice only.
+                self.assertFalse(any(ch['resources'] for ch in book['chapters']))
+                continue
             chapters = {c['number']: c for c in teaching[key]['chapters']}
             for topic in book['chapters']:
                 chapter = chapters[int(topic['id'])]

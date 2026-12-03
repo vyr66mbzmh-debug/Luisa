@@ -143,6 +143,8 @@ def counts(root=ROOT):
     for name in CATALOGUES:
         for q in _json(root / name)['questions']:
             if name == 'textbook-catalogue.json':
+                if q.get('eligibility') == 'integral':
+                    continue  # Papers obtains these descriptors from the Integral catalogue.
                 source = 'Practice questions (Luisa skill questions)'
             elif name == 'exam-catalogue.json':
                 source = 'Past Papers'

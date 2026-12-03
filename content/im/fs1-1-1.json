@@ -1,0 +1,283 @@
+[
+  {
+    "question": "<p>The random variable <span data-math=\"X\"></span> has the probability distribution shown below.</p><p><span data-math=\"\\begin{array}{c|ccc}x&amp;1&amp;2&amp;3\\\\\\hline P(X=x)&amp;0.1&amp;0.6&amp;0.3\\end{array}\"></span></p><p>Find <span data-math=\"\\mathrm E(X)\"></span> and <span data-math=\"\\operatorname{Var}(X)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{array}{c|cccc}x&amp;1&amp;2&amp;3&amp;\\text{Total}\\\\\\hline P(X=x)&amp;0.1&amp;0.6&amp;0.3&amp;1\\\\\\hline xP(X=x)&amp;0.1&amp;1.2&amp;0.9&amp;2.2\\\\\\hline x^2P(X=x)&amp;0.1&amp;2.4&amp;2.7&amp;5.2\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\mathrm E(X)=\\sum xP(X=x)=2.2\"></span>.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X)=\\sum x^2P(X=x)-[\\mathrm E(X)]^2\"></span>.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X)=5.2-2.2^2=0.36\"></span>.</p>"
+    ],
+    "id": "im/fs1-1-1/level-1/q1",
+    "number": 1,
+    "level": 1,
+    "sourceNumber": 1
+  },
+  {
+    "question": "<p>The table shows the probability distribution of the random variable <span data-math=\"X\"></span>.</p><p><span data-math=\"\\begin{array}{c|ccccc}x&amp;1&amp;2&amp;3&amp;4&amp;5\\\\\\hline P(X=x)&amp;k&amp;2k&amp;3k&amp;2k&amp;k\\end{array}\"></span></p><p>Find the value of the constant <span data-math=\"k\"></span>.</p><p>State the value of <span data-math=\"\\mathrm E(X)\"></span>.</p><p>Find the value of <span data-math=\"\\operatorname{Var}(X)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{array}{c|cccccc}x&amp;1&amp;2&amp;3&amp;4&amp;5&amp;\\text{Total}\\\\\\hline P(X=x)&amp;k&amp;2k&amp;3k&amp;2k&amp;k&amp;9k\\\\\\hline xP(X=x)&amp;k&amp;4k&amp;9k&amp;8k&amp;5k&amp;27k\\\\\\hline x^2P(X=x)&amp;k&amp;8k&amp;27k&amp;32k&amp;25k&amp;93k\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\sum P(X=x)=1\\Rightarrow9k=1\\Rightarrow k=\\frac19\"></span>.</p>",
+      "<p><span data-math=\"\\mathrm E(X)=\\sum xP(X=x)=27k=27\\times\\frac19=3\"></span>. Symmetry about <span data-math=\"3\"></span> gives the same mean.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X)=\\sum x^2P(X=x)-[\\mathrm E(X)]^2=93k-3^2\"></span>.</p>",
+      "<p><span data-math=\"93\\times\\frac19-9=\\frac43\"></span>.</p>"
+    ],
+    "id": "im/fs1-1-1/level-1/q2",
+    "number": 2,
+    "level": 1,
+    "sourceNumber": 2
+  },
+  {
+    "question": "<p>A fair die in the shape of a tetrahedron has faces marked <span data-math=\"1\"></span>, <span data-math=\"2\"></span>, <span data-math=\"3\"></span>, <span data-math=\"4\"></span>. If the die is thrown and the number shown on the die is the random variable <span data-math=\"Y\"></span>, find <span data-math=\"\\mathrm E(Y)\"></span> and <span data-math=\"\\operatorname{Var}(Y)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{array}{c|ccccc}y&amp;1&amp;2&amp;3&amp;4&amp;\\text{Total}\\\\\\hline P(Y=y)&amp;0.25&amp;0.25&amp;0.25&amp;0.25&amp;1\\\\\\hline yP(Y=y)&amp;0.25&amp;0.5&amp;0.75&amp;1&amp;2.5\\\\\\hline y^2P(Y=y)&amp;0.25&amp;1&amp;2.25&amp;4&amp;7.5\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\mathrm E(Y)=\\sum yP(Y=y)=2.5\"></span>. Symmetry gives the same result.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(Y)=\\sum y^2P(Y=y)-[\\mathrm E(Y)]^2\"></span>.</p>",
+      "<p><span data-math=\"7.5-2.5^2=1.25\"></span>.</p>"
+    ],
+    "id": "im/fs1-1-1/level-1/q3",
+    "number": 3,
+    "level": 1,
+    "sourceNumber": 3
+  },
+  {
+    "question": "<p>A roulette wheel is divided into six sections of unequal area marked with the numbers <span data-math=\"1\"></span>, <span data-math=\"2\"></span>, <span data-math=\"3\"></span>, <span data-math=\"4\"></span>, <span data-math=\"5\"></span> and <span data-math=\"6\"></span>. The wheel is spun and <span data-math=\"X\"></span> is the random variable ‘the number on which the wheel stops’ with the probability distribution shown below.</p><p><span data-math=\"\\begin{array}{c|cccccc}x&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6\\\\\\hline P(X=x)&amp;\\frac1{16}&amp;\\frac3{16}&amp;\\frac14&amp;\\frac14&amp;\\frac3{16}&amp;\\frac1{16}\\end{array}\"></span></p><p>Find <span data-math=\"\\mathrm E(X)\"></span>, <span data-math=\"\\operatorname{Var}(X)\"></span> and the standard deviation of <span data-math=\"X\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{array}{c|ccccccc}x&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;\\text{Total}\\\\\\hline P(X=x)&amp;\\frac1{16}&amp;\\frac3{16}&amp;\\frac14&amp;\\frac14&amp;\\frac3{16}&amp;\\frac1{16}&amp;1\\\\\\hline xP(X=x)&amp;\\frac1{16}&amp;\\frac38&amp;\\frac34&amp;1&amp;\\frac{15}{16}&amp;\\frac38&amp;3.5\\\\\\hline x^2P(X=x)&amp;\\frac1{16}&amp;\\frac34&amp;\\frac94&amp;4&amp;\\frac{75}{16}&amp;\\frac94&amp;14\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\mathrm E(X)=\\sum xP(X=x)=3.5\"></span>, also given by symmetry.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X)=\\sum x^2P(X=x)-[\\mathrm E(X)]^2=14-3.5^2=1.75\"></span>.</p>",
+      "<p>The standard deviation is <span data-math=\"\\sqrt{1.75}=1.32\"></span> (3 s.f.).</p>"
+    ],
+    "id": "im/fs1-1-1/level-1/q4",
+    "number": 4,
+    "level": 1,
+    "sourceNumber": 4
+  },
+  {
+    "question": "<p>The table shows the probability distribution of the random variable <span data-math=\"X\"></span>.</p><p><span data-math=\"\\begin{array}{c|ccccc}x&amp;-2&amp;-1&amp;0&amp;1&amp;2\\\\\\hline P(X=x)&amp;\\frac14&amp;\\frac15&amp;k&amp;\\frac25&amp;\\frac1{10}\\end{array}\"></span></p><p>Find the value of <span data-math=\"k\"></span>.</p><p>Show that <span data-math=\"\\mathrm E(X)=-0.1\"></span> and find <span data-math=\"\\operatorname{Var}(X)\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\sum P(X=x)=1\\Rightarrow \\frac14+\\frac15+k+\\frac25+\\frac1{10}=1\"></span>.</p>",
+      "<p><span data-math=\"k=\\frac1{20}\"></span>.</p>",
+      "<p><span data-math=\"\\begin{array}{c|cccccc}x&amp;-2&amp;-1&amp;0&amp;1&amp;2&amp;\\text{Total}\\\\\\hline P(X=x)&amp;\\frac14&amp;\\frac15&amp;\\frac1{20}&amp;\\frac25&amp;\\frac1{10}&amp;1\\\\\\hline xP(X=x)&amp;-\\frac12&amp;-\\frac15&amp;0&amp;\\frac25&amp;\\frac15&amp;-\\frac1{10}\\\\\\hline x^2P(X=x)&amp;1&amp;\\frac15&amp;0&amp;\\frac25&amp;\\frac25&amp;2\\end{array}\"></span></p>",
+      "<p><span data-math=\"\\mathrm E(X)=\\sum xP(X=x)=-0.1\"></span>.</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X)=\\sum x^2P(X=x)-[\\mathrm E(X)]^2=2-(-0.1)^2=1.99\"></span>.</p>"
+    ],
+    "id": "im/fs1-1-1/level-1/q5",
+    "number": 5,
+    "level": 1,
+    "sourceNumber": 5
+  },
+  {
+    "question": "<p>Part of the probability distribution of a variable, <span data-math=\"X\"></span>, is given in the table.</p><p><span data-math=\"\\begin{array}{c c c c c} x &amp; 0 &amp; 1 &amp; 2 &amp; 3 \\\\ P(X = x) &amp; {} &amp; \\frac{3}{10} &amp; \\frac{1}{5} &amp; \\frac{2}{5} \\end{array}\"></span></p><p>(i) Find <span data-math=\"P(X = 0)\"></span>.</p><p>(ii) Find <span data-math=\"E(X)\"></span> and <span data-math=\"\\operatorname{Var}(X)\"></span>.</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"P(X = 0) + \\frac{3}{10} + \\frac{1}{5} + \\frac{2}{5} = 1\"></span></p>",
+      "<p><span data-math=\"P(X = 0) = \\frac{1}{10}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\begin{array}{cccccc}x &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; \\text{Total} \\\\ P(X = x) &amp; \\frac{1}{10} &amp; \\frac{3}{10} &amp; \\frac{1}{5} &amp; \\frac{2}{5} &amp; 1 \\\\ xP(X = x) &amp; 0 &amp; \\frac{3}{10} &amp; \\frac{2}{5} &amp; \\frac{6}{5} &amp; \\frac{19}{10} \\\\ x^2P(X = x) &amp; 0 &amp; \\frac{3}{10} &amp; \\frac{4}{5} &amp; \\frac{18}{5} &amp; \\frac{47}{10}\\end{array}\"></span></p>",
+      "<p><span data-math=\"E(X) = \\sum xP(X = x) = 1.9\"></span></p>",
+      "<p><span data-math=\"\\text{Var}(X) = \\sum x^2P(X = x) - [E(X)]^2\"></span></p>",
+      "<p><span data-math=\"= 4.7 - 1.9^2\"></span></p>",
+      "<p><span data-math=\"= 1.09\"></span></p>"
+    ],
+    "id": "im/fs1-1-1/level-2/q1",
+    "sourceNumber": 1,
+    "level": 2,
+    "number": 6
+  },
+  {
+    "question": "<p>A sixth form class consists of 7 girls and 5 boys. Three students from the class are selected at random. The number of boys chosen is denoted by the random variable <span data-math=\"X\"></span>. Show that</p><p>(i) <span data-math=\"P(X = 0) = \\frac{7}{44}\"></span></p><p>(ii) <span data-math=\"P(X = 2) = \\frac{7}{22}\"></span></p><p>The complete probability distribution is shown in the following table.</p><p><span data-math=\"\\begin{array}{c c c c c} x &amp; 0 &amp; 1 &amp; 2 &amp; 3 \\\\ P(X = x) &amp; \\frac{7}{44} &amp; \\frac{21}{44} &amp; \\frac{7}{22} &amp; \\frac{1}{22} \\end{array}\"></span></p><p>(iii) Calculate <span data-math=\"E(X)\"></span> and <span data-math=\"\\operatorname{Var}(X)\"></span>.</p>",
+    "steps": [
+      "<p>(i) If no boys are chosen, then three girls are chosen</p>",
+      "<p><span data-math=\"P(X = 0) = \\frac{7}{12} \\times \\frac{6}{11} \\times \\frac{5}{10} = \\frac{7}{44}\"></span></p>",
+      "<p>(ii) If two boys and one girl are chosen, this could be in the order BBG, BGB or GBB.</p>",
+      "<p>So <span data-math=\"P(X = 2) = 3 \\times \\frac{5}{12} \\times \\frac{4}{11} \\times \\frac{7}{10} = \\frac{7}{22}\"></span></p>",
+      "<p>(iii) <span data-math=\"\\begin{array}{cccccc}x &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; \\text{Total} \\\\ P(X = x) &amp; \\frac{7}{44} &amp; \\frac{21}{44} &amp; \\frac{7}{22} &amp; \\frac{1}{22} &amp; 1 \\\\ xP(X = x) &amp; 0 &amp; \\frac{21}{44} &amp; \\frac{7}{11} &amp; \\frac{3}{22} &amp; \\frac{55}{44} \\\\ x^2P(X = x) &amp; 0 &amp; \\frac{21}{44} &amp; \\frac{14}{11} &amp; \\frac{9}{22} &amp; \\frac{95}{44}\\end{array}\"></span></p>",
+      "<p><span data-math=\"E(X) = \\sum xP(X = x) = \\frac{55}{44} = 1.25\"></span></p>",
+      "<p><span data-math=\"\\text{var}(X) = \\sum x^2P(X = x) - [E(X)]^2\"></span></p>",
+      "<p><span data-math=\"= \\frac{95}{44} - 1.25^2\"></span></p>",
+      "<p><span data-math=\"= 0.597 \\text{ (3 s.f.)}\"></span></p>"
+    ],
+    "id": "im/fs1-1-1/level-2/q2",
+    "sourceNumber": 2,
+    "level": 2,
+    "number": 7
+  },
+  {
+    "question": "<p>In Ms Cuker’s cupboard there are 3 tins of baked beans and 2 tins of pineapple. Unfortunately all the labels have been removed so the tins appear identical. Ms Cuker wishes to use both of the tins of pineapple for a fruit salad so opens tins at random until she has opened the tins of pineapple. Let <span data-math=\"X\"></span> be the number of tins that Ms Cuker opens.</p><p>(i) Show that <span data-math=\"P(X = 3) = \\frac{1}{5}\"></span></p><p>The complete probability distribution of <span data-math=\"X\"></span> is shown below.</p><p><span data-math=\"\\begin{array}{c c c c c} x &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\\\ P(X = x) &amp; \\frac{1}{10} &amp; \\frac{1}{5} &amp; \\frac{3}{10} &amp; \\frac{2}{5} \\end{array}\"></span></p><p>(ii) Find the expectation and variance of the number of tins that Ms Cuker opens.</p>",
+    "steps": [
+      "<p>(i) If 3 tins are opened, the third tin opened must be the second tin of pineapple opened, so it could be BPP or PBP.</p>",
+      "<p><span data-math=\"P(X = 3) = 2 \\times \\frac{3}{5} \\times \\frac{2}{4} \\times \\frac{1}{3} = \\frac{1}{5}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\begin{array}{cccccc}x &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; \\text{Total} \\\\ P(X = x) &amp; \\frac{1}{10} &amp; \\frac{1}{5} &amp; \\frac{3}{10} &amp; \\frac{2}{5} &amp; 1 \\\\ xP(X = x) &amp; \\frac{1}{5} &amp; \\frac{3}{5} &amp; \\frac{6}{5} &amp; 2 &amp; 4 \\\\ x^2P(X = x) &amp; \\frac{2}{5} &amp; \\frac{9}{5} &amp; \\frac{24}{5} &amp; 10 &amp; 17\\end{array}\"></span></p>",
+      "<p><span data-math=\"E(X) = \\sum xP(X = x) = 4\"></span></p>",
+      "<p><span data-math=\"\\text{var}(X) = \\sum x^2P(X = x) - [E(X)]^2\"></span></p>",
+      "<p><span data-math=\"= 17 - 4^2\"></span></p>",
+      "<p><span data-math=\"= 1\"></span></p>"
+    ],
+    "id": "im/fs1-1-1/level-2/q3",
+    "sourceNumber": 3,
+    "level": 2,
+    "number": 8
+  },
+  {
+    "question": "<p>At a fairground stall, on each turn a player receives prize money with the following probabilities.</p><p><span data-math=\"\\begin{array}{c c c c c} x &amp; \\pounds 0 &amp; \\pounds 0.50 &amp; \\pounds 5.00 \\\\ P(X = x) &amp; \\frac{17}{20} &amp; \\frac{1}{10} &amp; \\frac{1}{20} \\end{array}\"></span></p><p>(i) Find the probability that a player who has two turns will receive a total of £5.50 in prize money.</p><p>(ii) The stall-holder wishes to make a profit of 20p per turn on average. Calculate the amount the stall-holder should charge for each turn.</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"P(\\text{\\pounds 5.50}) = P(\\text{\\pounds 5} + \\text{\\pounds 0.50}) + P(\\text{\\pounds 0.50} + \\text{\\pounds 5})\"></span></p>",
+      "<p><span data-math=\"= \\frac{1}{20} \\times \\frac{1}{10} + \\frac{1}{10} \\times \\frac{1}{20}\"></span></p>",
+      "<p><span data-math=\"= \\frac{1}{100}\"></span></p>",
+      "<p>(ii) <span data-math=\"E(X) = \\sum xP(X = x)\"></span></p>",
+      "<p><span data-math=\"= 0 \\times \\frac{17}{20} + 0.5 \\times \\frac{1}{10} + 5 \\times \\frac{1}{20}\"></span></p>",
+      "<p><span data-math=\"= 0.3\"></span></p>",
+      "<p>The expected payout per turn is 30p, so to make a profit of 20p per turn the stallholder should charge 50p per turn.</p>"
+    ],
+    "id": "im/fs1-1-1/level-2/q4",
+    "sourceNumber": 4,
+    "level": 2,
+    "number": 9
+  },
+  {
+    "question": "<p>Two sweets are drawn and eaten at random from a bag containing three chocolates and four toffees.</p><p>If <span data-math=\"X\"></span> is the random variable “the number of chocolates drawn and eaten”, find</p><p>(i) the expected number of chocolates to be eaten</p><p>(ii) the standard deviation of <span data-math=\"X\"></span>.</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"P(X = 0) = P(\\text{TT}) = \\frac{4}{7} \\times \\frac{3}{6} = \\frac{2}{7}\"></span></p>",
+      "<p><span data-math=\"P(X = 1) = P(\\text{TC}) + P(\\text{CT}) = \\frac{4}{7} \\times \\frac{3}{6} + \\frac{3}{7} \\times \\frac{4}{6} = \\frac{4}{7}\"></span></p>",
+      "<p><span data-math=\"P(X = 2) = P(\\text{CC}) = \\frac{3}{7} \\times \\frac{2}{6} = \\frac{1}{7}\"></span></p>",
+      "<p><span data-math=\"E(X) = \\sum xP(X = x)\"></span></p>",
+      "<p><span data-math=\"= 0 \\times \\frac{2}{7} + 1 \\times \\frac{4}{7} + 2 \\times \\frac{1}{7}\"></span></p>",
+      "<p><span data-math=\"= \\frac{6}{7}\"></span></p>",
+      "<p>(ii) <span data-math=\"var(X) = \\sum x^2P(X = x) - [E(X)]^2\"></span></p>",
+      "<p><span data-math=\"= 0^2 \\times \\frac{2}{7} + 1^2 \\times \\frac{4}{7} + 2^2 \\times \\frac{1}{7} - \\left(\\frac{6}{7}\\right)^2\"></span></p>",
+      "<p><span data-math=\"= \\frac{8}{7} - \\frac{36}{49}\"></span></p>",
+      "<p><span data-math=\"= \\frac{20}{49}\"></span></p>",
+      "<p>Standard deviation <span data-math=\"= \\sqrt{\\frac{20}{49}} = 0.639\"></span> (3 s.f.)</p>"
+    ],
+    "id": "im/fs1-1-1/level-2/q5",
+    "sourceNumber": 5,
+    "level": 2,
+    "number": 10
+  },
+  {
+    "question": "<p>The probability distribution of the discrete random variable <span data-math=\"X\"></span> is shown below.</p><p><span data-math=\"\\begin{array}{c|c|c} x &amp; 0 &amp; 2 \\\\ \\hline P(X=x) &amp; a &amp; 1-a \\\\ \\end{array}\"></span></p><p>Find <span data-math=\"E(X)\"></span> and <span data-math=\"\\operatorname{Var}(X)\"></span> in terms of <span data-math=\"a\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{array}{cccc}x &amp; 0 &amp; 2 &amp; \\text{Total} \\\\ P(X = x) &amp; a &amp; 1 - a &amp; 1 \\\\ xP(X = x) &amp; 0 &amp; 2(1 - a) &amp; 2(1 - a) \\\\ x^2P(X = x) &amp; 0 &amp; 4(1 - a) &amp; 4(1 - a)\\end{array}\"></span></p>",
+      "<p><span data-math=\"E(X) = \\sum xP(X = x) = 2(1 - a)\"></span></p>",
+      "<p><span data-math=\"var(X) = \\sum x^2P(X = x) - [E(X)]^2\"></span></p>",
+      "<p><span data-math=\"= 4(1 - a) - 4(1 - a)^2\"></span></p>",
+      "<p><span data-math=\"= 4(1 - a)(1 - (1 - a))\"></span></p>",
+      "<p><span data-math=\"= 4a(1 - a)\"></span></p>"
+    ],
+    "id": "im/fs1-1-1/level-2/q6",
+    "sourceNumber": 6,
+    "level": 2,
+    "number": 11
+  },
+  {
+    "question": "<p>The probability distribution for a random variable <span data-math=\"Y\"></span> is shown in the table.</p><p><span data-math=\"\\begin{array}{c c c c} y &amp; 1 &amp; 2 &amp; 3 \\\\ P(Y = y) &amp; 0.2 &amp; 0.3 &amp; 0.5 \\end{array}\"></span></p><p>(i) Find <span data-math=\"E(Y)\"></span> and <span data-math=\"\\operatorname{Var}(Y)\"></span>.</p><p>(ii) Another random variable <span data-math=\"Z\"></span>, is independent of <span data-math=\"Y\"></span>. The probability distribution of <span data-math=\"Z\"></span> is shown in the table.</p><p><span data-math=\"\\begin{array}{c c c c} z &amp; 1 &amp; 2 &amp; 3 \\\\ P(Z = z) &amp; 0.1 &amp; 0.25 &amp; 0.65 \\end{array}\"></span></p><p>One value of <span data-math=\"Y\"></span> and one value of <span data-math=\"Z\"></span> are chosen at random. Find the probability that</p><p>(a) <span data-math=\"Y + Z = 3\"></span></p><p>(b) <span data-math=\"Y \\times Z\"></span> is even</p>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\begin{array}{c|c|c|c|c} y &amp; 1 &amp; 2 &amp; 3 &amp; \\text{Total} \\\\ P(Y = y) &amp; 0.2 &amp; 0.3 &amp; 0.5 &amp; 1 \\\\ yP(Y = y) &amp; 0.2 &amp; 0.6 &amp; 1.5 &amp; 2.3 \\\\ y^2P(Y = y) &amp; 0.2 &amp; 1.2 &amp; 4.5 &amp; 5.9 \\\\ \\end{array}\"></span></p>",
+      "<p><span data-math=\"E(Y) = \\sum yP(Y = y) = 2.3\"></span></p>",
+      "<p><span data-math=\"\\text{var}(Y) = \\sum y^2P(Y = y) - [E(Y)]^2\"></span></p>",
+      "<p><span data-math=\"= 5.9 - 2.3^2\"></span></p>",
+      "<p><span data-math=\"= 0.61\"></span></p>",
+      "<p>(ii) <span data-math=\"P(Y + Z = 3) = P(Y = 1, Z = 2) + P(Y = 2, Z = 1)\"></span></p>",
+      "<p><span data-math=\"= 0.2 \\times 0.25 + 0.3 \\times 0.1\"></span></p>",
+      "<p><span data-math=\"= 0.08\"></span></p>",
+      "<p>For <span data-math=\"Y \\times Z\"></span> to be even, at least one of <span data-math=\"Y\"></span> and <span data-math=\"Z\"></span> must be even</p>",
+      "<p><span data-math=\"P(\\text{both } Y \\text{ and } Z \\text{ are odd}) = 0.7 \\times 0.75 = 0.525\"></span></p>",
+      "<p><span data-math=\"P(Y \\times Z \\text{ is even}) = 1 - 0.525 = 0.475\"></span></p>"
+    ],
+    "id": "im/fs1-1-1/level-3/q1",
+    "sourceNumber": 1,
+    "level": 3,
+    "number": 12
+  },
+  {
+    "question": "<p>The probability distribution of a discrete random variable, <span data-math=\"X\"></span>, is shown below.</p><p><span data-math=\"\\begin{array}{c c c c c} x &amp; 0 &amp; 1 &amp; 2 &amp; 3 \\\\ P(X = x) &amp; \\frac{1}{3} &amp; \\frac{1}{4} &amp; p &amp; q \\end{array}\"></span></p><p>It is given that the expectation, <span data-math=\"E(X)\"></span>, is 1.25</p><p>(i) Find the values of <span data-math=\"p\"></span> and <span data-math=\"q\"></span>.</p><p>(ii) Find the value of <span data-math=\"\\operatorname{Var}(X)\"></span> and hence the standard deviation of <span data-math=\"X\"></span>.</p>",
+    "steps": [
+      "<p><span data-math=\"\\begin{array}{c|ccccc}x &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; \\text{Total} \\\\ P(X = x) &amp; \\frac{1}{3} &amp; \\frac{1}{4} &amp; p &amp; q &amp; 1 \\\\ xP(X = x) &amp; 0 &amp; \\frac{1}{4} &amp; 2p &amp; 3q &amp; 1.25 \\\\ x^2P(X = x) &amp; 0 &amp; \\frac{1}{4} &amp; 4p &amp; 9q\\end{array}\"></span></p>",
+      "<p>(i) <span data-math=\"\\sum P(X = x) = 1 \\Rightarrow \\frac{1}{3} + \\frac{1}{4} + p + q = 1\"></span></p>",
+      "<p><span data-math=\"\\Rightarrow p + q = \\frac{5}{12}\"></span> (1)</p>",
+      "<p><span data-math=\"E(X) = \\sum xP(X = x) = 1.25 \\Rightarrow \\frac{1}{4} + 2p + 3q = 1.25\"></span></p>",
+      "<p><span data-math=\"\\Rightarrow 2p + 3q = 1\"></span> (2)</p>",
+      "<p>(2) - 2(1) gives <span data-math=\"q = 1 - \\frac{5}{6} = \\frac{1}{6}\"></span></p>",
+      "<p><span data-math=\"p = \\frac{1}{4}\"></span></p>",
+      "<p><span data-math=\"\\text{var}(X) = \\sum x^2 P(X = x) - [E(X)]^2\"></span></p>",
+      "<p><span data-math=\"= \\frac{1}{4} + 4p + 9q - 1.25^2\"></span></p>",
+      "<p><span data-math=\"= \\frac{1}{4} + 1 + \\frac{3}{2} - 1.25^2\"></span></p>",
+      "<p><span data-math=\"= 1.1875\"></span></p>",
+      "<p>Standard deviation <span data-math=\"= \\sqrt{1.1875} = 1.09\"></span> (3 s.f.)</p>"
+    ],
+    "id": "im/fs1-1-1/level-3/q2",
+    "sourceNumber": 2,
+    "level": 3,
+    "number": 13
+  },
+  {
+    "question": "<p>Each of four cards has a number printed on it as shown.</p><p><span data-math=\"\\boxed{1}\\quad\\boxed{2}\\quad\\boxed{3}\\quad\\boxed{3}\"></span></p><p>Two of the cards are chosen at random, without replacement. The random variable <span data-math=\"X\"></span> denotes the sum of the numbers on these two cards.</p><p>(i) Write down all the possible values of <span data-math=\"X\"></span> and find the probability distribution of <span data-math=\"X\"></span>.</p><p>(ii) Find the expected value and the standard deviation of <span data-math=\"X\"></span>.</p>",
+    "steps": [
+      "<p>(i) Possible values of <span data-math=\"X\"></span> are 3, 4, 5, 6</p>",
+      "<p><span data-math=\"P(X = 3) = P(1,2) + P(2,1) = 2 \\times \\frac{1}{4} \\times \\frac{1}{3} = \\frac{1}{6}\"></span></p>",
+      "<p><span data-math=\"P(X = 4) = P(1,3) + P(3,1) = 2 \\times \\frac{1}{4} \\times \\frac{2}{3} = \\frac{1}{3}\"></span></p>",
+      "<p><span data-math=\"P(X = 5) = P(2,3) + P(3,2) = 2 \\times \\frac{1}{4} \\times \\frac{2}{3} = \\frac{1}{3}\"></span></p>",
+      "<p><span data-math=\"P(X = 6) = P(3,3) = \\frac{2}{4} \\times \\frac{1}{3} = \\frac{1}{6}\"></span></p>",
+      "<p>(ii) <span data-math=\"\\begin{array}{c|ccccc}x &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; \\text{Total} \\\\ P(X = x) &amp; \\frac{1}{6} &amp; \\frac{1}{3} &amp; \\frac{1}{3} &amp; \\frac{1}{6} &amp; 1 \\\\ xP(X = x) &amp; \\frac{1}{2} &amp; \\frac{4}{3} &amp; \\frac{5}{3} &amp; 1 &amp; 4.5 \\\\ x^2P(X = x) &amp; \\frac{3}{2} &amp; \\frac{16}{3} &amp; \\frac{25}{3} &amp; 6 &amp; \\frac{127}{6}\\end{array}\"></span></p>",
+      "<p><span data-math=\"E(X) = \\sum xP(X = x) = 4.5\"></span> (or by symmetry)</p>",
+      "<p><span data-math=\"\\text{var}(X) = \\sum x^2 P(X = x) - [E(X)]^2\"></span></p>",
+      "<p><span data-math=\"= \\frac{127}{6} - 4.5^2\"></span></p>",
+      "<p><span data-math=\"= \\frac{11}{12}\"></span></p>",
+      "<p>Standard deviation <span data-math=\"= \\sqrt{\\frac{11}{12}} = 0.957\"></span> (3 s.f.)</p>"
+    ],
+    "id": "im/fs1-1-1/level-3/q3",
+    "sourceNumber": 3,
+    "level": 3,
+    "number": 14
+  },
+  {
+    "question": "<p>An unbiased die in the shape of a tetrahedron has faces marked 1, 2, 3 and 4. A player throws the die with the following outcomes: - if the die lands on the face marked 1, the player loses 10p; if the die lands on a face marked 2 or 4, the player wins 5p, otherwise the player wins 3p.</p><p>Find the expected gain in one throw.</p>",
+    "steps": [
+      "<p><span data-math=\"P(\\text{lose } 10\\text{p}) = 0.25\"></span></p>",
+      "<p><span data-math=\"P(\\text{win } 5\\text{p}) = 0.5\"></span></p>",
+      "<p><span data-math=\"P(\\text{win } 3\\text{p}) = 0.25\"></span></p>",
+      "<p><span data-math=\"\\begin{array}{ccccc}x &amp; -10 &amp; 5 &amp; 3 &amp; \\text{Total} \\\\ P(X = x) &amp; 0.25 &amp; 0.5 &amp; 0.25 &amp; 1 \\\\ xP(X = x) &amp; -2.5 &amp; 2.5 &amp; 0.75 &amp; 0.75\\end{array}\"></span></p>",
+      "<p>Expected gain in one throw = 0.75p.</p>"
+    ],
+    "id": "im/fs1-1-1/level-3/q4",
+    "sourceNumber": 4,
+    "level": 3,
+    "number": 15
+  },
+  {
+    "question": "<p>A shop sells red and black pens and keeps them all in the same box. The box contains 5 red pens and 4 black pens. Each red pen costs £2.00 and each black pen costs £1.60. A customer takes 3 pens from the box, without realising there are different coloured pens in the box.</p><p>Find the expected cost and the variance of the cost of the 3 pens taken by this customer.</p>",
+    "steps": [
+      "<p><span data-math=\"P(RRR) = \\frac{5}{9} \\times \\frac{4}{8} \\times \\frac{3}{7} = \\frac{5}{42}\"></span> at a cost of £6.00</p>",
+      "<p><span data-math=\"P(RRB) + P(RBR) + P(BRR) = 3 \\times \\frac{5}{9} \\times \\frac{4}{8} \\times \\frac{4}{7} = \\frac{10}{21}\"></span> at a cost of £5.60</p>",
+      "<p><span data-math=\"P(RBB) + P(BRB) + P(BBR) = 3 \\times \\frac{5}{9} \\times \\frac{4}{8} \\times \\frac{3}{7} = \\frac{5}{14}\"></span> at a cost of £5.20</p>",
+      "<p><span data-math=\"P(BBB) = \\frac{4}{9} \\times \\frac{3}{8} \\times \\frac{2}{7} = \\frac{1}{21}\"></span> at a cost of £4.80</p>",
+      "<p><span data-math=\"\\begin{array}{cccccc}x &amp; \\text{\\pounds 6.00} &amp; \\text{\\pounds 5.60} &amp; \\text{\\pounds 5.20} &amp; \\text{\\pounds 4.80} &amp; \\text{Total} \\\\ P(X = x) &amp; \\frac{5}{42} &amp; \\frac{10}{21} &amp; \\frac{5}{14} &amp; \\frac{1}{21} &amp; 1 \\\\ xP(X = x) &amp; \\frac{5}{7} &amp; \\frac{8}{3} &amp; \\frac{13}{7} &amp; \\frac{8}{35} &amp; \\frac{82}{15} \\\\ x^2P(X = x) &amp; \\frac{30}{7} &amp; \\frac{224}{15} &amp; \\frac{338}{35} &amp; \\frac{192}{175} &amp; \\frac{2248}{75}\\end{array}\"></span></p>",
+      "<p><span data-math=\"E(X) = \\sum xP(X = x) = \\frac{82}{15} = 5.47\"></span> so mean = £5.47 to nearest penny</p>",
+      "<p><span data-math=\"\\operatorname{Var}(X) = \\sum x^2 P(X = x) - [E(X)]^2\"></span></p>",
+      "<p><span data-math=\"= \\frac{2248}{75} - \\left(\\frac{82}{15}\\right)^2\"></span></p>",
+      "<p><span data-math=\"= \\frac{4}{45} = 0.0889\"></span> (3 s.f.)</p>"
+    ],
+    "id": "im/fs1-1-1/level-3/q5",
+    "sourceNumber": 5,
+    "level": 3,
+    "number": 16
+  },
+  {
+    "question": "<p>Each time a triangular spinner is spun, it lands on one of the numbers 0, 1 or 2 with probabilities as shown below.</p><p><span data-math=\"\\begin{array}{cccc}\\text{Number} &amp; 0 &amp; 1 &amp; 2 \\\\ \\text{Probability} &amp; 0.7 &amp; 0.2 &amp; 0.1\\end{array}\"></span></p><p>The spinner is spun twice and the sum of the two numbers on which it lands is denoted by <span data-math=\"S\"></span>.</p><p>(i) State the possible values of <span data-math=\"S\"></span>.</p><p>(ii) Show that <span data-math=\"P(S = 2) = 0.18\"></span> and find the probability distribution of <span data-math=\"S\"></span>.</p><p>(iii) Find <span data-math=\"E(S)\"></span> and <span data-math=\"\\operatorname{Var}(S)\"></span>.</p>",
+    "steps": [
+      "<p>(i) Possible values of <span data-math=\"S\"></span> are 0, 1, 2, 3, 4</p>",
+      "<p>(ii) <span data-math=\"P(S=2) = P(0,2) + P(1,1) + P(2,0) = 0.7 \\times 0.1 + 0.2 \\times 0.2 + 0.1 \\times 0.7 = 0.18\"></span></p>",
+      "<p><span data-math=\"P(S=0) = P(0,0) = 0.7 \\times 0.7 = 0.49\"></span></p>",
+      "<p><span data-math=\"P(S=1) = P(0,1) + P(1,0) = 2 \\times 0.7 \\times 0.2 = 0.28\"></span></p>",
+      "<p><span data-math=\"P(S=3) = P(1,2) + P(2,1) = 2 \\times 0.2 \\times 0.1 = 0.04\"></span></p>",
+      "<p><span data-math=\"P(S=4) = P(2,2) = 0.1 \\times 0.1 = 0.01\"></span></p>",
+      "<p><span data-math=\"\\begin{array}{ccccccc}s &amp; 0 &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; \\text{Total} \\\\ P(S=s) &amp; 0.49 &amp; 0.28 &amp; 0.18 &amp; 0.04 &amp; 0.01 &amp; 1 \\\\ sP(S=s) &amp; 0 &amp; 0.28 &amp; 0.36 &amp; 0.12 &amp; 0.04 &amp; 0.8 \\\\ s^2P(S=s) &amp; 0 &amp; 0.28 &amp; 0.72 &amp; 0.36 &amp; 0.16 &amp; 1.52\\end{array}\"></span></p>",
+      "<p><span data-math=\"E(S) = \\sum sP(S=s) = 0.8\"></span></p>",
+      "<p><span data-math=\"\\operatorname{Var}(S) = \\sum s^2 P(S=s) - [E(S)]^2\"></span></p>",
+      "<p><span data-math=\"= 1.52 - 0.8^2\"></span></p>",
+      "<p><span data-math=\"= 0.88\"></span></p>"
+    ],
+    "id": "im/fs1-1-1/level-3/q6",
+    "sourceNumber": 6,
+    "level": 3,
+    "number": 17
+  }
+]

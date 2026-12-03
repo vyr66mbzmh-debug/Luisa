@@ -7279,6 +7279,24 @@
         "tests/test_papers_selection.py",
         "tests/papers_print_browser.py"
       ]
+    },
+    {
+      "id": "NAV-104-IM",
+      "requirement": "Offer Integral Further Mechanics 1 and Further Statistics 1 through the existing By Skill and By Textbook question viewers.",
+      "scope": "FM1 and FS1; preserve Resources",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, 3 December 2026, GitHub issue #197",
+      "acceptance": [
+        "Browse Integral topics and numbered sections under both books and reveal native LaTeX working one step at a time.",
+        "By Skill lists only numbered Integral exercise levels 1–3. By Textbook includes all exercises and assessments in their applicable Pearson chapters, with chapter and part annotations for mixed questions. Old skill links to textbook-only items open the corresponding textbook entry.",
+        "Preserve exercise difficulty, assessment marks, and the teacher paper eligibility rules.",
+        "Assess unlevelled FS1 exercise questions and the two-question Central Limit Theorem assessment individually for mathematical demand and length."
+      ],
+      "evidence": [
+        "GitHub issue #197"
+      ]
     }
   ]
 }

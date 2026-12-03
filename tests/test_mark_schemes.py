@@ -24,7 +24,7 @@ class MarkSchemeFlagTests(unittest.TestCase):
         self.assertEqual(mark_schemes.errors(ROOT), [])
         derived = mark_schemes.derive(ROOT)
         self.assertEqual({name: len(rows) for name, rows in derived.items()},
-                         {'textbook-catalogue.json': 6147, 'practice-catalogue.json': 2475 - len(PRACTICE_REMOVED), 'exam-catalogue.json': 444 + AS_QUESTIONS,
+                         {'textbook-catalogue.json': 6147 + 220, 'practice-catalogue.json': 2475 - len(PRACTICE_REMOVED), 'exam-catalogue.json': 444 + AS_QUESTIONS,
                           'pmt-catalogue.json': 83 - len(PMT_REMOVED)})
 
     def test_counts_per_source(self):

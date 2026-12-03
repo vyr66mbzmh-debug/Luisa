@@ -1,0 +1,70 @@
+[
+  {
+    "question": "<p><span data-math=\"X\\sim\\mathrm{Geo}(0.6)\"></span></p><p>Find the following probabilities:</p><p>(i) <span data-math=\"P(X=4)\"></span></p><p>(ii) <span data-math=\"P(X&lt;3)\"></span></p><p>(iii) <span data-math=\"P(X&gt;5)\"></span></p>",
+    "steps": [
+      "<p><span data-math=\"X\\sim\\mathrm{Geo}(0.6)\"></span>.</p>",
+      "<p>(i) <span data-math=\"P(X=4)=0.6\\times0.4^3=0.0384\"></span>.</p>",
+      "<p>(ii) <span data-math=\"P(X&lt;3)=P(X=1)+P(X=2)=0.6+0.4\\times0.6=0.84\"></span>.</p>",
+      "<p>(iii) <span data-math=\"P(X&gt;5)=0.4^5=0.01024\"></span>.</p>"
+    ],
+    "id": "im/fs1-4-1/level-1/q1",
+    "sourceNumber": 1,
+    "level": 1,
+    "number": 1
+  },
+  {
+    "question": "<p><span data-math=\"X\\sim\\mathrm{Geo}(0.55)\"></span></p><p>Find the following probabilities</p><p>(i) <span data-math=\"P(X=5)\"></span></p><p>(ii) <span data-math=\"P(X\\leq6)\"></span></p><p>(iii) <span data-math=\"P(X\\geq8)\"></span></p>",
+    "steps": [
+      "<p><span data-math=\"X\\sim\\mathrm{Geo}(0.55)\"></span>.</p>",
+      "<p>(i) <span data-math=\"P(X=5)=0.55\\times0.45^4=0.0226\"></span> (3 s.f.).</p>",
+      "<p>(ii) <span data-math=\"P(X\\leq6)=1-P(X&gt;6)=1-0.45^6=1-0.00830\\ldots=0.992\"></span> (3 s.f.).</p>",
+      "<p>(iii) <span data-math=\"P(X\\geq8)=P(X&gt;7)=0.45^7=0.00374\"></span> (3 s.f.).</p>"
+    ],
+    "id": "im/fs1-4-1/level-1/q2",
+    "sourceNumber": 2,
+    "level": 1,
+    "number": 2
+  },
+  {
+    "question": "<p>Find the mean and variance of the following random variables:</p><p>(i) <span data-math=\"S\\sim\\mathrm{Geo}(0.3)\"></span></p><p>(ii) <span data-math=\"T\\sim\\mathrm{Geo}(0.8)\"></span></p>",
+    "steps": [
+      "<p>(i) <span data-math=\"\\mathrm E(S)=\\frac1{0.3}=\\frac{10}{3}\"></span>.</p>",
+      "<p><span data-math=\"\\mathrm{Var}(S)=\\frac{1-0.3}{0.3^2}=\\frac{0.7}{0.09}=\\frac{70}{9}\"></span>.</p>",
+      "<p>(ii) <span data-math=\"\\mathrm E(T)=\\frac1{0.8}=\\frac{10}{8}=1.25\"></span>.</p>",
+      "<p><span data-math=\"\\mathrm{Var}(T)=\\frac{1-0.8}{0.8^2}=\\frac{0.2}{0.64}=\\frac5{16}\"></span>.</p>"
+    ],
+    "id": "im/fs1-4-1/level-1/q3",
+    "sourceNumber": 3,
+    "level": 1,
+    "number": 3
+  },
+  {
+    "question": "<p>On a quiz show, a contestant answers questions until he or she gets one wrong.</p><p>(i) The probability that Mike gets a question right is 0.8. Find the probability that Mike answers exactly 5 questions.</p><p>(ii) The probability that Gemma gets a question right is 0.65. Find the probability that Gemma answers at least 4 questions.</p><p>(iii) The probability that Dan gets a question right is 0.32. Find the probability that Dan answers fewer than 3 questions.</p>",
+    "steps": [
+      "<p>(i) Let <span data-math=\"X\"></span> be the number of questions that Mike answers. In this situation “success” is answering a question wrong.</p>",
+      "<p><span data-math=\"X\\sim\\mathrm{Geo}(0.2)\"></span>, so <span data-math=\"P(X=5)=0.8^4\\times0.2=0.08192\"></span>.</p>",
+      "<p>(ii) Let <span data-math=\"Y\"></span> be the number of questions that Gemma answers. <span data-math=\"Y\\sim\\mathrm{Geo}(0.35)\"></span>.</p>",
+      "<p><span data-math=\"P(Y\\geq4)=0.65^3=0.275\"></span> (3 s.f.).</p>",
+      "<p>(iii) Let <span data-math=\"Z\"></span> be the number of questions that Dan answers. <span data-math=\"Z\\sim\\mathrm{Geo}(0.68)\"></span>.</p>",
+      "<p><span data-math=\"P(Z&lt;3)=1-P(Z&gt;2)=1-0.32^2=0.8976\"></span>.</p>"
+    ],
+    "id": "im/fs1-4-1/level-2/q1",
+    "sourceNumber": 1,
+    "level": 2,
+    "number": 4
+  },
+  {
+    "question": "<p>In a game, Abdul is asked three questions and has to answer them all correctly to win. Each question has five possible answers, and Abdul does not know any of the answers so has to guess.</p><p>(i) What is the probability that Abdul wins a game?</p><p>(ii) Abdul keeps playing the game until he wins. What is the probability that he needs more than 30 attempts?</p><p>(iii) What is the expected number of attempts that Abdul needs to win?</p>",
+    "steps": [
+      "<p>(i) Number of questions right <span data-math=\"\\sim\\mathrm{B}(3,0.2)\"></span>.</p>",
+      "<p><span data-math=\"P(\\text{all questions right})=0.2^3=0.008\"></span>.</p>",
+      "<p>(ii) Number of attempts <span data-math=\"X\\sim\\mathrm{Geo}(0.008)\"></span>.</p>",
+      "<p><span data-math=\"P(X&gt;30)=(1-0.008)^{30}=0.786\"></span> (3 s.f.).</p>",
+      "<p>(iii) Expected number of attempts <span data-math=\"=\\frac1{0.008}=125\"></span>.</p>"
+    ],
+    "id": "im/fs1-4-1/level-2/q2",
+    "sourceNumber": 2,
+    "level": 2,
+    "number": 5
+  }
+]

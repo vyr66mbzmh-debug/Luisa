@@ -1,0 +1,12 @@
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[tikz,border=4pt]{standalone}\usepackage{amsmath}\begin{document}\begin{tikzpicture}[>=stealth]
+\node at (1.1,1.3) {\textbf{Before}};
+\fill (0,0) circle (2.5pt) node[left=3pt] {$$} node[below=4pt] {$12$};
+\draw[thick,->] (-0.46,.45)--(0.46,.45) node[midway,above] {$0.75$};
+\fill (2.15,0) circle (2.5pt) node[left=3pt] {$$} node[below=4pt] {$3$};
+\node at (6.1,1.3) {\textbf{After}};
+\fill (5,0) circle (2.5pt) node[left=3pt] {$$} node[below=4pt] {$12$};
+\draw[thick,->] (4.54,.45)--(5.46,.45) node[midway,above] {$v_1$};
+\fill (7.15,0) circle (2.5pt) node[left=3pt] {$$} node[below=4pt] {$3$};
+\draw[thick,->] (6.69,.45)--(7.61,.45) node[midway,above] {$v_2$};
+\end{tikzpicture}\end{document}

@@ -18,6 +18,8 @@ def prepare_print_downloads(directory, entries):
                 topic_pdf = topic.get('printoutPath' if maths else 'edexcelPrintoutPath')
                 documents = [(topic_pdf, title)]
                 for skill in topic['skills']:
+                    if skill['id'].startswith('im/'):
+                        continue  # Integral questions print through Papers.
                     code = skill['code']
                     revision = 'v03' if code == '1.28' else 'v02'
                     skill_pdf = skill.get('printoutPath') if maths else f"printouts/{book['id']}/{topic['id']}/skills/{skill['id']}_{revision}.pdf"
