@@ -9,6 +9,7 @@ import click
 
 from flask import abort, g, redirect, render_template_string, request, url_for
 from .admin_view import ADMIN_PAGE
+from . import further_mechanics
 
 
 def migrate(conn):
@@ -56,7 +57,7 @@ PAGE = PAGE.replace(PAGE[PAGE.index('<header>'):PAGE.index('</header>')+9], ADMI
 
 def register(app, *, db, admin_only, require_csrf, base_context, new_session, establish,
              render_login, render_admin, staff_dir, digest_session, signin_summary,
-             utc_text, password_hasher, temporary_password):
+             utc_text, password_hasher, temporary_password, teaching_script):
     cookie = 'luisa_room_device'
 
     @app.cli.command('provision-groups')
@@ -201,7 +202,7 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
             abort(400)
         return redirect(url_for('admin_home', role='rooms'))
 
-    ROOM = '''<!doctype html><html lang=en><meta name=viewport content="width=device-width,initial-scale=1"><title>Luisa classroom</title>
+    ROOM = '''<!doctype html><html lang=en><meta name=viewport content="width=device-width,initial-scale=1"><title>Luisa classroom</title><link rel=icon href="data:,">
     <style>body{font:20px system-ui;color:#183957;max-width:600px;margin:12vh auto;padding:20px}button,input{font:inherit;padding:12px}button{background:#183957;color:white;border:0;border-radius:8px}</style>
     <h1>Luisa classroom</h1><p>{{ message }}</p><form method=post><input type=hidden name=_csrf value="{{ csrf }}">
     {% if approved %}<button>Enter Luisa from Room {{ display_name }}</button>{% elif not pending %}<label>Room username <input name=room value="{{ room }}" required maxlength=40></label><button>Request approval</button>{% endif %}</form>
@@ -253,7 +254,25 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         if not d or not d['approved'] or not d['active'] or not is_room(db, g.luisa_session):
             abort(403)
         manifest = json.loads((staff_dir / 'build-manifest.json').read_text())
-        return dict(revision=manifest['revision'], device=d['token_hash'][:16], files=manifest['files'])
+        files = dict(manifest['files'])
+        if (staff_dir / 'teaching-catalogue.js').is_file():
+            emitted = teaching_script(staff_dir).encode()
+            files['teaching-catalogue.js'] = dict(sha256=sha256(emitted).hexdigest(), bytes=len(emitted))
+        extra = staff_dir.parent / 'school-resources' / further_mechanics.BOOK
+        if extra.is_dir():
+            for path in extra.rglob('*'):
+                relative = str(path.relative_to(extra))
+                if path.is_file() and not path.is_symlink() and further_mechanics.permitted(relative, True):
+                    raw = path.read_bytes()
+                    files[further_mechanics.PREFIX + relative] = dict(sha256=sha256(raw).hexdigest(), bytes=len(raw))
+        return dict(revision=manifest['revision'], device=d['token_hash'][:16], files=files)
+
+    @app.get('/room-status')
+    def room_status():
+        d = device()
+        if not d or not d['approved'] or not d['active']:
+            abort(403)
+        return '', 204
 
     @app.get('/room.webmanifest')
     def room_manifest():

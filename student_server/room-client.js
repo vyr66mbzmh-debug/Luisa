@@ -23,4 +23,14 @@
   window.addEventListener('offline', () => { status.textContent = 'Offline · using downloaded resources'; });
   update();
   setInterval(update, 15 * 60 * 1000);
+  async function permission() {
+    try {
+      const result = await fetch(new URL('room-status', root), {cache: 'no-store', redirect: 'error'});
+      if ([401,403].includes(result.status)) {
+        navigator.serviceWorker.controller?.postMessage({type:'room-revoke'});
+        location.replace(new URL('room', root));
+      }
+    } catch { /* Connectivity failure keeps the approved offline pack usable. */ }
+  }
+  setInterval(permission, 10000);
 })();

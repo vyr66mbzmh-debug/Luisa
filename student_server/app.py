@@ -489,12 +489,9 @@ def create_app(overrides: dict | None = None) -> Flask:
                 token = new_session('staff', approved['username'])
                 g.luisa_session = dict(db().execute('SELECT * FROM sessions WHERE session_hash=?', (digest_session(token),)).fetchone())
                 g.room_restored = token
-                if request.headers.get('Sec-Fetch-Dest') == 'document':
-                    db().execute('UPDATE staff_accounts SET last_sign_in_utc=? WHERE username=?', (utc_text(), approved['username']))
-                    signin_summary.record(db(), 'staff_accounts', 'username', approved['username'], digest_session(token))
         public = {'login', 'admin_login', 'service_worker', 'health'}
         endpoint = request.endpoint
-        if endpoint == 'room_pack' and g.luisa_session is None:
+        if endpoint in {'room_pack', 'room_status'} and g.luisa_session is None:
             abort(401)
         if endpoint not in public and g.luisa_session is None:
             if request.path.startswith('/admin'):
@@ -1247,6 +1244,10 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             page = account_groups.decorate_room(page)
         return watch_pupil_session(page)
 
+    def teaching_script(directory):
+        book = further_mechanics.teaching_catalogue(teacher_access())
+        return (directory / 'teaching-catalogue.js').read_text() + '\nLUISA_TEACHING[' + json.dumps(further_mechanics.BOOK) + '] = ' + json.dumps(book) + ';'
+
     @app.get('/<path:asset>')
     def private_asset(asset: str):
         if not g.luisa_session or g.luisa_session['role'] not in {'student', 'staff'} or g.luisa_session['must_change']:
@@ -1263,8 +1264,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         elif asset not in allowed:
             abort(404)
         elif asset == 'teaching-catalogue.js':
-            book = further_mechanics.teaching_catalogue(teacher_access())
-            script = (directory / asset).read_text() + '\nLUISA_TEACHING[' + json.dumps(further_mechanics.BOOK) + '] = ' + json.dumps(book) + ';'
+            script = teaching_script(directory)
             return app.response_class(script, mimetype='application/javascript')
         target = (directory / asset).resolve()
         if not target.is_relative_to(directory) or not target.is_file():
@@ -1280,7 +1280,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         base_context=base_context, new_session=new_session, establish=establish,
         render_login=render_login, render_admin=render_admin, staff_dir=staff_dir,
         digest_session=digest_session, signin_summary=signin_summary, utc_text=utc_text,
-        password_hasher=_PH, temporary_password=temporary_password)
+        password_hasher=_PH, temporary_password=temporary_password, teaching_script=teaching_script)
     return app
 
 

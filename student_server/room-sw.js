@@ -4,6 +4,15 @@ const prefix = new URL(self.registration.scope).pathname;
 const metadata = 'luisa-room-metadata-v1-' + prefix;
 const marker = new URL('room-cache-state', self.registration.scope).href;
 let working = false;
+const pinUrl = id => new URL('room-pin/' + id, self.registration.scope).href;
+async function readPin(id) {
+  if (!id) return null;
+  const response = await (await caches.open(metadata)).match(pinUrl(id));
+  return response ? response.text() : null;
+}
+async function pin(id, name) {
+  if (id) await (await caches.open(metadata)).put(pinUrl(id), new Response(name));
+}
 const forbidden = url => !url.href.startsWith(self.registration.scope) ||
   /^(?:admin(?:\/|$)|login(?:\?|$)|logout(?:\?|$)|change-password|preferences|recent-chapters|session-status|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length));
 async function inform(text) {
@@ -19,7 +28,12 @@ async function clear() {
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('message', event => {
-  if (event.data?.type === 'room-update') event.waitUntil(update());
+  if (event.data?.type === 'room-revoke') event.waitUntil(clear());
+  if (event.data?.type === 'room-update') event.waitUntil((async () => {
+    const current = await state();
+    if (event.source?.id && current && !await readPin(event.source.id)) await pin(event.source.id, current.name);
+    await update();
+  })());
 });
 async function update() {
   if (working) return;
@@ -34,7 +48,15 @@ async function update() {
     if (current?.name === name) { await inform('Ready offline · up to date'); return; }
     // Retain the active complete pack while preparing its replacement. Remove older
     // rollback packs first so later updates never require three full libraries.
-    for (const old of await caches.keys()) if (old.startsWith('luisa-room-') && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old)) await caches.delete(old);
+    const live = new Set((await self.clients.matchAll()).map(client => client.id));
+    const pinned = new Set();
+    const metadataCache = await caches.open(metadata);
+    for (const key of await metadataCache.keys()) if (key.url.includes('/room-pin/')) {
+      const id = key.url.split('/').pop();
+      if (live.has(id)) pinned.add(await (await metadataCache.match(key)).text());
+      else await metadataCache.delete(key);
+    }
+    for (const old of await caches.keys()) if (old.startsWith('luisa-room-') && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old) && !pinned.has(old)) await caches.delete(old);
     const staged = await caches.open(name);
     const entries = Object.entries(pack.files).filter(([path]) => !forbidden(new URL(path, self.registration.scope)));
     const oldCache = current && await caches.open(current.name);
@@ -74,9 +96,10 @@ async function update() {
     if (!helper.ok) throw Error('client');
     await staged.put(helperUrl, helper);
     await (await caches.open(metadata)).put(marker, new Response(JSON.stringify({name, revision: pack.revision, files: pack.files})));
+    for (const client of await self.clients.matchAll()) if (!await readPin(client.id)) await pin(client.id, name);
     await inform('Ready offline · latest version downloaded');
     // Keep one previous complete pack so an open older lesson remains self-consistent.
-    for (const old of await caches.keys()) if (old.startsWith('luisa-room-') && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old)) await caches.delete(old);
+    for (const old of await caches.keys()) if (old.startsWith('luisa-room-') && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old) && !pinned.has(old)) await caches.delete(old);
   } catch {
     await inform(await state() ? 'Ready offline · update will retry' : 'Download incomplete · reconnect to finish');
   } finally { working = false; }
@@ -90,16 +113,32 @@ self.addEventListener('fetch', event => {
   }
   if (event.request.method !== 'GET' || (forbidden(url) && !url.pathname.endsWith('/room-client.js'))) return;
   event.respondWith((async () => {
+    const selected = await state();
+    if (event.request.mode === 'navigate' && selected) {
+      if (event.resultingClientId) await pin(event.resultingClientId, selected.name);
+      if (event.clientId) await pin(event.clientId, selected.name);
+    }
+    if (event.request.mode !== 'navigate') {
+      const pinnedName = await readPin(event.clientId);
+      const pinnedCache = pinnedName && await caches.open(pinnedName);
+      const cached = pinnedCache && await pinnedCache.match(event.request);
+      if (cached) return cached;
+    }
     try {
       const response = await fetch(event.request);
-      if (response.redirected && new URL(response.url).pathname.endsWith('/login')) await clear();
+      if (response.redirected && new URL(response.url).pathname.endsWith('/login')) { await clear(); return response; }
+      if (event.request.mode === 'navigate' && response.ok && selected) {
+        const complete = await (await caches.open(selected.name)).match(url.href);
+        if (complete) return complete;
+      }
       return response;
     } catch {
       const current = await state();
-      const cached = current && await (await caches.open(current.name)).match(url.href.split('#')[0]);
+      const packName = event.request.mode === 'navigate' ? current?.name : (await readPin(event.clientId) || current?.name);
+      const cached = packName && await (await caches.open(packName)).match(url.href.split('#')[0]);
       if (cached) return cached;
       const bare = new URL(url); bare.search = '';
-      const resource = current && await (await caches.open(current.name)).match(bare);
+      const resource = packName && await (await caches.open(packName)).match(bare);
       return resource || new Response('This resource has not finished downloading. Reconnect to prepare it.', {status: 503, headers: {'Content-Type':'text/plain'}});
     }
   })());
