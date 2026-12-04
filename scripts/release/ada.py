@@ -226,6 +226,9 @@ src=sqlite3.connect({data + '/accounts.sqlite'!r});dst=sqlite3.connect({back!r})
 c=sqlite3.connect({data + '/accounts.sqlite'!r},timeout=30)
 c.execute('PRAGMA foreign_keys=ON')
 c.execute('BEGIN IMMEDIATE')
+c.row_factory=sqlite3.Row
+import runpy
+runpy.run_path({new + '/src/student_server/group_schema.py'!r})['migrate'](c)
 c.execute('CREATE TABLE IF NOT EXISTS pupil_preferences (school_number TEXT NOT NULL REFERENCES accounts(school_number) ON DELETE CASCADE, module TEXT NOT NULL, state TEXT NOT NULL, PRIMARY KEY(school_number, module))')
 c.execute('CREATE TABLE IF NOT EXISTS staff_preferences (username TEXT NOT NULL REFERENCES staff_accounts(username) ON DELETE CASCADE, module TEXT NOT NULL, state TEXT NOT NULL, PRIMARY KEY(username, module))')
 c.commit()
@@ -239,6 +242,14 @@ c.close()
 
 
 def rollback():
+    # A pre-category gateway would treat external student accounts as staff.
+    compatible = private.remote_python(f"""import sqlite3
+c=sqlite3.connect({private.layout('dataDir') + '/accounts.sqlite'!r})
+columns={{r[1] for r in c.execute('pragma table_info(staff_accounts)')}}
+print(0 if 'category' not in columns else c.execute("select count(*) from staff_accounts where category='external' and content_access='student' and active=1").fetchone()[0])
+""").decode().strip()
+    if compatible != '0':
+        raise SystemExit('Rollback requires a category-aware authentication gateway while external student accounts are active.')
     v = version()
     previous = (private.work_dir(v) / 'ada-previous-folder').read_text().strip()
     new = folder(revision())

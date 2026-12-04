@@ -12,15 +12,7 @@ from .admin_view import ADMIN_PAGE
 from . import further_mechanics
 
 
-def migrate(conn):
-    columns = {r['name'] for r in conn.execute('PRAGMA table_info(staff_accounts)')}
-    for name, definition in [('category', "TEXT NOT NULL DEFAULT 'teachers'"),
-                             ('content_access', "TEXT NOT NULL DEFAULT 'teacher'")]:
-        if name not in columns:
-            conn.execute(f'ALTER TABLE staff_accounts ADD COLUMN {name} {definition}')
-    conn.execute('''CREATE TABLE IF NOT EXISTS room_devices (
-        token_hash TEXT PRIMARY KEY, username TEXT NOT NULL REFERENCES staff_accounts(username),
-        approved INTEGER NOT NULL DEFAULT 0, label TEXT NOT NULL, requested TEXT NOT NULL)''')
+from .group_schema import migrate
 
 
 def is_room(db, session):
@@ -29,7 +21,8 @@ def is_room(db, session):
         (session['staff_username'],)).fetchone())
 
 
-def decorate_room(page):
+def decorate_room(page, csrf, scope, ticket):
+    page = page.replace('</head>', f'<meta name="room-session" data-csrf="{csrf}" data-scope="{scope}" data-ticket="{ticket}"></head>')
     return page.replace('</head>', '<link rel="manifest" href="room.webmanifest"><script defer src="room-client.js"></script></head>')
 
 
@@ -39,11 +32,11 @@ PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>
 <header><a href="{{ url_for('admin_home') }}">Luisa · Account management</a></header><main>
 <nav>{% for key in ['students','teachers','rooms','external'] %}<a href="{{ url_for('admin_home',role=key) }}">{{ key|title }}</a>{% endfor %}</nav>
 <h1>{{ title }}</h1>{% if notice %}<p role=status>{{ notice }}</p>{% endif %}
-{% if password %}<article>Copy this first password and give it privately: <code>{{ password }}</code></article>{% endif %}
-<article><h2>Add {{ 'room' if rooms else 'external account' }}</h2><form method=post action="{{ url_for('group_add',category=category) }}">
+{% if password %}<article class="card" style="padding:20px;margin:16px 0">Copy this first password and give it privately: <code id="issued-password">{{ password }}</code> <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('issued-password').textContent).then(()=>this.textContent='Copied').catch(()=>this.textContent='Select and copy the password')">Copy password</button></article>{% endif %}
+<article class="card" style="padding:20px;margin:16px 0"><h2>Add {{ 'room' if rooms else 'external account' }}</h2><form method=post action="{{ url_for('group_add',category=category) }}">
 <input type=hidden name=_csrf value="{{ csrf }}"><label>{{ 'Room name' if rooms else 'Username or email' }}<input name=identifier required maxlength=254></label>
 <label>Name<input name=name maxlength=80></label>{% if not rooms %}<label>Access<select name=access><option value=student>Student</option><option value=teacher>Teacher</option></select></label>{% endif %}<button>Add</button></form></article>
-{% for row in rows %}<article><h2>{{ row.username }}</h2><p>{{ row.content_access|title }} access · {{ 'Active' if row.active else 'Access removed' }} · {{ row.display_signin }} · {{ row.signins }} entries<small>{{ row.session_detail }}</small></p>
+{% for row in rows %}<article class="card" style="padding:20px;margin:16px 0"><h2>{{ row.username }}</h2><p>{{ row.content_access|title }} access · {{ 'Active' if row.active else 'Access removed' }} · {{ row.display_signin }} · {{ row.signins }} entries<small>{{ row.session_detail }}</small></p>
 <form method=post action="{{ url_for('group_action',category=category) }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=identifier value="{{ row.username }}">
 <label>Name<input name=name value="{{ row.first_name or '' }}" maxlength=80></label>{% if not rooms %}<label>Access<select name=access>{% for access in ['student','teacher'] %}<option value={{ access }} {{ 'selected' if row.content_access==access else '' }}>{{ access|title }}</option>{% endfor %}</select></label>{% endif %}
 <button name=action value=details>Save details</button><button name=action value={{ 'remove' if row.active else 'restore' }}>{{ 'Remove access' if row.active else 'Restore access' }}</button><button name=action value=revoke>Revoke devices and sessions</button>{% if not rooms %}<button name=action value=password>Issue first password</button>{% endif %}</form>

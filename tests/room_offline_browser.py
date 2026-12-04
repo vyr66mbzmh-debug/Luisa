@@ -19,7 +19,7 @@ class RoomOfflineBrowser(unittest.TestCase):
         f.setUp()
         server = None
         try:
-            (f.build / 'index.html').write_text('<!doctype html><html><head><title>Room test</title></head><body><h1>Room test</h1><script src="question-bundle.js"></script></body></html>')
+            (f.build / 'index.html').write_text('<!doctype html><html><head><title>Room test</title></head><body><h1>Room test</h1><form><input name="_csrf" value="__LUISA_SESSION_CSRF__"></form><script src="question-bundle.js"></script></body></html>')
             (f.build / 'question-bundle.js').write_text('window.verifiedQuestion="first";')
             def publish(revision):
                 files = {}
@@ -80,6 +80,12 @@ class RoomOfflineBrowser(unittest.TestCase):
                 page.reload()
                 self.assertEqual(page.evaluate('window.verifiedQuestion'), 'second')
                 context.set_offline(False)
+                conn = sqlite3.connect(f.db_path)
+                conn.execute("DELETE FROM sessions WHERE role='staff'"); conn.commit(); conn.close()
+                page.reload()
+                code = page.locator('input[name=_csrf]').input_value()
+                checked = page.evaluate("async csrf => (await fetch('preferences',{method:'POST',body:new URLSearchParams({_csrf:csrf,last:'courses'})})).status", code)
+                self.assertEqual(checked, 204)
                 f.post_form(f.admin, '/admin/room-device', {'device': device, 'action': 'revoke'})
                 page.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
                 for _ in range(200):

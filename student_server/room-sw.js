@@ -129,7 +129,16 @@ self.addEventListener('fetch', event => {
       if (response.redirected && new URL(response.url).pathname.endsWith('/login')) { await clear(); return response; }
       if (event.request.mode === 'navigate' && response.ok && selected) {
         const complete = await (await caches.open(selected.name)).match(url.href);
-        if (complete) return complete;
+        if (complete) {
+          const oldText = await complete.text();
+          const freshText = await response.clone().text();
+          const pattern = /<meta name="room-session" data-csrf="([A-Za-z0-9_-]+)" data-scope="([a-f0-9]+)" data-ticket="([a-f0-9]+)">/;
+          const previous = oldText.match(pattern), fresh = freshText.match(pattern);
+          if (!previous || !fresh) return response;
+          let rebound = oldText;
+          for (let i=1; i<=3; i++) rebound = rebound.split(previous[i]).join(fresh[i]);
+          return new Response(rebound, {status:200, headers:response.headers});
+        }
       }
       return response;
     } catch {

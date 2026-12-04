@@ -45,7 +45,7 @@ class AccountGroups(unittest.TestCase):
 
     def test_external_identifier_and_permission_changes_preserve_password(self):
         result = self.post('/admin/groups/external/add', {'identifier': 'visitor@example.net', 'name': 'Visitor', 'access': 'student'})
-        password = re.search(r'<code>([^<]+)</code>', result.text).group(1)
+        password = re.search(r'<code[^>]*>([^<]+)</code>', result.text).group(1)
         client, response = self.f.sign_in('visitor@example.net', password)
         self.assertEqual(response.location, '/change-password')
         self.f.change_password(client, 'Visitor private password')
@@ -57,6 +57,26 @@ class AccountGroups(unittest.TestCase):
         self.post('/admin/groups/external/action', {'identifier': 'visitor@example.net', 'action': 'remove'})
         self.assertIn('/login', client.get('/', base_url='https://ada.test').location)
         self.assertIn('/login', other.get('/', base_url='https://ada.test').location)
+
+    def test_external_student_cannot_open_staff_only_content(self):
+        from student_server.app import create_app
+        staff = self.f.root / 'public-staff'; staff.mkdir()
+        (staff / 'licensed.pdf').write_bytes(b'%PDF-teacher-only')
+        (staff / 'index.html').write_text('<html><head></head><body>Teacher</body></html>')
+        (staff / 'build-manifest.json').write_text(json.dumps(dict(edition='staff',revision='test-revision',files={'index.html':{},'licensed.pdf':{}})))
+        app = create_app({**self.f.app.config, 'STAFF_BUILD_DIR':str(staff)})
+        result = self.post('/admin/groups/external/add', {'identifier':'visitor', 'access':'student'})
+        password = re.search(r'<code[^>]*>([^<]+)</code>',result.text).group(1)
+        client = app.test_client()
+        page = client.get('/login',base_url='https://ada.test')
+        self.f.post_form(client,'/login',{'email':'visitor','password':password},page)
+        self.f.change_password(client,'Visitor independent password')
+        self.assertEqual(client.get('/licensed.pdf',base_url='https://ada.test').status_code,404)
+        self.post('/admin/groups/external/action',{'identifier':'visitor','name':'Visitor','access':'teacher','action':'details'})
+        response = client.get('/licensed.pdf',base_url='https://ada.test')
+        self.assertEqual(response.status_code,200); response.close()
+        self.post('/admin/groups/external/action',{'identifier':'visitor','name':'Visitor','access':'student','action':'details'})
+        self.assertEqual(client.get('/licensed.pdf',base_url='https://ada.test').status_code,404)
 
     def test_student_details_do_not_revoke_session(self):
         client = self.f.pupil('02340', 'L6E', 'Synthetic private password')
