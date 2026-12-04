@@ -513,6 +513,13 @@ def create_app(overrides: dict | None = None) -> Flask:
 
     @app.after_request
     def private_headers(response):
+        remembered = request.cookies.get('luisa_room_device', '')
+        if remembered and response.mimetype == 'text/html' and account_groups.is_room(db, g.luisa_session):
+            approved = db().execute('SELECT 1 FROM room_devices WHERE token_hash=? AND username=? AND approved=1',
+                (sha256(remembered.encode()).hexdigest(), g.luisa_session['staff_username'])).fetchone()
+            if approved:
+                response.set_cookie('luisa_room_device', remembered, secure=True, httponly=True,
+                    samesite='Strict', max_age=31536000, path=app.config['SESSION_COOKIE_PATH'])
         if getattr(g, 'room_restored', None):
             response.set_cookie(app.config['SESSION_COOKIE'], g.room_restored, max_age=app.config['SESSION_SECONDS'], secure=True, httponly=True, samesite='Lax', path=app.config['SESSION_COOKIE_PATH'])
         response.headers['Cache-Control'] = 'private, no-store, max-age=0'
