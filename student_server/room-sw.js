@@ -107,8 +107,20 @@ async function update() {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
-  if (/^(?:login|logout)(?:[?\/]|$)/.test(url.href.slice(self.registration.scope.length))) {
+  if (/^login(?:[?\/]|$)/.test(url.href.slice(self.registration.scope.length))) {
     event.respondWith((async () => { await clear(); return fetch(event.request); })());
+    return;
+  }
+  if (/^logout(?:[?\/]|$)/.test(url.href.slice(self.registration.scope.length))) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(event.request);
+        if (!(response.redirected && new URL(response.url).pathname.endsWith('/room'))) await clear();
+        return response;
+      } catch {
+        return new Response('Cannot contact Luisa to sign out. Downloaded classroom resources remain available.', {status:503, headers:{'Content-Type':'text/plain'}});
+      }
+    })());
     return;
   }
   if (event.request.method !== 'GET' || (forbidden(url) && !url.pathname.endsWith('/room-client.js'))) return;

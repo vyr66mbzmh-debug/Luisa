@@ -86,6 +86,12 @@ class RoomOfflineBrowser(unittest.TestCase):
                 code = page.locator('input[name=_csrf]').input_value()
                 checked = page.evaluate("async csrf => (await fetch('preferences',{method:'POST',body:new URLSearchParams({_csrf:csrf,last:'courses'})})).status", code)
                 self.assertEqual(checked, 204)
+                signed_out = page.evaluate("async csrf => (await fetch('logout',{method:'POST',body:new URLSearchParams({_csrf:csrf})})).url", code)
+                self.assertTrue(signed_out.endswith('/room'))
+                context.set_offline(True)
+                page.goto(origin + '/')
+                self.assertEqual(page.evaluate('window.verifiedQuestion'), 'second')
+                context.set_offline(False)
                 f.post_form(f.admin, '/admin/room-device', {'device': device, 'action': 'revoke'})
                 page.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
                 for _ in range(200):

@@ -758,7 +758,7 @@ def create_app(overrides: dict | None = None) -> Flask:
         token = request.cookies.get(session_cookie(), '')
         if token:
             db().execute('DELETE FROM sessions WHERE session_hash=?', (digest_session(token),))
-        destination = 'admin_login' if g.luisa_session['role'] == 'admin' else 'login'
+        destination = 'room_entry' if account_groups.is_room(db, g.luisa_session) else ('admin_login' if g.luisa_session['role'] == 'admin' else 'login')
         if request.path == '/admin/logout' and g.luisa_session['role'] == 'admin' and request.form.get('library') == '1':
             destination = 'index'
         g.luisa_session = None
