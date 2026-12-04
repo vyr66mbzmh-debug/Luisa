@@ -1,7 +1,7 @@
 /* Automatic classroom downloads; the worker owns resumable verified packs. */
 (() => {
   if (!('serviceWorker' in navigator) || window !== window.top) return;
-  const root = new URL('.', document.baseURI);
+  const root = new URL('.', document.currentScript.src);
   const status = document.createElement('aside');
   status.setAttribute('role', 'status');
   status.style.cssText = 'position:fixed;bottom:8px;right:12px;z-index:9999;background:#fff;color:#183957;border:1px solid #bd9450;border-radius:5px;padding:4px 9px;font:12px system-ui';

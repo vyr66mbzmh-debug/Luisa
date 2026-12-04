@@ -23,7 +23,7 @@ def is_room(db, session):
 
 def decorate_room(page, csrf, scope, ticket):
     page = page.replace('</head>', f'<meta name="room-session" data-csrf="{csrf}" data-scope="{scope}" data-ticket="{ticket}"></head>')
-    return page.replace('</head>', '<link rel="manifest" href="room.webmanifest"><script defer src="room-client.js"></script></head>')
+    return page.replace('</head>', f'<link rel="manifest" href="{url_for("room_manifest")}"><script defer src="{url_for("room_client")}"></script></head>')
 
 
 PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>
