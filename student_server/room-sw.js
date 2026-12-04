@@ -126,8 +126,8 @@ self.addEventListener('fetch', event => {
     }
     try {
       const response = await fetch(event.request);
-      if (response.status >= 500) throw Error('temporary service failure');
       if (response.redirected && new URL(response.url).pathname.endsWith('/login')) { await clear(); return response; }
+      if (response.status >= 500) throw Error('temporary service failure');
       if (event.request.mode === 'navigate' && response.ok && selected) {
         const releaseCache = await caches.open(selected.name);
         const pageUrl = new URL(url); pageUrl.search = '';
