@@ -16,7 +16,7 @@ from .group_schema import migrate
 
 
 def is_room(db, session):
-    return bool(session and session['role'] == 'staff' and db().execute(
+    return bool(session and session.get('role') == 'staff' and db().execute(
         "SELECT 1 FROM staff_accounts WHERE username=? AND category='rooms'",
         (session['staff_username'],)).fetchone())
 
