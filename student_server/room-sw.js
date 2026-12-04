@@ -128,7 +128,9 @@ self.addEventListener('fetch', event => {
       const response = await fetch(event.request);
       if (response.redirected && new URL(response.url).pathname.endsWith('/login')) { await clear(); return response; }
       if (event.request.mode === 'navigate' && response.ok && selected) {
-        const complete = await (await caches.open(selected.name)).match(url.href);
+        const releaseCache = await caches.open(selected.name);
+        const pageUrl = new URL(url); pageUrl.search = '';
+        const complete = await releaseCache.match(url.href) || await releaseCache.match(pageUrl);
         if (complete) {
           const oldText = await complete.text();
           const freshText = await response.clone().text();
