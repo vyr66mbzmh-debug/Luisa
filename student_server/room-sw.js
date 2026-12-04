@@ -137,7 +137,9 @@ self.addEventListener('fetch', event => {
           if (!previous || !fresh) return response;
           let rebound = oldText;
           for (let i=1; i<=3; i++) rebound = rebound.split(previous[i]).join(fresh[i]);
-          return new Response(rebound, {status:200, headers:response.headers});
+          const headers = new Headers(response.headers);
+          for (const key of ['Content-Length','Content-Encoding','ETag']) headers.delete(key);
+          return new Response(rebound, {status:200, headers});
         }
       }
       return response;
