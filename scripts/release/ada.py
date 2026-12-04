@@ -181,7 +181,7 @@ for n,e in files.items():
 assert {str(p.relative_to(d)) for p in d.rglob('*') if p.is_file()}==set(files)|{'build-manifest.json'}
 """)
     stage_school_resources(old, new)
-    upload(new + '/src', [(str(p.relative_to(ROOT)), p) for p in sorted((ROOT / 'student_server').glob('*.py'))]
+    upload(new + '/src', [(str(p.relative_to(ROOT)), p) for p in sorted(p for p in (ROOT / 'student_server').iterdir() if p.suffix in {'.py', '.js'})]
            + [('tests/test_student_auth.py', ROOT / 'tests/test_student_auth.py')])
     private.remote_python(f"""from pathlib import Path
 for n in ['launch','start','nginx.conf']:

@@ -1,3 +1,9 @@
+## Luisa v1.05
+
+- Account management adds Rooms and External alongside Students and Teachers. Student names and class/cohort are editable while login identifiers and current sessions remain intact.
+- External accounts use usernames or full email addresses and administrator-assigned student or teacher content permissions, with privately issued first passwords. Access can be removed and restored in all four directories.
+- Classroom browsers require one-time administrator approval, then use remembered password-free access. Installed classroom apps prepare offline resources automatically and retry updates while preserving verified downloaded content. Offline updates, usage reporting and revocation take effect when connected.
+
 ## Luisa v1.04
 
 - Further Mechanics 1 adds 102 Integral questions and Further Statistics 1 adds 118. Both books have worked LaTeX solutions with step-by-step reveals.

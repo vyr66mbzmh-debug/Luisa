@@ -1,6 +1,25 @@
 {
-  "current": "1.04",
+  "current": "1.05",
   "releases": [
+    {
+      "version": "1.05",
+      "previous": "1.04",
+      "date": "2026-12-04",
+      "issue": 199,
+      "changes": [
+        "Account management adds Rooms and External alongside Students and Teachers. Student names and class/cohort are editable while login identifiers and current sessions remain intact.",
+        "External accounts use usernames or full email addresses and administrator-assigned student or teacher content permissions, with privately issued first passwords. Access can be removed and restored in all four directories.",
+        "Classroom browsers require one-time administrator approval, then use remembered password-free access. Installed classroom apps prepare offline resources automatically and retry updates while preserving verified downloaded content. Offline updates, usage reporting and revocation take effect when connected."
+      ],
+      "reportIntro": [
+        "Account management adds Rooms and External alongside Students and Teachers. Student names and class/cohort are editable while login identifiers and current sessions remain intact.",
+        "External accounts use usernames or full email addresses and administrator-assigned student or teacher content permissions, with privately issued first passwords. Access can be removed and restored in all four directories.",
+        "Classroom browsers require one-time administrator approval, then use remembered password-free access. Installed classroom apps prepare offline resources automatically and retry updates while preserving verified downloaded content. Offline updates, usage reporting and revocation take effect when connected."
+      ],
+      "requirements": [
+        "ADM-199"
+      ]
+    },
     {
       "version": "1.04",
       "previous": "1.03",

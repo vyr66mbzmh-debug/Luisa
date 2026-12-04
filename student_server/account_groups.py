@@ -1,0 +1,265 @@
+"""Private account categories and explicitly approved classroom devices."""
+from hashlib import sha256
+from datetime import datetime, timezone
+import json
+import re
+import secrets
+from pathlib import Path
+import click
+
+from flask import abort, g, redirect, render_template_string, request, url_for
+from .admin_view import ADMIN_PAGE
+
+
+def migrate(conn):
+    columns = {r['name'] for r in conn.execute('PRAGMA table_info(staff_accounts)')}
+    for name, definition in [('category', "TEXT NOT NULL DEFAULT 'teachers'"),
+                             ('content_access', "TEXT NOT NULL DEFAULT 'teacher'")]:
+        if name not in columns:
+            conn.execute(f'ALTER TABLE staff_accounts ADD COLUMN {name} {definition}')
+    conn.execute('''CREATE TABLE IF NOT EXISTS room_devices (
+        token_hash TEXT PRIMARY KEY, username TEXT NOT NULL REFERENCES staff_accounts(username),
+        approved INTEGER NOT NULL DEFAULT 0, label TEXT NOT NULL, requested TEXT NOT NULL)''')
+
+
+def is_room(db, session):
+    return bool(session and session['role'] == 'staff' and db().execute(
+        "SELECT 1 FROM staff_accounts WHERE username=? AND category='rooms'",
+        (session['staff_username'],)).fetchone())
+
+
+def decorate_room(page):
+    return page.replace('</head>', '<link rel="manifest" href="room.webmanifest"><script defer src="room-client.js"></script></head>')
+
+
+PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>{{ title }} · Luisa</title>
+<style>body{margin:0;color:#183957;background:#f2f5f5;font:16px/1.5 system-ui}header{background:#102b43;padding:18px;color:white}main{max-width:1100px;margin:auto;padding:24px}a{color:inherit}nav{display:flex;gap:20px}article{background:white;border:1px solid #d5dfe3;border-radius:12px;padding:20px;margin:16px 0}input,select,button{font:inherit;padding:8px;margin:5px;max-width:100%}button{background:#116057;color:white;border:0;border-radius:6px}form{margin:12px 0}label{display:inline-block}small{display:block}code{overflow-wrap:anywhere}</style>
+<header><a href="{{ url_for('admin_home') }}">Luisa · Account management</a></header><main>
+<nav>{% for key in ['students','teachers','rooms','external'] %}<a href="{{ url_for('admin_home',role=key) }}">{{ key|title }}</a>{% endfor %}</nav>
+<h1>{{ title }}</h1>{% if notice %}<p role=status>{{ notice }}</p>{% endif %}
+{% if password %}<article>Copy this first password and give it privately: <code>{{ password }}</code></article>{% endif %}
+<article><h2>Add {{ 'room' if rooms else 'external account' }}</h2><form method=post action="{{ url_for('group_add',category=category) }}">
+<input type=hidden name=_csrf value="{{ csrf }}"><label>{{ 'Room name' if rooms else 'Username or email' }}<input name=identifier required maxlength=254></label>
+<label>Name<input name=name maxlength=80></label>{% if not rooms %}<label>Access<select name=access><option value=student>Student</option><option value=teacher>Teacher</option></select></label>{% endif %}<button>Add</button></form></article>
+{% for row in rows %}<article><h2>{{ row.username }}</h2><p>{{ row.content_access|title }} access · {{ 'Active' if row.active else 'Access removed' }} · {{ row.display_signin }} · {{ row.signins }} entries<small>{{ row.session_detail }}</small></p>
+<form method=post action="{{ url_for('group_action',category=category) }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=identifier value="{{ row.username }}">
+<label>Name<input name=name value="{{ row.first_name or '' }}" maxlength=80></label>{% if not rooms %}<label>Access<select name=access>{% for access in ['student','teacher'] %}<option value={{ access }} {{ 'selected' if row.content_access==access else '' }}>{{ access|title }}</option>{% endfor %}</select></label>{% endif %}
+<button name=action value=details>Save details</button><button name=action value={{ 'remove' if row.active else 'restore' }}>{{ 'Remove access' if row.active else 'Restore access' }}</button><button name=action value=revoke>Revoke devices and sessions</button>{% if not rooms %}<button name=action value=password>Issue first password</button>{% endif %}</form>
+{% if rooms %}<p>Open <a href="{{ url_for('room_entry',room=row.username) }}">classroom setup</a> on the board, then approve its request below.</p>{% for device in devices if device.username==row.username %}<form method=post action="{{ url_for('room_device_action') }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=device value="{{ device.token_hash }}"><span>{{ device.label }} · {{ 'Approved' if device.approved else 'Awaiting approval' }}</span>{% if not device.approved %}<button name=action value=approve>Approve this browser</button>{% endif %}<button name=action value=revoke>Revoke</button></form>{% endfor %}{% endif %}</article>{% endfor %}</main></html>'''
+
+
+# Keep the established admin branding, password and sign-out controls in every directory.
+PAGE = PAGE.replace(PAGE[PAGE.index('<style>'):PAGE.index('</style>')+8], ADMIN_PAGE[ADMIN_PAGE.index('<style>'):ADMIN_PAGE.index('</style>')+8])
+PAGE = PAGE.replace(PAGE[PAGE.index('<header>'):PAGE.index('</header>')+9], ADMIN_PAGE[ADMIN_PAGE.index('{% macro token()'):ADMIN_PAGE.index('</header>')+9])
+
+
+def register(app, *, db, admin_only, require_csrf, base_context, new_session, establish,
+             render_login, render_admin, staff_dir, digest_session, signin_summary,
+             utc_text, password_hasher, temporary_password):
+    cookie = 'luisa_room_device'
+
+    @app.cli.command('provision-groups')
+    @click.option('--file', 'source', type=click.Path(exists=True, dir_okay=False), required=True)
+    def provision_groups(source):
+        """Import owner-approved room labels and a teacher reclassification privately."""
+        path = Path(source).resolve()
+        if path.is_relative_to(Path(__file__).resolve().parents[1]) or path.is_relative_to(staff_dir):
+            raise click.ClickException('Provisioning input must be outside source and public trees.')
+        data = json.loads(path.read_text())
+        rooms = data.get('rooms', [])
+        if not isinstance(rooms, list) or any(not isinstance(x, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,32}', x) for x in rooms):
+            raise click.ClickException('Invalid room labels.')
+        conn = db()
+        conn.execute('BEGIN IMMEDIATE')
+        try:
+            for label in rooms:
+                username = 'Room_' + label
+                existing = conn.execute('SELECT category FROM staff_accounts WHERE username=? COLLATE NOCASE', (username,)).fetchone()
+                if existing and existing['category'] != 'rooms':
+                    raise click.ClickException('A room identifier is already assigned to another category.')
+                if not existing:
+                    conn.execute("INSERT INTO staff_accounts(username,category,content_access,force_change) VALUES(?,'rooms','teacher',0)", (username,))
+                    conn.execute('INSERT INTO teacher_directory VALUES(?,?)', (username, label))
+            identity = data.get('external_teacher_username')
+            if identity:
+                result = conn.execute("UPDATE staff_accounts SET category='external' WHERE username=? AND category IN ('teachers','external')", (identity,))
+                if result.rowcount != 1:
+                    raise click.ClickException('Teacher reclassification did not match exactly one existing account.')
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        click.echo('Private account categories provisioned; credentials preserved.')
+
+    def device():
+        token = request.cookies.get(cookie, '')
+        if not token:
+            return None
+        return db().execute('''SELECT d.*,a.active,t.first_name FROM room_devices d JOIN staff_accounts a
+            USING(username) LEFT JOIN teacher_directory t USING(username) WHERE token_hash=? AND a.category='rooms' ''',
+            (sha256(token.encode()).hexdigest(),)).fetchone()
+
+    def group_page(category, notice='', password=None):
+        rows = db().execute('''SELECT a.*,d.first_name FROM staff_accounts a
+            LEFT JOIN teacher_directory d USING(username) WHERE category=? ORDER BY username''', (category,)).fetchall()
+        sessions = {r['session_hash']: r for r in db().execute('SELECT * FROM sessions')}
+        rows = [dict(row, session_detail=signin_summary.describe(row, sessions.get(row['latest_session']), app.config['SESSION_ABSOLUTE_SECONDS'], datetime.now(timezone.utc)), display_signin=(row['last_sign_in_utc'][8:10]+'/'+row['last_sign_in_utc'][5:7]+'/'+row['last_sign_in_utc'][2:4]+' '+row['last_sign_in_utc'][11:16]) if row['last_sign_in_utc'] else 'Never signed in') for row in rows]
+        return render_template_string(PAGE, title=category.title(), category=category,
+            rooms=category == 'rooms', rows=rows, devices=db().execute('SELECT * FROM room_devices').fetchall(),
+            csrf=base_context(), notice=notice, password=password, release_version=json.loads((staff_dir / 'build-manifest.json').read_text()).get('version', ''))
+
+    @app.before_request
+    def group_directory():
+        if request.endpoint == 'admin_home' and request.args.get('role') in {'rooms', 'external'}:
+            if not g.luisa_session or g.luisa_session['role'] != 'admin':
+                abort(403)
+            return group_page(request.args['role'])
+
+    @app.post('/admin/groups/<any(rooms,external):category>/add')
+    @admin_only
+    def group_add(category):
+        require_csrf()
+        identifier = request.form.get('identifier', '').strip()
+        if category == 'rooms':
+            identifier = 'Room_' + identifier.removeprefix('Room_')
+            if not re.fullmatch(r'Room_[A-Za-z0-9_-]{1,32}', identifier):
+                abort(400)
+            access = 'teacher'
+        else:
+            identifier = identifier.casefold()
+            if not (re.fullmatch(r'[a-z][a-z0-9._-]{0,31}', identifier) or
+                    re.fullmatch(r'[a-z0-9._+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+', identifier)):
+                abort(400)
+            if identifier == 'admin' or identifier.startswith(('room_', 'test_')) or re.fullmatch(r'[0-9]{5}@marlboroughcollege\.org', identifier):
+                abort(400)
+            access = request.form.get('access')
+            if access not in {'student', 'teacher'}:
+                abort(400)
+        name = request.form.get('name', '').strip()
+        if len(name) > 80 or any(not c.isprintable() for c in name):
+            abort(400)
+        alias = identifier.removesuffix('@marlboroughcollege.org')
+        if db().execute('SELECT 1 FROM staff_accounts WHERE username=? COLLATE NOCASE OR username=? COLLATE NOCASE', (identifier, alias)).fetchone():
+            return group_page(category, 'Identifier already exists.'), 409
+        password = secrets.token_urlsafe(15) if category == 'external' else None
+        db().execute('BEGIN IMMEDIATE')
+        db().execute('''INSERT INTO staff_accounts(username,category,content_access,temporary_hash,
+            temporary_available,force_change) VALUES(?,?,?,?,?,?)''',
+            (identifier, category, access, password_hasher.hash(password) if password else None,
+             int(bool(password)), int(bool(password))))
+        db().execute('INSERT INTO teacher_directory VALUES(?,?)', (identifier, name))
+        db().commit()
+        return group_page(category, 'Account added.', password)
+
+    @app.post('/admin/groups/<any(rooms,external):category>/action')
+    @admin_only
+    def group_action(category):
+        require_csrf()
+        identifier = request.form.get('identifier', '')
+        if not db().execute('SELECT 1 FROM staff_accounts WHERE username=? AND category=?', (identifier, category)).fetchone():
+            abort(404)
+        action = request.form.get('action')
+        if action not in {'details', 'remove', 'restore', 'revoke', 'password'}:
+            abort(400)
+        name = request.form.get('name', '').strip()
+        if len(name) > 80 or any(not c.isprintable() for c in name):
+            abort(400)
+        password = None
+        db().execute('BEGIN IMMEDIATE')
+        if action == 'details':
+            access = 'teacher' if category == 'rooms' else request.form.get('access')
+            if access not in {'student', 'teacher'}:
+                abort(400)
+            db().execute('INSERT INTO teacher_directory VALUES(?,?) ON CONFLICT(username) DO UPDATE SET first_name=excluded.first_name', (identifier, name))
+            db().execute('UPDATE staff_accounts SET content_access=? WHERE username=?', (access, identifier))
+        elif action in {'remove', 'restore'}:
+            db().execute('UPDATE staff_accounts SET active=? WHERE username=?', (action == 'restore', identifier))
+        elif action == 'password':
+            if category != 'external':
+                abort(400)
+            password = temporary_password(identifier, '', 'staff_accounts', 'username', 'staff_username')
+        if action in {'remove', 'revoke'}:
+            db().execute('DELETE FROM sessions WHERE staff_username=?', (identifier,))
+            db().execute('DELETE FROM room_devices WHERE username=?', (identifier,))
+        db().commit()
+        return group_page(category, 'Account updated.', password)
+
+    @app.post('/admin/room-device')
+    @admin_only
+    def room_device_action():
+        require_csrf()
+        token = request.form.get('device', '')
+        if request.form.get('action') == 'approve':
+            db().execute('UPDATE room_devices SET approved=1 WHERE token_hash=?', (token,))
+        elif request.form.get('action') == 'revoke':
+            row = db().execute('SELECT username FROM room_devices WHERE token_hash=?', (token,)).fetchone()
+            db().execute('DELETE FROM room_devices WHERE token_hash=?', (token,))
+            if row:
+                db().execute('DELETE FROM sessions WHERE staff_username=?', (row['username'],))
+        else:
+            abort(400)
+        return redirect(url_for('admin_home', role='rooms'))
+
+    ROOM = '''<!doctype html><html lang=en><meta name=viewport content="width=device-width,initial-scale=1"><title>Luisa classroom</title>
+    <style>body{font:20px system-ui;color:#183957;max-width:600px;margin:12vh auto;padding:20px}button,input{font:inherit;padding:12px}button{background:#183957;color:white;border:0;border-radius:8px}</style>
+    <h1>Luisa classroom</h1><p>{{ message }}</p><form method=post><input type=hidden name=_csrf value="{{ csrf }}">
+    {% if approved %}<button>Enter Luisa from Room {{ display_name }}</button>{% elif not pending %}<label>Room username <input name=room value="{{ room }}" required maxlength=40></label><button>Request approval</button>{% endif %}</form>
+    <p><a href="{{ url_for('login') }}">Personal sign in</a></p></html>'''
+
+    @app.route('/room', methods=['GET', 'POST'])
+    def room_entry():
+        d = device()
+        room = request.values.get('room', '')
+        if request.method == 'POST':
+            # Public request uses the same signed login CSRF pair as ordinary sign-in.
+            if not app.extensions['room_login_csrf']():
+                abort(400)
+            if d and d['approved'] and d['active']:
+                token = new_session('staff', d['username'])
+                db().execute('UPDATE staff_accounts SET last_sign_in_utc=? WHERE username=?', (utc_text(), d['username']))
+                signin_summary.record(db(), 'staff_accounts', 'username', d['username'], digest_session(token))
+                g.luisa_session = {'must_change': False}
+                return establish(token)
+            account = db().execute("SELECT username FROM staff_accounts WHERE username=? COLLATE NOCASE AND category='rooms' AND active=1", (room,)).fetchone()
+            if not account:
+                return render_login(ROOM, 'Room unavailable.'), 400
+            if not d:
+                token = secrets.token_urlsafe(32)
+                label = secrets.token_hex(3).upper()
+                db().execute('INSERT INTO room_devices VALUES(?,?,0,?,?)', (sha256(token.encode()).hexdigest(), account['username'], label, utc_text()))
+                response = redirect(url_for('room_entry'))
+                response.set_cookie(cookie, token, secure=True, httponly=True, samesite='Strict', max_age=31536000, path=app.config['SESSION_COOKIE_PATH'])
+                return response
+        return render_login(ROOM, None, room=d['username'] if d else room,
+            approved=bool(d and d['approved'] and d['active']), pending=bool(d and not d['approved']),
+            display_name=(d['first_name'] or d['username'].removeprefix('Room_')) if d else '',
+            message=('Awaiting approval. Browser reference: ' + d['label']) if d and not d['approved'] else '')
+
+    @app.get('/room-client.js')
+    def room_client():
+        return app.response_class((Path(__file__).parent / 'room-client.js').read_text(), mimetype='application/javascript')
+
+    @app.get('/room-sw.js')
+    def room_worker():
+        # Public worker bytes contain no private content. Downloads require approved room admission.
+        response = app.response_class((Path(__file__).parent / 'room-sw.js').read_text(), mimetype='application/javascript')
+        response.headers['Service-Worker-Allowed'] = app.config['SESSION_COOKIE_PATH']
+        return response
+
+    @app.get('/room-pack')
+    def room_pack():
+        d = device()
+        if not d or not d['approved'] or not d['active'] or not is_room(db, g.luisa_session):
+            abort(403)
+        manifest = json.loads((staff_dir / 'build-manifest.json').read_text())
+        return dict(revision=manifest['revision'], device=d['token_hash'][:16], files=manifest['files'])
+
+    @app.get('/room.webmanifest')
+    def room_manifest():
+        if not is_room(db, g.luisa_session):
+            abort(403)
+        return app.response_class(json.dumps(dict(name='Luisa classroom', short_name='Luisa',
+            start_url=url_for('index'), scope=url_for('index'), display='standalone',
+            background_color='#ffffff', theme_color='#102b43',
+            icons=[dict(src=url_for('private_asset', asset='assets/luisa/icon-'+str(n)+'.png'), sizes=str(n)+'x'+str(n), type='image/png') for n in [192,512]])), mimetype='application/manifest+json')

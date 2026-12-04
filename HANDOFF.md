@@ -1,15 +1,15 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.04 -->
-**Release 1.04 · GitHub #197.**
+<!-- LUISA-REPORT-HANDOFF v1.05 -->
+**Release 1.05 · GitHub #199.**
 
-Further Mechanics 1 adds 102 Integral questions and Further Statistics 1 adds 118. Both books have worked LaTeX solutions with step-by-step reveals.
+Account management adds Rooms and External alongside Students and Teachers. Student names and class/cohort are editable while login identifiers and current sessions remain intact.
 
-By Skill offers 179 exercises at Levels 1, 2 and 3. By Textbook includes all 220 questions under their Pearson chapters. Mixed questions link to the same complete problem with chapter-specific part annotations.
+External accounts use usernames or full email addresses and administrator-assigned student or teacher content permissions, with privately issued first passwords. Access can be removed and restored in all four directories.
 
-All 37 topic assessment questions have suggested Edexcel-style mark schemes, worth 185 marks in mechanics and 247 in statistics, and can be selected in teacher Exam mode. The four unlevelled statistics exercises retain their individual difficulty ratings in practice.
+Classroom browsers require one-time administrator approval, then use remembered password-free access. Installed classroom apps prepare offline resources automatically and retry updates while preserving verified downloaded content. Offline updates, usage reporting and revocation take effect when connected.
 
-Production verification and release evidence are recorded on issue #197.
+Classroom setup and physical-board storage/readiness require owner verification. Preserve the private account database and provisioning credentials outside the public tree. Live checks, account continuity and private reclassification outcome are recorded on issue #199.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

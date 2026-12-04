@@ -1,0 +1,26 @@
+/* Automatic classroom downloads; the worker owns resumable verified packs. */
+(() => {
+  if (!('serviceWorker' in navigator) || window !== window.top) return;
+  const root = new URL('.', document.baseURI);
+  const status = document.createElement('aside');
+  status.setAttribute('role', 'status');
+  status.style.cssText = 'position:fixed;bottom:8px;right:12px;z-index:9999;background:#fff;color:#183957;border:1px solid #bd9450;border-radius:5px;padding:4px 9px;font:12px system-ui';
+  status.textContent = 'Preparing offline resources…';
+  document.body.append(status);
+  navigator.serviceWorker.addEventListener('message', event => {
+    if (event.data?.type !== 'room-status') return;
+    status.textContent = event.data.text;
+  });
+  async function update() {
+    try {
+      await navigator.storage?.persist?.();
+      const registration = await navigator.serviceWorker.register(new URL('room-sw.js', root), {scope: root.pathname});
+      await navigator.serviceWorker.ready;
+      (registration.active || registration.waiting)?.postMessage({type: 'room-update'});
+    } catch { status.textContent = 'Offline setup needs attention'; }
+  }
+  window.addEventListener('online', update);
+  window.addEventListener('offline', () => { status.textContent = 'Offline · using downloaded resources'; });
+  update();
+  setInterval(update, 15 * 60 * 1000);
+})();
