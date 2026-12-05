@@ -21,6 +21,11 @@ class RoomOfflineBrowser(unittest.TestCase):
         try:
             (f.build / 'index.html').write_text('<!doctype html><html><head><title>Room test</title></head><body><h1>Room test</h1><form><input name="_csrf" value="__LUISA_SESSION_CSRF__"></form><script src="question-bundle.js"></script></body></html>')
             (f.build / 'question-bundle.js').write_text('window.verifiedQuestion="first";')
+            for size in (192, 512):
+                relative = Path('assets/luisa') / f'icon-{size}.png'
+                destination = f.build / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes(relative.read_bytes())
             def publish(revision):
                 files = {}
                 for path in f.build.rglob('*'):
@@ -29,6 +34,9 @@ class RoomOfflineBrowser(unittest.TestCase):
                         files[str(path.relative_to(f.build))] = dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
                 (f.build / 'build-manifest.json').write_text(json.dumps(dict(edition='student', revision=revision, files=files)))
             publish('one')
+            # The production gateway freezes its allow-list at startup, after
+            # the artifact (including these real icon bytes) has been built.
+            f.app = fixtures.create_app({**f.app.config})
             f.post_form(f.admin, '/admin/groups/rooms/add', {'identifier': 'ZZ'})
             cert, key = f.root/'test.crt', f.root/'test.key'
             subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-keyout',str(key),'-out',str(cert),'-days','1','-subj','/CN=localhost'], check=True, capture_output=True)
@@ -60,8 +68,25 @@ class RoomOfflineBrowser(unittest.TestCase):
                 conn.close()
                 f.post_form(f.admin, '/admin/room-device', {'device': device, 'action': 'approve'})
                 page.reload()
+                self.assertEqual(page.locator('link[rel=manifest]').count(), 1)
                 page.get_by_role('button', name='Enter Luisa from Room ZZ').click()
                 page.wait_for_function("() => document.body.innerText.includes('Ready offline')", timeout=60000)
+                # Chrome's installation fetch omits the room session. It must
+                # receive actual metadata/icons, never a sign-in HTML redirect.
+                cdp = context.new_cdp_session(page)
+                app_manifest = cdp.send('Page.getAppManifest')
+                self.assertEqual(app_manifest['errors'], [])
+                metadata = json.loads(app_manifest['data'])
+                self.assertEqual((metadata['name'], metadata['display']), ('Luisa','standalone'))
+                anonymous = pw.request.new_context(ignore_https_errors=True)
+                for icon in metadata['icons']:
+                    image = anonymous.get(origin + icon['src'])
+                    self.assertEqual(image.status, 200)
+                    self.assertTrue(image.headers['content-type'].startswith('image/png'))
+                anonymous.dispose()
+                errors = cdp.send('Page.getInstallabilityErrors')['installabilityErrors']
+                # Temporary Playwright contexts are incognito by definition.
+                self.assertTrue(all(e['errorId'] == 'in-incognito' for e in errors), errors)
                 context.set_offline(True)
                 page.reload()
                 self.assertEqual(page.locator('h1').inner_text(), 'Room test')

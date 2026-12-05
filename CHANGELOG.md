@@ -1,3 +1,9 @@
+## Luisa v1.07
+
+- ADA classroom pages now offer valid app-installation metadata and the Luisa app icons to browser installation agents without requiring a room cookie. The app opens in a standalone window on supported browsers.
+- Only generic app metadata and two fixed branding icons are public. Teaching resources, classroom packs, accounts and class data retain their authentication and approval checks.
+- Existing room approvals, accounts, sessions, private class lists and offline packs are preserved. Cloudflare retains its existing owner app. Replace an earlier plain shortcut using Chrome’s install-app option without clearing browser data.
+
 ## Luisa v1.06
 
 - ADA internal teachers and approved classrooms have a private roulette randomiser beside GeoGebra. Opening the control visibly spins the first selection; Allow repeats is initially unchecked and Edit class shares its bottom row.

@@ -1,17 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.06 -->
-**Release 1.06 · GitHub #202.**
+<!-- LUISA-REPORT-HANDOFF v1.07 -->
+**Release 1.07 · GitHub #204.**
 
-ADA internal teachers and approved classrooms have a private roulette randomiser beside GeoGebra. Opening the control visibly spins the first selection; Allow repeats is initially unchecked and Edit class shares its bottom row.
+ADA classroom pages now offer valid app-installation metadata and the Luisa app icons to browser installation agents without requiring a room cookie. The app opens in a standalone window on supported browsers.
 
-Classes use preferred names and minimal surname letters for duplicate names. Shared server rounds prevent repeat selections across the teacher laptop and classroom board until everyone has been selected or 40 minutes elapse. Coordinated draws require connectivity; existing classroom offline teaching resources remain available.
+Only generic app metadata and two fixed branding icons are public. Teaching resources, classroom packs, accounts and class data retain their authentication and approval checks.
 
-Administrator and teacher class editors support private class lists and timetable assignments, with administrator preview-and-apply ISAMS imports and preserved manual edits. Classroom suggestions follow UK local lesson times, with the owner-approved summer adjustment from 19 April 2027 and an editable calendar.
+Existing room approvals, accounts, sessions, private class lists and offline packs are preserved. Cloudflare retains its existing owner app. Replace an earlier plain shortcut using Chrome’s install-app option without clearing browser data.
 
-Cloudflare, students and External accounts receive no randomiser or roster data. Login accounts, credentials and sessions are preserved. Main library tabs and suggested new bookmark names read Luisa on both hosts.
+The defect was reproduced in real Chrome: the browser fetched the former protected manifest without the room cookie and received sign-in HTML. Browser acceptance now checks manifest parsing, anonymous icon retrieval and the existing complete-pack/incremental-update behaviour. Publication and account-continuity evidence is recorded on issue #204.
 
-The owner-approved roster and school-number enrichment remain private. Initial import uses 55 classes and 794 memberships; no login accounts are created by class imports. Set the actual summer-term end date in Classes → School calendar; the initial end boundary is 31 August 2027. Physical-board installation and offline teaching readiness remain device checks. Live role, animation, round, import, account-continuity and recovery evidence is recorded on issue #202.
+On the classroom board, keep the approved Chrome profile, open Luisa, allow the current classroom update to complete and reload before choosing Install app. An old shortcut does not become an installed app automatically. Physical iiyama installation/fullscreen acceptance remains a device check; built-in browser support can differ.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

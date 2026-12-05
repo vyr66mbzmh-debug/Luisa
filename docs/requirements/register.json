@@ -7357,6 +7357,24 @@
       "evidence": [
         "GitHub issue #202"
       ]
+    },
+    {
+      "id": "PWA-204",
+      "scope": "ADA classroom app installation",
+      "requirement": "Provide a proper installable Luisa classroom app with the Luisa icon and standalone window while preserving authenticated content and device approval.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "origin": "Owner-reported iiyama installation failure 5 December 2026, GitHub issue #204",
+      "acceptance": [
+        "Chrome installation fetches receive a valid generic Luisa manifest and fixed 192px/512px branding icons without credentials or redirects. Publish no account, class, question, teaching resource or approval information through these metadata routes.",
+        "Use a stable application identity, deployment-prefix-safe scope/start URL and standalone display. Advertise installation from approved classroom content and approved room-entry pages. An existing plain shortcut may need replacement with the installed app; do not clear browser data or revoke approval.",
+        "Keep admission, teaching assets, offline packs and role permissions protected. Preserve existing accounts, room approvals, sessions, class lists and downloaded complete packs; Cloudflare app behaviour is unchanged.",
+        "Verify actual Chromium manifest parsing and icon retrieval, protected-route denial, existing offline updates and live host manifests. Physical iiyama installation and browser-bar suppression require confirmation on the device."
+      ],
+      "evidence": [
+        "GitHub issue #204"
+      ]
     }
   ]
 }
