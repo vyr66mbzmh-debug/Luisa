@@ -93,6 +93,7 @@
     if (!parts.some(part => label.test(part) || roman.test(part))) return null;
     let inside = false;
     const html = parts.map(part => {
+      if (/^\\noindent\b/.test(part)) { inside = false; part = part.replace(/^\\noindent\s*/, ''); }
       const m = part.match(label);
       const subpart = !m && part.match(roman);
       if (subpart) {

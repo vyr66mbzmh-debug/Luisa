@@ -673,7 +673,7 @@ def manifest_checks(p, url, role, rev, version):
 
 
 def check_moments(page, url, role):
-    evidence = json.loads((ROOT / 'docs/evidence/v087-moments.json').read_text())
+    evidence = json.loads((ROOT / 'docs/evidence/v108-moments.json').read_text())
     for record in evidence['pdfs']:
         response = live_get(page, url + record['path'])
         assert response.ok and hashlib.sha256(response.body()).hexdigest() == record['after'], record['path']

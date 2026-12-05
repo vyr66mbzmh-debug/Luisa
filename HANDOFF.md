@@ -1,17 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.07 -->
-**Release 1.07 · GitHub #204.**
+<!-- LUISA-REPORT-HANDOFF v1.08 -->
+**Release 1.08 · GitHub #206.**
 
-ADA classroom pages now offer valid app-installation metadata and the Luisa app icons to browser installation agents without requiring a room cookie. The app opens in a standalone window on supported browsers.
+The course entrance now links to classroom extensions beneath the mathematical shape. The Pirate Game uses the approved transparent ship logo, a no-repeat calling grid and complete pupil-sheet setup rules.
 
-Only generic app metadata and two fixed branding icons are public. Teaching resources, classroom packs, accounts and class data retain their authentication and approval checks.
+Teaching viewers have a gold fountain pen: write over a lightly softened slide, choose colours and widths, then tap again to clear the handwriting and reveal the next prepared step. Ink is temporary and stays out of printed materials.
 
-Existing room approvals, accounts, sessions, private class lists and offline packs are preserved. Cloudflare retains its existing owner app. Replace an earlier plain shortcut using Chrome’s install-app option without clearing browser data.
+Moments subsequent-part setup paragraphs align at the main question level in the slides and paired booklets. Source wording and answers are preserved.
 
-The defect was reproduced in real Chrome: the browser fetched the former protected manifest without the room cookie and received sign-in HTML. Browser acceptance now checks manifest parsing, anonymous icon retrieval and the existing complete-pack/incremental-update behaviour. Publication and account-continuity evidence is recorded on issue #204.
+Existing accounts, classroom approvals, class lists and offline update behaviour are preserved. The owner confirmed v1.07 installs correctly as an app on the iiyama. Actual pen feel on iiyama and iPad still needs device confirmation.
 
-On the classroom board, keep the approved Chrome profile, open Luisa, allow the current classroom update to complete and reload before choosing Install app. An old shortcut does not become an installed app automatically. Physical iiyama installation/fullscreen acceptance remains a device check; built-in browser support can differ.
+Publication, browser, print, account-preservation and notification evidence is recorded on issue #206. Classroom ink is session-only, supports pressure when supplied, and does not enter account data.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
