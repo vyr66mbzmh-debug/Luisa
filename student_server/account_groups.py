@@ -7,7 +7,7 @@ import secrets
 from pathlib import Path
 import click
 
-from flask import abort, g, redirect, render_template_string, request, url_for
+from flask import abort, g, redirect, render_template_string, request, send_file, url_for
 from .admin_view import ADMIN_PAGE
 from . import further_mechanics
 
@@ -23,7 +23,7 @@ def is_room(db, session):
 
 def decorate_room(page, csrf, scope, ticket):
     page = page.replace('</head>', f'<meta name="room-session" data-csrf="{csrf}" data-scope="{scope}" data-ticket="{ticket}"></head>')
-    return page.replace('</head>', f'<link rel="manifest" href="{url_for("room_manifest")}"><script defer src="{url_for("room_client")}"></script></head>')
+    return page.replace('</head>', f'<link rel="manifest" href="{url_for("room_manifest")}"><link rel="apple-touch-icon" href="{url_for("room_app_icon", size=192)}"><script defer src="{url_for("room_client")}"></script></head>')
 
 
 PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>
@@ -195,7 +195,7 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
             abort(400)
         return redirect(url_for('admin_home', role='rooms'))
 
-    ROOM = '''<!doctype html><html lang=en><meta name=viewport content="width=device-width,initial-scale=1"><title>Luisa classroom</title><link rel=icon href="data:,">
+    ROOM = '''<!doctype html><html lang=en><meta name=viewport content="width=device-width,initial-scale=1"><title>Luisa classroom</title><link rel=icon href="{{ url_for('room_app_icon',size=192) }}">{% if approved %}<link rel=manifest href="{{ url_for('room_manifest') }}"><link rel=apple-touch-icon href="{{ url_for('room_app_icon',size=192) }}">{% endif %}
     <style>body{font:20px system-ui;color:#183957;max-width:600px;margin:12vh auto;padding:20px}button,input{font:inherit;padding:12px}button{background:#183957;color:white;border:0;border-radius:8px}</style>
     <h1>Luisa classroom</h1><p>{{ message }}</p><form method=post><input type=hidden name=_csrf value="{{ csrf }}">
     {% if approved %}<button>Enter Luisa from Room {{ display_name }}</button>{% elif not pending %}<label>Room username <input name=room value="{{ room }}" required maxlength=40></label><button>Request approval</button>{% endif %}</form>
@@ -274,9 +274,20 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
 
     @app.get('/room.webmanifest')
     def room_manifest():
-        if not is_room(db, g.luisa_session):
-            abort(403)
-        return app.response_class(json.dumps(dict(name='Luisa classroom', short_name='Luisa',
+        # Installation agents fetch metadata without classroom cookies. Only
+        # generic branding is public; admission, content and packs stay guarded.
+        return app.response_class(json.dumps(dict(name='Luisa', short_name='Luisa', id=url_for('index'),
             start_url=url_for('index'), scope=url_for('index'), display='standalone',
             background_color='#ffffff', theme_color='#102b43',
-            icons=[dict(src=url_for('private_asset', asset='assets/luisa/icon-'+str(n)+'.png'), sizes=str(n)+'x'+str(n), type='image/png') for n in [192,512]])), mimetype='application/manifest+json')
+            icons=[dict(src=url_for('room_app_icon', size=n), sizes=str(n)+'x'+str(n), type='image/png', purpose='any') for n in [192,512]])), mimetype='application/manifest+json')
+
+    @app.get('/room-app-icon/<int:size>.png')
+    def room_app_icon(size):
+        # Never turn this into a public asset/path proxy. These two fixed brand
+        # images contain no teaching material or account-specific information.
+        if size not in (192, 512):
+            abort(404)
+        target = (staff_dir / 'assets' / 'luisa' / f'icon-{size}.png').resolve()
+        if not target.is_relative_to(staff_dir.resolve()) or not target.is_file():
+            abort(404)
+        return send_file(target, mimetype='image/png', conditional=False, etag=False, max_age=0)

@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## ADA classroom app installation v1.07
+
+Correct anonymous browser installation metadata and branding while keeping classroom content private. [Issue #204](https://github.com/vyr66mbzmh-debug/Luisa/issues/204).
+
 ## Private class randomiser v1.06
 
 Private ADA roulette, shared rounds, editable classes and timetable suggestions. [Issue #202](https://github.com/vyr66mbzmh-debug/Luisa/issues/202).

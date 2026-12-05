@@ -454,7 +454,7 @@ def create_app(overrides: dict | None = None) -> Flask:
             abort(400)
         if request.endpoint == 'session_status':
             return None
-        if request.endpoint in {'room_entry', 'room_enrol', 'room_worker', 'room_client'}:
+        if request.endpoint in {'room_entry', 'room_enrol', 'room_worker', 'room_client', 'room_manifest', 'room_app_icon'}:
             return None
         if request.path in {'/login', '/admin/login'} or request.path.endswith('/sw.js') or request.path == '/healthz':
             return None

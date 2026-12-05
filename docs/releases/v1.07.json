@@ -1,0 +1,28 @@
+{
+  "version": "1.07",
+  "previous": "1.06",
+  "date": "2026-12-05",
+  "issue": 204,
+  "note": "Restore proper ADA classroom app installation.",
+  "changes": [
+    "ADA classroom pages now offer valid app-installation metadata and the Luisa app icons to browser installation agents without requiring a room cookie. The app opens in a standalone window on supported browsers.",
+    "Only generic app metadata and two fixed branding icons are public. Teaching resources, classroom packs, accounts and class data retain their authentication and approval checks.",
+    "Existing room approvals, accounts, sessions, private class lists and offline packs are preserved. Cloudflare retains its existing owner app. Replace an earlier plain shortcut using Chrome’s install-app option without clearing browser data."
+  ],
+  "reportIntro": [
+    "ADA classroom pages now offer valid app-installation metadata and the Luisa app icons to browser installation agents without requiring a room cookie. The app opens in a standalone window on supported browsers.",
+    "Only generic app metadata and two fixed branding icons are public. Teaching resources, classroom packs, accounts and class data retain their authentication and approval checks.",
+    "Existing room approvals, accounts, sessions, private class lists and offline packs are preserved. Cloudflare retains its existing owner app. Replace an earlier plain shortcut using Chrome’s install-app option without clearing browser data."
+  ],
+  "requirements": [
+    "PWA-204"
+  ],
+  "changelog": [
+    "ADA classroom pages now offer valid app-installation metadata and the Luisa app icons to browser installation agents without requiring a room cookie. The app opens in a standalone window on supported browsers.",
+    "Only generic app metadata and two fixed branding icons are public. Teaching resources, classroom packs, accounts and class data retain their authentication and approval checks.",
+    "Existing room approvals, accounts, sessions, private class lists and offline packs are preserved. Cloudflare retains its existing owner app. Replace an earlier plain shortcut using Chrome’s install-app option without clearing browser data."
+  ],
+  "roadmapHeading": "ADA classroom app installation v1.07",
+  "roadmap": "Correct anonymous browser installation metadata and branding while keeping classroom content private. [Issue #204](https://github.com/vyr66mbzmh-debug/Luisa/issues/204).",
+  "handoff": "docs/releases/v1.07-handoff.md"
+}

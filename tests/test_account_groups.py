@@ -2,6 +2,7 @@
 import json
 import re
 import unittest
+from pathlib import Path
 
 from tests import test_student_auth as fixtures
 
@@ -97,4 +98,30 @@ class AccountGroups(unittest.TestCase):
         client = self.f.app.test_client()
         self.assertEqual(client.get('/room-sw.js', base_url='https://ada.test').status_code, 200)
         self.assertEqual(client.get('/room-pack', base_url='https://ada.test').status_code, 401)
-        self.assertIn('/login', client.get('/room.webmanifest', base_url='https://ada.test').location)
+        self.assertEqual(client.get('/room.webmanifest', base_url='https://ada.test').status_code, 200)
+
+    def test_public_install_metadata_exposes_only_branding(self):
+        client = self.f.app.test_client()
+        manifest = client.get('/room.webmanifest', base_url='https://ada.test')
+        self.assertEqual(manifest.status_code, 200)
+        self.assertEqual(manifest.mimetype, 'application/manifest+json')
+        data = manifest.json
+        self.assertEqual(set(data), {'name','short_name','id','start_url','scope','display','background_color','theme_color','icons'})
+        self.assertEqual((data['name'], data['display'], data['id'], data['start_url'], data['scope']), ('Luisa','standalone','/','/','/'))
+        prefixed = client.get('/room.webmanifest', base_url='https://ada.test', environ_overrides={'SCRIPT_NAME':'/AL'}).json
+        self.assertEqual((prefixed['id'], prefixed['start_url'], prefixed['scope']), ('/AL/','/AL/','/AL/'))
+        self.assertTrue(all(icon['src'].startswith('/AL/room-app-icon/') for icon in prefixed['icons']))
+        for size, icon in zip((192, 512), data['icons']):
+            path = Path('assets/luisa') / f'icon-{size}.png'
+            target = self.f.build / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(path.read_bytes())
+            image = client.get(icon['src'], base_url='https://ada.test')
+            self.assertEqual(image.status_code, 200)
+            self.assertEqual(image.mimetype, 'image/png')
+            self.assertEqual(image.data, path.read_bytes())
+            self.assertEqual(icon['sizes'], f'{size}x{size}')
+        self.assertEqual(client.get('/room-app-icon/193.png', base_url='https://ada.test').status_code, 404)
+        for path in ('/content/questions.json','/assets/question.png','/question-bundle.js','/admin'):
+            self.assertIn('/login', client.get(path, base_url='https://ada.test').location)
+        self.assertEqual(client.get('/room-pack', base_url='https://ada.test').status_code, 401)
