@@ -30,7 +30,7 @@ def script_sources():
 
 class ReleaseToolingTests(unittest.TestCase):
     def test_live_json_expectation_uses_exact_transformed_edition_bytes(self):
-        import qa_live
+        import artifacts
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             source = json.dumps({'text': 'Moments · exercise', 'answer': 4}).encode()
@@ -40,8 +40,8 @@ class ReleaseToolingTests(unittest.TestCase):
                 p = root / directory / 'chapter.json'; p.parent.mkdir()
                 expected = transformed if role == 'student' else source
                 p.write_bytes(expected)
-                with patch.object(qa_live, 'ROOT', root):
-                    self.assertEqual(qa_live.checked_artifact_bytes(role, 'chapter.json'), expected)
+                with patch.object(artifacts, 'ROOT', root):
+                    self.assertEqual(artifacts.checked_artifact_bytes(role, 'chapter.json'), expected)
     def test_release_tooling_is_tracked(self):
         tracked = set(subprocess.check_output(['git', '-C', str(ROOT), 'ls-files', '--cached', '--others', '--exclude-standard'], text=True).split('\n'))
         self.assertEqual([p for p in TOOLING if p not in tracked], [])

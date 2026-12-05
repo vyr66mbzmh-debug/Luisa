@@ -33,6 +33,7 @@ from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import private  # noqa: E402
 import ada as ada_tool  # noqa: E402
+from artifacts import checked_artifact_bytes  # noqa: E402
 from playwright.sync_api import sync_playwright, expect  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -670,12 +671,6 @@ def manifest_checks(p, url, role, rev, version):
         errors = report.page_errors(page, version, (ROOT / 'HANDOFF.md').read_text())
         assert not errors, errors
         ok('owner published release report has exactly one correctly titled handoff')
-
-
-def checked_artifact_bytes(role, path):
-    """Compare deployment bytes after the edition's transformations, not source serialization."""
-    directory = {'owner': 'dist', 'staff': 'dist-staff', 'student': 'dist-student'}[role]
-    return (ROOT / directory / path).read_bytes()
 
 
 def check_moments(page, url, role):
