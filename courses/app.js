@@ -25,7 +25,7 @@ const route=()=>LESSON.routes[state.path];
 const pair=()=>cycle().pairs[state.path];
 const options=(values,selected)=>Object.entries(values).map(([key,label])=>`<option value="${esc(key)}" ${key===selected?'selected':''}>${esc(label)}</option>`).join('');
 const booklet=(page=1)=>`courses/booklets/Graphs-${state.path}.pdf#page=${page}`;
-function nav(parent,label,context){$('#up').href=parent;$('#up').setAttribute('aria-label',label);$('#up').title=label;$('#location').textContent=context;document.title=context||'Mathematics'}
+function nav(parent,label,context){$('#up').href=parent;$('#up').setAttribute('aria-label',label);$('#up').title=label;$('#location').textContent=context;document.title='Luisa'}
 function classSelect(n){const y=yearRecord(n);return `<select class="class-select" aria-label="Teaching class" id="class-select">${options(Object.fromEntries(Object.entries(y.classes).map(([k,c])=>[k,c.name])),y.active)}<option value="new">Add class…</option></select>`}
 function modal(title,fields,confirm,save){
  const d=$('#dialog');d.innerHTML=`<form><h2 id="dialog-title">${title}</h2>${fields}<div class="actions"><button class="primary" type="submit">${confirm}</button><button type="button" id="cancel">Cancel</button></div></form>`;

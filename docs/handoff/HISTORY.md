@@ -2,6 +2,17 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.05 -->
+**Release 1.05 · GitHub #199.**
+
+Account management adds Rooms and External alongside Students and Teachers. Student names and class/cohort are editable while login identifiers and current sessions remain intact.
+
+External accounts use usernames or full email addresses and administrator-assigned student or teacher content permissions, with privately issued first passwords. Access can be removed and restored in all four directories.
+
+Classroom browsers require one-time administrator approval, then use remembered password-free access. Installed classroom apps prepare offline resources automatically and retry updates while preserving verified downloaded content. Offline updates, usage reporting and revocation take effect when connected.
+
+Classroom setup and physical-board storage/readiness require owner verification. Preserve the private account database and provisioning credentials outside the public tree. Live checks, account continuity and private reclassification outcome are recorded on issue #199.
+
 <!-- LUISA-REPORT-HANDOFF v1.04 -->
 **Release 1.04 · GitHub #197.**
 

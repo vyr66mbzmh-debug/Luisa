@@ -4,6 +4,7 @@ const prefix = new URL(self.registration.scope).pathname;
 const metadata = 'luisa-room-metadata-v1-' + prefix;
 const marker = new URL('room-cache-state', self.registration.scope).href;
 let working = false;
+let updateRequested = false;
 const pinUrl = id => new URL('room-pin/' + id, self.registration.scope).href;
 async function readPin(id) {
   if (!id) return null;
@@ -14,7 +15,7 @@ async function pin(id, name) {
   if (id) await (await caches.open(metadata)).put(pinUrl(id), new Response(name));
 }
 const forbidden = url => !url.href.startsWith(self.registration.scope) ||
-  /^(?:admin(?:\/|$)|login(?:\?|$)|logout(?:\?|$)|change-password|preferences|recent-chapters|session-status|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length));
+  /^(?:randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:\?|$)|logout(?:\?|$)|change-password|preferences|recent-chapters|session-status|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length));
 async function inform(text) {
   for (const client of await self.clients.matchAll()) client.postMessage({type: 'room-status', text});
 }
@@ -36,7 +37,9 @@ self.addEventListener('message', event => {
   })());
 });
 async function update() {
-  if (working) return;
+  // An online event and a manual refresh can overlap. Preserve the later
+  // request so it checks the newest manifest after the active download ends.
+  if (working) { updateRequested = true; return; }
   working = true;
   try {
     const response = await fetch(new URL('room-pack', self.registration.scope), {cache: 'no-store', redirect: 'error'});
@@ -71,7 +74,8 @@ async function update() {
       const url = new URL(path, self.registration.scope);
       if (!await staged.match(url)) {
         const previous = current?.files?.[path];
-        if (previous?.sha256 === info.sha256 && oldCache) {
+        if (previous?.sha256 === info.sha256 && oldCache &&
+            (!path.endsWith('.html') || current.htmlTransform === pack.htmlTransform)) {
           const reusable = await oldCache.match(url);
           if (reusable) { await staged.put(url, reusable); count++; continue; }
         }
@@ -95,14 +99,17 @@ async function update() {
     const helper = await fetch(helperUrl, {cache: 'no-store', redirect: 'error'});
     if (!helper.ok) throw Error('client');
     await staged.put(helperUrl, helper);
-    await (await caches.open(metadata)).put(marker, new Response(JSON.stringify({name, revision: pack.revision, files: pack.files})));
+    await (await caches.open(metadata)).put(marker, new Response(JSON.stringify({name, revision: pack.revision, files: pack.files, htmlTransform: pack.htmlTransform})));
     for (const client of await self.clients.matchAll()) if (!await readPin(client.id)) await pin(client.id, name);
     await inform('Ready offline · latest version downloaded');
     // Keep one previous complete pack so an open older lesson remains self-consistent.
     for (const old of await caches.keys()) if (old.startsWith('luisa-room-') && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old) && !pinned.has(old)) await caches.delete(old);
   } catch {
     await inform(await state() ? 'Ready offline · update will retry' : 'Download incomplete · reconnect to finish');
-  } finally { working = false; }
+  } finally {
+    working = false;
+    if (updateRequested) { updateRequested = false; await update(); }
+  }
 }
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);

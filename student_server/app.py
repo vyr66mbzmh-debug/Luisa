@@ -22,6 +22,7 @@ import pyotp
 
 from .admin_view import ADMIN_PAGE
 from . import account_groups
+from . import randomiser
 
 
 _PH = PasswordHasher()
@@ -307,6 +308,7 @@ def create_app(overrides: dict | None = None) -> Flask:
             if 'last_sign_in_utc' not in staff_columns:
                 conn.execute('ALTER TABLE staff_accounts ADD COLUMN last_sign_in_utc TEXT')
             account_groups.migrate(conn)
+            randomiser.migrate(conn)
             columns = {row['name'] for row in conn.execute('PRAGMA table_info(accounts)')}
             if 'class_code' not in columns:
                 conn.execute("ALTER TABLE accounts ADD COLUMN class_code TEXT NOT NULL DEFAULT ''")
@@ -1249,7 +1251,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         page = page.replace('__LUISA_SESSION_CSRF__', escape(base_context()))
         if account_groups.is_room(db, g.luisa_session):
             page = account_groups.decorate_room(page, base_context(), tab_scope(), offline_logout_ticket())
-        return watch_pupil_session(page)
+        return watch_pupil_session(app.extensions['picker_decorate'](page))
 
     def teaching_script(directory):
         book = further_mechanics.teaching_catalogue(teacher_access())
@@ -1288,6 +1290,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         render_login=render_login, render_admin=render_admin, staff_dir=staff_dir,
         digest_session=digest_session, signin_summary=signin_summary, utc_text=utc_text,
         password_hasher=_PH, temporary_password=temporary_password, teaching_script=teaching_script)
+    randomiser.register(app, db=db, require_csrf=require_csrf, base_context=base_context, admin_only=admin_only)
     return app
 
 

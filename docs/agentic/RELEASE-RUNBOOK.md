@@ -33,7 +33,7 @@ These steps work for any AI agent, any engine or any person, and need no earlier
    - CHANGELOG.md and docs/ROADMAP.md;
    - the HANDOFF.md release block (the old block moves to `docs/handoff/HISTORY.md`);
    - the release report.
-9. Run `python3 scripts/luisa.py gate`. It runs check, report, the unit tests, scan, privacy and build, and must pass with 0 skips. Then run the browser suites with `python3 -m unittest tests.test_papers_selection tests.papers_print_browser` (about 7 minutes; the print suite is not part of discovery, and it prints every past paper in every layout as real PDFs).
+9. Run `python3 scripts/luisa.py gate`. It runs check, report, the unit tests, scan, privacy and build, and must pass with 0 skips. Then run the browser suites with `python3 -m unittest tests.test_papers_selection tests.papers_print_browser` (about 7 minutes; the print suite is not part of discovery, and it prints every past paper in every layout as real PDFs). Then run `python3 -m unittest tests.randomiser_browser tests.room_offline_browser` for the private roulette browser acceptance. Its dedicated GitHub `browser` job installs the pinned browser dependencies; the Cloudflare build remains independent of browser installation.
 10. Dry-run QA against the local build:
     - `python3 scripts/luisa.py build`
     - In the background, `python3 scripts/luisa.py serve`, which serves `dist/` at `http://127.0.0.1:8778/`.

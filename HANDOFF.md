@@ -1,15 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.05 -->
-**Release 1.05 · GitHub #199.**
+<!-- LUISA-REPORT-HANDOFF v1.06 -->
+**Release 1.06 · GitHub #202.**
 
-Account management adds Rooms and External alongside Students and Teachers. Student names and class/cohort are editable while login identifiers and current sessions remain intact.
+ADA internal teachers and approved classrooms have a private roulette randomiser beside GeoGebra. Opening the control visibly spins the first selection; Allow repeats is initially unchecked and Edit class shares its bottom row.
 
-External accounts use usernames or full email addresses and administrator-assigned student or teacher content permissions, with privately issued first passwords. Access can be removed and restored in all four directories.
+Classes use preferred names and minimal surname letters for duplicate names. Shared server rounds prevent repeat selections across the teacher laptop and classroom board until everyone has been selected or 40 minutes elapse. Coordinated draws require connectivity; existing classroom offline teaching resources remain available.
 
-Classroom browsers require one-time administrator approval, then use remembered password-free access. Installed classroom apps prepare offline resources automatically and retry updates while preserving verified downloaded content. Offline updates, usage reporting and revocation take effect when connected.
+Administrator and teacher class editors support private class lists and timetable assignments, with administrator preview-and-apply ISAMS imports and preserved manual edits. Classroom suggestions follow UK local lesson times, with the owner-approved summer adjustment from 19 April 2027 and an editable calendar.
 
-Classroom setup and physical-board storage/readiness require owner verification. Preserve the private account database and provisioning credentials outside the public tree. Live checks, account continuity and private reclassification outcome are recorded on issue #199.
+Cloudflare, students and External accounts receive no randomiser or roster data. Login accounts, credentials and sessions are preserved. Main library tabs and suggested new bookmark names read Luisa on both hosts.
+
+The owner-approved roster and school-number enrichment remain private. Initial import uses 55 classes and 794 memberships; no login accounts are created by class imports. Set the actual summer-term end date in Classes → School calendar; the initial end boundary is 31 August 2027. Physical-board installation and offline teaching readiness remain device checks. Live role, animation, round, import, account-continuity and recovery evidence is recorded on issue #202.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

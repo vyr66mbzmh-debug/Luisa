@@ -258,7 +258,12 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
                 if path.is_file() and not path.is_symlink() and further_mechanics.permitted(relative, True):
                     raw = path.read_bytes()
                     files[further_mechanics.PREFIX + relative] = dict(sha256=sha256(raw).hexdigest(), bytes=len(raw))
-        return dict(revision=manifest['revision'], device=d['token_hash'][:16], files=files)
+        # HTML is decorated by the gateway after static packaging. Its reusable
+        # source hash alone cannot identify a change to those decorations.
+        source = Path(__file__).parent
+        transform = sha256(b''.join(name.encode()+b'\0'+(source/name).read_bytes()
+            for name in ('app.py', 'account_groups.py', 'randomiser.py'))).hexdigest()
+        return dict(revision=manifest['revision'], device=d['token_hash'][:16], files=files, htmlTransform=transform)
 
     @app.get('/room-status')
     def room_status():
