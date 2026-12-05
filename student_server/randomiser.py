@@ -72,7 +72,7 @@ def display_members(rows):
     for row in output:
         if duplicates[row['name'].casefold()] > 1:
             peers=sorted(p['id'] for p in output if original_labels[p['id']]==original_labels[row['id']])
-            row['name'] += ' (' + chr(65+peers.index(row['id'])) + ')' 
+            row['name'] += ' (' + chr(65+peers.index(row['id'])) + ')'
     return output
 
 
@@ -254,7 +254,7 @@ def register(app, *, db, require_csrf, base_context, admin_only):
 
     style = ADMIN_PAGE[ADMIN_PAGE.index('<style>'):ADMIN_PAGE.index('</style>')+8]
     header = ADMIN_PAGE[ADMIN_PAGE.index('{% macro token()'):ADMIN_PAGE.index('</header>')+9]
-    header = header.replace('<header>', '{% if admin %}<header>', 1) + '''{% else %}<header><div class=bar><a href="{{url_for('index')}}"><img class=luisa-logo src="{{url_for('private_asset',asset='assets/luisa/logo.png')}}" alt=Luisa></a><span class=context>Classes</span><form class=tools method=post action="{{url_for('logout')}}">{{token()}}<button class=luisa-signout aria-label="Sign out"><svg viewBox="0 0 24 24" width=22 height=22 fill=none stroke=currentColor stroke-width=1.8 aria-hidden=true><path d="M10 5H4v14h6m4-14 7 7-7 7M8 12h13"/></svg></button></form></div></header>{% endif %}''' 
+    header = header.replace('<header>', '{% if admin %}<header>', 1) + '''{% else %}<header><div class=bar><a href="{{url_for('index')}}"><img class=luisa-logo src="{{url_for('private_asset',asset='assets/luisa/logo.png')}}" alt=Luisa></a><span class=context>Classes</span><form class=tools method=post action="{{url_for('logout')}}">{{token()}}<button class=luisa-signout aria-label="Sign out"><svg viewBox="0 0 24 24" width=22 height=22 fill=none stroke=currentColor stroke-width=1.8 aria-hidden=true><path d="M10 5H4v14h6m4-14 7 7-7 7M8 12h13"/></svg></button></form></div></header>{% endif %}'''
     page = '''<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Classes · Luisa</title>''' + style + '''</head><body>''' + header + '''<main><h1>Classes</h1><nav>{% if admin %}<a href="{{url_for('admin_home')}}">Account management</a>{% endif %}<a href="{{url_for('index')}}">Luisa library</a></nav>
 {% if notice %}<p class=notice role=status>{{notice}}</p>{% endif %}
 {% if admin %}<div class=utilities><details class=card><summary>Refresh from ISAMS</summary><p>Import class lists first, then the timetable. A preview appears before anything changes. Manual edits are preserved.</p><p><strong>Class lists:</strong> Teaching Manager → View Teaching Sets Lists → Mathematics → Select all sets → Preferred Name, Surname and School Number → Excel (sets.xlsx).</p><p><strong>Timetable:</strong> Timetable Manager → Timetable Spreadsheets → Department Teacher Spreadsheet → Mathematics → Export to Excel (master_spreadsheet.xlsx).</p><form method=post action="{{url_for('picker_import_preview')}}" enctype=multipart/form-data>{{token()}}<label>Spreadsheet type<select name=kind><option value=sets>Class lists</option><option value=timetable>Department teacher timetable</option></select></label><label>Excel workbook<input type=file name=workbook accept=.xlsx required></label><button>Preview refresh</button></form></details>
