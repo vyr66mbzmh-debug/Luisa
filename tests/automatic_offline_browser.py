@@ -21,7 +21,7 @@ class AutomaticOfflineBrowser(unittest.TestCase):
   with tempfile.TemporaryDirectory() as folder:
    root=Path(folder);requests=[];fail=set()
    for name in ['sw.js','automatic-downloads.js']:shutil.copy(ROOT/name,root/name)
-   (root/'index.html').write_text('<!doctype html><head><meta charset="utf-8"><script defer src="automatic-downloads.js"></script></head><body><h1>Offline fixture</h1><script src="bundle.js"></script></body>')
+   (root/'index.html').write_text('<!doctype html><head><meta charset="utf-8"><script defer src="automatic-downloads.js"></script></head><body><h1>Offline fixture</h1><button style="position:fixed;bottom:8px;right:12px;width:260px;height:40px" onclick="window.continued=true">Continue lesson</button><script src="bundle.js"></script></body>')
    (root/'bundle.js').write_text('window.edition="one";');(root/'lesson.pdf').write_bytes(b'%PDF-first')
    def publish(revision):
     files={p.name:{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in root.iterdir() if p.name not in {'sw.js','offline-catalogue.json'}}
@@ -38,6 +38,7 @@ class AutomaticOfflineBrowser(unittest.TestCase):
    try:
     with sync_playwright() as w:
      b=w.chromium.launch(channel=os.environ.get('LUISA_BROWSER_CHANNEL','chrome'));context=b.new_context();p=context.new_page();base=f'http://127.0.0.1:{server.server_port}/';p.goto(base)
+     p.get_by_role('button',name='Continue lesson').click();self.assertTrue(p.evaluate('window.continued'))
      expect(p.get_by_role('button',name='Enable automatic downloads')).to_be_visible();p.get_by_role('button',name='Enable automatic downloads').click();expect(p.locator('#automatic-offline-status')).to_contain_text('Ready offline',timeout=30000)
      p.evaluate("window.transferMessages=[];new MutationObserver(()=>transferMessages.push(document.getElementById('automatic-offline-status').textContent)).observe(document.getElementById('automatic-offline-status'),{childList:true})")
      (root/'lesson.pdf').write_bytes(b'%PDF-second');two=publish('two');requests.clear();p.evaluate('window.dispatchEvent(new Event("online"))')
@@ -89,7 +90,7 @@ class AutomaticOfflineBrowser(unittest.TestCase):
     # An unchanged private generation must repair corrupted non-HTML bytes.
     p.evaluate("""async()=>{const m=await caches.open('luisa-teacher-metadata-v1-/');const a=await(await m.match(location.origin+'/room-cache-state')).json();await(await caches.open(a.name)).put(location.origin+'/question-bundle.js',new Response('CORRUPT'));}""")
     p.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
-    p.wait_for_function("async()=>{const m=await caches.open('luisa-teacher-metadata-v1-/');const a=await(await m.match(location.origin+'/room-cache-state')).json();return (await(await(await caches.open(a.name)).match(location.origin+'/question-bundle.js')).text()).includes('personalLesson');}",timeout=30000)
+    p.wait_for_function("async()=>{const m=await caches.open('luisa-teacher-metadata-v1-/');const a=await(await m.match(location.origin+'/room-cache-state')).json();const r=await(await caches.open(a.name)).match(location.origin+'/question-bundle.js');return !!r&&(await r.text()).includes('personalLesson');}",timeout=30000)
     # Browser logout, including an in-flight reconnect update, clears private downloads.
     p.evaluate("""async()=>{const csrf=document.querySelector('meta[name="room-session"]').dataset.csrf;await fetch('logout',{method:'POST',body:new URLSearchParams({_csrf:csrf})});}""")
     self.assertFalse(p.evaluate("async()=> (await caches.keys()).some(k=>k.startsWith('luisa-teacher-'))"))

@@ -5,7 +5,7 @@
   const personal = new URL(document.currentScript.src).searchParams.get('mode') === 'teacher';
   const status = document.createElement('aside');
   status.setAttribute('role', 'status');
-  status.style.cssText = 'position:fixed;bottom:8px;right:12px;z-index:9999;background:#fff;color:#183957;border:1px solid #bd9450;border-radius:5px;padding:4px 9px;font:12px system-ui';
+  status.style.cssText = 'position:fixed;bottom:8px;right:12px;z-index:9999;background:#fff;color:#183957;border:1px solid #bd9450;border-radius:5px;padding:4px 9px;font:12px system-ui;pointer-events:none';
   status.textContent = 'Preparing offline resources…';
   document.body.append(status);
   navigator.serviceWorker.addEventListener('message', event => {
