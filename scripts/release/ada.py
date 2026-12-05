@@ -232,7 +232,7 @@ runpy.run_path({new + '/src/student_server/group_schema.py'!r})['migrate'](c)
 c.execute('CREATE TABLE IF NOT EXISTS pupil_preferences (school_number TEXT NOT NULL REFERENCES accounts(school_number) ON DELETE CASCADE, module TEXT NOT NULL, state TEXT NOT NULL, PRIMARY KEY(school_number, module))')
 c.execute('CREATE TABLE IF NOT EXISTS staff_preferences (username TEXT NOT NULL REFERENCES staff_accounts(username) ON DELETE CASCADE, module TEXT NOT NULL, state TEXT NOT NULL, PRIMARY KEY(username, module))')
 c.commit()
-assert c.execute('PRAGMA integrity_check').fetchone()==('ok',)
+assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
 c.close()
 """)
     start = private.layout('startScript')
