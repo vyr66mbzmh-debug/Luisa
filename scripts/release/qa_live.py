@@ -672,6 +672,12 @@ def manifest_checks(p, url, role, rev, version):
         ok('owner published release report has exactly one correctly titled handoff')
 
 
+def checked_artifact_bytes(role, path):
+    """Compare deployment bytes after the edition's transformations, not source serialization."""
+    directory = {'owner': 'dist', 'staff': 'dist-staff', 'student': 'dist-student'}[role]
+    return (ROOT / directory / path).read_bytes()
+
+
 def check_moments(page, url, role):
     evidence = json.loads((ROOT / 'docs/evidence/v108-moments.json').read_text())
     for record in evidence['pdfs']:
@@ -679,7 +685,7 @@ def check_moments(page, url, role):
         assert response.ok and hashlib.sha256(response.body()).hexdigest() == record['after'], record['path']
     deck = 'resources/teaching/v003/applied-year-2/chapter-04.json'
     response = live_get(page, url + deck)
-    assert response.ok and response.body() == (ROOT / deck).read_bytes(), deck
+    assert response.ok and response.body() == checked_artifact_bytes(role, deck), deck
     page.goto(url + 'teaching-lesson-viewer.html?book=maths-applied-year-2&chapter=4&slide=28')
     expect(page.locator('#slide-select option')).to_have_count(evidence['slides'])
     expect(page.locator('#lesson-title')).to_have_text('Exercise 4C · page 79')

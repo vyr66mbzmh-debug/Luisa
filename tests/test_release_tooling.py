@@ -6,6 +6,8 @@ import re
 import subprocess
 import sys
 import unittest
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +29,19 @@ def script_sources():
 
 
 class ReleaseToolingTests(unittest.TestCase):
+    def test_live_json_expectation_uses_exact_transformed_edition_bytes(self):
+        import qa_live
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = json.dumps({'text': 'Moments · exercise', 'answer': 4}).encode()
+            transformed = (json.dumps(json.loads(source), ensure_ascii=False, separators=(',', ':')) + '\n').encode()
+            self.assertNotEqual(source, transformed)
+            for role, directory in [('owner','dist'),('staff','dist-staff'),('student','dist-student')]:
+                p = root / directory / 'chapter.json'; p.parent.mkdir()
+                expected = transformed if role == 'student' else source
+                p.write_bytes(expected)
+                with patch.object(qa_live, 'ROOT', root):
+                    self.assertEqual(qa_live.checked_artifact_bytes(role, 'chapter.json'), expected)
     def test_release_tooling_is_tracked(self):
         tracked = set(subprocess.check_output(['git', '-C', str(ROOT), 'ls-files', '--cached', '--others', '--exclude-standard'], text=True).split('\n'))
         self.assertEqual([p for p in TOOLING if p not in tracked], [])

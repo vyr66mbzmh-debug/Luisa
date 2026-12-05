@@ -454,7 +454,7 @@ def create_app(overrides: dict | None = None) -> Flask:
             abort(400)
         if request.endpoint == 'session_status':
             return None
-        if request.endpoint in {'room_entry', 'room_enrol', 'room_worker', 'room_client', 'room_manifest', 'room_app_icon'}:
+        if request.endpoint in {'room_entry', 'room_enrol', 'room_worker', 'room_client', 'room_manifest', 'room_app_icon', 'room_favicon'}:
             return None
         if request.path in {'/login', '/admin/login'} or request.path.endswith('/sw.js') or request.path == '/healthz':
             return None
@@ -493,7 +493,7 @@ def create_app(overrides: dict | None = None) -> Flask:
                 g.room_restored = token
         public = {'login', 'admin_login', 'service_worker', 'health'}
         endpoint = request.endpoint
-        if endpoint in {'room_pack', 'room_status'} and g.luisa_session is None:
+        if endpoint in {'room_pack', 'room_status', 'teacher_pack', 'teacher_status'} and g.luisa_session is None:
             abort(401)
         if endpoint not in public and g.luisa_session is None:
             if request.path.startswith('/admin'):
@@ -1251,6 +1251,8 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         page = page.replace('__LUISA_SESSION_CSRF__', escape(base_context()))
         if account_groups.is_room(db, g.luisa_session):
             page = account_groups.decorate_room(page, base_context(), tab_scope(), offline_logout_ticket())
+        elif account_groups.automatic_teacher(db, g.luisa_session):
+            page = account_groups.decorate_room(page, base_context(), tab_scope(), offline_logout_ticket(), personal=True)
         return watch_pupil_session(app.extensions['picker_decorate'](page))
 
     def teaching_script(directory):

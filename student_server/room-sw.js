@@ -1,13 +1,17 @@
 /* Approved classroom-only cache. Never cache account, admin or sign-in routes. */
 'use strict';
 const prefix = new URL(self.registration.scope).pathname;
-const metadata = 'luisa-room-metadata-v1-' + prefix;
+const personal = new URL(self.location.href).searchParams.get('mode') === 'teacher';
+const family = personal ? 'luisa-teacher-' : 'luisa-room-';
+const metadata = family + 'metadata-v1-' + prefix;
 const marker = new URL('room-cache-state', self.registration.scope).href;
 let working = false;
 let updateRequested = false;
+let admissionEpoch = 0, requestedEpoch = 0;
 const pinUrl = id => new URL('room-pin/' + id, self.registration.scope).href;
 async function readPin(id) {
   if (!id) return null;
+  if (!(await caches.keys()).includes(metadata)) return null;
   const response = await (await caches.open(metadata)).match(pinUrl(id));
   return response ? response.text() : null;
 }
@@ -15,19 +19,31 @@ async function pin(id, name) {
   if (id) await (await caches.open(metadata)).put(pinUrl(id), new Response(name));
 }
 const forbidden = url => !url.href.startsWith(self.registration.scope) ||
-  /^(?:randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:\?|$)|logout(?:\?|$)|change-password|preferences|recent-chapters|session-status|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length));
+  (url.pathname !== new URL('room-client.js',self.registration.scope).pathname &&
+  /^(?:randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:[/?]|$)|logout(?:[/?]|$)|change-password|preferences|recent-chapters|session-status|teacher-(?:pack|status)|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length)));
 async function inform(text) {
   for (const client of await self.clients.matchAll()) client.postMessage({type: 'room-status', text});
 }
 async function state() {
+  if (!(await caches.keys()).includes(metadata)) return null;
   const response = await (await caches.open(metadata)).match(marker);
   return response ? response.json() : null;
 }
 async function clear() {
-  for (const name of await caches.keys()) if (name.startsWith('luisa-room-') && name.endsWith('-' + prefix)) await caches.delete(name);
+  admissionEpoch++;
+  for (const name of await caches.keys()) if ((name.startsWith('luisa-room-')||name.startsWith('luisa-teacher-')) && name.endsWith('-' + prefix)) await caches.delete(name);
+}
+async function lockPersonal() {
+  admissionEpoch++;
+  const current=await state();
+  if(current)await(await caches.open(metadata)).put(marker,new Response(JSON.stringify({...current,locked:true})));
 }
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', event => event.waitUntil((async()=>{
+  const other=personal?'luisa-room-':'luisa-teacher-';
+  for(const name of await caches.keys())if(name.startsWith(other)&&name.endsWith('-'+prefix))await caches.delete(name);
+  await self.clients.claim();
+})()));
 self.addEventListener('message', event => {
   if (event.data?.type === 'room-revoke') event.waitUntil(clear());
   if (event.data?.type === 'room-update') event.waitUntil((async () => {
@@ -39,16 +55,21 @@ self.addEventListener('message', event => {
 async function update() {
   // An online event and a manual refresh can overlap. Preserve the later
   // request so it checks the newest manifest after the active download ends.
-  if (working) { updateRequested = true; return; }
+  if (working) { updateRequested = true; requestedEpoch = admissionEpoch; return; }
   working = true;
+  const epoch = admissionEpoch;
+  let stagedName = null;
   try {
-    const response = await fetch(new URL('room-pack', self.registration.scope), {cache: 'no-store', redirect: 'error'});
-    if ([401, 403].includes(response.status)) { await clear(); await inform('Classroom approval required'); return; }
+    const response = await fetch(new URL(personal?'teacher-pack':'room-pack', self.registration.scope), {cache: 'no-store', redirect: 'error'});
+    if ([401, 403].includes(response.status)) {
+      if(personal&&response.status===401)await lockPersonal();else await clear();
+      await inform(personal?'Sign in to prepare offline resources':'Classroom approval required');return;
+    }
     if (!response.ok) throw Error('manifest');
     const pack = await response.json();
+    if (epoch !== admissionEpoch) return;
     const current = await state();
-    const name = 'luisa-room-' + pack.device + '-' + pack.revision + '-' + prefix;
-    if (current?.name === name) { await inform('Ready offline · up to date'); return; }
+    const name = family + pack.device + '-' + pack.revision + '-' + (pack.htmlTransform || 'legacy').slice(0,12) + '-' + prefix;
     // Retain the active complete pack while preparing its replacement. Remove older
     // rollback packs first so later updates never require three full libraries.
     const live = new Set((await self.clients.matchAll()).map(client => client.id));
@@ -59,25 +80,45 @@ async function update() {
       if (live.has(id)) pinned.add(await (await metadataCache.match(key)).text());
       else await metadataCache.delete(key);
     }
-    for (const old of await caches.keys()) if (old.startsWith('luisa-room-') && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old) && !pinned.has(old)) await caches.delete(old);
+    for (const old of await caches.keys()) if (old.startsWith(family) && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old) && !pinned.has(old)) await caches.delete(old);
     const staged = await caches.open(name);
+    stagedName = name;
     const entries = Object.entries(pack.files).filter(([path]) => !forbidden(new URL(path, self.registration.scope)));
     const oldCache = current && await caches.open(current.name);
+    const reusable = new Set();
+    const present = new Set((await staged.keys()).map(key=>key.url));
+    // Recheck completeness even at the same revision: evicted files must be repaired.
+    if(current?.name===name&&entries.every(([path])=>present.has(new URL(path,self.registration.scope).href))){
+      if(current.locked)await(await caches.open(metadata)).put(marker,new Response(JSON.stringify({...current,locked:false})));
+      await inform('Ready offline · up to date');return;
+    }
+    let examined=0;
+    for(const[path,info]of entries){
+      const url=new URL(path,self.registration.scope);
+      if(present.has(url.href))continue;
+      if(current?.files?.[path]?.sha256===info.sha256&&oldCache&&(!path.endsWith('.html')||current.htmlTransform===pack.htmlTransform)&&await oldCache.match(url))reusable.add(path);
+      if(++examined%100===0)await inform('Checking saved files…');
+    }
+    let transferTotal=entries.filter(([path])=>!present.has(new URL(path,self.registration.scope).href)&&!reusable.has(path)).length,transferred=0;
     const estimate = await navigator.storage.estimate();
     const needed = entries.reduce((n, [, info]) => n + info.bytes, 0);
     if (estimate.quota && estimate.quota - estimate.usage < needed * 1.1) {
       await inform(current ? 'Ready offline · more storage needed for update' : 'More storage needed for offline download');
       return;
     }
-    let count = 0;
+    await inform(transferTotal?'Downloading updates · 0/'+transferTotal+' files':'Checking saved files…');
     for (const [path, info] of entries) {
+      if (epoch !== admissionEpoch) throw Error('admission changed');
       const url = new URL(path, self.registration.scope);
       if (!await staged.match(url)) {
-        const previous = current?.files?.[path];
-        if (previous?.sha256 === info.sha256 && oldCache &&
-            (!path.endsWith('.html') || current.htmlTransform === pack.htmlTransform)) {
+        if (reusable.has(path)) {
           const reusable = await oldCache.match(url);
-          if (reusable) { await staged.put(url, reusable); count++; continue; }
+          if (reusable) {
+            const bytes=await reusable.clone().arrayBuffer();
+            const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+            if(path.endsWith('.html')||(hash===info.sha256&&bytes.byteLength===info.bytes)){await staged.put(url,reusable);continue;}
+          }
+          transferTotal++;
         }
         const asset = await fetch(url, {cache: 'no-store', redirect: 'error'});
         if (!asset.ok) throw Error('download');
@@ -87,66 +128,75 @@ async function update() {
           const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(x => x.toString(16).padStart(2, '0')).join('');
           if (hash !== info.sha256 || bytes.byteLength !== info.bytes) throw Error('integrity');
         }
+        if (epoch !== admissionEpoch) throw Error('admission changed');
         await staged.put(url, asset);
+        transferred++;
+        await inform('Downloading updates · '+transferred+'/'+transferTotal+' files');
       }
-      count++;
-      if (count % 25 === 0) await inform('Downloading offline resources · ' + count + '/' + entries.length);
     }
     // The root URL and index.html are the same content but distinct cache keys.
     const index = await staged.match(new URL('index.html', self.registration.scope));
     if (index) await staged.put(self.registration.scope, index);
-    const helperUrl = new URL('room-client.js', self.registration.scope);
-    const helper = await fetch(helperUrl, {cache: 'no-store', redirect: 'error'});
-    if (!helper.ok) throw Error('client');
-    await staged.put(helperUrl, helper);
+    if (epoch !== admissionEpoch) throw Error('admission changed');
     await (await caches.open(metadata)).put(marker, new Response(JSON.stringify({name, revision: pack.revision, files: pack.files, htmlTransform: pack.htmlTransform})));
+    if(epoch!==admissionEpoch){await caches.delete(name);await caches.delete(metadata);return;}
     for (const client of await self.clients.matchAll()) if (!await readPin(client.id)) await pin(client.id, name);
     await inform('Ready offline · latest version downloaded');
     // Keep one previous complete pack so an open older lesson remains self-consistent.
-    for (const old of await caches.keys()) if (old.startsWith('luisa-room-') && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old) && !pinned.has(old)) await caches.delete(old);
+    for (const old of await caches.keys()) if (old.startsWith(family) && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old) && !pinned.has(old)) await caches.delete(old);
   } catch {
+    if(epoch!==admissionEpoch){if(stagedName)await caches.delete(stagedName);return;}
     await inform(await state() ? 'Ready offline · update will retry' : 'Download incomplete · reconnect to finish');
   } finally {
     working = false;
-    if (updateRequested) { updateRequested = false; await update(); }
+    if (updateRequested) { const retry=requestedEpoch===admissionEpoch;updateRequested = false;if(retry)await update(); }
   }
 }
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
   if (/^login(?:[?\/]|$)/.test(url.href.slice(self.registration.scope.length))) {
-    event.respondWith((async () => { await clear(); return fetch(event.request); })());
+    event.respondWith((async () => {
+      if(!personal){await clear();return fetch(event.request);}
+      // Expired AL sessions retain fingerprint-matched bytes, but none can be
+      // served while locked. A different successful login clears them entirely.
+      await lockPersonal();const response=await fetch(event.request);
+      if(event.request.method==='POST'&&response.ok){const text=await response.clone().text();if(!text.includes('<meta name="personal-offline" content="AL">'))await clear();}
+      return response;
+    })());
     return;
   }
   if (/^logout(?:[?\/]|$)/.test(url.href.slice(self.registration.scope.length))) {
     event.respondWith((async () => {
       try {
         const response = await fetch(event.request);
-        if (!(response.redirected && new URL(response.url).pathname.endsWith('/room'))) await clear();
+        if (personal || !(response.redirected && new URL(response.url).pathname.endsWith('/room'))) await clear();
         return response;
       } catch {
-        return new Response('Cannot contact Luisa to sign out. Downloaded classroom resources remain available.', {status:503, headers:{'Content-Type':'text/plain'}});
+        return new Response('Cannot contact Luisa to sign out. Downloaded resources remain available.', {status:503, headers:{'Content-Type':'text/plain'}});
       }
     })());
     return;
   }
   if (event.request.method !== 'GET' || (forbidden(url) && !url.pathname.endsWith('/room-client.js'))) return;
   event.respondWith((async () => {
-    const selected = await state();
+    let selected = await state();
+    if(selected?.locked)selected=null;
     if (event.request.mode === 'navigate' && selected) {
       if (event.resultingClientId) await pin(event.resultingClientId, selected.name);
       if (event.clientId) await pin(event.clientId, selected.name);
     }
     if (event.request.mode !== 'navigate') {
       const pinnedName = await readPin(event.clientId);
-      const pinnedCache = pinnedName && await caches.open(pinnedName);
+      const pinnedCache = selected && pinnedName && await caches.open(pinnedName);
       const cached = pinnedCache && await pinnedCache.match(event.request);
       if (cached) return cached;
     }
     try {
       const response = await fetch(event.request);
-      if (response.redirected && new URL(response.url).pathname.endsWith('/login')) { await clear(); return response; }
+      if (response.redirected && new URL(response.url).pathname.endsWith('/login')) { if(personal)await lockPersonal();else await clear();return response; }
       if (response.status >= 500) throw Error('temporary service failure');
+      if(personal&&event.request.mode==='navigate'&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')&&!(await response.clone().text()).includes('<meta name="personal-offline" content="AL">')){await clear();return response;}
       if (event.request.mode === 'navigate' && response.ok && selected) {
         const releaseCache = await caches.open(selected.name);
         const pageUrl = new URL(url); pageUrl.search = '';
@@ -167,6 +217,7 @@ self.addEventListener('fetch', event => {
       return response;
     } catch {
       const current = await state();
+      if(current?.locked)return new Response('Sign in to unlock the saved personal library.',{status:503,headers:{'Content-Type':'text/plain'}});
       const packName = event.request.mode === 'navigate' ? current?.name : (await readPin(event.clientId) || current?.name);
       const cached = packName && await (await caches.open(packName)).match(url.href.split('#')[0]);
       if (cached) return cached;
