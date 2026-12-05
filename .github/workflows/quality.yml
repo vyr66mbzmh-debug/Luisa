@@ -64,7 +64,7 @@ jobs:
       - name: Install Chromium and system dependencies
         run: python3 -m playwright install --with-deps chromium
       - name: Check teaching ink, games, private randomiser and room packs in real Chromium
-        run: python3 -m unittest tests.teaching_ink_browser tests.randomiser_browser tests.room_offline_browser -v
+        run: python3 -m unittest tests.teaching_ink_browser tests.automatic_offline_browser tests.randomiser_browser tests.room_offline_browser -v
   scan:
     runs-on: ubuntu-24.04
     timeout-minutes: 5

@@ -7439,6 +7439,57 @@
       "evidence": [
         "GitHub issue #206"
       ]
+    },
+    {
+      "id": "RES-209",
+      "scope": "Teaching ink, all slide viewers",
+      "requirement": "Implement approved Navy shelf tools, smooth fixed-width ink, hold-to-tidy shapes and one-second laser trace.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "origin": "Owner instruction 5 December 2026, GitHub issue #209",
+      "acceptance": [
+        "Fuller four pens, three highlighters, rubber without pink-cap halo, paper/rubber clear-page and rounded gold selection line. Toolbar replaces title while writing; fixed3px pen, no width or clear-all menu.",
+        "One-second stationary hold tidies confidently recognised lines/circles/rectangles/triangles; unsure marks unchanged. Laser red glow/white core remains while pressed then disappears1second afterlift.",
+        "Pen/finger/broadcontact routing where browser identifies devices; ignore resting palm during active pen contact; manual fallback when hardware indistinguishable. No unsupported Pencil barrel-doubletap claim.",
+        "Clear current page only; discard all session ink on leaving chapter, including bfcache. Retain toggle clear-and-next reveal, 15% veil, keyboard/navigation protection and clean print. Physical acceptance remains with owner."
+      ],
+      "evidence": [
+        "GitHub issue #209"
+      ]
+    },
+    {
+      "id": "PWA-209",
+      "scope": "Cloudflare owner and ADA AL automatic offline",
+      "requirement": "Automatic file-fingerprint downloads with bottom-right counter for AL and opt-in Cloudflare devices.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "origin": "Owner instruction 5 December 2026, GitHub issue #209",
+      "acceptance": [
+        "First download prepares available library, later requests only new/changed/missing or corrupt files; counter distinguishes transfers from local reuse.",
+        "Keep complete old generation during interruptions; retry/resume safely, update onopen/reconnect/periodicwhileopen. iPad foreground limitation documented.",
+        "AL retains normal credentials; endpoints restricted to active internal AL. Expired-session caches remain locked until AL signs in again, then reuse existing bytes; explicit logout or a different account clears private downloads. Denied admission locks or clears resources, and only active internal AL can unlock them. Room/public/student identities remain isolated.",
+        "Cloudflare local enablement once per browser, shares manual offline generation; manual downloads also incremental. Existing rooms keep verified cache and gain accurate transfer counter."
+      ],
+      "evidence": [
+        "GitHub issue #209"
+      ]
+    },
+    {
+      "id": "OPS-208",
+      "scope": "Live release QA",
+      "requirement": "Compare Moments chapter bytes with checked role-specific built artifact.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "origin": "Owner instruction 5 December 2026, GitHub issue #209 and #208",
+      "acceptance": [
+        "Keep exactbytecomparison, HTTPsuccess, all fingerprint/reveal/alignment/access checks; add serialization-regression coverage."
+      ],
+      "evidence": [
+        "GitHub issue #209"
+      ]
     }
   ]
 }

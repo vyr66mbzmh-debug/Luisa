@@ -2,6 +2,7 @@
 import functools
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
+import math
 from pathlib import Path
 import threading
 import unittest
@@ -47,7 +48,7 @@ class TeachingInkBrowser(unittest.TestCase):
             page.goto(self.base+'teaching-lesson-viewer.html?book=maths-applied-year-2&chapter=4&slide=24')
             page.locator('#slide-content .source-slide').wait_for()
             before=page.locator('[aria-expanded=true]').count()
-            page.locator('#slide-pen').click();page.get_by_label('Pen colour',exact=True).select_option('#b5272d')
+            page.locator('#slide-pen').click();page.get_by_role('button',name='Red pen',exact=True).click()
             c=page.locator('.slide-ink');r=c.bounding_box();x,y=r['x']+200,r['y']+300
             page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+200,y+30,steps=20);page.mouse.up()
             alpha=c.evaluate('(e)=>{const d=e.getContext("2d").getImageData(0,0,e.width,e.height).data;return d.some((v,i)=>i%4===3&&v>0)}')
@@ -56,7 +57,7 @@ class TeachingInkBrowser(unittest.TestCase):
             c.dispatch_event('wheel',{'deltaX':150,'deltaY':0,'bubbles':True,'cancelable':True})
             self.assertEqual(page.locator('#slide-select').input_value(),selected)
             page.locator('#slide-region').focus();page.keyboard.press('Space');self.assertEqual(page.locator('[aria-expanded=true]').count(),before)
-            page.emulate_media(media='print');self.assertFalse(c.is_visible());page.emulate_media(media='screen')
+            page.emulate_media(media='print');self.assertFalse(c.is_visible());self.assertTrue(page.locator('#lesson-title').is_visible());page.emulate_media(media='screen')
             page.locator('#slide-pen').focus();page.keyboard.press('Space');self.assertTrue(page.locator('.ink-tools').is_hidden())
             self.assertGreater(page.locator('[aria-expanded=true]').count(),before)
             self.assertFalse(c.evaluate('(e)=>{const d=e.getContext("2d").getImageData(0,0,e.width,e.height).data;return d.some((v,i)=>i%4===3&&v>0)}'))
@@ -76,6 +77,67 @@ class TeachingInkBrowser(unittest.TestCase):
                 page.goto(self.base+name)
                 page.locator('#slide-pen').wait_for()
                 self.assertEqual(page.locator('#slide-pen').count(),1,name)
+        finally:page.close()
+
+    def test_fixed_tools_shape_holds_laser_and_leaving_chapter(self):
+        page=self.browser.new_page(viewport={'width':1440,'height':900})
+        try:
+            page.goto(self.base+'teaching-lesson-viewer.html?book=maths-applied-year-2&chapter=4&slide=24')
+            page.locator('#slide-content .source-slide').wait_for();page.locator('#slide-pen').click()
+            self.assertTrue(page.locator('#lesson-title').is_hidden())
+            self.assertEqual(page.locator('[data-ink=pen]').count(),4)
+            self.assertEqual(page.locator('[data-ink=highlight]').count(),3)
+            self.assertEqual(page.locator('.ink-tools select').count(),0)
+            self.assertEqual(page.get_by_role('button',name='Clear all slides').count(),0)
+            c=page.locator('.slide-ink');r=c.bounding_box();x,y=r['x']+250,r['y']+250
+            for name,points in {
+                'Circle':[(x+60*math.cos(i*2*math.pi/48),y+60*math.sin(i*2*math.pi/48)) for i in range(49)],
+                'Rectangle':[(x-70,y-45),(x+70,y-45),(x+70,y+45),(x-70,y+45),(x-70,y-45)],
+                'Triangle':[(x,y-55),(x+70,y+45),(x-70,y+45),(x,y-55)],
+                'Line':[(x-70,y),(x+70,y+40)],
+            }.items():
+                page.get_by_role('button',name='Clear page',exact=True).click();page.mouse.move(*points[0]);page.mouse.down()
+                for p in points[1:]:page.mouse.move(*p,steps=4)
+                from playwright.sync_api import expect
+                expect(page.locator('.ink-notice')).to_have_text(name+' tidied',timeout=2500)
+                page.mouse.up()
+            page.get_by_role('button',name='Clear page',exact=True).click();page.get_by_role('button',name='Laser',exact=True).click()
+            page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+150,y+30,steps=12)
+            laser=page.locator('.slide-laser');pixels='(c)=>c.getContext("2d").getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)'
+            page.wait_for_timeout(1300);self.assertTrue(laser.evaluate(pixels),'held laser must not expire')
+            page.mouse.up();page.wait_for_timeout(1200);self.assertFalse(laser.evaluate(pixels),'lifted laser must expire')
+            page.get_by_role('button',name='Black pen',exact=True).click();page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+130,y+20,steps=10);page.mouse.up()
+            self.assertGreaterEqual(c.evaluate('(c)=>c.width/c.getBoundingClientRect().width'),1.99)
+            page.locator('#library').click();page.go_back();page.locator('#slide-pen').wait_for()
+            self.assertFalse(page.locator('.slide-ink').evaluate(pixels),'returning to chapter must not restore ink')
+            for width in [1920,1024,768,390]:
+                page.set_viewport_size({'width':width,'height':900});page.locator('#slide-pen').click()
+                self.assertTrue(page.locator('header').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'),width)
+                page.locator('#slide-pen').click()
+        finally:page.close()
+
+    def test_reported_pen_finger_and_broad_hand_inputs(self):
+        page=self.browser.new_page(viewport={'width':1440,'height':900},has_touch=True)
+        try:
+            page.goto(self.base+'teaching-lesson-viewer.html?book=maths-applied-year-2&chapter=4&slide=24')
+            page.locator('#slide-content .source-slide').wait_for();page.locator('#slide-pen').click()
+            c=page.locator('.slide-ink');r=c.bounding_box();x,y=r['x']+200,r['y']+260;cdp=page.context.new_cdp_session(page)
+            def pen(kind,px,py):
+                cdp.send('Input.dispatchMouseEvent',dict(type=kind,x=px,y=py,button='left',buttons=0 if kind=='mouseReleased' else 1,pointerType='pen',force=.5))
+            def touch(kind,px,py,radius=5):
+                cdp.send('Input.dispatchTouchEvent',dict(type=kind,touchPoints=[] if kind=='touchEnd' else [dict(x=px,y=py,radiusX=radius,radiusY=radius,force=1,id=7)]))
+            def alpha(px,py):
+                page.wait_for_timeout(40)
+                return c.evaluate('(c,p)=>{const r=c.getBoundingClientRect();return c.getContext("2d").getImageData(Math.round((p.x-r.left)*c.width/r.width),Math.round((p.y-r.top)*c.height/r.height),1,1).data[3]}',dict(x=px,y=py))
+            pen('mousePressed',x,y);pen('mouseMoved',x+120,y);pen('mouseReleased',x+120,y)
+            self.assertGreater(alpha(x+60,y),240,'pen writes opaque ink')
+            touch('touchStart',x,y+60);touch('touchMove',x+120,y+60);touch('touchEnd',x+120,y+60)
+            self.assertTrue(50<alpha(x+60,y+60)<110,'finger highlights after pen recognition')
+            touch('touchStart',x,y,24);touch('touchMove',x+120,y,24);touch('touchEnd',x+120,y,24)
+            self.assertEqual(alpha(x+60,y),0,'reported broad hand erases')
+            pen('mousePressed',x,y+100);pen('mouseMoved',x+120,y+100)
+            touch('touchStart',x+60,y+100,24);touch('touchEnd',x+60,y+100,24);pen('mouseReleased',x+120,y+100)
+            self.assertGreater(alpha(x+60,y+100),240,'resting palm must not erase during pen contact')
         finally:page.close()
 
 if __name__=='__main__':unittest.main()

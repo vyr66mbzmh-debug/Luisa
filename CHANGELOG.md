@@ -1,3 +1,10 @@
+## Luisa v1.09
+
+- Teaching ink now uses the approved Navy shelf with four pens, three highlighters, clear-page illustration and rounded gold selection underline. Smooth fixed-width strokes replace fountain variation; the toolbar occupies the title while writing.
+- One-second shape holding tidies confidently recognised lines, circles, rectangles and triangles. The red/white laser lasts throughout contact and disappears one second after lift. Temporary ink clears when leaving the chapter and stays out of print.
+- Automatic offline downloads are enabled for ADA teacher AL and offered once per Cloudflare browser. File fingerprints reuse saved resources, transfer only new/changed/missing files and show a bottom-right transfer counter, retaining complete copies through interrupted updates.
+- Gesture shortcuts depend on reported browser pen/touch/contact data; physical iPad/iiyama acceptance remains with the owner. Existing accounts and room approvals are preserved. The Moments live verifier uses checked edition bytes; teaching content and booklets are unchanged.
+
 ## Luisa v1.08
 
 - The course entrance now links to classroom extensions beneath the mathematical shape. The Pirate Game uses the approved transparent ship logo, a no-repeat calling grid and complete pupil-sheet setup rules.

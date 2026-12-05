@@ -373,3 +373,6 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-game-206'></a>GAME-206 | Implement the approved 7 by 7 calling grid and owner-supplied transparent ship logo. | Pirate Game | implemented | partially_checked |
 | <a name='req-res-206'></a>RES-206 | Gold fountain-pen toggle: write over a softened slide, then tap again to clear ink and reveal the next prepared teaching step. | All teaching slide viewers | implemented | partially_checked |
 | <a name='req-res-207'></a>RES-207 | Outdent the setup for subsequent parts, including displayed pages24,27,34, without changing exercise wording. | Moments teaching chapter and both booklets | implemented | partially_checked |
+| <a name='req-res-209'></a>RES-209 | Implement approved Navy shelf tools, smooth fixed-width ink, hold-to-tidy shapes and one-second laser trace. | Teaching ink, all slide viewers | implemented | partially_checked |
+| <a name='req-pwa-209'></a>PWA-209 | Automatic file-fingerprint downloads with bottom-right counter for AL and opt-in Cloudflare devices. | Cloudflare owner and ADA AL automatic offline | implemented | partially_checked |
+| <a name='req-ops-208'></a>OPS-208 | Compare Moments chapter bytes with checked role-specific built artifact. | Live release QA | implemented | partially_checked |

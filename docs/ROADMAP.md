@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Teaching ink and automatic offline updates v1.09
+
+Deliver approved ink tools, shape holding, laser and fingerprint-based automatic downloads for AL and Cloudflare. [Issue #209](https://github.com/vyr66mbzmh-debug/Luisa/issues/209).
+
 ## Teaching ink and classroom extensions v1.08
 
 Add the approved Pirate Game and fountain-pen slide mode; correct Moments preamble indentation. [Issue #206](https://github.com/vyr66mbzmh-debug/Luisa/issues/206).

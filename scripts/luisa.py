@@ -417,6 +417,8 @@ def build(root=ROOT, output=None, profile='owner'):
                 raise ValueError('Missing or ambiguous library version link: ' + name)
         if profile != 'owner':
             path = Path(name)
+            if name == 'automatic-downloads.js':
+                continue
             if name in restricted_urls or (path.suffix.lower() == '.pdf' and hashlib.sha256(content).hexdigest() in restricted_hashes):
                 continue
             if path.name == 'offline.html' or path.name.startswith('offline') or path.name == 'manifest.webmanifest':
@@ -428,6 +430,8 @@ def build(root=ROOT, output=None, profile='owner'):
                 content = content.replace(b'<a href="courses/booklets/Teacher-answer-key.pdf" target="_blank" rel="noopener">Answers</a>', b'')
         from course_entrance import owner_page
         name, content = owner_page(name, content)
+        if profile == 'owner' and Path(name).suffix == '.html' and len(Path(name).parts) == 1:
+            content = content.replace(b'</head>', b'<script defer src="automatic-downloads.js"></script></head>', 1)
         target = output / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)

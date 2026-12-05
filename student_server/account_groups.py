@@ -21,9 +21,18 @@ def is_room(db, session):
         (session['staff_username'],)).fetchone())
 
 
-def decorate_room(page, csrf, scope, ticket):
+def automatic_teacher(db, session):
+    """Owner-authorised personal offline admission; never infer from teacher access alone."""
+    return bool(session and session.get('role') == 'staff' and not session.get('must_change') and
+        db().execute("SELECT 1 FROM staff_accounts WHERE username=? COLLATE NOCASE AND username='AL' COLLATE NOCASE AND category='teachers' AND active=1 AND force_change=0",
+                     (session.get('staff_username'),)).fetchone())
+
+
+def decorate_room(page, csrf, scope, ticket, personal=False):
     page = page.replace('</head>', f'<meta name="room-session" data-csrf="{csrf}" data-scope="{scope}" data-ticket="{ticket}"></head>')
-    return page.replace('</head>', f'<link rel="manifest" href="{url_for("room_manifest")}"><link rel="apple-touch-icon" href="{url_for("room_app_icon", size=192)}"><script defer src="{url_for("room_client")}"></script></head>')
+    mode = '?mode=teacher' if personal else ''
+    marker = '<meta name="personal-offline" content="AL">' if personal else ''
+    return page.replace('</head>', f'{marker}<link rel="manifest" href="{url_for("room_manifest")}"><link rel="apple-touch-icon" href="{url_for("room_app_icon", size=192)}"><script defer src="{url_for("room_client")}{mode}"></script></head>')
 
 
 PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>
@@ -241,13 +250,11 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         response.headers['Service-Worker-Allowed'] = app.config['SESSION_COOKIE_PATH']
         return response
 
-    @app.get('/room-pack')
-    def room_pack():
-        d = device()
-        if not d or not d['approved'] or not d['active'] or not is_room(db, g.luisa_session):
-            abort(403)
+    def offline_pack(identity):
         manifest = json.loads((staff_dir / 'build-manifest.json').read_text())
         files = dict(manifest['files'])
+        helper = (Path(__file__).parent / 'room-client.js').read_bytes()
+        files['room-client.js'] = dict(sha256=sha256(helper).hexdigest(), bytes=len(helper))
         if (staff_dir / 'teaching-catalogue.js').is_file():
             emitted = teaching_script(staff_dir).encode()
             files['teaching-catalogue.js'] = dict(sha256=sha256(emitted).hexdigest(), bytes=len(emitted))
@@ -263,7 +270,26 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         source = Path(__file__).parent
         transform = sha256(b''.join(name.encode()+b'\0'+(source/name).read_bytes()
             for name in ('app.py', 'account_groups.py', 'randomiser.py'))).hexdigest()
-        return dict(revision=manifest['revision'], device=d['token_hash'][:16], files=files, htmlTransform=transform)
+        return dict(revision=manifest['revision'], device=identity, files=files, htmlTransform=transform)
+
+    @app.get('/room-pack')
+    def room_pack():
+        d = device()
+        if not d or not d['approved'] or not d['active'] or not is_room(db, g.luisa_session):
+            abort(403)
+        return offline_pack(d['token_hash'][:16])
+
+    @app.get('/teacher-pack')
+    def teacher_pack():
+        if not automatic_teacher(db, g.luisa_session):
+            abort(403)
+        return offline_pack('teacher-AL')
+
+    @app.get('/teacher-status')
+    def teacher_status():
+        if not automatic_teacher(db, g.luisa_session):
+            abort(403)
+        return '', 204
 
     @app.get('/room-status')
     def room_status():
@@ -291,3 +317,9 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         if not target.is_relative_to(staff_dir.resolve()) or not target.is_file():
             abort(404)
         return send_file(target, mimetype='image/png', conditional=False, etag=False, max_age=0)
+
+    @app.get('/favicon.ico')
+    def room_favicon():
+        # A browser's implicit favicon request must not redirect to login and
+        # rotate the login CSRF cookie while the user is completing the form.
+        return room_app_icon(192)

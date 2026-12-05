@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.08 -->
+**Release 1.08 · GitHub #206.**
+
+The course entrance now links to classroom extensions beneath the mathematical shape. The Pirate Game uses the approved transparent ship logo, a no-repeat calling grid and complete pupil-sheet setup rules.
+
+Teaching viewers have a gold fountain pen: write over a lightly softened slide, choose colours and widths, then tap again to clear the handwriting and reveal the next prepared step. Ink is temporary and stays out of printed materials.
+
+Moments subsequent-part setup paragraphs align at the main question level in the slides and paired booklets. Source wording and answers are preserved.
+
+Existing accounts, classroom approvals, class lists and offline update behaviour are preserved. The owner confirmed v1.07 installs correctly as an app on the iiyama. Actual pen feel on iiyama and iPad still needs device confirmation.
+
+Publication, browser, print, account-preservation and notification evidence is recorded on issue #206. Classroom ink is session-only, supports pressure when supplied, and does not enter account data.
+
 <!-- LUISA-REPORT-HANDOFF v1.07 -->
 **Release 1.07 · GitHub #204.**
 
