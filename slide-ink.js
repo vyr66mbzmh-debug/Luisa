@@ -10,7 +10,7 @@
   pen.setAttribute('aria-label', 'Write on slide'); pen.title = 'Write on slide';
   pen.setAttribute('aria-pressed', 'false');
   pen.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 7 11-7 7-7-7 7-11Zm0 0v9m-3 6h6"/><circle cx="12" cy="13" r="1.5"/></svg>';
-  const download = actions.querySelector('a[href="offline.html"]');
+  const download = actions.querySelector('a[aria-label="Offline downloads"]');
   if (download) download.replaceWith(pen); else actions.insertBefore(pen, actions.querySelector('#slide-calculator') || null);
   const layer = document.createElement('canvas');
   layer.className = 'slide-ink'; layer.setAttribute('aria-label', 'Handwriting layer');
