@@ -14,7 +14,7 @@ async function pin(id, name) {
   if (id) await (await caches.open(metadata)).put(pinUrl(id), new Response(name));
 }
 const forbidden = url => !url.href.startsWith(self.registration.scope) ||
-  /^(?:admin(?:\/|$)|login(?:\?|$)|logout(?:\?|$)|change-password|preferences|recent-chapters|session-status|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length));
+  /^(?:randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:\?|$)|logout(?:\?|$)|change-password|preferences|recent-chapters|session-status|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length));
 async function inform(text) {
   for (const client of await self.clients.matchAll()) client.postMessage({type: 'room-status', text});
 }

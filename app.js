@@ -77,7 +77,7 @@ async function navigate(s,record=true){
  try{window.history.replaceState(null,'','#'+hash);}catch{}
  // NAV-091: an explicit destination, or a change the user makes, is this account's latest By skill selection.
  if(window.LUISA_RESUME&&!window.LUISA_RESUME.leaving&&(openedExplicitly||window.LUISA_RESUME.touched()))window.LUISA_RESUME.save('skill',{course:next.course,book:next.book,topic:next.topic,skill:next.skill,question:next.question});
- document.title=`Luisa · ${r.skill.code} · Question ${next.question}`;
+ document.title='Luisa';
  renderMath($('question'));renderMath($('solution'));
  renderSolution();
 }

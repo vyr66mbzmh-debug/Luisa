@@ -1,3 +1,10 @@
+## Luisa v1.06
+
+- ADA internal teachers and approved classrooms have a private roulette randomiser beside GeoGebra. Opening the control visibly spins the first selection; Allow repeats is initially unchecked and Edit class shares its bottom row.
+- Classes use preferred names and minimal surname letters for duplicate names. Shared server rounds prevent repeat selections across the teacher laptop and classroom board until everyone has been selected or 40 minutes elapse. Coordinated draws require connectivity; existing classroom offline teaching resources remain available.
+- Administrator and teacher class editors support private class lists and timetable assignments, with administrator preview-and-apply ISAMS imports and preserved manual edits. Classroom suggestions follow UK local lesson times, with the owner-approved summer adjustment from 19 April 2027 and an editable calendar.
+- Cloudflare, students and External accounts receive no randomiser or roster data. Login accounts, credentials and sessions are preserved. Main library tabs and suggested new bookmark names read Luisa on both hosts.
+
 ## Luisa v1.05
 
 - Account management adds Rooms and External alongside Students and Teachers. Student names and class/cohort are editable while login identifiers and current sessions remain intact.

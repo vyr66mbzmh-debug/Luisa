@@ -7321,6 +7321,42 @@
       "evidence": [
         "GitHub issue #199"
       ]
+    },
+    {
+      "id": "ADM-202",
+      "scope": "Private ADA class randomiser and ISAMS imports",
+      "requirement": "Provide a private roulette picker for internal teachers and approved classrooms with shared temporary no-repeat rounds and editable imported classes.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "origin": "Owner-approved design and publication instruction 5 December 2026, GitHub issue #202",
+      "acceptance": [
+        "Only internal teachers and approved Rooms receive randomiser controls, scripts, class data or draw endpoints. Deny students, External accounts even with teacher content permission, admin-as-teaching session and public Cloudflare. Keep real data and exports outside Git and artifacts.",
+        "Gold roulette icon immediately left of GeoGebra on library and teaching pages. Opening visibly animates the first draw after initial wheel paint; subsequent spins animate too. Class label sits left of selector. One bottom row contains Allow repeats (unchecked initially) and Edit class, with no remaining-count or reset-time labels.",
+        "Server atomically selects an eligible pupil and shares temporary round state for each class/lesson across teacher and classroom sessions. Exclude drawn pupils until all have been chosen or 40 minutes from round start; allow repeats explicitly. No permanent pupil draw history or analytics. Online coordinated draws fail closed on connectivity loss; classroom content packs remain usable offline.",
+        "Admin previews and refreshes ISAMS teacher timetable and set-list XLSX imports, with documented export steps, validation and explicit apply. Preserve private manually edited preferred names/assignments during refresh; reconcile changes explicitly. Imports never create or alter login accounts/passwords. Teachers can set up and edit their assigned classes.",
+        "Use five ASCII digits for school numbers, owner-confirmed private enrichment for existing sets, preferred names plus surname initial only for duplicate first names and two letters if necessary. Prefer supplied resolved-email names except explicit correction to retain Will. Full surnames used transiently for matching are not stored; unrelated rich-workbook data is ignored.",
+        "Display simplified class names as instructed while preserving original unique set IDs and distinguishing Maths/Further Maths with coincident short labels. Interpret 23 as L6 only for school year 2026–27.",
+        "Use Europe/London room/day/period lookup and manual override. Periods start 08:40,09:25,10:10,11:15,12:00,12:45,16:30,17:15 and last40min. From19April2027 during configured summer term, Mon/Wed/FriP7/P8 start14:30/15:15. No automatic class in breaks or ambiguous slots; term calendar remains editable."
+      ],
+      "evidence": [
+        "GitHub issue #202"
+      ]
+    },
+    {
+      "id": "NAV-202",
+      "scope": "Main library browser and bookmark title",
+      "requirement": "Use Luisa as the main website page title and suggested new bookmark name across ADA and Cloudflare.",
+      "priority": "P2",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "origin": "Owner instruction 5 December 2026, GitHub issue #202",
+      "acceptance": [
+        "Main library document titles say Luisa. Existing manually saved browser bookmark names remain browser-owned."
+      ],
+      "evidence": [
+        "GitHub issue #202"
+      ]
     }
   ]
 }

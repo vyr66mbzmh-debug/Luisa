@@ -55,6 +55,7 @@ td{display:grid;grid-template-columns:minmax(100px,35%) 1fr;gap:8px;padding:4px 
 {% if teacher_password or temp_password %}<section class="password-box" aria-label="Temporary password">
 <p>{% if teacher_password %}Give this temporary password to teacher {{ new_teacher }} privately.{% else %}Give this temporary password to pupil {{ temp_school_number }} privately.{% endif %} Copy it before leaving this page. It works until their first successful sign-in or until you replace it.</p>
 <div class="copy-line"><code>{{ teacher_password or temp_password }}</code><button type="button" id="copy-password">Copy password</button><span id="copy-status" role="status"></span></div></section>{% endif %}
+<p><a href="{{ url_for('picker_admin_editor') }}">Classes and timetable</a></p>
 <div class="utilities">
 {% if role=='teachers' %}
 <details class="card"><summary>Add teacher</summary><form method="post" action="{{ url_for('add_teacher') }}">{{ token() }}
