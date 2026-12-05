@@ -64,7 +64,7 @@ jobs:
       - name: Install Chromium and system dependencies
         run: python3 -m playwright install --with-deps chromium
       - name: Check private randomiser in real Chromium
-        run: python3 -m unittest tests.randomiser_browser -v
+        run: python3 -m unittest tests.randomiser_browser tests.room_offline_browser -v
   scan:
     runs-on: ubuntu-24.04
     timeout-minutes: 5

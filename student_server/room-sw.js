@@ -71,7 +71,8 @@ async function update() {
       const url = new URL(path, self.registration.scope);
       if (!await staged.match(url)) {
         const previous = current?.files?.[path];
-        if (previous?.sha256 === info.sha256 && oldCache) {
+        if (previous?.sha256 === info.sha256 && oldCache &&
+            (!path.endsWith('.html') || current.htmlTransform === pack.htmlTransform)) {
           const reusable = await oldCache.match(url);
           if (reusable) { await staged.put(url, reusable); count++; continue; }
         }
@@ -95,7 +96,7 @@ async function update() {
     const helper = await fetch(helperUrl, {cache: 'no-store', redirect: 'error'});
     if (!helper.ok) throw Error('client');
     await staged.put(helperUrl, helper);
-    await (await caches.open(metadata)).put(marker, new Response(JSON.stringify({name, revision: pack.revision, files: pack.files})));
+    await (await caches.open(metadata)).put(marker, new Response(JSON.stringify({name, revision: pack.revision, files: pack.files, htmlTransform: pack.htmlTransform})));
     for (const client of await self.clients.matchAll()) if (!await readPin(client.id)) await pin(client.id, name);
     await inform('Ready offline · latest version downloaded');
     // Keep one previous complete pack so an open older lesson remains self-consistent.

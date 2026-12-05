@@ -60,9 +60,20 @@ class RoomOfflineBrowser(unittest.TestCase):
                 self.assertEqual(page.evaluate('window.verifiedQuestion'), 'first')
                 context.set_offline(False)
                 # Change exactly one question file. Record network fetches during the update.
+                # Simulate metadata from the earlier gateway, which did not
+                # fingerprint its HTML decoration. Only HTML must be refreshed.
+                context.set_offline(False)
+                page.evaluate("""async () => {
+                    const cache=await caches.open('luisa-room-metadata-v1-/');
+                    const key=location.origin+'/room-cache-state';
+                    const data=await (await cache.match(key)).json();
+                    delete data.htmlTransform;
+                    await cache.put(key,new Response(JSON.stringify(data)));
+                }""")
                 (f.build / 'question-bundle.js').write_text('window.verifiedQuestion="second";')
                 publish('two')
                 before = requests.count('/content/questions.json')
+                before_html = requests.count('/index.html')
                 requested = []
                 page.on('request', lambda request: requested.append(request.url))
                 page.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
@@ -72,6 +83,7 @@ class RoomOfflineBrowser(unittest.TestCase):
                     time.sleep(.1)
                 self.assertEqual(page.evaluate("async () => {const c=await caches.open('luisa-room-metadata-v1-/');return (await (await c.match(location.origin+'/room-cache-state')).json()).revision;}"), 'two')
                 self.assertEqual(requests.count('/content/questions.json'), before)
+                self.assertGreater(requests.count('/index.html'), before_html)
                 context.set_offline(True)
                 self.assertIn('first', page.evaluate("() => fetch('question-bundle.js').then(r=>r.text())"))
                 context.set_offline(False)
