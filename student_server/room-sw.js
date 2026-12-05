@@ -87,21 +87,34 @@ async function update() {
     const oldCache = current && await caches.open(current.name);
     const reusable = new Set();
     const present = new Set((await staged.keys()).map(key=>key.url));
-    // Recheck completeness even at the same revision: evicted files must be repaired.
+    // Cached non-HTML bytes, including an interrupted stage, must still match
+    // the manifest. HTML is authenticated/decorated and keyed by htmlTransform.
+    async function valid(cache,url,path,info){
+      const response=await cache.match(url);if(!response)return false;
+      if(path.endsWith('.html'))return true;
+      const bytes=await response.arrayBuffer();
+      if(bytes.byteLength!==info.bytes)return false;
+      const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+      return hash===info.sha256;
+    }
+    let examined=0;
+    for(const[path,info]of entries){
+      if(epoch!==admissionEpoch)throw Error('admission changed');
+      const url=new URL(path,self.registration.scope);
+      if(present.has(url.href)&&!await valid(staged,url,path,info)){await staged.delete(url);present.delete(url.href);}
+      if(!present.has(url.href)&&current?.files?.[path]?.sha256===info.sha256&&oldCache&&(!path.endsWith('.html')||current.htmlTransform===pack.htmlTransform)&&await valid(oldCache,url,path,info))reusable.add(path);
+      if(++examined%100===0)await inform('Checking saved files…');
+    }
+    if(epoch!==admissionEpoch)throw Error('admission changed');
     if(current?.name===name&&entries.every(([path])=>present.has(new URL(path,self.registration.scope).href))){
       if(current.locked)await(await caches.open(metadata)).put(marker,new Response(JSON.stringify({...current,locked:false})));
       await inform('Ready offline · up to date');return;
     }
-    let examined=0;
-    for(const[path,info]of entries){
-      const url=new URL(path,self.registration.scope);
-      if(present.has(url.href))continue;
-      if(current?.files?.[path]?.sha256===info.sha256&&oldCache&&(!path.endsWith('.html')||current.htmlTransform===pack.htmlTransform)&&await oldCache.match(url))reusable.add(path);
-      if(++examined%100===0)await inform('Checking saved files…');
-    }
     let transferTotal=entries.filter(([path])=>!present.has(new URL(path,self.registration.scope).href)&&!reusable.has(path)).length,transferred=0;
     const estimate = await navigator.storage.estimate();
-    const needed = entries.reduce((n, [, info]) => n + info.bytes, 0);
+    // Charge only additional destinations, including local copies. Verified
+    // staged bytes already consume storage and must not be charged a second time.
+    const needed = entries.reduce((n,[path,info])=>n+(present.has(new URL(path,self.registration.scope).href)?0:info.bytes),0);
     if (estimate.quota && estimate.quota - estimate.usage < needed * 1.1) {
       await inform(current ? 'Ready offline · more storage needed for update' : 'More storage needed for offline download');
       return;

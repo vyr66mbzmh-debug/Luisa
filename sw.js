@@ -23,6 +23,23 @@ async function download(ids,send,all=false){
  const packs=[...selected].map(id=>{const p=d.packs.find(p=>p.id===id);if(!p)throw Error('A previously downloaded chapter is no longer available. The previous copy has been kept.');return p;});
  const files=[...new Set([...d.shared,...packs.flatMap(p=>p.files)])];
  for(const path of files){safePath(path);if(!d.files[path]||!Number.isSafeInteger(d.files[path].bytes)||!/^[a-f0-9]{64}$/.test(d.files[path].sha256))throw Error('Invalid file inventory');}
+ // Even an unchanged release must check saved bytes, not just cache keys.
+ // Keep the same complete generation when all fingerprints still match.
+ send({type:'progress',done:0,total:0,filesDone:0,filesTotal:0,checking:true});
+ if(old?.revision===d.revision&&Object.keys(old.packs).length===packs.length){
+   let intact=true,checked=0;
+   for(const path of files){
+     if(++checked%100===0)send({type:'progress',done:0,total:0,filesDone:0,filesTotal:0,checking:true});
+     const locations=d.shared.includes(path)?[old.shell]:packs.filter(p=>p.files.includes(path)).map(p=>old.packs[p.id]?.cache);
+     for(const name of locations){
+       const r=name&&await(await caches.open(name)).match(safePath(path));
+       const bytes=r&&await r.arrayBuffer();
+       if(!bytes||bytes.byteLength!==d.files[path].bytes||await hash(bytes)!==d.files[path].sha256){intact=false;break;}
+     }
+     if(!intact)break;
+   }
+   if(intact){send({type:'complete',generation:old.id,status:await status(),catalogue:d});return;}
+ }
  const signature=await hash(new TextEncoder().encode(packs.map(p=>p.id).sort().join('\n')));
  let pending=await read('pending');
  if(pending?.revision!==d.revision||pending.signature!==signature){

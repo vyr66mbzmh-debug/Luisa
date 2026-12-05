@@ -53,7 +53,7 @@ class AutomaticOfflineBrowser(unittest.TestCase):
      fail.clear();requests.clear();context.set_offline(False);p.evaluate('window.dispatchEvent(new Event("online"))');expect(p.locator('#automatic-offline-status')).to_contain_text('Ready offline',timeout=30000);p.reload();self.assertEqual(p.evaluate("fetch('lesson.pdf').then(r=>r.text())"),'%PDF-third');self.assertEqual(requests.count('/lesson.pdf'),1);self.assertNotIn('/bundle.js',requests)
      # Corrupt saved bytes need a network replacement during the next update.
      p.evaluate("""async()=>{const m=await caches.open('luisa-offline-v1-%2F-meta');const a=await(await m.match(location.origin+'/__offline/active')).json();await(await caches.open(a.shell)).put(location.origin+'/bundle.js',new Response('broken'));}""")
-     publish('four');requests.clear();p.evaluate('window.dispatchEvent(new Event("online"))');expect(p.locator('#automatic-offline-status')).to_contain_text('latest version downloaded',timeout=30000);self.assertEqual(requests.count('/bundle.js'),1)
+     requests.clear();p.evaluate('window.dispatchEvent(new Event("online"))');expect(p.locator('#automatic-offline-status')).to_contain_text('latest version downloaded',timeout=30000);self.assertEqual(requests.count('/bundle.js'),1)
      # An older saved HTML page receives the opt-in bootstrap in its response,
      # without mutating its original cached bytes or losing offline navigation.
      p.evaluate("""async()=>{const m=await caches.open('luisa-offline-v1-%2F-meta');const a=await(await m.match(location.origin+'/__offline/active')).json();const c=await caches.open(a.shell);const r=await c.match(location.origin+'/index.html');const text=(await r.text()).replace('<script defer src="automatic-downloads.js"></script>','');await c.put(location.origin+'/index.html',new Response(text,{headers:{'Content-Type':'text/html; charset=utf-8'}}));}""")
@@ -86,6 +86,10 @@ class AutomaticOfflineBrowser(unittest.TestCase):
     context.set_offline(True);self.assertEqual(p.evaluate("fetch('resources/printouts/sample.pdf').then(r=>r.status)"),503);context.set_offline(False)
     p.locator('[name=email]').fill('AL');p.locator('[name=password]').fill(password);p.get_by_role('button',name='Sign in',exact=True).click();expect(p.get_by_role('status').last).to_contain_text('Ready offline',timeout=30000)
     restored=p.evaluate(cache_state);self.assertEqual(restored['name'],saved);self.assertFalse(restored.get('locked',False))
+    # An unchanged private generation must repair corrupted non-HTML bytes.
+    p.evaluate("""async()=>{const m=await caches.open('luisa-teacher-metadata-v1-/');const a=await(await m.match(location.origin+'/room-cache-state')).json();await(await caches.open(a.name)).put(location.origin+'/question-bundle.js',new Response('CORRUPT'));}""")
+    p.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
+    p.wait_for_function("async()=>{const m=await caches.open('luisa-teacher-metadata-v1-/');const a=await(await m.match(location.origin+'/room-cache-state')).json();return (await(await(await caches.open(a.name)).match(location.origin+'/question-bundle.js')).text()).includes('personalLesson');}",timeout=30000)
     # Browser logout, including an in-flight reconnect update, clears private downloads.
     p.evaluate("""async()=>{const csrf=document.querySelector('meta[name="room-session"]').dataset.csrf;await fetch('logout',{method:'POST',body:new URLSearchParams({_csrf:csrf})});}""")
     self.assertFalse(p.evaluate("async()=> (await caches.keys()).some(k=>k.startsWith('luisa-teacher-'))"))

@@ -18,8 +18,6 @@
    text('Checking offline updates…');await navigator.storage?.persist?.();const registered=await registration();
    if(registered.waiting){text('App update ready · close and reopen Luisa');return;}
    const worker=(await navigator.serviceWorker.ready).active;if(!worker)throw Error('Worker unavailable');
-   const [snapshot,catalogue]=await Promise.all([request(worker,'status'),request(worker,'catalogue')]);
-   if(snapshot.active?.revision===catalogue.catalogue.revision&&snapshot.packs.length===catalogue.catalogue.packs.length&&snapshot.packs.every(p=>p.ready)){text('Ready offline · up to date');return;}
    await request(worker,'download',{ids:[],all:true},p=>text(p.checking?'Checking saved files…':p.filesTotal?'Downloading updates · '+p.filesDone+'/'+p.filesTotal+' files':'Checking saved files…'));
    await request(worker,'cleanup');
    text('Ready offline · latest version downloaded');
