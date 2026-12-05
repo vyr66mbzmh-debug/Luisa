@@ -114,15 +114,17 @@
       meta=await api('meta');if(opening!==epoch)return;select.replaceChildren();
       for(const row of meta.classes){const option=document.createElement('option');option.value=row.code;option.textContent=row.label;select.append(option);}
       if(!meta.classes.length){result.textContent='No classes assigned';edit.href=meta.editor;return;}
-      let saved='';try{saved=sessionStorage.getItem('luisa-picker-class')||'';}catch{}
-      if(meta.suggested)select.value=meta.suggested;
-      else if(meta.classes.some(c=>c.code===saved))select.value=saved;
+      let saved='',savedLesson='';try{const raw=sessionStorage.getItem('luisa-picker-class')||'';try{const record=JSON.parse(raw);saved=record.code||'';savedLesson=record.lesson||'';}catch{saved=raw;}}catch{}
+      const validSaved=meta.classes.some(c=>c.code===saved);
+      if(validSaved&&savedLesson===meta.lesson)select.value=saved;
+      else if(meta.suggested)select.value=meta.suggested;
+      else if(validSaved&&(!savedLesson||savedLesson===meta.lesson))select.value=saved;
       else {const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose class';select.prepend(placeholder);select.value='';pupils=[];wheel.replaceChildren();result.textContent='Choose a class';edit.href=meta.editor;return;}
       await loadClass();await paint();await wait(180);if(!menu.hidden&&opening===epoch)choose();
     }catch(e){result.textContent='Unable to load classes';fail(e.message);}
   };
   spin.onclick=choose;
-  select.onchange=async()=>{if(busy||!select.value)return;select.disabled=true;try{sessionStorage.setItem('luisa-picker-class',select.value);}catch{}epoch++;try{await loadClass();select.disabled=false;await paint();choose();}catch(e){select.disabled=false;fail(e.message);}};
+  select.onchange=async()=>{if(busy||!select.value)return;select.disabled=true;try{sessionStorage.setItem('luisa-picker-class',JSON.stringify({code:select.value,lesson:meta.lesson}));}catch{}epoch++;try{await loadClass();select.disabled=false;await paint();choose();}catch(e){select.disabled=false;fail(e.message);}};
   document.addEventListener('click',event=>{if(!menu.contains(event.target)&&!button.contains(event.target)){menu.hidden=true;button.setAttribute('aria-expanded','false');}});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!menu.hidden){menu.hidden=true;button.setAttribute('aria-expanded','false');button.focus();}});
   addEventListener('resize',()=>{if(!menu.hidden)position();});
