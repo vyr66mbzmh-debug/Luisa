@@ -106,8 +106,14 @@ def set_lists(blob, resolve):
             number = school_number(cells.get(number_col)) if number_col else resolve(code, preferred, surname)
             if not number:
                 raise ValueError('An entry cannot be matched uniquely. Include School Number in the export or add it manually.')
-            members.append(dict(number=number, preferred=preferred, initials=surname[:2]))
+            members.append(dict(number=number, preferred=preferred, initials=surname))
         if members:
+            for pupil in members:
+                surname=pupil['initials'];n=min(2,len(surname))
+                while n<len(surname) and any(other is not pupil and normal(other['preferred'])==normal(pupil['preferred']) and normal(other['initials'][:n])==normal(surname[:n]) for other in members):
+                    n+=1
+                pupil['_minimal']=surname[:n]
+            for pupil in members:pupil['initials']=pupil.pop('_minimal')
             classes.append(dict(code=code, label=short_label(code), members=members))
     if not classes:
         raise ValueError('No supported mathematics sets found.')

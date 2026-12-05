@@ -113,6 +113,8 @@ class Randomiser(unittest.TestCase):
             data=workbook([['Surname','Preferred Name','School Number'],['Green','Imported Alex','00101']])
             response=self.f.admin.post('/admin/classes/preview',base_url='https://ada.test',data={'_csrf':csrf,'kind':'sets','workbook':(BytesIO(data),'sets.xlsx')})
             self.assertEqual(response.status_code,200)
+            self.assertIn('pupil additions', response.text)
+            self.assertIn('protected preferred names retained', response.text)
             return re.search(r'name=draft value="([^"]+)"',response.text).group(1)
         token=preview()
         # A preview never changes membership.
@@ -126,6 +128,17 @@ class Randomiser(unittest.TestCase):
         self.assertEqual(self.get(self.teacher,'/randomiser/roster?class=R-Ma-9').json['members'][0]['name'],'Manual Alex')
         # A teacher cannot upload a whole-school list.
         self.assertEqual(self.teacher.post('/admin/classes/preview',base_url='https://ada.test').status_code,403)
+
+    def test_manual_timetable_survives_spreadsheet_refresh(self):
+        page=self.f.admin.get('/admin/classes',base_url='https://ada.test');csrf=self.f.csrf(page)
+        response=self.f.admin.post('/admin/classes',base_url='https://ada.test',data=dict(_csrf=csrf,action='save',code='R-Ma-9',version='1',label='R9',teachers='teach',members='00101 | Alex | Gr',lessons='Tue | 2 | MANUAL | teach'))
+        self.assertEqual(response.status_code,302)
+        with closing(sqlite3.connect(self.f.db_path)) as c,c:
+            c.execute('INSERT INTO picker_drafts VALUES(?,strftime(\'%s\',\'now\'),?,?)',('test-draft','timetable',json.dumps([dict(day=0,period=1,room='IMPORTED',code='R-Ma-9',teacher='teach')])))
+        response=self.f.admin.post('/admin/classes/apply',base_url='https://ada.test',data={'_csrf':csrf,'draft':'test-draft'})
+        self.assertEqual(response.status_code,302)
+        with closing(sqlite3.connect(self.f.db_path)) as c:
+            self.assertEqual(c.execute('SELECT day,period,room FROM picker_lessons').fetchall(),[(1,2,'MANUAL')])
 
 
 def workbook(rows):
@@ -148,3 +161,13 @@ class ImportAcceptance(unittest.TestCase):
         for value in ['１２３４５','123456','1e4']:
             with self.assertRaises(ValueError):class_import.school_number(value)
         with self.assertRaises(ValueError):class_import.set_lists(workbook([['Surname','Preferred Name'],['Green','Alex']]),lambda *args:None)
+
+    def test_minimal_extra_surname_letters_and_delivered_title(self):
+        data=class_import.set_lists(workbook([['Surname','Preferred Name','School Number'],['Green','Alex','00101'],['Grey','Alex','00102']]),lambda *args:None)
+        pupils=data[0]['members']
+        self.assertEqual([p['initials'] for p in pupils],['Gree','Grey'])
+        self.assertEqual([p['name'] for p in display_members(pupils)],['Alex Gree','Alex Grey'])
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[1]
+        self.assertIn('<title>Luisa</title>',(root/'courses/index.html').read_text())
+        self.assertIn("document.title='Luisa'",(root/'courses/app.js').read_text())
