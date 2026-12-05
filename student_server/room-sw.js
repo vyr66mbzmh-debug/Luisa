@@ -4,6 +4,7 @@ const prefix = new URL(self.registration.scope).pathname;
 const metadata = 'luisa-room-metadata-v1-' + prefix;
 const marker = new URL('room-cache-state', self.registration.scope).href;
 let working = false;
+let updateRequested = false;
 const pinUrl = id => new URL('room-pin/' + id, self.registration.scope).href;
 async function readPin(id) {
   if (!id) return null;
@@ -36,7 +37,9 @@ self.addEventListener('message', event => {
   })());
 });
 async function update() {
-  if (working) return;
+  // An online event and a manual refresh can overlap. Preserve the later
+  // request so it checks the newest manifest after the active download ends.
+  if (working) { updateRequested = true; return; }
   working = true;
   try {
     const response = await fetch(new URL('room-pack', self.registration.scope), {cache: 'no-store', redirect: 'error'});
@@ -103,7 +106,10 @@ async function update() {
     for (const old of await caches.keys()) if (old.startsWith('luisa-room-') && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old) && !pinned.has(old)) await caches.delete(old);
   } catch {
     await inform(await state() ? 'Ready offline · update will retry' : 'Download incomplete · reconnect to finish');
-  } finally { working = false; }
+  } finally {
+    working = false;
+    if (updateRequested) { updateRequested = false; await update(); }
+  }
 }
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);

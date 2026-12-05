@@ -33,10 +33,18 @@ class RoomOfflineBrowser(unittest.TestCase):
             cert, key = f.root/'test.crt', f.root/'test.key'
             subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-keyout',str(key),'-out',str(cert),'-days','1','-subj','/CN=localhost'], check=True, capture_output=True)
             requests = []
+            hold_pack = threading.Event()
+            pack_entered = threading.Event()
+            release_pack = threading.Event()
             original_wsgi = f.app.wsgi_app
             def counted(environ, start_response):
                 requests.append(environ.get('PATH_INFO', ''))
-                return original_wsgi(environ, start_response)
+                response = original_wsgi(environ, start_response)
+                if environ.get('PATH_INFO') == '/room-pack' and hold_pack.is_set():
+                    hold_pack.clear()
+                    pack_entered.set()
+                    release_pack.wait(10)
+                return response
             f.app.wsgi_app = counted
             server = make_server('127.0.0.1', 0, f.app, ssl_context=(str(cert),str(key)), threaded=True)
             thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
@@ -58,11 +66,9 @@ class RoomOfflineBrowser(unittest.TestCase):
                 page.reload()
                 self.assertEqual(page.locator('h1').inner_text(), 'Room test')
                 self.assertEqual(page.evaluate('window.verifiedQuestion'), 'first')
-                context.set_offline(False)
                 # Change exactly one question file. Record network fetches during the update.
                 # Simulate metadata from the earlier gateway, which did not
                 # fingerprint its HTML decoration. Only HTML must be refreshed.
-                context.set_offline(False)
                 page.evaluate("""async () => {
                     const cache=await caches.open('luisa-room-metadata-v1-/');
                     const key=location.origin+'/room-cache-state';
@@ -70,6 +76,12 @@ class RoomOfflineBrowser(unittest.TestCase):
                     delete data.htmlTransform;
                     await cache.put(key,new Response(JSON.stringify(data)));
                 }""")
+                # Hold a manifest response from before publication. The later
+                # refresh must survive while this earlier update is in flight.
+                hold_pack.set()
+                context.set_offline(False)
+                page.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
+                self.assertTrue(pack_entered.wait(5), 'earlier update did not start')
                 (f.build / 'question-bundle.js').write_text('window.verifiedQuestion="second";')
                 publish('two')
                 before = requests.count('/content/questions.json')
@@ -77,6 +89,10 @@ class RoomOfflineBrowser(unittest.TestCase):
                 requested = []
                 page.on('request', lambda request: requested.append(request.url))
                 page.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
+                # Let the worker receive the queued message before releasing
+                # the earlier response (the server thread does not block JS).
+                page.wait_for_timeout(100)
+                release_pack.set()
                 for _ in range(200):
                     if page.evaluate("async () => {const c=await caches.open('luisa-room-metadata-v1-/');const r=await c.match(location.origin+'/room-cache-state');return r && (await r.json()).revision;}") == 'two':
                         break
@@ -116,6 +132,7 @@ class RoomOfflineBrowser(unittest.TestCase):
                 self.assertNotIn('Room test', page.locator('body').inner_text())
                 browser.close()
         finally:
+            if 'release_pack' in locals(): release_pack.set()
             if server:
                 server.shutdown()
             f.tearDown()
