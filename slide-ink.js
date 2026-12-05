@@ -53,7 +53,7 @@
       if((name==='pointerup'||name==='pointercancel')&&e.pointerId===pointer){if(layer.hasPointerCapture(pointer))layer.releasePointerCapture(pointer);current=null;pointer=null;}
     },{capture:true,passive:false});
   }
-  document.addEventListener('keydown',e=>{if(writing&&!e.target.closest('select,input,textarea')&&['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
+  document.addEventListener('keydown',e=>{if(writing&&!e.target.closest('button,a,summary,select,input,textarea')&&['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();e.stopImmediatePropagation();}},true);
   tools.addEventListener('click',e=>{const action=e.target.dataset.ink;if(!action)return;if(action==='eraser'){erasing=!erasing;e.target.setAttribute('aria-pressed',String(erasing));}if(action==='undo')strokes().pop();if(action==='clear')pages.set(pageKey,[]);if(action==='all')pages.clear();redraw();});
   const changed=()=>{const newKey=key();if(newKey!==pageKey){pageKey=newKey;mode(false);}};
   document.getElementById('slide-select')?.addEventListener('change',()=>queueMicrotask(changed));
