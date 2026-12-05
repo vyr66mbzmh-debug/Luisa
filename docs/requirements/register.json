@@ -7494,7 +7494,7 @@
     {
       "id": "RES-211",
       "scope": "Teaching ink across all slide viewers",
-      "requirement": "Next build only: whole-stroke eraser, compact pen icons without increasing banner height, and Undo for annotation actions.",
+      "requirement": "Next build only: whole-stroke eraser, compact pen icons without increasing banner height, annotation Undo, and repair iPad hold-to-tidy shape recognition.",
       "priority": "P1",
       "implementation": "planned",
       "verification": "not_checked",
@@ -7504,7 +7504,46 @@
         "Slightly smaller pen-tool illustrations keep writing-mode banner height equal to normal banner height at supported teaching widths, retaining Navy shelf styling, rounded gold selection and usable touch targets.",
         "Provide an accessible Undo icon for successive recent annotation actions on the current slide, including drawing, highlighting, stroke erasure, shape tidying and clear-page. Disable when unavailable. Do not undo prepared-answer reveals or lesson navigation.",
         "Keep temporary chapter ink, reveal behavior and clean print. Verify overlapping strokes, undo order and toolbar height before publication; physical board/pen acceptance remains with the owner.",
+        "Owner reports that circle/triangle/line/rectangle recognition does nothing on iPad. Investigate actual input handling; draw then hold for the approved one second to tidy confident shapes. Preserve uncertain freehand marks and obtain physical iPad acceptance rather than relying only on desktop simulation.",
         "No implementation, new website build or deployment is authorised by this intake; await the owner instruction to develop."
+      ],
+      "evidence": [
+        "GitHub issue #211"
+      ]
+    },
+    {
+      "id": "PWA-211",
+      "scope": "iPad offline updates and progress across navigation",
+      "requirement": "Retain automatic download progress and verified partial files when moving between Luisa pages.",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner instructions 5 December 2026, GitHub issue #211. Collect only; await development authorisation.",
+      "acceptance": [
+        "Investigate owner report that the iPad download restarts at zero on page navigation; distinguish a counter reset from repeated network transfers.",
+        "Continue or safely resume the existing operation across page changes/reloads/reconnection; restore accurate bottom-right progress instead of an apparent fresh start.",
+        "Reuse already verified downloaded files. Validate actual asset requests as well as the visible counter; checking/reusing is not a new transfer.",
+        "Keep origin/identity isolation and admission boundaries; physical iPad acceptance required.",
+        "Do not implement, build or deploy until the owner authorises the next build."
+      ],
+      "evidence": [
+        "GitHub issue #211"
+      ]
+    },
+    {
+      "id": "NAV-211",
+      "scope": "And more hub and all descendant pages, including Pirate Game",
+      "requirement": "Use the standard A-level blue banner and exact existing Luisa logo, with Shell/Remove/Hundred/A Level quick links.",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner instructions 5 December 2026, GitHub issue #211. Collect only; await development authorisation.",
+      "acceptance": [
+        "Reuse existing navy/blue banner and logo assets/proportions/treatment from A-level libraries/slides; do not draw a replacement logo.",
+        "Apply consistently to the and-more hub and its subpages, explicitly including the Pirate Game.",
+        "Provide top quick links in order Shell, Remove, Hundred, A Level, using established course routing and access permissions.",
+        "Retain established logo up-one-level navigation and existing game logic. The new blue-banner direction supersedes the prior light header for these pages.",
+        "Do not implement, build or deploy until the owner authorises the next build."
       ],
       "evidence": [
         "GitHub issue #211"
