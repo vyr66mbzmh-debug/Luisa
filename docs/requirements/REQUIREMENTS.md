@@ -376,3 +376,4 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-res-209'></a>RES-209 | Implement approved Navy shelf tools, smooth fixed-width ink, hold-to-tidy shapes and one-second laser trace. | Teaching ink, all slide viewers | implemented | partially_checked |
 | <a name='req-pwa-209'></a>PWA-209 | Automatic file-fingerprint downloads with bottom-right counter for AL and opt-in Cloudflare devices. | Cloudflare owner and ADA AL automatic offline | implemented | partially_checked |
 | <a name='req-ops-208'></a>OPS-208 | Compare Moments chapter bytes with checked role-specific built artifact. | Live release QA | implemented | partially_checked |
+| <a name='req-res-211'></a>RES-211 | Next build only: whole-stroke eraser, compact pen icons without increasing banner height, and Undo for annotation actions. | Teaching ink across all slide viewers | planned | not_checked |

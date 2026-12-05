@@ -14,6 +14,10 @@ Existing teacher, student, external and classroom accounts, approvals and privat
 Publication, browser, offline, account-preservation, independent-review and SMTP evidence is recorded on issue #209. Token counts unavailable; usage boundaries are recorded privately and on the release issue.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## Queued for the next authorised build
+
+Owner intake [#211](https://github.com/vyr66mbzmh-debug/Luisa/issues/211), requirement RES-211: erase complete ink strokes; slightly smaller pen illustrations so writing mode does not increase the banner height; restore an Undo icon for recent annotation actions. Annotation Undo includes erase and clear-page recovery, without rewinding lesson navigation or prepared-answer reveals. This is a planning default for the requested Undo behavior. **Collect only: do not implement, build or deploy until the owner authorises development.** The live release remains v1.09.
+
 ## Tooling, access and where everything lives
 
 Everything needed to import papers, build, test, land, deploy, verify, archive and report a release is in this repository (OPS-064). Only private values stay outside Git (OPS-065).

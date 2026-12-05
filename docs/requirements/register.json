@@ -7490,6 +7490,25 @@
       "evidence": [
         "GitHub issue #209"
       ]
+    },
+    {
+      "id": "RES-211",
+      "scope": "Teaching ink across all slide viewers",
+      "requirement": "Next build only: whole-stroke eraser, compact pen icons without increasing banner height, and Undo for annotation actions.",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner instructions 5 December 2026, GitHub issue #211. Collect only; implementation awaits the next authorised build.",
+      "acceptance": [
+        "The eraser removes complete touched ink strokes, preserving other strokes; supported hand erasing uses the same stroke behavior.",
+        "Slightly smaller pen-tool illustrations keep writing-mode banner height equal to normal banner height at supported teaching widths, retaining Navy shelf styling, rounded gold selection and usable touch targets.",
+        "Provide an accessible Undo icon for successive recent annotation actions on the current slide, including drawing, highlighting, stroke erasure, shape tidying and clear-page. Disable when unavailable. Do not undo prepared-answer reveals or lesson navigation.",
+        "Keep temporary chapter ink, reveal behavior and clean print. Verify overlapping strokes, undo order and toolbar height before publication; physical board/pen acceptance remains with the owner.",
+        "No implementation, new website build or deployment is authorised by this intake; await the owner instruction to develop."
+      ],
+      "evidence": [
+        "GitHub issue #211"
+      ]
     }
   ]
 }
