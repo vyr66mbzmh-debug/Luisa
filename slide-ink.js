@@ -44,7 +44,7 @@
   function point(e){const r=layer.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,pressure:e.pointerType==='pen'?e.pressure:0,t:e.timeStamp};}
   function erase(p){const w=layer.clientWidth,h=layer.clientHeight;const near=(a,b)=>{const dx=(b.x-a.x)*w,dy=(b.y-a.y)*h;const len=dx*dx+dy*dy;const t=len?Math.max(0,Math.min(1,((p.x-a.x)*w*dx+(p.y-a.y)*h*dy)/len)):0;return Math.hypot((p.x-a.x)*w-t*dx,(p.y-a.y)*h-t*dy)<15;};pages.set(pageKey,strokes().filter(s=>!s.points.some((v,i)=>near(s.points[Math.max(0,i-1)],v))));}
   // Capture before the players' tap/swipe listeners: writing never navigates or reveals.
-  for(const name of ['pointerdown','pointermove','pointerup','pointercancel','click','dblclick','touchstart','touchmove','touchend','contextmenu']){
+  for(const name of ['pointerdown','pointermove','pointerup','pointercancel','click','dblclick','touchstart','touchmove','touchend','wheel','contextmenu']){
     document.addEventListener(name,e=>{
       if(e.target!==layer)return;e.preventDefault();e.stopImmediatePropagation();
       if(!writing)return;
