@@ -7494,14 +7494,15 @@
     {
       "id": "RES-211",
       "scope": "Teaching ink across all slide viewers",
-      "requirement": "Next build only: whole-stroke eraser, compact pen icons without increasing banner height, annotation Undo, and repair iPad hold-to-tidy shape recognition.",
+      "requirement": "Next build only: normal/stroke eraser toggle, pen/highlighter thickness dropdowns, compact toolbar, annotation Undo, and repair iPad shape recognition.",
       "priority": "P1",
       "implementation": "planned",
       "verification": "not_checked",
       "origin": "Owner instructions 5 December 2026, GitHub issue #211. Collect only; implementation awaits the next authorised build.",
       "acceptance": [
-        "The eraser removes complete touched ink strokes, preserving other strokes; supported hand erasing uses the same stroke behavior.",
+        "Pressing the eraser icon toggles normal pixel/area erasing and whole-stroke erasing, with a clear current-mode indication. Whole-stroke mode removes the complete touched stroke and preserves others. This supersedes stroke-only erasing; Undo restores either mode of erasure.",
         "Slightly smaller pen-tool illustrations keep writing-mode banner height equal to normal banner height at supported teaching widths, retaining Navy shelf styling, rounded gold selection and usable touch targets.",
+        "Tapping a selected pen or highlighter opens a vertical thickness slider underneath that icon, for thinner/thicker strokes. Use an overlay/dropdown so the banner height stays unchanged; support pen, touch and keyboard. This supersedes the earlier fixed-width/no-size-choice instruction.",
         "Provide an accessible Undo icon for successive recent annotation actions on the current slide, including drawing, highlighting, stroke erasure, shape tidying and clear-page. Disable when unavailable. Do not undo prepared-answer reveals or lesson navigation.",
         "Keep temporary chapter ink, reveal behavior and clean print. Verify overlapping strokes, undo order and toolbar height before publication; physical board/pen acceptance remains with the owner.",
         "Owner reports that circle/triangle/line/rectangle recognition does nothing on iPad. Investigate actual input handling; draw then hold for the approved one second to tidy confident shapes. Preserve uncertain freehand marks and obtain physical iPad acceptance rather than relying only on desktop simulation.",
