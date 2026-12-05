@@ -7537,8 +7537,8 @@
     },
     {
       "id": "NAV-211",
-      "scope": "And more hub and all descendant pages, including Pirate Game",
-      "requirement": "Use the standard A-level blue banner and exact existing Luisa logo, with Shell/Remove/Hundred/A Level quick links.",
+      "scope": "Resources library banner and and-more hub/subpage navigation",
+      "requirement": "Keep the Resources banner pinned while content scrolls; use the standard A-level blue extension banner and exact logo with course quick links.",
       "priority": "P1",
       "implementation": "planned",
       "verification": "not_checked",
@@ -7548,6 +7548,7 @@
         "Apply consistently to the and-more hub and its subpages, explicitly including the Pirate Game.",
         "Provide top quick links in order Shell, Remove, Hundred, A Level, using established course routing and access permissions.",
         "Retain established logo up-one-level navigation and existing game logic. The new blue-banner direction supersedes the prior light header for these pages.",
+        "On the Resources library, the full normal banner remains visible at the top and all existing controls stay accessible while resource content scrolls underneath. Preserve role-appropriate logo/navigation/tools/version links. Avoid overlapping first content, layout jumps or resources intercepting header input; verify ADA/Cloudflare on desktop, iPad and classroom-board layouts.",
         "Do not implement, build or deploy until the owner authorises the next build."
       ],
       "evidence": [
