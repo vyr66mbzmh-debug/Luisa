@@ -278,7 +278,8 @@ def register(app, *, db, require_csrf, base_context, admin_only):
         return render_template_string(page, csrf=base_context(), admin=admin, choices=choices, item=item, code=code, roster=roster,
             teachers=', '.join(json.loads(item['teachers'])) if item else '', draft=draft, notice=notice,
             lesson_text='\n'.join(f"{['Mon','Tue','Wed','Thu','Fri','Sat'][r['day']]} | {r['period']} | {r['room']} | {r['teacher']}" for r in db().execute('SELECT * FROM picker_lessons WHERE code=? ORDER BY day,period,room',(code,))),
-            settings=db().execute('SELECT * FROM picker_settings').fetchone(), release_version=''), status
+            settings=db().execute('SELECT * FROM picker_settings').fetchone(),
+            release_version=json.loads((Path(app.config.get('STAFF_BUILD_DIR') or app.config['STUDENT_BUILD_DIR'])/'build-manifest.json').read_text()).get('version','')), status
 
     @app.route('/admin/classes', methods=['GET', 'POST'], endpoint='picker_admin_editor')
     @app.route('/randomiser/classes', methods=['GET', 'POST'])
