@@ -2,6 +2,17 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.04 -->
+**Release 1.04 · GitHub #197.**
+
+Further Mechanics 1 adds 102 Integral questions and Further Statistics 1 adds 118. Both books have worked LaTeX solutions with step-by-step reveals.
+
+By Skill offers 179 exercises at Levels 1, 2 and 3. By Textbook includes all 220 questions under their Pearson chapters. Mixed questions link to the same complete problem with chapter-specific part annotations.
+
+All 37 topic assessment questions have suggested Edexcel-style mark schemes, worth 185 marks in mechanics and 247 in statistics, and can be selected in teacher Exam mode. The four unlevelled statistics exercises retain their individual difficulty ratings in practice.
+
+Production verification and release evidence are recorded on issue #197.
+
 <!-- LUISA-REPORT-HANDOFF v1.03 -->
 **Release 1.03 · GitHub #195.**
 

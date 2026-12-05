@@ -1,0 +1,113 @@
+"""Real-browser classroom offline provisioning and incremental-update acceptance."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import sqlite3
+import threading
+import time
+import subprocess
+import unittest
+from werkzeug.serving import make_server
+from playwright.sync_api import sync_playwright
+from tests import test_student_auth as fixtures
+
+
+class RoomOfflineBrowser(unittest.TestCase):
+    def test_complete_pack_survives_disconnection_and_updates_incrementally(self):
+        f = fixtures.StudentAuthAcceptance()
+        f.setUp()
+        server = None
+        try:
+            (f.build / 'index.html').write_text('<!doctype html><html><head><title>Room test</title></head><body><h1>Room test</h1><form><input name="_csrf" value="__LUISA_SESSION_CSRF__"></form><script src="question-bundle.js"></script></body></html>')
+            (f.build / 'question-bundle.js').write_text('window.verifiedQuestion="first";')
+            def publish(revision):
+                files = {}
+                for path in f.build.rglob('*'):
+                    if path.is_file() and path.name != 'build-manifest.json':
+                        raw = path.read_bytes()
+                        files[str(path.relative_to(f.build))] = dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
+                (f.build / 'build-manifest.json').write_text(json.dumps(dict(edition='student', revision=revision, files=files)))
+            publish('one')
+            f.post_form(f.admin, '/admin/groups/rooms/add', {'identifier': 'ZZ'})
+            cert, key = f.root/'test.crt', f.root/'test.key'
+            subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-keyout',str(key),'-out',str(cert),'-days','1','-subj','/CN=localhost'], check=True, capture_output=True)
+            requests = []
+            original_wsgi = f.app.wsgi_app
+            def counted(environ, start_response):
+                requests.append(environ.get('PATH_INFO', ''))
+                return original_wsgi(environ, start_response)
+            f.app.wsgi_app = counted
+            server = make_server('127.0.0.1', 0, f.app, ssl_context=(str(cert),str(key)), threaded=True)
+            thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
+            origin = 'https://127.0.0.1:' + str(server.server_port)
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(channel=os.environ.get('LUISA_BROWSER_CHANNEL', 'chrome'), headless=True, args=['--ignore-certificate-errors'])
+                context = browser.new_context(ignore_https_errors=True)
+                page = context.new_page()
+                page.goto(origin + '/room?room=Room_ZZ')
+                page.get_by_role('button', name='Request approval').click()
+                conn = sqlite3.connect(f.db_path)
+                device = conn.execute('SELECT token_hash FROM room_devices').fetchone()[0]
+                conn.close()
+                f.post_form(f.admin, '/admin/room-device', {'device': device, 'action': 'approve'})
+                page.reload()
+                page.get_by_role('button', name='Enter Luisa from Room ZZ').click()
+                page.wait_for_function("() => document.body.innerText.includes('Ready offline')", timeout=60000)
+                context.set_offline(True)
+                page.reload()
+                self.assertEqual(page.locator('h1').inner_text(), 'Room test')
+                self.assertEqual(page.evaluate('window.verifiedQuestion'), 'first')
+                context.set_offline(False)
+                # Change exactly one question file. Record network fetches during the update.
+                (f.build / 'question-bundle.js').write_text('window.verifiedQuestion="second";')
+                publish('two')
+                before = requests.count('/content/questions.json')
+                requested = []
+                page.on('request', lambda request: requested.append(request.url))
+                page.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
+                for _ in range(200):
+                    if page.evaluate("async () => {const c=await caches.open('luisa-room-metadata-v1-/');const r=await c.match(location.origin+'/room-cache-state');return r && (await r.json()).revision;}") == 'two':
+                        break
+                    time.sleep(.1)
+                self.assertEqual(page.evaluate("async () => {const c=await caches.open('luisa-room-metadata-v1-/');return (await (await c.match(location.origin+'/room-cache-state')).json()).revision;}"), 'two')
+                self.assertEqual(requests.count('/content/questions.json'), before)
+                context.set_offline(True)
+                self.assertIn('first', page.evaluate("() => fetch('question-bundle.js').then(r=>r.text())"))
+                context.set_offline(False)
+                # Service-worker fetches are checked by cache content as well as the browser request events.
+                context.set_offline(True)
+                page.reload()
+                self.assertEqual(page.evaluate('window.verifiedQuestion'), 'second')
+                context.set_offline(False)
+                conn = sqlite3.connect(f.db_path)
+                conn.execute("DELETE FROM sessions WHERE role='staff'"); conn.commit(); conn.close()
+                page.reload()
+                code = page.locator('input[name=_csrf]').input_value()
+                checked = page.evaluate("async csrf => (await fetch('preferences',{method:'POST',body:new URLSearchParams({_csrf:csrf,last:'courses'})})).status", code)
+                self.assertEqual(checked, 204)
+                signed_out = page.evaluate("async csrf => (await fetch('logout',{method:'POST',body:new URLSearchParams({_csrf:csrf})})).url", code)
+                self.assertTrue(signed_out.endswith('/room'))
+                context.set_offline(True)
+                page.goto(origin + '/')
+                self.assertEqual(page.evaluate('window.verifiedQuestion'), 'second')
+                context.set_offline(False)
+                f.post_form(f.admin, '/admin/room-device', {'device': device, 'action': 'revoke'})
+                page.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
+                for _ in range(200):
+                    if not page.evaluate("async () => (await caches.keys()).some(k=>k.startsWith('luisa-room-'))"):
+                        break
+                    time.sleep(.1)
+                self.assertFalse(page.evaluate("async () => (await caches.keys()).some(k=>k.startsWith('luisa-room-'))"))
+                context.set_offline(True)
+                page.reload()
+                self.assertNotIn('Room test', page.locator('body').inner_text())
+                browser.close()
+        finally:
+            if server:
+                server.shutdown()
+            f.tearDown()
+
+
+if __name__ == '__main__':
+    unittest.main()

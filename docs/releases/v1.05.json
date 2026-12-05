@@ -1,0 +1,28 @@
+{
+  "version": "1.05",
+  "previous": "1.04",
+  "date": "2026-12-04",
+  "issue": 199,
+  "note": "Private Rooms and External accounts with approved classroom offline access.",
+  "changes": [
+    "Account management adds Rooms and External alongside Students and Teachers. Student names and class/cohort are editable while login identifiers and current sessions remain intact.",
+    "External accounts use usernames or full email addresses and administrator-assigned student or teacher content permissions, with privately issued first passwords. Access can be removed and restored in all four directories.",
+    "Classroom browsers require one-time administrator approval, then use remembered password-free access. Installed classroom apps prepare offline resources automatically and retry updates while preserving verified downloaded content. Offline updates, usage reporting and revocation take effect when connected."
+  ],
+  "reportIntro": [
+    "Account management adds Rooms and External alongside Students and Teachers. Student names and class/cohort are editable while login identifiers and current sessions remain intact.",
+    "External accounts use usernames or full email addresses and administrator-assigned student or teacher content permissions, with privately issued first passwords. Access can be removed and restored in all four directories.",
+    "Classroom browsers require one-time administrator approval, then use remembered password-free access. Installed classroom apps prepare offline resources automatically and retry updates while preserving verified downloaded content. Offline updates, usage reporting and revocation take effect when connected."
+  ],
+  "requirements": [
+    "ADM-199"
+  ],
+  "changelog": [
+    "Account management adds Rooms and External alongside Students and Teachers. Student names and class/cohort are editable while login identifiers and current sessions remain intact.",
+    "External accounts use usernames or full email addresses and administrator-assigned student or teacher content permissions, with privately issued first passwords. Access can be removed and restored in all four directories.",
+    "Classroom browsers require one-time administrator approval, then use remembered password-free access. Installed classroom apps prepare offline resources automatically and retry updates while preserving verified downloaded content. Offline updates, usage reporting and revocation take effect when connected."
+  ],
+  "roadmapHeading": "Classroom and external access v1.05",
+  "roadmap": "Four private account directories and approved classroom offline devices. [Issue #199](https://github.com/vyr66mbzmh-debug/Luisa/issues/199).",
+  "handoff": "docs/releases/v1.05-handoff.md"
+}

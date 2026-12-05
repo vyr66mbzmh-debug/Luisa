@@ -49,7 +49,7 @@ td{display:grid;grid-template-columns:minmax(100px,35%) 1fr;gap:8px;padding:4px 
 <a href="{{ url_for('admin_progress') }}" target="_blank" rel="noopener">v{{ release_version }}</a>
 <form method="post" action="{{ url_for('admin_home') }}/logout">{{ token() }}<button type="submit" class="luisa-signout" aria-label="Sign out" title="Sign out"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5m-1-8h12m-4-4 4 4-4 4"/></svg></button></form></div></div></header>
 <main><div class="title-tools"><h1>Account management</h1><a class="password-key" href="{{ url_for('teacher_password') }}" aria-label="Change admin password" title="Change admin password"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.6 3a5.7 5.7 0 0 0-5.2 8L3 17.4V21h3.6v-2.6h2.6v-2.5l2.6-2.6A5.7 5.7 0 1 0 14.6 3Z"/><circle cx="16.5" cy="7.5" r="1"/></svg></a></div><nav aria-label="Account directories">
-{% for key, count in [('students',rows|length),('teachers',staff|length)] %}
+{% for key, count in [('students',rows|length),('teachers',staff|length),('rooms',''),('external','')] %}
 <a href="{{ url_for('admin_home', role=key) }}"{% if role==key %} aria-current="page"{% endif %}>{{ key|title }} <span class="count">{{ count }}</span></a>{% endfor %}</nav>
 {% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
 {% if teacher_password or temp_password %}<section class="password-box" aria-label="Temporary password">
@@ -84,10 +84,10 @@ td{display:grid;grid-template-columns:minmax(100px,35%) 1fr;gap:8px;padding:4px 
 <td data-title="Last sign-in">{{ row.last_sign_in }}<span class="note">{{ row.detail }}</span></td><td data-title="Sign-ins">{{ row.count }}</td>
 <td data-title="Controls"><details class="controls"><summary aria-label="Manage {{ display }}">Manage</summary>
 <form class="name-form" method="post" action="{{ url_for('edit_name', role=role, sort=sort, direction='desc' if descending else 'asc') }}">{{ token() }}
-<input type="hidden" name="identifier" value="{{ identity }}"><label>First name<input name="first_name" maxlength="80" value="{{ row.first_name }}" autocomplete="off"></label><button>Save name</button></form>
+<input type="hidden" name="identifier" value="{{ identity }}"><label>First name<input name="first_name" maxlength="80" value="{{ row.first_name }}" autocomplete="off"></label>{% if not teachers %}<label>Class / cohort<input name="class_code" maxlength="12" value="{{ row.class_code }}"></label>{% endif %}<button>Save details</button></form>
 <form method="post" action="{{ url_for('teacher_action' if teachers else 'account_action') }}">{{ token() }}
 <input type="hidden" name="{{ 'username' if teachers else 'school_number' }}" value="{{ identity }}">
-<label>Action<select name="action">{% if row.active %}<option value="reset">Issue temporary password</option><option value="force">Require password change</option><option value="suspend">Suspend access</option>{% else %}<option value="reactivate">Reactivate access</option>{% endif %}<option value="revoke">Revoke all sessions</option></select></label>
+<label>Action<select name="action">{% if row.active %}<option value="reset">Issue temporary password</option><option value="force">Require password change</option><option value="suspend">Remove access</option>{% else %}<option value="reactivate">Reactivate access</option>{% endif %}<option value="revoke">Revoke all sessions</option></select></label>
 {% if row.active %}<label>Optional password for issue<input type="password" name="chosen_password" minlength="8" maxlength="128" autocomplete="new-password"></label>{% endif %}
 <button>Apply</button></form></details></td></tr>
 {% else %}<tr><td colspan="{{ headers|length + 1 }}" class="empty">No {{ role }} yet.</td></tr>{% endfor %}

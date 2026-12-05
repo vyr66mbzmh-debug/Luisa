@@ -7297,6 +7297,30 @@
       "evidence": [
         "GitHub issue #197"
       ]
+    },
+    {
+      "id": "ADM-199",
+      "scope": "Private ADA account management and installed classroom access",
+      "requirement": "Provide Students, Teachers, Rooms and External directories, editable non-login details, revocable access and approved password-free classroom devices.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "origin": "Owner instructions 4 December 2026, GitHub issue #199",
+      "acceptance": [
+        "Keep student login identifiers immutable. Allow administrator edits to first name and Class/Cohort without changing credentials or terminating sessions. Names are editable in all four directories.",
+        "Room usernames use Room_ prefix. Provision the eleven owner-supplied classrooms privately. Initial classroom browser/app requires one-time administrator approval; knowing a room name alone never grants access. Subsequent entry offers Enter Luisa from Room [name] without a password.",
+        "Classrooms have teacher-equivalent content permission without administrative permission. Use revocable remembered-device credentials; no arbitrary 90-day expiry was approved. Preserve immediate suspension and device revocation.",
+        "Owner requires downloaded offline classroom resources for Wi-Fi failures. Approved room devices can download required chapters with complete dependencies and show readiness/version. Keep last complete verified packs when disconnected or an update fails. Check updates on reconnect/open and offer reload without interrupting lessons. Classroom-only offline access does not enable offline pupil access. Do not impose a routine fixed offline expiry; remember approval with a renewable secure device credential. Revocation, updates and live monitoring require connectivity. Do not invent offline sign-in statistics.",
+        "External accounts support unique username or full-email identifiers and privately issued first passwords. Administrator chooses teacher-equivalent or student-equivalent access, with server-side enforcement and no admin privilege.",
+        "Administrator can remove access in every directory, revoking sessions and remembered devices. Proposed semantics retain a disabled record for restoration rather than destructively deleting account data.",
+        "Move the owner-identified non-college teacher to External privately, preserving current password and teacher-equivalent access. Keep personal identities and provisioning data outside Git.",
+        "Show existing successful-entry count, last successful entry and latest-session summaries for rooms and external accounts. Room statistics identify shared-device use, not an individual. Count explicit entries, not background renewals or page loads.",
+        "Make approved classroom offline preparation and updates automatic: background provisioning, retry interrupted transfers, check on launch/reconnection and periodically while open, verify complete replacements before activation, and keep last working packs on failure. Apply updates at a safe boundary without interrupting a lesson. Show quiet readiness/progress and request action only for installation permissions, storage problems, revoked/expired approval or persistent failure. Measure storage before choosing download scope; account for browser eviction and background-execution limits.",
+        "Updates compare release file hashes and download only new or changed files; reuse unchanged verified local content, including unchanged pages, instead of downloading the whole library again. Remove retired content from the new complete pack only after successful activation."
+      ],
+      "evidence": [
+        "GitHub issue #199"
+      ]
     }
   ]
 }

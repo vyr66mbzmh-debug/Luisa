@@ -21,6 +21,7 @@ from flask import Flask, abort, g, make_response, redirect, render_template_stri
 import pyotp
 
 from .admin_view import ADMIN_PAGE
+from . import account_groups
 
 
 _PH = PasswordHasher()
@@ -67,7 +68,7 @@ PDF_PAGE = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewpo
 nav{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;background:#183957}a{color:white}
 iframe{width:100%;border:0;flex:1}</style><nav><a href="{{ file }}?download=1" download>Download PDF</a>
 """ + SIGN_OUT_FORM + """</nav><iframe src="{{ file }}?inline=1{% if page_number %}#page={{ page_number }}{% endif %}" title="{{ title }}"></iframe></html>"""
-LOGIN_PAGE = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Luisa sign in</title><style>body{font:17px system-ui;max-width:32rem;margin:8vh auto;padding:1.5rem;color:#183957}label,input,button{display:block;width:100%;box-sizing:border-box;margin:.5rem 0 1rem}input,button{font:inherit;padding:.7rem}button{background:#183957;color:white;border:0;border-radius:.3rem}.error{color:#8b2020}</style><h1>Luisa sign in</h1>{% if error %}<p class=error role=alert>{{ error }}</p>{% endif %}<form method=post><input type=hidden name=_csrf value='{{ csrf }}'><input type=hidden name=fragment><script>document.currentScript.closest('form').elements.fragment.value=location.hash</script><label>School email or username<input name=email type=text autocomplete=username required maxlength=64></label><label>Luisa password<input name=password type=password autocomplete=current-password required maxlength=1024></label><button>Sign in</button></form><p><a href="{{ url_for('admin_login') }}">Admin login</a></p></html>"""
+LOGIN_PAGE = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Luisa sign in</title><style>body{font:17px system-ui;max-width:32rem;margin:8vh auto;padding:1.5rem;color:#183957}label,input,button{display:block;width:100%;box-sizing:border-box;margin:.5rem 0 1rem}input,button{font:inherit;padding:.7rem}button{background:#183957;color:white;border:0;border-radius:.3rem}.error{color:#8b2020}</style><h1>Luisa sign in</h1>{% if error %}<p class=error role=alert>{{ error }}</p>{% endif %}<form method=post><input type=hidden name=_csrf value='{{ csrf }}'><input type=hidden name=fragment><script>document.currentScript.closest('form').elements.fragment.value=location.hash</script><label>School email or username<input name=email type=text autocomplete=username required maxlength=254></label><label>Luisa password<input name=password type=password autocomplete=current-password required maxlength=1024></label><button>Sign in</button></form><p><a href="{{ url_for('admin_login') }}">Admin login</a></p></html>"""
 ADMIN_LOGIN_PAGE = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Luisa admin login</title><style>body{font:17px system-ui;max-width:32rem;margin:8vh auto;padding:1.5rem;color:#183957}label,input,button{display:block;width:100%;box-sizing:border-box;margin:.5rem 0 1rem}input,button{font:inherit;padding:.7rem}button{background:#183957;color:white;border:0;border-radius:.3rem}.error{color:#8b2020}</style><h1>Admin login</h1>{% if error %}<p class=error role=alert>{{ error }}</p>{% endif %}<form method=post><input type=hidden name=_csrf value='{{ csrf }}'><label>Admin password<input name=password type=password autocomplete=current-password required maxlength=1024></label>{% if config.ADMIN_AUTH_MODE == "totp" %}<label>Authenticator code<input name=totp inputmode=numeric autocomplete=one-time-code required pattern='[0-9]{6}'></label>{% endif %}<button>Sign in</button></form></html>"""
 CHANGE_PAGE = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Change Luisa password</title><style>body{font:17px system-ui;max-width:32rem;margin:8vh auto;padding:1.5rem;color:#183957}label,input,button{display:block;width:100%;box-sizing:border-box;margin:.5rem 0 1rem}input,button{font:inherit;padding:.7rem}button{background:#183957;color:white;border:0;border-radius:.3rem}.error{color:#8b2020}</style><div style="text-align:right">""" + SIGN_OUT_FORM + """</div><h1>Choose a new Luisa password</h1><p>Change your temporary password before opening course content.</p>{% if error %}<p class=error role=alert>{{ error }}</p>{% endif %}<form method=post><input type=hidden name=_csrf value='{{ csrf }}'><label>New password<input name=password type=password autocomplete=new-password required minlength=8 maxlength=1024></label><label>Repeat new password<input name=confirm type=password autocomplete=new-password required minlength=8 maxlength=1024></label><button>Save password</button></form></html>"""
 TEACHER_PASSWORD_PAGE = """<!doctype html><html lang=en><meta charset=utf-8>
@@ -305,6 +306,7 @@ def create_app(overrides: dict | None = None) -> Flask:
             staff_columns = {row['name'] for row in conn.execute('PRAGMA table_info(staff_accounts)')}
             if 'last_sign_in_utc' not in staff_columns:
                 conn.execute('ALTER TABLE staff_accounts ADD COLUMN last_sign_in_utc TEXT')
+            account_groups.migrate(conn)
             columns = {row['name'] for row in conn.execute('PRAGMA table_info(accounts)')}
             if 'class_code' not in columns:
                 conn.execute("ALTER TABLE accounts ADD COLUMN class_code TEXT NOT NULL DEFAULT ''")
@@ -347,6 +349,8 @@ def create_app(overrides: dict | None = None) -> Flask:
         print('Private Luisa account database initialized.')
 
     def new_session(role: str, identity: str | None = None, must_change: bool = False):
+        if role == 'staff' and db().execute("SELECT 1 FROM staff_accounts WHERE username=? AND category='external' AND content_access='student'", (identity,)).fetchone():
+            db().execute("DELETE FROM sessions WHERE staff_username=?", (identity,))
         if role == 'student':
             db().execute("DELETE FROM sessions WHERE school_number=? AND role='student'", (identity,))
         token = secrets.token_urlsafe(32)
@@ -383,7 +387,7 @@ def create_app(overrides: dict | None = None) -> Flask:
         for row in db().execute(f'SELECT module,state FROM {table} WHERE {column}=?', (identity,)):
             if row['module'] == '_last':
                 last = row['state'] if row['state'] in PREFERENCE_PAGES else None
-            elif row['module'] in PREFERENCE_MODULES[role]:
+            elif row['module'] in PREFERENCE_MODULES['staff' if role == 'staff' and teacher_access(session) else 'student']:
                 try:
                     value = json.loads(row['state'])
                 except ValueError:
@@ -448,6 +452,8 @@ def create_app(overrides: dict | None = None) -> Flask:
             abort(400)
         if request.endpoint == 'session_status':
             return None
+        if request.endpoint in {'room_entry', 'room_enrol', 'room_worker', 'room_client'}:
+            return None
         if request.path in {'/login', '/admin/login'} or request.path.endswith('/sw.js') or request.path == '/healthz':
             return None
         token = request.cookies.get(session_cookie(), '')
@@ -474,8 +480,19 @@ def create_app(overrides: dict | None = None) -> Flask:
                     db().execute('UPDATE sessions SET expires_utc=? WHERE session_hash=?',
                                  (utc_text(utc_now() + timedelta(seconds=app.config['SESSION_SECONDS'])), row['session_hash']))
                     g.luisa_session = dict(row)
+        if g.luisa_session is None:
+            remembered = request.cookies.get('luisa_room_device', '')
+            approved = db().execute("""SELECT d.username FROM room_devices d JOIN staff_accounts a USING(username)
+                WHERE d.token_hash=? AND d.approved=1 AND a.active=1 AND a.category='rooms'""",
+                (sha256(remembered.encode()).hexdigest(),)).fetchone() if remembered else None
+            if approved and not request.path.startswith('/admin'):
+                token = new_session('staff', approved['username'])
+                g.luisa_session = dict(db().execute('SELECT * FROM sessions WHERE session_hash=?', (digest_session(token),)).fetchone())
+                g.room_restored = token
         public = {'login', 'admin_login', 'service_worker', 'health'}
         endpoint = request.endpoint
+        if endpoint in {'room_pack', 'room_status'} and g.luisa_session is None:
+            abort(401)
         if endpoint not in public and g.luisa_session is None:
             if request.path.startswith('/admin'):
                 return redirect(url_for('admin_login'))
@@ -496,6 +513,15 @@ def create_app(overrides: dict | None = None) -> Flask:
 
     @app.after_request
     def private_headers(response):
+        remembered = request.cookies.get('luisa_room_device', '')
+        if remembered and response.mimetype == 'text/html' and account_groups.is_room(db, g.luisa_session):
+            approved = db().execute('SELECT 1 FROM room_devices WHERE token_hash=? AND username=? AND approved=1',
+                (sha256(remembered.encode()).hexdigest(), g.luisa_session['staff_username'])).fetchone()
+            if approved:
+                response.set_cookie('luisa_room_device', remembered, secure=True, httponly=True,
+                    samesite='Strict', max_age=31536000, path=app.config['SESSION_COOKIE_PATH'])
+        if getattr(g, 'room_restored', None):
+            response.set_cookie(app.config['SESSION_COOKIE'], g.room_restored, max_age=app.config['SESSION_SECONDS'], secure=True, httponly=True, samesite='Lax', path=app.config['SESSION_COOKIE_PATH'])
         response.headers['Cache-Control'] = 'private, no-store, max-age=0'
         response.headers['Pragma'] = 'no-cache'
         response.headers['Expires'] = '0'
@@ -530,9 +556,9 @@ def create_app(overrides: dict | None = None) -> Flask:
         session = getattr(g, 'luisa_session', None)
         return session['csrf_token'] if session else ''
 
-    def render_login(template, error=None):
+    def render_login(template, error=None, **context):
         token = secrets.token_urlsafe(32)
-        response = make_response(render_template_string(template, csrf=token, error=error))
+        response = make_response(render_template_string(template, csrf=token, error=error, **context))
         response.set_cookie(app.config['LOGIN_CSRF_COOKIE'], token, max_age=600, secure=True,
                             httponly=True, samesite='Lax', path=app.config['SESSION_COOKIE_PATH'])
         return response
@@ -541,6 +567,8 @@ def create_app(overrides: dict | None = None) -> Flask:
         cookie = request.cookies.get(app.config['LOGIN_CSRF_COOKIE'], '')
         candidate = request.form.get('_csrf', '')
         return bool(cookie and candidate and hmac.compare_digest(cookie, candidate))
+
+    app.extensions['room_login_csrf'] = login_csrf_ok
 
     def consume_admin_totp(code: str) -> bool:
         if not re.fullmatch(r'[0-9]{6}', code, re.ASCII):
@@ -566,8 +594,9 @@ def create_app(overrides: dict | None = None) -> Flask:
             abort(400)
         email = request.form.get('email', '')
         password = request.form.get('password', '')
-        username = email.lower().removesuffix('@marlboroughcollege.org')
-        is_staff = email.isascii() and re.fullmatch(r'[a-z][a-z0-9._-]{0,31}', username) and username != 'admin'
+        external = db().execute("SELECT username FROM staff_accounts WHERE category='external' AND username=? COLLATE NOCASE", (email.strip(),)).fetchone()
+        username = external['username'] if external else email.lower().removesuffix('@marlboroughcollege.org')
+        is_staff = bool(external) or email.isascii() and re.fullmatch(r'[a-z][a-z0-9._-]{0,31}', username) and username != 'admin'
         key = email_key(username if is_staff else email.casefold(), rate_key)
         if not limiter.allowed(key):
             return render_login(LOGIN_PAGE, 'Sign-in failed. Check your details or contact your teacher.'), 429
@@ -632,6 +661,8 @@ def create_app(overrides: dict | None = None) -> Flask:
         return response
 
     def staff_login(username, password, key):
+        if db().execute("SELECT 1 FROM staff_accounts WHERE username=? COLLATE NOCASE AND category='rooms'", (username,)).fetchone():
+            return redirect(url_for('room_entry', room=username))
         account = db().execute('SELECT * FROM staff_accounts WHERE username=? AND active=1', (username,)).fetchone()
         first = bool(account and account['temporary_available'])
         encoded = (account['temporary_hash'] if first else account['password_hash']) if account else None
@@ -713,6 +744,11 @@ def create_app(overrides: dict | None = None) -> Flask:
                  utc_text(now - timedelta(seconds=app.config['SESSION_ABSOLUTE_SECONDS'])))).fetchone()
             if session:
                 return '', 204
+            external = db().execute("""SELECT 1 FROM sessions s JOIN staff_accounts a ON s.staff_username=a.username
+                WHERE s.session_hash=? AND a.active=1 AND a.content_access='student' AND s.expires_utc>? AND s.created_utc>?""",
+                (digest_session(token), utc_text(now), utc_text(now - timedelta(seconds=app.config['SESSION_ABSOLUTE_SECONDS'])))).fetchone()
+            if external:
+                return '', 204
         return '', 401
 
     @app.post('/admin/logout')
@@ -722,7 +758,7 @@ def create_app(overrides: dict | None = None) -> Flask:
         token = request.cookies.get(session_cookie(), '')
         if token:
             db().execute('DELETE FROM sessions WHERE session_hash=?', (digest_session(token),))
-        destination = 'admin_login' if g.luisa_session['role'] == 'admin' else 'login'
+        destination = 'room_entry' if account_groups.is_room(db, g.luisa_session) else ('admin_login' if g.luisa_session['role'] == 'admin' else 'login')
         if request.path == '/admin/logout' and g.luisa_session['role'] == 'admin' and request.form.get('library') == '1':
             destination = 'index'
         g.luisa_session = None
@@ -736,7 +772,7 @@ def create_app(overrides: dict | None = None) -> Flask:
 
     @app.route('/staff/offline-logout', methods=['GET', 'POST'])
     def staff_offline_logout():
-        if g.luisa_session['role'] != 'staff':
+        if not teacher_access():
             abort(403)
         if request.method == 'POST':
             ticket = request.form.get('ticket', '')
@@ -855,6 +891,8 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         for member in db().execute("""SELECT staff_accounts.*, first_name
                                       FROM staff_accounts LEFT JOIN teacher_directory USING(username) ORDER BY username"""):
             missing = 'Awaiting first sign-in' if member['temporary_available'] else 'No sign-in recorded'
+            if member['category'] != 'teachers':
+                continue
             staff.append(dict(**extra(member), username=member['username'], active=member['active'], force_change=member['force_change'],
                               stamp=member['last_sign_in_utc'], first_name=member['first_name'] or '',
                               last_sign_in=uk_sign_in(member['last_sign_in_utc'], missing)))
@@ -913,7 +951,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
                 abort(400)
         else:
             module = request.form.get('module', '')
-            if module not in PREFERENCE_MODULES[session['role']]:
+            if module not in PREFERENCE_MODULES['staff' if teacher_access() else 'student']:
                 abort(400)
             text = request.form.get('state', '')
             if len(text) > PREFERENCE_STATE_LIMIT:
@@ -987,6 +1025,11 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         table, column = ('staff_accounts', 'username') if role == 'teachers' else ('accounts', 'school_number')
         if not db().execute(f'SELECT 1 FROM {table} WHERE {column}=?', (identifier,)).fetchone():
             abort(404)
+        class_code = request.form.get('class_code', '').strip().upper()
+        if role == 'students' and 'class_code' in request.form:
+            if class_code and not re.fullmatch(r'[A-Z0-9-]{1,12}', class_code):
+                return render_admin('Use letters, digits or hyphens for the class.', status=400)
+            db().execute('UPDATE accounts SET class_code=? WHERE school_number=?', (class_code, identifier))
         save_name(role, identifier, name)
         return redirect(url_for('admin_home', role=role, sort=request.args.get('sort'), direction=request.args.get('direction')))
 
@@ -1149,6 +1192,8 @@ else document.getElementById('status').textContent='Open Offline downloads from 
     @app.get('/sw.js')
     def service_worker():
         # Migration-only service worker; it contains no offline fetch handler or pack data.
+        if account_groups.is_room(db, g.luisa_session):
+            return redirect(url_for('room_worker'))
         response = send_from_directory(str(build_dir), 'sw.js')
         response.headers['Service-Worker-Allowed'] = app.config['SESSION_COOKIE_PATH']
         return response
@@ -1164,13 +1209,20 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         directory, _ = course_artifact()
         return course_page(directory / 'index.html')
 
+    def teacher_access(session=None):
+        session = session or g.luisa_session
+        if session.get('role') != 'staff':
+            return False
+        member = db().execute('SELECT content_access FROM staff_accounts WHERE username=?', (session['staff_username'],)).fetchone()
+        return bool(member and member['content_access'] == 'teacher')
+
     def course_artifact():
-        if g.luisa_session['role'] == 'staff':
+        if teacher_access():
             return staff_dir, staff_paths
         return build_dir, asset_paths
 
     def watch_pupil_session(page):
-        if g.luisa_session['role'] != 'student':
+        if g.luisa_session['role'] == 'staff' and teacher_access():
             return page
         script = PUPIL_SESSION_WATCH.replace('__STATUS_URL__', json.dumps(url_for('session_status')))
         return page + script.replace('__LOGIN_URL__', json.dumps(url_for('login')))
@@ -1182,7 +1234,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             preview = db().execute('SELECT username FROM pupil_preview_logins WHERE school_number=?', (identity,)).fetchone()
             if preview:
                 identity = preview['username']
-        if g.luisa_session['role'] == 'staff':
+        if teacher_access():
             page = page.replace('__LUISA_TEACHER_ACRONYM__', escape(identity.upper()))
             page = page.replace('__LUISA_OFFLINE_LOGOUT__', offline_logout_ticket())
         page = page.replace('<!--luisa-account-name-->', escape(identity))
@@ -1194,7 +1246,14 @@ else document.getElementById('status').textContent='Open Offline downloads from 
                     .replace('__LUISA_DEFAULT_COURSE__', default_course())
                     .replace('__LUISA_PREFERENCE_MODULES__', ','.join(sorted(PREFERENCE_PAGES)))
                     .replace('__LUISA_PREFERENCES__', escape(state)))
-        return watch_pupil_session(page.replace('__LUISA_SESSION_CSRF__', escape(base_context())))
+        page = page.replace('__LUISA_SESSION_CSRF__', escape(base_context()))
+        if account_groups.is_room(db, g.luisa_session):
+            page = account_groups.decorate_room(page, base_context(), tab_scope(), offline_logout_ticket())
+        return watch_pupil_session(page)
+
+    def teaching_script(directory):
+        book = further_mechanics.teaching_catalogue(teacher_access())
+        return (directory / 'teaching-catalogue.js').read_text() + '\nLUISA_TEACHING[' + json.dumps(further_mechanics.BOOK) + '] = ' + json.dumps(book) + ';'
 
     @app.get('/<path:asset>')
     def private_asset(asset: str):
@@ -1206,14 +1265,13 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         request_asset = asset
         if asset.startswith(further_mechanics.PREFIX):
             asset = asset[len(further_mechanics.PREFIX):]
-            if not further_mechanics.permitted(asset, g.luisa_session['role'] == 'staff'):
+            if not further_mechanics.permitted(asset, teacher_access()):
                 abort(404)
             directory = build_dir.parent / 'school-resources' / further_mechanics.BOOK
         elif asset not in allowed:
             abort(404)
         elif asset == 'teaching-catalogue.js':
-            book = further_mechanics.teaching_catalogue(g.luisa_session['role'] == 'staff')
-            script = (directory / asset).read_text() + '\nLUISA_TEACHING[' + json.dumps(further_mechanics.BOOK) + '] = ' + json.dumps(book) + ';'
+            script = teaching_script(directory)
             return app.response_class(script, mimetype='application/javascript')
         target = (directory / asset).resolve()
         if not target.is_relative_to(directory) or not target.is_file():
@@ -1225,6 +1283,11 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         return send_from_directory(str(directory), asset, conditional=False, etag=False, max_age=0,
                                    as_attachment=target.suffix.lower() == '.pdf' and 'download' in request.args)
 
+    account_groups.register(app, db=db, admin_only=admin_only, require_csrf=require_csrf,
+        base_context=base_context, new_session=new_session, establish=establish,
+        render_login=render_login, render_admin=render_admin, staff_dir=staff_dir,
+        digest_session=digest_session, signin_summary=signin_summary, utc_text=utc_text,
+        password_hasher=_PH, temporary_password=temporary_password, teaching_script=teaching_script)
     return app
 
 

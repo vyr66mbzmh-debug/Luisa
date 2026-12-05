@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Classroom and external access v1.05
+
+Four private account directories and approved classroom offline devices. [Issue #199](https://github.com/vyr66mbzmh-debug/Luisa/issues/199).
+
 ## Integral further options v1.04
 
 Further Mechanics 1 and Further Statistics 1 complete the ten-book Integral import. [Issue #197](https://github.com/vyr66mbzmh-debug/Luisa/issues/197).
