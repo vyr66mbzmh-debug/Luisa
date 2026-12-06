@@ -17,7 +17,8 @@ const slider=document.createElement('input');slider.type='range';slider.setAttri
 const widths=new Map();let selectedButton=tools.querySelector('[aria-label="Black pen"]'),eraserMode='stroke';
 const undoButton=tools.querySelector('[data-ink=undo]');
 function updateUndo(){undoButton.disabled=!(histories.get(pageKey)?.length);}
-function saveAction(){const history=histories.get(pageKey)||[];history.push(structuredClone(strokes()));if(history.length>100)history.shift();histories.set(pageKey,history);updateUndo();}
+function saveAction(){const history=histories.get(pageKey)||[];// Completed strokes are immutable; copy only the live stroke for shape Undo.
+const snapshot=strokes().map(s=>s===current?{...s,points:s.points.slice()}:s);history.push(snapshot);if(history.length>100)history.shift();histories.set(pageKey,history);updateUndo();}
 function closeWidth(){widthMenu.hidden=true;}
 function showWidth(button){const kind=button.dataset.ink,r=button.getBoundingClientRect();slider.min=kind==='pen'?1:8;slider.max=kind==='pen'?8:36;slider.step=kind==='pen'?.5:1;slider.value=widths.get(button)|| (kind==='pen'?3:18);widthMenu.style.left=Math.max(4,Math.min(innerWidth-52,r.left+r.width/2-24))+'px';widthMenu.style.top=(r.bottom+4)+'px';widthMenu.hidden=false;slider.focus();}
 slider.addEventListener('input',()=>widths.set(selectedButton,Number(slider.value)));
