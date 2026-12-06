@@ -525,6 +525,8 @@ def create_app(overrides: dict | None = None) -> Flask:
         if getattr(g, 'room_restored', None):
             response.set_cookie(app.config['SESSION_COOKIE'], g.room_restored, max_age=app.config['SESSION_SECONDS'], secure=True, httponly=True, samesite='Lax', path=app.config['SESSION_COOKIE_PATH'])
         response.headers['Cache-Control'] = 'private, no-store, max-age=0'
+        # Identity is authoritative even on PDF wrappers and account pages.
+        response.headers['X-Luisa-Offline-Identity'] = ('teacher-AL' if account_groups.automatic_teacher(db, g.luisa_session) else 'other')
         response.headers['Pragma'] = 'no-cache'
         response.headers['Expires'] = '0'
         response.headers['X-Content-Type-Options'] = 'nosniff'

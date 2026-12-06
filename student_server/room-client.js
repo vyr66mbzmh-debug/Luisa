@@ -6,20 +6,27 @@
   const status = document.createElement('aside');
   status.setAttribute('role', 'status');
   status.style.cssText = 'position:fixed;bottom:8px;right:12px;z-index:9999;background:#fff;color:#183957;border:1px solid #bd9450;border-radius:5px;padding:4px 9px;font:12px system-ui;pointer-events:none';
-  status.textContent = 'Preparing offline resources…';
+  status.textContent = 'Restoring download progress…';
   document.body.append(status);
+  let retry;
   navigator.serviceWorker.addEventListener('message', event => {
     if (event.data?.type !== 'room-status') return;
     status.textContent = event.data.text;
+    clearTimeout(retry);
+    if(/retry|incomplete/.test(event.data.text)&&navigator.onLine)retry=setTimeout(update,60000);
   });
   async function update() {
     try {
       await navigator.storage?.persist?.();
       const registration = await navigator.serviceWorker.register(new URL('room-sw.js' + (personal ? '?mode=teacher' : ''), root), {scope: root.pathname});
       await navigator.serviceWorker.ready;
-      (registration.active || registration.waiting)?.postMessage({type: 'room-update'});
+      const worker=registration.active || registration.waiting;
+      worker?.postMessage({type:'room-status'});
+      if(navigator.onLine)worker?.postMessage({type: 'room-update'});
     } catch { status.textContent = 'Offline setup needs attention'; }
   }
+  navigator.serviceWorker.addEventListener('controllerchange',update);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')update();});
   window.addEventListener('online', update);
   window.addEventListener('offline', () => { status.textContent = 'Offline · using downloaded resources'; });
   update();

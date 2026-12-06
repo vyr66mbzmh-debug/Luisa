@@ -116,6 +116,56 @@ class TeachingInkBrowser(unittest.TestCase):
                 page.locator('#slide-pen').click()
         finally:page.close()
 
+    def test_undo_erasers_width_and_jitter_hold(self):
+        page=self.browser.new_page(viewport={'width':1024,'height':900})
+        try:
+            page.goto(self.base+'teaching-lesson-viewer.html?book=maths-applied-year-2&chapter=4&slide=24')
+            page.locator('#slide-content .source-slide').wait_for()
+            normal=page.locator('header').bounding_box()['height'];page.locator('#slide-pen').click()
+            self.assertEqual(page.locator('header').bounding_box()['height'],normal)
+            undo=page.get_by_role('button',name='Undo writing',exact=True);self.assertTrue(undo.is_disabled())
+            black=page.get_by_role('button',name='Black pen',exact=True);black.click()
+            slider=page.get_by_role('slider',name='Stroke thickness');self.assertTrue(slider.is_visible());slider.fill('6')
+            c=page.locator('.slide-ink');r=c.bounding_box();x,y=r['x']+180,r['y']+180
+            pixels='(c)=>c.getContext("2d").getImageData(0,0,c.width,c.height).data.filter((v,i)=>i%4===3&&v>0).length'
+            def count():
+                page.wait_for_timeout(50);return c.evaluate(pixels)
+            def stroke(y0):
+                page.mouse.move(x,y0);page.mouse.down();page.mouse.move(x+140,y0,steps=12);page.mouse.up()
+            stroke(y);first=count();stroke(y+60);two=count();self.assertGreater(two,first)
+            eraser=page.get_by_role('button',name='Rubber',exact=True);eraser.click()
+            page.mouse.move(x+70,y);page.mouse.down();page.mouse.up()
+            self.assertAlmostEqual(count(),first,delta=25)
+            undo.click();self.assertAlmostEqual(count(),two,delta=25)
+            eraser.click();self.assertEqual(eraser.get_attribute('data-mode'),'area')
+            page.mouse.move(x+70,y);page.mouse.down();page.mouse.up();self.assertLess(count(),two);self.assertGreater(count(),first)
+            undo.click();self.assertAlmostEqual(count(),two,delta=25)
+            page.get_by_role('button',name='Clear page',exact=True).click();self.assertEqual(count(),0)
+            undo.click();self.assertAlmostEqual(count(),two,delta=25)
+            black.click();page.get_by_role('button',name='Clear page',exact=True).click()
+            page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+140,y+40,steps=20)
+            # Pencil jitter below the stationary threshold must not restart the hold timer.
+            for i in range(13):
+                page.mouse.move(x+140+(i%2),y+40+(i%2));page.wait_for_timeout(100)
+            self.assertIn('Line tidied',page.locator('.ink-notice').inner_text());page.mouse.up()
+            undo.click();self.assertIn('undone',page.locator('.ink-notice').inner_text())
+            undo.click();self.assertEqual(count(),0)
+        finally:page.close()
+
+    def test_pirate_banner_geometry_and_resources_sticky(self):
+        page=self.browser.new_page()
+        try:
+            for width in [1440,1024,768,390,320]:
+                page.set_viewport_size({'width':width,'height':900});page.goto(self.base+'pirate-game.html')
+                self.assertLessEqual(page.locator('header').bounding_box()['height'],54)
+                self.assertEqual(page.locator('header nav').count(),0)
+                self.assertEqual(page.locator('header h1').inner_text(),'The Pirate Game')
+                self.assertLessEqual(page.locator('body').evaluate('(e)=>e.scrollWidth'),width)
+                if width>=768:self.assertAlmostEqual(page.locator('#random-location').bounding_box()['height'],54.5,delta=1)
+            page.goto(self.base+'teaching-chapters.html');page.evaluate('scrollTo(0,1500)')
+            self.assertEqual(page.locator('header').bounding_box()['y'],0)
+        finally:page.close()
+
     def test_reported_pen_finger_and_broad_hand_inputs(self):
         page=self.browser.new_page(viewport={'width':1440,'height':900},has_touch=True)
         try:

@@ -7494,22 +7494,21 @@
     {
       "id": "RES-211",
       "scope": "Teaching ink across all slide viewers",
-      "requirement": "Next build only: normal/stroke eraser toggle, pen/highlighter thickness dropdowns, compact toolbar, annotation Undo, and repair iPad shape recognition.",
+      "requirement": "normal/stroke eraser toggle, pen/highlighter thickness dropdowns, compact toolbar, annotation Undo, and repair iPad shape recognition.",
       "priority": "P1",
-      "implementation": "planned",
-      "verification": "not_checked",
-      "origin": "Owner instructions 5 December 2026, GitHub issue #211. Collect only; implementation awaits the next authorised build.",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions 5–6 December 2026, GitHub issue #211; implementation and publication authorised 6 December 2026.",
       "acceptance": [
         "Pressing the eraser icon toggles normal pixel/area erasing and whole-stroke erasing, with a clear current-mode indication. Whole-stroke mode removes the complete touched stroke and preserves others. This supersedes stroke-only erasing; Undo restores either mode of erasure.",
         "Slightly smaller pen-tool illustrations keep writing-mode banner height equal to normal banner height at supported teaching widths, retaining Navy shelf styling, rounded gold selection and usable touch targets.",
         "Tapping a selected pen or highlighter opens a vertical thickness slider underneath that icon, for thinner/thicker strokes. Use an overlay/dropdown so the banner height stays unchanged; support pen, touch and keyboard. This supersedes the earlier fixed-width/no-size-choice instruction.",
         "Provide an accessible Undo icon for successive recent annotation actions on the current slide, including drawing, highlighting, stroke erasure, shape tidying and clear-page. Disable when unavailable. Do not undo prepared-answer reveals or lesson navigation.",
         "Keep temporary chapter ink, reveal behavior and clean print. Verify overlapping strokes, undo order and toolbar height before publication; physical board/pen acceptance remains with the owner.",
-        "Owner reports that circle/triangle/line/rectangle recognition does nothing on iPad. Investigate actual input handling; draw then hold for the approved one second to tidy confident shapes. Preserve uncertain freehand marks and obtain physical iPad acceptance rather than relying only on desktop simulation.",
-        "No implementation, new website build or deployment is authorised by this intake; await the owner instruction to develop."
+        "Owner reports that circle/triangle/line/rectangle recognition does nothing on iPad. Investigate actual input handling; draw then hold for the approved one second to tidy confident shapes. Preserve uncertain freehand marks and obtain physical iPad acceptance rather than relying only on desktop simulation."
       ],
       "evidence": [
-        "GitHub issue #211"
+        "GitHub issue #211; release v1.10 verification recorded there. Physical iPad/board confirmation remains an owner check."
       ]
     },
     {
@@ -7517,9 +7516,9 @@
       "scope": "ADA AL installed iPad app: offline completion, startup and download continuity",
       "requirement": "Fix critical offline failure after an apparently completed AL download; retain verified cache and progress across iPad app startup, navigation and reconnection.",
       "priority": "P0",
-      "implementation": "planned",
-      "verification": "not_checked",
-      "origin": "Owner instructions 5 December 2026, GitHub issue #211. Collect only; await development authorisation.",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions 5–6 December 2026, GitHub issue #211; implementation and publication authorised 6 December 2026.",
       "acceptance": [
         "Owner confirmed ADA signed in as AL: wait for apparent completion, disable Wi-Fi, return to installed-app homepage; app tries another download and says resource unfinished/reconnect; restoring Wi-Fi appears to restart from zero. Root cause unconfirmed; this is real offline unavailability, not only a counter issue.",
         "Require real installed-iPad-app acceptance: completed authorised AL library opens actual app start URL, homepage and downloaded pages/documents with Wi-Fi off, including close/relaunch and navigation back/home. Verify completion only when those routes and dependencies are available offline.",
@@ -7529,10 +7528,10 @@
         "Continue or safely resume the existing operation across page changes/reloads/reconnection; restore accurate bottom-right progress instead of an apparent fresh start.",
         "Reuse already verified downloaded files. Validate actual asset requests as well as the visible counter; checking/reusing is not a new transfer.",
         "Keep origin/identity isolation and admission boundaries; physical iPad acceptance required.",
-        "Do not implement, build or deploy until the owner authorises the next build."
+        "Owner clarification 6 December: manual download page completed successfully and works offline. Automatic landing-page download appears to restart its count on navigation; continue or safely resume in the background while teaching/opening other slides without retransferring verified files."
       ],
       "evidence": [
-        "GitHub issue #211"
+        "GitHub issue #211; release v1.10 verification recorded there. Physical iPad/board confirmation remains an owner check."
       ]
     },
     {
@@ -7540,19 +7539,18 @@
       "scope": "Resources library banner and and-more hub/subpage navigation",
       "requirement": "Keep the Resources banner pinned while content scrolls; use the standard A-level blue extension banner and exact logo with course quick links.",
       "priority": "P1",
-      "implementation": "planned",
-      "verification": "not_checked",
-      "origin": "Owner instructions 5 December 2026, GitHub issue #211. Collect only; await development authorisation.",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions 5–6 December 2026, GitHub issue #211; implementation and publication authorised 6 December 2026.",
       "acceptance": [
         "Reuse existing navy/blue banner and logo assets/proportions/treatment from A-level libraries/slides; do not draw a replacement logo.",
         "Apply consistently to the and-more hub and its subpages, explicitly including the Pirate Game.",
         "Provide top quick links in order Shell, Remove, Hundred, A Level, using established course routing and access permissions; Pirate Game is explicitly excepted by the later 6 December instruction to remove those links from its banner.",
         "Retain established logo up-one-level navigation and existing game logic. The new blue-banner direction supersedes the prior light header for these pages.",
-        "On the Resources library, the full normal banner remains visible at the top and all existing controls stay accessible while resource content scrolls underneath. Preserve role-appropriate logo/navigation/tools/version links. Avoid overlapping first content, layout jumps or resources intercepting header input; verify ADA/Cloudflare on desktop, iPad and classroom-board layouts.",
-        "Do not implement, build or deploy until the owner authorises the next build."
+        "On the Resources library, the full normal banner remains visible at the top and all existing controls stay accessible while resource content scrolls underneath. Preserve role-appropriate logo/navigation/tools/version links. Avoid overlapping first content, layout jumps or resources intercepting header input; verify ADA/Cloudflare on desktop, iPad and classroom-board layouts."
       ],
       "evidence": [
-        "GitHub issue #211"
+        "GitHub issue #211; release v1.10 verification recorded there. Physical iPad/board confirmation remains an owner check."
       ]
     },
     {
@@ -7560,19 +7558,18 @@
       "scope": "Pirate Game page only",
       "requirement": "Centre the game title in the slide-style banner, remove the opening instruction sentence and reposition the pirate ship below the random-call control beside G5–G7.",
       "priority": "P2",
-      "implementation": "planned",
-      "verification": "not_checked",
-      "origin": "Owner instruction 6 December 2026, GitHub issue #211. Preview requested only; production implementation deferred.",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions 5–6 December 2026, GitHub issue #211; implementation and publication authorised 6 December 2026.",
       "acceptance": [
         "Centre The Pirate Game in a banner matching the normal teaching-slide height and title styling, with the exact existing Luisa logo correctly scaled. Omit Shell/Remove/Hundred/A Level links on this page, superseding their earlier inclusion here.",
         "Preserve the current Random location button label, normal height/width behavior, typography, padding and styling. Do not stretch its height to the grid row or add an extra icon.",
         "Remove only the opening sentence: Call a square. Pupils cross it off and play the symbol on their own sheet.",
         "Place the existing pirate ship below the Random location/allocation control and to the right of the G5–G7 area. Centre it with the random-call control and balance it vertically; footprint broadly matches the Last location box.",
-        "Keep game rules, manual/random non-repeated calls, Undo and New game. Preview-only changes to secondary control placement require owner feedback.",
-        "Do not implement or publish these production changes until the owner authorises the next build."
+        "Keep game rules, manual/random non-repeated calls, Undo and New game. Approved preview places Next number below the grid and Undo/New game below the ship."
       ],
       "evidence": [
-        "GitHub issue #211"
+        "GitHub issue #211; release v1.10 verification recorded there. Physical iPad/board confirmation remains an owner check."
       ]
     }
   ]

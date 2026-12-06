@@ -82,6 +82,16 @@ class AutomaticOfflineBrowser(unittest.TestCase):
     context.set_offline(True);p.reload();expect(p.locator('h1')).to_have_text('AL fixture');self.assertEqual(p.evaluate('window.personalLesson'),'saved');context.set_offline(False)
     cache_state="async()=>{const c=await caches.open('luisa-teacher-metadata-v1-/');const r=await c.match(location.origin+'/room-cache-state');return r?await r.json():null;}"
     saved=p.evaluate(cache_state)['name']
+    # PDF wrappers are authenticated HTML without the course marker. Opening one
+    # must not destroy the AL library; the PWA root alias must repair in-place.
+    p.goto(base+'resources/printouts/sample.pdf');p.wait_for_timeout(200)
+    self.assertEqual(p.evaluate(cache_state)['name'],saved)
+    p.goto(base);expect(p.locator('h1')).to_have_text('AL fixture')
+    p.evaluate("""async()=>{const m=await caches.open('luisa-teacher-metadata-v1-/');const a=await(await m.match(location.origin+'/room-cache-state')).json();await(await caches.open(a.name)).delete(location.origin+'/');}""")
+    p.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
+    p.wait_for_function("async()=>{const m=await caches.open('luisa-teacher-metadata-v1-/');const a=await(await m.match(location.origin+'/room-cache-state')).json();return !!await(await caches.open(a.name)).match(location.origin+'/');}")
+    context.set_offline(True);p.goto(base);expect(p.locator('h1')).to_have_text('AL fixture');context.set_offline(False)
+
     conn=sqlite3.connect(f.db_path);conn.execute("DELETE FROM sessions WHERE staff_username='al'");conn.commit();conn.close()
     p.goto(base+'login');expect(p.locator('[name=email]')).to_be_visible();self.assertTrue(p.evaluate(cache_state)['locked'])
     context.set_offline(True);self.assertEqual(p.evaluate("fetch('resources/printouts/sample.pdf').then(r=>r.status)"),503);context.set_offline(False)
@@ -101,3 +111,40 @@ class AutomaticOfflineBrowser(unittest.TestCase):
   finally:
    if server:server.shutdown();server.server_close();thread.join()
    f.tearDown()
+
+class AutomaticDownloadContinuity(unittest.TestCase):
+ def test_navigation_attaches_and_interruption_resumes_verified_files(self):
+  import time
+  with tempfile.TemporaryDirectory() as folder:
+   root=Path(folder);transfers=[];failed=set()
+   for name in ['sw.js','automatic-downloads.js']:shutil.copy(ROOT/name,root/name)
+   html='<!doctype html><html><head><meta charset="utf-8"><script defer src="automatic-downloads.js"></script></head><body><h1>Teaching while downloading</h1><a href="lesson.html">Lesson</a></body></html>'
+   (root/'index.html').write_text(html);(root/'lesson.html').write_text(html)
+   for i in range(20):(root/f'file{i:02}.pdf').write_bytes(b'%PDF-'+str(i).encode())
+   files={p.name:dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in root.iterdir() if p.name!='sw.js'}
+   (root/'offline-catalogue.json').write_text(json.dumps(dict(schemaVersion=1,revision='a'*64,version='1.10',shared=['index.html','lesson.html','automatic-downloads.js'],files=files,packs=[dict(id='test',book='Test',chapter=1,title='Lesson',files=sorted(p for p in files if p.endswith('.pdf')))])))
+   class Handler(SimpleHTTPRequestHandler):
+    def log_message(self,*_):pass
+    def do_GET(self):
+     name=self.path.split('?',1)[0].lstrip('/')
+     if name.endswith('.pdf'):
+      time.sleep(.12)
+      if name in failed:self.send_error(503);return
+      transfers.append(name)
+     super().do_GET()
+   server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(root)));thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+   try:
+    with sync_playwright() as w:
+     browser=w.chromium.launch(channel=os.environ.get('LUISA_BROWSER_CHANNEL','chrome'));context=browser.new_context();page=context.new_page();base=f'http://127.0.0.1:{server.server_port}/'
+     page.goto(base);page.get_by_role('button',name='Enable automatic downloads').click()
+     page.wait_for_function("/Downloading updates · [3-9]\\//.test(document.getElementById('automatic-offline-status').textContent)")
+     failed.add('file12.pdf');page.goto(base+'lesson.html')
+     expect(page.locator('#automatic-offline-status')).to_contain_text('Downloading updates')
+     self.assertNotIn('· 0/',page.locator('#automatic-offline-status').inner_text())
+     expect(page.locator('#automatic-offline-status')).to_contain_text('paused',timeout=30000)
+     before=list(transfers);self.assertGreater(len(before),8)
+     failed.clear();page.reload();expect(page.locator('#automatic-offline-status')).to_contain_text('Ready offline',timeout=30000)
+     for name in before:self.assertEqual(transfers.count(name),1,name)
+     context.set_offline(True);page.goto(base);expect(page.locator('h1')).to_have_text('Teaching while downloading');page.goto(base+'lesson.html');self.assertEqual(page.evaluate("fetch('file19.pdf').then(r=>r.text())"),'%PDF-19')
+     browser.close()
+   finally:server.shutdown();server.server_close();thread.join()
