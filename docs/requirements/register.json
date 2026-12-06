@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -7550,6 +7550,25 @@
         "Retain established logo up-one-level navigation and existing game logic. The new blue-banner direction supersedes the prior light header for these pages.",
         "On the Resources library, the full normal banner remains visible at the top and all existing controls stay accessible while resource content scrolls underneath. Preserve role-appropriate logo/navigation/tools/version links. Avoid overlapping first content, layout jumps or resources intercepting header input; verify ADA/Cloudflare on desktop, iPad and classroom-board layouts.",
         "Do not implement, build or deploy until the owner authorises the next build."
+      ],
+      "evidence": [
+        "GitHub issue #211"
+      ]
+    },
+    {
+      "id": "GAME-211",
+      "scope": "Pirate Game page only",
+      "requirement": "Centre the game title in the slide-style banner, remove the opening instruction sentence and reposition the pirate ship below the random-call control beside G5–G7.",
+      "priority": "P2",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner instruction 6 December 2026, GitHub issue #211. Preview requested only; production implementation deferred.",
+      "acceptance": [
+        "Centre The Pirate Game in the blue banner with teaching-slide title styling. Reuse the exact existing Luisa branding and retain the requested course quick links.",
+        "Remove only the opening sentence: Call a square. Pupils cross it off and play the symbol on their own sheet.",
+        "Place the existing pirate ship below the Random location/allocation control and to the right of the G5–G7 area. Centre it with the random-call control and balance it vertically; footprint broadly matches the Last location box.",
+        "Keep game rules, manual/random non-repeated calls, Undo and New game. Preview-only changes to secondary control placement require owner feedback.",
+        "Do not implement or publish these production changes until the owner authorises the next build."
       ],
       "evidence": [
         "GitHub issue #211"
