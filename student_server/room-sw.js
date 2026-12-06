@@ -5,7 +5,7 @@ const personal = new URL(self.location.href).searchParams.get('mode') === 'teach
 const family = personal ? 'luisa-teacher-' : 'luisa-room-';
 const metadata = family + 'metadata-v1-' + prefix;
 const marker = new URL('room-cache-state', self.registration.scope).href;
-let working = false;
+let working = false, revoked = false;
 let updateRequested = false;
 let admissionEpoch = 0, requestedEpoch = 0;
 const pinUrl = id => new URL('room-pin/' + id, self.registration.scope).href;
@@ -21,7 +21,13 @@ async function pin(id, name) {
 const forbidden = url => !url.href.startsWith(self.registration.scope) ||
   (url.pathname !== new URL('room-client.js',self.registration.scope).pathname &&
   /^(?:randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:[/?]|$)|logout(?:[/?]|$)|change-password|preferences|recent-chapters|session-status|teacher-(?:pack|status)|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length)));
+const progressKey = new URL('room-progress', self.registration.scope).href;
+async function savedProgress() {
+  if(!(await caches.keys()).includes(metadata))return null;
+  const r=await(await caches.open(metadata)).match(progressKey);return r?await r.json():null;
+}
 async function inform(text) {
+  if(!revoked)await(await caches.open(metadata)).put(progressKey,new Response(JSON.stringify({text})));
   for (const client of await self.clients.matchAll()) client.postMessage({type: 'room-status', text});
 }
 async function state() {
@@ -30,7 +36,7 @@ async function state() {
   return response ? response.json() : null;
 }
 async function clear() {
-  admissionEpoch++;
+  admissionEpoch++;revoked=true;
   for (const name of await caches.keys()) if ((name.startsWith('luisa-room-')||name.startsWith('luisa-teacher-')) && name.endsWith('-' + prefix)) await caches.delete(name);
 }
 async function lockPersonal() {
@@ -45,17 +51,21 @@ self.addEventListener('activate', event => event.waitUntil((async()=>{
   await self.clients.claim();
 })()));
 self.addEventListener('message', event => {
+  if (event.data?.type === 'room-status') event.waitUntil((async()=>{
+    const progress=await savedProgress(),current=await state();
+    event.source?.postMessage({type:'room-status',text:current?.locked?'Sign in to unlock saved resources':progress?.text||(current?'Ready offline · saved resources':'Preparing offline resources…')});
+  })());
   if (event.data?.type === 'room-revoke') event.waitUntil(clear());
   if (event.data?.type === 'room-update') event.waitUntil((async () => {
     const current = await state();
     if (event.source?.id && current && !await readPin(event.source.id)) await pin(event.source.id, current.name);
-    await update();
+    await update(event.data.automatic!==true);
   })());
 });
-async function update() {
+async function update(queue=true) {
   // An online event and a manual refresh can overlap. Preserve the later
   // request so it checks the newest manifest after the active download ends.
-  if (working) { updateRequested = true; requestedEpoch = admissionEpoch; return; }
+  if (working) { if(queue){updateRequested=true;requestedEpoch=admissionEpoch;}return; } // Page attachment does not queue a scan; explicit refresh intent is retained.
   working = true;
   const epoch = admissionEpoch;
   let stagedName = null;
@@ -68,6 +78,7 @@ async function update() {
     if (!response.ok) throw Error('manifest');
     const pack = await response.json();
     if (epoch !== admissionEpoch) return;
+    revoked=false;
     const current = await state();
     const name = family + pack.device + '-' + pack.revision + '-' + (pack.htmlTransform || 'legacy').slice(0,12) + '-' + prefix;
     // Retain the active complete pack while preparing its replacement. Remove older
@@ -80,12 +91,14 @@ async function update() {
       if (live.has(id)) pinned.add(await (await metadataCache.match(key)).text());
       else await metadataCache.delete(key);
     }
-    for (const old of await caches.keys()) if (old.startsWith(family) && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old) && !pinned.has(old)) await caches.delete(old);
+    // Interrupted previous releases can still hold unchanged verified assets.
+    // Keep them until the new complete pack is committed.
+    const previousStages=(await caches.keys()).filter(old=>old.startsWith(family)&&old.endsWith('-'+prefix)&&![name,current?.name,metadata].includes(old));
     const staged = await caches.open(name);
     stagedName = name;
     const entries = Object.entries(pack.files).filter(([path]) => !forbidden(new URL(path, self.registration.scope)));
     const oldCache = current && await caches.open(current.name);
-    const reusable = new Set();
+    const reusable = new Map();
     const present = new Set((await staged.keys()).map(key=>key.url));
     // Cached non-HTML bytes, including an interrupted stage, must still match
     // the manifest. HTML is authenticated/decorated and keyed by htmlTransform.
@@ -102,15 +115,25 @@ async function update() {
       if(epoch!==admissionEpoch)throw Error('admission changed');
       const url=new URL(path,self.registration.scope);
       if(present.has(url.href)&&!await valid(staged,url,path,info)){await staged.delete(url);present.delete(url.href);}
-      if(!present.has(url.href)&&current?.files?.[path]?.sha256===info.sha256&&oldCache&&(!path.endsWith('.html')||current.htmlTransform===pack.htmlTransform)&&await valid(oldCache,url,path,info))reusable.add(path);
+      if(!present.has(url.href)&&current?.files?.[path]?.sha256===info.sha256&&oldCache&&(!path.endsWith('.html')||current.htmlTransform===pack.htmlTransform)&&await valid(oldCache,url,path,info))reusable.set(path,current.name);
+      if(!present.has(url.href)&&!reusable.has(path)&&!path.endsWith('.html'))for(const candidate of previousStages){if(await valid(await caches.open(candidate),url,path,info)){reusable.set(path,candidate);break;}}
       if(++examined%100===0)await inform('Checking saved files…');
     }
     if(epoch!==admissionEpoch)throw Error('admission changed');
+    // Repair the PWA start URL on every check, including unchanged releases.
+    const savedIndex=await staged.match(new URL('index.html',self.registration.scope));
+    if(savedIndex)await staged.put(self.registration.scope,savedIndex);
     if(current?.name===name&&entries.every(([path])=>present.has(new URL(path,self.registration.scope).href))){
       if(current.locked)await(await caches.open(metadata)).put(marker,new Response(JSON.stringify({...current,locked:false})));
       await inform('Ready offline · up to date');return;
     }
+    const operationKey=new URL('room-operation',self.registration.scope).href;
+    const oldOperationResponse=await metadataCache.match(operationKey);
+    let operation=oldOperationResponse?await oldOperationResponse.json():null;
     let transferTotal=entries.filter(([path])=>!present.has(new URL(path,self.registration.scope).href)&&!reusable.has(path)).length,transferred=0;
+    if(operation?.name===name){transferred=operation.transferred||0;transferTotal+=transferred;}
+    operation={name,transferred,total:transferTotal};
+    await metadataCache.put(operationKey,new Response(JSON.stringify(operation)));
     const estimate = await navigator.storage.estimate();
     // Charge only additional destinations, including local copies. Verified
     // staged bytes already consume storage and must not be charged a second time.
@@ -119,17 +142,17 @@ async function update() {
       await inform(current ? 'Ready offline · more storage needed for update' : 'More storage needed for offline download');
       return;
     }
-    await inform(transferTotal?'Downloading updates · 0/'+transferTotal+' files':'Checking saved files…');
+    await inform(transferTotal?'Downloading updates · '+transferred+'/'+transferTotal+' files':'Checking saved files…');
     for (const [path, info] of entries) {
       if (epoch !== admissionEpoch) throw Error('admission changed');
       const url = new URL(path, self.registration.scope);
       if (!await staged.match(url)) {
         if (reusable.has(path)) {
-          const reusable = await oldCache.match(url);
-          if (reusable) {
-            const bytes=await reusable.clone().arrayBuffer();
+          const reusableResponse = await(await caches.open(reusable.get(path))).match(url);
+          if (reusableResponse) {
+            const bytes=await reusableResponse.clone().arrayBuffer();
             const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
-            if(path.endsWith('.html')||(hash===info.sha256&&bytes.byteLength===info.bytes)){await staged.put(url,reusable);continue;}
+            if(path.endsWith('.html')||(hash===info.sha256&&bytes.byteLength===info.bytes)){await staged.put(url,reusableResponse);continue;}
           }
           transferTotal++;
         }
@@ -144,6 +167,7 @@ async function update() {
         if (epoch !== admissionEpoch) throw Error('admission changed');
         await staged.put(url, asset);
         transferred++;
+        await metadataCache.put(operationKey,new Response(JSON.stringify({name,transferred,total:transferTotal})));
         await inform('Downloading updates · '+transferred+'/'+transferTotal+' files');
       }
     }
@@ -154,6 +178,7 @@ async function update() {
     await (await caches.open(metadata)).put(marker, new Response(JSON.stringify({name, revision: pack.revision, files: pack.files, htmlTransform: pack.htmlTransform})));
     if(epoch!==admissionEpoch){await caches.delete(name);await caches.delete(metadata);return;}
     for (const client of await self.clients.matchAll()) if (!await readPin(client.id)) await pin(client.id, name);
+    await metadataCache.delete(operationKey);
     await inform('Ready offline · latest version downloaded');
     // Keep one previous complete pack so an open older lesson remains self-consistent.
     for (const old of await caches.keys()) if (old.startsWith(family) && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old) && !pinned.has(old)) await caches.delete(old);
@@ -174,7 +199,14 @@ self.addEventListener('fetch', event => {
       // Expired AL sessions retain fingerprint-matched bytes, but none can be
       // served while locked. A different successful login clears them entirely.
       await lockPersonal();const response=await fetch(event.request);
-      if(event.request.method==='POST'&&response.ok){const text=await response.clone().text();if(!text.includes('<meta name="personal-offline" content="AL">'))await clear();}
+      if(event.request.method==='POST'&&response.ok){
+        const identity=response.headers.get('X-Luisa-Offline-Identity');
+        if(identity==='other')await clear();
+        else if(!identity&&!(await response.clone().text()).includes('<meta name="personal-offline" content="AL">')){
+          const admission=await fetch(new URL('teacher-status',self.registration.scope),{cache:'no-store',redirect:'error'});
+          if(admission.status===403)await clear();
+        }
+      }
       return response;
     })());
     return;
@@ -209,7 +241,16 @@ self.addEventListener('fetch', event => {
       const response = await fetch(event.request);
       if (response.redirected && new URL(response.url).pathname.endsWith('/login')) { if(personal)await lockPersonal();else await clear();return response; }
       if (response.status >= 500) throw Error('temporary service failure');
-      if(personal&&event.request.mode==='navigate'&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')&&!(await response.clone().text()).includes('<meta name="personal-offline" content="AL">')){await clear();return response;}
+      if(personal&&event.request.mode==='navigate'&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
+        const identity=response.headers.get('X-Luisa-Offline-Identity');
+        // A wrapper lacking a course marker is not evidence of a different login.
+        if(identity==='other'){await clear();return response;}
+        if(!identity&&!(await response.clone().text()).includes('<meta name="personal-offline" content="AL">')){
+          const admission=await fetch(new URL('teacher-status',self.registration.scope),{cache:'no-store',redirect:'error'});
+          if(admission.status===403){await clear();return response;}
+          if(admission.status===401){await lockPersonal();return response;}
+        }
+      }
       if (event.request.mode === 'navigate' && response.ok && selected) {
         const releaseCache = await caches.open(selected.name);
         const pageUrl = new URL(url); pageUrl.search = '';

@@ -9,13 +9,17 @@ function simplify(p,t){
  return far>t?[...simplify(p.slice(0,index+1),t).slice(0,-1),...simplify(p.slice(index),t)]:[a,b];
 }
 function recognise(p){
+ // Discard tiny sampling jitter, especially while a Pencil remains held.
+ const sampled=[];for(const v of p)if(!sampled.length||distance(v,sampled.at(-1))>1)sampled.push(v);p=sampled;
  if(p.length<2||p.length>4000)return null;
  const xs=p.map(v=>v.x),ys=p.map(v=>v.y),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y,diag=Math.hypot(w,h);
  if(diag<30)return null;
  const length=p.slice(1).reduce((s,v,i)=>s+distance(p[i],v),0),ends=distance(p[0],p.at(-1));
  if(ends/Math.max(1,length)>.96)return{kind:'line',points:[p[0],p.at(-1)]};
  if(p.length<8||ends>diag*.18||Math.min(w,h)<25||length>diag*4)return null;
- const poly=simplify([...p,p[0]],diag*.045).slice(0,-1);
+ let poly=simplify([...p,p[0]],diag*.045).slice(0,-1);
+ // A closed polygon may begin halfway along an edge: remove that seam.
+ for(let changed=true;changed&&poly.length>3;){changed=false;for(let i=0;i<poly.length;i++){const a=poly[(i+poly.length-1)%poly.length],b=poly[i],c=poly[(i+1)%poly.length];const deviation=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))/Math.max(1,distance(a,c));if(deviation<diag*.045){poly.splice(i,1);changed=true;break;}}}
  if(poly.length===3){const[a,b,c]=poly,area=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))/2;return area>w*h*.2?{kind:'triangle',points:poly}:null;}
  if(poly.length===4){
   const[a,b,c,d]=poly,u={x:b.x-a.x,y:b.y-a.y},v={x:d.x-a.x,y:d.y-a.y},lu=Math.hypot(u.x,u.y),lv=Math.hypot(v.x,v.y);

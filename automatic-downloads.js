@@ -25,6 +25,8 @@
  new ResizeObserver(schedulePlacement).observe(box);
  window.addEventListener('resize',schedulePlacement);window.addEventListener('scroll',schedulePlacement,{passive:true});
  function prompt(){const button=document.createElement('button');button.type='button';button.textContent='Enable automatic downloads';button.style.cssText='font:inherit;color:inherit;background:none;border:0;padding:3px;cursor:pointer;pointer-events:auto';button.onclick=()=>{enabled=true;try{localStorage.setItem(preference,'enabled');}catch{}update();};box.replaceChildren(button);schedulePlacement();}
+ function progressText(p){if(p.type==='complete'){text('Ready offline · latest version downloaded');return;}if(p.checking){if(!box.textContent.includes('Downloading updates'))text('Checking saved files…');}else if(p.filesTotal)text('Downloading updates · '+p.filesDone+'/'+p.filesTotal+' files');}
+ navigator.serviceWorker.addEventListener('message',e=>{if(enabled&&e.data?.type==='automatic-progress'&&e.data.progress?.type==='progress')progressText(e.data.progress);});
  function text(value){if(box.textContent!==value)box.textContent=value;}
  const registration=()=>navigator.serviceWorker.register(new URL('sw.js',root),{scope:root.pathname});
  function request(worker,type,args={},progress){return new Promise((resolve,reject)=>{const channel=new MessageChannel();let timer;const reset=()=>{clearTimeout(timer);timer=setTimeout(()=>{channel.port1.close();reject(Error('Download paused'));},120000);};reset();channel.port1.onmessage=e=>{reset();if(e.data.type==='progress'){progress?.(e.data);return;}clearTimeout(timer);channel.port1.close();e.data.type==='error'?reject(Error(e.data.message)):resolve(e.data);};worker.postMessage({type,...args},[channel.port2]);});}
@@ -32,11 +34,15 @@
   if(!enabled)return;if(busy){pending=true;return;}busy=true;clearTimeout(retry);schedulePlacement();
   try{
    if(!navigator.onLine){text('Offline · using downloaded resources');return;}
-   text('Checking offline updates…');await navigator.storage?.persist?.();const registered=await registration();
+   if(!box.textContent.includes('Downloading updates'))text('Checking offline updates…');
+   await navigator.storage?.persist?.();const registered=await registration();
    if(registered.waiting){text('App update ready · close and reopen Luisa');return;}
    const worker=(await navigator.serviceWorker.ready).active;if(!worker)throw Error('Worker unavailable');
-   await request(worker,'download',{ids:[],all:true},p=>text(p.checking?'Checking saved files…':p.filesTotal?'Downloading updates · '+p.filesDone+'/'+p.filesTotal+' files':'Checking saved files…'));
-   await request(worker,'cleanup');
+   const saved=await request(worker,'status');if(saved.progress&&saved.progress.type!=='complete')progressText(saved.progress);else text(saved.active?'Ready offline · checking updates…':'Checking offline updates…');
+   await request(worker,'download',{ids:[],all:true},progressText);
+   // Another open page may already be pruning old generations. A completed,
+   // verified download remains ready; cleanup can retry on the next check.
+   await request(worker,'cleanup').catch(()=>{});
    text('Ready offline · latest version downloaded');
   }catch(error){text(/storage|space|quota/i.test(error.message)?'Offline update needs more storage · free space and reopen Luisa':'Offline update paused · will retry while open');retry=setTimeout(update,60000);}
   finally{busy=false;if(pending){pending=false;update();}}

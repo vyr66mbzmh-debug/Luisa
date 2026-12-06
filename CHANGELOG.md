@@ -1,3 +1,10 @@
+## Luisa v1.10
+
+- Automatic downloads reconnect to the same operation as pages change, retain progress and verified files on interruption, and resume while Luisa is open. AL PDF wrappers no longer clear the personal library; unchanged downloads repair the installed-app homepage cache key. Explicit sign-out and other-account admission retain their privacy boundaries.
+- Teaching ink adds Undo, normal/stroke eraser switching and vertical thickness sliders on the selected pen or highlighter. Smaller Navy shelf tools keep the standard banner height. Shape holding tolerates small pen jitter and recognises closed polygons starting on an edge; one-second laser and clean print remain.
+- Resources keeps its normal banner pinned while cards scroll beneath it. The and-more hub uses the normal navy banner, exact Luisa logo and course shortcuts. The Pirate Game uses the approved slim centred-title banner, normal Random location button and ship beside the lower grid, without course shortcuts or the redundant opening sentence.
+- Account records, teaching questions and booklets are unchanged. Browser checks cover continuity, private admission, input and responsive layouts; real installed-iPad and physical pen acceptance must still be confirmed by the owner.
+
 ## Luisa v1.09
 
 - Teaching ink now uses the approved Navy shelf with four pens, three highlighters, clear-page illustration and rounded gold selection underline. Smooth fixed-width strokes replace fountain variation; the toolbar occupies the title while writing.

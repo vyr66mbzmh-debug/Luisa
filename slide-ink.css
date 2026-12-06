@@ -6,29 +6,34 @@
 #slide-pen svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #slide-pen[aria-pressed=true]{background:#bd94502b;border-color:#bd9450}
 .ink-active #lesson-title,.ink-tools[hidden],#lesson-title[hidden]{display:none!important}
-.ink-tools{display:flex;flex:1 1 0;min-width:0;justify-content:center;align-items:center;gap:2px;margin:0;padding:0;color:#fff}
-.ink-tool{display:flex;align-items:flex-end;justify-content:center;position:relative;flex:none;width:44px;height:65px;padding:0 0 8px;border:0;border-radius:4px;background:transparent;cursor:pointer}
+.ink-tools{display:flex;flex:1 1 0;min-width:0;justify-content:safe center;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0;padding:0;color:#fff}
+.ink-tool{display:flex;align-items:flex-end;justify-content:center;position:relative;flex:none;width:44px;height:44px;padding:0 0 8px;border:0;border-radius:4px;background:transparent;cursor:pointer}
 .ink-tool:after{content:"";position:absolute;bottom:0;left:6px;right:6px;height:3px;border-radius:999px;background:transparent}
 .ink-tool[aria-pressed=true]:after{background:#d5ae69}
 .ink-tool:hover{background:#ffffff0c}
-.ink-picture{display:block;position:relative;width:38px;height:53px}
+.ink-picture{display:block;position:relative;width:30px;height:35px}
 .ink-pen{clip-path:polygon(45% 0,55% 0,63% 10%,83% 52%,100% 83%,100% 100%,0 100%,0 83%,17% 52%,37% 10%);background:linear-gradient(90deg,#afb7bd,#fff 45%,#e4e7e9 77%,#aab4bb)}
 .ink-pen:before{content:"";position:absolute;inset:0 0 auto;height:11px;background:var(--ink-colour)}
 .ink-pen:after,.ink-highlight:after{content:"";position:absolute;inset:auto 0 0;height:9px;background:var(--ink-colour)}
-.ink-highlight{width:40px;clip-path:polygon(30% 6%,72% 0,72% 23%,78% 25%,80% 52%,95% 66%,100% 77%,100% 100%,0 100%,0 77%,5% 66%,20% 52%,22% 25%,30% 23%);background:linear-gradient(90deg,#afb7bd,#fff 45%,#e4e7e9 77%,#aab4bb)}
+.ink-highlight{width:32px;clip-path:polygon(30% 6%,72% 0,72% 23%,78% 25%,80% 52%,95% 66%,100% 77%,100% 100%,0 100%,0 77%,5% 66%,20% 52%,22% 25%,30% 23%);background:linear-gradient(90deg,#afb7bd,#fff 45%,#e4e7e9 77%,#aab4bb)}
 .ink-highlight:before{content:"";position:absolute;inset:0 0 auto;height:13px;background:var(--ink-colour)}
-.ink-eraser{width:34px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#b6bec4,#f8f9fa 45%,#d2d8dc) 0 18px/100% calc(100% - 18px) no-repeat;box-shadow:inset 0 -8px #bbc5cc}
-.ink-eraser:before{content:"";position:absolute;top:0;left:3px;right:3px;height:17px;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#d97e92,#f29db0 50%,#d1778e)}
-.ink-eraser:after{content:"";position:absolute;left:0;right:0;top:16px;height:7px;background:linear-gradient(90deg,#a3adb6,#f5f6f7 50%,#aeb7be);border-radius:3px}
-.ink-clear{width:42px}
-.ink-paper{display:block;position:absolute;width:29px;height:41px;left:3px;top:6px;background:linear-gradient(110deg,#d5dce1,#fff 52%,#e7ecf0);border:1px solid #abb8c2;border-radius:3px;box-shadow:3px 2px #d7e0e6}
+.ink-eraser{width:28px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#b6bec4,#f8f9fa 45%,#d2d8dc) 0 13px/100% calc(100% - 13px) no-repeat;box-shadow:inset 0 -8px #bbc5cc}
+.ink-eraser:before{content:"";position:absolute;top:0;left:3px;right:3px;height:12px;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#d97e92,#f29db0 50%,#d1778e)}
+.ink-eraser:after{content:"";position:absolute;left:0;right:0;top:12px;height:5px;background:linear-gradient(90deg,#a3adb6,#f5f6f7 50%,#aeb7be);border-radius:3px}
+.ink-clear{width:34px}
+.ink-paper{display:block;position:absolute;width:23px;height:29px;left:3px;top:0;background:linear-gradient(110deg,#d5dce1,#fff 52%,#e7ecf0);border:1px solid #abb8c2;border-radius:3px;box-shadow:3px 2px #d7e0e6}
 .ink-small-rubber{display:block;position:absolute;right:0;bottom:7px;width:30px;height:16px;transform:rotate(-27deg);border-radius:5px;background:linear-gradient(#f5a3b6,#e1879f 60%,#b8c3cc 61%,#e5eaee)}
-.ink-laser{width:20px;height:51px;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#a8b2bc,#fff 46%,#c8d2dc 80%,#8494a2);box-shadow:inset 0 -6px #c53945}
+.ink-laser{width:20px;height:35px;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#a8b2bc,#fff 46%,#c8d2dc 80%,#8494a2);box-shadow:inset 0 -6px #c53945}
 .ink-laser:before{content:"";position:absolute;left:4px;right:4px;top:4px;height:7px;background:#db3548;border-radius:4px;box-shadow:0 -5px 9px #ff354d80}
 .ink-laser:after{content:"";position:absolute;right:5px;left:5px;top:23px;height:8px;background:#9caab6;border-radius:4px}
 .ink-notice{position:absolute;bottom:8px;left:12px;z-index:62;pointer-events:none;color:#526a7e;font:12px system-ui,sans-serif;background:#ffffffd9;border-radius:3px}
 .ink-notice:empty{display:none}
 @media(max-width:1250px){.ink-active .slide-icon{width:30px}.ink-active .luisa-logo{width:60px}.ink-active #slide-select{width:65px}.ink-active{gap:4px}}
 @media(max-width:1000px){.ink-tool{width:38px}.ink-picture{transform:scale(.88);transform-origin:bottom}.ink-active .slide-nav .slide-icon{width:27px}}
-@media(max-width:820px){.ink-active{flex-wrap:wrap}.ink-tools{order:5;flex:1 1 100%;flex-wrap:wrap}.ink-tool{width:44px}.ink-active #slide-number{margin-left:auto}}
+@media(max-width:820px){.ink-active{flex-wrap:nowrap!important}.ink-tools{flex:1 1 0;justify-content:flex-start}.ink-tool{width:44px}.ink-active #slide-number{margin-left:auto}}
 @media print{.slide-ink,.slide-laser,.ink-tools,.ink-notice,#slide-pen{display:none!important}.ink-active #lesson-title{display:block!important}}
+
+.ink-undo{font:34px/35px system-ui;color:#d5ae69}.ink-tool:disabled{opacity:.35;cursor:default}.ink-tool:focus-visible{outline:2px solid #d5ae69;outline-offset:-2px}.ink-tool[data-mode=area]:before{content:"•";position:absolute;right:1px;top:0;color:#d5ae69}.ink-width-menu{position:fixed;z-index:10000;width:48px;height:170px;background:#16364e;border:1px solid #d5ae69;border-radius:8px;padding:12px;box-shadow:0 5px 18px #0004}.ink-width-menu input{writing-mode:vertical-lr;direction:rtl;width:22px;height:144px;accent-color:#d5ae69}.ink-width-menu[hidden]{display:none}@media print{.ink-width-menu{display:none!important}}
+@media(max-width:600px){.ink-active .slide-nav{display:none}.ink-active #slide-number{display:none}.ink-active .slide-actions{gap:0}.ink-active .slide-actions>:not(#slide-pen){display:none}.ink-active .slide-actions{flex:none}.ink-active .ink-tools{min-width:44px}.ink-active .luisa-logo{width:42px}}
+.ink-tool{box-sizing:border-box;max-height:44px}.ink-tools::-webkit-scrollbar{display:none}
+.ink-tool{min-height:0}

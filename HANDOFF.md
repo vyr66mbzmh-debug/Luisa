@@ -1,17 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.09 -->
-**Release 1.09 · GitHub #209.**
+<!-- LUISA-REPORT-HANDOFF v1.10 -->
+## Luisa v1.10 handoff
 
-Teaching viewers use the approved Navy shelf: four fuller pen illustrations, three highlighters, rubber without a pale pink-cap rim, paper-and-rubber clear-page tool and rounded gold selection underline. The toolbar replaces the banner title while writing. Smooth constant-width 3px strokes use a pixel-density-aware drawing surface; the prior fountain variation and width menu are removed. The pen toggle still clears writing and reveals the next prepared teaching step; a light writing veil and print exclusion remain.
+Automatic downloads reconnect to the same operation as pages change, retain progress and verified files on interruption, and resume while Luisa is open. AL PDF wrappers no longer clear the personal library; unchanged downloads repair the installed-app homepage cache key. Explicit sign-out and other-account admission retain their privacy boundaries.
 
-Hold a completed line, circle, rectangle or triangle stationary for one second to tidy it when confidently recognised. The red/white laser trace remains visible during contact and disappears one second after lifting. Ink is session-only and clears when leaving the chapter. Pen, finger-highlighter and broad-contact eraser shortcuts use reported browser inputs, with manual tools where the hardware cannot distinguish them; resting contact is ignored during active pen input. Apple Pencil barrel double-tap is not promised by the web app; no native iPad wrapper is included. Actual iPad/iiyama input and pen feel require physical confirmation.
+Teaching ink adds Undo, normal/stroke eraser switching and vertical thickness sliders on the selected pen or highlighter. Smaller Navy shelf tools keep the standard banner height. Shape holding tolerates small pen jitter and recognises closed polygons starting on an edge; one-second laser and clean print remain.
 
-ADA teacher AL automatically prepares and updates the available staff library, keeping its normal sign-in. Cloudflare offers Enable automatic downloads once per browser/device, then checks on opening, reconnecting and periodically while open. Both public chapter downloads and authenticated automatic packs reuse fingerprint-matched files and fetch only new, changed, missing or invalid content. The bottom-right counter counts transfers, not local copies. Open documents keep their matching generation; later navigation uses the latest verified copy. Previous complete copies survive interrupted updates. Keep the iPad app open while downloading; background completion with the app closed is not guaranteed. Each origin and device has separate storage.
+Resources keeps its normal banner pinned while cards scroll beneath it. The and-more hub uses the normal navy banner, exact Luisa logo and course shortcuts. The Pirate Game uses the approved slim centred-title banner, normal Random location button and ship beside the lower grid, without course shortcuts or the redundant opening sentence.
 
-Existing teacher, student, external and classroom accounts, approvals and private class records are preserved. Personal offline admission is limited to internal AL, isolated from room and public packs and locked when a personal session expires, unlocked only after AL admission, and cleared on explicit logout or a different successful login. Denied access locks or clears the private copy; only active internal AL admission can unlock it. The live Moments verifier now compares exact role-specific artifact bytes after the student JSON transformation, closing #208 without reducing acceptance checks. Questions, answers, source diagrams and printable booklets are unchanged by this release.
+Account records, teaching questions and booklets are unchanged. Browser checks cover continuity, private admission, input and responsive layouts; real installed-iPad and physical pen acceptance must still be confirmed by the owner.
 
-Publication, browser, offline, account-preservation, independent-review and SMTP evidence is recorded on issue #209. Token counts unavailable; usage boundaries are recorded privately and on the release issue.
+Evidence and remaining physical-device confirmation: [issue #211](https://github.com/vyr66mbzmh-debug/Luisa/issues/211). Token counts unavailable; source: scripts/usage.py, whose provider counters are unavailable in this session.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

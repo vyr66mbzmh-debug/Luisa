@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.09 -->
+**Release 1.09 · GitHub #209.**
+
+Teaching viewers use the approved Navy shelf: four fuller pen illustrations, three highlighters, rubber without a pale pink-cap rim, paper-and-rubber clear-page tool and rounded gold selection underline. The toolbar replaces the banner title while writing. Smooth constant-width 3px strokes use a pixel-density-aware drawing surface; the prior fountain variation and width menu are removed. The pen toggle still clears writing and reveals the next prepared teaching step; a light writing veil and print exclusion remain.
+
+Hold a completed line, circle, rectangle or triangle stationary for one second to tidy it when confidently recognised. The red/white laser trace remains visible during contact and disappears one second after lifting. Ink is session-only and clears when leaving the chapter. Pen, finger-highlighter and broad-contact eraser shortcuts use reported browser inputs, with manual tools where the hardware cannot distinguish them; resting contact is ignored during active pen input. Apple Pencil barrel double-tap is not promised by the web app; no native iPad wrapper is included. Actual iPad/iiyama input and pen feel require physical confirmation.
+
+ADA teacher AL automatically prepares and updates the available staff library, keeping its normal sign-in. Cloudflare offers Enable automatic downloads once per browser/device, then checks on opening, reconnecting and periodically while open. Both public chapter downloads and authenticated automatic packs reuse fingerprint-matched files and fetch only new, changed, missing or invalid content. The bottom-right counter counts transfers, not local copies. Open documents keep their matching generation; later navigation uses the latest verified copy. Previous complete copies survive interrupted updates. Keep the iPad app open while downloading; background completion with the app closed is not guaranteed. Each origin and device has separate storage.
+
+Existing teacher, student, external and classroom accounts, approvals and private class records are preserved. Personal offline admission is limited to internal AL, isolated from room and public packs and locked when a personal session expires, unlocked only after AL admission, and cleared on explicit logout or a different successful login. Denied access locks or clears the private copy; only active internal AL admission can unlock it. The live Moments verifier now compares exact role-specific artifact bytes after the student JSON transformation, closing #208 without reducing acceptance checks. Questions, answers, source diagrams and printable booklets are unchanged by this release.
+
+Publication, browser, offline, account-preservation, independent-review and SMTP evidence is recorded on issue #209. Token counts unavailable; usage boundaries are recorded privately and on the release issue.
+
 <!-- LUISA-REPORT-HANDOFF v1.08 -->
 **Release 1.08 · GitHub #206.**
 
