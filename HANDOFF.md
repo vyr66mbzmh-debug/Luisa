@@ -14,6 +14,10 @@ Account records, teaching questions and booklets are unchanged. Browser checks c
 Evidence and remaining physical-device confirmation: [issue #211](https://github.com/vyr66mbzmh-debug/Luisa/issues/211). Token counts unavailable; source: scripts/usage.py, whose provider counters are unavailable in this session.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## Next release: v1.11 requirements only
+
+[Issue #215](https://github.com/vyr66mbzmh-debug/Luisa/issues/215), GAME-215: move Pirate Game New game and Undo to icon buttons in the banner, preferably at the right; put Next number immediately to their right. Remove “Tap an empty square when a pupil gets ‘Choose next square’.” Retain the approved slim banner, centred title and existing game behavior. The owner explicitly requested storage for v1.11 only. Await development authorisation; do not alter or redeploy live v1.10 during this intake. Register and handoff changes are held on the local intake branch `codex/v111-requirements` for the next release; the full specification is also stored in the GitHub issue.
+
 ## Tooling, access and where everything lives
 
 Everything needed to import papers, build, test, land, deploy, verify, archive and report a release is in this repository (OPS-064). Only private values stay outside Git (OPS-065).

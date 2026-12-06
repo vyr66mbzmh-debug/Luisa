@@ -7574,6 +7574,25 @@
       "evidence": [
         "GitHub issue #211; release v1.10 verification recorded there. Physical iPad/board confirmation remains an owner check."
       ]
+    },
+    {
+      "id": "GAME-215",
+      "scope": "Pirate Game only; next release v1.11",
+      "requirement": "For v1.11, move New game and Undo into the banner as icon buttons, place Next number immediately to their right, and remove the empty-square instruction.",
+      "priority": "P2",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner instructions 6 December 2026; GitHub issue #215. Requirements collection only, explicitly assigned to v1.11; do not implement or deploy until the next development round is authorised.",
+      "acceptance": [
+        "Place New game and Undo in the banner as icon buttons, preferably on the right, with accessible labels/tooltips and their existing confirmation, enabled/disabled and Undo behavior.",
+        "Place the existing Next number display in the banner immediately to the right of those two controls, reflecting the same game state. Remove their former below-grid/below-ship placements.",
+        "Remove the full sentence: Tap an empty square when a pupil gets “Choose next square”.",
+        "Keep the established slim slide-height navy/gold banner, centred Pirate Game title, Luisa logo navigation, grid and rules, Random location button and ship placement. This supersedes GAME-211 only for the placement of New game, Undo and Next number.",
+        "Store these requirements for v1.11 only. Leave live v1.10 unchanged; no product-code edits, prototype, rebuild or deployment in this intake."
+      ],
+      "evidence": [
+        "GitHub issue #215; owner explicitly requested storage for v1.11 without implementation."
+      ]
     }
   ]
 }
