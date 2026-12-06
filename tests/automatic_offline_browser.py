@@ -73,6 +73,17 @@ class AutomaticOfflineBrowser(unittest.TestCase):
    f.app=fixtures.create_app({**f.app.config});conn=sqlite3.connect(f.db_path);password='Test-only-password-123!'
    for name in ['al','other']:conn.execute("INSERT INTO staff_accounts(username,password_hash,force_change)VALUES(?,?,0)",(name,fixtures.PasswordHasher().hash(password)))
    conn.commit();conn.close()
+   # Production deliberately restricts next= to course HTML. Force a protected
+   # PDF redirect in this fixture to exercise the worker's defensive login path
+   # without weakening that production redirect allowlist.
+   from flask import request
+   original_login=f.app.view_functions['student_login']
+   def login_with_pdf_redirect():
+    result=original_login()
+    if request.method=='POST' and request.args.get('next')=='/resources/printouts/sample.pdf' and getattr(result,'status_code',0)==302:
+     result.headers['Location']='/resources/printouts/sample.pdf'
+    return result
+   f.app.view_functions['student_login']=login_with_pdf_redirect
    guest=f.app.test_client();self.assertEqual(guest.get('/teacher-pack',base_url='https://ada.test').status_code,401)
    cert,key=f.root/'cert.pem',f.root/'key.pem';subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-keyout',str(key),'-out',str(cert),'-days','1','-subj','/CN=localhost'],check=True,capture_output=True)
    server=make_server('127.0.0.1',0,f.app,ssl_context=(str(cert),str(key)),threaded=True);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start();base=f'https://127.0.0.1:{server.server_port}/'

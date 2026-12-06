@@ -59,13 +59,13 @@ self.addEventListener('message', event => {
   if (event.data?.type === 'room-update') event.waitUntil((async () => {
     const current = await state();
     if (event.source?.id && current && !await readPin(event.source.id)) await pin(event.source.id, current.name);
-    await update();
+    await update(event.data.automatic!==true);
   })());
 });
-async function update() {
+async function update(queue=true) {
   // An online event and a manual refresh can overlap. Preserve the later
   // request so it checks the newest manifest after the active download ends.
-  if (working) { return; } // New pages attach to this download; they do not queue another scan.
+  if (working) { if(queue){updateRequested=true;requestedEpoch=admissionEpoch;}return; } // Page attachment does not queue a scan; explicit refresh intent is retained.
   working = true;
   const epoch = admissionEpoch;
   let stagedName = null;

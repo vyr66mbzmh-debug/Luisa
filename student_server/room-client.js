@@ -22,7 +22,7 @@
       await navigator.serviceWorker.ready;
       const worker=registration.active || registration.waiting;
       worker?.postMessage({type:'room-status'});
-      if(navigator.onLine)worker?.postMessage({type: 'room-update'});
+      if(navigator.onLine)worker?.postMessage({type: 'room-update',automatic:true});
     } catch { status.textContent = 'Offline setup needs attention'; }
   }
   navigator.serviceWorker.addEventListener('controllerchange',update);
