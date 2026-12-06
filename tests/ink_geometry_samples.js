@@ -16,3 +16,8 @@ for(const angle of [0,.33,1.1])for(const[kind,points]of Object.entries(samples))
 const star=Array.from({length:11},(_,i)=>{const a=i*Math.PI/5,r=i%2?35:100;return{x:120+r*Math.cos(a),y:120+r*Math.sin(a)};});
 for(const points of [edges([{x:0,y:0},{x:0,y:150},{x:100,y:150},{x:100,y:0}]),edges(star),edges([{x:0,y:0},{x:240,y:0},{x:150,y:160},{x:90,y:160},{x:0,y:0}]),edges([{x:0,y:0},{x:240,y:0},{x:330,y:160},{x:90,y:160},{x:0,y:0}]),[{x:0,y:0},{x:3,y:5}]])assert.equal(geometry.recognise(points),null,'uncertain/open/tiny marks remain freehand');
 console.log('12 rotated uneven shape fits and 5 freehand rejection cases passed.');
+const wavy=Array.from({length:100},(_,i)=>({x:i*2,y:15*Math.sin(i/99*4*Math.PI)}));
+assert.equal(geometry.recognise(wavy,10),null,'precise setting preserves this wavy mark');
+assert.equal(geometry.recognise(wavy,100)?.kind,'line','forgiving setting tidies the same trace');
+assert.equal(geometry.recognise(samples.rectangle,0),null,'zero disables shape assistance');
+console.log('Runtime assistance changes the same trace immediately; Off preserves freehand.');
