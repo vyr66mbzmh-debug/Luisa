@@ -26,12 +26,16 @@ function recognise(input){
  if(poly.length===3){const[a,b,c]=poly,area=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))/2;if(area>w*h*.15&&edgeError(poly)<diag*.07)return{kind:'triangle',points:poly};}
  if(poly.length===4){
   const[a,b,,d]=poly,u={x:b.x-a.x,y:b.y-a.y},v={x:d.x-a.x,y:d.y-a.y},lu=Math.hypot(u.x,u.y),lv=Math.hypot(v.x,v.y);
-  if(lu>=15&&lv>=15&&Math.abs(u.x*v.x+u.y*v.y)/(lu*lv)<.6&&edgeError(poly)<diag*.07){
+  const corners=poly.map((q,i)=>{const prev=poly[(i+3)%4],next=poly[(i+1)%4],ax=prev.x-q.x,ay=prev.y-q.y,bx=next.x-q.x,by=next.y-q.y;return Math.abs(ax*bx+ay*by)/(Math.hypot(ax,ay)*Math.hypot(bx,by)||1);});
+  if(lu>=15&&lv>=15&&Math.max(...corners)<.6&&corners.reduce((a,b)=>a+b,0)/4<.35&&edgeError(poly)<diag*.07){
    // Fit all points to a rotated rectangular frame, straightening uneven corners.
    const ex={x:u.x/lu,y:u.y/lu},ey={x:-ex.y,y:ex.x};
    const us=p.map(q=>q.x*ex.x+q.y*ex.y),vs=p.map(q=>q.x*ey.x+q.y*ey.y),left=Math.min(...us),right=Math.max(...us),top=Math.min(...vs),bottom=Math.max(...vs);
    const point=(u,v)=>({x:ex.x*u+ey.x*v,y:ex.y*u+ey.y*v});
-   return{kind:'rectangle',points:[point(left,top),point(right,top),point(right,bottom),point(left,bottom)]};
+   const fitted=[point(left,top),point(right,top),point(right,bottom),point(left,bottom)];
+   // Confidence must describe the fitted result, not merely its source polygon.
+   // Deliberate trapeziums and parallelograms must remain freehand.
+   if(edgeError(fitted)<diag*.055)return{kind:'rectangle',points:fitted};
   }
  }
  if(poly.length>=5&&w/h>.55&&w/h<1.8){
