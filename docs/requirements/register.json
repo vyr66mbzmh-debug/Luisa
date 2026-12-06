@@ -7505,7 +7505,9 @@
         "Tapping a selected pen or highlighter opens a vertical thickness slider underneath that icon, for thinner/thicker strokes. Use an overlay/dropdown so the banner height stays unchanged; support pen, touch and keyboard. This supersedes the earlier fixed-width/no-size-choice instruction.",
         "Provide an accessible Undo icon for successive recent annotation actions on the current slide, including drawing, highlighting, stroke erasure, shape tidying and clear-page. Disable when unavailable. Do not undo prepared-answer reveals or lesson navigation.",
         "Keep temporary chapter ink, reveal behavior and clean print. Verify overlapping strokes, undo order and toolbar height before publication; physical board/pen acceptance remains with the owner.",
-        "Owner reports that circle/triangle/line/rectangle recognition does nothing on iPad. Investigate actual input handling; draw then hold for the approved one second to tidy confident shapes. Preserve uncertain freehand marks and obtain physical iPad acceptance rather than relying only on desktop simulation."
+        "Owner reports that circle/triangle/line/rectangle recognition does nothing on iPad. Investigate actual input handling; draw then hold for the approved one second to tidy confident shapes. Preserve uncertain freehand marks and obtain physical iPad acceptance rather than relying only on desktop simulation.",
+        "Owner physical preview test on 6 December confirms Undo, eraser modes and sliders work, but shape recognition requires unrealistic precision. Fit naturally uneven lines, circles, rectangles and triangles, including modest closing gaps and rotated sketches, after the one-second hold. Preserve uncertain open marks and scribbles; Undo restores the original freehand shape.",
+        "After a second iPad test the owner confirms recognition is better but still too strict. Add a live shape-assistance slider to the selected pen menu, with Off and increasingly forgiving fits/hold tolerance. Save the preference on the device and apply it immediately across pens and viewer reloads, without a site rebuild. Keep the banner height fixed; move Undo immediately to the left of the eraser. This supersedes fixed recognition precision."
       ],
       "evidence": [
         "GitHub issue #211; release v1.10 verification recorded there. Physical iPad/board confirmation remains an owner check."
@@ -7528,7 +7530,8 @@
         "Continue or safely resume the existing operation across page changes/reloads/reconnection; restore accurate bottom-right progress instead of an apparent fresh start.",
         "Reuse already verified downloaded files. Validate actual asset requests as well as the visible counter; checking/reusing is not a new transfer.",
         "Keep origin/identity isolation and admission boundaries; physical iPad acceptance required.",
-        "Owner clarification 6 December: manual download page completed successfully and works offline. Automatic landing-page download appears to restart its count on navigation; continue or safely resume in the background while teaching/opening other slides without retransferring verified files."
+        "Owner clarification 6 December: manual download page completed successfully and works offline. Automatic landing-page download appears to restart its count on navigation; continue or safely resume in the background while teaching/opening other slides without retransferring verified files.",
+        "Actual Resources and legacy course/report pages with optional HTML head tags receive exactly one private offline helper and session marker. Navigation to these pages restores the same verified library and counter; test actual shipped Resources markup as well as minimal fixtures."
       ],
       "evidence": [
         "GitHub issue #211; release v1.10 verification recorded there. Physical iPad/board confirmation remains an owner check."

@@ -29,10 +29,23 @@ def automatic_teacher(db, session):
 
 
 def decorate_room(page, csrf, scope, ticket, personal=False):
-    page = page.replace('</head>', f'<meta name="room-session" data-csrf="{csrf}" data-scope="{scope}" data-ticket="{ticket}"></head>')
     mode = '?mode=teacher' if personal else ''
     marker = '<meta name="personal-offline" content="AL">' if personal else ''
-    return page.replace('</head>', f'{marker}<link rel="manifest" href="{url_for("room_manifest")}"><link rel="apple-touch-icon" href="{url_for("room_app_icon", size=192)}"><script defer src="{url_for("room_client")}{mode}"></script></head>')
+    content = (f'<meta name="room-session" data-csrf="{csrf}" data-scope="{scope}" data-ticket="{ticket}">'
+        f'{marker}<link rel="manifest" href="{url_for("room_manifest")}">'
+        f'<link rel="apple-touch-icon" href="{url_for("room_app_icon", size=192)}">'
+        f'<script defer src="{url_for("room_client")}{mode}"></script>')
+    closing = re.search(r'</head\s*>', page, re.I)
+    if closing:
+        at = closing.start()
+    else:
+        # HTML permits omitted head tags (Resources and legacy reports used them).
+        # Insert before body content so the browser places the helper in its head.
+        opening = (re.search(r'<head\b[^>]*>', page, re.I)
+            or re.search(r'<html\b[^>]*>', page, re.I)
+            or re.search(r'<!doctype\b[^>]*>', page, re.I))
+        at = opening.end() if opening else 0
+    return page[:at] + content + page[at:]
 
 
 PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>

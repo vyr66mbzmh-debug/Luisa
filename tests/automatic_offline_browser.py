@@ -68,6 +68,11 @@ class AutomaticOfflineBrowser(unittest.TestCase):
   try:
    (f.build/'index.html').write_text('<!doctype html><html><head><title>AL offline</title></head><body><h1>AL fixture</h1><script src="question-bundle.js"></script></body></html>')
    (f.build/'question-bundle.js').write_text('window.personalLesson="saved";')
+   from scripts import luisa
+   actual=luisa.student_content('teaching-chapters.html',(ROOT/'teaching-chapters.html').read_bytes(),set(),set(),ROOT,staff=True)
+   (f.build/'teaching-chapters.html').write_bytes(actual)
+   (f.build/'development-progress.html').write_text('<!doctype html><meta charset="utf-8"><title>Legacy report</title><h1>Course report</h1>')
+
    files={str(p.relative_to(f.build)):dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in f.build.rglob('*') if p.is_file() and p.name!='build-manifest.json'}
    (f.build/'build-manifest.json').write_text(json.dumps(dict(edition='student',revision='one',files=files)))
    f.app=fixtures.create_app({**f.app.config});conn=sqlite3.connect(f.db_path);password='Test-only-password-123!'
@@ -88,11 +93,20 @@ class AutomaticOfflineBrowser(unittest.TestCase):
    cert,key=f.root/'cert.pem',f.root/'key.pem';subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-keyout',str(key),'-out',str(cert),'-days','1','-subj','/CN=localhost'],check=True,capture_output=True)
    server=make_server('127.0.0.1',0,f.app,ssl_context=(str(cert),str(key)),threaded=True);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start();base=f'https://127.0.0.1:{server.server_port}/'
    with sync_playwright() as w:
-    b=w.chromium.launch(channel=os.environ.get('LUISA_BROWSER_CHANNEL','chrome'),args=['--ignore-certificate-errors']);context=b.new_context(ignore_https_errors=True);p=context.new_page();p.goto(base+'login');p.locator('[name=email]').fill('AL');p.locator('[name=password]').fill(password);p.get_by_role('button',name='Sign in',exact=True).click();expect(p.locator('h1')).to_have_text('AL fixture');expect(p.get_by_role('status').last).to_contain_text('Ready offline',timeout=30000)
+    b=w.chromium.launch(channel=os.environ.get('LUISA_BROWSER_CHANNEL','chrome'),args=['--ignore-certificate-errors']);context=b.new_context(ignore_https_errors=True);context.add_init_script('window.LUISA_TEACHING={};');p=context.new_page();p.goto(base+'login');p.locator('[name=email]').fill('AL');p.locator('[name=password]').fill(password);p.get_by_role('button',name='Sign in',exact=True).click();expect(p.locator('h1')).to_have_text('AL fixture');expect(p.get_by_role('status').last).to_contain_text('Ready offline',timeout=30000)
     self.assertEqual(context.request.get(base+'teacher-pack').status,200);self.assertIn('personal-offline',p.content())
     context.set_offline(True);p.reload();expect(p.locator('h1')).to_have_text('AL fixture');self.assertEqual(p.evaluate('window.personalLesson'),'saved');context.set_offline(False)
     cache_state="async()=>{const c=await caches.open('luisa-teacher-metadata-v1-/');const r=await c.match(location.origin+'/room-cache-state');return r?await r.json():null;}"
     saved=p.evaluate(cache_state)['name']
+    # Use the actual shipped Resources markup, not only an idealised index fixture.
+    p.goto(base+'teaching-chapters.html');expect(p.get_by_role('status').last).to_contain_text('Ready offline',timeout=30000)
+    self.assertEqual(p.locator('meta[name="personal-offline"]').count(),1)
+    self.assertEqual(p.locator('script[src*="room-client.js"]').count(),1)
+    self.assertEqual(p.evaluate(cache_state)['name'],saved)
+    p.goto(base+'development-progress.html');expect(p.get_by_role('status').last).to_contain_text('Ready offline',timeout=30000)
+    self.assertTrue(p.evaluate("!!document.head.querySelector('meta[name=\"personal-offline\"]')"))
+    self.assertEqual(p.evaluate(cache_state)['name'],saved)
+
     # PDF wrappers are authenticated HTML without the course marker. Opening one
     # must not destroy the AL library; the PWA root alias must repair in-place.
     p.goto(base+'resources/printouts/sample.pdf');p.wait_for_timeout(200)

@@ -153,6 +153,61 @@ class TeachingInkBrowser(unittest.TestCase):
             undo.click();self.assertEqual(count(),0)
         finally:page.close()
 
+    def test_held_uneven_shapes_do_not_require_precise_tracing(self):
+        from playwright.sync_api import expect
+        page=self.browser.new_page(viewport={'width':1024,'height':768})
+        try:
+            page.goto(self.base+'teaching-lesson-viewer.html?book=maths-applied-year-2&chapter=4&slide=24')
+            page.locator('#slide-content .source-slide').wait_for();page.locator('#slide-pen').click()
+            r=page.locator('.slide-ink').bounding_box();x,y=r['x']+180,r['y']+160
+            def edges(corners):
+                result=[]
+                for a,b in zip(corners,corners[1:]):
+                    dx,dy=b[0]-a[0],b[1]-a[1];length=math.hypot(dx,dy)
+                    for i in range(18):
+                        t=i/18;bow=6*math.sin(3*math.pi*t)*math.sin(math.pi*t)
+                        result.append((a[0]+dx*t-bow*dy/length,a[1]+dy*t+bow*dx/length))
+                return result+[corners[-1]]
+            shapes={
+              'Rectangle':edges([(20,20),(220,45),(190,170),(70,145),(27,25)]),
+              'Triangle':edges([(50,12),(220,165),(5,145),(53,20)]),
+              'Line':[(20+220*i/79,20+35*i/79+8*math.sin(4*math.pi*i/79)) for i in range(80)],
+              'Circle':[(140+88*(1+.1*math.sin(3*a))*math.cos(a),130+71*(1+.1*math.sin(3*a))*math.sin(a)) for a in [2*math.pi*i/80 for i in range(79)]]}
+            for kind,points in shapes.items():
+                page.get_by_role('button',name='Clear page',exact=True).click();page.mouse.move(x+points[0][0],y+points[0][1]);page.mouse.down()
+                for px,py in points[1:]:page.mouse.move(x+px,y+py)
+                expect(page.locator('.ink-notice')).to_have_text(kind+' tidied',timeout=2500);page.mouse.up()
+        finally:page.close()
+
+    def test_shape_assistance_is_live_saved_and_toolbar_order_is_compact(self):
+        from playwright.sync_api import expect
+        page=self.browser.new_page(viewport={'width':1024,'height':900})
+        try:
+            url=self.base+'teaching-lesson-viewer.html?book=maths-applied-year-2&chapter=4&slide=24'
+            page.goto(url);page.locator('#slide-content .source-slide').wait_for()
+            height=page.locator('header').bounding_box()['height'];page.locator('#slide-pen').click()
+            self.assertEqual(page.locator('.ink-tool').nth(0).get_attribute('aria-label'),'Undo writing')
+            self.assertEqual(page.locator('.ink-tool').nth(1).get_attribute('aria-label'),'Rubber')
+            black=page.get_by_role('button',name='Black pen',exact=True);black.click()
+            assistance=page.get_by_role('slider',name='Shape assistance');expect(assistance).to_have_value('75')
+            assistance.fill('0');self.assertEqual(page.locator('header').bounding_box()['height'],height)
+            box=page.locator('.ink-width-menu').bounding_box();self.assertGreaterEqual(box['x'],0);self.assertLessEqual(box['x']+box['width'],1024)
+            r=page.locator('.slide-ink').bounding_box();x,y=r['x']+260,r['y']+240
+            def draw():
+                page.mouse.move(x,y);page.mouse.down()
+                for i in range(1,100):page.mouse.move(x+i*2,y+15*math.sin(i/99*4*math.pi))
+            draw();page.wait_for_timeout(1200);expect(page.locator('.ink-notice')).not_to_contain_text('tidied');page.mouse.up()
+            black.click();assistance.fill('100');draw();expect(page.locator('.ink-notice')).to_have_text('Line tidied',timeout=2500);page.mouse.up()
+            page.reload();page.locator('#slide-content .source-slide').wait_for();page.locator('#slide-pen').click();black.click()
+            expect(assistance).to_have_value('100')
+            page.get_by_role('button',name='Yellow highlighter',exact=True).click();page.get_by_role('button',name='Yellow highlighter',exact=True).click()
+            expect(assistance).to_be_hidden();expect(page.get_by_role('slider',name='Stroke thickness')).to_be_visible()
+            # Storage restrictions must leave usable defaults and a working live control.
+            page.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError')}})")
+            page.reload();page.locator('#slide-content .source-slide').wait_for();page.locator('#slide-pen').click();black.click()
+            expect(assistance).to_have_value('75');assistance.fill('100');expect(assistance).to_have_value('100')
+        finally:page.close()
+
     def test_pirate_banner_geometry_and_resources_sticky(self):
         page=self.browser.new_page()
         try:
