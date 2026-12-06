@@ -111,7 +111,8 @@ class TeachingInkBrowser(unittest.TestCase):
             page.locator('#library').click();page.go_back();page.locator('#slide-pen').wait_for()
             self.assertFalse(page.locator('.slide-ink').evaluate(pixels),'returning to chapter must not restore ink')
             for width in [1920,1024,768,390]:
-                page.set_viewport_size({'width':width,'height':900});page.locator('#slide-pen').click()
+                page.set_viewport_size({'width':width,'height':900});normal_height=page.locator('header').bounding_box()['height'];page.locator('#slide-pen').click()
+                self.assertLessEqual(page.locator('header').bounding_box()['height'],normal_height,width)
                 self.assertTrue(page.locator('header').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'),width)
                 page.locator('#slide-pen').click()
         finally:page.close()

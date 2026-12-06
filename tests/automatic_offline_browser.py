@@ -95,7 +95,10 @@ class AutomaticOfflineBrowser(unittest.TestCase):
     conn=sqlite3.connect(f.db_path);conn.execute("DELETE FROM sessions WHERE staff_username='al'");conn.commit();conn.close()
     p.goto(base+'login');expect(p.locator('[name=email]')).to_be_visible();self.assertTrue(p.evaluate(cache_state)['locked'])
     context.set_offline(True);self.assertEqual(p.evaluate("fetch('resources/printouts/sample.pdf').then(r=>r.status)"),503);context.set_offline(False)
-    p.locator('[name=email]').fill('AL');p.locator('[name=password]').fill(password);p.get_by_role('button',name='Sign in',exact=True).click();expect(p.get_by_role('status').last).to_contain_text('Ready offline',timeout=30000)
+    p.goto(base+'login?next=/resources/printouts/sample.pdf')
+    p.locator('[name=email]').fill('AL');p.locator('[name=password]').fill(password);p.get_by_role('button',name='Sign in',exact=True).click()
+    p.wait_for_url('**/resources/printouts/sample.pdf');self.assertEqual(p.evaluate(cache_state)['name'],saved)
+    p.goto(base);expect(p.get_by_role('status').last).to_contain_text('Ready offline',timeout=30000)
     restored=p.evaluate(cache_state);self.assertEqual(restored['name'],saved);self.assertFalse(restored.get('locked',False))
     # An unchanged private generation must repair corrupted non-HTML bytes.
     p.evaluate("""async()=>{const m=await caches.open('luisa-teacher-metadata-v1-/');const a=await(await m.match(location.origin+'/room-cache-state')).json();await(await caches.open(a.name)).put(location.origin+'/question-bundle.js',new Response('CORRUPT'));}""")
@@ -148,3 +151,29 @@ class AutomaticDownloadContinuity(unittest.TestCase):
      context.set_offline(True);page.goto(base);expect(page.locator('h1')).to_have_text('Teaching while downloading');page.goto(base+'lesson.html');self.assertEqual(page.evaluate("fetch('file19.pdf').then(r=>r.text())"),'%PDF-19')
      browser.close()
    finally:server.shutdown();server.server_close();thread.join()
+
+ def test_full_library_does_not_accept_a_concurrent_subset_as_complete(self):
+  import time
+  with tempfile.TemporaryDirectory() as folder:
+   root=Path(folder);started=threading.Event();release=threading.Event();requests=[]
+   shutil.copy(ROOT/'sw.js',root/'sw.js');(root/'index.html').write_text('<!doctype html><meta charset=utf-8><h1>Manual download</h1>')
+   for name in ['a.pdf','b.pdf']:(root/name).write_bytes(b'%PDF-'+name.encode())
+   files={p.name:dict(bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in root.iterdir() if p.name!='sw.js'}
+   (root/'offline-catalogue.json').write_text(json.dumps(dict(schemaVersion=1,revision='b'*64,version='1.10',shared=['index.html'],files=files,packs=[dict(id=x,book='Test',chapter=i,title=x,files=[x+'.pdf']) for i,x in enumerate(['a','b'],1)])))
+   class Handler(SimpleHTTPRequestHandler):
+    def log_message(self,*_):pass
+    def do_GET(self):
+     name=self.path.lstrip('/');requests.append(name)
+     if name=='a.pdf':started.set();release.wait(15)
+     super().do_GET()
+   server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(root)));thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+   try:
+    with sync_playwright() as w:
+     browser=w.chromium.launch(channel=os.environ.get('LUISA_BROWSER_CHANNEL','chrome'));page=browser.new_page();page.goto(f'http://127.0.0.1:{server.server_port}/')
+     page.evaluate("""async()=>{await navigator.serviceWorker.register('sw.js');const r=await navigator.serviceWorker.ready;window.ask=data=>new Promise(resolve=>{const c=new MessageChannel();c.port1.onmessage=e=>{if(e.data.type!=='progress')resolve(e.data);};r.active.postMessage(data,[c.port2]);});window.manual=ask({type:'download',ids:['a']});}""")
+     self.assertTrue(started.wait(10));result=page.evaluate("ask({type:'download',all:true})")
+     self.assertEqual(result['type'],'error');self.assertIn('different download',result['message'])
+     release.set();self.assertEqual(page.evaluate('manual')['type'],'complete')
+     result=page.evaluate("ask({type:'download',all:true})");self.assertEqual(result['type'],'complete');self.assertEqual(sorted(p['id'] for p in result['status']['packs']),['a','b']);self.assertEqual(requests.count('a.pdf'),1);self.assertEqual(requests.count('b.pdf'),1)
+     browser.close()
+   finally:release.set();server.shutdown();server.server_close();thread.join()

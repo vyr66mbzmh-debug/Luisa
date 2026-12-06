@@ -40,7 +40,9 @@
    const worker=(await navigator.serviceWorker.ready).active;if(!worker)throw Error('Worker unavailable');
    const saved=await request(worker,'status');if(saved.progress&&saved.progress.type!=='complete')progressText(saved.progress);else text(saved.active?'Ready offline · checking updates…':'Checking offline updates…');
    await request(worker,'download',{ids:[],all:true},progressText);
-   await request(worker,'cleanup');
+   // Another open page may already be pruning old generations. A completed,
+   // verified download remains ready; cleanup can retry on the next check.
+   await request(worker,'cleanup').catch(()=>{});
    text('Ready offline · latest version downloaded');
   }catch(error){text(/storage|space|quota/i.test(error.message)?'Offline update needs more storage · free space and reopen Luisa':'Offline update paused · will retry while open');retry=setTimeout(update,60000);}
   finally{busy=false;if(pending){pending=false;update();}}

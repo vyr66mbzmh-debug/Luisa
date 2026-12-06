@@ -199,7 +199,14 @@ self.addEventListener('fetch', event => {
       // Expired AL sessions retain fingerprint-matched bytes, but none can be
       // served while locked. A different successful login clears them entirely.
       await lockPersonal();const response=await fetch(event.request);
-      if(event.request.method==='POST'&&response.ok){const text=await response.clone().text();if(!text.includes('<meta name="personal-offline" content="AL">'))await clear();}
+      if(event.request.method==='POST'&&response.ok){
+        const identity=response.headers.get('X-Luisa-Offline-Identity');
+        if(identity==='other')await clear();
+        else if(!identity&&!(await response.clone().text()).includes('<meta name="personal-offline" content="AL">')){
+          const admission=await fetch(new URL('teacher-status',self.registration.scope),{cache:'no-store',redirect:'error'});
+          if(admission.status===403)await clear();
+        }
+      }
       return response;
     })());
     return;

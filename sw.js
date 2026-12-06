@@ -5,7 +5,7 @@ const SCOPE=self.registration.scope;
 const PREFIX='luisa-offline-v1-'+encodeURIComponent(new URL(SCOPE).pathname)+'-';
 const META=PREFIX+'meta';
 const key=name=>new URL('__offline/'+name,SCOPE).href;
-let mutating=false, activeDownload=null;
+let mutating=false, activeDownload=null, activeSelection=null;
 const downloadListeners=new Set();
 async function publishProgress(message){
  await write('progress',message);
@@ -123,6 +123,8 @@ self.addEventListener('message',e=>{
  const send=x=>port.postMessage(x);const mutation=['download','remove','cleanup'].includes(e.data?.type);
  const task=async()=>{
   if(e.data?.type==='download'&&activeDownload){
+   const equivalent=activeSelection?.all===true||(e.data.all!==true&&JSON.stringify([...(e.data.ids||[])].sort())===activeSelection?.ids);
+   if(!equivalent){send({type:'error',message:'A different download is in progress. Your full selection will retry after it finishes.'});return;}
    downloadListeners.add(send);const progress=await read('progress');if(progress)send(progress);
    try{await activeDownload;}catch(error){send({type:'error',message:error.message});}finally{downloadListeners.delete(send);}return;
   }
@@ -131,7 +133,7 @@ self.addEventListener('message',e=>{
   try{switch(e.data?.type){
    case 'status':send({type:'status',...await status(),progress:await read('progress')});break;
    case 'catalogue':send({type:'catalogue',catalogue:await catalog()});break;
-   case 'download':if(e.data.all!==true&&(!Array.isArray(e.data.ids)||!e.data.ids.length))throw Error('Choose a chapter.');downloadListeners.add(send);activeDownload=download(e.data.ids||[],publishProgress,e.data.all===true);try{await activeDownload;}finally{activeDownload=null;downloadListeners.delete(send);}break;
+   case 'download':if(e.data.all!==true&&(!Array.isArray(e.data.ids)||!e.data.ids.length))throw Error('Choose a chapter.');downloadListeners.add(send);activeSelection={all:e.data.all===true,ids:JSON.stringify([...(e.data.ids||[])].sort())};activeDownload=download(e.data.ids||[],publishProgress,e.data.all===true);try{await activeDownload;}finally{activeDownload=null;activeSelection=null;downloadListeners.delete(send);}break;
    case 'remove':await remove(e.data.id);send({type:'status',...await status()});break;
    case 'cleanup':await cleanup();send({type:'status',...await status()});break;
    default:throw Error('Unknown offline request');
