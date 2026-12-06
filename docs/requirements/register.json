@@ -7546,7 +7546,7 @@
       "acceptance": [
         "Reuse existing navy/blue banner and logo assets/proportions/treatment from A-level libraries/slides; do not draw a replacement logo.",
         "Apply consistently to the and-more hub and its subpages, explicitly including the Pirate Game.",
-        "Provide top quick links in order Shell, Remove, Hundred, A Level, using established course routing and access permissions.",
+        "Provide top quick links in order Shell, Remove, Hundred, A Level, using established course routing and access permissions; Pirate Game is explicitly excepted by the later 6 December instruction to remove those links from its banner.",
         "Retain established logo up-one-level navigation and existing game logic. The new blue-banner direction supersedes the prior light header for these pages.",
         "On the Resources library, the full normal banner remains visible at the top and all existing controls stay accessible while resource content scrolls underneath. Preserve role-appropriate logo/navigation/tools/version links. Avoid overlapping first content, layout jumps or resources intercepting header input; verify ADA/Cloudflare on desktop, iPad and classroom-board layouts.",
         "Do not implement, build or deploy until the owner authorises the next build."
@@ -7564,7 +7564,8 @@
       "verification": "not_checked",
       "origin": "Owner instruction 6 December 2026, GitHub issue #211. Preview requested only; production implementation deferred.",
       "acceptance": [
-        "Centre The Pirate Game in the blue banner with teaching-slide title styling. Reuse the exact existing Luisa branding and retain the requested course quick links.",
+        "Centre The Pirate Game in a banner matching the normal teaching-slide height and title styling, with the exact existing Luisa logo correctly scaled. Omit Shell/Remove/Hundred/A Level links on this page, superseding their earlier inclusion here.",
+        "Preserve the current Random location button label, normal height/width behavior, typography, padding and styling. Do not stretch its height to the grid row or add an extra icon.",
         "Remove only the opening sentence: Call a square. Pupils cross it off and play the symbol on their own sheet.",
         "Place the existing pirate ship below the Random location/allocation control and to the right of the G5–G7 area. Centre it with the random-call control and balance it vertically; footprint broadly matches the Last location box.",
         "Keep game rules, manual/random non-repeated calls, Undo and New game. Preview-only changes to secondary control placement require owner feedback.",
