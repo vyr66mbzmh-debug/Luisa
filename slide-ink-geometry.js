@@ -1,33 +1,43 @@
-/* Pure geometry; coordinates are visible CSS pixels. */
+/* Fit intentionally held handwriting in visible CSS pixels, not perfect traces. */
 (function(root){
 'use strict';
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function segment(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy);}
 function simplify(p,t){
  if(p.length<3)return p;
- const a=p[0],b=p.at(-1),dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;let far=0,index=0;
- for(let i=1;i<p.length-1;i++){const q=p[i],u=len?Math.max(0,Math.min(1,((q.x-a.x)*dx+(q.y-a.y)*dy)/len)):0,d=Math.hypot(q.x-a.x-u*dx,q.y-a.y-u*dy);if(d>far){far=d;index=i;}}
- return far>t?[...simplify(p.slice(0,index+1),t).slice(0,-1),...simplify(p.slice(index),t)]:[a,b];
+ let far=0,index=0;for(let i=1;i<p.length-1;i++){const d=segment(p[i],p[0],p.at(-1));if(d>far){far=d;index=i;}}
+ return far>t?[...simplify(p.slice(0,index+1),t).slice(0,-1),...simplify(p.slice(index),t)]:[p[0],p.at(-1)];
 }
-function recognise(p){
- // Discard tiny sampling jitter, especially while a Pencil remains held.
- const sampled=[];for(const v of p)if(!sampled.length||distance(v,sampled.at(-1))>1)sampled.push(v);p=sampled;
- if(p.length<2||p.length>4000)return null;
+function recognise(input){
+ const p=[];for(const v of input)if(!p.length||distance(v,p.at(-1))>1)p.push(v);
+ if(p.length<2||p.length>8000)return null;
  const xs=p.map(v=>v.x),ys=p.map(v=>v.y),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y,diag=Math.hypot(w,h);
  if(diag<30)return null;
  const length=p.slice(1).reduce((s,v,i)=>s+distance(p[i],v),0),ends=distance(p[0],p.at(-1));
- if(ends/Math.max(1,length)>.96)return{kind:'line',points:[p[0],p.at(-1)]};
- if(p.length<8||ends>diag*.18||Math.min(w,h)<25||length>diag*4)return null;
- let poly=simplify([...p,p[0]],diag*.045).slice(0,-1);
- // A closed polygon may begin halfway along an edge: remove that seam.
- for(let changed=true;changed&&poly.length>3;){changed=false;for(let i=0;i<poly.length;i++){const a=poly[(i+poly.length-1)%poly.length],b=poly[i],c=poly[(i+1)%poly.length];const deviation=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))/Math.max(1,distance(a,c));if(deviation<diag*.045){poly.splice(i,1);changed=true;break;}}}
- if(poly.length===3){const[a,b,c]=poly,area=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))/2;return area>w*h*.2?{kind:'triangle',points:poly}:null;}
+ // Wobble is expected. Fit a line rather than requiring almost exact path length.
+ const deviations=p.map(v=>segment(v,p[0],p.at(-1)));
+ if(ends/Math.max(1,length)>.7&&Math.max(...deviations)<diag*.1&&deviations.reduce((a,b)=>a+b,0)/p.length<diag*.04)return{kind:'line',points:[p[0],p.at(-1)]};
+ if(p.length<8||ends>diag*.32||Math.min(w,h)<25||length>diag*4.5)return null;
+ const tolerance=diag*.075;
+ let poly=simplify([...p,p[0]],tolerance).slice(0,-1);
+ // Starting halfway along an edge is normal; do not count that seam as a corner.
+ for(let changed=true;changed&&poly.length>3;){changed=false;for(let i=0;i<poly.length;i++){if(segment(poly[i],poly[(i+poly.length-1)%poly.length],poly[(i+1)%poly.length])<tolerance){poly.splice(i,1);changed=true;break;}}}
+ const edgeError=points=>p.reduce((sum,v)=>sum+Math.min(...points.map((a,i)=>segment(v,a,points[(i+1)%points.length]))),0)/p.length;
+ if(poly.length===3){const[a,b,c]=poly,area=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))/2;if(area>w*h*.15&&edgeError(poly)<diag*.07)return{kind:'triangle',points:poly};}
  if(poly.length===4){
-  const[a,b,c,d]=poly,u={x:b.x-a.x,y:b.y-a.y},v={x:d.x-a.x,y:d.y-a.y},lu=Math.hypot(u.x,u.y),lv=Math.hypot(v.x,v.y);
-  if(lu<15||lv<15||Math.abs(u.x*v.x+u.y*v.y)/(lu*lv)>.22||distance({x:a.x+u.x+v.x,y:a.y+u.y+v.y},c)>diag*.15)return null;
-  const ex={x:u.x/lu,y:u.y/lu},ey={x:-ex.y,y:ex.x},height=v.x*ey.x+v.y*ey.y;
-  return{kind:'rectangle',points:[a,b,{x:b.x+ey.x*height,y:b.y+ey.y*height},{x:a.x+ey.x*height,y:a.y+ey.y*height}]};
+  const[a,b,,d]=poly,u={x:b.x-a.x,y:b.y-a.y},v={x:d.x-a.x,y:d.y-a.y},lu=Math.hypot(u.x,u.y),lv=Math.hypot(v.x,v.y);
+  if(lu>=15&&lv>=15&&Math.abs(u.x*v.x+u.y*v.y)/(lu*lv)<.6&&edgeError(poly)<diag*.07){
+   // Fit all points to a rotated rectangular frame, straightening uneven corners.
+   const ex={x:u.x/lu,y:u.y/lu},ey={x:-ex.y,y:ex.x};
+   const us=p.map(q=>q.x*ex.x+q.y*ex.y),vs=p.map(q=>q.x*ey.x+q.y*ey.y),left=Math.min(...us),right=Math.max(...us),top=Math.min(...vs),bottom=Math.max(...vs);
+   const point=(u,v)=>({x:ex.x*u+ey.x*v,y:ex.y*u+ey.y*v});
+   return{kind:'rectangle',points:[point(left,top),point(right,top),point(right,bottom),point(left,bottom)]};
+  }
  }
- if(poly.length>=6&&w/h>.78&&w/h<1.28){const cx=x+w/2,cy=y+h/2,r=(w+h)/4,error=p.reduce((sum,v)=>sum+Math.abs(Math.hypot(v.x-cx,v.y-cy)-r),0)/p.length/r;if(error<.1)return{kind:'circle',x:cx,y:cy,r};}
+ if(poly.length>=5&&w/h>.55&&w/h<1.8){
+  const cx=x+w/2,cy=y+h/2,rx=w/2,ry=h/2,error=p.reduce((sum,v)=>sum+Math.abs(Math.hypot((v.x-cx)/rx,(v.y-cy)/ry)-1),0)/p.length;
+  if(error<.17)return{kind:'circle',x:cx,y:cy,r:(w+h)/4};
+ }
  return null;
 }
 const api={recognise,distance};if(typeof module==='object'&&module.exports)module.exports=api;else root.LuisaInkGeometry=api;

@@ -21,6 +21,21 @@ class AccountGroups(unittest.TestCase):
     def post(self, path, data):
         return self.f.post_form(self.f.admin, path, data)
 
+    def test_omitted_head_tags_receive_one_offline_bootstrap(self):
+        from student_server.account_groups import decorate_room
+        root=Path(__file__).resolve().parents[1]
+        with self.f.app.test_request_context('/'):
+            samples=[(root/'teaching-chapters.html').read_text(),(root/'development-progress.html').read_text(),'<html><head><title>Implicit close</title><body><h1>Page</h1>','<h1>Fragment</h1>']
+            for original in samples:
+                page=decorate_room(original,'csrf','scope','ticket',personal=True)
+                self.assertEqual(page.count('name="room-session"'),1)
+                self.assertEqual(page.count('name="personal-offline"'),1)
+                self.assertEqual(page.count('src="/room-client.js?mode=teacher"'),1)
+                self.assertLess(page.index('name="room-session"'),page.index('<h1>') if '<h1>' in page else len(page))
+            original='<html><head><title>Explicit</title></head><body>Content</body></html>'
+            prior=original.replace('</head>','<meta name="room-session" data-csrf="csrf" data-scope="scope" data-ticket="ticket"></head>').replace('</head>','<meta name="personal-offline" content="AL"><link rel="manifest" href="/room.webmanifest"><link rel="apple-touch-icon" href="/room-app-icon/192.png"><script defer src="/room-client.js?mode=teacher"></script></head>')
+            self.assertEqual(decorate_room(original,'csrf','scope','ticket',personal=True),prior)
+
     def test_room_requires_private_device_approval_and_can_be_revoked(self):
         f = self.f
         self.assertEqual(self.post('/admin/groups/rooms/add', {'identifier': 'ZZ', 'name': 'Test room'}).status_code, 200)

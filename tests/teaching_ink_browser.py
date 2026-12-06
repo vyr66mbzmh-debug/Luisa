@@ -153,6 +153,32 @@ class TeachingInkBrowser(unittest.TestCase):
             undo.click();self.assertEqual(count(),0)
         finally:page.close()
 
+    def test_held_uneven_shapes_do_not_require_precise_tracing(self):
+        from playwright.sync_api import expect
+        page=self.browser.new_page(viewport={'width':1024,'height':768})
+        try:
+            page.goto(self.base+'teaching-lesson-viewer.html?book=maths-applied-year-2&chapter=4&slide=24')
+            page.locator('#slide-content .source-slide').wait_for();page.locator('#slide-pen').click()
+            r=page.locator('.slide-ink').bounding_box();x,y=r['x']+180,r['y']+160
+            def edges(corners):
+                result=[]
+                for a,b in zip(corners,corners[1:]):
+                    dx,dy=b[0]-a[0],b[1]-a[1];length=math.hypot(dx,dy)
+                    for i in range(18):
+                        t=i/18;bow=6*math.sin(3*math.pi*t)*math.sin(math.pi*t)
+                        result.append((a[0]+dx*t-bow*dy/length,a[1]+dy*t+bow*dx/length))
+                return result+[corners[-1]]
+            shapes={
+              'Rectangle':edges([(20,20),(220,45),(190,170),(70,145),(27,25)]),
+              'Triangle':edges([(50,12),(220,165),(5,145),(53,20)]),
+              'Line':[(20+220*i/79,20+35*i/79+8*math.sin(4*math.pi*i/79)) for i in range(80)],
+              'Circle':[(140+88*(1+.1*math.sin(3*a))*math.cos(a),130+71*(1+.1*math.sin(3*a))*math.sin(a)) for a in [2*math.pi*i/80 for i in range(79)]]}
+            for kind,points in shapes.items():
+                page.get_by_role('button',name='Clear page',exact=True).click();page.mouse.move(x+points[0][0],y+points[0][1]);page.mouse.down()
+                for px,py in points[1:]:page.mouse.move(x+px,y+py)
+                expect(page.locator('.ink-notice')).to_have_text(kind+' tidied',timeout=2500);page.mouse.up()
+        finally:page.close()
+
     def test_pirate_banner_geometry_and_resources_sticky(self):
         page=self.browser.new_page()
         try:
