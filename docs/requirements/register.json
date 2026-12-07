@@ -7616,8 +7616,8 @@
       "scope": "v1.11 teaching slides and print editions",
       "requirement": "Correct the specified Projectiles, Complex Numbers and Exponentials and Logarithms classroom slides and corresponding student and solution booklets.",
       "priority": "P2",
-      "implementation": "planned",
-      "verification": "not_checked",
+      "implementation": "implemented",
+      "verification": "agent_checked",
       "origin": "Owner instructions 7 December 2026, issue #215.",
       "acceptance": [
         "Pure Year 1 Exponentials and Logarithms p32: remove unsupported allocations (5) and (2); use RES-083/084 for explained allocations.",
@@ -7626,7 +7626,9 @@
         "Green formula-booklet panels for SUVAT references; remove the p24 'intimidated' comment; correct p27 'In this question, use g = 10…'; p29 diagram uses italic k and bold italic vector i and j.",
         "Year 2 Complex Numbers, slides and both booklets: p53 single Exam Style Question heading, remove old reference heading and blue divider, align a/b beneath complete prompt. P55 protect (b), reveal a then b then Argand Diagram. P56 and chapter-wide bold dotted exercise numbers and unbroken equations. P63 protect (b), align a and b horizontally."
       ],
-      "evidence": []
+      "evidence": [
+        "GitHub issue #215. Tested 71 Projectiles and 75 Complex Numbers reveal interactions with Reset and keyboard checks. Verified both 15-sheet Projectiles and 32-sheet Complex Numbers editions and the two corrected 27-sheet logarithm booklets."
+      ]
     }
   ]
 }
