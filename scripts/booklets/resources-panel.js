@@ -340,7 +340,7 @@
       const bottom = Math.max(...rectangles.map(r => r.y + r.h));
       const cover = live.shapes.find(shape => shape.id === control);
       const caption = cover?.coverLabel || "";
-      const label = student && /^(Step \d+|Solution (?:\d+)?\()/.test(caption) ? caption.replace(/^Solution /, "") : "";
+      const label = student ? caption.replace(/^Solution (?=(?:\d+)?\()/, "") : "";
       return {x, y, w: right - x, h: bottom - y, label};
     });
     for (const r of slots) {
