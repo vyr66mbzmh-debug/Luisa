@@ -1,9 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luisa</title><link rel="icon" href="assets/luisa/logo.png"><link rel="stylesheet" href="pirate-game.css"><script defer src="pirate-game.js"></script><script defer src="offline-register.js"></script></head>
-<body><header class="extension-header pirate-header"><a href="extensions.html" aria-label="Luisa: back one level"><img src="assets/luisa/logo.png" alt="Luisa"></a><h1>The Pirate Game</h1><div class="extension-account"><!--edition-account--></div></header>
+<body><header class="extension-header pirate-header"><a href="extensions.html" aria-label="Luisa: back one level"><img src="assets/luisa/logo.png" alt="Luisa"></a><div class="extension-account"><!--edition-account--></div><h1>The Pirate Game</h1><div class="pirate-controls">
+<button type="button" id="reset" aria-label="New game" title="New game">↻</button>
+<button type="button" id="undo" aria-label="Undo" title="Undo" disabled>↶</button>
+<span class="pirate-next" aria-live="polite"><span>Next number</span> <strong id="next-number">1</strong></span>
+<div id="reset-confirm" hidden><p>Clear all called squares?</p><button id="confirm-reset">Clear grid</button><button id="cancel-reset">Keep playing</button></div></div></header>
 <main class="pirate-page"><div class="game-layout"><div id="pirate-grid" role="group" aria-label="Grid: columns A to G, rows 1 to 7"></div>
 <aside class="game-console"><div class="last-call" aria-live="polite" aria-atomic="true"><span>Last location</span><strong id="last-location">—</strong><small id="call-status">Ready to set sail</small></div><button id="random-location" class="primary">Random location</button><div class="pirate-ship"><img src="assets/luisa/pirate-game.png" alt="The Pirate Game pirate ship"></div></aside></div>
-<div class="game-bottom"><div class="grid-footer"><p class="grid-note">Tap an empty square when a pupil gets “Choose next square”.</p><div class="next-number">Next number <strong id="next-number">1</strong></div></div><div><div class="game-actions"><button id="undo" disabled>↶ Undo</button><button id="reset">↻ New game</button></div><div id="reset-confirm" hidden><p>Clear all called squares?</p><button id="confirm-reset">Clear grid</button><button id="cancel-reset">Keep playing</button></div></div></div>
 <details class="rules"><summary>Rules &amp; symbols</summary>
 <h2>Fill your paper grid</h2><p>Use your 7 × 7 grid, labelled A–G across and 1–7 down. First place <strong>one of each of the 11 symbols</strong> anywhere you choose. Then fill the remaining <strong>38 squares</strong> with the following amounts, one amount per square:</p>
 <div class="cash-values"><span>£200 × 25</span><span>£1,000 × 10</span><span>£3,000 × 2</span><span>£5,000 × 1</span></div>

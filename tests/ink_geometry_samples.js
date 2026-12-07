@@ -11,7 +11,12 @@ const samples={
 for(const angle of [0,.33,1.1])for(const[kind,points]of Object.entries(samples)){
  const rotated=points.map(p=>({x:p.x*Math.cos(angle)-p.y*Math.sin(angle),y:p.x*Math.sin(angle)+p.y*Math.cos(angle)}));
  const result=geometry.recognise(rotated);assert.equal(result?.kind,kind,kind+' rough sample at '+angle);
- if(kind==='rectangle'){const[a,b,c,d]=result.points,u={x:b.x-a.x,y:b.y-a.y},v={x:d.x-a.x,y:d.y-a.y};assert.ok(Math.abs(u.x*v.x+u.y*v.y)<1e-6);assert.ok(Math.hypot(c.x-(b.x+d.x-a.x),c.y-(b.y+d.y-a.y))<1e-6);}
+ if(kind==='triangle'){
+  const sides=result.points.map((vertex,i)=>geometry.distance(vertex,result.points[(i+1)%3])).sort((a,b)=>a-b);
+  const [a,b,c]=sides;
+  assert.ok(Math.min(b-a,c-b)<1e-6 || Math.abs(a*a+b*b-c*c)<1e-6);
+ }
+ if(kind==='rectangle'){assert.equal(result.points[0].y,result.points[1].y);assert.equal(result.points[1].x,result.points[2].x);const[a,b,c,d]=result.points,u={x:b.x-a.x,y:b.y-a.y},v={x:d.x-a.x,y:d.y-a.y};assert.ok(Math.abs(u.x*v.x+u.y*v.y)<1e-6);assert.ok(Math.hypot(c.x-(b.x+d.x-a.x),c.y-(b.y+d.y-a.y))<1e-6);}
 }
 const star=Array.from({length:11},(_,i)=>{const a=i*Math.PI/5,r=i%2?35:100;return{x:120+r*Math.cos(a),y:120+r*Math.sin(a)};});
 for(const points of [edges([{x:0,y:0},{x:0,y:150},{x:100,y:150},{x:100,y:0}]),edges(star),edges([{x:0,y:0},{x:240,y:0},{x:150,y:160},{x:90,y:160},{x:0,y:0}]),edges([{x:0,y:0},{x:240,y:0},{x:330,y:160},{x:90,y:160},{x:0,y:0}]),[{x:0,y:0},{x:3,y:5}]])assert.equal(geometry.recognise(points),null,'uncertain/open/tiny marks remain freehand');

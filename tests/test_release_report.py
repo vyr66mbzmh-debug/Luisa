@@ -96,6 +96,17 @@ class ReleaseReportTests(unittest.TestCase):
         self.assertEqual(body.count('Luisa v9.02 handoff'), 1)
         self.assertNotIn('href="./', page)
 
+    def test_email_with_titled_handoff_and_both_sites(self):
+        markdown = HANDOFF.replace('**Release 9.02', '## Luisa v9.02 handoff\n\n**Release 9.02')
+        (self.root / 'HANDOFF.md').write_text(markdown)
+        report.build(self.root)
+        txt, page = report.email(self.root, 'a' * 40, self.root / 'out',
+                                 'https://owner.example.org/', 'Intro', ada_url='https://school.example.org/AL/')
+        self.assertEqual(report.text_errors(txt.read_text(), '9.02', markdown), [])
+        for url in ['https://owner.example.org/', 'https://school.example.org/AL/']:
+            self.assertIn(url, txt.read_text())
+            self.assertIn(f'href="{url}"', page.read_text())
+
     def test_repository_report_is_consistent(self):
         self.assertEqual(report.check(ROOT), [])
 

@@ -535,8 +535,10 @@ def create_app(overrides: dict | None = None) -> Flask:
         response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
         response.headers['Strict-Transport-Security'] = 'max-age=31536000'
         asset = (request.view_args or {}).get('asset') if embedded else None
+        complex_applet = 'https://www.geogebra.org/calculator/njaxwn74'
         frame_policy = {
-            'teaching-lesson-viewer.html': "frame-src 'self' https://www.youtube-nocookie.com/embed/6dTyOl1fmDo; ",
+            'teaching-lesson-viewer.html': f"frame-src 'self' https://www.youtube-nocookie.com/embed/6dTyOl1fmDo {complex_applet}; ",
+            'v027-lesson-viewer.html': f"frame-src 'self' {complex_applet}; ",
             'pure1-native-viewer.html': "frame-src 'self' https://www.geogebra.org; ",
             'v026-lesson-viewer.html': "frame-src 'self' https://www.geogebra.org https://www.youtube-nocookie.com; ",
             'pure2-lesson-viewer.html': "frame-src 'self' https://www.geogebra.org https://www.youtube-nocookie.com; ",

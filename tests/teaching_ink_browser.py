@@ -100,6 +100,21 @@ class TeachingInkBrowser(unittest.TestCase):
                 for p in points[1:]:page.mouse.move(*p,steps=4)
                 from playwright.sync_api import expect
                 expect(page.locator('.ink-notice')).to_have_text(name+' tidied',timeout=2500)
+                if name=='Circle':
+                    # Resizing with the same contact must replace the original circumference.
+                    page.mouse.move(x+95,y,steps=5)
+                    page.wait_for_timeout(80)
+                    def ink_at(px,py):
+                        return c.evaluate('''(canvas,[x,y])=>{
+                          const r=canvas.getBoundingClientRect(),ctx=canvas.getContext('2d');
+                          const dx=(x-r.left)*canvas.width/r.width,dy=(y-r.top)*canvas.height/r.height;
+                          return ctx.getImageData(dx-3,dy-3,7,7).data.some((v,i)=>i%4===3 && v);
+                        }''',[px,py])
+                    self.assertTrue(ink_at(x-95,y))
+                    self.assertFalse(ink_at(x-60,y))
+                    page.mouse.move(x+40,y,steps=5)
+                    page.wait_for_timeout(80)
+                    self.assertTrue(ink_at(x-40,y))
                 page.mouse.up()
             page.get_by_role('button',name='Clear page',exact=True).click();page.get_by_role('button',name='Laser',exact=True).click()
             page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+150,y+30,steps=12)
@@ -218,6 +233,18 @@ class TeachingInkBrowser(unittest.TestCase):
                 self.assertEqual(page.locator('header h1').inner_text(),'The Pirate Game')
                 self.assertLessEqual(page.locator('body').evaluate('(e)=>e.scrollWidth'),width)
                 if width>=768:self.assertAlmostEqual(page.locator('#random-location').bounding_box()['height'],54.5,delta=1)
+            for width in (320,375,701):
+                page.set_viewport_size({'width':width,'height':800})
+                page.locator('.extension-account').evaluate('''e=>e.innerHTML='<span style="display:inline-flex"><span class="luisa-account">Sample Pupil</span><button>Exit</button></span>' ''')
+                title=page.locator('header h1').bounding_box()
+                self.assertAlmostEqual(title['x']+title['width']/2,width/2,delta=1)
+                self.assertGreaterEqual(page.locator('header #reset').bounding_box()['x'],title['x']+title['width'])
+                self.assertGreater(page.locator('.pirate-next span').bounding_box()['width'],30)
+            page.set_viewport_size({'width':1280,'height':720})
+            game_buttons=page.locator('header #reset, header #undo, header #next-number')
+            self.assertEqual(game_buttons.evaluate_all('els=>els.map(e=>e.id)'),['reset','undo','next-number'])
+            board=page.locator('[data-cell="48"]').bounding_box()
+            self.assertLessEqual(board['y']+board['height'],720)
             page.goto(self.base+'teaching-chapters.html');page.evaluate('scrollTo(0,1500)')
             self.assertEqual(page.locator('header').bounding_box()['y'],0)
         finally:page.close()

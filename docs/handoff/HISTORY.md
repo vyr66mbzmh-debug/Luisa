@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.10 -->
+## Luisa v1.10 handoff
+
+Automatic downloads reconnect to the same operation as pages change, retain progress and verified files on interruption, and resume while Luisa is open. AL PDF wrappers no longer clear the personal library; unchanged downloads repair the installed-app homepage cache key. Resources and legacy report pages receive their offline helper even with optional HTML head tags. Explicit sign-out and other-account admission retain their privacy boundaries.
+
+Teaching ink adds Undo, normal/stroke eraser switching and vertical thickness sliders on the selected pen or highlighter. Smaller Navy shelf tools keep the standard banner height. The selected pen menu adds a device-saved Shape assistance slider: Off or increasingly forgiving fitting and hold tolerance, taking effect immediately without rebuilding. Undo sits immediately left of the eraser; one-second laser and clean print remain.
+
+Resources keeps its normal banner pinned while cards scroll beneath it. The and-more hub uses the normal navy banner, exact Luisa logo and course shortcuts. The Pirate Game uses the approved slim centred-title banner, normal Random location button and ship beside the lower grid, without course shortcuts or the redundant opening sentence.
+
+Account records, teaching questions and booklets are unchanged. Browser checks cover continuity, private admission, input and responsive layouts. The owner confirmed the preview controls on iPad and requested adjustable assistance after two shape tests. The new slider and installed-app automatic offline completion still need physical confirmation.
+
+Evidence and remaining physical-device confirmation: [issue #211](https://github.com/vyr66mbzmh-debug/Luisa/issues/211). Token counts unavailable; source: scripts/usage.py, whose provider counters are unavailable in this session.
+
 <!-- LUISA-REPORT-HANDOFF v1.09 -->
 **Release 1.09 · GitHub #209.**
 

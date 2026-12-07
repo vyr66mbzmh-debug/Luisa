@@ -504,6 +504,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     expect(p.locator('#papers-summary')).to_contain_text('6 marks')
     print_paper('labelled-table', 'one', False, '[6 Marks]')
     manifest_checks(p, url, role, rev, version)
+    check_classroom_updates(p, url, role)
     if role == 'owner':
         check_further_mechanics(p, url, role)
     ok(f'{role} live manifest, assets, textbook topics, mobile, marks, mixed and condensed print, restore passed')
@@ -671,6 +672,36 @@ def manifest_checks(p, url, role, rev, version):
         errors = report.page_errors(page, version, (ROOT / 'HANDOFF.md').read_text())
         assert not errors, errors
         ok('owner published release report has exactly one correctly titled handoff')
+
+
+def check_classroom_updates(page, url, role):
+    catalogue = json.loads((ROOT / 'teaching-catalogue.js').read_text().split('=', 1)[1].strip().rstrip(';'))
+    for book, number in [('maths-pure-year-1', 14), ('maths-applied-year-2', 6), ('further-core-pure-2', 1)]:
+        chapter = next(c for c in catalogue[book]['chapters'] if c['number'] == number)
+        booklet = Path(chapter['booklet'])
+        alias = booklet.with_name(f'chapter-{number:02}.pdf')
+        deck = booklet.parent.parent / f'chapter-{number:02}.json'
+        for path in (str(booklet), chapter['solutions'], str(alias), str(deck)):
+            response = live_get(page, url + path)
+            assert response.ok and response.body() == checked_artifact_bytes(role, path), path
+    slide = 'teaching-lesson-viewer.html?book=further-core-pure-2&chapter=1&slide=60'
+    response = page.goto(url + slide, wait_until='domcontentloaded')
+    frame_url = 'https://www.geogebra.org/calculator/njaxwn74'
+    expect(page.locator('iframe.lesson-media-frame')).to_have_attribute('src', frame_url + '?embed')
+    expect(page.locator('a.lesson-media-link')).to_have_attribute('href', 'https://www.geogebra.org/m/nyj9vsad')
+    if role in ('staff', 'student'):
+        assert frame_url in response.headers['content-security-policy'], 'ADA must permit the slide 60 applet'
+    ok(role + ' Complex Numbers slide 60 embeds the requested GeoGebra construction')
+    page.goto(url + 'pirate-game.html')
+    expect(page.locator('header #undo')).to_be_disabled()
+    page.locator('[data-cell="48"]').click()
+    expect(page.locator('header #next-number')).to_have_text('2')
+    page.locator('header #undo').click()
+    expect(page.locator('header #next-number')).to_have_text('1')
+    for path in ('slide-ink-geometry.js', 'slide-ink.js'):
+        response = live_get(page, url + path)
+        assert response.ok and response.body() == checked_artifact_bytes(role, path), path
+    ok(role + ' Pirate Game banner, teaching ink and six booklets, three booklet aliases and three lesson decks verified')
 
 
 def check_moments(page, url, role):

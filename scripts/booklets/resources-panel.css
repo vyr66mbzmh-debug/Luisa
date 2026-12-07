@@ -21,6 +21,11 @@ main {
   z-index: 5;
   pointer-events: none;
 }
+.write-area:not(:empty) {
+  padding: 5px 9px;
+  font: 26px Lesson, serif;
+  color: #435568;
+}
 .pencil-table {
   position: absolute;
   border-collapse: collapse;

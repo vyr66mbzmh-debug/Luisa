@@ -162,7 +162,7 @@ def check(root=ROOT):
     return errors
 
 
-def email(root, revision, out_dir, owner_url, intro_text):
+def email(root, revision, out_dir, owner_url, intro_text, ada_url=None):
     """Write report.txt and report.html (absolute links, inline colours) for the SMTP adapter."""
     v = version(root)
     markdown = handoff_markdown(root)
@@ -176,9 +176,11 @@ def email(root, revision, out_dir, owner_url, intro_text):
     facts = (f'<p>Production revision <code>{revision}</code>. '
              + ' · '.join(f'<a href="{u}">{n}</a>' for n, u in links) + '</p>')
     body = body.replace('<!-- LUISA-FULL-HANDOFF', facts + '<!-- LUISA-FULL-HANDOFF', 1)
-    body = body.replace('<h1>', f'<p>{html.escape(intro_text, quote=False)}</p><h1>', 1)
-    plain = '\n'.join([intro_text, '', f'Production revision {revision}.'] + [f'{n}: {u}' for n, u in links]
-                      + ['', heading(v), '', markdown.rstrip('\n'), ''])
+    sites = [('Cloudflare', owner_url)] + ([('ADA', ada_url)] if ada_url else [])
+    site_links = ' · '.join(f'<a href="{html.escape(url, quote=True)}">{name}</a>' for name, url in sites)
+    body = body.replace('<h1>', f'<p>{site_links}</p><p>{html.escape(intro_text, quote=False)}</p><h1>', 1)
+    plain = '\n'.join([f'{name}: {url}' for name, url in sites] + ['', intro_text, '', f'Production revision {revision}.'] + [f'{n}: {u}' for n, u in links]
+                      + ([] if heading(v) in markdown else ['', heading(v)]) + ['', markdown.rstrip('\n'), ''])
     errors = page_errors(body, v, markdown) + text_errors(plain, v, markdown)
     if errors:
         raise SystemExit('Email report failed the single-handoff check: ' + '; '.join(errors))

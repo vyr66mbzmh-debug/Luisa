@@ -436,10 +436,12 @@ class StudentAuthAcceptance(unittest.TestCase):
         self.assertEqual(self.client.get('/' + base + teacher_pdf, base_url=host).status_code, 404)
         with self.client.get('/teaching-lesson-viewer.html', base_url=host) as teaching:
             self.assertEqual(teaching.status_code, 200)
-            self.assertIn("frame-src 'self' https://www.youtube-nocookie.com/embed/6dTyOl1fmDo;",
-                          teaching.headers['Content-Security-Policy'])
+            self.assertEqual(teaching.headers['Content-Security-Policy'].split(';')[0].split(),
+                             ['frame-src', "'self'", 'https://www.youtube-nocookie.com/embed/6dTyOl1fmDo',
+                              'https://www.geogebra.org/calculator/njaxwn74'])
         with self.client.get('/' + base + student_pdf, base_url=host) as handout:
             self.assertNotIn('youtube-nocookie.com', handout.headers['Content-Security-Policy'])
+            self.assertNotIn('geogebra.org', handout.headers['Content-Security-Policy'])
         viewer = self.client.get('/' + base + student_pdf + '?page=12', base_url=host,
                                  headers={'Sec-Fetch-Dest': 'document'})
         self.assertIn((base + student_pdf + '?inline=1#page=12').encode(), viewer.data)
