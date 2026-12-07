@@ -8,6 +8,14 @@
     throw Error("Needs all staged solution panels: " + live.id);
   const content = panel.cloneNode(true),
     student = opts.edition === "student";
+  // Theory may be revealed in class but is given to pupils in their notes.
+  if (student) {
+    for (const theory of content.querySelectorAll("[data-supplied-theory]")) {
+      theory.classList.remove("answer-concealed", "answer-blue", "is-hidden");
+      theory.removeAttribute("aria-hidden");
+      theory.removeAttribute("data-answer-for");
+    }
+  }
   // The classroom sets its readable typography on an ancestor outside the
   // cloned board. Retain it so wrapped answer lines have the same width in print.
   if (panel.closest(".readable-mode")) content.classList.add("readable-mode");
@@ -321,7 +329,7 @@
     // The printed answer starts where its classroom working starts. Give a
     // pupil the clear space below it, stopping before any other teaching ink.
     const occupied = [...panel.querySelectorAll("[data-shape]")].filter(
-      e => e.offsetWidth && e.offsetHeight && !e.matches(".lesson-answer-cover,.is-hidden,.answer-concealed") &&
+      e => e.offsetWidth && e.offsetHeight && (e.hasAttribute("data-supplied-theory") || !e.matches(".lesson-answer-cover,.is-hidden,.answer-concealed")) &&
         !e.querySelector("[data-shape]") && !e.closest(".lesson-answer-cover")
     ).map(bounds);
     // Several shapes revealed by one control share one writing space.
