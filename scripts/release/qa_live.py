@@ -678,7 +678,10 @@ def check_classroom_updates(page, url, role):
     catalogue = json.loads((ROOT / 'teaching-catalogue.js').read_text().split('=', 1)[1].strip().rstrip(';'))
     for book, number in [('maths-pure-year-1', 14), ('maths-applied-year-2', 6), ('further-core-pure-2', 1)]:
         chapter = next(c for c in catalogue[book]['chapters'] if c['number'] == number)
-        for path in (chapter['booklet'], chapter['solutions']):
+        booklet = Path(chapter['booklet'])
+        alias = booklet.with_name(f'chapter-{number:02}.pdf')
+        deck = booklet.parent.parent / f'chapter-{number:02}.json'
+        for path in (str(booklet), chapter['solutions'], str(alias), str(deck)):
             response = live_get(page, url + path)
             assert response.ok and response.body() == checked_artifact_bytes(role, path), path
     page.goto(url + 'pirate-game.html')
@@ -690,7 +693,7 @@ def check_classroom_updates(page, url, role):
     for path in ('slide-ink-geometry.js', 'slide-ink.js'):
         response = live_get(page, url + path)
         assert response.ok and response.body() == checked_artifact_bytes(role, path), path
-    ok(role + ' Pirate Game banner, teaching ink and all six revised booklet files verified')
+    ok(role + ' Pirate Game banner, teaching ink and six booklets, three booklet aliases and three lesson decks verified')
 
 
 def check_moments(page, url, role):
