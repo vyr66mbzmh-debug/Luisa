@@ -4,6 +4,7 @@
 - Teaching ink recognises held shapes after half a second. Rectangles become horizontal, triangles snap to an isosceles, equilateral or right triangle, and a held circle can be resized around its centre until the pen lifts.
 - Year 2 Mechanics Projectiles has corrected speed notation, exercise numbering, angle and vector diagrams, part labels and reveal order, with green SUVAT reference panels. Core Pure Year 2 Complex Numbers has clearer prompts, stable equation layout, aligned answers and corrected reveal order. The student and worked booklets carry the corresponding corrections.
 - Page 32 of Pure Year 1 Exponentials and Logarithms omits two unexplained mark allocations in the slides and both booklets.
+- Complex Numbers slide 60 includes the interactive GeoGebra construction for solving geometric problems alongside the Argand diagram.
 
 ## Luisa v1.10
 

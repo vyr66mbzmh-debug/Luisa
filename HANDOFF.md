@@ -9,6 +9,8 @@ Teaching ink recognises held shapes after half a second. Rectangles become horiz
 
 Year 2 Mechanics Projectiles has corrected speed notation, exercise numbering, angle and vector diagrams, part labels and reveal order, with green SUVAT reference panels. Core Pure Year 2 Complex Numbers has clearer prompts, stable equation layout, aligned answers and corrected reveal order. The student and worked booklets carry the corresponding corrections.
 
+Complex Numbers slide 60 includes the interactive GeoGebra construction for solving geometric problems alongside the Argand diagram.
+
 Page 32 of Pure Year 1 Exponentials and Logarithms omits two unexplained mark allocations in the slides and both booklets.
 
 Release checks and physical-device follow-up are recorded in [GitHub #215](https://github.com/vyr66mbzmh-debug/Luisa/issues/215). Token counts unavailable; source: scripts/usage.py.

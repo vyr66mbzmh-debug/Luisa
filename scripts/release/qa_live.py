@@ -684,6 +684,14 @@ def check_classroom_updates(page, url, role):
         for path in (str(booklet), chapter['solutions'], str(alias), str(deck)):
             response = live_get(page, url + path)
             assert response.ok and response.body() == checked_artifact_bytes(role, path), path
+    slide = 'teaching-lesson-viewer.html?book=further-core-pure-2&chapter=1&slide=60'
+    response = page.goto(url + slide, wait_until='domcontentloaded')
+    frame_url = 'https://www.geogebra.org/calculator/njaxwn74'
+    expect(page.locator('iframe.lesson-media-frame')).to_have_attribute('src', frame_url + '?embed')
+    expect(page.locator('a.lesson-media-link')).to_have_attribute('href', 'https://www.geogebra.org/m/nyj9vsad')
+    if role in ('staff', 'student'):
+        assert frame_url in response.headers['content-security-policy'], 'ADA must permit the slide 60 applet'
+    ok(role + ' Complex Numbers slide 60 embeds the requested GeoGebra construction')
     page.goto(url + 'pirate-game.html')
     expect(page.locator('header #undo')).to_be_disabled()
     page.locator('[data-cell="48"]').click()
