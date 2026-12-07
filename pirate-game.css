@@ -20,4 +20,26 @@
 .pirate-controls #reset-confirm{position:absolute;right:8px;top:100%;padding:0 14px 6px;background:white;color:#183957;border:1px solid #bc995b;box-shadow:0 4px 10px #0002}
 #pirate-grid{width:93%;justify-self:end}
 @media(min-width:730px) and (orientation:landscape){#pirate-grid{max-width:calc((100dvh - 112px)*1.25)}}
-@media(max-width:700px){.pirate-controls{gap:0}.pirate-next span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pirate-next{padding-inline:3px}.pirate-controls>button{width:32px}.pirate-header{grid-template-columns:auto minmax(max-content,1fr) auto}}
+
+/* The logo and account share the left track. Equal outer tracks keep the title centred. */
+.pirate-header>a,.pirate-header>.extension-account{grid-column:1;grid-row:1}
+.pirate-header>a{justify-self:start}
+.pirate-header>.extension-account{justify-self:start;margin-left:96px;max-width:calc(100% - 100px)}
+.pirate-header .extension-account>span{min-width:0}
+.pirate-header .luisa-account{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pirate-header h1{grid-column:2;grid-row:1}
+.pirate-controls{grid-column:3;grid-row:1}
+@media(max-width:760px){
+ .pirate-header>.extension-account{margin-left:64px;max-width:calc(100% - 66px)}
+ .pirate-controls{gap:0}
+ .pirate-next{display:grid;justify-items:center;padding-inline:4px;line-height:1.15}
+ .pirate-next span{font-size:11px}
+ .pirate-controls>button{width:32px}
+}
+@media(max-width:550px){
+ .pirate-header>.extension-account{margin-left:47px;max-width:calc(100% - 49px)}
+ .pirate-header .luisa-account{display:none}
+ .pirate-next span{width:40px;font-size:10px;white-space:normal;text-align:center}
+ .pirate-next{padding-inline:2px}
+ .pirate-controls>button{width:28px}
+}

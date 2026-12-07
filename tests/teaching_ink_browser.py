@@ -233,6 +233,13 @@ class TeachingInkBrowser(unittest.TestCase):
                 self.assertEqual(page.locator('header h1').inner_text(),'The Pirate Game')
                 self.assertLessEqual(page.locator('body').evaluate('(e)=>e.scrollWidth'),width)
                 if width>=768:self.assertAlmostEqual(page.locator('#random-location').bounding_box()['height'],54.5,delta=1)
+            for width in (320,375,701):
+                page.set_viewport_size({'width':width,'height':800})
+                page.locator('.extension-account').evaluate('''e=>e.innerHTML='<span style="display:inline-flex"><span class="luisa-account">Sample Pupil</span><button>Exit</button></span>' ''')
+                title=page.locator('header h1').bounding_box()
+                self.assertAlmostEqual(title['x']+title['width']/2,width/2,delta=1)
+                self.assertGreaterEqual(page.locator('header #reset').bounding_box()['x'],title['x']+title['width'])
+                self.assertGreater(page.locator('.pirate-next span').bounding_box()['width'],30)
             page.set_viewport_size({'width':1280,'height':720})
             game_buttons=page.locator('header #reset, header #undo, header #next-number')
             self.assertEqual(game_buttons.evaluate_all('els=>els.map(e=>e.id)'),['reset','undo','next-number'])

@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luisa</title><link rel="icon" href="assets/luisa/logo.png"><link rel="stylesheet" href="pirate-game.css"><script defer src="pirate-game.js"></script><script defer src="offline-register.js"></script></head>
-<body><header class="extension-header pirate-header"><a href="extensions.html" aria-label="Luisa: back one level"><img src="assets/luisa/logo.png" alt="Luisa"></a><h1>The Pirate Game</h1><div class="pirate-controls">
+<body><header class="extension-header pirate-header"><a href="extensions.html" aria-label="Luisa: back one level"><img src="assets/luisa/logo.png" alt="Luisa"></a><div class="extension-account"><!--edition-account--></div><h1>The Pirate Game</h1><div class="pirate-controls">
 <button type="button" id="reset" aria-label="New game" title="New game">↻</button>
 <button type="button" id="undo" aria-label="Undo" title="Undo" disabled>↶</button>
 <span class="pirate-next" aria-live="polite"><span>Next number</span> <strong id="next-number">1</strong></span>
-<div id="reset-confirm" hidden><p>Clear all called squares?</p><button id="confirm-reset">Clear grid</button><button id="cancel-reset">Keep playing</button></div><div class="extension-account"><!--edition-account--></div></div></header>
+<div id="reset-confirm" hidden><p>Clear all called squares?</p><button id="confirm-reset">Clear grid</button><button id="cancel-reset">Keep playing</button></div></div></header>
 <main class="pirate-page"><div class="game-layout"><div id="pirate-grid" role="group" aria-label="Grid: columns A to G, rows 1 to 7"></div>
 <aside class="game-console"><div class="last-call" aria-live="polite" aria-atomic="true"><span>Last location</span><strong id="last-location">—</strong><small id="call-status">Ready to set sail</small></div><button id="random-location" class="primary">Random location</button><div class="pirate-ship"><img src="assets/luisa/pirate-game.png" alt="The Pirate Game pirate ship"></div></aside></div>
 <details class="rules"><summary>Rules &amp; symbols</summary>
