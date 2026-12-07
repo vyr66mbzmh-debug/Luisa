@@ -7578,21 +7578,55 @@
     {
       "id": "GAME-215",
       "scope": "Pirate Game only; next release v1.11",
-      "requirement": "For v1.11, move New game and Undo into the banner as icon buttons, place Next number immediately to their right, and remove the empty-square instruction.",
+      "requirement": "Use banner calling controls and reduce the board grid to 93% so row seven fits.",
       "priority": "P2",
-      "implementation": "planned",
-      "verification": "not_checked",
-      "origin": "Owner instructions 6 December 2026; GitHub issue #215. Requirements collection only, explicitly assigned to v1.11; do not implement or deploy until the next development round is authorised.",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions 6 December 2026; GitHub issue #215. Requirements collection only, explicitly assigned to v1.11; do not implement or deploy until the next development round is authorised. Development authorised 7 December 2026.",
       "acceptance": [
         "Place New game and Undo in the banner as icon buttons, preferably on the right, with accessible labels/tooltips and their existing confirmation, enabled/disabled and Undo behavior.",
         "Place the existing Next number display in the banner immediately to the right of those two controls, reflecting the same game state. Remove their former below-grid/below-ship placements.",
         "Remove the full sentence: Tap an empty square when a pupil gets “Choose next square”.",
         "Keep the established slim slide-height navy/gold banner, centred Pirate Game title, Luisa logo navigation, grid and rules, Random location button and ship placement. This supersedes GAME-211 only for the placement of New game, Undo and Next number.",
-        "Store these requirements for v1.11 only. Leave live v1.10 unchanged; no product-code edits, prototype, rebuild or deployment in this intake."
+        "Reduce the Pirate Game grid to 93% of its previous width and height to fit the seventh row on the iiyama; retain the existing banner requirements."
       ],
       "evidence": [
-        "GitHub issue #215; owner explicitly requested storage for v1.11 without implementation."
+        "Issue #215. Browser input and layout checks; see v1.11 release verification."
       ]
+    },
+    {
+      "id": "INK-215",
+      "scope": "v1.11 teaching ink",
+      "requirement": "After a half-second hold, straighten rectangles, regularise triangles and resize circles with the pen held down.",
+      "priority": "P2",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions 7 December 2026, issue #215.",
+      "acceptance": [
+        "Recognise a held drawing after 0.5 seconds at the current assistance setting.",
+        "Straighten recognised rectangles to horizontal and vertical sides. Fit perfect circles and resize the radius around the fixed centre while the same pen remains down.",
+        "Fit triangles to an equilateral, isosceles or right triangle, retaining the intended orientation."
+      ],
+      "evidence": [
+        "Issue #215. Browser input and layout checks; see v1.11 release verification."
+      ]
+    },
+    {
+      "id": "RES-215",
+      "scope": "v1.11 teaching slides and print editions",
+      "requirement": "Correct the specified Projectiles, Complex Numbers and Exponentials and Logarithms classroom slides and corresponding student and solution booklets.",
+      "priority": "P2",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner instructions 7 December 2026, issue #215.",
+      "acceptance": [
+        "Pure Year 1 Exponentials and Logarithms p32: remove unsupported allocations (5) and (2); use RES-083/084 for explained allocations.",
+        "Year 2 Projectiles, slides and both booklets: bold Example: on p3; typeset speeds, use m/s throughout, italic h on p5; bold dotted exercise numbers throughout, notably pp6–8 and 14–21; keep quantities and units together (2 m, 35 m/s).",
+        "Page 8: use particle consistently, separate (a)/(b), distinguish Calculation and Diagram for each part. Page 9: Horizontal before Vertical. Pages 10–13: locate angle marks within their angles, align A and B below the endpoints, remove the textbook-precision commentary.",
+        "Green formula-booklet panels for SUVAT references; remove the p24 'intimidated' comment; correct p27 'In this question, use g = 10…'; p29 diagram uses italic k and bold italic vector i and j.",
+        "Year 2 Complex Numbers, slides and both booklets: p53 single Exam Style Question heading, remove old reference heading and blue divider, align a/b beneath complete prompt. P55 protect (b), reveal a then b then Argand Diagram. P56 and chapter-wide bold dotted exercise numbers and unbroken equations. P63 protect (b), align a and b horizontally."
+      ],
+      "evidence": []
     }
   ]
 }

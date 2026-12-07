@@ -1,22 +1,18 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.10 -->
-## Luisa v1.10 handoff
+<!-- LUISA-REPORT-HANDOFF v1.11 -->
+## Luisa v1.11 handoff
 
-Automatic downloads reconnect to the same operation as pages change, retain progress and verified files on interruption, and resume while Luisa is open. AL PDF wrappers no longer clear the personal library; unchanged downloads repair the installed-app homepage cache key. Resources and legacy report pages receive their offline helper even with optional HTML head tags. Explicit sign-out and other-account admission retain their privacy boundaries.
+The Pirate Game grid uses 93% of its previous width, with further height fitting on short landscape screens. New game, Undo and Next number sit in the banner.
 
-Teaching ink adds Undo, normal/stroke eraser switching and vertical thickness sliders on the selected pen or highlighter. Smaller Navy shelf tools keep the standard banner height. The selected pen menu adds a device-saved Shape assistance slider: Off or increasingly forgiving fitting and hold tolerance, taking effect immediately without rebuilding. Undo sits immediately left of the eraser; one-second laser and clean print remain.
+Teaching ink recognises held shapes after half a second. Rectangles become horizontal, triangles snap to an isosceles, equilateral or right triangle, and a held circle can be resized around its centre until the pen lifts.
 
-Resources keeps its normal banner pinned while cards scroll beneath it. The and-more hub uses the normal navy banner, exact Luisa logo and course shortcuts. The Pirate Game uses the approved slim centred-title banner, normal Random location button and ship beside the lower grid, without course shortcuts or the redundant opening sentence.
+Year 2 Mechanics Projectiles has corrected speed notation, exercise numbering, angle and vector diagrams, part labels and reveal order, with green SUVAT reference panels. Core Pure Year 2 Complex Numbers has clearer prompts, stable equation layout, aligned answers and corrected reveal order. The student and worked booklets carry the corresponding corrections.
 
-Account records, teaching questions and booklets are unchanged. Browser checks cover continuity, private admission, input and responsive layouts. The owner confirmed the preview controls on iPad and requested adjustable assistance after two shape tests. The new slider and installed-app automatic offline completion still need physical confirmation.
+Page 32 of Pure Year 1 Exponentials and Logarithms omits two unexplained mark allocations in the slides and both booklets.
 
-Evidence and remaining physical-device confirmation: [issue #211](https://github.com/vyr66mbzmh-debug/Luisa/issues/211). Token counts unavailable; source: scripts/usage.py, whose provider counters are unavailable in this session.
+Release checks and physical-device follow-up are recorded in [GitHub #215](https://github.com/vyr66mbzmh-debug/Luisa/issues/215). Token counts unavailable; source: scripts/usage.py.
 <!-- END LUISA-RELEASE-BLOCK -->
-
-## Next release: v1.11 requirements only
-
-[Issue #215](https://github.com/vyr66mbzmh-debug/Luisa/issues/215), GAME-215: move Pirate Game New game and Undo to icon buttons in the banner, preferably at the right; put Next number immediately to their right. Remove “Tap an empty square when a pupil gets ‘Choose next square’.” Retain the approved slim banner, centred title and existing game behavior. The owner explicitly requested storage for v1.11 only. Await development authorisation; do not alter or redeploy live v1.10 during this intake. Register and handoff changes are held on the local intake branch `codex/v111-requirements` for the next release; the full specification is also stored in the GitHub issue.
 
 ## Tooling, access and where everything lives
 

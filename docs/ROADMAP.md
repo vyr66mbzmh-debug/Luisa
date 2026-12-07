@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Classroom board and teaching corrections v1.11
+
+Classroom board fit, pen geometry and lesson corrections. [Issue #215](https://github.com/vyr66mbzmh-debug/Luisa/issues/215).
+
 ## Offline continuity and classroom controls v1.10
 
 Deliver the owner-approved offline, ink and page refinements. [Issue #211](https://github.com/vyr66mbzmh-debug/Luisa/issues/211).

@@ -129,7 +129,7 @@ def report(intro):
     if (folder / 'smtp-accepted.json').exists():
         raise SystemExit('Report already submitted for this version; duplicate suppressed.')
     owner = release['publicBaseUrl'].rstrip('/') + '/'
-    text_path, html_path = report_tool.email(ROOT, rev, folder, owner, intro)
+    text_path, html_path = report_tool.email(ROOT, rev, folder, owner, intro, ada_url=private.get('ada.url'))
     for path in (text_path, html_path):
         private.assert_no_private_values(path.read_text(), path.name)
     result = subprocess.run([sys.executable, private.get('mailSender'), '--subject', f'Luisa v{version} report',
