@@ -8,6 +8,10 @@
     throw Error("Needs all staged solution panels: " + live.id);
   const content = panel.cloneNode(true),
     student = opts.edition === "student";
+  // Remove classroom-only media before the print document can load a remote frame.
+  for (const shape of live.shapes.filter(shape => shape.screenOnly && shape.media)) {
+    content.querySelector('[data-shape="' + CSS.escape(shape.id) + '"]')?.remove();
+  }
   // Theory may be revealed in class but is given to pupils in their notes.
   if (student) {
     for (const theory of content.querySelectorAll("[data-supplied-theory]")) {
