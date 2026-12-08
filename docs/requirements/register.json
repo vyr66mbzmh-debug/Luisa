@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-06",
+  "asOf": "2026-12-08",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -7629,6 +7629,38 @@
       ],
       "evidence": [
         "GitHub issue #215. Tested 71 Projectiles and 75 Complex Numbers reveal interactions with Reset and keyboard checks. Verified both 15-sheet Projectiles and 32-sheet Complex Numbers editions and the two corrected 27-sheet logarithm booklets."
+      ]
+    },
+    {
+      "id": "RES-217",
+      "scope": "Core Pure 2 Chapter 3 Methods in calculus",
+      "requirement": "Core Pure 2 Chapter 3 has revised classroom slides, student sketch grids and fully worked solutions. Exercise banners give the original question number and printed textbook page.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instruction on 8 December 2026.",
+      "acceptance": [
+        "The improper-integral starters use moving bounds and a GeoGebra activity. The green standard-results panel identifies the formula book.",
+        "Match the two-up student and solution booklets and preserve the original cover. Explain both bounds for Exercise 3E Question 11."
+      ],
+      "evidence": [
+        "Issue #217 and chapter release verification."
+      ]
+    },
+    {
+      "id": "TYPE-217",
+      "scope": "Teaching slides and their student and solutions booklets",
+      "requirement": "Teaching materials omit sentence full stops and commas immediately after mathematical expressions. Slide 48(b) shows each complete algebraic identity on its own line.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instruction on 8 December 2026.",
+      "acceptance": [
+        "Preserve mathematical separators, decimal points and question numbering. Label green formula reference panels “(in formula book)”.",
+        "Keep the terms of a single equation together across reveal states and in print."
+      ],
+      "evidence": [
+        "Issue #217 and chapter release verification."
       ]
     }
   ]

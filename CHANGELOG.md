@@ -1,3 +1,9 @@
+## Luisa v1.12
+
+- Core Pure 2 Chapter 3 has revised classroom slides, student sketch grids and fully worked solutions. Exercise banners give the original question number and printed textbook page.
+- The improper-integral starters use moving bounds and a GeoGebra activity. The green standard-results panel identifies the formula book.
+- Teaching materials omit sentence full stops and commas immediately after mathematical expressions. Slide 48(b) shows each complete algebraic identity on its own line.
+
 ## Luisa v1.11
 
 - The Pirate Game grid uses 93% of its previous width, with further height fitting on short landscape screens. New game, Undo and Next number sit in the banner.

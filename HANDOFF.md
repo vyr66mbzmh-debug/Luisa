@@ -1,19 +1,15 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.11 -->
-## Luisa v1.11 handoff
+<!-- LUISA-REPORT-HANDOFF v1.12 -->
+## Luisa v1.12 handoff
 
-The Pirate Game grid uses 93% of its previous width, with further height fitting on short landscape screens. New game, Undo and Next number sit in the banner.
+Core Pure 2 Chapter 3 has revised classroom slides, student sketch grids and fully worked solutions. Exercise banners give the original question number and printed textbook page.
 
-Teaching ink recognises held shapes after half a second. Rectangles become horizontal, triangles snap to an isosceles, equilateral or right triangle, and a held circle can be resized around its centre until the pen lifts.
+The improper-integral starters use moving bounds and a GeoGebra activity. The green standard-results panel identifies the formula book.
 
-Year 2 Mechanics Projectiles has corrected speed notation, exercise numbering, angle and vector diagrams, part labels and reveal order, with green SUVAT reference panels. Core Pure Year 2 Complex Numbers has clearer prompts, stable equation layout, aligned answers and corrected reveal order. The student and worked booklets carry the corresponding corrections.
+Teaching materials omit sentence full stops and commas immediately after mathematical expressions. Slide 48(b) shows each complete algebraic identity on its own line.
 
-Complex Numbers slide 60 includes the interactive GeoGebra construction for solving geometric problems alongside the Argand diagram.
-
-Page 32 of Pure Year 1 Exponentials and Logarithms omits two unexplained mark allocations in the slides and both booklets.
-
-Release checks and physical-device follow-up are recorded in [GitHub #215](https://github.com/vyr66mbzmh-debug/Luisa/issues/215). Token counts unavailable; source: scripts/usage.py.
+Verification is recorded in [GitHub #217](https://github.com/vyr66mbzmh-debug/Luisa/issues/217). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
