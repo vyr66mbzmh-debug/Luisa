@@ -130,9 +130,10 @@ function buildFlow(s){
    cell.dataset.label=label;cell.dataset.workId=id;
    if(spec.asset)cell.classList.add('graphic-cell');
    if(!spec.asset&&s.reviewNotes[id]){
-    const sentence=s.reviewNotes[id].split(/(?<=[.]) (?=[A-Z])/)[0];
+    const note=s.reviewNotes[id];
+    const sentence=s.fullReviewNotes?.includes(id)?note:note.split(/(?<=[.]) (?=[A-Z])/)[0];
     const bridge=document.createElement('div');bridge.className='classroom-working';
-    bridge.innerHTML=flowText(sentence);node.prepend(bridge);
+    bridge.innerHTML=sentence.split('\n').map(flowText).join('<br>');node.prepend(bridge);
    }
   }
  }
