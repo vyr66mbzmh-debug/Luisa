@@ -2,6 +2,21 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.11 -->
+## Luisa v1.11 handoff
+
+The Pirate Game grid uses 93% of its previous width, with further height fitting on short landscape screens. New game, Undo and Next number sit in the banner.
+
+Teaching ink recognises held shapes after half a second. Rectangles become horizontal, triangles snap to an isosceles, equilateral or right triangle, and a held circle can be resized around its centre until the pen lifts.
+
+Year 2 Mechanics Projectiles has corrected speed notation, exercise numbering, angle and vector diagrams, part labels and reveal order, with green SUVAT reference panels. Core Pure Year 2 Complex Numbers has clearer prompts, stable equation layout, aligned answers and corrected reveal order. The student and worked booklets carry the corresponding corrections.
+
+Complex Numbers slide 60 includes the interactive GeoGebra construction for solving geometric problems alongside the Argand diagram.
+
+Page 32 of Pure Year 1 Exponentials and Logarithms omits two unexplained mark allocations in the slides and both booklets.
+
+Release checks and physical-device follow-up are recorded in [GitHub #215](https://github.com/vyr66mbzmh-debug/Luisa/issues/215). Token counts unavailable; source: scripts/usage.py.
+
 <!-- LUISA-REPORT-HANDOFF v1.10 -->
 ## Luisa v1.10 handoff
 

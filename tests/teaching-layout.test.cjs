@@ -83,7 +83,7 @@ test('separate mark labels, mixed maths runs and trailing punctuation follow the
   ]}};
   const rows = prepare(slide([shape]),{height:200}).shapes[0].text.paragraphs;
   const line = i => rows[i].parts.map(r => r.text ?? r.tex).join('');
-  assert.equal(line(0).trim(), '(a) Find p.');
+  assert.equal(line(0).trim(), '(a) Find p');
   assert.equal(line(1), '(b) Exactly two programmes.');
   assert.equal(line(2), '');
   assert.equal(line(3), 'Use equation (3).');
@@ -96,4 +96,11 @@ test('exam headings recognise paper references across lesson titles and retain t
   assert.equal(examExample({title:'Harder Exam Question', shapes:[]}), true);
   assert.equal(examExample({...cited, title:'Exercise 1D Pearson Core Pure 1, p. 7-8'}), false);
   assert.equal(examExample({title:'Iteration — Calculation and Exam Technique', shapes:[]}), false);
+});
+
+test('mathematical prose boundaries preserve decimal points and coordinate separators', () => {
+  const question = String.raw`Plot \((1.5, 2)\). Given $x$, find \(y\) or draw the pair (\(x\), \(y\)).`;
+  const shape = {id:'prompt',box:{x:0,y:0,w:160,h:100},transcription:{tex:question}};
+  assert.equal(prepare(slide([shape]),{height:200}).shapes[0].transcription.tex,
+    String.raw`Plot \((1.5, 2)\) Given $x$ find \(y\) or draw the pair (\(x\), \(y\)).`);
 });

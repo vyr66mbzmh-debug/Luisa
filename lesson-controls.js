@@ -189,6 +189,17 @@
     };
   }
 
+  // Remove sentence punctuation at the boundary of a typeset expression.
+  // Keep numeric punctuation, ellipses and separators between mathematical items.
+  function mathBoundaryPunctuation(value) {
+    const expression = /(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|(?<!\\)\$\$[\s\S]*?\$\$|(?<!\\)\$(?:\\\$|[^$])*?\$)([ \t]*)([.,])(?![.\d])/g;
+    return value.replace(expression, (match, formula, space, punctuation, offset) => {
+      const following = value.slice(offset + match.length);
+      if (punctuation === ',' && /^\s*(?:\\[([]|\$)/.test(following)) return match;
+      return formula;
+    });
+  }
+
   function prepare(slide, deck) {
     const copy = JSON.parse(JSON.stringify(slide));
     const marks = markPolicy(copy);
@@ -203,6 +214,13 @@
       let previousPart = '';
       for (const p of paras) {
         prepareParagraph(p);
+        for (let i = 1; i < p.parts.length; i++) {
+          const run = p.parts[i];
+          if (p.parts[i-1].type === 'math' && typeof run.text === 'string') {
+            const commaBetweenMath = /^\s*,\s*$/.test(run.text) && p.parts[i+1]?.type === 'math';
+            if (!commaBetweenMath) run.text = run.text.replace(/^[ \t]*[.,](?![.\d])/, '');
+          }
+        }
         const line = p.parts.map(run => run.text ?? '\ufffc').join('');
         const label = line.match(/^\s*\(?([a-h])\)\s+/);
         if (label) {
@@ -240,7 +258,7 @@
         }
       }
       if (shape.transcription) {
-        for (const prop of ['tex','printTex']) if (shape.transcription[prop]) shape.transcription[prop] = marks(shape.transcription[prop], isPrompt);
+        for (const prop of ['tex','printTex']) if (shape.transcription[prop]) shape.transcription[prop] = mathBoundaryPunctuation(marks(shape.transcription[prop], isPrompt));
       }
       for (const p of paras) for (const part of p.parts) if (part.tex) part.tex=ruleDataTables(part.tex);
       if (shape.transcription?.tex) shape.transcription.tex = ruleDataTables(teachingNames(shape.transcription.tex));

@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Methods in Calculus v1.12
+
+Reviewed teaching slides and booklets. [Issue #217](https://github.com/vyr66mbzmh-debug/Luisa/issues/217).
+
 ## Classroom board and teaching corrections v1.11
 
 Classroom board fit, pen geometry and lesson corrections. [Issue #215](https://github.com/vyr66mbzmh-debug/Luisa/issues/215).
