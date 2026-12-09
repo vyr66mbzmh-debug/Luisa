@@ -1,15 +1,13 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.12 -->
-## Luisa v1.12 handoff
+<!-- LUISA-REPORT-HANDOFF v1.13 -->
+## Luisa v1.13 handoff
 
-Core Pure 2 Chapter 3 has revised classroom slides, student sketch grids and fully worked solutions. Exercise banners give the original question number and printed textbook page.
+Pure Year 1 Chapter 7 Algebraic methods has 41 teaching slides and two 21-page booklets. Bold question numbers and part labels sit apart from the algebra. Textbook exercise headers include the printed page and question number.
 
-The improper-integral starters use moving bounds and a GeoGebra activity. The green standard-results panel identifies the formula book.
+The chapter explains domain restrictions and the equality case in the proof of the arithmetic–geometric mean inequality. The release email identifies reviewed slides and booklets in green and outstanding reviews in amber.
 
-Teaching materials omit sentence full stops and commas immediately after mathematical expressions. Slide 48(b) shows each complete algebraic identity on its own line.
-
-Verification is recorded in [GitHub #217](https://github.com/vyr66mbzmh-debug/Luisa/issues/217). Token counts unavailable.
+Next chapter reviews in teaching order are Core Pure 2 Chapter 1 and Pure Year 1 Chapter 14. Release evidence is on [issue #220](https://github.com/vyr66mbzmh-debug/Luisa/issues/220). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

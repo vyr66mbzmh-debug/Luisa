@@ -7662,6 +7662,37 @@
       "evidence": [
         "GitHub issue #217"
       ]
+    },
+    {
+      "id": "RES-220",
+      "scope": "Pure Year 1 Chapter 7",
+      "requirement": "Review every Algebraic methods question, solution and booklet panel. Set bold question numbers apart from the first mathematical term.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instruction on 9 December 2026.",
+      "acceptance": [
+        "Use the printed textbook page and exercise identifiers. Give each textbook question its own board and matching student and worked panels.",
+        "Verify the proof inequalities, polynomial division, independent reveals, readable labels and two-up booklet editions."
+      ],
+      "evidence": [
+        "GitHub issue #220"
+      ]
+    },
+    {
+      "id": "MAIL-220",
+      "scope": "Owner release email",
+      "requirement": "Colour the Slides, Booklet and Solutions links green for reviewed resources and amber for resources awaiting review.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instruction on 9 December 2026.",
+      "acceptance": [
+        "Check current content against the registered reviewed file fingerprints. Leave textbook and practice chapter links as supplied."
+      ],
+      "evidence": [
+        "GitHub issue #220"
+      ]
     }
   ]
 }

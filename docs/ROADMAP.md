@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Algebraic methods v1.13
+
+Pure Year 1 Chapter 7 and release email review indicators. [Issue #220](https://github.com/vyr66mbzmh-debug/Luisa/issues/220).
+
 ## Methods in Calculus v1.12
 
 Reviewed teaching slides and booklets. [Issue #217](https://github.com/vyr66mbzmh-debug/Luisa/issues/217).

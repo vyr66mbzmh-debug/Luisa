@@ -2,6 +2,17 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.12 -->
+## Luisa v1.12 handoff
+
+Core Pure 2 Chapter 3 has revised classroom slides, student sketch grids and fully worked solutions. Exercise banners give the original question number and printed textbook page.
+
+The improper-integral starters use moving bounds and a GeoGebra activity. The green standard-results panel identifies the formula book.
+
+Teaching materials omit sentence full stops and commas immediately after mathematical expressions. Slide 48(b) shows each complete algebraic identity on its own line.
+
+Verification is recorded in [GitHub #217](https://github.com/vyr66mbzmh-debug/Luisa/issues/217). Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.11 -->
 ## Luisa v1.11 handoff
 
