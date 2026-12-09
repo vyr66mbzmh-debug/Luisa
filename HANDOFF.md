@@ -1,13 +1,13 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.13 -->
-## Luisa v1.13 handoff
+<!-- LUISA-REPORT-HANDOFF v1.14 -->
+## Luisa v1.14 handoff
 
-Pure Year 1 Chapter 7 Algebraic methods has 41 teaching slides and two 21-page booklets. Bold question numbers and part labels sit apart from the algebra. Textbook exercise headers include the printed page and question number.
+Core Pure Year 2 Chapter 1 Complex numbers has 64 teaching slides and two 32-page booklets. Worked solutions develop the methods for choosing arguments, applying de Moivre’s theorem, evaluating integrals and locating roots on an Argand diagram.
 
-The chapter explains domain restrictions and the equality case in the proof of the arithmetic–geometric mean inequality. The release email identifies reviewed slides and booklets in green and outstanding reviews in amber.
+Pure Year 1 Chapter 14 Exponentials and logarithms has 67 teaching slides and two 34-page booklets. Textbook exercises have individual headings, bold question identifiers and separate working. The modelling examples explain the choice of axes and the effect of rounding an exponential growth factor.
 
-Next chapter reviews in teaching order are Core Pure 2 Chapter 1 and Pure Year 1 Chapter 14. Release evidence is on [issue #220](https://github.com/vyr66mbzmh-debug/Luisa/issues/220). Token counts unavailable.
+The release email identifies the reviewed classroom slides and both booklet editions. Release evidence is recorded on [issue #222](https://github.com/vyr66mbzmh-debug/Luisa/issues/222). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

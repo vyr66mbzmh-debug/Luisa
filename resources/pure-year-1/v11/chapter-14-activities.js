@@ -19,7 +19,9 @@ window.LuisaChapter14 = (() => {
     const root=document.createElement('section');root.className='ch14';container.replaceChildren(root);
     const copy=id=>{
       const shape=shapes.find(s=>s.id==='native-'+id);
-      return prose(shape.transcription.tex.slice(6,-1));
+      const {itemLabel, tex}=shape.transcription;
+      const content=prose(tex.slice(6,-1));
+      return itemLabel ? '<span style="display:inline-grid;grid-template-columns:auto 1fr;column-gap:.6em"><strong>'+escape(itemLabel)+'</strong><span>'+content+'</span></span>' : content;
     };
     const steps=[];
     let proofStarted=false;
@@ -153,8 +155,16 @@ window.LuisaChapter14 = (() => {
           '<div class="pesticide-graph"><p>e. Sketch the graph of '+math('P')+' against '+math('t')+'.</p>'+
           cover('<img src="resources/pure-year-1/native/assets/ch14-18.svg" data-blank-src="resources/pure-year-1/native/assets/ch14-18-blank.svg" alt="Pesticide density against time">','Graph')+'</div></div>';return;
       }
-      if(n===34){root.innerHTML='<div class="stack compact">'+note(copy(1))+cover(copy(2),'Answer')+'</div><div class="stack compact"><h2>Challenge</h2>'+note(copy(3))+cover(copy(4),'Proof')+'</div>';return;}
-      root.innerHTML=note(copy(1))+row([2,n===33?'use law of logs to derive an equation in x..':'1'],[3,n===33?'.. then solve the equation':'2']);
+      if(n===34){
+        const challenge=slide.exercisePart==='Challenge';
+        root.innerHTML=note(copy(challenge?3:1))+cover(copy(challenge?4:2),challenge?'Proof':'Answer');
+        return;
+      }
+      if(n===32 || n===33){
+        root.innerHTML=note(copy(1))+'<div class="cols compact"><div>'+note(copy(4))+cover(copy(2),'(a)')+'</div><div>'+note(copy(5))+cover(copy(3),'(b)')+'</div></div>';
+        return;
+      }
+      root.innerHTML=note(copy(1))+row([2,'1'],[3,'2']);
     }
     function doubling(){
       let year=0,logged=false;

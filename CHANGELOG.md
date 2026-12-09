@@ -1,3 +1,8 @@
+## Luisa v1.14
+
+- Core Pure Year 2 Chapter 1 Complex numbers has 64 teaching slides and two 32-page booklets. Worked solutions develop the methods for choosing arguments, applying de Moivre’s theorem, evaluating integrals and locating roots on an Argand diagram.
+- Pure Year 1 Chapter 14 Exponentials and logarithms has 67 teaching slides and two 34-page booklets. Textbook exercises have individual headings, bold question identifiers and separate working. The modelling examples explain the choice of axes and the effect of rounding an exponential growth factor.
+
 ## Luisa v1.13
 
 - Pure Year 1 Chapter 7 Algebraic methods has 41 teaching slides and two 21-page booklets. Bold question numbers and part labels sit apart from the algebra. Textbook exercise headers include the printed page and question number.
