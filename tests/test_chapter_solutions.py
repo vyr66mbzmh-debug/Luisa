@@ -26,6 +26,7 @@ class ChapterSolutions(unittest.TestCase):
         replacements += json.loads((ROOT / 'docs/evidence/v111-teaching-pdfs.json').read_text())['pdfs']
         replacements += json.loads((ROOT / 'docs/evidence/v112-teaching-pdfs.json').read_text())['pdfs']
         replacements += json.loads((ROOT / 'docs/evidence/v113-teaching-pdfs.json').read_text())['pdfs']
+        replacements += json.loads((ROOT / 'docs/evidence/v114-teaching-pdfs.json').read_text())['pdfs']
         latest = {}
         for replacement in replacements:
             path = replacement['path']
@@ -69,4 +70,4 @@ class ChapterSolutions(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(alias.read_bytes()).hexdigest(), record['booklet']['sha256'])
                     self.assertEqual(progress.count(f'<a href="{url}">Solutions</a>'), 1)
         self.assertEqual(len(seen), 62)
-        self.assertEqual(sum(r['solutions']['pages'] for r in evidence.values()), 1513)
+        self.assertEqual(sum(r['solutions']['pages'] for r in evidence.values()), 1518)

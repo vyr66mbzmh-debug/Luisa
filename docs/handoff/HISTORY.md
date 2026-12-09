@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.13 -->
+## Luisa v1.13 handoff
+
+Pure Year 1 Chapter 7 Algebraic methods has 41 teaching slides and two 21-page booklets. Bold question numbers and part labels sit apart from the algebra. Textbook exercise headers include the printed page and question number.
+
+The chapter explains domain restrictions and the equality case in the proof of the arithmetic–geometric mean inequality. The release email identifies reviewed slides and booklets in green and outstanding reviews in amber.
+
+Next chapter reviews in teaching order are Core Pure 2 Chapter 1 and Pure Year 1 Chapter 14. Release evidence is on [issue #220](https://github.com/vyr66mbzmh-debug/Luisa/issues/220). Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.12 -->
 ## Luisa v1.12 handoff
 
