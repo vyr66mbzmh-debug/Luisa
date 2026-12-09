@@ -1,3 +1,8 @@
+## Luisa v1.13
+
+- Pure Year 1 Chapter 7 Algebraic methods has 41 teaching slides and two 21-page booklets. Bold question numbers and part labels sit apart from the algebra. Textbook exercise headers include the printed page and question number.
+- The chapter explains domain restrictions and the equality case in the proof of the arithmetic–geometric mean inequality. The release email identifies reviewed slides and booklets in green and outstanding reviews in amber.
+
 ## Luisa v1.12
 
 - Core Pure 2 Chapter 3 has revised classroom slides, student sketch grids and fully worked solutions. Exercise banners give the original question number and printed textbook page.

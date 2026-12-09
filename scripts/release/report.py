@@ -13,6 +13,7 @@ Usage:
   python3 scripts/release/report.py email --revision <sha> --out <dir>   # write report.txt and report.html for SMTP
 """
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -162,11 +163,32 @@ def check(root=ROOT):
     return errors
 
 
+def colour_resource_links(page, root):
+    """Apply the teaching review colours only to chapter links in the HTML email."""
+    if '<span class="chapter-links">' not in page:
+        return page
+    records = json.loads((root / 'docs/evidence/teaching-resource-reviews.json').read_text())
+    def colour(link):
+        record = records.get(html.unescape(link[1]))
+        reviewed = False
+        if record:
+            file = root / record['path']
+            reviewed = file.is_file() and hashlib.sha256(file.read_bytes()).hexdigest() == record['sha256']
+        background, ink, status = ('#dff2df', '#14532d', 'Reviewed') if reviewed else ('#fff0c2', '#704900', 'Awaiting review')
+        return (f'<a href="{link[1]}" title="{status}" style="background-color:{background};'
+                f'color:{ink};padding:2px 4px">{link[2]}</a>')
+    def chapter(group):
+        return re.sub(r'<a href="([^"]+)">(Slides|Booklet|Solutions)</a>', colour, group[0])
+    page = re.sub(r'<span class="chapter-links">.*?</span>', chapter, page, flags=re.S)
+    return page.replace('<h2>Pure 1</h2>', '<p>Green resource links are reviewed. Amber resource links await review.</p><h2>Pure 1</h2>', 1)
+
+
 def email(root, revision, out_dir, owner_url, intro_text, ada_url=None):
     """Write report.txt and report.html (absolute links, inline colours) for the SMTP adapter."""
     v = version(root)
     markdown = handoff_markdown(root)
     page = (root / f'release-report-{v}.html').read_text()
+    page = colour_resource_links(page, root)
     body = re.sub(r'href="([^"]+)"', lambda m: 'href="' + html.escape(urljoin(owner_url, html.unescape(m[1])), quote=True) + '"', page)
     for cls, colour in STATUS_STYLE:
         body = body.replace(f'class="{cls}"', f'class="{cls}" style="background:{colour};padding:8px;border:1px solid #ccd5df"')

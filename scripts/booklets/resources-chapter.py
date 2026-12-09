@@ -283,20 +283,17 @@ for edition in ["student", "worked"]:
         heading = pdf.TextWriter(page.rect)
         heading.append((21.67, Y + 27.75), title, font=heading_font, fontsize=title_size)
         heading.write_text(page, color=red if s.get("extension") else white)
+        # A retained cover may contain its own subset with the same PDF resource name.
+        # TextWriter binds the actual font when adding the second panel to that page.
+        header_font = pdf.Font("tibo")
         if edition == "worked":
-            page.insert_text(
-                (mark_x, Y + 27.75), "Solution", fontname="tibo", fontsize=10.5, color=red
-            )
-        page.insert_text(
-            (
-                574 - pdf.get_text_length(str(n), fontname="tibo", fontsize=13.5),
-                Y + 27.75,
-            ),
-            str(n),
-            fontname="tibo",
-            fontsize=13.5,
-            color=white,
-        )
+            marker = pdf.TextWriter(page.rect)
+            marker.append((mark_x, Y + 27.75), "Solution", font=header_font, fontsize=10.5)
+            marker.write_text(page, color=red)
+        folio = pdf.TextWriter(page.rect)
+        number_x = 574 - header_font.text_length(str(n), fontsize=13.5)
+        folio.append((number_x, Y + 27.75), str(n), font=header_font, fontsize=13.5)
+        folio.write_text(page, color=white)
         if n in changed:
             with pdf.open(dest / f"{edition}-{n:02}.pdf") as p:
                 place_panel(page, body, p)
