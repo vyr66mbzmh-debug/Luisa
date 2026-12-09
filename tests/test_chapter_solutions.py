@@ -70,4 +70,4 @@ class ChapterSolutions(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(alias.read_bytes()).hexdigest(), record['booklet']['sha256'])
                     self.assertEqual(progress.count(f'<a href="{url}">Solutions</a>'), 1)
         self.assertEqual(len(seen), 62)
-        self.assertEqual(sum(r['solutions']['pages'] for r in evidence.values()), 1518)
+        self.assertEqual(sum(r['solutions']['pages'] for r in evidence.values()), 1520)

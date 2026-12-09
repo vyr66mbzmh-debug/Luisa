@@ -160,7 +160,11 @@ window.LuisaChapter14 = (() => {
         root.innerHTML=note(copy(challenge?3:1))+cover(copy(challenge?4:2),challenge?'Proof':'Answer');
         return;
       }
-      root.innerHTML=note(copy(1))+row([2,n===33?'use law of logs to derive an equation in x..':'1'],[3,n===33?'.. then solve the equation':'2']);
+      if(n===32 || n===33){
+        root.innerHTML=note(copy(1))+'<div class="cols compact"><div>'+note(copy(4))+cover(copy(2),'(a)')+'</div><div>'+note(copy(5))+cover(copy(3),'(b)')+'</div></div>';
+        return;
+      }
+      root.innerHTML=note(copy(1))+row([2,'1'],[3,'2']);
     }
     function doubling(){
       let year=0,logged=false;

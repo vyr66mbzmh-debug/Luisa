@@ -5,7 +5,7 @@
 
 Core Pure Year 2 Chapter 1 Complex numbers has 64 teaching slides and two 32-page booklets. Worked solutions develop the methods for choosing arguments, applying de Moivre’s theorem, evaluating integrals and locating roots on an Argand diagram.
 
-Pure Year 1 Chapter 14 Exponentials and logarithms has 63 teaching slides and two 32-page booklets. Textbook exercises have individual headings, bold question identifiers and separate working. The modelling examples explain the choice of axes and the effect of rounding an exponential growth factor.
+Pure Year 1 Chapter 14 Exponentials and logarithms has 67 teaching slides and two 34-page booklets. Textbook exercises have individual headings, bold question identifiers and separate working. The modelling examples explain the choice of axes and the effect of rounding an exponential growth factor.
 
 The release email identifies the reviewed classroom slides and both booklet editions. Release evidence is recorded on [issue #222](https://github.com/vyr66mbzmh-debug/Luisa/issues/222). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
