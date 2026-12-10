@@ -117,9 +117,9 @@
   }
   wireGestures(region, window);
   window.luisaWireActivityGestures = frame => {
-    const body = frame.contentDocument.body;
-    body.style.touchAction = 'pan-y pinch-zoom';
-    wireGestures(body, frame.contentWindow, 'canvas, label, ');
+    const surface = frame.contentDocument.documentElement;
+    surface.style.touchAction = 'pan-y pinch-zoom';
+    wireGestures(surface, frame.contentWindow, 'canvas, label, ');
   };
 })();
 
