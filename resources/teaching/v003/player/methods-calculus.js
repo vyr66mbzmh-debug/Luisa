@@ -170,7 +170,8 @@ function show(i,k) {
    next.onclick = event => {
     event.stopPropagation();
     active = i;
-    document.getElementById('next-step').click();
+    show(i, k + 1);
+    document.dispatchEvent(new Event('calculus-step-changed'));
    };
    counter.append(' · ', next);
   }

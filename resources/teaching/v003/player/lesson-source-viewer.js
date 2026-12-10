@@ -124,10 +124,7 @@ function mountTeachingActivity() {
    embeddedFrame = frame;
    frame.style.visibility = 'visible';
    frame.contentDocument.addEventListener('teaching-step', updateStatus);
-   frame.contentDocument.addEventListener('click', event => {
-     if (!event.target.closest('button,a,input,label,canvas,select') &&
-         frame.contentWindow.getSelection()?.isCollapsed) $('next-step').click();
-   });
+   window.luisaWireActivityGestures(frame);
    frame.contentDocument.addEventListener('keydown', event => {
      if (event.defaultPrevented || event.target.closest('input,select,textarea')) return;
      if (event.code === 'Space' && !event.target.closest('button,a')) {
@@ -145,6 +142,7 @@ function mountTeachingActivity() {
 function activityProgress() {
  return embeddedFrame?.contentWindow?.luisaActivity?.progress();
 }
+document.addEventListener('calculus-step-changed', () => updateStatus());
 function updateStatus(){
  window.luisaPearsonActivities?.(slide);
  const progress = activityProgress();
