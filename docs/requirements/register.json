@@ -6652,7 +6652,8 @@
       "acceptance": [
         "Answer content is concealed on entry and reset. Reveal controls use the common Luisa font and button treatment.",
         "Each exercise has a printed page reference, question number and full solution on one slide. Preserve assignment instructions when removing dividers.",
-        "Verify the Chapter 1 examples, diagram and solution reveal order, explicit marks, replacements for all six photographs and native LaTeX mechanics drawings across all five decks."
+        "Verify the Chapter 1 examples, diagram and solution reveal order, explicit marks, replacements for all six photographs and native LaTeX mechanics drawings across all five decks.",
+        "Embed teaching animations where the mathematics is taught, directly in the slide body on opening. Keep the shared banner free of animation launchers and retain printable working."
       ],
       "evidence": [
         "GitHub issue #149"
@@ -7788,7 +7789,7 @@
     {
       "id": "RES-229",
       "scope": "All teaching revisions",
-      "requirement": "Show teachers the current step and total for multi-stage answers, with a visible cue before the first step. Explain each mathematical choice, substitution, integration and limit. Label worked subparts (a), (b), (c) on screen and on paper. Use diagrams and curves wherever they clarify the reasoning. Preserve issued student PDFs, pagination and teaching correspondence. If issue status is uncertain, ask the owner. Revise the worked edition to match.",
+      "requirement": "Show teachers the current step and total for multi-stage answers, inside the relevant answer or embedded activity. Keep the standard teaching banner free of step counts and extra controls. Omit the Next cue at the final step and omit step indicators on single-step answers. Explain each mathematical choice, substitution, integration and limit. Label worked subparts (a), (b), (c) on screen and on paper. Use diagrams and curves wherever they clarify the reasoning. Preserve issued student PDFs, pagination and teaching correspondence. If issue status is uncertain, ask the owner. Revise the worked edition to match.",
       "priority": "P1",
       "implementation": "implemented",
       "verification": "agent_checked",
@@ -7831,6 +7832,43 @@
       "evidence": [
         "GitHub issue #229",
         "docs/evidence/v116-chapter-reviews.json"
+      ]
+    },
+    {
+      "id": "RES-232",
+      "scope": "Core Pure Year 1 Chapter 6 Matrices",
+      "requirement": "Review the whole pack against the original teaching material. Preserve the original detail in the slides and both booklets. Use the approved Coffi Lab and determinant demonstrations as the standard.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "verified",
+      "origin": "Owner instructions, 10 December 2026.",
+      "acceptance": [
+        "Show the rotating cube with a continuously changing angle and matrix. Use dated, headed Premier League tables, and label the hypothetical 2–2 fixture clearly.",
+        "Give a teacher-controlled visual explanation of the determinant, the inverse and the transpose. Ensure paper editions retain the mathematical explanation and intermediate steps.",
+        "On pages 59–60, explain each configuration of three planes using a specific system and its common solution set. Distinguish a sheaf of distinct planes from a repeated plane cut by a third.",
+        "Replace teaching page 48 with stored-matrix and direct-entry transpose instructions for the Casio fx-CG100. Embed the Casio Education UK video and supply a direct link. Preserve the established cover and teaching-page correspondence.",
+        "Embed teaching animations where the mathematics is taught, directly in the slide body on opening. Keep the shared banner free of animation launchers and retain printable working."
+      ],
+      "evidence": [
+        "GitHub issue #232",
+        "docs/evidence/matrices-pack-review.md"
+      ]
+    },
+    {
+      "id": "EXT-233",
+      "scope": "Extensions directory and Matrices and Vectors",
+      "requirement": "Use the accepted Extensions design with the established Luisa banner, mathematical extensions on the left and Activities on the right.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "verified",
+      "origin": "Owner instructions, 10 December 2026.",
+      "acceptance": [
+        "Give Number Theory and Matrices and Vectors their own illustrated links. Keep the Pirate Game under Activities.",
+        "Embed the first six numbered chapters of Essence of linear algebra in order, with descriptive labels, watch links, credit to Grant Sanderson and a link to 3Blue1Brown."
+      ],
+      "evidence": [
+        "GitHub issue #233",
+        "docs/evidence/matrices-pack-review.md"
       ]
     }
   ]

@@ -219,6 +219,11 @@ TEACHING_VIEWERS = {
 }
 
 
+def standalone_account_menu(name):
+    # Embedded lesson demonstrations use the toolbar on their containing teaching page.
+    return name not in TEACHING_VIEWERS and not name.startswith('resources/teaching/v003/core-pure-1/animations/')
+
+
 def student_content(name, content, restricted_urls, restricted_hashes, root, *, staff=False):
     """Apply student-only interface and catalogue changes to a copied source blob."""
     path = Path(name)
@@ -340,7 +345,7 @@ def student_content(name, content, restricted_urls, restricted_hashes, root, *, 
                 text = re.sub(r'<a\b[^>]*>.*?</a\s*>', remove_restricted_anchor, text, flags=re.I|re.S)
                 text = re.sub(r'(<html\b[^>]*)(>)', r'\1 data-luisa-edition="student"\2', text, count=1, flags=re.I)
                 text = re.sub(r"""<a\b[^>]*href=["'][^"']*development-progress\.html(?:[?#][^"']*)?["'][^>]*>.*?</a>""", '', text, flags=re.I|re.S)
-            if name not in TEACHING_VIEWERS:
+            if standalone_account_menu(name):
                 logout = '../' * (len(path.parts) - 1) + 'logout'
                 teacher_toolbar = staff and name in LIBRARY_PAGES
                 identity = '' if teacher_toolbar else '<span class="luisa-account"><!--luisa-account-name--></span>'
@@ -482,6 +487,25 @@ def compact_pages_upload(directory, file_limit=20000):
             aliases[source] = target
             if physical_count - len(aliases) + 1 <= file_limit:
                 break
+    if physical_count - len(aliases) + bool(aliases) > file_limit:
+        # Each teaching pack may retain an older numbered URL for its named student PDF.
+        # Restrict rewrites to identical files in the very same public booklet directory.
+        named_booklets = {}
+        numbered = []
+        for name, metadata in sorted(manifest['files'].items()):
+            match = re.fullmatch(r'(resources/teaching/[^/]+/[^/]+/booklets/)([A-Za-z0-9_. -]+)\.pdf', name)
+            if not match:
+                continue
+            key = (match[1], metadata['sha256'])
+            if re.fullmatch(r'chapter-\d+', match[2]):
+                numbered.append((name, key))
+            else:
+                named_booklets.setdefault(key, name)
+        for name, key in numbered:
+            if key in named_booklets:
+                aliases[name] = named_booklets[key]
+                if physical_count - len(aliases) + 1 <= file_limit:
+                    break
     count = physical_count - len(aliases) + bool(aliases)
     if count > file_limit or len(aliases) > 2000:
         raise ValueError(f'Pages upload requires {count} files and {len(aliases)} rewrite rules')
@@ -573,7 +597,7 @@ def check_artifact(directory, profile, root=ROOT):
             path = directory / name
             if path.suffix.lower() in {'.html', '.json', '.js'}:
                 text = path.read_text(errors='ignore')
-                if path.suffix == '.html' and (text.count('class="luisa-signout"') != int(name not in TEACHING_VIEWERS) or
+                if path.suffix == '.html' and (text.count('class="luisa-signout"') != int(standalone_account_menu(name)) or
                         re.search(r'''href=["'][^"']*development-progress\.html''', text, re.I)):
                     raise ValueError('Student navigation is missing sign-out or exposes the development report: ' + name)
                 if re.search(r'(?:fmq-6d9\.pages\.dev|adazmq\.marlboroughcollege\.org|github\.com/vyr66mbzmh-debug/Luisa|classpad\.net/note/)', text, re.I):

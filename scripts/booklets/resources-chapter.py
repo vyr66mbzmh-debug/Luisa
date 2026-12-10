@@ -114,7 +114,8 @@ with sync_playwright() as pw:
     paper = b.new_page()
     paper.emulate_media(media="print")
     paper.goto(base + "vendor/katex.min.css")
-    page.goto(urljoin(base, chapter["slides"]))
+    slide_url = urljoin(base, chapter["slides"])
+    page.goto(slide_url + ("&" if "?" in slide_url else "?") + "printPanels=1")
     page.locator("#slide-content .source-slide, #slide-content .ch14").first.wait_for(state="attached")
     for n, slide in enumerate(deck, 1):
         if n == 1 or (n not in changed and mapping[n - 1] == n):

@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Matrices and linear algebra extensions v1.17
+
+Classroom diagrams and worked matrix methods now accompany the matched booklets. [Matrices review](https://github.com/vyr66mbzmh-debug/Luisa/issues/232) and [Extensions](https://github.com/vyr66mbzmh-debug/Luisa/issues/233).
+
 ## Worked methods and interactive chapter resources v1.16
 
 Review eleven teaching chapters and preserve the two issued student booklets. The remaining Pearson chapter mappings are queued for future reviews. [Issue #229](https://github.com/vyr66mbzmh-debug/Luisa/issues/229).

@@ -18,6 +18,30 @@ app = load('luisa')
 usage = load('usage')
 
 class ToolingAcceptance(unittest.TestCase):
+    def test_pages_reuses_identical_numbered_booklets_in_the_same_directory(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            folder = 'resources/teaching/v003/core-pure-1/booklets/'
+            target = folder + 'Core Pure Matrices.pdf'
+            alias = folder + 'chapter-06.pdf'
+            other = folder + 'chapter-07.pdf'
+            second = folder + 'Core Pure Algebra.pdf'
+            second_alias = folder + 'chapter-02.pdf'
+            files = {}
+            for path, content in [(target, b'matrices'), (alias, b'matrices'), (other, b'different'),
+                                  (second, b'algebra'), (second_alias, b'algebra'),
+                                  ('data.js', b'window.data={"printDownloads":{}};')]:
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_bytes(content)
+                files[path] = {'sha256': app.digest(root / path), 'bytes': len(content)}
+            (root / 'build-manifest.json').write_text(json.dumps({'edition': 'owner', 'files': files}))
+            app.compact_pages_upload(root, file_limit=6)
+            rules = (root / '_redirects').read_text().splitlines()
+            self.assertIn('/' + alias + ' /' + target.replace(' ', '%20') + ' 200', rules)
+            self.assertFalse((root / alias).exists())
+            self.assertTrue((root / other).exists())
+            self.assertEqual(app.digest(root / target), files[alias]['sha256'])
+
     def test_pages_upload_preserves_duplicate_image_urls_and_manifest(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

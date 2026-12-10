@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Premier League standings</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .sr-only,
+      .only-reader {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="mx-standings-preview">
+      <div hidden>
+        <h2 id="mx-banner">Reading a matrix</h2>
+        <label
+          ><span class="only-reader">Preview slide</span
+          ><select id="mx-page">
+            <option value="3">3 / 67</option>
+            <option value="6">6 / 67</option>
+          </select></label
+        >
+      </div>
+      <section id="mx-football">
+        <p class="eyebrow" id="mx-kicker"></p>
+        <h3 id="mx-headline"></h3>
+        <p id="mx-question"></p>
+        <div class="tabwrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Club</th>
+                <th scope="col">Played</th>
+                <th scope="col">Won</th>
+                <th scope="col">Drawn</th>
+                <th scope="col">Lost</th>
+                <th scope="col">Goals<br />for</th>
+                <th scope="col">Goals<br />against</th>
+                <th scope="col">Goal<br />difference</th>
+                <th scope="col">Points</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="feedback" aria-live="polite" id="mx-feedback"></div>
+        <button type="button" id="mx-fixture" style="margin-top: 12px">
+          Try the 2–2 fixture →
+        </button>
+        <div class="steps" id="mx-actions" hidden>
+          <button type="button" id="mx-prev">Previous</button
+          ><span id="mx-count"></span
+          ><button type="button" id="mx-next"></button>
+        </div>
+      </section>
+    </div>
+    <style>
+      #mx-standings-preview {
+        background: #fff;
+        color: #122f44;
+        border: 1px solid #c8d2d5;
+        font:
+          17px/1.45 Georgia,
+          serif;
+        --navy: #112e43;
+        --gold: #bc944e;
+        --teal: #14616d;
+      }
+      #mx-standings-preview * {
+        box-sizing: border-box;
+      }
+      #mx-standings-preview [hidden] {
+        display: none !important;
+      }
+      #mx-standings-preview header {
+        background: var(--navy);
+        border-bottom: 3px solid var(--gold);
+        color: white;
+        display: grid;
+        grid-template-columns: 86px 1fr 86px;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px;
+      }
+      #mx-standings-preview header img {
+        width: 72px;
+        height: 37px;
+        object-fit: contain;
+        background: white;
+        border-radius: 3px;
+      }
+      #mx-standings-preview header h2 {
+        color: white;
+        text-align: center;
+        font:
+          600 clamp(16px, 2.7vw, 25px) / 1.16 Georgia,
+          serif;
+        margin: 0;
+      }
+      #mx-standings-preview select,
+      #mx-standings-preview button {
+        font: 600 14px system-ui;
+        min-height: 40px;
+        border-radius: 6px;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      #mx-standings-preview select {
+        width: 100%;
+        background: var(--navy);
+        color: white;
+        border: 1px solid #93a6b2;
+        padding: 4px;
+      }
+      #mx-standings-preview section {
+        padding: clamp(14px, 3vw, 34px);
+      }
+      #mx-standings-preview .eyebrow {
+        letter-spacing: 0.095em;
+        text-transform: uppercase;
+        color: #4a6471;
+        font: 600 11px/1.5 system-ui;
+        margin: 0 0 7px;
+      }
+      #mx-standings-preview h3 {
+        color: var(--navy);
+        font:
+          600 clamp(23px, 4.2vw, 38px) / 1.14 Georgia,
+          serif;
+        margin: 0 0 10px;
+      }
+      #mx-standings-preview p {
+        margin: 0 0 16px;
+      }
+      #mx-standings-preview .rot-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: clamp(12px, 3vw, 32px);
+        align-items: center;
+      }
+      #mx-board {
+        width: 100%;
+        max-height: 300px;
+        touch-action: none;
+        cursor: grab;
+      }
+      #mx-board:active {
+        cursor: grabbing;
+      }
+      #mx-standings-preview .mathside {
+        padding-left: 15px;
+        border-left: 2px solid var(--gold);
+      }
+      #mx-standings-preview .formula {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font:
+          clamp(16px, 2.6vw, 23px) / 1.22 Georgia,
+          serif;
+        white-space: nowrap;
+      }
+      #mx-standings-preview .mat {
+        display: inline-grid;
+        grid-template-columns: 1fr 1fr;
+        place-items: center;
+        gap: 10px 15px;
+        position: relative;
+        padding: 5px 10px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      #mx-standings-preview .mat:before,
+      #mx-standings-preview .mat:after {
+        content: "";
+        position: absolute;
+        width: 5px;
+        top: 0;
+        bottom: 0;
+        border: solid currentColor;
+        border-width: 1.6px 0;
+      }
+      #mx-standings-preview .mat:before {
+        left: 0;
+        border-left-width: 1.6px;
+      }
+      #mx-standings-preview .mat:after {
+        right: 0;
+        border-right-width: 1.6px;
+      }
+      #mx-standings-preview hr {
+        margin: 18px 0;
+        border: 0;
+        border-top: 1px solid #d5dfe2;
+      }
+      #mx-standings-preview .digits {
+        color: var(--teal);
+      }
+      #mx-standings-preview .rot-tools,
+      #mx-standings-preview .steps {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      #mx-standings-preview .rot-tools label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+        font: 15px system-ui;
+      }
+      #mx-standings-preview input {
+        accent-color: var(--teal);
+        min-width: 76px;
+        max-width: 260px;
+        width: 100%;
+        height: 35px;
+      }
+      #mx-standings-preview output {
+        min-width: 38px;
+        font-variant-numeric: tabular-nums;
+      }
+      #mx-standings-preview button {
+        background: var(--navy);
+        color: white;
+        border: 1px solid var(--navy);
+      }
+      #mx-standings-preview button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #mx-standings-preview .tabwrap {
+        overflow-x: auto;
+      }
+      #mx-standings-preview table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+        color: var(--navy);
+        font:
+          clamp(13px, 2vw, 18px) / 1.2 Georgia,
+          serif;
+        font-variant-numeric: tabular-nums;
+      }
+      #mx-standings-preview thead th {
+        background: #e7eeef;
+        border-bottom: 2px solid #b29155;
+        font: 600 clamp(11px, 1.6vw, 15px) / 1.2 system-ui;
+        padding: 10px 4px;
+      }
+      #mx-standings-preview tbody td,
+      #mx-standings-preview tbody th {
+        padding: 12px 4px;
+        border-bottom: 1px solid #d6dfe1;
+      }
+      #mx-standings-preview th:first-child {
+        text-align: left;
+        padding-left: 10px;
+      }
+      #mx-standings-preview tbody th {
+        font-weight: 500;
+      }
+      #mx-standings-preview .mod {
+        background: #def0e9;
+        color: #104d40;
+        font-weight: bold;
+      }
+      #mx-standings-preview .feedback {
+        border-left: 3px solid var(--gold);
+        padding-left: 12px;
+        margin-top: 16px;
+      }
+      #mx-standings-preview .steps {
+        justify-content: flex-end;
+        font: 14px system-ui;
+      }
+      #mx-standings-preview .only-reader {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      @media (max-width: 560px) {
+        #mx-standings-preview header {
+          grid-template-columns: 56px 1fr 74px;
+          padding: 6px;
+        }
+        #mx-standings-preview header img {
+          width: 54px;
+          height: 30px;
+        }
+        #mx-standings-preview .rot-layout {
+          grid-template-columns: 1fr;
+        }
+        #mx-board {
+          max-height: 225px;
+        }
+        #mx-standings-preview .mathside {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        #mx-standings-preview .mathside > .eyebrow {
+          width: 100%;
+          margin: 0;
+        }
+        #mx-standings-preview hr {
+          display: none;
+        }
+        #mx-standings-preview table {
+          min-width: 510px;
+        }
+      }
+    </style>
+    <script>
+      (() => {
+        const root = document.getElementById("mx-standings-preview"),
+          el = (id) => root.querySelector("#mx-" + id);
+        const clubs = [
+          "Arsenal",
+          "Manchester City",
+          "Liverpool",
+          "Brighton and Hove Albion",
+          "Leeds United",
+        ];
+        const table = [
+          [14, 9, 4, 1, 21, 11, 10, 31],
+          [14, 8, 3, 3, 27, 17, 10, 27],
+          [14, 7, 4, 3, 21, 15, 6, 25],
+          [14, 7, 3, 4, 26, 10, 16, 24],
+          [14, 6, 5, 3, 19, 12, 7, 23],
+        ];
+        const delta = [1, 0, 1, 0, 2, 2, 0, 1];
+        let slide =
+            new URLSearchParams(location.search).get("page") === "6" ? 6 : 3,
+          step = 0;
+        function draw() {
+          el("page").value = String(slide);
+          el("fixture").hidden = true;
+          el("actions").hidden = false;
+          el("banner").textContent = {
+            2: "Reading a matrix",
+            3: "Reading a matrix",
+            6: "Adding matrices",
+          }[slide];
+          if (slide === 2) return;
+          const update = slide === 6;
+          el("kicker").textContent = update
+            ? "Manchester City v Arsenal · 31 January 2027"
+            : "Premier League · Matchweek 14 · 6 December 2026";
+          el("headline").textContent = update
+            ? [
+                "Before the match",
+                "The 2–2 change matrix",
+                "The updated league table",
+              ][step]
+            : "Five clubs, eight columns";
+          el("question").textContent = update
+            ? "Starting from the 6 December table, suppose City and Arsenal draw 2–2. Apply this one result and hold all other matches fixed."
+            : "Read the five rows and eight numerical columns. What does the entry in row 2, column 5 tell you?";
+          const body = root.querySelector("tbody");
+          body.replaceChildren();
+          clubs.forEach((team, r) => {
+            const tr = body.insertRow(),
+              name = document.createElement("th");
+            name.scope = "row";
+            name.textContent = team;
+            tr.append(name);
+            table[r].forEach((original, c) => {
+              const v = update && r < 2 ? delta[c] : 0;
+              const num = update
+                ? step === 1
+                  ? v
+                  : original + (step === 2 ? v : 0)
+                : original;
+              const cell = tr.insertCell();
+              cell.textContent =
+                (num > 0 && ((update && step === 1) || c === 6) ? "+" : "") +
+                num;
+              if (update && step > 0 && v !== 0) cell.className = "mod";
+              if (!update && step && r === 1 && c === 4) cell.className = "mod";
+            });
+          });
+          el("feedback").textContent = update
+            ? [
+                "Which entries will change for the two clubs?",
+                "Each club plays once, draws once, scores two, concedes two and earns one point.",
+                "Arsenal move from 31 to 32 points and City from 27 to 28. Both goal differences stay at +10.",
+              ][step]
+            : !step ? "" : "This is a 5 × 8 matrix. The entry in row 2, column 5 is 27. Manchester City had scored 27 goals after 14 matches.";
+          el("count").textContent = update ? (step + 1) + " of 3" : "";
+          el("prev").disabled = step === 0;
+          el("next").hidden = step === (update ? 2 : 1);
+          document.dispatchEvent(new Event('teaching-step'));
+          el("next").textContent = !update ? (step ? "Entry shown" : "Show the entry") : [
+            "Show match changes",
+            "Add to standings",
+            "Updated table",
+          ][step];
+        }
+        window.luisaActivity = {
+          progress: () => ({current:step,total:slide === 6 ? 2 : 1}),
+          advance: () => { if (el("next").hidden) return false; el("next").click(); return true; }
+        };
+        el("fixture").onclick = () => {
+          slide = 6;
+          step = 0;
+          draw();
+        };
+        el("page").onchange = (e) => {
+          slide = Number(e.target.value);
+          step = 0;
+          draw();
+        };
+        el("prev").onclick = () => {
+          step = Math.max(0, step - 1);
+          draw();
+        };
+        el("next").onclick = () => {
+          step = Math.min(2, step + 1);
+          draw();
+        };
+        draw();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,17 +1,15 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.16 -->
-## Luisa v1.16 handoff
+<!-- LUISA-REPORT-HANDOFF v1.17 -->
+## Luisa v1.17 handoff
 
-Multi-step classroom answers show how many steps are available and which step is on screen. Methods in calculus now works through both integrations by parts in Exercise 3A question 8 and identifies the lettered parts in the worked booklet.
+Core Pure 1 Matrices includes the rotating cube, Coffi Lab, determinant, inverse and transpose demonstrations inside the slides. Use the controls beside the working to advance each demonstration.
 
-The chapter reviews cover Algebraic methods and Binomial expansion in Pure Year 2, Matrices, Linear transformations, Proof by induction and Vectors in Core Pure 1, Polar coordinates in Core Pure 2, and Applications of forces, Further kinematics and Projectiles in Mechanics Year 2.
+Page 48 pairs the two Casio fx-CG100 transpose methods with the embedded Casio Education UK tutorial. Pages 59–60 compare six configurations of planes. The student and solutions booklets follow the 67 teaching pages.
 
-The issued Methods in calculus and Projectiles student booklets retain their original files and slide positions. The corresponding solutions follow the updated teaching.
+Extensions groups mathematical explorations and classroom activities. Matrices and Vectors includes the first six chapters of Grant Sanderson’s Essence of linear algebra.
 
-On slides with a matching Pearson construction, choose Pearson activity in the banner to explore it and Return to slide to resume. The printed examples and diagrams are available offline.
-
-Chapter and release checks are recorded in [issue #229](https://github.com/vyr66mbzmh-debug/Luisa/issues/229). Token counts unavailable.
+See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/232). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rotations in three dimensions</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .sr-only,
+      .only-reader {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="mx-cube-study">
+      <div hidden>
+        <h2>Rotations in three dimensions</h2>
+        <span>2 / 67</span>
+      </div>
+      <div class="cube-tools">
+        <button type="button" class="play">Play rotation</button
+        ><label
+          ><span><i>θ</i> = <output>0.0°</output></span
+          ><input
+            aria-label="Rotation angle in degrees"
+            type="range"
+            min="0"
+            max="360"
+            step=".1"
+            value="0"
+        /></label>
+      </div>
+      <div class="cube-row" data-axis="x">
+        <canvas
+          width="360"
+          height="220"
+          role="img"
+          aria-label="Rubik’s Cube rotating about the x-axis"
+        ></canvas>
+        <div class="cube-maths">
+          <h3>About the <i>x</i>-axis</h3>
+          <div class="cube-equation">
+            <i>R<sub>x</sub>(θ)</i><span>=</span
+            ><span class="cube-matrix symbolic"></span
+            ><span class="cube-eqsign">≈</span
+            ><span class="cube-matrix numeric"></span>
+          </div>
+        </div>
+      </div>
+      <div class="cube-row" data-axis="y">
+        <canvas
+          width="360"
+          height="220"
+          role="img"
+          aria-label="Rubik’s Cube rotating about the y-axis"
+        ></canvas>
+        <div class="cube-maths">
+          <h3>About the <i>y</i>-axis</h3>
+          <div class="cube-equation">
+            <i>R<sub>y</sub>(θ)</i><span>=</span
+            ><span class="cube-matrix symbolic"></span
+            ><span class="cube-eqsign">≈</span
+            ><span class="cube-matrix numeric"></span>
+          </div>
+        </div>
+      </div>
+      <div class="cube-row" data-axis="z">
+        <canvas
+          width="360"
+          height="220"
+          role="img"
+          aria-label="Rubik’s Cube rotating about the z-axis"
+        ></canvas>
+        <div class="cube-maths">
+          <h3>About the <i>z</i>-axis</h3>
+          <div class="cube-equation">
+            <i>R<sub>z</sub>(θ)</i><span>=</span
+            ><span class="cube-matrix symbolic"></span
+            ><span class="cube-eqsign">≈</span
+            ><span class="cube-matrix numeric"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <style>
+      #mx-cube-study {
+        border: 1px solid #ccd7df;
+        background: white;
+        color: #18364b;
+        font:
+          16px/1.32 Georgia,
+          serif;
+      }
+      #mx-cube-study * {
+        box-sizing: border-box;
+      }
+      #mx-cube-study header {
+        display: grid;
+        grid-template-columns: 76px 1fr 76px;
+        gap: 8px;
+        align-items: center;
+        background: #122f44;
+        color: white;
+        padding: 7px 15px;
+        border-bottom: 3px solid #bc944e;
+      }
+      #mx-cube-study header img {
+        width: 68px;
+        height: 36px;
+        object-fit: contain;
+        background: white;
+        border-radius: 3px;
+      }
+      #mx-cube-study h2 {
+        font:
+          600 clamp(17px, 2.5vw, 25px) Georgia,
+          serif;
+        text-align: center;
+        margin: 0;
+        color: white;
+      }
+      #mx-cube-study header span {
+        text-align: right;
+        font: 14px system-ui;
+      }
+      #mx-cube-study .cube-tools {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 13px 4%;
+        background: #f3f6f6;
+        border-bottom: 1px solid #dce3e6;
+      }
+      #mx-cube-study label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+      }
+      #mx-cube-study label span {
+        font-size: 21px;
+        min-width: 103px;
+        font-variant-numeric: tabular-nums;
+      }
+      #mx-cube-study input {
+        accent-color: #176777;
+        min-width: 72px;
+        width: 100%;
+        max-width: 380px;
+        height: 30px;
+      }
+      #mx-cube-study button {
+        color: #fff;
+        background: #163c4e;
+        border: 0;
+        border-radius: 5px;
+        min-width: 126px;
+        min-height: 40px;
+        padding: 5px 13px;
+        font: 600 14px system-ui;
+      }
+      #mx-cube-study .cube-row {
+        display: grid;
+        grid-template-columns: minmax(150px, 32%) minmax(0, 1fr);
+        align-items: center;
+        padding: 0 4%;
+      }
+      #mx-cube-study .cube-row + .cube-row {
+        border-top: 1px solid #dee4e7;
+      }
+      #mx-cube-study canvas {
+        display: block;
+        width: 100%;
+        height: 158px;
+        touch-action: pan-y;
+        cursor: grab;
+      }
+      #mx-cube-study h3 {
+        margin: 0 0 9px;
+        color: #193a50;
+        font:
+          500 clamp(18px, 2.4vw, 25px) Georgia,
+          serif;
+      }
+      #mx-cube-study .cube-equation {
+        display: flex;
+        align-items: center;
+        gap: clamp(4px, 1.3vw, 14px);
+        font:
+          clamp(15px, 2.3vw, 23px) / 1.17 Georgia,
+          serif;
+        color: #18364b;
+      }
+      #mx-cube-study .cube-matrix {
+        display: grid;
+        grid-template-columns: repeat(3, max-content);
+        justify-items: center;
+        align-items: center;
+        column-gap: clamp(5px, 1.1vw, 13px);
+        row-gap: 4px;
+        padding: 3px 8px;
+        border-left: 2px solid;
+        border-right: 2px solid;
+        border-radius: 11px/50%;
+        white-space: nowrap;
+      }
+      #mx-cube-study .numeric {
+        color: #12616e;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.88em;
+        grid-template-columns: repeat(3, 4.75ch);
+      }
+      #mx-cube-study sub {
+        font-size: 0.65em;
+      }
+      #mx-cube-study i {
+        font-family: Georgia, serif;
+      }
+      @media (max-width: 660px) {
+        #mx-cube-study .cube-row {
+          grid-template-columns: 120px 1fr;
+          padding: 5px 10px;
+        }
+        #mx-cube-study canvas {
+          height: 134px;
+        }
+        #mx-cube-study .cube-equation {
+          gap: 4px;
+          font-size: 15px;
+        }
+        #mx-cube-study .cube-matrix {
+          column-gap: 4px;
+          padding: 2px 5px;
+        }
+      }
+      @media (max-width: 460px) {
+        #mx-cube-study .cube-row {
+          grid-template-columns: 88px 1fr;
+          padding: 8px 4px;
+        }
+        #mx-cube-study .cube-equation {
+          display: grid;
+          grid-template-columns: auto 1fr;
+          justify-items: start;
+          gap: 4px;
+        }
+        #mx-cube-study canvas {
+          height: 105px;
+        }
+        #mx-cube-study .cube-tools {
+          gap: 6px;
+          padding: 8px;
+        }
+        #mx-cube-study header {
+          grid-template-columns: 50px 1fr 40px;
+          padding: 7px;
+        }
+        #mx-cube-study header img {
+          width: 46px;
+          height: 26px;
+        }
+        #mx-cube-study h3 {
+          font-size: 17px;
+        }
+      }
+    </style>
+    <style>
+      #mx-cube-study { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); border:0; }
+      #mx-cube-study .cube-tools { grid-column:1 / -1; }
+      #mx-cube-study .cube-row { display:flex; flex-direction:column; align-items:center; padding:0 6px; }
+      #mx-cube-study .cube-row + .cube-row { border-top:0; border-left:1px solid #dee4e7; }
+      #mx-cube-study canvas { height:210px; }
+      #mx-cube-study .cube-equation { font-size:20px; gap:6px; }
+      #mx-cube-study .cube-matrix { column-gap:5px; }
+      #mx-cube-study h3 { text-align:center; }
+    </style>
+    <script>
+      (() => {
+        const root = document.getElementById("mx-cube-study"),
+          axes = ["x", "y", "z"];
+        const symbols = [
+          ["1", "0", "0", "0", "c", "−s", "0", "s", "c"],
+          ["c", "0", "s", "0", "1", "0", "−s", "0", "c"],
+          ["c", "−s", "0", "s", "c", "0", "0", "0", "1"],
+        ];
+        const expressions = { c: "cos θ", s: "sin θ", "−s": "−sin θ" };
+        const cam = [0.501, -0.751, 0.43],
+          right = [0.832, 0.555, 0],
+          up = [-0.239, 0.358, 0.903];
+        const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+          mul = (m, p) => [
+            dot(m.slice(0, 3), p),
+            dot(m.slice(3, 6), p),
+            dot(m.slice(6, 9), p),
+          ];
+        const faces = [
+          ["#169753", 0, 1],
+          ["#296bc1", 0, -1],
+          ["#e84639", 1, 1],
+          ["#ff8a22", 1, -1],
+          ["#f7f7ec", 2, 1],
+          ["#f3cc39", 2, -1],
+        ];
+        const rows = [...root.querySelectorAll(".cube-row")].map((r, i) => {
+          const sym = r.querySelector(".symbolic"),
+            num = r.querySelector(".numeric");
+          symbols[i].forEach((v) => {
+            const a = document.createElement("span");
+            a.textContent = expressions[v] || v;
+            sym.append(a);
+            num.append(document.createElement("span"));
+          });
+          return {
+            canvas: r.querySelector("canvas"),
+            cells: [...num.children],
+            sign: r.querySelector(".cube-eqsign"),
+          };
+        });
+        const input = root.querySelector("input"),
+          out = root.querySelector("output"),
+          play = root.querySelector(".play");
+        let theta = 0,
+          frame = 0,
+          last = null,
+          drag = null;
+        function paint(canvas, m, active) {
+          const w = canvas.clientWidth,
+            h = canvas.clientHeight,
+            dpr = Math.min(2, window.devicePixelRatio || 1);
+          if (!w || !h) return;
+          if (
+            canvas.width !== Math.round(w * dpr) ||
+            canvas.height !== Math.round(h * dpr)
+          ) {
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+          }
+          const ctx = canvas.getContext("2d");
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          const k = Math.min(w / 4.85, h / 4.48),
+            proj = (p) => [
+              w * 0.5 + dot(p, right) * k,
+              h * 0.52 - dot(p, up) * k,
+            ];
+          function line(a, b, color, width = 1) {
+            const [x, y] = proj(a),
+              [u, v] = proj(b);
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(u, v);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            ctx.stroke();
+          }
+          for (let a = 0; a < 3; a++) {
+            const start = [0, 0, 0],
+              end = [0, 0, 0];
+            start[a] = -1.65;
+            end[a] = 2.04;
+            line(
+              start,
+              end,
+              a === active ? "#b38840" : "#a9b6bd",
+              a === active ? 1.55 : 0.85,
+            );
+          }
+          function polygon(pts, fill, stroke, radius) {
+            const q = pts.map(proj);
+            ctx.beginPath();
+            for (let j = 0; j < 4; j++) {
+              const v = q[j],
+                prev = q[(j + 3) % 4],
+                next = q[(j + 1) % 4];
+              const p = [
+                  v[0] + radius * (prev[0] - v[0]),
+                  v[1] + radius * (prev[1] - v[1]),
+                ],
+                t = [
+                  v[0] + radius * (next[0] - v[0]),
+                  v[1] + radius * (next[1] - v[1]),
+                ];
+              if (j === 0) ctx.moveTo(...p);
+              else ctx.lineTo(...p);
+              ctx.quadraticCurveTo(...v, ...t);
+            }
+            ctx.closePath();
+            ctx.fillStyle = fill;
+            ctx.fill();
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+          for (const [color, axis, side] of faces) {
+            const n = [0, 0, 0];
+            n[axis] = side;
+            if (dot(mul(m, n), cam) < 0.001) continue;
+            function pos(u, v) {
+              const p = [0, 0, 0];
+              p[axis] = side;
+              p[(axis + 1) % 3] = u;
+              p[(axis + 2) % 3] = v;
+              return mul(m, p);
+            }
+            function square(u, v, l, inset, fill, lineColor, r) {
+              polygon(
+                [
+                  [u + inset, v + inset],
+                  [u + l - inset, v + inset],
+                  [u + l - inset, v + l - inset],
+                  [u + inset, v + l - inset],
+                ].map(([x, y]) => pos(x, y)),
+                fill,
+                lineColor,
+                r,
+              );
+            }
+            square(-1, -1, 2, 0, "#252e32", "#263037", 0.023);
+            for (let a = 0; a < 3; a++)
+              for (let b = 0; b < 3; b++)
+                square(
+                  -1 + (a * 2) / 3,
+                  -1 + (b * 2) / 3,
+                  2 / 3,
+                  0.029,
+                  color,
+                  "rgba(255,255,255,.40)",
+                  0.095,
+                );
+          }
+          for (let a = 0; a < 3; a++) {
+            const end = [0, 0, 0];
+            end[a] = 2.04;
+            const [x, y] = proj(end);
+            ctx.fillStyle = a === active ? "#866122" : "#586b75";
+            ctx.font = "italic 14px Georgia";
+            ctx.fillText(axes[a], Math.min(w - 10, x + 2), Math.max(12, y - 2));
+          }
+        }
+        function draw(n) {
+          theta = Math.max(0, Math.min(360, n));
+          input.value = theta;
+          out.textContent = theta.toFixed(1) + "°";
+          const a = (theta * Math.PI) / 180,
+            c = Math.cos(a),
+            s = Math.sin(a),
+            matrices = [
+              [1, 0, 0, 0, c, -s, 0, s, c],
+              [c, 0, s, 0, 1, 0, -s, 0, c],
+              [c, -s, 0, s, c, 0, 0, 0, 1],
+            ];
+          rows.forEach(({ canvas, cells, sign }, i) => {
+            const m = matrices[i];
+            paint(canvas, m, i);
+            sign.textContent =
+              Math.abs(theta / 90 - Math.round(theta / 90)) < 1e-9 ? "=" : "≈";
+            m.forEach((v, j) => {
+              const value = Math.abs(v) < 0.0005 ? 0 : v;
+              cells[j].textContent = (
+                Number.isInteger(value) || Math.abs(value) === 1
+                  ? String(value)
+                  : value.toFixed(3)
+              ).replace("-", "−");
+            });
+          });
+        }
+        function stop() {
+          cancelAnimationFrame(frame);
+          frame = 0;
+          last = null;
+          play.textContent = theta >= 360 ? "Replay rotation" : "Play rotation";
+        }
+        function start() {
+          if (theta >= 360) draw(0);
+          last = null;
+          play.textContent = "Pause rotation";
+          const tick = (t) => {
+            if (last !== null) draw(theta + Math.min(100, t - last) * 0.024);
+            last = t;
+            if (theta >= 360) {
+              stop();
+              return;
+            }
+            frame = requestAnimationFrame(tick);
+          };
+          frame = requestAnimationFrame(tick);
+        }
+        window.luisaActivity = {
+          progress: () => (null),
+          advance: () => { return false; }
+        };
+        play.onclick = () => {
+          if (frame) stop();
+          else start();
+        };
+        input.oninput = () => {
+          stop();
+          draw(+input.value);
+        };
+        for (const { canvas } of rows) {
+          canvas.onpointerdown = (e) => {
+            stop();
+            drag = { x: e.clientX, initial: theta };
+            canvas.setPointerCapture(e.pointerId);
+          };
+          canvas.onpointermove = (e) => {
+            if (drag) {
+              const n = drag.initial + (e.clientX - drag.x) * 1.4;
+              draw(((n % 360) + 360) % 360);
+            }
+          };
+          canvas.onpointerup = canvas.onpointercancel = () => {
+            drag = null;
+          };
+        }
+        new ResizeObserver(() => draw(theta)).observe(root);
+        draw(0);
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) start();
+      })();
+    </script>
+  </body>
+</html>

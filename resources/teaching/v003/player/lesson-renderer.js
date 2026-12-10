@@ -86,7 +86,12 @@ function shape(s,o){if(o.print&&s.screenOnly)return '';const b=s.box;let transfo
   }
   if (s.youtubeId && /^[A-Za-z0-9_-]{11}$/.test(s.youtubeId) && !o.print) {
     const id = s.youtubeId;
-    inner = `<iframe title="${esc(s.alt || 'Lesson video')}" src="https://www.youtube-nocookie.com/embed/${id}" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;border:0;width:100%;height:100%"></iframe>`;
+    const start = Number.isSafeInteger(s.youtubeStart) && s.youtubeStart > 0 ? '?start=' + s.youtubeStart : '';
+    const videoUrl = 'https://www.youtube-nocookie.com/embed/' + id + start;
+    inner = `<iframe title="${esc(s.alt || 'Lesson video')}" ${s.videoPoster ? 'data-video-src' : 'src'}="${videoUrl}" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;border:0;width:100%;height:100%"></iframe>`;
+    if (s.videoPoster) {
+      inner += `<button type="button" class="lesson-video-poster" aria-label="Play ${esc(s.alt)}"><span aria-hidden="true">▶</span><strong>${esc(s.videoPoster)}</strong>${esc(s.alt)}</button>`;
+    }
   }
   if(s.transcription){inner=geometry(s,o)+`<div class="lesson-image-tex" style="position:absolute;inset:0;font-size:${s.transcription.fontSize||20}px;line-height:1.35;color:${s.transcription.color||'#151515'};${s.transcription.center?'display:flex;align-items:center;justify-content:center;text-align:center;':''}">${imageContent(o.print&&s.transcription.printTex?s.transcription.printTex:s.transcription.tex,o)}</div>`;}
   if(s.textRegions&&s.assetSize){const [iw,ih]=s.assetSize,c=s.crop||{},cw=1-(c.l||0)-(c.r||0),ch=1-(c.t||0)-(c.b||0);for(const r of s.textRegions){const [x,y,w,h]=r.box;inner+=`<div class="lesson-image-tex" style="position:absolute;background:white;left:${(x/iw-(c.l||0))/cw*b.w}px;top:${(y/ih-(c.t||0))/ch*b.h}px;width:${w/iw/cw*b.w}px;height:${h/ih/ch*b.h}px;font-size:20px;line-height:1.15;overflow:hidden">${imageContent(r.tex,o)}</div>`;}}

@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.16 -->
+## Luisa v1.16 handoff
+
+Multi-step classroom answers show how many steps are available and which step is on screen. Methods in calculus now works through both integrations by parts in Exercise 3A question 8 and identifies the lettered parts in the worked booklet.
+
+The chapter reviews cover Algebraic methods and Binomial expansion in Pure Year 2, Matrices, Linear transformations, Proof by induction and Vectors in Core Pure 1, Polar coordinates in Core Pure 2, and Applications of forces, Further kinematics and Projectiles in Mechanics Year 2.
+
+The issued Methods in calculus and Projectiles student booklets retain their original files and slide positions. The corresponding solutions follow the updated teaching.
+
+On slides with a matching Pearson construction, choose Pearson activity in the banner to explore it and Return to slide to resume. The printed examples and diagrams are available offline.
+
+Chapter and release checks are recorded in [issue #229](https://github.com/vyr66mbzmh-debug/Luisa/issues/229). Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.15 -->
 ## Luisa v1.15 handoff
 
