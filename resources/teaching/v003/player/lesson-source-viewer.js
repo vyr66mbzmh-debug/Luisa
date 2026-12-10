@@ -93,10 +93,66 @@ function nextInteraction(){const order=[...new Set([...(slide.nextActionOrder||s
  if(alternatives?.some(other=>other!==id && counts[other]))return false;
  return (counts[id]||0)<(slide.animation.triggers[id]?.length||0);
  });}
+// A local teaching activity occupies its own rectangle inside the slide canvas.
+let embeddedFrame;
+function mountTeachingActivity() {
+ embeddedFrame = null;
+ const activity = slide.matrixActivity;
+ if (!activity || params.has('printPanels')) return;
+ const canvas = $('slide-content').querySelector('.source-slide');
+ if (!canvas) return;
+ const frame = document.createElement('iframe');
+ const url = new URL(activity.asset, new URL(assets, document.baseURI));
+ if (url.origin !== location.origin) return;
+ url.searchParams.set('mode', activity.mode);
+ url.searchParams.set('page', String(refs[position][1]));
+ const {x, y, w, h} = activity.box;
+ // A full-slide activity uses its own teaching layout in the same Luisa viewport.
+ const scale = activity.wholeSlide ? w / 1200 : 1;
+ Object.assign(frame.style, {position:'absolute', left:x+'px', top:y+'px',
+   width:w/scale+'px', height:h/scale+'px', transform:'scale('+scale+')',
+   transformOrigin:'top left', border:'0', background:'white', visibility:'hidden'});
+ frame.className = 'embedded-teaching-activity';
+ frame.title = activity.title;
+ frame.onload = () => {
+   if (!frame.isConnected || !frame.contentWindow?.luisaActivity) return;
+   const shapes = activity.wholeSlide ? slide.shapes.map(shape => shape.id) : activity.replaces || [];
+   for (const id of shapes) {
+     const el = find(id);
+     if (el) { el.classList.add('activity-print-only'); el.inert = true; }
+   }
+   embeddedFrame = frame;
+   frame.style.visibility = 'visible';
+   frame.contentDocument.addEventListener('teaching-step', updateStatus);
+   frame.contentDocument.addEventListener('click', event => {
+     if (!event.target.closest('button,a,input,label,canvas,select') &&
+         frame.contentWindow.getSelection()?.isCollapsed) $('next-step').click();
+   });
+   frame.contentDocument.addEventListener('keydown', event => {
+     if (event.defaultPrevented || event.target.closest('input,select,textarea')) return;
+     if (event.code === 'Space' && !event.target.closest('button,a')) {
+       event.preventDefault(); $('next-step').click();
+     }
+     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+       event.preventDefault(); $(event.key === 'ArrowRight' ? 'next' : 'previous').click();
+     }
+   });
+   updateStatus();
+ };
+ frame.src = url.href;
+ canvas.append(frame);
+}
+function activityProgress() {
+ return embeddedFrame?.contentWindow?.luisaActivity?.progress();
+}
 function updateStatus(){
  window.luisaPearsonActivities?.(slide);
- window.luisaTeachingProgress?.(slide,step,counts,LUISA_CALCULUS.progress() || (slide.solutionPanels?.length > 1 && {current:counts.solution?solutionPage+1:0,total:slide.solutionPanels.length}));
- $('next-step').disabled=!LUISA_CALCULUS.pending()&&step>=slide.animation.steps.length&&!nextInteraction()&&!moreWorking();$('previous').disabled=position===0;$('next').disabled=position===refs.length-1;}
+ const progress = activityProgress();
+ const full = embeddedFrame && slide.matrixActivity.wholeSlide;
+ const nativeCount = full ? 0 : slide.covers.length;
+ const detail = progress && {current:progress.current + (full ? 0 : slide.covers.filter(id => counts[id]).length), total:progress.total + nativeCount};
+ window.luisaTeachingProgress?.(slide,step,counts,detail || LUISA_CALCULUS.progress() || (slide.solutionPanels?.length > 1 && {current:counts.solution?solutionPage+1:0,total:slide.solutionPanels.length}));
+ $('next-step').disabled=full ? progress.current >= progress.total : !(progress && progress.current < progress.total) && !LUISA_CALCULUS.pending()&&step>=slide.animation.steps.length&&!nextInteraction()&&!moreWorking();$('previous').disabled=position===0;$('next').disabled=position===refs.length-1;}
 document.addEventListener('click', event => {
  const poster = event.target.closest('.lesson-video-poster');
  if (!poster) return;
@@ -122,12 +178,15 @@ function reset(){for(const id of timers)clearTimeout(id);timers=[];for(const ani
  for(const t of slide.animation.initialHidden||[])for(const e of targets(t))e.classList.add('is-hidden');
  for(const answer of $('slide-content').querySelectorAll('[data-answer-for]')){answer.classList.add('answer-concealed');answer.setAttribute('aria-hidden','true');}
  for(const id of new Set([...slide.covers,...Object.keys(slide.animation.triggers)])){const e=find(id);if(!e)continue;e.setAttribute('role','button');e.tabIndex=0;if(!e.hasAttribute('aria-label'))e.setAttribute('aria-label','Play this teaching step');e.addEventListener('click',event=>{event.stopPropagation();doTrigger(id);});e.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();event.stopPropagation();doTrigger(id);}});}
- renderSolutionPage(0);mountLessonMedia(slide, find);LUISA_CALCULUS.mount(slide);setupChoices();updateStatus();resize();
+ renderSolutionPage(0);mountLessonMedia(slide, find);LUISA_CALCULUS.mount(slide);setupChoices();mountTeachingActivity();updateStatus();resize();
  if(slide.singlePageExercise) LUISA_EXERCISE.fitWhenReady(document.querySelector('.exercise-sheet'));
 }
 async function show(n){position=n;const [c,s]=refs[n];if(!decks.has(c)){const response=await fetch(base+`chapter-${String(c).padStart(2,'0')}.json?build=${buildRevision}`,{cache:'no-store'});if(!response.ok)throw Error('Unable to open lesson');decks.set(c,await response.json());}deck=decks.get(c);slide=deck.slides[s-1];$('slide-select').value=String(n);const url=new URL(location.href);url.searchParams.set('chapter',c);url.searchParams.set('slide',s);history.replaceState(null,'',url);LUISA_CONTROLS.updateToolbar(slide,deck.slides.length,s);document.title=slide.title+' · Luisa';const assignment=$('exercise-assignment');if(assignment){assignment.hidden=!slide.sourceAssignment;assignment.textContent=(slide.sourceAssignment||'').split('\\par ').join(' · ');}const markingNote=$('marking-note');if(markingNote)markingNote.hidden=!(slide.singlePageExercise||slide.solutionPanels);const chapterPdf=$('book-pdf');const chapterEntry=window.LUISA_TEACHING[bookKey]?.chapters.find(entry=>entry.number===c);const chapterHidden=document.documentElement.dataset.luisaEdition==='student'||(['further-mechanics-1','further-statistics-1'].includes(bookKey)&&!chapterEntry?.pdf);if(chapterHidden){chapterPdf.style.display='none';chapterPdf.removeAttribute('href');}else{chapterPdf.style.display='';chapterPdf.href=base+`textbook/chapter-${String(c).padStart(2,'0')}.pdf`;}const workedChapter=LUISA_CONTROLS.setChapterDocuments(base+`booklets/chapter-${String(c).padStart(2,'0')}.pdf`);$('worked-solutions').href=bookKey==='further-statistics-1'?LUISA_CONTROLS.workedPanelUrl(slide.solutionsResource,workedChapter,s,document.baseURI):(slide.solutionsResource||'');$('worked-solutions').style.display=slide.solutionsResource?'block':'none';$('chapter-select').value=String(c);reset();}
 function resize(){if(!deck)return;if(slide.flowLayout){$('slide-frame').style.width='100%';$('slide-frame').style.height='auto';$('slide-content').style.transform='none';return;}const r=$('slide-region').getBoundingClientRect();const b=FMQ_FAITHFUL.bounds(slide,deck);const padding=getComputedStyle($('slide-region'));const availableWidth=r.width-parseFloat(padding.paddingLeft)-parseFloat(padding.paddingRight),availableHeight=r.height-parseFloat(padding.paddingTop)-parseFloat(padding.paddingBottom);const scale=Math.min(availableWidth/b.w,availableHeight/b.h);$('slide-frame').style.width=b.w*scale+'px';$('slide-frame').style.height=b.h*scale+'px';$('slide-content').style.width=b.w+'px';$('slide-content').style.height=b.h+'px';$('slide-content').style.transform=`scale(${scale})`;}
-$('previous').onclick=()=>show(Math.max(0,position-1));$('next').onclick=()=>show(Math.min(refs.length-1,position+1));$('slide-select').onchange=e=>show(Number(e.target.value));$('next-step').onclick=()=>{if(LUISA_CALCULUS.advance()){updateStatus();return;}if(step<slide.animation.steps.length){play(slide.animation.steps[step++]);updateStatus();}else if(moreWorking()){renderSolutionPage(solutionPage+1);updateStatus();}else{const id=nextInteraction();if(id)doTrigger(id);}};$('reset').onclick=reset;$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{document.body.classList.toggle('board-mode');}resize();};window.addEventListener('resize',resize);document.addEventListener('keydown',e=>{if(['SELECT','BUTTON','A'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('previous').click();if(e.code==='Space'){e.preventDefault();$('next-step').click();}});
+$('previous').onclick=()=>show(Math.max(0,position-1));$('next').onclick=()=>show(Math.min(refs.length-1,position+1));$('slide-select').onchange=e=>show(Number(e.target.value));$('next-step').onclick=()=>{const activity=embeddedFrame?.contentWindow?.luisaActivity;
+ if(activity && (slide.matrixActivity.wholeSlide || !nextInteraction()) && activity.advance())return;
+ if(embeddedFrame && slide.matrixActivity.wholeSlide)return;
+ if(LUISA_CALCULUS.advance()){updateStatus();return;}if(step<slide.animation.steps.length){play(slide.animation.steps[step++]);updateStatus();}else if(moreWorking()){renderSolutionPage(solutionPage+1);updateStatus();}else{const id=nextInteraction();if(id)doTrigger(id);}};$('reset').onclick=reset;$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{document.body.classList.toggle('board-mode');}resize();};window.addEventListener('resize',resize);document.addEventListener('keydown',e=>{if(['SELECT','BUTTON','A'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('previous').click();if(e.code==='Space'){e.preventDefault();$('next-step').click();}});
 async function openChapter(c,n=1){if(!decks.has(c)){const r=await fetch(base+`chapter-${String(c).padStart(2,'0')}.json?build=${buildRevision}`,{cache:'no-store'});if(!r.ok)throw Error('Chapter unavailable');decks.set(c,await r.json());}refs=decks.get(c).slides.map((_,i)=>[c,i+1]);$('slide-select').innerHTML=decks.get(c).slides.map((s,i)=>`<option value="${i}">${i+1}. ${FMQ_SLIDE_RENDERER.escape(s.navigationTitle||s.title)}</option>`).join('');await show(Math.max(0,refs.findIndex(r=>r[1]===n)));}
 window.FMQ_TEST={openChapter,show,reset,reveal:id=>doTrigger(id),getState:()=>({slide,deck,counts,step}),revealAll:()=>{for(const group of slide.animation.steps)play(group,true);step=slide.animation.steps.length;for(const [id,groups] of Object.entries(slide.animation.triggers)){if(!slide.covers.includes(id)){for(const group of groups)play(group,true);counts[id]=groups.length;}}for(const id of slide.covers){counts[id]=1;paintAnswer(id,true);for(const action of slide.afterAnswerActions?.[id]||[])apply(action,true);}renderSolutionPage(0);updateStatus();},next:()=>$('next-step').click()};
 $('chapter-select').onchange=e=>openChapter(Number(e.target.value));

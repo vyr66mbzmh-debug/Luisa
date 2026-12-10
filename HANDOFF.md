@@ -2,7 +2,7 @@
 
 ## Next release preview · Core Pure 1 Matrices and Extensions
 
-The complete 67-page chapter and both 34-sheet editions are staged for the next release. Try the Animation control on teaching pages 2, 3, 6, 12, 13, 22, 35, 36, 45 and 48. Page 48 also embeds the Casio Education UK tutorial. The Extensions directory now includes Matrices and Vectors and the first six chapters of Essence of linear algebra. Classroom and print checks are in [the Matrices review](docs/evidence/matrices-pack-review.md). Track release inclusion in #232 and #233.
+The complete 67-page chapter and both 34-sheet editions are staged for the next release. Animations now open directly within teaching pages 2, 3, 6, 12, 13, 22, 35, 36, 45 and 48. Page 48 also embeds the Casio Education UK tutorial. The Extensions directory now includes Matrices and Vectors and the first six chapters of Essence of linear algebra. Classroom and print checks are in [the Matrices review](docs/evidence/matrices-pack-review.md). Track release inclusion in #232 and #233.
 
 <!-- LUISA-REPORT-HANDOFF v1.16 -->
 ## Luisa v1.16 handoff

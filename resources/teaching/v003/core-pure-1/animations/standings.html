@@ -353,8 +353,8 @@
           step = 0;
         function draw() {
           el("page").value = String(slide);
-          el("fixture").hidden = slide === 6;
-          el("actions").hidden = slide !== 6;
+          el("fixture").hidden = true;
+          el("actions").hidden = false;
           el("banner").textContent = {
             2: "Reading a matrix",
             3: "Reading a matrix",
@@ -374,7 +374,7 @@
             : "Five clubs, eight columns";
           el("question").textContent = update
             ? "Starting from the 6 December table, suppose City and Arsenal draw 2–2. Apply this one result and hold all other matches fixed."
-            : "Each row represents one club. Each column records the same statistic for all five clubs.";
+            : "Read the five rows and eight numerical columns. What does the entry in row 2, column 5 tell you?";
           const body = root.querySelector("tbody");
           body.replaceChildren();
           clubs.forEach((team, r) => {
@@ -395,7 +395,7 @@
                 (num > 0 && ((update && step === 1) || c === 6) ? "+" : "") +
                 num;
               if (update && step > 0 && v !== 0) cell.className = "mod";
-              if (!update && r === 1 && c === 4) cell.className = "mod";
+              if (!update && step && r === 1 && c === 4) cell.className = "mod";
             });
           });
           el("feedback").textContent = update
@@ -404,16 +404,21 @@
                 "Each club plays once, draws once, scores two, concedes two and earns one point.",
                 "Arsenal move from 31 to 32 points and City from 27 to 28. Both goal differences stay at +10.",
               ][step]
-            : "This is a 5 × 8 matrix. The entry in row 2, column 5 is 27. Manchester City had scored 27 goals after 14 matches.";
-          el("count").textContent = step + 1 + " / 3";
+            : !step ? "" : "This is a 5 × 8 matrix. The entry in row 2, column 5 is 27. Manchester City had scored 27 goals after 14 matches.";
+          el("count").textContent = step + 1 + (update ? " / 3" : " / 2");
           el("prev").disabled = step === 0;
-          el("next").disabled = step === 2;
-          el("next").textContent = [
+          el("next").disabled = step === (update ? 2 : 1);
+          document.dispatchEvent(new Event('teaching-step'));
+          el("next").textContent = !update ? (step ? "Entry shown" : "Show the entry") : [
             "Show match changes",
             "Add to standings",
             "Updated table",
           ][step];
         }
+        window.luisaActivity = {
+          progress: () => ({current:step,total:slide === 6 ? 2 : 1}),
+          advance: () => { if (el("next").disabled) return false; el("next").click(); return true; }
+        };
         el("fixture").onclick = () => {
           slide = 6;
           step = 0;

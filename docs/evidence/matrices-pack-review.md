@@ -17,7 +17,7 @@ The reviewed chapter keeps the original teaching order. Its 67 teaching pages co
 - Read the original PowerPoint in presentation order, including embedded worked examples. Recomputed the football increments, Coffi Lab takings, selected products, determinants and inverse calculations. Used exact arithmetic for 32 further identities and systems and two inconsistent-system rank checks.
 - Opened every page in the classroom viewer at 1366 × 768. Tested 154 individual answer controls, Space order and Reset. The assembled chapter passed the rendered-maths and measured text bounds checks in covered and worked states.
 - Exported the 66 content panels in each edition. Inspected the classroom and print layouts, verified the 34 A4 sheets per edition, compared the cover rendering with the prior files and checked the Casio tutorial hyperlink in both PDFs.
-- Opened all ten classroom animation launchers and the Extensions directory in Chromium. Verified all six numbered 3Blue1Brown embeds and their direct links. External streaming remains subject to classroom connectivity.
+- Opened all ten embedded teaching activities in Chromium at 1366 × 768 and 1024 × 768. Checked every local stage, reset, the cube angle, visible controls and frame dimensions. Page 48 places row-to-column motion next to the written instructions, above the separately embedded Casio video. Reviewed the Extensions directory in Chromium. Verified all six numbered 3Blue1Brown embeds and their direct links. External streaming remains subject to classroom connectivity.
 
 ## References
 

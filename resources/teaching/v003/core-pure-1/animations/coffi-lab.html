@@ -311,6 +311,7 @@
         let step =
             new URLSearchParams(location.search).get("page") === "13" ? 6 : 0,
           run = 0;
+        const firstStep = step, lastStep = firstStep === 0 ? 5 : 9;
         function menu() {
           return (
             '<div class="menu">' +
@@ -469,8 +470,10 @@
           q("#c-count").textContent = first
             ? "Day " + step + " of 5"
             : "Step " + (step - 5) + " of 4";
-          q("#c-prev").disabled = !step;
-          q("#c-next").textContent = actions[step];
+          q("#c-prev").disabled = step === firstStep;
+          q("#c-next").disabled = step === lastStep;
+          document.dispatchEvent(new Event('teaching-step'));
+          q("#c-next").textContent = step === lastStep ? "Complete" : actions[step];
           if (first) {
             const day = [
               "Monday",
@@ -610,8 +613,12 @@
               ? days[step - 1] + " revenue £" + sum(step - 1)
               : q("#c-count").textContent;
         }
-        q("#c-next").onclick = () => move((step + 1) % 10);
-        q("#c-prev").onclick = () => move(Math.max(0, step - 1), false);
+        window.luisaActivity = {
+          progress: () => ({current:step-firstStep,total:lastStep-firstStep}),
+          advance: () => { if (step === lastStep) return false; move(step+1); return true; }
+        };
+        q("#c-next").onclick = () => move(Math.min(lastStep, step + 1));
+        q("#c-prev").onclick = () => move(Math.max(firstStep, step - 1), false);
         draw();
       })();
     </script>

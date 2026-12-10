@@ -413,6 +413,7 @@
             "Step " + (step + 1) + " of " + steps.length;
           q(".next").textContent = steps[step][2];
           q(".back").disabled = !step;
+          document.dispatchEvent(new Event('teaching-step'));
           let routes = [];
           if (step === 1) routes = [[pt1, pt2, blue]];
           if (step === 2 || step === 3) routes = [[pt2, pt1, blue]];
@@ -506,6 +507,10 @@
           step = n;
           paint(true);
         }
+        window.luisaActivity = {
+          progress: () => ({current:step,total:steps.length-1}),
+          advance: () => { if (step === steps.length-1) return false; go(step+1); return true; }
+        };
         q(".next").onclick = () => go((step + 1) % steps.length);
         q(".back").onclick = () => go(Math.max(step - 1, 0));
         paint(false);

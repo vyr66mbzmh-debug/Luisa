@@ -78,6 +78,13 @@
         display: block;
         margin: 0.8em 0;
       }
+      main { box-sizing: border-box; height: 100vh; display: grid;
+        grid-template-rows: auto minmax(0,1fr) auto auto; padding: 6px 12px; }
+      h1 { font-size: clamp(20px,3vw,30px); margin: 0 0 3px; }
+      svg { width: 100%; height: 100%; }
+      p { min-height: 2.5em; font-size: clamp(18px,2.7vw,22px); margin: 3px 0; }
+      nav { margin: 0; font: 600 17px system-ui; }
+      button { padding: 5px 12px; min-height: 36px; }
     </style>
   </head>
   <body>
@@ -223,9 +230,10 @@
             );
           document.querySelector("p").textContent = steps[step];
           document.querySelector("output").textContent =
-            "Step " + (step + 1) + " of " + steps.length;
+            step === 0 ? (steps.length - 1) + " steps" : "Step " + step + " of " + (steps.length - 1);
           previous.disabled = step === 0;
           next.disabled = step === steps.length - 1;
+          document.dispatchEvent(new Event('teaching-step'));
           if (
             nodes.length &&
             !matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -252,6 +260,10 @@
         document.querySelector("h1").textContent = transpose
           ? "Rows become columns"
           : "Finding the inverse of a 2 × 2 matrix";
+        window.luisaActivity = {
+          progress: () => ({current:step,total:steps.length-1}),
+          advance: () => { if (next.disabled) return false; next.click(); return true; }
+        };
         previous.onclick = () => {
           if (step > 0) step--;
           draw(false);

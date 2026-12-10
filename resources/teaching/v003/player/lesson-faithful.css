@@ -38,3 +38,6 @@
 .lesson-image-block>.katex-display{margin:.25em 0;text-align:left}.lesson-image-block>.katex-display>.katex{text-align:left}
 
 [data-equation-question] .katex-display>.katex{text-align:right}
+
+@media screen { .activity-print-only { visibility: hidden !important; } }
+@media print { .embedded-teaching-activity { display: none !important; } }

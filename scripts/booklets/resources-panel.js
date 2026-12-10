@@ -8,6 +8,11 @@
     throw Error("Needs all staged solution panels: " + live.id);
   const content = panel.cloneNode(true),
     student = opts.edition === "student";
+  content.querySelectorAll(".embedded-teaching-activity").forEach(frame => frame.remove());
+  for (const node of content.querySelectorAll(".activity-print-only")) {
+    node.classList.remove("activity-print-only");
+    node.inert = false;
+  }
   if (!student) {
     for (const shape of live.shapes) {
       if (!shape.transcription?.printTex) continue;

@@ -275,6 +275,16 @@
         }
       }
     </style>
+    <style>
+      #mx-cube-study { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); border:0; }
+      #mx-cube-study .cube-tools { grid-column:1 / -1; }
+      #mx-cube-study .cube-row { display:flex; flex-direction:column; align-items:center; padding:0 6px; }
+      #mx-cube-study .cube-row + .cube-row { border-top:0; border-left:1px solid #dee4e7; }
+      #mx-cube-study canvas { height:210px; }
+      #mx-cube-study .cube-equation { font-size:20px; gap:6px; }
+      #mx-cube-study .cube-matrix { column-gap:5px; }
+      #mx-cube-study h3 { text-align:center; }
+    </style>
     <script>
       (() => {
         const root = document.getElementById("mx-cube-study"),
@@ -486,6 +496,10 @@
           };
           frame = requestAnimationFrame(tick);
         }
+        window.luisaActivity = {
+          progress: () => (null),
+          advance: () => { return false; }
+        };
         play.onclick = () => {
           if (frame) stop();
           else start();
