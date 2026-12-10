@@ -487,6 +487,25 @@ def compact_pages_upload(directory, file_limit=20000):
             aliases[source] = target
             if physical_count - len(aliases) + 1 <= file_limit:
                 break
+    if physical_count - len(aliases) + bool(aliases) > file_limit:
+        # Each teaching pack may retain an older numbered URL for its named student PDF.
+        # Restrict rewrites to identical files in the very same public booklet directory.
+        named_booklets = {}
+        numbered = []
+        for name, metadata in sorted(manifest['files'].items()):
+            match = re.fullmatch(r'(resources/teaching/[^/]+/[^/]+/booklets/)([A-Za-z0-9_. -]+)\.pdf', name)
+            if not match:
+                continue
+            key = (match[1], metadata['sha256'])
+            if re.fullmatch(r'chapter-\d+', match[2]):
+                numbered.append((name, key))
+            else:
+                named_booklets.setdefault(key, name)
+        for name, key in numbered:
+            if key in named_booklets:
+                aliases[name] = named_booklets[key]
+                if physical_count - len(aliases) + 1 <= file_limit:
+                    break
     count = physical_count - len(aliases) + bool(aliases)
     if count > file_limit or len(aliases) > 2000:
         raise ValueError(f'Pages upload requires {count} files and {len(aliases)} rewrite rules')
