@@ -1,13 +1,15 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.14 -->
-## Luisa v1.14 handoff
+<!-- LUISA-REPORT-HANDOFF v1.15 -->
+## Luisa v1.15 handoff
 
-Core Pure Year 2 Chapter 1 Complex numbers has 64 teaching slides and two 32-page booklets. Worked solutions develop the methods for choosing arguments, applying de Moivre’s theorem, evaluating integrals and locating roots on an Argand diagram.
+Pure Year 1 Chapter 14 again follows its original 54-slide sequence. The student and worked booklets have 27 pages each, and the exercise titles and question labels distinguish neighbouring problems.
 
-Pure Year 1 Chapter 14 Exponentials and logarithms has 67 teaching slides and two 34-page booklets. Textbook exercises have individual headings, bold question identifiers and separate working. The modelling examples explain the choice of axes and the effect of rounding an exponential growth factor.
+Classrooms can use the same ADA sign-in page as teachers and students. The room code and administrator-managed password work with device approval and one active classroom instance.
 
-The release email identifies the reviewed classroom slides and both booklet editions. Release evidence is recorded on [issue #222](https://github.com/vyr66mbzmh-debug/Luisa/issues/222). Token counts unavailable.
+Extensions now includes Number Theory, with videos on Pythagorean triples and the Riemann hypothesis.
+
+The six requested Year 2 chapter reviews are tracked individually in [issue #226](https://github.com/vyr66mbzmh-debug/Luisa/issues/226). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

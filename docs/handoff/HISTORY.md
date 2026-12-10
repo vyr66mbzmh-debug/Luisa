@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.14 -->
+## Luisa v1.14 handoff
+
+Core Pure Year 2 Chapter 1 Complex numbers has 64 teaching slides and two 32-page booklets. Worked solutions develop the methods for choosing arguments, applying de Moivre’s theorem, evaluating integrals and locating roots on an Argand diagram.
+
+Pure Year 1 Chapter 14 Exponentials and logarithms has 67 teaching slides and two 34-page booklets. Textbook exercises have individual headings, bold question identifiers and separate working. The modelling examples explain the choice of axes and the effect of rounding an exponential growth factor.
+
+The release email identifies the reviewed classroom slides and both booklet editions. Release evidence is recorded on [issue #222](https://github.com/vyr66mbzmh-debug/Luisa/issues/222). Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.13 -->
 ## Luisa v1.13 handoff
 

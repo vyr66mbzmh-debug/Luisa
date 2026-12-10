@@ -1,3 +1,9 @@
+## Luisa v1.15
+
+- Pure Year 1 Chapter 14 again follows its original 54-slide sequence. The student and worked booklets have 27 pages each, and the exercise titles and question labels distinguish neighbouring problems.
+- Classrooms can use the same ADA sign-in page as teachers and students. The room code and administrator-managed password work with device approval and one active classroom instance.
+- Extensions now includes Number Theory, with videos on Pythagorean triples and the Riemann hypothesis.
+
 ## Luisa v1.14
 
 - Core Pure Year 2 Chapter 1 Complex numbers has 64 teaching slides and two 32-page booklets. Worked solutions develop the methods for choosing arguments, applying de Moivre’s theorem, evaluating integrals and locating roots on an Argand diagram.
