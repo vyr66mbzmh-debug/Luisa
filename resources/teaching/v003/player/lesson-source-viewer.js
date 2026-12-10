@@ -149,9 +149,6 @@ function updateStatus(){
  window.luisaPearsonActivities?.(slide);
  const progress = activityProgress();
  const full = embeddedFrame && slide.matrixActivity.wholeSlide;
- const nativeCount = full ? 0 : slide.covers.length;
- const detail = progress && {current:progress.current + (full ? 0 : slide.covers.filter(id => counts[id]).length), total:progress.total + nativeCount};
- window.luisaTeachingProgress?.(slide,step,counts,detail || LUISA_CALCULUS.progress() || (slide.solutionPanels?.length > 1 && {current:counts.solution?solutionPage+1:0,total:slide.solutionPanels.length}));
  $('next-step').disabled=full ? progress.current >= progress.total : !(progress && progress.current < progress.total) && !LUISA_CALCULUS.pending()&&step>=slide.animation.steps.length&&!nextInteraction()&&!moreWorking();$('previous').disabled=position===0;$('next').disabled=position===refs.length-1;}
 document.addEventListener('click', event => {
  const poster = event.target.closest('.lesson-video-poster');

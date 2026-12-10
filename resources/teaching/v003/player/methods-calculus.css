@@ -19,3 +19,6 @@
 
 .review-grid .lesson-image-inline,.review-grid .lesson-image-block .katex,.review-grid .classroom-working .katex,.review-grid .extra-working .katex{white-space:nowrap}
 .calculus-step { display:block; margin-bottom:.18em; font-size:.75em; font-weight:600; color:#35566d; }
+
+.calculus-next-step { font:inherit; color:inherit; background:transparent; border:0; padding:.1em .35em; cursor:pointer; text-decoration:underline; }
+@media print { .calculus-next-step { display:none; } }

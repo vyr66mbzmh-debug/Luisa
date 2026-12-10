@@ -40,8 +40,25 @@ class TeachingInkBrowser(unittest.TestCase):
                 page.wait_for_function("document.activeElement.id === 'slide-region'")
                 page.keyboard.press('Space')
                 self.assertEqual(page.locator('dialog:modal').count(), 0)
-                self.assertEqual(page.locator('.teaching-step-count').inner_text(), '1/5')
+                self.assertEqual(page.locator('#next-step').inner_text().strip(), '')
+                self.assertGreater(page.locator('[aria-expanded=true]').count(), 0)
                 page.locator('#reset').click()
+        finally:
+            page.close()
+
+    def test_transpose_progress_stays_in_working(self):
+        page = self.browser.new_page()
+        try:
+            page.goto(self.base + 'teaching-lesson-viewer.html?book=further-core-pure-1&chapter=6&slide=48')
+            activity = page.frame_locator('iframe.embedded-teaching-activity')
+            for n in range(4):
+                self.assertEqual(activity.locator('output').inner_text(), f'Step {n} of 3' if n else '3 steps')
+                self.assertEqual(page.locator('#next-step').inner_text().strip(), '')
+                if n < 3:
+                    activity.get_by_role('button', name='Next ›').click()
+            self.assertTrue(activity.locator('#next').is_hidden())
+            page.locator('#reset').click()
+            self.assertEqual(activity.locator('output').inner_text(), '3 steps')
         finally:
             page.close()
 

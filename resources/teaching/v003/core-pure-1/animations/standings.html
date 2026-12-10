@@ -405,9 +405,9 @@
                 "Arsenal move from 31 to 32 points and City from 27 to 28. Both goal differences stay at +10.",
               ][step]
             : !step ? "" : "This is a 5 × 8 matrix. The entry in row 2, column 5 is 27. Manchester City had scored 27 goals after 14 matches.";
-          el("count").textContent = step + 1 + (update ? " / 3" : " / 2");
+          el("count").textContent = update ? (step + 1) + " of 3" : "";
           el("prev").disabled = step === 0;
-          el("next").disabled = step === (update ? 2 : 1);
+          el("next").hidden = step === (update ? 2 : 1);
           document.dispatchEvent(new Event('teaching-step'));
           el("next").textContent = !update ? (step ? "Entry shown" : "Show the entry") : [
             "Show match changes",
@@ -417,7 +417,7 @@
         }
         window.luisaActivity = {
           progress: () => ({current:step,total:slide === 6 ? 2 : 1}),
-          advance: () => { if (el("next").disabled) return false; el("next").click(); return true; }
+          advance: () => { if (el("next").hidden) return false; el("next").click(); return true; }
         };
         el("fixture").onclick = () => {
           slide = 6;

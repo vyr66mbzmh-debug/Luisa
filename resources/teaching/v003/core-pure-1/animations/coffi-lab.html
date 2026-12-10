@@ -471,7 +471,7 @@
             ? "Day " + step + " of 5"
             : "Step " + (step - 5) + " of 4";
           q("#c-prev").disabled = step === firstStep;
-          q("#c-next").disabled = step === lastStep;
+          q("#c-next").hidden = step === lastStep;
           document.dispatchEvent(new Event('teaching-step'));
           q("#c-next").textContent = step === lastStep ? "Complete" : actions[step];
           if (first) {

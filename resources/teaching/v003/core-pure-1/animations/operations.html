@@ -94,7 +94,7 @@
       <p aria-live="polite"></p>
       <nav>
         <output></output><button id="prev">Previous</button
-        ><button id="next">Next</button><button id="reset">Reset</button>
+        ><button id="next">Next ›</button><button id="reset">Reset</button>
       </nav>
     </main>
     <script>
@@ -232,7 +232,7 @@
           document.querySelector("output").textContent =
             step === 0 ? (steps.length - 1) + " steps" : "Step " + step + " of " + (steps.length - 1);
           previous.disabled = step === 0;
-          next.disabled = step === steps.length - 1;
+          next.hidden = step === steps.length - 1;
           document.dispatchEvent(new Event('teaching-step'));
           if (
             nodes.length &&
@@ -262,7 +262,7 @@
           : "Finding the inverse of a 2 × 2 matrix";
         window.luisaActivity = {
           progress: () => ({current:step,total:steps.length-1}),
-          advance: () => { if (next.disabled) return false; next.click(); return true; }
+          advance: () => { if (next.hidden) return false; next.click(); return true; }
         };
         previous.onclick = () => {
           if (step > 0) step--;

@@ -1,3 +1,9 @@
+## Luisa v1.17
+
+- Core Pure 1 Matrices includes the rotating cube, Coffi Lab, determinant, inverse and transpose demonstrations inside the slides. Use the controls beside the working to advance each demonstration.
+- Page 48 pairs the two Casio fx-CG100 transpose methods with the embedded Casio Education UK tutorial. Pages 59–60 compare six configurations of planes. The student and solutions booklets follow the 67 teaching pages.
+- Extensions groups mathematical explorations and classroom activities. Matrices and Vectors includes the first six chapters of Grant Sanderson’s Essence of linear algebra.
+
 ## Luisa v1.16
 
 - Multi-step classroom answers show how many steps are available and which step is on screen. Methods in calculus now works through both integrations by parts in Exercise 3A question 8 and identifies the lettered parts in the worked booklet.

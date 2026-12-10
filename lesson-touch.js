@@ -115,40 +115,6 @@
   }, { passive: false });
 })();
 
-// Keep the next action visible on classroom screens, including the first reveal.
-window.luisaTeachingProgress = function (slide, animationIndex, counts, detail) {
-  const button = document.getElementById('next-step');
-  if (!button) return;
-  const groups = slide.animation.triggers || {};
-  const covers = new Set(slide.covers);
-  let total = slide.animation.steps.length + covers.size;
-  let current = animationIndex;
-  for (const id of covers) current += counts[id] ? 1 : 0;
-  for (const [id, steps] of Object.entries(groups)) {
-    if (covers.has(id)) continue;
-    const alternatives = slide.alternativeTriggers?.find(group => group.includes(id));
-    if (alternatives && (alternatives.find(other => counts[other]) || alternatives[0]) !== id) continue;
-    total += steps.length;
-    current += counts[id] || 0;
-  }
-  if (detail) ({current, total} = detail);
-  let status = button.querySelector('.teaching-step-count');
-  if (total < 2) {
-    status?.remove();
-    button.removeAttribute('data-counted');
-    return;
-  }
-  if (!status) {
-    status = document.createElement('span');
-    status.className = 'teaching-step-count';
-    status.setAttribute('aria-live', 'polite');
-    button.append(status);
-  }
-  button.dataset.counted = '';
-  status.textContent = current ? current + '/' + total : total + ' steps';
-  status.setAttribute('aria-label', 'Step ' + current + ' of ' + total);
-};
-
 window.luisaPearsonActivities = (() => {
   let activeSlide, panel, launch;
   function close() {

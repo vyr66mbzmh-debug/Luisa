@@ -161,7 +161,21 @@ function show(i,k) {
  host.innerHTML='<div class="lesson-image-tex" style="font-size:34px;line-height:1.28;color:#1760a6"><strong>'+item[0]+'.</strong> '+rich(item[1])+(item[2]?eq(item[2]):'')+'</div><div class="work-graph" style="position:absolute;bottom:0;left:0;width:100%;height:49%"></div>';
  const text=host.firstChild;
  const counter=document.createElement('span');counter.className='calculus-step';counter.textContent='Step '+(k+1)+' of '+p.steps.length;
- text.prepend(counter);
+ if (p.steps.length > 1) {
+  if (k + 1 < p.steps.length) {
+   const next = document.createElement('button');
+   next.type = 'button';
+   next.className = 'calculus-next-step';
+   next.textContent = 'Next ›';
+   next.onclick = event => {
+    event.stopPropagation();
+    active = i;
+    document.getElementById('next-step').click();
+   };
+   counter.append(' · ', next);
+  }
+  text.prepend(counter);
+ }
  text.querySelectorAll('.katex-display').forEach(e=>e.style.margin='.35em 0');
  while((text.offsetHeight>host.clientHeight*.5||text.scrollWidth>host.clientWidth)&&parseFloat(text.style.fontSize)>25)text.style.fontSize=(parseFloat(text.style.fontSize)-.5)+'px';
  if(k===p.steps.length-1 && !item[2] && k>0){
