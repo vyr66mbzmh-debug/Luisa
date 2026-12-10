@@ -19,6 +19,8 @@ The reviewed chapter keeps the original teaching order. Its 67 teaching pages co
 - Exported the 66 content panels in each edition. Inspected the classroom and print layouts, verified the 34 A4 sheets per edition, compared the cover rendering with the prior files and checked the Casio tutorial hyperlink in both PDFs.
 - Opened all ten embedded teaching activities in Chromium at 1366 × 768 and 1024 × 768. Checked every local stage, reset, the cube angle, visible controls and frame dimensions. Page 48 places row-to-column motion next to the written instructions, above the separately embedded Casio video. Reviewed the Extensions directory in Chromium. Verified all six numbered 3Blue1Brown embeds and their direct links. External streaming remains subject to classroom connectivity.
 
+- Verified the coefficient and augmented ranks for the six plane configurations on pages 59–60, and substituted the parametric common line into all three equations on page 62. Checked both screen sizes, rendered the two-up booklet page and rebuilt both 34-sheet editions.
+
 ## References
 
 [Casio fx-CG100 matrix instructions](https://support.casio.com/global/en/calc/manual/fx-CG100_1AUGRAPHv210_en/BONDSYslsipywd.html) · [Casio Education UK tutorial](https://www.youtube.com/watch?v=5XNSXbFH4xY&t=2s) · [3Blue1Brown linear algebra](https://www.3blue1brown.com/topics/linear-algebra) · [Matrices requirements](https://github.com/vyr66mbzmh-debug/Luisa/issues/232) · [Extensions requirements](https://github.com/vyr66mbzmh-debug/Luisa/issues/233)
