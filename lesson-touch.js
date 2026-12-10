@@ -114,3 +114,104 @@
     document.getElementById(action).click();
   }, { passive: false });
 })();
+
+// Keep the next action visible on classroom screens, including the first reveal.
+window.luisaTeachingProgress = function (slide, animationIndex, counts, detail) {
+  const button = document.getElementById('next-step');
+  if (!button) return;
+  const groups = slide.animation.triggers || {};
+  const covers = new Set(slide.covers);
+  let total = slide.animation.steps.length + covers.size;
+  let current = animationIndex;
+  for (const id of covers) current += counts[id] ? 1 : 0;
+  for (const [id, steps] of Object.entries(groups)) {
+    if (covers.has(id)) continue;
+    const alternatives = slide.alternativeTriggers?.find(group => group.includes(id));
+    if (alternatives && (alternatives.find(other => counts[other]) || alternatives[0]) !== id) continue;
+    total += steps.length;
+    current += counts[id] || 0;
+  }
+  if (detail) ({current, total} = detail);
+  let status = button.querySelector('.teaching-step-count');
+  if (total < 2) {
+    status?.remove();
+    button.removeAttribute('data-counted');
+    return;
+  }
+  if (!status) {
+    status = document.createElement('span');
+    status.className = 'teaching-step-count';
+    status.setAttribute('aria-live', 'polite');
+    button.append(status);
+  }
+  button.dataset.counted = '';
+  status.textContent = current ? current + '/' + total : total + ' steps';
+  status.setAttribute('aria-label', 'Step ' + current + ' of ' + total);
+};
+
+window.luisaPearsonActivities = (() => {
+  let activeSlide, panel, launch;
+  function close() {
+    panel?.close();
+    panel?.remove();
+    panel = null;
+  }
+  function open(activities) {
+    close();
+    panel = document.createElement('dialog');
+    panel.className = 'pearson-activity';
+    panel.setAttribute('aria-label', 'Pearson GeoGebra activity');
+    const bar = document.createElement('header');
+    const worksheet = document.createElement('a');
+    worksheet.target = '_blank';
+    worksheet.rel = 'noopener noreferrer';
+    const picker = document.createElement('select');
+    picker.setAttribute('aria-label', 'Choose Pearson activity');
+    for (const [i, activity] of activities.entries()) picker.add(new Option(activity.title, i));
+    const done = document.createElement('button');
+    done.type = 'button';
+    done.textContent = 'Return to slide';
+    done.onclick = close;
+    bar.append(activities.length > 1 ? picker : document.createTextNode(activities[0].title), worksheet, done);
+    const area = document.createElement('div');
+    function show() {
+      const activity = activities[picker.selectedIndex];
+      worksheet.href = 'https://www.geogebra.org/m/' + activity.worksheet;
+      worksheet.textContent = 'Worksheet ↗';
+      if (!navigator.onLine) {
+        area.textContent = 'The interactive activity needs an internet connection. The slide and its worked diagram are available offline.';
+        return;
+      }
+      const frame = document.createElement('iframe');
+      frame.title = activity.title;
+      frame.src = 'https://www.geogebra.org/calculator/' + activity.material + '?embed';
+      frame.allowFullscreen = true;
+      area.replaceChildren(frame);
+    }
+    picker.onchange = show;
+    const connection = new AbortController();
+    for (const event of ['online', 'offline']) window.addEventListener(event, show, {signal: connection.signal});
+    const dialog = panel;
+    dialog.addEventListener('close', () => { connection.abort(); dialog.remove(); if (panel === dialog) panel = null; }, {once:true});
+    dialog.addEventListener('keydown', event => event.stopPropagation());
+    dialog.append(bar, area);
+    document.body.append(dialog);
+    show();
+    dialog.showModal();
+  }
+  return function (slide) {
+    if (slide === activeSlide) return;
+    activeSlide = slide;
+    close();
+    launch?.remove();
+    const activities = (slide.pearsonActivities || []).filter(item =>
+      /^[a-z0-9]{8}$/i.test(item.material) && /^[a-z0-9]{8}$/i.test(item.worksheet));
+    if (!activities.length) return;
+    launch = document.createElement('button');
+    launch.type = 'button';
+    launch.className = 'pearson-launch';
+    launch.textContent = 'Pearson activity';
+    launch.onclick = () => open(activities);
+    document.querySelector('.slide-actions').prepend(launch);
+  };
+})();

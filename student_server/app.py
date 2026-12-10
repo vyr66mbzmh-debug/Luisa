@@ -540,10 +540,18 @@ def create_app(overrides: dict | None = None) -> Flask:
         response.headers['Strict-Transport-Security'] = 'max-age=31536000'
         asset = (request.view_args or {}).get('asset') if embedded else None
         complex_applet = 'https://www.geogebra.org/calculator/njaxwn74'
+        # Only these reviewed GeoGebra constructions can be framed by the shared teaching viewer.
+        teaching_materials = (
+            'cttvd57m gfhubxxv gzaf7wub ntaberre '
+            'pjhujytg sh6ctqrv suytyfqa urwjjsas '
+            'vpnwpepr wfeqnxph xaqzuhfn xhqernjx '
+            'xphszuzu yc8xnqqg yjytgwka zvaywx4c '
+        ).split()
+        teaching_frames = ' '.join(f'https://www.geogebra.org/calculator/{key}' for key in teaching_materials)
         frame_policy = {
             'number-theory.html': ("frame-src https://www.youtube-nocookie.com/embed/QJYmyhnaaek "
                                    "https://www.youtube-nocookie.com/embed/sD0NjbwqlYw; "),
-            'teaching-lesson-viewer.html': f"frame-src 'self' https://www.youtube-nocookie.com/embed/6dTyOl1fmDo {complex_applet}; ",
+            'teaching-lesson-viewer.html': f"frame-src 'self' https://www.youtube-nocookie.com/embed/6dTyOl1fmDo {complex_applet} {teaching_frames}; ",
             'v027-lesson-viewer.html': f"frame-src 'self' {complex_applet}; ",
             'pure1-native-viewer.html': "frame-src 'self' https://www.geogebra.org; ",
             'v026-lesson-viewer.html': "frame-src 'self' https://www.geogebra.org https://www.youtube-nocookie.com; ",
