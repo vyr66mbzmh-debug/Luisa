@@ -11,6 +11,14 @@ from offline_manifest import BOOK_ALIASES
 
 
 class ChapterSolutions(unittest.TestCase):
+    def test_exponentials_matches_issued_booklet(self):
+        deck = json.loads((ROOT / 'resources/pure-year-1/v11/chapter-14.json').read_text())
+        self.assertEqual([s['sourceSlide'] for s in deck['slides']], list(range(1, 55)))
+        for slide in deck['slides']:
+            self.assertNotRegex(slide['title'], r'(?i)\bpages?\s+\d')
+            ids = [shape['id'] for shape in slide['shapes']]
+            self.assertEqual(len(ids), len(set(ids)), slide['id'])
+
     def test_chapters_use_accepted_solution_pdfs(self):
         teaching = catalogue()
         evidence = json.loads((ROOT / 'docs/evidence/v056-booklets.json').read_text())['chapters']
@@ -27,6 +35,8 @@ class ChapterSolutions(unittest.TestCase):
         replacements += json.loads((ROOT / 'docs/evidence/v112-teaching-pdfs.json').read_text())['pdfs']
         replacements += json.loads((ROOT / 'docs/evidence/v113-teaching-pdfs.json').read_text())['pdfs']
         replacements += json.loads((ROOT / 'docs/evidence/v114-teaching-pdfs.json').read_text())['pdfs']
+        replacements += json.loads((ROOT / 'docs/evidence/v115-exponentials.json').read_text())['pdfs']
+        replacements += json.loads((ROOT / 'docs/evidence/v115-chapter-reviews.json').read_text())['pdfs']
         latest = {}
         for replacement in replacements:
             path = replacement['path']
@@ -70,4 +80,4 @@ class ChapterSolutions(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(alias.read_bytes()).hexdigest(), record['booklet']['sha256'])
                     self.assertEqual(progress.count(f'<a href="{url}">Solutions</a>'), 1)
         self.assertEqual(len(seen), 62)
-        self.assertEqual(sum(r['solutions']['pages'] for r in evidence.values()), 1520)
+        self.assertEqual(sum(r['solutions']['pages'] for r in evidence.values()), 1513)

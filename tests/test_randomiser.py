@@ -60,10 +60,11 @@ class Randomiser(unittest.TestCase):
         pupil=self.f.pupil('00109','R9','Independent synthetic password')
         self.assertEqual(self.get(pupil,'/randomiser/meta').status_code,403)
         room=self.session('Room_ZZ')
-        self.assertEqual(self.get(room,'/randomiser/meta').status_code,403)
+        self.assertIn('/login', self.get(room,'/randomiser/meta').location)
         device=secrets.token_urlsafe(32)
         with closing(sqlite3.connect(self.f.db_path)) as c, c:
             c.execute('INSERT INTO room_devices VALUES(?,?,1,?,?)',(sha256(device.encode()).hexdigest(),'Room_ZZ','Test','now'))
+            c.execute('INSERT INTO room_bindings VALUES(?,?,?)',('Room_ZZ',sha256(device.encode()).hexdigest(),secrets.token_hex(32)))
         room.set_cookie('luisa_room_device',device,domain='ada.test',secure=True)
         self.assertEqual(self.get(room,'/randomiser/meta').status_code,200)
         self.assertEqual(self.draw(room).status_code,200)

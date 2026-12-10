@@ -43,3 +43,10 @@
  .pirate-next{padding-inline:2px}
  .pirate-controls>button{width:28px}
 }
+
+.number-theory-link h2 { margin: 0; font-size: clamp(30px, 3vw, 44px); }
+.extension-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 2rem; }
+.extension-videos article { display: grid; grid-template-rows: 1fr auto auto; }
+.extension-videos h2 { margin: 0.75rem 0; }
+.extension-videos iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #16364e; }
+.extension-videos a { justify-self: start; color: inherit; padding-block: 0.65rem; text-underline-offset: 0.2em; }
