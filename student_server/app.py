@@ -537,6 +537,8 @@ def create_app(overrides: dict | None = None) -> Flask:
         asset = (request.view_args or {}).get('asset') if embedded else None
         complex_applet = 'https://www.geogebra.org/calculator/njaxwn74'
         frame_policy = {
+            'number-theory.html': ("frame-src https://www.youtube-nocookie.com/embed/QJYmyhnaaek "
+                                   "https://www.youtube-nocookie.com/embed/sD0NjbwqlYw; "),
             'teaching-lesson-viewer.html': f"frame-src 'self' https://www.youtube-nocookie.com/embed/6dTyOl1fmDo {complex_applet}; ",
             'v027-lesson-viewer.html': f"frame-src 'self' {complex_applet}; ",
             'pure1-native-viewer.html': "frame-src 'self' https://www.geogebra.org; ",
