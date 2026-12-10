@@ -3,6 +3,7 @@
 - Pure Year 1 Chapter 14 again follows its original 54-slide sequence. The student and worked booklets have 27 pages each, and the exercise titles and question labels distinguish neighbouring problems.
 - Classrooms can use the same ADA sign-in page as teachers and students. The room code and administrator-managed password work with device approval and one active classroom instance.
 - Extensions now includes Number Theory, with videos on Pythagorean triples and the Riemann hypothesis.
+- Year 2 Forces and friction and Core Pure Year 2 Volumes of revolution retain their original slide and booklet numbering. The review restored part (c) of Exercise 4D question 5 and separated question labels from the working.
 
 ## Luisa v1.14
 

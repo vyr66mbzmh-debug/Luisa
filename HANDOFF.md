@@ -9,7 +9,9 @@ Classrooms can use the same ADA sign-in page as teachers and students. The room 
 
 Extensions now includes Number Theory, with videos on Pythagorean triples and the Riemann hypothesis.
 
-The six requested Year 2 chapter reviews are tracked individually in [issue #226](https://github.com/vyr66mbzmh-debug/Luisa/issues/226). Token counts unavailable.
+Year 2 Forces and friction and Core Pure Year 2 Volumes of revolution retain their original slide and booklet numbering. The review restored part (c) of Exercise 4D question 5 and separated question labels from the working.
+
+Moments retains its earlier review evidence. Projectiles, Polar coordinates and Hyperbolic functions have had an initial inspection. Outstanding review work is tracked in [issue #226](https://github.com/vyr66mbzmh-debug/Luisa/issues/226). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
