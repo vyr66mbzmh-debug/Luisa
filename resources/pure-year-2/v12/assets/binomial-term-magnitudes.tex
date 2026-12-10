@@ -1,0 +1,33 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb}
+\definecolor{ink}{HTML}{183957}\definecolor{gold}{HTML}{976717}
+\begin{document}\begin{tikzpicture}[x=.76cm,y=.57cm,>=stealth,font=\small]
+\draw[ink,->] (.7,0)--(10.8,0) node[below left=10pt]{Term number};
+\draw[ink,->] (.9,0)--(.9,6.9);
+\node[anchor=west,ink] at (1.05,6.9){Magnitude (logarithmic scale)};
+\foreach \j in {1,...,10} \draw[ink] (\j,0)--(\j,-.1) node[below]{\j};
+\foreach \j/\t in {0/{10^{-5}},1/{10^{-4}},2/{10^{-3}},3/{10^{-2}},4/{10^{-1}},5/1,6/10}
+{\draw[ink!20] (.9,\j)--(10.3,\j);\node[left,ink] at (.9,\j){$\t$};}
+\fill[ink] (1,5.000000) circle (2pt);
+\fill[ink] (2,4.221849) circle (2pt);
+\fill[ink] (3,3.443697) circle (2pt);
+\fill[ink] (4,2.887395) circle (2pt);
+\fill[ink] (5,2.410274) circle (2pt);
+\fill[ink] (6,1.974545) circle (2pt);
+\fill[ink] (7,1.564371) circle (2pt);
+\fill[ink] (8,1.171570) circle (2pt);
+\fill[ink] (9,0.791359) circle (2pt);
+\fill[ink] (10,0.420693) circle (2pt);
+\fill[gold] (1,5.000000) ++(-.06,-.085) rectangle ++(.12,.17);
+\fill[gold] (2,4.823909) ++(-.06,-.085) rectangle ++(.12,.17);
+\fill[gold] (3,4.647817) ++(-.06,-.085) rectangle ++(.12,.17);
+\fill[gold] (4,4.693575) ++(-.06,-.085) rectangle ++(.12,.17);
+\fill[gold] (5,4.818514) ++(-.06,-.085) rectangle ++(.12,.17);
+\fill[gold] (6,4.984845) ++(-.06,-.085) rectangle ++(.12,.17);
+\fill[gold] (7,5.176731) ++(-.06,-.085) rectangle ++(.12,.17);
+\fill[gold] (8,5.385990) ++(-.06,-.085) rectangle ++(.12,.17);
+\fill[gold] (9,5.607839) ++(-.06,-.085) rectangle ++(.12,.17);
+\fill[gold] (10,5.839233) ++(-.06,-.085) rectangle ++(.12,.17);
+\node[ink,anchor=west] at (3.55,.6){$\bullet\ \ x=0.5$};
+\node[gold,anchor=west] at (3.55,6.25){$\blacksquare\ \ x=2$};
+\end{tikzpicture}\end{document}
