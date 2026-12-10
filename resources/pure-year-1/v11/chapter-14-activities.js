@@ -1,6 +1,6 @@
 /* Chapter 14 teaching activities. The booklet export uses these same prompts and final states. */
 window.LuisaChapter14 = (() => {
-  const pages = new Set([4,5,8,16,17,18,21,22,27,28,31,32,33,34,46,47,48,49]);
+  const pages = new Set([4,5,8,16,17,18,21,22,27,28,31,32,33,46,47,48,49]);
   const {plot,colours} = LuisaChapterGraphs;
   const math = tex => katex.renderToString(tex,{throwOnError:true,trust:false,output:'htmlAndMathml'});
   const eq = tex => '<div class="equation">'+math(tex)+'</div>';
@@ -154,11 +154,6 @@ window.LuisaChapter14 = (() => {
             '<div class="answers"><p>'+copy(p)+'</p><p>'+copy(p2)+'</p></div>'+row([a,l],[a2,l2])).join('')+'</div>'+
           '<div class="pesticide-graph"><p>e. Sketch the graph of '+math('P')+' against '+math('t')+'.</p>'+
           cover('<img src="resources/pure-year-1/native/assets/ch14-18.svg" data-blank-src="resources/pure-year-1/native/assets/ch14-18-blank.svg" alt="Pesticide density against time">','Graph')+'</div></div>';return;
-      }
-      if(n===34){
-        const challenge=slide.exercisePart==='Challenge';
-        root.innerHTML=note(copy(challenge?3:1))+cover(copy(challenge?4:2),challenge?'Proof':'Answer');
-        return;
       }
       if(n===32 || n===33){
         root.innerHTML=note(copy(1))+'<div class="cols compact"><div>'+note(copy(4))+cover(copy(2),'(a)')+'</div><div>'+note(copy(5))+cover(copy(3),'(b)')+'</div></div>';
