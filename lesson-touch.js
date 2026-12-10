@@ -192,7 +192,15 @@ window.luisaPearsonActivities = (() => {
     const connection = new AbortController();
     for (const event of ['online', 'offline']) window.addEventListener(event, show, {signal: connection.signal});
     const dialog = panel;
-    dialog.addEventListener('close', () => { connection.abort(); dialog.remove(); if (panel === dialog) panel = null; }, {once:true});
+    const sourceSlide = activeSlide;
+    dialog.addEventListener('close', () => {
+      connection.abort();
+      dialog.remove();
+      if (panel === dialog) panel = null;
+      if (!panel && activeSlide === sourceSlide) {
+        document.getElementById('slide-region')?.focus({preventScroll:true});
+      }
+    }, {once:true});
     dialog.addEventListener('keydown', event => event.stopPropagation());
     dialog.append(bar, area);
     document.body.append(dialog);
