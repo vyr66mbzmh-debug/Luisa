@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Matrix operations</title>
+    <style>
+      :root {
+        color: #16364c;
+        font-family: Georgia, serif;
+        background: #fff;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 55rem;
+        margin: auto;
+        padding: clamp(12px, 3vw, 36px);
+      }
+      h1 {
+        font-size: clamp(24px, 4vw, 42px);
+        margin: 0.2em 0;
+      }
+      p {
+        font-size: clamp(18px, 2.8vw, 28px);
+        min-height: 2.5em;
+        line-height: 1.35;
+      }
+      svg {
+        width: 100%;
+        display: block;
+        height: auto;
+        background: #fbfaf6;
+      }
+      svg text {
+        text-anchor: middle;
+        dominant-baseline: central;
+        font-family: Georgia, serif;
+      }
+      .entry {
+        font-size: 32px;
+      }
+      .caption {
+        font:
+          18px Georgia,
+          serif;
+        fill: #345166;
+      }
+      .bracket {
+        fill: none;
+        stroke: #16364c;
+        stroke-width: 2.4;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 1em;
+      }
+      button {
+        border-radius: 5px;
+        border: 1px solid #b89a60;
+        background: #16364c;
+        color: white;
+        font: inherit;
+        padding: 0.6em 1em;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.4;
+      }
+      output {
+        margin-right: auto;
+      }
+      small {
+        display: block;
+        margin: 0.8em 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1></h1>
+      <svg viewBox="0 0 660 235" aria-hidden="true"></svg>
+      <p aria-live="polite"></p>
+      <nav>
+        <output></output><button id="prev">Previous</button
+        ><button id="next">Next</button><button id="reset">Reset</button>
+      </nav>
+    </main>
+    <script>
+      (() => {
+        "use strict";
+        const transpose =
+          new URLSearchParams(location.search).get("mode") === "transpose";
+        const steps = transpose
+          ? [
+              "Start with a matrix of 2 rows and 3 columns.",
+              "Read across the first row. Its entries 1, 2, 3 become the first column.",
+              "Move the second row in the same way. Reading down the second column now gives 4, 5, 6.",
+              "The transpose has 3 rows and 2 columns. The entry in row i, column j moves to row j, column i.",
+            ]
+          : [
+              "Start with A. An inverse must undo the action of A.",
+              "Calculate the determinant: 1 × 4 − 2 × 3 = −2. Its non-zero value tells us the inverse exists.",
+              "Exchange the two diagonal entries, 1 and 4.",
+              "Change the signs of both off-diagonal entries, 2 and 3.",
+              "Divide every entry by the original determinant, −2. The resulting matrix is the inverse.",
+              "Check the product. The first row gives −2 + 3 = 1 and 1 − 1 = 0. The second gives −6 + 6 = 0 and 3 − 2 = 1.",
+            ];
+        const svg = document.querySelector("svg"),
+          previous = document.querySelector("#prev"),
+          next = document.querySelector("#next");
+        const ns = "http://www.w3.org/2000/svg";
+        function element(type, attributes, value) {
+          const node = document.createElementNS(ns, type);
+          for (const [key, val] of Object.entries(attributes))
+            node.setAttribute(key, val);
+          if (value !== undefined) node.textContent = value;
+          svg.append(node);
+          return node;
+        }
+        function bracket(x, y, w, h) {
+          element("path", {
+            class: "bracket",
+            d:
+              "M " +
+              (x + 10) +
+              " " +
+              y +
+              " h -10 v " +
+              h +
+              " h 10 M " +
+              (x + w - 10) +
+              " " +
+              y +
+              " h 10 v " +
+              h +
+              " h -10",
+          });
+        }
+        const leftX = 94,
+          rightX = 435,
+          gap = 52,
+          top = 77,
+          dy = 43;
+        const count = transpose ? 6 : 4,
+          cols = transpose ? 3 : 2;
+        const source = (i) => [
+          leftX + (i % cols) * gap,
+          top + Math.floor(i / cols) * dy,
+        ];
+        const ink = (i) => (Math.floor(i / cols) === 0 ? "#176385" : "#865908");
+        let step = 0,
+          token = 0;
+        function draw(animate) {
+          const run = ++token;
+          svg.replaceChildren();
+          bracket(leftX - 27, top - 24, (cols - 1) * gap + 54, dy + 48);
+          bracket(
+            rightX - 27,
+            top - 24,
+            gap + 54,
+            dy * (transpose ? 2 : 1) + 48,
+          );
+          element(
+            "text",
+            { x: leftX + ((cols - 1) * gap) / 2, y: 29, class: "caption" },
+            "A",
+          );
+          element(
+            "text",
+            { x: rightX + gap / 2, y: 29, class: "caption" },
+            transpose ? "Transpose" : "Working",
+          );
+          for (let i = 0; i < count; i++) {
+            const [x, y] = source(i);
+            element("text", { x, y, fill: ink(i), class: "entry" }, i + 1);
+          }
+          const nodes = [];
+          for (let i = 0; i < count; i++) {
+            let start,
+              end,
+              value,
+              travel = false;
+            if (transpose) {
+              const row = Math.floor(i / cols);
+              if (step <= row) continue;
+              start = source(i);
+              end = [rightX + row * gap, top + (i % cols) * dy];
+              value = i + 1;
+              travel = step === row + 1;
+            } else {
+              const row = Math.floor(i / 2),
+                col = i % 2;
+              start = [rightX + col * gap, top + row * dy];
+              end =
+                step >= 2 && col === row
+                  ? [rightX + (1 - col) * gap, top + (1 - row) * dy]
+                  : start;
+              travel = step === 2 && col === row;
+              value =
+                step >= 4
+                  ? ["−½", "1", "³⁄₂", "−2"][i]
+                  : step >= 3
+                    ? ["1", "−2", "−3", "4"][i]
+                    : i + 1;
+            }
+            const node = element(
+              "text",
+              { x: end[0], y: end[1], fill: ink(i), class: "entry" },
+              value,
+            );
+            if (travel && animate) nodes.push({ node, start, end, i });
+          }
+          if (!transpose && step === 5)
+            element(
+              "text",
+              { x: 330, y: 206, class: "caption" },
+              "A × A⁻¹ = I",
+            );
+          document.querySelector("p").textContent = steps[step];
+          document.querySelector("output").textContent =
+            "Step " + (step + 1) + " of " + steps.length;
+          previous.disabled = step === 0;
+          next.disabled = step === steps.length - 1;
+          if (
+            nodes.length &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            const began = performance.now();
+            const tick = (now) => {
+              if (run !== token) return;
+              const t = Math.min(1, (now - began) / 900),
+                ease = t * t * (3 - 2 * t);
+              for (const { node, start, end, i } of nodes) {
+                node.setAttribute("x", start[0] + (end[0] - start[0]) * ease);
+                node.setAttribute(
+                  "y",
+                  start[1] +
+                    (end[1] - start[1]) * ease +
+                    (i % 2 ? 22 : -22) * Math.sin(Math.PI * t),
+                );
+              }
+              if (t < 1) requestAnimationFrame(tick);
+            };
+            tick(began);
+          }
+        }
+        document.querySelector("h1").textContent = transpose
+          ? "Rows become columns"
+          : "Finding the inverse of a 2 × 2 matrix";
+        previous.onclick = () => {
+          if (step > 0) step--;
+          draw(false);
+        };
+        next.onclick = () => {
+          if (step < steps.length - 1) step++;
+          draw(true);
+        };
+        document.querySelector("#reset").onclick = () => {
+          step = 0;
+          draw(false);
+        };
+        draw(false);
+      })();
+    </script>
+  </body>
+</html>

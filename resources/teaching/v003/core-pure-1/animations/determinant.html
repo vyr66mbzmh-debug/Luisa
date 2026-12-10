@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The determinant and the inverse</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .sr-only,
+      .only-reader {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    </style>
+  </head>
+  <body>
+    <section id="luisa-det22">
+      <div hidden>
+        <strong>Determinant of a matrix</strong><span>22 / 67</span>
+      </div>
+      <div class="lesson">
+        <div class="plot">
+          <svg
+            viewBox="0 0 325 318"
+            role="img"
+            aria-labelledby="det-graph-title"
+          >
+            <title id="det-graph-title">
+              Coordinates showing a matrix mapping input points to their images
+            </title>
+            <g class="grid"></g>
+            <g class="paths"></g>
+            <g class="dots"></g>
+          </svg>
+        </div>
+        <div class="working" aria-live="polite">
+          <h2></h2>
+          <div class="body"></div>
+        </div>
+      </div>
+      <footer>
+        <button class="back" type="button">‹ Back</button
+        ><span class="counter"></span
+        ><button class="next" type="button">Apply the matrix →</button>
+      </footer>
+    </section>
+    <style>
+      #luisa-det22 {
+        background: white;
+        color: #142f42;
+        font:
+          20px/1.38 Georgia,
+          serif;
+        container-type: inline-size;
+      }
+      #luisa-det22 header {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 9px;
+        background: #102e44;
+        border-bottom: 3px solid #b89552;
+        color: white;
+        text-align: center;
+        padding: 6px 3%;
+      }
+      #luisa-det22 header img {
+        width: 62px;
+      }
+      #luisa-det22 header span,
+      #luisa-det22 footer {
+        font:
+          600 14px/1.3 system-ui,
+          sans-serif;
+      }
+      #luisa-det22 .lesson {
+        display: grid;
+        grid-template-columns: minmax(245px, 0.84fr) minmax(0, 1.16fr);
+        align-items: center;
+        gap: 3%;
+        padding: 18px 4%;
+      }
+      #luisa-det22 .plot svg {
+        display: block;
+        width: 100%;
+        max-height: 362px;
+      }
+      #luisa-det22 h2 {
+        font:
+          600 clamp(22px, 3.1cqw, 30px) / 1.15 Georgia,
+          serif;
+        color: #112e43;
+        margin: 0 0 14px;
+      }
+      #luisa-det22 p {
+        font:
+          normal clamp(16px, 2.15cqw, 20px) / 1.4 Georgia,
+          serif;
+        margin: 9px 0;
+      }
+      #luisa-det22 .mathrow {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px 12px;
+        margin: 13px 0;
+        color: #155382;
+        font-size: clamp(23px, 3.2cqw, 32px);
+      }
+      #luisa-det22 math {
+        font-family: "STIX Two Math", "Cambria Math", math;
+      }
+      #luisa-det22 .note {
+        color: #4a5964;
+      }
+      #luisa-det22 footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        border-top: 1px solid #d9e1e3;
+        padding: 9px 3%;
+      }
+      #luisa-det22 button {
+        font: inherit;
+        border-radius: 5px;
+        background: #fff;
+        border: 1px solid #9cabb4;
+        color: #15354c;
+        padding: 8px 12px;
+        min-height: 44px;
+      }
+      #luisa-det22 .next {
+        background: #14364d;
+        color: white;
+      }
+      #luisa-det22 button:disabled {
+        opacity: 0.45;
+      }
+      #luisa-det22 .tr {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+        animation: det22trace 1.25s ease-in-out both;
+      }
+      @keyframes det22trace {
+        from {
+          stroke-dashoffset: 1;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @container (max-width:620px) {
+        #luisa-det22 .lesson {
+          grid-template-columns: 1fr;
+          gap: 2px;
+        }
+        #luisa-det22 .plot svg {
+          height: 240px;
+        }
+        #luisa-det22 .working {
+          min-height: 172px;
+        }
+        #luisa-det22 header img {
+          width: 46px;
+        }
+        #luisa-det22 header strong {
+          font-size: 17px;
+        }
+        #luisa-det22 footer {
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #luisa-det22 .tr {
+          animation: none;
+        }
+      }
+      #luisa-det22 .detpair {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      #luisa-det22 .detgrid {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        width: 78px;
+        height: 78px;
+        text-align: center;
+        border-inline: 2px solid #19394b;
+      }
+      #luisa-det22 .detgrid i {
+        font:
+          24px/39px "Cambria Math",
+          Georgia,
+          serif;
+        z-index: 1;
+      }
+      #luisa-det22 .detgrid svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #luisa-det22 .detgrid path {
+        fill: none;
+        stroke-width: 9;
+        opacity: 0.38;
+        stroke-dasharray: 90;
+        animation: luisa-pair 0.65s ease-out both;
+      }
+      #luisa-det22 .detgrid path + path {
+        animation-delay: 0.85s;
+      }
+      #luisa-det22 .detkey {
+        font:
+          16px/1.65 Georgia,
+          serif;
+      }
+      @keyframes luisa-pair {
+        from {
+          stroke-dashoffset: 90;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #luisa-det22 .detgrid path {
+          animation: none;
+        }
+      }
+    </style>
+    <script>
+      (() => {
+        const root = document.getElementById("luisa-det22"),
+          q = (s) => root.querySelector(s);
+        const math = (s) =>
+            '<math xmlns="http://www.w3.org/1998/Math/MathML">' + s + "</math>",
+          mi = (x) => "<mi>" + x + "</mi>",
+          mn = (x) => "<mn>" + x + "</mn>",
+          op = (x) => "<mo>" + x + "</mo>";
+        function mat(rows) {
+          return (
+            "<mrow>" +
+            op("(") +
+            '<mtable columnspacing=".6em" rowspacing=".15em">' +
+            rows
+              .map(
+                (r) =>
+                  "<mtr>" +
+                  r.map((x) => "<mtd>" + mn(x) + "</mtd>").join("") +
+                  "</mtr>",
+              )
+              .join("") +
+            "</mtable>" +
+            op(")") +
+            "</mrow>"
+          );
+        }
+        const A = mat([
+            [1, 2],
+            [3, 4],
+          ]),
+          B = mat([
+            [1, 2],
+            [2, 4],
+          ]),
+          P = mat([[1], [1]]),
+          Q = mat([[3], [7]]),
+          inv =
+            "<msup>" + mi("A") + "<mrow>" + op("−") + mn(1) + "</mrow></msup>";
+        const row = (s) => '<div class="mathrow">' + math(s) + "</div>",
+          det = (k) => '<mi mathvariant="normal">det</mi>' + mi(k),
+          expr = (s) => math("<mrow>" + s + "</mrow>");
+        const steps = [
+          [
+            "Where does the point go?",
+            "<p>A matrix can act on the coordinates of a point. Start at " +
+              expr(op("(") + mn(1) + op(",") + mn(1) + op(")")) +
+              " and apply both rows of the matrix.</p>" +
+              row(mi("A") + op("=") + A),
+            "Apply the matrix →",
+          ],
+          [
+            "Two rows give two coordinates",
+            row(A + P + op("=")) +
+              row(mat([["1 + 2"], ["3 + 4"]]) + op("=") + Q) +
+              "<p>The first row gives the new horizontal coordinate. The second gives the new vertical coordinate.</p>",
+            "Can we go back? →",
+          ],
+          [
+            "Can we recover the starting point?",
+            row(inv + Q + op("=") + P) +
+              "<p>An inverse must undo the transformation for <em>every</em> input point. How can we tell whether a matrix has one?</p>",
+            "Test the determinant →",
+          ],
+          [
+            "This matrix has an inverse",
+            '<div class="detpair" aria-label="Main diagonal, one times four. Subtract the other diagonal, two times three."><div class="detgrid"><i>1</i><i>2</i><i>3</i><i>4</i><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 22 L78 78" stroke="#20719a"/><path d="M78 22 L22 78" stroke="#a66913"/></svg></div><div class="detkey">↘ &nbsp; Multiply 1 by 4<br>↙ &nbsp; Subtract 2 times 3</div></div>' +
+              row(
+                det("A") +
+                  op("=") +
+                  mn(1) +
+                  op("×") +
+                  mn(4) +
+                  op("−") +
+                  mn(2) +
+                  op("×") +
+                  mn(3),
+              ) +
+              row(op("=") + mn(4) + op("−") + mn(6) + op("=") + mn("−2")) +
+              "<p>The determinant is non-zero, so each image has exactly one starting point.</p>",
+            "Try a zero determinant →",
+          ],
+          [
+            "What changes when the determinant is zero?",
+            row(mi("B") + op("=") + B) +
+              row(
+                det("B") +
+                  op("=") +
+                  mn(1) +
+                  op("×") +
+                  mn(4) +
+                  op("−") +
+                  mn(2) +
+                  op("×") +
+                  mn(2) +
+                  op("=") +
+                  mn(0),
+              ) +
+              "<p>Try two starting points, (1, 1) and (3, 0). Where does each land?</p>",
+            "Map both points →",
+          ],
+          [
+            "Two inputs land on the same point",
+            row(B + P + op("=") + mat([[3], [6]])) +
+              row(B + mat([[3], [0]]) + op("=") + mat([[3], [6]])) +
+              "<p>Given (3, 6), which input should the inverse return? There is no unique choice, so this matrix has no inverse.</p>",
+            "Show the rule →",
+          ],
+          [
+            "What does the determinant tell us?",
+            '<p>For a square matrix, a <strong>non-zero determinant</strong> means the transformation can be reversed. A <strong>zero determinant</strong> means different inputs can have the same image.</p><p class="note">Think of the discriminant for a quadratic. Its sign tells us how many distinct real roots there are. Here, we ask whether the determinant is zero.</p>',
+            "Replay ↺",
+          ],
+        ];
+        const pt = (x, y) => [61 + 33 * x, 265 - 33 * y],
+          pt1 = pt(1, 1),
+          pt2 = pt(3, 7),
+          pt3 = pt(3, 0),
+          pt4 = pt(3, 6);
+        const line = (x1, y1, x2, y2, col, w = 1) =>
+          '<line x1="' +
+          x1 +
+          '" y1="' +
+          y1 +
+          '" x2="' +
+          x2 +
+          '" y2="' +
+          y2 +
+          '" stroke="' +
+          col +
+          '" stroke-width="' +
+          w +
+          '"/>';
+        const txt = (x, y, text, color = "#30495a", size = 13) =>
+          '<text x="' +
+          x +
+          '" y="' +
+          y +
+          '" font-family="Georgia,serif" font-size="' +
+          size +
+          '" fill="' +
+          color +
+          '" style="paint-order:stroke;stroke:white;stroke-width:3;stroke-linejoin:round">' +
+          text +
+          "</text>";
+        let grid = "";
+        for (let x = -1; x <= 7; x++) {
+          const [a] = pt(x, 0);
+          grid += line(a, 11, a, 283, x === 0 ? "#425a68" : "#dfe6e9");
+          if (x >= 0) grid += txt(a - 3, 282, x);
+        }
+        for (let y = 1; y <= 7; y++) {
+          const [, b] = pt(0, y);
+          grid += line(28, b, 303, b, "#dfe6e9") + txt(44, b + 4, y);
+        }
+        grid +=
+          line(27, 265, 307, 265, "#425a68", 1.5) +
+          txt(310, 269, "𝑥") +
+          txt(56, 10, "𝑦");
+        q(".grid").innerHTML = grid;
+        let step = 0,
+          frame = 0;
+        const gold = "#865806",
+          blue = "#16658b";
+        function paint(animate) {
+          cancelAnimationFrame(frame);
+          q("h2").textContent = steps[step][0];
+          q(".body").innerHTML = steps[step][1];
+          q(".counter").textContent =
+            "Step " + (step + 1) + " of " + steps.length;
+          q(".next").textContent = steps[step][2];
+          q(".back").disabled = !step;
+          let routes = [];
+          if (step === 1) routes = [[pt1, pt2, blue]];
+          if (step === 2 || step === 3) routes = [[pt2, pt1, blue]];
+          if (step >= 5)
+            routes = [
+              [pt1, pt4, blue],
+              [pt3, pt4, gold],
+            ];
+          const motion =
+            animate &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            [1, 2, 5].includes(step);
+          q(".paths").innerHTML = routes
+            .map(
+              ([a, b, c]) =>
+                "<path " +
+                (motion ? 'class="tr" ' : "") +
+                'pathLength="1" d="M' +
+                a.join(" ") +
+                " L" +
+                b.join(" ") +
+                '" fill="none" stroke="' +
+                c +
+                '" stroke-width="2.5"/>',
+            )
+            .join("");
+          const relevant =
+            step === 0
+              ? [[pt1, "(1, 1)", blue]]
+              : step < 4
+                ? [
+                    [pt1, "(1, 1)", blue],
+                    [pt2, "(3, 7)", blue],
+                  ]
+                : [
+                    [pt1, "(1, 1)", blue],
+                    [pt3, "(3, 0)", gold],
+                    ...(step >= 5 ? [[pt4, "(3, 6)", blue]] : []),
+                  ];
+          function markers(t) {
+            q(".dots").innerHTML =
+              relevant
+                .map(
+                  ([[x, y], label, c]) =>
+                    '<circle cx="' +
+                    x +
+                    '" cy="' +
+                    y +
+                    '" r="4.8" fill="white" stroke="' +
+                    c +
+                    '" stroke-width="2"/>' +
+                    txt(x + 11, y - 7, label, c, 16),
+                )
+                .join("") +
+              routes
+                .map(([a, b, c], i) => {
+                  const x = a[0] + (b[0] - a[0]) * t,
+                    y = a[1] + (b[1] - a[1]) * t;
+                  return i === 1
+                    ? '<path d="M ' +
+                        x +
+                        " " +
+                        (y - 8) +
+                        ' l 8 8 -8 8 -8 -8 Z" fill="none" stroke="' +
+                        c +
+                        '" stroke-width="2.4"/>'
+                    : '<circle cx="' +
+                        x +
+                        '" cy="' +
+                        y +
+                        '" r="4.8" fill="' +
+                        c +
+                        '"/>';
+                })
+                .join("");
+          }
+          if (!motion) {
+            markers(1);
+            return;
+          }
+          const start = performance.now();
+          function tick(now) {
+            const t = Math.min((now - start) / 1250, 1);
+            markers(t * t * (3 - 2 * t));
+            if (t < 1) frame = requestAnimationFrame(tick);
+          }
+          markers(0);
+          frame = requestAnimationFrame(tick);
+        }
+        function go(n) {
+          step = n;
+          paint(true);
+        }
+        q(".next").onclick = () => go((step + 1) % steps.length);
+        q(".back").onclick = () => go(Math.max(step - 1, 0));
+        paint(false);
+      })();
+    </script>
+  </body>
+</html>

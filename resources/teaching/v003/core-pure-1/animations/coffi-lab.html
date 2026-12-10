@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Coffi Lab</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .sr-only,
+      .only-reader {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    </style>
+  </head>
+  <body>
+    <section id="coffi-mx">
+      <div hidden>
+        <strong>Multiply a matrix by a vector</strong><span id="c-page"></span>
+      </div>
+      <main id="c-stage"></main>
+      <footer>
+        <button type="button" id="c-prev">‹ Previous</button
+        ><span id="c-count"></span
+        ><button type="button" id="c-next">Work out Monday →</button>
+      </footer>
+      <span class="sr-only" id="c-say" aria-live="polite"></span>
+    </section>
+    <style>
+      #coffi-mx {
+        --ink: #152f41;
+        --cafe: #704726;
+        --table: #416d96;
+        --pale: #e0ebf5;
+        --gold: #bc9552;
+        background: #fff;
+        color: var(--ink);
+        font:
+          clamp(16px, 2vw, 21px) / 1.32 Georgia,
+          "Times New Roman",
+          serif;
+        container-type: inline-size;
+        position: relative;
+        isolation: isolate;
+      }
+      #coffi-mx * {
+        box-sizing: border-box;
+      }
+      #coffi-mx header {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 12px;
+        align-items: center;
+        background: #102e44;
+        color: white;
+        border-bottom: 3px solid var(--gold);
+        padding: 7px 3%;
+        text-align: center;
+      }
+      #coffi-mx header img {
+        width: 64px;
+        border-radius: 3px;
+      }
+      #coffi-mx header span,
+      #coffi-mx footer {
+        font:
+          600 14px/1.25 system-ui,
+          sans-serif;
+      }
+      #coffi-mx main {
+        padding: 20px 5% 15px;
+        min-height: 465px;
+      }
+      #coffi-mx h2,
+      #coffi-mx h3,
+      #coffi-mx p {
+        margin: 0;
+      }
+      #coffi-mx h2 {
+        font-size: 1.28em;
+      }
+      #coffi-mx h3 {
+        font-size: 1em;
+      }
+      #coffi-mx .intro {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1em;
+        margin-bottom: 12px;
+      }
+      #coffi-mx .photo {
+        width: 23%;
+        max-width: 186px;
+        align-self: flex-start;
+      }
+      #coffi-mx .menu {
+        max-width: 17em;
+        margin-top: 5px;
+      }
+      #coffi-mx .drink {
+        display: flex;
+        align-items: baseline;
+        gap: 0.35em;
+      }
+      #coffi-mx .dots {
+        flex: 1;
+        min-width: 1.2em;
+        border-bottom: 2px dotted #ab9c87;
+      }
+      #coffi-mx .sales {
+        width: min(100%, 520px);
+        margin: 5px 0 12px;
+      }
+      #coffi-mx table {
+        border-collapse: collapse;
+        table-layout: fixed;
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+      }
+      #coffi-mx td,
+      #coffi-mx th {
+        text-align: center;
+        padding: 4px 2px;
+        border: 1px solid white;
+        font-size: 0.94em;
+      }
+      #coffi-mx th {
+        background: var(--table);
+        color: #fff;
+        font:
+          600 0.78em/1.35 system-ui,
+          sans-serif;
+      }
+      #coffi-mx th.blank {
+        background: transparent;
+      }
+      #coffi-mx td {
+        background: var(--pale);
+      }
+      #coffi-mx tr:nth-child(odd) td {
+        background: #f0f5fa;
+      }
+      #coffi-mx .lit {
+        background: #f6e6bf !important;
+        color: #473319;
+        box-shadow: inset 0 -2px #b28a44;
+      }
+      #coffi-mx .work {
+        min-height: 55px;
+        display: flex;
+        align-items: center;
+        gap: 0.45em;
+        margin: 0.25em 0;
+        color: #155793;
+        flex-wrap: wrap;
+        font-size: 1.19em;
+        font-variant-numeric: tabular-nums;
+      }
+      #coffi-mx .week {
+        max-width: 520px;
+        margin-top: 4px;
+      }
+      #coffi-mx .week td {
+        height: 1.7em;
+      }
+      #coffi-mx .strip {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr 1.4fr;
+        gap: 20px;
+        align-items: start;
+        margin: 4px 0 22px;
+      }
+      #coffi-mx .strip h3 {
+        margin-bottom: 6px;
+      }
+      #coffi-mx .strip table {
+        font-size: 0.87em;
+      }
+      #coffi-mx .equation {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(5px, 1.1cqw, 13px);
+        margin: 16px 0;
+        color: #162f45;
+      }
+      #coffi-mx .matrix {
+        display: inline-grid;
+        gap: 2px 3px;
+        padding: 2px 6px;
+        border-inline: 2px solid currentColor;
+        border-radius: 8px/45%;
+        font:
+          italic 1em/1.35 "Cambria Math",
+          Georgia,
+          serif;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      #coffi-mx .matrix span {
+        min-width: 1.25em;
+      }
+      #coffi-mx .question {
+        margin-top: 14px;
+      }
+      #coffi-mx footer {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid #d8dee0;
+        padding: 9px 4%;
+        color: #425865;
+      }
+      #coffi-mx button {
+        font: inherit;
+        border: 1px solid #9aaab4;
+        background: #fff;
+        color: #17384e;
+        border-radius: 5px;
+        padding: 8px 12px;
+        min-height: 40px;
+      }
+      #coffi-mx #c-next {
+        background: #16384f;
+        color: white;
+      }
+      #coffi-mx button:disabled {
+        opacity: 0.45;
+      }
+      #coffi-mx .ghost {
+        position: absolute;
+        pointer-events: none;
+        color: #744700;
+        border-radius: 4px;
+        background: #fff1c9;
+        z-index: 10;
+        padding: 0 3px;
+        line-height: 1.2;
+        font-family: Georgia, serif;
+      }
+      @container (max-width:640px) {
+        #coffi-mx main {
+          padding: 14px 3%;
+        }
+        #coffi-mx .strip {
+          grid-template-columns: 1fr 1.4fr;
+          gap: 10px;
+        }
+        #coffi-mx .strip > div:last-child {
+          grid-column: 1/-1;
+          max-width: 290px;
+        }
+        #coffi-mx .equation {
+          flex-wrap: wrap;
+        }
+        #coffi-mx .matrix {
+          font-size: 16px;
+        }
+        #coffi-mx footer {
+          font-size: 12px;
+        }
+        #coffi-mx header {
+          gap: 4px;
+        }
+        #coffi-mx header img {
+          width: 43px;
+        }
+        #coffi-mx .photo {
+          width: 27%;
+        }
+      }
+    </style>
+    <script>
+      (() => {
+        const root = document.getElementById("coffi-mx"),
+          q = (s) => root.querySelector(s),
+          stage = q("main");
+        const photo = "../assets/mx117-first-coffi-lab.png",
+          days = ["Mon", "Tue", "Wed", "Thu", "Fri"],
+          names = ["Espresso", "Cappuccino", "Tea"],
+          prices = [3, 4, 2],
+          units = [
+            [13, 9, 7, 15, 1],
+            [8, 7, 4, 6, 2],
+            [6, 4, 0, 3, 5],
+          ],
+          sum = (d) => units.reduce((v, row, r) => v + row[d] * prices[r], 0),
+          totals = days.map((_, d) => sum(d));
+        const actions = [
+          "Work out Monday →",
+          "Work out Tuesday →",
+          "Work out Wednesday →",
+          "Work out Thursday →",
+          "Work out Friday →",
+          "See the matrix product →",
+          "Trace Monday’s product →",
+          "Show the cost row →",
+          "Multiply both rows →",
+          "Replay from Monday ↺",
+        ];
+        let step =
+            new URLSearchParams(location.search).get("page") === "13" ? 6 : 0,
+          run = 0;
+        function menu() {
+          return (
+            '<div class="menu">' +
+            names
+              .map(
+                (name, r) =>
+                  '<div class="drink">' +
+                  name +
+                  '<i class="dots"></i><b id="price' +
+                  r +
+                  '">£' +
+                  prices[r] +
+                  "</b></div>",
+              )
+              .join("") +
+            "</div>"
+          );
+        }
+        function sales(day, labels = true) {
+          return (
+            '<table aria-label="Drinks sold each day"><thead><tr>' +
+            (labels ? '<th class="blank"></th>' : "") +
+            days
+              .map(
+                (d, c) =>
+                  '<th scope="col" class="' +
+                  (day === c ? "lit" : "") +
+                  '">' +
+                  d +
+                  "</th>",
+              )
+              .join("") +
+            "</tr></thead><tbody>" +
+            units
+              .map(
+                (row, r) =>
+                  "<tr>" +
+                  (labels
+                    ? '<th scope="row">' + ["Esp", "Cap", "Tea"][r] + "</th>"
+                    : "") +
+                  row
+                    .map(
+                      (n, c) =>
+                        '<td id="qty' +
+                        r +
+                        "-" +
+                        c +
+                        '" class="' +
+                        (day === c ? "lit" : "") +
+                        '">' +
+                        n +
+                        "</td>",
+                    )
+                    .join("") +
+                  "</tr>",
+              )
+              .join("") +
+            "</tbody></table>"
+          );
+        }
+        function week(count, currency = true) {
+          return (
+            '<table aria-label="Revenue by weekday"><tr>' +
+            days.map((d) => '<th scope="col">' + d + "</th>").join("") +
+            "</tr><tr>" +
+            totals
+              .map(
+                (n, d) =>
+                  '<td id="total' +
+                  d +
+                  '">' +
+                  (d < count ? (currency ? "£" : "") + n : "&nbsp;") +
+                  "</td>",
+              )
+              .join("") +
+            "</tr></table>"
+          );
+        }
+        function matrix(rows, prefix, label) {
+          return (
+            '<span class="matrix" role="group" aria-label="' +
+            label +
+            '" style="grid-template-columns:repeat(' +
+            rows[0].length +
+            ',auto)">' +
+            rows
+              .map((row, r) =>
+                row
+                  .map(
+                    (n, c) =>
+                      '<span id="' +
+                      prefix +
+                      r +
+                      "-" +
+                      c +
+                      '">' +
+                      n +
+                      "</span>",
+                  )
+                  .join(""),
+              )
+              .join("") +
+            "</span>"
+          );
+        }
+        function term(r, d) {
+          return (
+            '<span><span id="n' +
+            r +
+            '">' +
+            units[r][d] +
+            '</span> × <span id="p' +
+            r +
+            '">' +
+            prices[r] +
+            "</span></span>"
+          );
+        }
+        function exercise(d) {
+          return (
+            '<div class="work" aria-label="Working">' +
+            (d >= 0
+              ? prices.map((_, r) => term(r, d)).join("<span>+</span>") +
+                " <span>= " +
+                prices.map((p, r) => p * units[r][d]).join(" + ") +
+                '</span> <b id="money">= £' +
+                sum(d) +
+                "</b>"
+              : "") +
+            "</div>"
+          );
+        }
+        function equation(cost) {
+          const left = cost
+              ? [prices, prices.map((n) => (n / 2).toFixed(2))]
+              : [prices],
+            right = cost
+              ? [totals, totals.map((n) => (n / 2).toFixed(2))]
+              : [totals];
+          return (
+            '<div class="equation">' +
+            matrix(left, "l", "Prices" + (cost ? " and costs" : "")) +
+            " × " +
+            matrix(units, "u", "Unit sales") +
+            " = " +
+            matrix(right, "v", "Daily revenue" + (cost ? " and cost" : "")) +
+            "</div>"
+          );
+        }
+        function draw() {
+          run++;
+          root.querySelectorAll(".ghost").forEach((e) => e.remove());
+          const first = step < 6,
+            d = step - 1;
+          q("#c-page").textContent = (first ? "12" : "13") + " / 67";
+          q("#c-count").textContent = first
+            ? "Day " + step + " of 5"
+            : "Step " + (step - 5) + " of 4";
+          q("#c-prev").disabled = !step;
+          q("#c-next").textContent = actions[step];
+          if (first) {
+            const day = [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+            ][Math.max(d, 0)];
+            stage.innerHTML =
+              '<div class="intro"><div><h2>Coffi Lab in Marlborough sells</h2>' +
+              menu() +
+              '</div><img class="photo" alt="A black Coffi Lab espresso cup on its saucer" src="' +
+              photo +
+              '"></div><p>The daily unit sales of the three drinks are logged below</p><div class="sales">' +
+              sales(d) +
+              "</div><h3>How much did they make from " +
+              day +
+              "’s sales?</h3>" +
+              exercise(d) +
+              '<h3>Total sales for the week</h3><div class="week">' +
+              week(step) +
+              "</div>";
+          } else {
+            stage.innerHTML =
+              '<div class="strip"><div><h3>£ per unit</h3>' +
+              menu() +
+              "</div><div><h3>Daily unit sales</h3>" +
+              sales(-1, false) +
+              "</div><div><h3>Daily takings (£)</h3>" +
+              week(5, false) +
+              "</div></div><h2>You have just multiplied a row vector by a matrix</h2>" +
+              equation(false) +
+              (step === 7 ? exercise(0) : "") +
+              '<p class="question">Imagine it costs 50% of the sale price to produce each drink. To capture the costs as well, what would the first matrix look like?</p>' +
+              (step >= 8
+                ? '<div class="equation">' +
+                  matrix(
+                    [prices, prices.map((n) => (n / 2).toFixed(2))],
+                    "cost",
+                    "Sale price and production cost per drink",
+                  ) +
+                  "</div>"
+                : "") +
+              '<p class="question">And what does the multiplication look like?</p>' +
+              (step === 9
+                ? equation(true).replaceAll('id="', 'id="full-')
+                : "");
+          }
+        }
+        const reduced = () =>
+          matchMedia("(prefers-reduced-motion:reduce)").matches;
+        function fly(a, b, delay = 0) {
+          if (!a || !b || reduced()) return;
+          const host = root.getBoundingClientRect(),
+            start = a.getBoundingClientRect(),
+            end = b.getBoundingClientRect();
+          const g = document.createElement("span");
+          g.className = "ghost";
+          g.setAttribute("aria-hidden", "true");
+          g.textContent = a.textContent.replace(/^[=£ ]+/, "");
+          Object.assign(g.style, {
+            top: end.top - host.top + "px",
+            left: end.left - host.left + "px",
+            fontSize: getComputedStyle(b).fontSize,
+          });
+          root.append(g);
+          const dx = start.left - end.left,
+            dy = start.top - end.top;
+          const path = g.animate(
+            [
+              { opacity: 0, transform: "translate(" + dx + "px," + dy + "px)" },
+              {
+                opacity: 1,
+                offset: 0.14,
+                transform: "translate(" + dx + "px," + dy + "px)",
+              },
+              {
+                opacity: 1,
+                offset: 0.58,
+                transform:
+                  "translate(" + dx * 0.48 + "px," + (dy * 0.5 - 16) + "px)",
+              },
+              { opacity: 0, transform: "translate(0,0)" },
+            ],
+            { duration: 850, delay, fill: "both", easing: "ease-in-out" },
+          );
+          path.onfinish = () => g.remove();
+        }
+        function appear(el, delay) {
+          if (!el || reduced()) return;
+          el.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 180,
+            delay,
+            fill: "backwards",
+          });
+        }
+        function move(n, animate = true) {
+          step = n;
+          draw();
+          if (animate && step >= 1 && step <= 5) {
+            const d = step - 1;
+            for (let r = 0; r < 3; r++) {
+              fly(q("#qty" + r + "-" + d), q("#n" + r), r * 250);
+              fly(q("#price" + r), q("#p" + r), r * 250);
+              appear(q("#n" + r).parentElement, 650 + r * 250);
+            }
+            const total = q("#total" + d);
+            appear(q("#money"), 1440);
+            appear(total, 2200);
+            fly(q("#money"), total, 1490);
+          }
+          if (animate && step === 7) {
+            for (let r = 0; r < 3; r++) {
+              const a = q("#l0-" + r),
+                b = q("#u" + r + "-0");
+              a.classList.add("lit");
+              b.classList.add("lit");
+              fly(a, q("#p" + r), r * 280);
+              fly(b, q("#n" + r), r * 280);
+            }
+            q("#v0-0").classList.add("lit");
+            fly(q("#money"), q("#v0-0"), 1450);
+          }
+          if (animate && step === 8) {
+            for (let r = 0; r < 3; r++) {
+              fly(q("#l0-" + r), q("#cost0-" + r), 100 * r);
+              appear(q("#cost1-" + r), 700 + 180 * r);
+            }
+          }
+          if (animate && step === 9) {
+            for (let d = 0; d < 5; d++) {
+              appear(q("#full-v1-" + d), 250 + d * 250);
+            }
+          }
+          q("#c-say").textContent =
+            step > 0 && step < 6
+              ? days[step - 1] + " revenue £" + sum(step - 1)
+              : q("#c-count").textContent;
+        }
+        q("#c-next").onclick = () => move((step + 1) % 10);
+        q("#c-prev").onclick = () => move(Math.max(0, step - 1), false);
+        draw();
+      })();
+    </script>
+  </body>
+</html>

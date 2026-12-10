@@ -8,8 +8,17 @@
     throw Error("Needs all staged solution panels: " + live.id);
   const content = panel.cloneNode(true),
     student = opts.edition === "student";
+  if (!student) {
+    for (const shape of live.shapes) {
+      if (!shape.transcription?.printTex) continue;
+      const target = content.querySelector('[data-shape="' + CSS.escape(shape.id) + '"] .lesson-image-tex');
+      if (target) target.innerHTML = FMQ_SLIDE_RENDERER.imageContent(shape.transcription.printTex, {
+        math: value => katex.renderToString(value, {throwOnError:true})
+      });
+    }
+  }
   // Remove classroom-only media before the print document can load a remote frame.
-  for (const shape of live.shapes.filter(shape => shape.screenOnly && shape.media)) {
+  for (const shape of live.shapes.filter(shape => shape.screenOnly && (shape.media || shape.link))) {
     content.querySelector('[data-shape="' + CSS.escape(shape.id) + '"]')?.remove();
   }
   // Theory may be revealed in class but is given to pupils in their notes.
@@ -32,7 +41,8 @@
     if (!item) continue;
     const link = document.createElement("a");
     link.href =
-      "https://www.youtube.com/watch?v=" + encodeURIComponent(item.youtubeId);
+      "https://www.youtube.com/watch?v=" + encodeURIComponent(item.youtubeId) +
+      (Number.isSafeInteger(item.youtubeStart) && item.youtubeStart > 0 ? "&t=" + item.youtubeStart + "s" : "");
     link.textContent = item.alt || "Watch the video";
     link.style.cssText =
       "display:inline-block;font:33px Lesson,serif;color:#185688;text-decoration:underline";

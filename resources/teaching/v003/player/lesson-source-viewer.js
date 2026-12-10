@@ -97,6 +97,19 @@ function updateStatus(){
  window.luisaPearsonActivities?.(slide);
  window.luisaTeachingProgress?.(slide,step,counts,LUISA_CALCULUS.progress() || (slide.solutionPanels?.length > 1 && {current:counts.solution?solutionPage+1:0,total:slide.solutionPanels.length}));
  $('next-step').disabled=!LUISA_CALCULUS.pending()&&step>=slide.animation.steps.length&&!nextInteraction()&&!moreWorking();$('previous').disabled=position===0;$('next').disabled=position===refs.length-1;}
+document.addEventListener('click', event => {
+ const poster = event.target.closest('.lesson-video-poster');
+ if (!poster) return;
+ const frame = poster.parentElement.querySelector('iframe[data-video-src]');
+ if (!frame) return;
+ event.stopPropagation();
+ const url = new URL(frame.dataset.videoSrc);
+ url.searchParams.set('autoplay', '1');
+ frame.allow = 'autoplay; ' + frame.allow;
+ frame.src = url.href;
+ poster.remove();
+ frame.focus();
+});
 function setupChoices(){if(!slide.quizChoices)return;for(const id of [...slide.quizChoices.correct,...slide.quizChoices.incorrect]){const el=find(id);if(!el)continue;el.setAttribute('role','button');el.tabIndex=0;el.style.cursor='pointer';const choose=()=>{const ok=slide.quizChoices.correct.includes(id);el.style.background=ok?'#dff3e4':'#fce3e3';el.querySelectorAll('.lesson-drawing rect').forEach(r=>r.setAttribute('fill',ok?'#dff3e4':'#fce3e3'));el.dataset.result=ok?'correct':'incorrect';el.setAttribute('aria-label',(ok?'Correct: ':'Try again: ')+el.textContent);};el.onclick=choose;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}};}}
 function reset(){for(const id of timers)clearTimeout(id);timers=[];for(const animation of running)animation.cancel();running=[];step=0;counts={};lastPlayed=null;
  $('slide-region').classList.toggle('flow-mode',!!slide.flowLayout);

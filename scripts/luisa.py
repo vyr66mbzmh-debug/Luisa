@@ -219,6 +219,11 @@ TEACHING_VIEWERS = {
 }
 
 
+def standalone_account_menu(name):
+    # Embedded lesson demonstrations use the toolbar on their containing teaching page.
+    return name not in TEACHING_VIEWERS and not name.startswith('resources/teaching/v003/core-pure-1/animations/')
+
+
 def student_content(name, content, restricted_urls, restricted_hashes, root, *, staff=False):
     """Apply student-only interface and catalogue changes to a copied source blob."""
     path = Path(name)
@@ -340,7 +345,7 @@ def student_content(name, content, restricted_urls, restricted_hashes, root, *, 
                 text = re.sub(r'<a\b[^>]*>.*?</a\s*>', remove_restricted_anchor, text, flags=re.I|re.S)
                 text = re.sub(r'(<html\b[^>]*)(>)', r'\1 data-luisa-edition="student"\2', text, count=1, flags=re.I)
                 text = re.sub(r"""<a\b[^>]*href=["'][^"']*development-progress\.html(?:[?#][^"']*)?["'][^>]*>.*?</a>""", '', text, flags=re.I|re.S)
-            if name not in TEACHING_VIEWERS:
+            if standalone_account_menu(name):
                 logout = '../' * (len(path.parts) - 1) + 'logout'
                 teacher_toolbar = staff and name in LIBRARY_PAGES
                 identity = '' if teacher_toolbar else '<span class="luisa-account"><!--luisa-account-name--></span>'
@@ -573,7 +578,7 @@ def check_artifact(directory, profile, root=ROOT):
             path = directory / name
             if path.suffix.lower() in {'.html', '.json', '.js'}:
                 text = path.read_text(errors='ignore')
-                if path.suffix == '.html' and (text.count('class="luisa-signout"') != int(name not in TEACHING_VIEWERS) or
+                if path.suffix == '.html' and (text.count('class="luisa-signout"') != int(standalone_account_menu(name)) or
                         re.search(r'''href=["'][^"']*development-progress\.html''', text, re.I)):
                     raise ValueError('Student navigation is missing sign-out or exposes the development report: ' + name)
                 if re.search(r'(?:fmq-6d9\.pages\.dev|adazmq\.marlboroughcollege\.org|github\.com/vyr66mbzmh-debug/Luisa|classpad\.net/note/)', text, re.I):

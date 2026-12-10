@@ -437,7 +437,8 @@ class StudentAuthAcceptance(unittest.TestCase):
         with self.client.get('/teaching-lesson-viewer.html', base_url=host) as teaching:
             self.assertEqual(teaching.status_code, 200)
             frames = set(teaching.headers['Content-Security-Policy'].split(';')[0].split())
-            expected = {'frame-src', "'self'", 'https://www.youtube-nocookie.com/embed/6dTyOl1fmDo'}
+            expected = {'frame-src', "'self'", 'https://www.youtube-nocookie.com/embed/6dTyOl1fmDo',
+                        'https://www.youtube-nocookie.com/embed/5XNSXbFH4xY'}
             materials = {
                 'njaxwn74', 'cttvd57m', 'gfhubxxv', 'gzaf7wub', 'ntaberre',
                 'pjhujytg', 'sh6ctqrv', 'suytyfqa', 'urwjjsas', 'vpnwpepr', 'wfeqnxph',

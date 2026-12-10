@@ -150,7 +150,15 @@ window.luisaTeachingProgress = function (slide, animationIndex, counts, detail) 
 };
 
 window.luisaPearsonActivities = (() => {
-  let activeSlide, panel, launch;
+  let activeSlide, panel, launch, animationButton;
+  const animations = new Map([
+    ['rotation', 'Rotations in three dimensions'],
+    ['standings', 'Premier League standings'],
+    ['coffi-lab', 'Coffi Lab'],
+    ['determinant', 'The determinant and the inverse'],
+    ['inverse', 'Find an inverse'],
+    ['transpose', 'Transpose a matrix']
+  ]);
   function close() {
     panel?.close();
     panel?.remove();
@@ -160,7 +168,7 @@ window.luisaPearsonActivities = (() => {
     close();
     panel = document.createElement('dialog');
     panel.className = 'pearson-activity';
-    panel.setAttribute('aria-label', 'Pearson GeoGebra activity');
+    panel.setAttribute('aria-label', activities[0].local || 'Pearson GeoGebra activity');
     const bar = document.createElement('header');
     const worksheet = document.createElement('a');
     worksheet.target = '_blank';
@@ -176,6 +184,15 @@ window.luisaPearsonActivities = (() => {
     const area = document.createElement('div');
     function show() {
       const activity = activities[picker.selectedIndex];
+      if (activity.path) {
+        worksheet.hidden = true;
+        done.style.marginLeft = 'auto';
+        const frame = document.createElement('iframe');
+        frame.title = activity.title;
+        frame.src = activity.path;
+        area.replaceChildren(frame);
+        return;
+      }
       worksheet.href = 'https://www.geogebra.org/m/' + activity.worksheet;
       worksheet.textContent = 'Worksheet ↗';
       if (!navigator.onLine) {
@@ -190,7 +207,7 @@ window.luisaPearsonActivities = (() => {
     }
     picker.onchange = show;
     const connection = new AbortController();
-    for (const event of ['online', 'offline']) window.addEventListener(event, show, {signal: connection.signal});
+    for (const event of (activities[0].path ? [] : ['online', 'offline'])) window.addEventListener(event, show, {signal: connection.signal});
     const dialog = panel;
     const sourceSlide = activeSlide;
     dialog.addEventListener('close', () => {
@@ -212,6 +229,23 @@ window.luisaPearsonActivities = (() => {
     activeSlide = slide;
     close();
     launch?.remove();
+    animationButton?.remove();
+    const key = slide.matrixActivity?.mode;
+    if (animations.has(key)) {
+      const file = ['inverse', 'transpose'].includes(key) ? 'operations' : key;
+      const asset = 'animations/' + file + '.html';
+      if (slide.matrixActivity.asset !== asset) return;
+      const page = new URLSearchParams(location.search).get('slide');
+      const query = new URLSearchParams({page, mode:key});
+      const path = 'resources/teaching/v003/core-pure-1/' + asset + '?' + query;
+      animationButton = document.createElement('button');
+      animationButton.type = 'button';
+      animationButton.className = 'pearson-launch';
+      animationButton.textContent = 'Animation';
+      const title = animations.get(key);
+      animationButton.onclick = () => open([{title, local:title, path}]);
+      document.querySelector('.slide-actions').prepend(animationButton);
+    }
     const activities = (slide.pearsonActivities || []).filter(item =>
       /^[a-z0-9]{8}$/i.test(item.material) && /^[a-z0-9]{8}$/i.test(item.worksheet));
     if (!activities.length) return;

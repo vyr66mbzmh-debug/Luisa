@@ -549,9 +549,13 @@ def create_app(overrides: dict | None = None) -> Flask:
         ).split()
         teaching_frames = ' '.join(f'https://www.geogebra.org/calculator/{key}' for key in teaching_materials)
         frame_policy = {
+            'matrices-and-vectors.html': "frame-src " + " ".join(
+                f"https://www.youtube-nocookie.com/embed/{video}"
+                for video in ("fNk_zzaMoSs", "k7RM-ot2NWY", "kYB8IZa5AuE", "XkY2DOUCWMU", "rHLEWRxRGiM", "Ip3X9LOh2dk")
+            ) + "; ",
             'number-theory.html': ("frame-src https://www.youtube-nocookie.com/embed/QJYmyhnaaek "
                                    "https://www.youtube-nocookie.com/embed/sD0NjbwqlYw; "),
-            'teaching-lesson-viewer.html': f"frame-src 'self' https://www.youtube-nocookie.com/embed/6dTyOl1fmDo {complex_applet} {teaching_frames}; ",
+            'teaching-lesson-viewer.html': f"frame-src 'self' https://www.youtube-nocookie.com/embed/6dTyOl1fmDo https://www.youtube-nocookie.com/embed/5XNSXbFH4xY {complex_applet} {teaching_frames}; ",
             'v027-lesson-viewer.html': f"frame-src 'self' {complex_applet}; ",
             'pure1-native-viewer.html': "frame-src 'self' https://www.geogebra.org; ",
             'v026-lesson-viewer.html': "frame-src 'self' https://www.geogebra.org https://www.youtube-nocookie.com; ",
