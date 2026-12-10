@@ -1,17 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.15 -->
-## Luisa v1.15 handoff
+<!-- LUISA-REPORT-HANDOFF v1.16 -->
+## Luisa v1.16 handoff
 
-Pure Year 1 Chapter 14 again follows its original 54-slide sequence. The student and worked booklets have 27 pages each, and the exercise titles and question labels distinguish neighbouring problems.
+Multi-step classroom answers show how many steps are available and which step is on screen. Methods in calculus now works through both integrations by parts in Exercise 3A question 8 and identifies the lettered parts in the worked booklet.
 
-Classrooms can use the same ADA sign-in page as teachers and students. The room code and administrator-managed password work with device approval and one active classroom instance.
+The chapter reviews cover Algebraic methods and Binomial expansion in Pure Year 2, Matrices, Linear transformations, Proof by induction and Vectors in Core Pure 1, Polar coordinates in Core Pure 2, and Applications of forces, Further kinematics and Projectiles in Mechanics Year 2.
 
-Extensions now includes Number Theory, with videos on Pythagorean triples and the Riemann hypothesis.
+The issued Methods in calculus and Projectiles student booklets retain their original files and slide positions. The corresponding solutions follow the updated teaching.
 
-Year 2 Forces and friction and Core Pure Year 2 Volumes of revolution retain their original slide and booklet numbering. The review restored part (c) of Exercise 4D question 5 and separated question labels from the working.
+On slides with a matching Pearson construction, choose Pearson activity in the banner to explore it and Return to slide to resume. The printed examples and diagrams are available offline.
 
-Moments retains its earlier review evidence. Projectiles, Polar coordinates and Hyperbolic functions have had an initial inspection. Outstanding review work is tracked in [issue #226](https://github.com/vyr66mbzmh-debug/Luisa/issues/226). Token counts unavailable.
+Chapter and release checks are recorded in [issue #229](https://github.com/vyr66mbzmh-debug/Luisa/issues/229). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

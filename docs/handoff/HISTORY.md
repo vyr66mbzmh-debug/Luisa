@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.15 -->
+## Luisa v1.15 handoff
+
+Pure Year 1 Chapter 14 again follows its original 54-slide sequence. The student and worked booklets have 27 pages each, and the exercise titles and question labels distinguish neighbouring problems.
+
+Classrooms can use the same ADA sign-in page as teachers and students. The room code and administrator-managed password work with device approval and one active classroom instance.
+
+Extensions now includes Number Theory, with videos on Pythagorean triples and the Riemann hypothesis.
+
+Year 2 Forces and friction and Core Pure Year 2 Volumes of revolution retain their original slide and booklet numbering. The review restored part (c) of Exercise 4D question 5 and separated question labels from the working.
+
+Moments retains its earlier review evidence. Projectiles, Polar coordinates and Hyperbolic functions have had an initial inspection. Outstanding review work is tracked in [issue #226](https://github.com/vyr66mbzmh-debug/Luisa/issues/226). Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.14 -->
 ## Luisa v1.14 handoff
 

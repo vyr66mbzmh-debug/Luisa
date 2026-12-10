@@ -1,3 +1,10 @@
+## Luisa v1.16
+
+- Multi-step classroom answers show how many steps are available and which step is on screen. Methods in calculus now works through both integrations by parts in Exercise 3A question 8 and identifies the lettered parts in the worked booklet.
+- The chapter reviews cover Algebraic methods and Binomial expansion in Pure Year 2, Matrices, Linear transformations, Proof by induction and Vectors in Core Pure 1, Polar coordinates in Core Pure 2, and Applications of forces, Further kinematics and Projectiles in Mechanics Year 2.
+- The issued Methods in calculus and Projectiles student booklets retain their original files and slide positions. The corresponding solutions follow the updated teaching.
+- On slides with a matching Pearson construction, choose Pearson activity in the banner to explore it and Return to slide to resume. The printed examples and diagrams are available offline.
+
 ## Luisa v1.15
 
 - Pure Year 1 Chapter 14 again follows its original 54-slide sequence. The student and worked booklets have 27 pages each, and the exercise titles and question labels distinguish neighbouring problems.
