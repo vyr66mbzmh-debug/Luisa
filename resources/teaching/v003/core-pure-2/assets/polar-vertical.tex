@@ -1,0 +1,17 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}
+\definecolor{ink}{HTML}{183957}
+\definecolor{curve}{HTML}{1761A1}
+\definecolor{Secondary}{HTML}{A34326}
+\definecolor{region}{HTML}{D4E8F7}
+\begin{document}
+\begin{tikzpicture}[x=2.1121cm,y=2.1121cm,>=stealth,font=\small,text=ink,axis/.style={draw=ink!65,thin},curve/.style={draw=curve,line width=1.1pt},Secondary/.style={draw=Secondary,line width=1.1pt}]
+\draw[axis,->] (-0.4000,0.0000) -- (1.6500,0.0000);
+\draw[axis,->] (0.0000,-0.9000) -- (0.0000,1.4200);
+\node[below left] at (1.65,0) {$x$};
+\node[above] at (0,1.42) {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[curve] (1.0000,-0.8500) -- (1.0000,1.2100);
+\node[below right] at (1,0) {$a$};
+\end{tikzpicture}
+\end{document}
