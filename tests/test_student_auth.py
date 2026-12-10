@@ -436,9 +436,15 @@ class StudentAuthAcceptance(unittest.TestCase):
         self.assertEqual(self.client.get('/' + base + teacher_pdf, base_url=host).status_code, 404)
         with self.client.get('/teaching-lesson-viewer.html', base_url=host) as teaching:
             self.assertEqual(teaching.status_code, 200)
-            self.assertEqual(teaching.headers['Content-Security-Policy'].split(';')[0].split(),
-                             ['frame-src', "'self'", 'https://www.youtube-nocookie.com/embed/6dTyOl1fmDo',
-                              'https://www.geogebra.org/calculator/njaxwn74'])
+            frames = set(teaching.headers['Content-Security-Policy'].split(';')[0].split())
+            expected = {'frame-src', "'self'", 'https://www.youtube-nocookie.com/embed/6dTyOl1fmDo'}
+            materials = {
+                'njaxwn74', 'cttvd57m', 'gfhubxxv', 'gzaf7wub', 'ntaberre',
+                'pjhujytg', 'sh6ctqrv', 'suytyfqa', 'urwjjsas', 'vpnwpepr', 'wfeqnxph',
+                'xaqzuhfn', 'xhqernjx', 'xphszuzu', 'yc8xnqqg', 'yjytgwka', 'zvaywx4c',
+            }
+            expected.update('https://www.geogebra.org/calculator/' + key for key in materials)
+            self.assertEqual(frames, expected)
         with self.client.get('/' + base + student_pdf, base_url=host) as handout:
             self.assertNotIn('youtube-nocookie.com', handout.headers['Content-Security-Policy'])
             self.assertNotIn('geogebra.org', handout.headers['Content-Security-Policy'])

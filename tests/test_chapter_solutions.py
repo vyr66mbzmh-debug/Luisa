@@ -11,6 +11,21 @@ from offline_manifest import BOOK_ALIASES
 
 
 class ChapterSolutions(unittest.TestCase):
+    def test_issued_calculus_and_projectiles_remain_in_sync(self):
+        issued = [
+            ("core-pure-2", 3, 53, "CorePure2_Ch03_Methods_In_Calculus.pdf",
+             "50c40acee4deab065b5f1a3f668291ec1b79058fbc7a892d1874e255c3040d41"),
+            ("applied-year-2", 6, 29, "Mechanics2_Ch06_Projectiles.pdf",
+             "2b4b1b1d33d4e00c964130d7b387cfe7b55a9aabe8bea859076a007ce93bb6b1"),
+        ]
+        for book, chapter, count, filename, digest in issued:
+            with self.subTest(book=book, chapter=chapter):
+                root = ROOT / 'resources/teaching/v003' / book
+                slides = json.loads((root / f'chapter-{chapter:02}.json').read_bytes())['slides']
+                self.assertEqual([s['sourceSlide'] for s in slides], list(range(1, count + 1)))
+                for name in (filename, f'chapter-{chapter:02}.pdf'):
+                    self.assertEqual(hashlib.sha256((root / 'booklets' / name).read_bytes()).hexdigest(), digest)
+
     def test_exponentials_matches_issued_booklet(self):
         deck = json.loads((ROOT / 'resources/pure-year-1/v11/chapter-14.json').read_text())
         self.assertEqual([s['sourceSlide'] for s in deck['slides']], list(range(1, 55)))
@@ -37,6 +52,7 @@ class ChapterSolutions(unittest.TestCase):
         replacements += json.loads((ROOT / 'docs/evidence/v114-teaching-pdfs.json').read_text())['pdfs']
         replacements += json.loads((ROOT / 'docs/evidence/v115-exponentials.json').read_text())['pdfs']
         replacements += json.loads((ROOT / 'docs/evidence/v115-chapter-reviews.json').read_text())['pdfs']
+        replacements += json.loads((ROOT / 'docs/evidence/v116-chapter-reviews.json').read_text())['pdfs']
         latest = {}
         for replacement in replacements:
             path = replacement['path']
@@ -80,4 +96,4 @@ class ChapterSolutions(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(alias.read_bytes()).hexdigest(), record['booklet']['sha256'])
                     self.assertEqual(progress.count(f'<a href="{url}">Solutions</a>'), 1)
         self.assertEqual(len(seen), 62)
-        self.assertEqual(sum(r['solutions']['pages'] for r in evidence.values()), 1513)
+        self.assertEqual(sum(r['solutions']['pages'] for r in evidence.values()), 1520)

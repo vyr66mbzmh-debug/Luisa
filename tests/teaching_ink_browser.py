@@ -26,6 +26,25 @@ class TeachingInkBrowser(unittest.TestCase):
     def tearDownClass(cls):
         cls.browser.close();cls.pw.stop();cls.server.shutdown();cls.server.server_close();cls.thread.join()
 
+    def test_pearson_returns_to_keyboard_teaching(self):
+        page = self.browser.new_page()
+        try:
+            page.route('https://www.geogebra.org/**', lambda route: route.fulfill(body='<canvas></canvas>'))
+            page.goto(self.base + 'v026-lesson-viewer.html?book=maths-applied-year-2&chapter=7&slide=26')
+            for dismiss in ('Return to slide', 'Escape'):
+                page.get_by_role('button', name='Pearson activity').click()
+                if dismiss == 'Escape':
+                    page.keyboard.press('Escape')
+                else:
+                    page.get_by_role('button', name=dismiss).click()
+                page.wait_for_function("document.activeElement.id === 'slide-region'")
+                page.keyboard.press('Space')
+                self.assertEqual(page.locator('dialog:modal').count(), 0)
+                self.assertEqual(page.locator('.teaching-step-count').inner_text(), '1/5')
+                page.locator('#reset').click()
+        finally:
+            page.close()
+
     def test_grid_full_manual_undo_reset_and_rules(self):
         page=self.browser.new_page(reduced_motion='reduce')
         try:

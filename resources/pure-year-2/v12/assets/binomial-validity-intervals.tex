@@ -1,0 +1,12 @@
+\documentclass[tikz,border=3pt]{standalone}
+\definecolor{ink}{HTML}{183957}
+\begin{document}\begin{tikzpicture}[x=1.3cm,y=.6cm,>=stealth,ink,font=\small]
+\draw[->] (-2.5,0)--(3.0,0) node[right]{$x$};
+\foreach \n in {-2,-1,0,1,2} \draw (\n,-.13)--(\n,.13) node[below=4pt]{$\n$};
+\draw[thick] (-2,.8)--(2,.8);
+\draw[thick] (-1,1.6)--(1,1.6);
+\foreach \x/\y in {-2/.8,2/.8,-1/1.6,1/1.6}
+{\draw[fill=white,line width=1pt] (\x,\y) circle(2.6pt);}
+\node[right] at (2.15,.8){$|x|<2$};
+\node[right] at (2.15,1.6){$|x|<1$};
+\end{tikzpicture}\end{document}

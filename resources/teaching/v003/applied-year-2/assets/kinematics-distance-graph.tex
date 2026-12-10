@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[x=.64cm,y=.052cm,>=stealth,font=\large]
+\definecolor{ink}{HTML}{183957}
+\definecolor{blue}{HTML}{276EA8}
+\fill[blue!15] (0,0) -- plot[domain=0:4,samples=50] (\x,{10*\x-2*\x^(1.5)}) -- (4,0) -- cycle;
+\fill[blue!15] (4,0) -- plot[domain=4:8.4267,samples=48] (\x,{24-((\x-4)/2)^4}) -- cycle;
+\fill[orange!22] (8.4267,0) -- plot[domain=8.4267:10,samples=30] (\x,{24-((\x-4)/2)^4}) -- (10,0) -- cycle;
+\draw[->,ink] (-.3,0)--(10.75,0) node[right] {$t$ (s)};
+\draw[->,ink] (0,-60)--(0,33) node[above] {$v$ ($\rm m\,s^{-1}$)};
+\draw[blue,thick] plot[domain=0:4,samples=40] (\x,{10*\x-2*\x^(1.5)}) plot[domain=4:10,samples=65] (\x,{24-((\x-4)/2)^4});
+\draw[ink,densely dashed] (4,0)--(4,24);
+\node[below left] at (0,0) {$0$};\node[below] at (4,0) {$4$};\node[above right] at (8.43,0) {$T$};\node[below right] at (10,0) {$10$};
+\end{tikzpicture}
+\end{document}

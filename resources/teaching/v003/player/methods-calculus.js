@@ -131,9 +131,11 @@ function buildFlow(s){
    if(spec.asset)cell.classList.add('graphic-cell');
    if(!spec.asset&&s.reviewNotes[id]){
     const note=s.reviewNotes[id];
-    const sentence=s.fullReviewNotes?.includes(id)?note:note.split(/(?<=[.]) (?=[A-Z])/)[0];
+    const sentence=note;
     const bridge=document.createElement('div');bridge.className='classroom-working';
-    bridge.innerHTML=sentence.split('\n').map(flowText).join('<br>');node.prepend(bridge);
+    bridge.innerHTML=sentence.split('\n').map(flowText).join('<br>');
+    if(/^\([a-z]\)$/.test(label)){const part=document.createElement('strong');part.textContent=label+' ';bridge.prepend(part);}
+    node.prepend(bridge);
    }
   }
  }
@@ -158,12 +160,16 @@ function show(i,k) {
  states[i]={k,v,key};
  host.innerHTML='<div class="lesson-image-tex" style="font-size:34px;line-height:1.28;color:#1760a6"><strong>'+item[0]+'.</strong> '+rich(item[1])+(item[2]?eq(item[2]):'')+'</div><div class="work-graph" style="position:absolute;bottom:0;left:0;width:100%;height:49%"></div>';
  const text=host.firstChild;
+ const counter=document.createElement('span');counter.className='calculus-step';counter.textContent='Step '+(k+1)+' of '+p.steps.length;
+ text.prepend(counter);
  text.querySelectorAll('.katex-display').forEach(e=>e.style.margin='.35em 0');
  while((text.offsetHeight>host.clientHeight*.5||text.scrollWidth>host.clientWidth)&&parseFloat(text.style.fontSize)>25)text.style.fontSize=(parseFloat(text.style.fontSize)-.5)+'px';
  if(k===p.steps.length-1 && !item[2] && k>0){
   text.insertAdjacentHTML('beforeend',eq(p.steps[k-1][2]));
   while((text.offsetHeight>host.clientHeight*.51||text.scrollWidth>host.clientWidth)&&parseFloat(text.style.fontSize)>24)text.style.fontSize=(parseFloat(text.style.fontSize)-.5)+'px';
  }
+ const graphHeight=Math.max(0,Math.min(host.clientHeight*.49,host.clientHeight-text.offsetHeight-10));
+ host.querySelector('.work-graph').style.height=graphHeight+'px';
  const start=performance.now(),ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:750;
  function frame(now){if(states[i]?.key!==key||!host.isConnected)return;const t=ms?Math.min(1,(now-start)/ms):1;drawAt(i,old+(v-old)*t*t*(3-2*t),(i===1&&k===0)||k===p.steps.length-1);if(t<1)requestAnimationFrame(frame);}
  frame(start);
@@ -172,6 +178,11 @@ function closeGeo(){if(embedded){embedded.remove();embedded=null;}}
 window.LUISA_CALCULUS={
  mount(s){
   states={};active=null;current=s.calculusReview?s.sourceSlide:0;closeGeo();if(!current)return;pages=s.starterExamples||{};if(s.reviewColumns)buildFlow(s);
+  for(const [id,example] of Object.entries(pages)){
+   if(current===6 || example.steps.length<2)continue;
+   const cover=by('answer-'+id);
+   if(cover)cover.textContent=example.name+' · '+example.steps.length+' steps';
+  }
   const geo=by('geogebra');if(current!==3||!geo)return;
   const open=document.createElement('button');open.type='button';open.textContent='See it in GeoGebra';open.style.cssText='font:inherit;font-size:31px;background:white;color:#1760a6;text-decoration:underline;border:0;cursor:pointer';
   geo.replaceChildren(open);open.onclick=(e)=>{e.stopPropagation();if(embedded){closeGeo();open.textContent='See it in GeoGebra';return;}
@@ -179,6 +190,7 @@ window.LUISA_CALCULUS={
    const stage=by('work-2').parentElement;embedded.style.cssText+=';left:812px;top:190px;width:748px;height:535px';embedded.firstChild.style.transform='scale(.83)';stage.append(embedded);open.textContent='Return to the working';};
  },
  reveal(key,open){if(!/^answer-\d+$/.test(key)||current<3||current>6)return;const i=Number(key.slice(7));closeGeo();if(open){active=i;show(i,0);}else{delete states[i];active=null;}},
+ progress(){if(!current||current===6||!Object.keys(pages).length)return null;const id=active??Object.keys(pages)[0];return {current:states[id]?states[id].k+1:0,total:pages[id].steps.length};},
  pending(){return active!==null&&states[active].k+1<pages[active].steps.length;},
  advance(){if(!this.pending())return false;show(active,states[active].k+1);return true;}
 };

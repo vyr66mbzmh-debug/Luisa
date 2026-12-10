@@ -7784,6 +7784,54 @@
       "evidence": [
         "GitHub issue #226"
       ]
+    },
+    {
+      "id": "RES-229",
+      "scope": "All teaching revisions",
+      "requirement": "Show teachers the current step and total for multi-stage answers, with a visible cue before the first step. Explain each mathematical choice, substitution, integration and limit. Label worked subparts (a), (b), (c) on screen and on paper. Use diagrams and curves wherever they clarify the reasoning. Preserve issued student PDFs, pagination and teaching correspondence. If issue status is uncertain, ask the owner. Revise the worked edition to match.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instruction on 10 December 2026.",
+      "acceptance": [
+        "Check covered, intermediate, final and reset states. Compare each worked subpart and its printed label. For issued student booklets compare the PDF bytes against the published copy."
+      ],
+      "evidence": [
+        "GitHub issue #229",
+        "docs/evidence/v116-chapter-reviews.json"
+      ]
+    },
+    {
+      "id": "RES-229C",
+      "scope": "v1.16 teaching chapters",
+      "requirement": "Review Pure Year 2 Algebraic methods and Binomial expansion, Core Pure 1 Matrices, Linear transformations, Proof by induction and Vectors, Core Pure 2 Polar coordinates, and Mechanics Year 2 Applications of forces and Further kinematics. Review Methods in calculus and Projectiles using their existing printed student booklets.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instruction on 10 December 2026.",
+      "acceptance": [
+        "Check source wording, complete methods, diagrams, every reveal and the actual paper editions. For Exercise 3A Question 8 show both integrations by parts."
+      ],
+      "evidence": [
+        "GitHub issue #229",
+        "docs/evidence/v116-chapter-reviews.json"
+      ]
+    },
+    {
+      "id": "RES-229G",
+      "scope": "Pearson GeoGebra activities",
+      "requirement": "Embed relevant Pearson Pure, Statistics and Mechanics, and Core Pure activities in the named chapter revisions. Exempt Pure Year 1 Exponentials and logarithms, Year 2 Projectiles and Core Pure 2 Methods in calculus. Extend the search to other eligible chapters during future revisions.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instruction on 10 December 2026.",
+      "acceptance": [
+        "Match each embedded construction to its teaching point. Record chapters without a relevant supplied activity. Preserve usable static print and offline material."
+      ],
+      "evidence": [
+        "GitHub issue #229",
+        "docs/evidence/v116-chapter-reviews.json"
+      ]
     }
   ]
 }

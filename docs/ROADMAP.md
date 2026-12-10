@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Worked methods and interactive chapter resources v1.16
+
+Review eleven teaching chapters and preserve the two issued student booklets. The remaining Pearson chapter mappings are queued for future reviews. [Issue #229](https://github.com/vyr66mbzmh-debug/Luisa/issues/229).
+
 ## Classroom access and teaching updates v1.15
 
 Shared classroom sign-in, original Exponentials and logarithms slide positions, and Number Theory videos. [Issue #226](https://github.com/vyr66mbzmh-debug/Luisa/issues/226).
