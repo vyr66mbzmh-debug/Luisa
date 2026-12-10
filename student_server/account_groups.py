@@ -9,7 +9,7 @@ import click
 
 from flask import abort, g, redirect, render_template_string, request, send_file, url_for
 from .admin_view import ADMIN_PAGE
-from . import further_mechanics
+from . import further_mechanics, room_access
 
 
 from .group_schema import migrate
@@ -58,11 +58,11 @@ PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>
 <article class="card" style="padding:20px;margin:16px 0"><h2>Add {{ 'room' if rooms else 'external account' }}</h2><form method=post action="{{ url_for('group_add',category=category) }}">
 <input type=hidden name=_csrf value="{{ csrf }}"><label>{{ 'Room name' if rooms else 'Username or email' }}<input name=identifier required maxlength=254></label>
 <label>Name<input name=name maxlength=80></label>{% if not rooms %}<label>Access<select name=access><option value=student>Student</option><option value=teacher>Teacher</option></select></label>{% endif %}<button>Add</button></form></article>
-{% for row in rows %}<article class="card" style="padding:20px;margin:16px 0"><h2>{{ row.username }}</h2><p>{{ row.content_access|title }} access · {{ 'Active' if row.active else 'Access removed' }} · {{ row.display_signin }} · {{ row.signins }} entries<small>{{ row.session_detail }}</small></p>
+{% for row in rows %}<article class="card" style="padding:20px;margin:16px 0"><h2>{{ row.username[5:] if rooms else row.username }}</h2><p>{{ row.content_access|title }} access · {{ 'Active' if row.active else 'Access removed' }} · {{ row.display_signin }} · {{ row.signins }} entries<small>{{ row.session_detail }}</small></p>
 <form method=post action="{{ url_for('group_action',category=category) }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=identifier value="{{ row.username }}">
 <label>Name<input name=name value="{{ row.first_name or '' }}" maxlength=80></label>{% if not rooms %}<label>Access<select name=access>{% for access in ['student','teacher'] %}<option value={{ access }} {{ 'selected' if row.content_access==access else '' }}>{{ access|title }}</option>{% endfor %}</select></label>{% endif %}
 <button name=action value=details>Save details</button><button name=action value={{ 'remove' if row.active else 'restore' }}>{{ 'Remove access' if row.active else 'Restore access' }}</button><button name=action value=revoke>Revoke devices and sessions</button>{% if not rooms %}<button name=action value=password>Issue first password</button>{% endif %}</form>
-{% if rooms %}<p>Open <a href="{{ url_for('room_entry',room=row.username) }}">classroom setup</a> on the board, then approve its request below.</p>{% for device in devices if device.username==row.username %}<form method=post action="{{ url_for('room_device_action') }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=device value="{{ device.token_hash }}"><span>{{ device.label }} · {{ 'Approved' if device.approved else 'Awaiting approval' }}</span>{% if not device.approved %}<button name=action value=approve>Approve this browser</button>{% endif %}<button name=action value=revoke>Revoke</button></form>{% endfor %}{% endif %}</article>{% endfor %}</main></html>'''
+{% if rooms %}<form method=post action="{{ url_for('group_action',category=category) }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=identifier value="{{ row.username }}"><label>New room password<input type=password name=password minlength=7 maxlength=1024 required autocomplete=new-password></label><button name=action value=password>Set room password</button></form><p>Use the <a href="{{ url_for('login') }}">shared sign-in page</a> on the board. Approve a new browser below.</p>{% for device in devices if device.username==row.username %}<form method=post action="{{ url_for('room_device_action') }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=device value="{{ device.token_hash }}"><span>{{ device.label }} · {{ 'Approved' if device.approved else 'Awaiting approval' }}</span>{% if not device.approved %}<button name=action value=approve>Approve this browser</button>{% endif %}<button name=action value=revoke>Revoke</button></form>{% endfor %}{% endif %}</article>{% endfor %}</main></html>'''
 
 
 # Keep the established admin branding, password and sign-out controls in every directory.
@@ -72,7 +72,7 @@ PAGE = PAGE.replace(PAGE[PAGE.index('<header>'):PAGE.index('</header>')+9], ADMI
 
 def register(app, *, db, admin_only, require_csrf, base_context, new_session, establish,
              render_login, render_admin, staff_dir, digest_session, signin_summary,
-             utc_text, password_hasher, temporary_password, teaching_script):
+             utc_text, password_hasher, temporary_password, teaching_script, login_page):
     cookie = 'luisa_room_device'
 
     @app.cli.command('provision-groups')
@@ -97,6 +97,9 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
                 if not existing:
                     conn.execute("INSERT INTO staff_accounts(username,category,content_access,force_change) VALUES(?,'rooms','teacher',0)", (username,))
                     conn.execute('INSERT INTO teacher_directory VALUES(?,?)', (username, label))
+                    default = room_access.default_password(conn, username)
+                    if default and len(default) >= 7:
+                        conn.execute('INSERT INTO room_passwords VALUES(?,?)', (username, password_hasher.hash(default)))
             identity = data.get('external_teacher_username')
             if identity:
                 result = conn.execute("UPDATE staff_accounts SET category='external' WHERE username=? AND category IN ('teachers','external')", (identity,))
@@ -138,7 +141,7 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         require_csrf()
         identifier = request.form.get('identifier', '').strip()
         if category == 'rooms':
-            identifier = 'Room_' + identifier.removeprefix('Room_')
+            identifier = 'Room_' + room_access.code(identifier)
             if not re.fullmatch(r'Room_[A-Za-z0-9_-]{1,32}', identifier):
                 abort(400)
             access = 'teacher'
@@ -164,9 +167,16 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
             temporary_available,force_change) VALUES(?,?,?,?,?,?)''',
             (identifier, category, access, password_hasher.hash(password) if password else None,
              int(bool(password)), int(bool(password))))
+        notice = 'Account added.'
+        if category == 'rooms':
+            default = room_access.default_password(db(), identifier)
+            if default and len(default) >= 7:
+                db().execute('INSERT INTO room_passwords VALUES(?,?)', (identifier, password_hasher.hash(default)))
+            else:
+                notice = 'Room added. Set its password below before signing in.'
         db().execute('INSERT INTO teacher_directory VALUES(?,?)', (identifier, name))
         db().commit()
-        return group_page(category, 'Account added.', password)
+        return group_page(category, notice, password)
 
     @app.post('/admin/groups/<any(rooms,external):category>/action')
     @admin_only
@@ -192,9 +202,17 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         elif action in {'remove', 'restore'}:
             db().execute('UPDATE staff_accounts SET active=? WHERE username=?', (action == 'restore', identifier))
         elif action == 'password':
-            if category != 'external':
-                abort(400)
-            password = temporary_password(identifier, '', 'staff_accounts', 'username', 'staff_username')
+            if category == 'rooms':
+                chosen = request.form.get('password', '')
+                if not 7 <= len(chosen) <= 1024:
+                    db().rollback()
+                    return group_page(category, 'Choose a room password of at least seven characters.'), 400
+                db().execute('INSERT INTO room_passwords VALUES(?,?) ON CONFLICT(username) DO UPDATE SET password_hash=excluded.password_hash',
+                             (identifier, password_hasher.hash(chosen)))
+                db().execute('DELETE FROM room_bindings WHERE username=?', (identifier,))
+                db().execute('DELETE FROM sessions WHERE staff_username=?', (identifier,))
+            else:
+                password = temporary_password(identifier, '', 'staff_accounts', 'username', 'staff_username')
         if action in {'remove', 'revoke'}:
             db().execute('DELETE FROM sessions WHERE staff_username=?', (identifier,))
             db().execute('DELETE FROM room_devices WHERE username=?', (identifier,))
@@ -206,51 +224,67 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
     def room_device_action():
         require_csrf()
         token = request.form.get('device', '')
+        db().execute('BEGIN IMMEDIATE')
         if request.form.get('action') == 'approve':
             db().execute('UPDATE room_devices SET approved=1 WHERE token_hash=?', (token,))
         elif request.form.get('action') == 'revoke':
-            row = db().execute('SELECT username FROM room_devices WHERE token_hash=?', (token,)).fetchone()
+            row = db().execute('SELECT username FROM room_bindings WHERE token_hash=?', (token,)).fetchone()
             db().execute('DELETE FROM room_devices WHERE token_hash=?', (token,))
             if row:
                 db().execute('DELETE FROM sessions WHERE staff_username=?', (row['username'],))
         else:
             abort(400)
+        db().commit()
         return redirect(url_for('admin_home', role='rooms'))
 
-    ROOM = '''<!doctype html><html lang=en><meta name=viewport content="width=device-width,initial-scale=1"><title>Luisa classroom</title><link rel=icon href="{{ url_for('room_app_icon',size=192) }}">{% if approved %}<link rel=manifest href="{{ url_for('room_manifest') }}"><link rel=apple-touch-icon href="{{ url_for('room_app_icon',size=192) }}">{% endif %}
-    <style>body{font:20px system-ui;color:#183957;max-width:600px;margin:12vh auto;padding:20px}button,input{font:inherit;padding:12px}button{background:#183957;color:white;border:0;border-radius:8px}</style>
-    <h1>Luisa classroom</h1><p>{{ message }}</p><form method=post><input type=hidden name=_csrf value="{{ csrf }}">
-    {% if approved %}<button>Enter Luisa from Room {{ display_name }}</button>{% elif not pending %}<label>Room username <input name=room value="{{ room }}" required maxlength=40></label><button>Request approval</button>{% endif %}</form>
-    <p><a href="{{ url_for('login') }}">Personal sign in</a></p></html>'''
+    def room_sign_in(room, rate_key):
+        conn = db()
+        conn.execute('BEGIN IMMEDIATE')
+        valid = conn.execute("""SELECT 1 FROM room_passwords p JOIN staff_accounts a USING(username)
+            WHERE p.username=? AND a.active=1 AND a.category='rooms' AND p.password_hash=?""",
+            (room['username'], room['password_hash'])).fetchone()
+        if not valid:
+            conn.rollback()
+            return render_login(login_page, 'Sign-in failed. Check your details.'), 401
+        username = room['username']
+        bound = conn.execute('SELECT token_hash FROM room_bindings WHERE username=?', (username,)).fetchone()
+        if bound and bound['token_hash'] != room_access.device_hash():
+            conn.rollback()
+            return render_login(login_page, 'This room is in use on another board. Sign out there or ask an administrator to revoke access.'), 409
+        current = device()
+        new_cookie = None
+        if not current or current['username'] != username:
+            if current and room_access.binding(conn):
+                conn.rollback()
+                return render_login(login_page, 'Sign out of the current room on this board first.'), 409
+            new_cookie = secrets.token_urlsafe(32)
+            reference = secrets.token_hex(3).upper()
+            conn.execute('INSERT INTO room_devices VALUES(?,?,0,?,?)',
+                (sha256(new_cookie.encode()).hexdigest(), username, reference, utc_text()))
+        elif not current['approved']:
+            reference = current['label']
+        else:
+            if not bound:
+                conn.execute('INSERT INTO room_bindings VALUES(?,?,?)',
+                    (username, current['token_hash'], secrets.token_hex(32)))
+            token = room_access.session_for_board(conn, new_session, utc_text, signin_summary)
+            conn.commit()
+            g.luisa_session = {'must_change': False}
+            app.extensions['luisa_login_limiter'].succeeded(rate_key)
+            return establish(token)
+        conn.commit()
+        response = render_login(login_page, 'Awaiting administrator approval. Browser reference ' + reference + '. Sign in again after approval.')
+        if new_cookie:
+            response.set_cookie(cookie, new_cookie, secure=True, httponly=True, samesite='Strict',
+                max_age=31536000, path=app.config['SESSION_COOKIE_PATH'])
+        return response
 
     @app.route('/room', methods=['GET', 'POST'])
     def room_entry():
-        d = device()
-        room = request.values.get('room', '')
-        if request.method == 'POST':
-            # Public request uses the same signed login CSRF pair as ordinary sign-in.
-            if not app.extensions['room_login_csrf']():
-                abort(400)
-            if d and d['approved'] and d['active']:
-                token = new_session('staff', d['username'])
-                db().execute('UPDATE staff_accounts SET last_sign_in_utc=? WHERE username=?', (utc_text(), d['username']))
-                signin_summary.record(db(), 'staff_accounts', 'username', d['username'], digest_session(token))
-                g.luisa_session = {'must_change': False}
-                return establish(token)
-            account = db().execute("SELECT username FROM staff_accounts WHERE username=? COLLATE NOCASE AND category='rooms' AND active=1", (room,)).fetchone()
-            if not account:
-                return render_login(ROOM, 'Room unavailable.'), 400
-            if not d:
-                token = secrets.token_urlsafe(32)
-                label = secrets.token_hex(3).upper()
-                db().execute('INSERT INTO room_devices VALUES(?,?,0,?,?)', (sha256(token.encode()).hexdigest(), account['username'], label, utc_text()))
-                response = redirect(url_for('room_entry'))
-                response.set_cookie(cookie, token, secure=True, httponly=True, samesite='Strict', max_age=31536000, path=app.config['SESSION_COOKIE_PATH'])
-                return response
-        return render_login(ROOM, None, room=d['username'] if d else room,
-            approved=bool(d and d['approved'] and d['active']), pending=bool(d and not d['approved']),
-            display_name=(d['first_name'] or d['username'].removeprefix('Room_')) if d else '',
-            message=('Awaiting approval. Browser reference: ' + d['label']) if d and not d['approved'] else '')
+        # Legacy board bookmarks lead through the standard credentials form.
+        if room_access.binding(db()):
+            return redirect(url_for('index'))
+        return redirect(url_for('login'))
 
     @app.get('/room-client.js')
     def room_client():
@@ -288,7 +322,7 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
     @app.get('/room-pack')
     def room_pack():
         d = device()
-        if not d or not d['approved'] or not d['active'] or not is_room(db, g.luisa_session):
+        if not is_room(db, g.luisa_session) or not d or d['username'] != g.luisa_session['staff_username'] or not room_access.binding(db()):
             abort(403)
         return offline_pack(d['token_hash'][:16])
 
@@ -306,8 +340,7 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
 
     @app.get('/room-status')
     def room_status():
-        d = device()
-        if not d or not d['approved'] or not d['active']:
+        if not is_room(db, g.luisa_session) or not room_access.binding(db()):
             abort(403)
         return '', 204
 
@@ -336,3 +369,5 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         # A browser's implicit favicon request must not redirect to login and
         # rotate the login CSRF cookie while the user is completing the form.
         return room_app_icon(192)
+
+    return room_sign_in

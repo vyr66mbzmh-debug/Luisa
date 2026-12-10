@@ -9,3 +9,23 @@ def migrate(conn):
         token_hash TEXT PRIMARY KEY, username TEXT NOT NULL REFERENCES staff_accounts(username),
         approved INTEGER NOT NULL DEFAULT 0, label TEXT NOT NULL, requested TEXT NOT NULL)''')
 
+    conn.execute('''CREATE TABLE IF NOT EXISTS room_passwords (
+        username TEXT PRIMARY KEY REFERENCES staff_accounts(username) ON DELETE CASCADE,
+        password_hash TEXT NOT NULL)''')
+    conn.execute('''CREATE TABLE IF NOT EXISTS room_password_policy (
+        singleton INTEGER PRIMARY KEY CHECK(singleton=1), prefix TEXT NOT NULL)''')
+    first = not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='room_bindings'").fetchone()
+    conn.execute('''CREATE TABLE IF NOT EXISTS room_bindings (
+        username TEXT PRIMARY KEY REFERENCES staff_accounts(username) ON DELETE CASCADE,
+        token_hash TEXT NOT NULL UNIQUE REFERENCES room_devices(token_hash) ON DELETE CASCADE,
+        nonce TEXT NOT NULL)''')
+    if first:
+        # Retain the trusted browser for previously approved rooms with one unambiguous device.
+        conn.execute('''INSERT INTO room_bindings SELECT d.username, min(d.token_hash), hex(randomblob(32))
+            FROM room_devices d JOIN staff_accounts a USING(username)
+            WHERE d.approved=1 AND a.category='rooms' AND a.active=1
+            GROUP BY d.username HAVING count(*)=1''')
+        conn.execute('''DELETE FROM sessions WHERE staff_username IN
+            (SELECT username FROM staff_accounts WHERE category='rooms')
+            AND (staff_username NOT IN (SELECT username FROM room_bindings)
+            OR rowid NOT IN (SELECT max(rowid) FROM sessions GROUP BY staff_username))''')

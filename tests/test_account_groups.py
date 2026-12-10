@@ -39,25 +39,110 @@ class AccountGroups(unittest.TestCase):
     def test_room_requires_private_device_approval_and_can_be_revoked(self):
         f = self.f
         self.assertEqual(self.post('/admin/groups/rooms/add', {'identifier': 'ZZ', 'name': 'Test room'}).status_code, 200)
+        import sqlite3
+        from contextlib import closing
+        new_password = 'example'
+        def change(password):
+            return self.post('/admin/groups/rooms/action', {'identifier':'Room_ZZ', 'action':'password', 'password':password})
+        def login(board):
+            return f.post_form(board, '/login', {'email':'ZZ', 'password':new_password})
         board = f.app.test_client()
-        page = board.get('/room?room=Room_ZZ', base_url='https://ada.test')
-        result = f.post_form(board, '/room', {'room': 'Room_ZZ'}, page)
-        self.assertEqual(result.status_code, 302)
+        self.assertEqual(board.get('/room?room=Room_ZZ', base_url='https://ada.test').location, '/login')
+        self.assertEqual(change('short').status_code, 400)
+        self.assertEqual(change(new_password).status_code, 200)
+        self.assertEqual(f.sign_in('ZZ', 'invalid')[1].status_code, 401)
+        self.assertIn('Awaiting administrator approval', login(board).text)
         self.assertIn('/login', board.get('/', base_url='https://ada.test').location)
-        with f.app.app_context():
-            import sqlite3
-            conn = sqlite3.connect(f.db_path)
-            device = conn.execute('SELECT token_hash FROM room_devices').fetchone()[0]
-            conn.close()
-        self.post('/admin/room-device', {'device': device, 'action': 'approve'})
-        page = board.get('/room', base_url='https://ada.test')
-        self.assertIn('Enter Luisa from Room Test room', page.text)
-        result = f.post_form(board, '/room', {}, page)
-        self.assertEqual(result.location, '/')
+        with closing(sqlite3.connect(f.db_path)) as c:
+            device = c.execute('SELECT token_hash FROM room_devices').fetchone()[0]
+        self.post('/admin/room-device', {'device':device, 'action':'approve'})
+        self.assertEqual(login(board).location, '/')
         self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 200)
         self.assertEqual(board.get('/admin', base_url='https://ada.test').status_code, 403)
-        self.post('/admin/room-device', {'device': device, 'action': 'revoke'})
+        other = f.app.test_client()
+        self.assertEqual(login(other).status_code, 409)
+        self.assertEqual(other.get('/room', base_url='https://ada.test').location, '/login')
+        # A copied session cookie is insufficient without the registered browser cookie.
+        other.set_cookie('__Secure-LuisaSession', board.get_cookie('__Secure-LuisaSession', domain='ada.test').value, domain='ada.test',secure=True)
+        self.assertEqual(other.get('/room-pack', base_url='https://ada.test').status_code, 401)
+        board.delete_cookie('__Secure-LuisaSession', domain='ada.test')
+        self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 200)
+        with closing(sqlite3.connect(f.db_path)) as c:
+            self.assertEqual(c.execute('SELECT COUNT(*) FROM sessions WHERE staff_username=?', ('Room_ZZ',)).fetchone()[0], 1)
+        self.assertEqual(change('replacement').status_code, 200)
+        self.assertEqual(login(board).status_code, 401)
         self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 401)
+        new_password = 'replacement'
+        self.assertEqual(login(board).location, '/')
+        self.post('/admin/room-device', {'device':device, 'action':'revoke'})
+        self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 401)
+        self.assertIn('Awaiting administrator approval', login(other).text)
+
+    def test_new_room_uses_private_default_and_preserves_admin_changes(self):
+        import sqlite3
+        from contextlib import closing
+        with closing(sqlite3.connect(self.f.db_path)) as c, c:
+            c.execute('INSERT INTO room_password_policy VALUES(1,?)', ('local-',))
+        self.post('/admin/groups/rooms/add', {'identifier':'QR'})
+        board, result = self.f.sign_in('qr', 'local-qr')
+        self.assertIn('Awaiting administrator approval', result.text)
+        self.post('/admin/groups/rooms/action', {'identifier':'Room_QR','action':'password','password':'private fixture password'})
+        self.f.app.extensions['luisa_init_db']()
+        self.assertEqual(self.f.sign_in('QR','local-qr')[1].status_code,401)
+        self.assertIn('Awaiting administrator approval', self.f.sign_in('QR','private fixture password')[1].text)
+
+    def test_two_approved_browsers_cannot_claim_a_room_concurrently(self):
+        import sqlite3
+        from concurrent.futures import ThreadPoolExecutor
+        from contextlib import closing
+        self.post('/admin/groups/rooms/add', {'identifier':'ZZ'})
+        password = 'synthetic board password'
+        self.post('/admin/groups/rooms/action', {'identifier':'Room_ZZ','action':'password','password':password})
+        boards = [self.f.app.test_client(), self.f.app.test_client()]
+        def sign_in(board):
+            return self.f.post_form(board, '/login', {'email':'ZZ','password':password})
+        for board in boards:
+            self.assertIn('Awaiting administrator approval', sign_in(board).text)
+        with closing(sqlite3.connect(self.f.db_path)) as conn:
+            devices = [r[0] for r in conn.execute('SELECT token_hash FROM room_devices')]
+        for device in devices:
+            self.post('/admin/room-device', {'device':device,'action':'approve'})
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            responses = list(workers.map(sign_in, boards))
+        self.assertEqual(sorted(r.status_code for r in responses), [302,409])
+        winner = next(i for i,r in enumerate(responses) if r.status_code==302)
+        with closing(sqlite3.connect(self.f.db_path)) as conn:
+            csrf = conn.execute('SELECT csrf_token FROM sessions WHERE staff_username=?', ('Room_ZZ',)).fetchone()[0]
+        self.assertEqual(boards[winner].post('/logout',data={'_csrf':csrf},base_url='https://ada.test').location, '/login')
+        self.assertEqual(sign_in(boards[1-winner]).location,'/')
+        self.assertEqual(boards[winner].get('/room-pack',base_url='https://ada.test').status_code,401)
+
+    def test_private_provisioner_preserves_existing_hashes(self):
+        import sqlite3
+        import sys
+        import io
+        from contextlib import closing, redirect_stdout
+        from unittest.mock import patch
+        from scripts.release import room_passwords
+        from student_server.app import password_ok
+        self.post('/admin/groups/rooms/add', {'identifier':'ZZ'})
+        self.post('/admin/groups/rooms/add', {'identifier':'AB'})
+        self.post('/admin/groups/rooms/action', {'identifier':'Room_AB','action':'password','password':'teacher chosen'})
+        def simulate_remote(script):
+            with redirect_stdout(io.StringIO()) as output:
+                namespace = {}
+                exec(script,namespace)
+                namespace['c'].close()
+            return output.getvalue().encode()
+        with patch.object(room_passwords.private,'layout',return_value=str(self.f.db_path.parent)), patch.object(room_passwords.private,'remote_python',side_effect=simulate_remote), patch.object(sys,'argv',['provision']), patch.object(room_passwords.getpass,'getpass',return_value='fixture-'):
+            room_passwords.main()
+            with closing(sqlite3.connect(self.f.db_path)) as c:
+                before = dict(c.execute('SELECT * FROM room_passwords'))
+            room_passwords.main()
+            with closing(sqlite3.connect(self.f.db_path)) as c:
+                self.assertEqual(dict(c.execute('SELECT * FROM room_passwords')),before)
+        self.assertTrue(password_ok(before['Room_ZZ'],'fixture-zz'))
+        self.assertTrue(password_ok(before['Room_AB'],'teacher chosen'))
 
     def test_external_identifier_and_permission_changes_preserve_password(self):
         result = self.post('/admin/groups/external/add', {'identifier': 'visitor@example.net', 'name': 'Visitor', 'access': 'student'})

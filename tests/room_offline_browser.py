@@ -38,6 +38,7 @@ class RoomOfflineBrowser(unittest.TestCase):
             # the artifact (including these real icon bytes) has been built.
             f.app = fixtures.create_app({**f.app.config})
             f.post_form(f.admin, '/admin/groups/rooms/add', {'identifier': 'ZZ'})
+            f.post_form(f.admin, '/admin/groups/rooms/action', {'identifier':'Room_ZZ','action':'password','password':'synthetic board password'})
             cert, key = f.root/'test.crt', f.root/'test.key'
             subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-keyout',str(key),'-out',str(cert),'-days','1','-subj','/CN=localhost'], check=True, capture_output=True)
             requests = []
@@ -62,14 +63,18 @@ class RoomOfflineBrowser(unittest.TestCase):
                 context = browser.new_context(ignore_https_errors=True)
                 page = context.new_page()
                 page.goto(origin + '/room?room=Room_ZZ')
-                page.get_by_role('button', name='Request approval').click()
+                page.locator('[name=email]').fill('ZZ')
+                page.locator('[name=password]').fill('synthetic board password')
+                page.get_by_role('button',name='Sign in').click()
+                page.get_by_text('Awaiting administrator approval',exact=False).wait_for()
                 conn = sqlite3.connect(f.db_path)
                 device = conn.execute('SELECT token_hash FROM room_devices').fetchone()[0]
                 conn.close()
                 f.post_form(f.admin, '/admin/room-device', {'device': device, 'action': 'approve'})
-                page.reload()
-                self.assertEqual(page.locator('link[rel=manifest]').count(), 1)
-                page.get_by_role('button', name='Enter Luisa from Room ZZ').click()
+                page.locator('[name=email]').fill('ZZ')
+                page.locator('[name=password]').fill('synthetic board password')
+                page.get_by_role('button',name='Sign in').click()
+                page.locator('link[rel=manifest]').wait_for(state='attached')
                 page.wait_for_function("() => document.body.innerText.includes('Ready offline')", timeout=60000)
                 # Chrome's installation fetch omits the room session. It must
                 # receive actual metadata/icons, never a sign-in HTML redirect.
@@ -140,11 +145,13 @@ class RoomOfflineBrowser(unittest.TestCase):
                 checked = page.evaluate("async csrf => (await fetch('preferences',{method:'POST',body:new URLSearchParams({_csrf:csrf,last:'courses'})})).status", code)
                 self.assertEqual(checked, 204)
                 signed_out = page.evaluate("async csrf => (await fetch('logout',{method:'POST',body:new URLSearchParams({_csrf:csrf})})).url", code)
-                self.assertTrue(signed_out.endswith('/room'))
-                context.set_offline(True)
-                page.goto(origin + '/')
-                self.assertEqual(page.evaluate('window.verifiedQuestion'), 'second')
-                context.set_offline(False)
+                self.assertTrue(signed_out.endswith('/login'))
+                self.assertFalse(page.evaluate("async () => (await caches.keys()).some(k=>k.startsWith('luisa-room-'))"))
+                page.goto(origin + '/login')
+                page.locator('[name=email]').fill('ZZ')
+                page.locator('[name=password]').fill('synthetic board password')
+                page.get_by_role('button',name='Sign in').click()
+                page.wait_for_function("() => document.body.innerText.includes('Ready offline')", timeout=60000)
                 f.post_form(f.admin, '/admin/room-device', {'device': device, 'action': 'revoke'})
                 page.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
                 for _ in range(200):
