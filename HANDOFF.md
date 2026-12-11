@@ -1,20 +1,12 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.21 -->
-## Luisa v1.21 handoff
+<!-- LUISA-REPORT-HANDOFF v1.22 -->
+## Luisa v1.22 handoff
 
-On ADA, signed-in school pupils and internal teachers can use Maths Challenges practice and past papers. Internal teachers can also open mentoring sheets.
+The Cloudflare teaching activity is staged. Local browser verification covers mentoring, practice, past papers and solutions. Issue #249 tracks the publication scope for the school-restricted material. Configure the verified companion origin in the release specification and verify the actual site before announcing publication.
 
-The activity requires a connection to ADA. Mathematical and accessibility review items are tracked under EXT-247.
-
-The pack is staged separately with a release fingerprint. Confirm teacher and pupil access on ADA before sending the two-host release report.
-
-Token counts unavailable.
+[Release evidence](https://github.com/vyr66mbzmh-debug/Luisa/issues/249). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
-
-## Pending v1.22 Maths Challenges
-
-The Cloudflare owner activity entry and separate Pages staging command are on the v1.22 branch. The local browser check covers mentoring, practice, papers and solutions. Pack files stay outside Git. Issue #249 tracks the publication scope for the school-restricted material. Configure the verified companion origin in the release specification and verify the actual site before announcing publication.
 
 ## Tooling, access and where everything lives
 
