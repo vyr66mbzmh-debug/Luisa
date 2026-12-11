@@ -1,3 +1,9 @@
+## Luisa v1.19
+
+- Core Pure Year 2 Polar Coordinates page 13 traces the cardioid through the five table angles. Select Show rolling coin to follow the same point on the moving rim.
+- GeoGebra activities use the Classic construction view, including worksheets with separate controls and 3D diagrams. Use the navy Open in link to visit the activity on GeoGebra.
+- Further Kinematics page 3 presents Vector Motion without its former GeoGebra activity.
+
 ## Luisa v1.18
 
 - Sixteen Pearson GeoGebra constructions open inside their teaching slides across six chapters. Pupils can use each model alongside the question and its working.

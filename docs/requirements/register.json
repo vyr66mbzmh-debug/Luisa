@@ -7967,7 +7967,7 @@
       "scope": "All GeoGebra constructions embedded in Luisa lessons",
       "requirement": "Keep the construction’s authored left-hand controls visible and usable throughout interaction.",
       "priority": "P1",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not_checked",
       "origin": "Owner reports the left-hand controls disappearing across topics and slides, 11 December 2026. Examples include Core Pure 1 Linear Transformations viewer slide 46 and Vectors. GitHub issue #241.",
       "acceptance": [
@@ -7983,7 +7983,7 @@
       "scope": "All GeoGebra constructions embedded in Luisa lessons",
       "requirement": "Treat changes to each embedded construction as temporary work on the current slide. Leave without a save or leave confirmation, discard the edits and load the authored initial state on return.",
       "priority": "P1",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not_checked",
       "origin": "Owner instructions, 11 December 2026; GitHub issue #241.",
       "acceptance": [
@@ -7999,7 +7999,7 @@
       "scope": "GeoGebra activity links throughout Luisa",
       "requirement": "Present the words “Open in” immediately followed by a recognisable GeoGebra icon. Use one accessible hyperlink to the corresponding activity. On a teaching slide, place it with the model in the slide body.",
       "priority": "P1",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not_checked",
       "origin": "Owner instructions, 11 December 2026; GitHub issue #241.",
       "acceptance": [
@@ -8008,6 +8008,36 @@
       ],
       "evidence": [
         "GitHub issue #241"
+      ]
+    },
+    {
+      "id": "RES-243",
+      "scope": "Core Pure Year 2 Polar Coordinates, page 13",
+      "requirement": "Trace the cardioid from the table of values, with an optional rolling coin.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner, GitHub issue #243",
+      "acceptance": [
+        "Advance one quarter turn at a time and reveal the radius. Switching the coin on or off preserves both position and table."
+      ],
+      "evidence": [
+        "GitHub issue #243"
+      ]
+    },
+    {
+      "id": "RES-244",
+      "scope": "Mechanics Year 2 Further Kinematics, page 3",
+      "requirement": "Remove the GeoGebra position under constant velocity activity.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner, GitHub issue #244",
+      "acceptance": [
+        "The question and reveals work, and page 6 keeps its own model."
+      ],
+      "evidence": [
+        "GitHub issue #244"
       ]
     }
   ]

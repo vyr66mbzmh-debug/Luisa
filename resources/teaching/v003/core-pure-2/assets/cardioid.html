@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cardioid construction</title><style>
+@font-face{font-family:Lesson;src:local('Georgia')}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:white;color:#173850;font:24px/1.17 Lesson,Georgia,serif}
+#cardioid-in-motion{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto auto 2.45em;gap:8px;padding:4px 12px}
+.plot{width:100%;height:100%}.guide{stroke:#81919a;opacity:.65}.letters{fill:#173850;font:italic 13px Georgia,serif}
+.radius,.direction,.arc,.spoke,.rolling{stroke:#986218}.spoke{stroke-width:2}.trail{stroke:#163f69}.point{fill:#163f69;stroke:white;stroke-width:1}
+.fixed{fill:#eef3f6;stroke:#718491;fill-opacity:.6}.rolling{fill:#dcaf61;fill-opacity:.2}
+table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-family:Georgia,serif}
+th,td{font-weight:normal;padding:3px 4px}thead{border-bottom:1px solid #acbac3}tbody th,thead th:first-child{font-style:italic}
+.values,.viz-controls,.form-label{display:flex;align-items:center;justify-content:center;gap:18px}.values{font-variant-numeric:tabular-nums}
+.form-range{width:77%;accent-color:#23496b}.form-check{display:inline-flex;align-items:center;gap:5px}.form-check input{width:22px;height:22px;accent-color:#23496b}
+button{color:#193c58;background:#edf3f7;border:1px solid #8da7b7;border-radius:5px;padding:6px 12px;font:inherit;cursor:pointer}
+.btn-primary{background:#193c58;color:white}.notes{text-align:center}.form-range,button,input,label{touch-action:manipulation}
+</style></head><body><div id="cardioid-in-motion">
+  <div class="viz-row" hidden>
+    <h3><math aria-label="r equals a times one plus cosine theta"><mi>r</mi><mo>=</mo><mi>a</mi><mo>(</mo><mn>1</mn><mo>+</mo><mi mathvariant="normal">cos</mi><mi>θ</mi><mo>)</mo></math></h3>
+  </div>
+  <svg class="plot" viewBox="0 0 360 310" role="img" aria-label="Polar diagram of a cardioid traced by a moving point">
+    <g class="guide" fill="none" stroke-width="0.7"><circle cx="125" cy="155" r="87"/><path d="M22 155H329m-5 -3 5 3 -5 3 M125 298V11m-3 5 3 -5 3 5"/></g>
+    <g class="letters"><text x="113" y="174">O</text><text x="210" y="174">a</text><text x="294" y="174">2a</text></g>
+    <g class="coins" visibility="hidden"><circle cx="168.5" cy="155" r="43.5" class="fixed"/><circle class="rolling" r="43.5"/><line class="spoke"/></g>
+    <path class="trail" fill="none" stroke-width="3.3" stroke-linecap="round"/>
+    <line class="direction" x1="125" y1="155" stroke-dasharray="3 4"/>
+    <line class="radius" x1="125" y1="155" stroke-width="2.4"/>
+    <path class="arc" fill="none" stroke-width="1.5"/>
+    <circle cx="125" cy="155" r="2.6" fill="currentColor"/><circle class="point" r="4.6"/>
+  </svg>
+  <table class="table table-sm" aria-label="Table of values at quarter turns"><thead><tr><th>θ</th><th>0</th><th>π/2</th><th>π</th><th>3π/2</th><th>2π</th></tr></thead><tbody><tr><th>r</th><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+  <div class="values"><output class="angle"></output><output class="length"></output></div>
+  <label class="form-label">Angle <input class="form-range" aria-label="Polar angle in degrees" type="range" min="0" max="360" step="1" value="0"></label>
+  <div class="viz-controls"><button type="button" class="btn btn-primary play">Next angle</button><button type="button" class="btn reset">Restart</button><label class="form-check"><input class="form-check-input" type="checkbox"><span class="form-check-label">Show rolling coin</span></label></div>
+  <div class="notes" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('cardioid-in-motion'), el=s=>root.querySelector(s);
+  const coin=el('[type="checkbox"]'), slider=el('[type="range"]'), play=el('.play'), notes=el('.notes');
+  const pi=Math.PI, unit=87, ox=125, oy=155;
+  const angles=['0','π/2','π','3π/2','2π'], lengths=['2a','a','0','a','2a'];
+  const prompts=['Start on the initial line. Where will the point be after a quarter turn?',
+    'Directly above the pole. What happens to the radius on the way to π?',
+    'The point reaches the pole. Which side of the initial line will it trace next?',
+    'Directly below the pole. Predict the radius after the last quarter turn.',
+    'Back at the starting point. The two halves are reflections in the initial line.'];
+  let deg=0, frame=0, target=0;
+  function point(d) {
+    const t=d*pi/180, r=unit*(1+Math.cos(t));
+    return [ox+r*Math.cos(t),oy-r*Math.sin(t)];
+  }
+  function set(selector,attrs) { const n=el(selector); for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v); }
+  function draw() {
+    const t=deg*pi/180,c=Math.cos(t),s=Math.sin(t),[x,y]=point(deg), idx=deg/90;
+    const exact=Number.isInteger(idx);
+    el('.angle').textContent=(exact?'θ = '+angles[idx]:'θ ≈ '+(deg/180).toFixed(2)+'π')+' ('+Math.round(deg)+'°)';
+    root.querySelectorAll('td').forEach((cell,i)=>cell.textContent=deg>=90*i?lengths[i]:'—');
+    el('.length').textContent=exact?'r = '+lengths[idx]:'r ≈ '+(1+c).toFixed(2)+'a';
+    const path=['M'+point(0).join(' ')];
+    for(let i=2;i<deg;i+=2) path.push('L'+point(i).join(' '));
+    path.push('L'+x+' '+y); set('.trail',{d:path.join(' ')});
+    set('.point',{cx:x,cy:y});set('.radius',{x2:x,y2:y});
+    const ray=Math.max(35,unit*(1+c)+10);
+    set('.direction',{x2:ox+ray*c,y2:oy-ray*s});
+    const arcAngle=Math.min(t,2*pi-.00001);
+    set('.arc',{d:deg?'M143 155 A18 18 0 '+(deg>180?1:0)+' 0 '+(ox+18*Math.cos(arcAngle))+' '+(oy-18*Math.sin(arcAngle)):''});
+    const cx=ox+unit*(.5+c), cy=oy-unit*s;
+    set('.coins',{visibility:coin.checked?'visible':'hidden'}); set('.rolling',{cx,cy});
+    set('.spoke',{x1:cx,y1:cy,x2:x,y2:y});
+    slider.value=Math.round(deg);
+    slider.setAttribute('aria-valuetext',Math.round(deg)+' degrees');
+    play.textContent=frame?'Pause':deg===360?'Replay':'Next angle';
+  }
+  function describe() {
+    notes.textContent=Number.isInteger(deg/90)?prompts[deg/90]:'Predict the radius at the next quarter turn.';
+  }
+  function stop(){cancelAnimationFrame(frame);frame=0;}
+  function reset(){stop();deg=0;draw();describe();}
+  play.onclick=()=>{
+    if(frame){stop();draw();describe();return;}
+    if(deg===360) deg=0;
+    target=Math.min(360,(Math.floor(deg/90)+1)*90);
+    const from=deg, start=performance.now(); notes.textContent='';
+    function advance(now){
+      deg=Math.min(target,from+(now-start)*.032);
+      if(deg===target){frame=0;describe();}else frame=requestAnimationFrame(advance);
+      draw();
+    }
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){deg=target;draw();describe();}
+    else {frame=requestAnimationFrame(advance);draw();}
+  };
+  slider.oninput=()=>{stop();deg=Number(slider.value);draw();describe();};
+  el('.reset').onclick=reset; coin.onchange=draw; reset();
+})();
+</script>
+</body></html>

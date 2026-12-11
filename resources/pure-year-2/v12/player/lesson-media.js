@@ -7,14 +7,30 @@ window.mountLessonMedia = function (slide, find) {
     if (!shape.media) continue;
     const host = find(shape.id);
     const {type, id} = shape.media;
+    if (type === 'cardioid' && host) {
+      if (!new URLSearchParams(location.search).has('printPanels')) {
+        const frame = document.createElement('iframe');
+        frame.title = 'Build the cardioid from the table of values';
+        frame.className = 'cardioid-construction';
+        frame.src = 'resources/teaching/v003/core-pure-2/assets/cardioid.html';
+        host.append(frame);
+        host.classList.add('cardioid-host');
+      }
+      continue;
+    }
     const movie = type === 'youtube';
     if (!host || !(movie ? /^[\w-]{11}$/ : /^[a-z0-9]{8}$/i).test(id)) continue;
     const link = document.createElement('a');
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.className = 'lesson-media-link';
-    link.href = movie ? 'https://www.youtube.com/watch?v=' + id : 'https://www.geogebra.org/calculator/' + id;
-    link.textContent = movie ? 'Open in YouTube ↗' : 'Open in GeoGebra ↗';
+    link.href = movie ? 'https://www.youtube.com/watch?v=' + id : 'https://www.geogebra.org/classic/' + id;
+    if (movie) link.textContent = 'Open in YouTube ↗';
+    else {
+      link.classList.add('geogebra-activity-link');
+      link.setAttribute('aria-label', 'Open in GeoGebra');
+      link.innerHTML = 'Open in <img src="assets/luisa/geogebra-gold.png" alt="">';
+    }
     const worksheet = !movie && /^[a-z0-9]{8}$/i.test(shape.media.worksheet || '');
     if (worksheet) {
       host.classList.add('lesson-worksheet-media');
@@ -25,20 +41,20 @@ window.mountLessonMedia = function (slide, find) {
       frame.className = 'lesson-media-frame';
       frame.title = movie ? 'Film clip from 21' : shape.media.title || 'Newton–Raphson interactive diagram';
       frame.allowFullscreen = true;
+      if (!movie) frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
       frame.allow = movie ? 'autoplay; encrypted-media; fullscreen' : 'fullscreen';
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
       frame.src = movie ? 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1' :
-                          'https://www.geogebra.org/calculator/' + id + '?embed';
-      if (worksheet) {
+                          'https://www.geogebra.org/classic/' + id + '?embed';
+      if (!movie) {
         // Keep the worksheet's authored coordinate range at every board size.
-        frame.style.width = shape.media.width + 'px';
-        frame.style.height = shape.media.height + 'px';
-        let scale = shape.box.w / shape.media.width;
-        if (shape.media.fit === 'contain') {
-          // Leave the worksheet link below the model without cropping its controls.
-          scale = Math.min(scale, (shape.box.h - 48) / shape.media.height);
-          frame.style.left = (shape.box.w - shape.media.width * scale) / 2 + 'px';
-        }
+        const width = shape.media.width || 1060;
+        const height = shape.media.height || 663;
+        frame.style.width = width + 'px';
+        frame.style.height = height + 'px';
+        const scale = Math.min(shape.box.w / width, (shape.box.h - 48) / height);
+        frame.style.left = (shape.box.w - width * scale) / 2 + 'px';
+        frame.style.transformOrigin = 'top left';
         frame.style.transform = 'scale(' + scale + ')';
       }
       host.append(frame);

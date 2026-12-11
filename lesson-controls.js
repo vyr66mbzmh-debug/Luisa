@@ -382,3 +382,11 @@
   if (typeof module !== 'undefined') module.exports = api;
   root.LUISA_CONTROLS = api;
 })(typeof window === 'undefined' ? globalThis : window);
+
+// A browser-history restore can revive an iframe with its edited construction.
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  for (const frame of document.querySelectorAll('iframe[src^="https://www.geogebra.org/"]')) {
+    frame.src = frame.src;
+  }
+});

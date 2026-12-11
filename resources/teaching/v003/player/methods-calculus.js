@@ -199,9 +199,9 @@ window.LUISA_CALCULUS={
    if(cover)cover.textContent=example.name+' · '+example.steps.length+' steps';
   }
   const geo=by('geogebra');if(current!==3||!geo)return;
-  const open=document.createElement('button');open.type='button';open.textContent='See it in GeoGebra';open.style.cssText='font:inherit;font-size:31px;background:white;color:#1760a6;text-decoration:underline;border:0;cursor:pointer';
-  geo.replaceChildren(open);open.onclick=(e)=>{e.stopPropagation();if(embedded){closeGeo();open.textContent='See it in GeoGebra';return;}
-   embedded=document.createElement('div');embedded.style.cssText='position:absolute;inset:0;background:white;z-index:4';embedded.innerHTML='<iframe src="https://www.geogebra.org/calculator/vpnwpepr?embed" allowfullscreen title="Improper integrals" style="border:0;width:900px;height:580px;transform-origin:top left"></iframe>';
+  const open=document.createElement('button');open.type='button';open.textContent='Show construction';open.style.cssText='font:inherit;font-size:31px;background:white;color:#1760a6;text-decoration:underline;border:0;cursor:pointer';
+  const external=document.createElement('a');external.className='geogebra-activity-link';external.href='https://www.geogebra.org/m/qreevwmr';external.target='_blank';external.rel='noopener noreferrer';external.setAttribute('aria-label','Open in GeoGebra');external.innerHTML='Open in <img src="assets/luisa/geogebra-gold.png" alt="">';geo.replaceChildren(open,external);open.onclick=(e)=>{e.stopPropagation();if(embedded){closeGeo();open.textContent='Show construction';return;}
+   embedded=document.createElement('div');embedded.style.cssText='position:absolute;inset:0;background:white;z-index:4';embedded.innerHTML='<iframe sandbox="allow-scripts allow-same-origin" src="https://www.geogebra.org/classic/vpnwpepr?embed" allowfullscreen title="Improper integrals" style="border:0;width:900px;height:580px;transform-origin:top left"></iframe>';
    const stage=by('work-2').parentElement;embedded.style.cssText+=';left:812px;top:190px;width:748px;height:535px';embedded.firstChild.style.transform='scale(.83)';stage.append(embedded);open.textContent='Return to the working';};
  },
  reveal(key,open){if(!/^answer-\d+$/.test(key)||current<3||current>6)return;const i=Number(key.slice(7));closeGeo();if(open){active=i;show(i,0);}else{delete states[i];active=null;}},

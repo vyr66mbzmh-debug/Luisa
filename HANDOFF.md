@@ -1,24 +1,16 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.18 -->
-## Luisa v1.18 handoff
+<!-- LUISA-REPORT-HANDOFF v1.19 -->
+## Luisa v1.19 handoff
 
-Sixteen Pearson GeoGebra constructions open inside their teaching slides across six chapters. Pupils can use each model alongside the question and its working.
+Core Pure Year 2 Polar Coordinates page 13 traces the cardioid through the five table angles. Select Show rolling coin to follow the same point on the moving rim.
 
-Core Pure 1 Matrices page 10 introduces the special matrices in two taps. Page 21 shows both fx-CG100 methods and seven independently revealed answers.
+GeoGebra activities use the Classic construction view, including worksheets with separate controls and 3D diagrams. Use the navy Open in link to visit the activity on GeoGebra.
 
-Matrices pages 59 and 60 teach six configurations of three planes, one worked system at a time. The booklets keep the 67 teaching page numbers.
+Further Kinematics page 3 presents Vector Motion without its former GeoGebra activity.
 
-Pure Year 2 Algebraic Methods uses consistent question and solution labels, a single exam-style title and a four-step proof of partial fractions with repeated factors across pages 43 and 44.
-
-The Activities directory displays Maths Challenges with its UKMT mark.
-
-See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/238). Token counts unavailable.
+See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/241). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
-
-## Next release requirements
-
-GeoGebra requirements RES-241A–C are planned in [#241](https://github.com/vyr66mbzmh-debug/Luisa/issues/241). Audit left-hand controls and discard construction edits on slide exit across all embeds. Use the owner-approved Navy enamel design (option 2), with “Open in” and the gold GeoGebra mark on one navy pill matching the banner.
 
 ## Tooling, access and where everything lives
 

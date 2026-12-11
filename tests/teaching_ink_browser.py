@@ -35,7 +35,8 @@ class TeachingInkBrowser(unittest.TestCase):
             for _ in range(2):
                 model = page.locator('#slide-content [data-shape="pearson-construction"] iframe')
                 model.wait_for()
-                self.assertIn('/calculator/zvaywx4c?embed', model.get_attribute('src'))
+                self.assertIn('/classic/zvaywx4c?embed', model.get_attribute('src'))
+                self.assertEqual(set(model.get_attribute('sandbox').split()), {'allow-scripts', 'allow-same-origin'})
                 self.assertEqual(page.locator('header .pearson-launch, dialog:modal').count(), 0)
                 button = model.content_frame.get_by_role('button')
                 button.filter(has_text='1').wait_for()
@@ -53,6 +54,27 @@ class TeachingInkBrowser(unittest.TestCase):
             page.locator('.lesson-media-frame').wait_for()
             page.locator('#next').click()
             page.wait_for_function("!document.querySelector('[data-shape=pearson-construction]')")
+        finally:
+            page.close()
+
+    def test_cardioid_table_and_coin_share_one_construction(self):
+        page = self.browser.new_page(reduced_motion='reduce')
+        page.route('https://www.geogebra.org/**', lambda route: route.abort())
+        try:
+            page.goto(self.base + 'teaching-lesson-viewer.html?book=further-core-pure-2&chapter=5&slide=13')
+            page.get_by_role('button', name='Build the cardioid').click()
+            activity = page.frame_locator('iframe.cardioid-construction')
+            coin = activity.get_by_label('Show rolling coin')
+            self.assertFalse(coin.is_checked())
+            for index in range(1, 5):
+                activity.get_by_text('Next angle', exact=True).click()
+                trace = activity.locator('.trail').get_attribute('d')
+                coin.set_checked(index % 2 == 1)
+                self.assertEqual(activity.locator('input[type=range]').input_value(), str(90 * index))
+                self.assertEqual(activity.locator('.trail').get_attribute('d'), trace)
+                self.assertEqual(activity.locator('.coins').get_attribute('visibility'),
+                                 'visible' if index % 2 else 'hidden')
+            self.assertEqual(activity.locator('td').all_inner_texts(), ['2a', 'a', '0', 'a', '2a'])
         finally:
             page.close()
 

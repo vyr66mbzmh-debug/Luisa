@@ -686,7 +686,7 @@ def check_classroom_updates(page, url, role):
             assert response.ok and response.body() == checked_artifact_bytes(role, path), path
     slide = 'teaching-lesson-viewer.html?book=further-core-pure-2&chapter=1&slide=60'
     response = page.goto(url + slide, wait_until='domcontentloaded')
-    frame_url = 'https://www.geogebra.org/calculator/njaxwn74'
+    frame_url = 'https://www.geogebra.org/classic/njaxwn74'
     expect(page.locator('iframe.lesson-media-frame')).to_have_attribute('src', frame_url + '?embed')
     expect(page.locator('a.lesson-media-link')).to_have_attribute('href', 'https://www.geogebra.org/m/nyj9vsad')
     if role in ('staff', 'student'):

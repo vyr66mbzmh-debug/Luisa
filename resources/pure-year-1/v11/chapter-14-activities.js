@@ -83,11 +83,11 @@ window.LuisaChapter14 = (() => {
     }
     function specialBase() {
       const rows=[['1','0'],['1.5','0.41(1.5^x)'],['2','0.69(2^x)'],['2.5','0.92(2.5^x)'],['3','1.10(3^x)'],['3.5','1.25(3.5^x)']];
-      const url='https://www.geogebra.org/material/iframe/id/bajx8km2/width/1780/height/1410/sdz/true/smb/false/stb/false/sfsb/true';
-      const diagram=navigator.onLine ? '<div class="frame-viewport"><iframe class="frame" title="GeoGebra: gradient of an exponential" allowfullscreen referrerpolicy="no-referrer" src="'+url+'"></iframe></div>' :
+      const url='https://www.geogebra.org/classic/bajx8km2?embed';
+      const diagram=navigator.onLine ? '<div class="frame-viewport"><iframe sandbox="allow-scripts allow-same-origin" class="frame" title="GeoGebra: gradient of an exponential" allowfullscreen referrerpolicy="no-referrer" src="'+url+'"></iframe></div>' :
         '<img class="frame" src="'+activityImage+'" alt="Static view of the exponential gradient diagram">';
       root.classList.add('special-base');
-      const diagramLink='<a class="frame-link" href="https://www.geogebra.org/classic/bajx8km2" target="_blank" rel="noopener noreferrer">See it in <img src="assets/luisa/geogebra-gold.png" width="29" height="29" alt=""> GeoGebra</a>';
+      const diagramLink='<a class="frame-link geogebra-activity-link" aria-label="Open in GeoGebra" href="https://www.geogebra.org/classic/bajx8km2" target="_blank" rel="noopener noreferrer">Open in <img src="assets/luisa/geogebra-gold.png" width="29" height="29" alt=""></a>';
       root.innerHTML=note(copy(1))+'<div class="cols compact"><div class="stack"><table><tr><th>'+math('y')+'</th><th>'+math('\\mathrm dy/\\mathrm dx')+' (approx.)</th></tr>'+
         rows.map(([a,r])=>'<tr>'+values([math(a+'^x'),math(r)])+'</tr>').join('')+'</table>'+note(copy(3))+cover(copy(4),'Special base')+'</div>'+
         '<div class="stack">'+diagram+diagramLink+'<p class="diagram-key">'+math('f(x)=a^x')+'　'+math("f\\prime(x)=a^x\\ln a")+'</p></div></div>';
