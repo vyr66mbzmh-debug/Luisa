@@ -816,8 +816,12 @@ def check_maths_challenges(page, url, role):
     page.goto(url + 'maths-challenges/index.html')
     if role == 'owner' and urlsplit(main_url).hostname in ('localhost', '127.0.0.1', '::1'):
         public_site = json.loads((ROOT / 'release.json').read_text())['publicBaseUrl'].rstrip('/')
-        for path in ('/extensions', '/extensions.html'):
-            page.route(public_site + path, lambda r: r.fulfill(status=302, headers={'Location': main_url + 'extensions.html'}), times=1)
+        def preview_return(route):
+            response = route.fetch(max_redirects=0)
+            assert response.status == 302
+            assert response.headers['location'] in (public_site + '/extensions.html', public_site + '/extensions')
+            route.fulfill(status=302, headers={'Location': main_url + 'extensions.html'})
+        page.route(url + 'extensions.html', preview_return, times=1)
     page.locator('a[href="../extensions.html"]').click()
     expect(page).to_have_url(re.compile(re.escape(main_url) + r'extensions(?:\.html)?/?$'))
     expect(page.locator('a[href$="maths-challenges/index.html"]')).to_be_visible()
