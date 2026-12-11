@@ -7886,6 +7886,51 @@
         "GitHub issue #238",
         "tests/teaching_ink_browser.py"
       ]
+    },
+    {
+      "id": "RES-235",
+      "scope": "Core Pure Year 1 Matrices",
+      "requirement": "Show the square matrix on entry to Matrices page 10. On the first tap add the zero matrix and the two-dimensional identity. On the second tap add the three-dimensional identity.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, December 2026.",
+      "acceptance": [
+        "Previously visible definitions and examples persist. Reset starts with the square matrix."
+      ],
+      "evidence": [
+        "GitHub issue #235"
+      ]
+    },
+    {
+      "id": "RES-236",
+      "scope": "Core Pure Year 1 Matrices",
+      "requirement": "Use the approved fx-CG100 preview on Matrices page 21, including the supplied calculator image, the two side-by-side methods and all seven questions.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, December 2026.",
+      "acceptance": [
+        "Open each of the seven solutions independently. Verify both booklet editions and the comparison of AB with BA."
+      ],
+      "evidence": [
+        "GitHub issue #236"
+      ]
+    },
+    {
+      "id": "RES-237",
+      "scope": "Core Pure Year 1 Matrices",
+      "requirement": "Show four worked systems of simultaneous equations on Matrices page 59, one at a time, and two coincident-plane cases on page 60, also one at a time.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, December 2026.",
+      "acceptance": [
+        "Distinguish a unique point, a sheaf, a prism and a parallel pair. Compare one free parameter with two. Include the examples in the corresponding numbered booklet panels."
+      ],
+      "evidence": [
+        "GitHub issue #237"
+      ]
     }
   ]
 }

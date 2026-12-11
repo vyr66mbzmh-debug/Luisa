@@ -2,6 +2,17 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.17 -->
+## Luisa v1.17 handoff
+
+Core Pure 1 Matrices includes the rotating cube, Coffi Lab, determinant, inverse and transpose demonstrations inside the slides. Use the controls beside the working to advance each demonstration.
+
+Page 48 pairs the two Casio fx-CG100 transpose methods with the embedded Casio Education UK tutorial. Pages 59–60 compare six configurations of planes. The student and solutions booklets follow the 67 teaching pages.
+
+Extensions groups mathematical explorations and classroom activities. Matrices and Vectors includes the first six chapters of Grant Sanderson’s Essence of linear algebra.
+
+See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/232). Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.16 -->
 ## Luisa v1.16 handoff
 

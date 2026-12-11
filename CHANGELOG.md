@@ -1,3 +1,9 @@
+## Luisa v1.18
+
+- Sixteen Pearson GeoGebra constructions open inside their teaching slides across six chapters. Pupils can use each model alongside the question and its working.
+- Core Pure 1 Matrices page 10 introduces the special matrices in two taps. Page 21 shows both fx-CG100 methods and seven independently revealed answers.
+- Matrices pages 59 and 60 teach six configurations of three planes, one worked system at a time. The booklets keep the 67 teaching page numbers.
+
 ## Luisa v1.17
 
 - Core Pure 1 Matrices includes the rotating cube, Coffi Lab, determinant, inverse and transpose demonstrations inside the slides. Use the controls beside the working to advance each demonstration.

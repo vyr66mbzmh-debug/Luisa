@@ -1,20 +1,16 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.17 -->
-## Luisa v1.17 handoff
+<!-- LUISA-REPORT-HANDOFF v1.18 -->
+## Luisa v1.18 handoff
 
-Core Pure 1 Matrices includes the rotating cube, Coffi Lab, determinant, inverse and transpose demonstrations inside the slides. Use the controls beside the working to advance each demonstration.
+Sixteen Pearson GeoGebra constructions open inside their teaching slides across six chapters. Pupils can use each model alongside the question and its working.
 
-Page 48 pairs the two Casio fx-CG100 transpose methods with the embedded Casio Education UK tutorial. Pages 59–60 compare six configurations of planes. The student and solutions booklets follow the 67 teaching pages.
+Core Pure 1 Matrices page 10 introduces the special matrices in two taps. Page 21 shows both fx-CG100 methods and seven independently revealed answers.
 
-Extensions groups mathematical explorations and classroom activities. Matrices and Vectors includes the first six chapters of Grant Sanderson’s Essence of linear algebra.
+Matrices pages 59 and 60 teach six configurations of three planes, one worked system at a time. The booklets keep the 67 teaching page numbers.
 
-See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/232). Token counts unavailable.
+See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/238). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
-
-## Pending release correction · Pearson models
-
-Issue #238 restores the standard slide banner and embeds the sixteen Pearson constructions where their mathematics is taught. The working branch uses the existing lesson-media renderer. The original booklets and the static lesson figures are retained.
 
 ## Tooling, access and where everything lives
 
