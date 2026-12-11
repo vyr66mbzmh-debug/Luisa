@@ -507,6 +507,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     check_classroom_updates(p, url, role)
     if role == 'owner':
         check_further_mechanics(p, url, role)
+        check_maths_challenges(p, url, role)
     ok(f'{role} live manifest, assets, textbook topics, mobile, marks, mixed and condensed print, restore passed')
 
 
@@ -763,6 +764,22 @@ def check_moments(page, url, role):
     ok(f'{role} Moments lesson, multipart reveal order and both booklet fingerprints verified')
 
 
+def check_maths_challenges(page, url, role):
+    page.goto(url + 'extensions.html')
+    entry = page.locator('a[href$="maths-challenges/index.html"]')
+    if role == 'owner':
+        assert entry.count() == 0
+    else:
+        entry.click()
+        expect(page.locator('a[href="practice.html"]')).to_be_visible()
+        assert page.locator('a[href="training.html"]').count() == int(role == 'staff')
+        for name in ('practice.js', 'papers-data.js', 'training.js'):
+            response = live_get(page, url + 'maths-challenges/' + name)
+            assert response.status == (404 if role == 'student' and name == 'training.js' else 200)
+            assert 'no-store' in response.headers['cache-control']
+    ok(f'{role} Maths Challenges access passed')
+
+
 def check_further_mechanics(page, url, role):
     prefix = 'resources/teaching/v003/further-mechanics-1/'
     fingerprints = json.loads((ROOT / 'docs/evidence/further-mechanics-1.json').read_text())['files']
@@ -1005,13 +1022,14 @@ def main():
                     p.locator('button[type=submit],button').first.click()
                     expect(p).not_to_have_url(re.compile(r'/login'))
                     paper(p, url, role, totals, qa_papers, out, rev, version)
+                    check_maths_challenges(p, url, role)
                     check_further_mechanics(p, url, role)
                     p.locator('.luisa-signout').click()
                     expect(p).to_have_url(url + 'login')
                     assert live_get(p, url + 'papers.js', max_redirects=0).status == 302
                     c.close()
                 guest = browser.new_context().new_page()
-                for path in ['resources/teaching/v003/further-mechanics-1/textbook/chapter-01.pdf', 'resources/teaching/v003/further-mechanics-1/chapter-01.json', 'papers.html', 'papers.js', 'exam-catalogue.json', 'content/exams/edexcel-9ma0-01-2025-june.json',
+                for path in ['maths-challenges/practice.html', 'maths-challenges/training.js', 'resources/teaching/v003/further-mechanics-1/textbook/chapter-01.pdf', 'resources/teaching/v003/further-mechanics-1/chapter-01.json', 'papers.html', 'papers.js', 'exam-catalogue.json', 'content/exams/edexcel-9ma0-01-2025-june.json',
                              'resources/exams/edexcel-9ma0-01-2025-june/q07-figure.svg', 'content/exams/edexcel-9fm0-02-2024-june.json']:
                     assert live_get(guest, url + path, max_redirects=0).status == 302, path
                 assert live_get(guest, url + 'admin', max_redirects=0).status in (302, 403)

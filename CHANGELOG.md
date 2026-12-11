@@ -1,3 +1,8 @@
+## Luisa v1.21
+
+- On ADA, signed-in school pupils and internal teachers can use Maths Challenges practice and past papers. Internal teachers can also open mentoring sheets.
+- The activity requires a connection to ADA. Mathematical and accessibility review items are tracked under EXT-247.
+
 ## Luisa v1.20
 
 - The name wheel is available on Luisa banners, including the course entrance, lessons, Extensions and the Pirate Game.

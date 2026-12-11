@@ -20,7 +20,7 @@ async function pin(id, name) {
 }
 const forbidden = url => !url.href.startsWith(self.registration.scope) ||
   (url.pathname !== new URL('room-client.js',self.registration.scope).pathname &&
-  /^(?:randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:[/?]|$)|logout(?:[/?]|$)|change-password|preferences|recent-chapters|session-status|teacher-(?:pack|status)|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length)));
+  /^(?:maths-challenges(?:[/?]|$)|randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:[/?]|$)|logout(?:[/?]|$)|change-password|preferences|recent-chapters|session-status|teacher-(?:pack|status)|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length)));
 const progressKey = new URL('room-progress', self.registration.scope).href;
 async function savedProgress() {
   if(!(await caches.keys()).includes(metadata))return null;
@@ -156,7 +156,7 @@ async function update(queue=true) {
           }
           transferTotal++;
         }
-        const asset = await fetch(url, {cache: 'no-store', redirect: 'error'});
+        const asset = await fetch(url, {cache: 'no-store', redirect: 'error', headers: {'X-Luisa-Offline-Pack': '1'}});
         if (!asset.ok) throw Error('download');
         const bytes = await asset.clone().arrayBuffer();
         // HTML is decorated by the authenticated gateway. Other bytes must match the release.
@@ -251,6 +251,7 @@ self.addEventListener('fetch', event => {
           if(admission.status===401){await lockPersonal();return response;}
         }
       }
+      if (url.pathname === new URL('extensions.html', self.registration.scope).pathname) return response;
       if (event.request.mode === 'navigate' && response.ok && selected) {
         const releaseCache = await caches.open(selected.name);
         const pageUrl = new URL(url); pageUrl.search = '';

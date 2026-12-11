@@ -103,6 +103,8 @@ def source_files(root=ROOT, text_only=False):
 
 
 def is_public(name):
+    if name == 'ukmt-preparation.html':
+        return False
     p = Path(name)
     return not any(x.startswith('.') for x in p.parts) and ((len(p.parts) == 1 and (p.suffix in PUBLIC_SUFFIXES or p.name in PUBLIC_JSON or p.name in {'_headers', '_redirects'})) or (len(p.parts) > 1 and p.parts[0] in PUBLIC_DIRS))
 
@@ -538,6 +540,8 @@ def check_artifact(directory, profile, root=ROOT):
     if manifest.get('edition') != profile:
         raise ValueError(f'Expected {profile} artifact, got {manifest.get("edition")}')
     files = set(manifest.get('files', {}))
+    if any(n.startswith(('maths-challenges/', 'ukmt-local/')) or n == 'ukmt-preparation.html' for n in files):
+        raise ValueError('Private Maths Challenges content in static edition')
     wheel_files = {'assets/luisa/al-wheel.json', 'assets/luisa/name-wheel.js'}
     expected_wheel_files = wheel_files if profile == 'owner' else set()
     if files.intersection(wheel_files) != expected_wheel_files:

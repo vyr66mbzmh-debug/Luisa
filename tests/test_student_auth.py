@@ -168,6 +168,56 @@ class StudentAuthAcceptance(unittest.TestCase):
         self.post_form(client, '/admin/password', form, client.get('/admin/password', base_url='https://ada.test'))
         self.assertEqual(client.get('/admin', base_url='https://ada.test').status_code, 200)
 
+    def test_maths_challenges_access_EXT_247(self):
+        pack = self.root / 'school-resources/maths-challenges'
+        pack.mkdir(parents=True)
+        landing = ('<!--luisa-teacher-exam--><a href="training.html">Training</a><!--/luisa-teacher-exam-->'
+                   '<a href="practice.html">Practice</a>')
+        (pack / 'index.html').write_text(landing)
+        shared = ('practice.html', 'paper.html', 'paper.js', 'papers-data.js', 'library/test/sample.pdf',
+                  'papers/test/sample.webp')
+        mentoring = ('training.html', 'present.html', 'training.js', 'present.js', 'level-3.js',
+                     'img/sample.png', 'mentoring/test/sample.pdf')
+        for name in (*shared, *mentoring):
+            target = pack / name
+            target.parent.mkdir(exist_ok=True, parents=True)
+            target.write_bytes(b'fixture')
+        root = Path(__file__).resolve().parents[1]
+        (self.build / 'extensions.html').write_bytes((root / 'extensions.html').read_bytes())
+        manifest = self.build / 'build-manifest.json'
+        data = json.loads(manifest.read_text())
+        data['files']['extensions.html'] = {}
+        manifest.write_text(json.dumps(data))
+        app = create_app(self.app.config)
+        password = 'Example-school-passphrase'
+        encoded = PasswordHasher().hash(password)
+        self.add('02340')
+        with closing(sqlite3.connect(self.db_path)) as conn, conn:
+            conn.execute('UPDATE accounts SET password_hash=? WHERE school_number=?', (encoded, '02340'))
+            for username, category, access in [('teacher', 'teachers', 'teacher'), ('visitor', 'external', 'teacher'),
+                                               ('visitor.pupil', 'external', 'student')]:
+                conn.execute('INSERT INTO staff_accounts(username,password_hash,force_change,category,content_access)'
+                             ' VALUES(?,?,0,?,?)', (username, encoded, category, access))
+        host = 'https://ada.test'
+        prefix = '/maths-challenges/'
+        href = 'href="' + prefix + 'index.html"'
+        self.assertEqual(app.test_client().get(prefix + 'practice.html', base_url=host).location, '/login')
+        for username, allowed, teacher in [('02340@marlboroughcollege.org', True, False), ('teacher', True, True),
+                                           ('visitor', False, False), ('visitor.pupil', False, False)]:
+            client = app.test_client()
+            self.assertEqual(self.post_form(client, '/login', {'email': username, 'password': password}).status_code, 302)
+            self.assertEqual(href in client.get('/extensions.html', base_url=host).text, allowed)
+            self.assertNotIn(href, client.get('/extensions.html', base_url=host, headers={'X-Luisa-Offline-Pack':'1'}).text)
+            home = client.get(prefix + 'index.html', base_url=host)
+            self.assertEqual(home.status_code, 200 if allowed else 404)
+            self.assertEqual('href="training.html"' in home.text, teacher)
+            self.assertEqual('href="practice.html"' in home.text, allowed)
+            for name in (*shared, *mentoring, 'unlisted.html'):
+                with self.subTest(user=username, resource=name), client.get(prefix + name, base_url=host) as response:
+                    accepted = allowed and name in shared or teacher and name in mentoring
+                    self.assertEqual(response.status_code, 200 if accepted else 404)
+                    self.assertIn('no-store', response.headers['Cache-Control'])
+
     def test_licensed_chapters_are_selected_by_authenticated_role(self):
         staff_dir = self.root / 'staff-library'
         staff_dir.mkdir()
