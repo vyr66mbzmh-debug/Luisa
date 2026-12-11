@@ -7969,10 +7969,10 @@
       "priority": "P1",
       "implementation": "planned",
       "verification": "not_checked",
-      "origin": "Owner instructions, 11 December 2026; GitHub issue #241.",
+      "origin": "Owner reports the left-hand controls disappearing across topics and slides, 11 December 2026. Examples include Core Pure 1 Linear Transformations viewer slide 46 and Vectors. GitHub issue #241.",
       "acceptance": [
-        "Audit all existing embedded GeoGebra pages, including legacy integrations. Reproduce the reported cases on Core Pure 1 Linear Transformations viewer slide 46 and the Vectors slides.",
-        "Record the controls supplied by each construction. Check first click/tap, slider changes and dragging at board and tablet sizes. Confirm the same controls remain visible, usable and within the frame."
+        "Inventory every Luisa teaching slide containing a GeoGebra construction across all topics, including legacy integrations. Test each occurrence in its own slide layout, even when two slides reuse the same model.",
+        "Record the topic, viewer slide number, construction and result for each occurrence. Check its authored left-hand controls before interaction and after first click or tap, repeated interaction, slider changes and dragging at board and tablet sizes. Confirm the controls remain visible, usable and within the frame. Mark constructions without authored left-hand controls as not applicable."
       ],
       "evidence": [
         "GitHub issue #241"
