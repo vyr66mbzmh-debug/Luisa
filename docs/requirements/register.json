@@ -7332,7 +7332,7 @@
       "verification": "partially_checked",
       "origin": "Owner-approved design and publication instruction 5 December 2026, GitHub issue #202",
       "acceptance": [
-        "Only internal teachers and approved Rooms receive randomiser controls, scripts, class data or draw endpoints. Deny students, External accounts even with teacher content permission, admin-as-teaching session and public Cloudflare. Keep real data and exports outside Git and artifacts.",
+        "Only eligible internal teachers and approved Rooms access ADA randomiser controls, rosters and draw endpoints. Deny students, External accounts and admin-as-teaching sessions. Keep private data and exports outside Git and artifacts. The separate Cloudflare display-only exception is NAV-245.",
         "Gold roulette icon immediately left of GeoGebra on library and teaching pages. Opening visibly animates the first draw after initial wheel paint; subsequent spins animate too. Class label sits left of selector. One bottom row contains Allow repeats (unchecked initially) and Edit class, with no remaining-count or reset-time labels.",
         "Server atomically selects an eligible pupil and shares temporary round state for each class/lesson across teacher and classroom sessions. Exclude drawn pupils until all have been chosen or 40 minutes from round start; allow repeats explicitly. No permanent pupil draw history or analytics. Online coordinated draws fail closed on connectivity loss; classroom content packs remain usable offline.",
         "Admin previews and refreshes ISAMS teacher timetable and set-list XLSX imports, with documented export steps, validation and explicit apply. Preserve private manually edited preferred names/assignments during refresh; reconcile changes explicitly. Imports never create or alter login accounts/passwords. Teachers can set up and edit their assigned classes.",
@@ -8041,6 +8041,22 @@
       ],
       "evidence": [
         "GitHub issue #244"
+      ]
+    },
+    {
+      "id": "NAV-245",
+      "scope": "Luisa teaching banners and temporary Cloudflare class wheel",
+      "requirement": "Offer the name wheel across Luisa banners and default Cloudflare to the six AL classes during the ADA outage.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner, GitHub issue #245",
+      "acceptance": [
+        "Publish only simplified class labels and ADA display names. Use preferred first names and the minimum surname letters needed for duplicates within each class. Keep all source rosters and school numbers private.",
+        "The Cloudflare wheel opens with six classes, spins on opening and remembers draws on that device. Keep ADA eligibility and shared draws. Use existing banners without adding a second bar."
+      ],
+      "evidence": [
+        "GitHub issue #245"
       ]
     }
   ]

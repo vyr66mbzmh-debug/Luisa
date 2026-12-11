@@ -439,7 +439,7 @@ def register(app, *, db, require_csrf, base_context, admin_only):
         return redirect(url_for('picker_admin_editor'))
 
     def decorate(html):
-        if not actor() or 'geogebra.org' not in html:
+        if not actor() or not re.search(r'<header\b|role=[\"\']banner[\"\']', html, re.I):
             return html
         config = json.dumps(dict(root=url_for('picker_meta').removesuffix('meta'), csrf=base_context())).replace('<', '\\u003c')
         snippet = '<script id="luisa-picker-config" type="application/json">'+config+'</script><script defer src="'+url_for('picker_script')+'"></script>'

@@ -439,6 +439,10 @@ def build(root=ROOT, output=None, profile='owner'):
         name, content = owner_page(name, content)
         if profile == 'owner' and Path(name).suffix == '.html' and len(Path(name).parts) == 1:
             content = content.replace(b'</head>', b'<script defer src="automatic-downloads.js"></script></head>', 1)
+        if profile == 'owner' and name.endswith('.html') and re.search(rb'<header\b|role=["\']banner["\']', content, re.I):
+            prefix = '../' * (len(Path(name).parts) - 1)
+            tag = f'<script defer src="{prefix}assets/luisa/name-wheel.js" data-roster="{prefix}assets/luisa/al-wheel.json"></script>'
+            content = content.replace(b'</head>', tag.encode() + b'</head>', 1)
         target = output / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
@@ -446,6 +450,12 @@ def build(root=ROOT, output=None, profile='owner'):
     from print_downloads import prepare_print_downloads
     prepare_print_downloads(output, entries)
     if profile == 'owner':
+        from wheel_snapshot import install as install_wheel_snapshot
+        install_wheel_snapshot(output, entries)
+        wheel = (root / 'scripts/owner-wheel.js').read_bytes() + b'\n' + (root / 'student_server/randomiser-client.js').read_bytes()
+        wheel_path = 'assets/luisa/name-wheel.js'
+        (output / wheel_path).write_bytes(wheel)
+        entries[wheel_path] = {'sha256': hashlib.sha256(wheel).hexdigest(), 'bytes': len(wheel)}
         from offline_manifest import generate
         generate(output, entries, version)
     revision = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
@@ -528,6 +538,10 @@ def check_artifact(directory, profile, root=ROOT):
     if manifest.get('edition') != profile:
         raise ValueError(f'Expected {profile} artifact, got {manifest.get("edition")}')
     files = set(manifest.get('files', {}))
+    wheel_files = {'assets/luisa/al-wheel.json', 'assets/luisa/name-wheel.js'}
+    expected_wheel_files = wheel_files if profile == 'owner' else set()
+    if files.intersection(wheel_files) != expected_wheel_files:
+        raise ValueError('Incorrect wheel assets for this edition')
     skill_page = 'by-skill.html'
     library_pages = (LIBRARY_PAGES - {'index.html'}) | {skill_page}
     has_entrance = 'courses/logo-formation.js' in files and 'by-skill.html' in files

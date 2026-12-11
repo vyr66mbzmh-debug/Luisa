@@ -5,6 +5,8 @@ import json
 import re
 import secrets
 import sqlite3
+from pathlib import Path
+import subprocess
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
@@ -21,7 +23,7 @@ from contextlib import closing
 class Randomiser(unittest.TestCase):
     def setUp(self):
         self.f = fixtures.StudentAuthAcceptance(); self.f.setUp()
-        (self.f.build/'index.html').write_text('<html><head></head><body><a href="https://www.geogebra.org/classic">GeoGebra</a></body></html>')
+        (self.f.build/'index.html').write_text('<html><head></head><body><header><a href="https://www.geogebra.org/classic">GeoGebra</a></header></body></html>')
         with closing(sqlite3.connect(self.f.db_path)) as c, c:
             for name, category in [('teach','teachers'),('other','teachers'),('visitor','external'),('Room_ZZ','rooms')]:
                 c.execute('INSERT INTO staff_accounts(username,category,content_access,force_change) VALUES(?,?,?,0)', (name,category,'teacher'))
@@ -48,6 +50,14 @@ class Randomiser(unittest.TestCase):
 
     def draw(self, client, **fields):
         return client.post('/randomiser/draw',base_url='https://ada.test',data=dict(_csrf=client.picker_csrf,**{'class':'R-Ma-9'},**fields))
+
+    def test_cloudflare_local_rounds(self):
+        subprocess.run(['node', '--test', str(Path(__file__).with_name('owner-wheel.test.cjs'))], check=True)
+
+    def test_banner_without_geogebra_preserves_role_boundary(self):
+        (self.f.build/'index.html').write_text('<html><head></head><body><header>Courses</header></body></html>')
+        self.assertIn('randomiser-client.js', self.get(self.teacher, '/').text)
+        self.assertNotIn('randomiser-client.js', self.get(self.external, '/').text)
 
     def test_role_boundary_and_script_injection(self):
         for client in (self.external,self.other):

@@ -2,6 +2,17 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.19 -->
+## Luisa v1.19 handoff
+
+Core Pure Year 2 Polar Coordinates page 13 traces the cardioid through the five table angles. Select Show rolling coin to follow the same point on the moving rim.
+
+GeoGebra activities open in the authored worksheet layout, including worksheets with separate controls and 3D diagrams. Use the navy Open in link to visit the activity on GeoGebra.
+
+Further Kinematics page 3 presents Vector Motion without its former GeoGebra activity.
+
+See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/241). Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.18 -->
 ## Luisa v1.18 handoff
 
