@@ -18,7 +18,7 @@ See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/238). Toke
 
 ## Next release requirements
 
-GeoGebra requirements RES-241A–C are planned in [#241](https://github.com/vyr66mbzmh-debug/Luisa/issues/241). Audit left-hand controls and discard construction edits on slide exit across all embeds. The “Open in” activity-link artwork awaits owner selection.
+GeoGebra requirements RES-241A–C are planned in [#241](https://github.com/vyr66mbzmh-debug/Luisa/issues/241). Audit left-hand controls and discard construction edits on slide exit across all embeds. Use the owner-approved Navy enamel design (option 2), with “Open in” and the gold GeoGebra mark on one navy pill matching the banner.
 
 ## Tooling, access and where everything lives
 
