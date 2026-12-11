@@ -139,6 +139,7 @@ print(json.dumps(need))
         private.remote_python(setup + f"\nif shutil.disk_usage(dest).free < {required_bytes}: raise SystemExit('Insufficient staging space')")
         upload(dest, [(name, local / name) for name in missing])
     private.remote_python(setup + """
+assert not any(p.is_symlink() for p in dest.rglob('*'))
 assert all(matches(dest/name,h) for name,h in files.items())
 assert {p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()}==set(files)
 """)

@@ -773,9 +773,32 @@ def check_maths_challenges(page, url, role):
         entry.click()
         expect(page.locator('a[href="practice.html"]')).to_be_visible()
         assert page.locator('a[href="training.html"]').count() == int(role == 'staff')
+        if role == 'staff':
+            page.locator('a[href="training.html"]').click()
+            page.locator('#sheets a.present').first.click()
+            expect(page.locator('#left')).not_to_be_empty()
+            page.keyboard.press('ArrowRight')
+            expect(page.locator('#right')).not_to_be_empty()
+            page.goto(url + 'maths-challenges/index.html')
+        page.locator('a[href="practice.html"]').click()
+        expect(page.locator('#card')).not_to_be_empty()
+        page.locator('#tab-papers').click()
+        table = page.locator('#grid')
+        for column in ('Paper', 'Solutions'):
+            index = table.locator('thead th').all_text_contents().index(column) + 1
+            link = table.locator(f'tbody td:nth-child({index}) a').first.evaluate('(a) => a.href')
+            pdf = live_get(page, link)
+            assert pdf.status == 200 and pdf.body().startswith(b'%PDF')
+            assert 'no-store' in pdf.headers['cache-control']
+        table.locator('a.present').first.click()
+        expect(page.locator('#left img').first).to_be_visible()
+        assert page.locator('#left img').first.evaluate('(img) => img.decode().then(() => img.naturalWidth > 0)')
         for name in ('practice.js', 'papers-data.js', 'training.js'):
             response = live_get(page, url + 'maths-challenges/' + name)
-            assert response.status == (404 if role == 'student' and name == 'training.js' else 200)
+            expected = 404 if role == 'student' and name == 'training.js' else 200
+            assert response.status == expected
+            if expected == 200:
+                assert 'javascript' in response.headers['content-type']
             assert 'no-store' in response.headers['cache-control']
     ok(f'{role} Maths Challenges access passed')
 

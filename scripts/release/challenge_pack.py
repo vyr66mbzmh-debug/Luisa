@@ -3,10 +3,13 @@ import argparse
 import hashlib
 import json
 import os
+import posixpath
+import re
 from pathlib import Path
 import shutil
 import sys
 import tempfile
+from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -50,6 +53,20 @@ def copy_resource(source, target, root):
     shutil.copyfile(source, target)
 
 
+def relocate_link(value):
+    url = urlsplit(value)
+    if url.scheme or url.netloc or not url.path or url.path.startswith('/'):
+        return value
+    path = posixpath.normpath(url.path)
+    if path.startswith('ukmt-local/'):
+        path = path.removeprefix('ukmt-local/')
+    else:
+        path = posixpath.relpath(path, 'maths-challenges')
+        if url.path.endswith('/'):
+            path += '/'
+    return urlunsplit(('', '', path, url.query, url.fragment))
+
+
 def prepare(checkout, destination):
     source = checkout / 'ukmt-local'
     if destination.resolve().is_relative_to(ROOT) or destination.resolve().is_relative_to(checkout):
@@ -66,10 +83,8 @@ def prepare(checkout, destination):
         for name in policy.TOP - {'index.html'}:
             copy_resource(source / name, stage / name, source)
         home = (checkout / 'ukmt-preparation.html').read_text()
-        for old, new in [('ukmt-local/', ''), ('"assets/', '"../assets/'), ('"./', '"../'),
-                         ('"extensions.html"', '"../extensions.html"'), ('"pirate-game.css"', '"../pirate-game.css"'),
-                         ('"extensions.css"', '"../extensions.css"')]:
-            home = home.replace(old, new)
+        home = re.sub(r"""(\b(?:href|src)=(["']))(.*?)\2""",
+                      lambda m: m[1] + relocate_link(m[3]) + m[2], home)
         if home.count('<!--luisa-teacher-exam-->') != 1 or home.count('<!--/luisa-teacher-exam-->') != 1:
             raise ValueError('Missing training card markers')
         (stage / 'index.html').write_text(home)
