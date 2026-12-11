@@ -539,7 +539,7 @@ def create_app(overrides: dict | None = None) -> Flask:
         response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
         response.headers['Strict-Transport-Security'] = 'max-age=31536000'
         asset = (request.view_args or {}).get('asset') if embedded else None
-        complex_applet = 'https://www.geogebra.org/classic/njaxwn74'
+        complex_applet = 'https://www.geogebra.org/material/iframe/id/njaxwn74/'
         # Only these reviewed GeoGebra constructions can be framed by the shared teaching viewer.
         teaching_materials = (
             'cttvd57m gfhubxxv gzaf7wub ntaberre '
@@ -547,7 +547,7 @@ def create_app(overrides: dict | None = None) -> Flask:
             'vpnwpepr wfeqnxph xaqzuhfn xhqernjx '
             'xphszuzu yjytgwka zvaywx4c '
         ).split()
-        teaching_frames = ' '.join(f'https://www.geogebra.org/classic/{key}' for key in teaching_materials)
+        teaching_frames = ' '.join(f'https://www.geogebra.org/material/iframe/id/{key}/' for key in teaching_materials)
         frame_policy = {
             'matrices-and-vectors.html': "frame-src " + " ".join(
                 f"https://www.youtube-nocookie.com/embed/{video}"

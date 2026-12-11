@@ -22,3 +22,7 @@
 
 .calculus-next-step { font:inherit; color:inherit; background:transparent; border:0; padding:.1em .35em; cursor:pointer; text-decoration:underline; }
 @media print { .calculus-next-step { display:none; } }
+
+.calculus-construction-toggle {font:inherit;font-size:31px;color:#1760a6;background:white;border:0;text-decoration:underline;cursor:pointer}
+.calculus-construction {position:absolute;left:812px;top:190px;width:748px;height:535px;background:white;z-index:25}
+.calculus-construction iframe {border:0;width:900px;height:580px;transform:scale(.83);transform-origin:top left}

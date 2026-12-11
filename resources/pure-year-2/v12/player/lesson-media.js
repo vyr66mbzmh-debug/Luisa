@@ -44,12 +44,13 @@ window.mountLessonMedia = function (slide, find) {
       if (!movie) frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
       frame.allow = movie ? 'autoplay; encrypted-media; fullscreen' : 'fullscreen';
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.src = movie ? 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1' :
-                          'https://www.geogebra.org/classic/' + id + '?embed';
-      if (!movie) {
-        // Keep the worksheet's authored coordinate range at every board size.
+      if (movie) {
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+      } else {
         const width = shape.media.width || 1060;
         const height = shape.media.height || 663;
+        frame.src = 'https://www.geogebra.org/material/iframe/id/' + id +
+          '/width/' + width + '/height/' + height + '/stb/false/smb/false/asb/false/ai/false/rc/false/ld/false/sdz/false/sfsb/true';
         frame.style.width = width + 'px';
         frame.style.height = height + 'px';
         const scale = Math.min(shape.box.w / width, (shape.box.h - 48) / height);

@@ -35,7 +35,7 @@ class TeachingInkBrowser(unittest.TestCase):
             for _ in range(2):
                 model = page.locator('#slide-content [data-shape="pearson-construction"] iframe')
                 model.wait_for()
-                self.assertIn('/classic/zvaywx4c?embed', model.get_attribute('src'))
+                self.assertIn('/material/iframe/id/zvaywx4c/width/920/height/560/', model.get_attribute('src'))
                 self.assertEqual(set(model.get_attribute('sandbox').split()), {'allow-scripts', 'allow-same-origin'})
                 self.assertEqual(page.locator('header .pearson-launch, dialog:modal').count(), 0)
                 button = model.content_frame.get_by_role('button')

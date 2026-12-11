@@ -83,7 +83,7 @@ window.LuisaChapter14 = (() => {
     }
     function specialBase() {
       const rows=[['1','0'],['1.5','0.41(1.5^x)'],['2','0.69(2^x)'],['2.5','0.92(2.5^x)'],['3','1.10(3^x)'],['3.5','1.25(3.5^x)']];
-      const url='https://www.geogebra.org/classic/bajx8km2?embed';
+      const url='https://www.geogebra.org/material/iframe/id/bajx8km2/width/1780/height/1410/stb/false/smb/false/asb/false/ai/false/rc/false/ld/false/sdz/false/sfsb/true';
       const diagram=navigator.onLine ? '<div class="frame-viewport"><iframe sandbox="allow-scripts allow-same-origin" class="frame" title="GeoGebra: gradient of an exponential" allowfullscreen referrerpolicy="no-referrer" src="'+url+'"></iframe></div>' :
         '<img class="frame" src="'+activityImage+'" alt="Static view of the exponential gradient diagram">';
       root.classList.add('special-base');
