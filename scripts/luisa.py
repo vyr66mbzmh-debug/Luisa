@@ -446,6 +446,8 @@ def build(root=ROOT, output=None, profile='owner'):
     from print_downloads import prepare_print_downloads
     prepare_print_downloads(output, entries)
     if profile == 'owner':
+        from wheel_snapshot import install as install_wheel_snapshot
+        install_wheel_snapshot(output, entries)
         from offline_manifest import generate
         generate(output, entries, version)
     revision = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
