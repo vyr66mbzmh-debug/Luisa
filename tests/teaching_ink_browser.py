@@ -38,6 +38,7 @@ class TeachingInkBrowser(unittest.TestCase):
                 self.assertIn('/calculator/zvaywx4c?embed', model.get_attribute('src'))
                 self.assertEqual(page.locator('header .pearson-launch, dialog:modal').count(), 0)
                 button = model.content_frame.get_by_role('button')
+                button.filter(has_text='1').wait_for()
                 model.click()
                 button.filter(has_text='2').wait_for()
                 self.assertEqual(button.inner_text(), '2')
