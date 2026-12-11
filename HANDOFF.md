@@ -12,6 +12,10 @@ The pack is staged separately with a release fingerprint. Confirm teacher and pu
 Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## Pending v1.22 Maths Challenges
+
+The Cloudflare owner activity entry and separate Pages staging command are on the v1.22 branch. The local browser check covers mentoring, practice, papers and solutions. Pack files stay outside Git. Issue #249 tracks the publication scope for the school-restricted material. Configure the verified companion origin in the release specification and verify the actual site before announcing publication.
+
 ## Tooling, access and where everything lives
 
 Everything needed to import papers, build, test, land, deploy, verify, archive and report a release is in this repository (OPS-064). Only private values stay outside Git (OPS-065).

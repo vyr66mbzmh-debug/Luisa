@@ -8075,6 +8075,23 @@
       "evidence": [
         "GitHub issue #247"
       ]
+    },
+    {
+      "id": "EXT-249",
+      "scope": "Cloudflare owner edition / Maths Challenges",
+      "requirement": "Open the complete AL Maths Challenges teaching experience from Cloudflare independently of the ADA server.",
+      "priority": "P1",
+      "implementation": "in_progress",
+      "verification": "partially_checked",
+      "origin": "Owner, GitHub issue #249",
+      "acceptance": [
+        "Enable the Maths Challenges tile and include training, practice, original papers and solutions. Preserve the existing ADA role checks and the online-only scope.",
+        "The owner requests a passwordless visitor experience. Resolve the publication scope for the complete collection before exposing the files on an unrestricted host. Keep private source material and account records outside Git.",
+        "Verify the deployed activity in a fresh browser session, including a mentoring reveal, practice, paper and solution PDFs, and navigation back to Luisa."
+      ],
+      "evidence": [
+        "GitHub issue #249"
+      ]
     }
   ]
 }
