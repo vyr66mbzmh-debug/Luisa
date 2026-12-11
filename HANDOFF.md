@@ -16,6 +16,10 @@ The Activities directory displays Maths Challenges with its UKMT mark.
 See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/238). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## Next release requirements
+
+GeoGebra requirements RES-241A–C are planned in [#241](https://github.com/vyr66mbzmh-debug/Luisa/issues/241). Audit left-hand controls and discard construction edits on slide exit across all embeds. The “Open in” activity-link artwork awaits owner selection.
+
 ## Tooling, access and where everything lives
 
 Everything needed to import papers, build, test, land, deploy, verify, archive and report a release is in this repository (OPS-064). Only private values stay outside Git (OPS-065).
