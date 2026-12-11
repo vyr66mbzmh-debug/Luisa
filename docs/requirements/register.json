@@ -6696,14 +6696,14 @@
     },
     {
       "id": "RES-084",
-      "requirement": "Separate exam banner and body title, require complete one-by-one mark allocations, and review actual diagrams, buttons and intermediate reveal states.",
+      "requirement": "Use the single exam-style banner title specified in RES-231, require complete one-by-one mark allocations and review diagrams, buttons and intermediate reveal states.",
       "scope": "Global teaching standards; all Further Mechanics 1 chapters.",
       "priority": "P1",
       "implementation": "implemented",
       "verification": "agent_checked",
       "origin": "Owner request v0.84, GitHub #156",
       "acceptance": [
-        "Exam banner reads Test your understanding, with separate Exam style question title. Omit unsupported totals and marks.",
+        "The sole exam-style heading is Exam style question in the standard banner. Keep the question body free of the duplicate heading and the printed paper reference. Omit unsupported totals and marks.",
         "Remove legacy exclamation callouts and stretched text. Verify first click and ordered parts on Work, Energy and Power page 30.",
         "Review all slides in chapters 1, 3, 4 and 5 including intermediate states, buttons, diagrams, print and reset. Keep English prose outside math mode, including the power hint on chapter 2 page 39."
       ],
@@ -7930,6 +7930,36 @@
       ],
       "evidence": [
         "GitHub issue #237"
+      ]
+    },
+    {
+      "id": "RES-231",
+      "scope": "Teaching slides and Algebraic Methods",
+      "requirement": "Use “Exam style question” as the sole banner title for an exam example. Keep the question body free of the redundant heading, blue rule and visible paper reference. Correct Algebraic Methods part labels, wrapping and the repeated-factor proof.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, December 2026.",
+      "acceptance": [
+        "Check board/tablet navigation, two-up print, all proof stages and matching question and solution part labels."
+      ],
+      "evidence": [
+        "GitHub issue #231"
+      ]
+    },
+    {
+      "id": "EXT-240",
+      "scope": "Extensions Activities",
+      "requirement": "Display Maths Challenges under Activities with UKMT inside the supplied triangular logo. Keep the preparation page and materials private pending the owner’s approval.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, December 2026.",
+      "acceptance": [
+        "The production directory has the name and logo only. The local UKMT prototype links to a private development page."
+      ],
+      "evidence": [
+        "GitHub issue #240"
       ]
     }
   ]

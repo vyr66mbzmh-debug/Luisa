@@ -3,6 +3,8 @@
 - Sixteen Pearson GeoGebra constructions open inside their teaching slides across six chapters. Pupils can use each model alongside the question and its working.
 - Core Pure 1 Matrices page 10 introduces the special matrices in two taps. Page 21 shows both fx-CG100 methods and seven independently revealed answers.
 - Matrices pages 59 and 60 teach six configurations of three planes, one worked system at a time. The booklets keep the 67 teaching page numbers.
+- Pure Year 2 Algebraic Methods uses consistent question and solution labels, a single exam-style title and a four-step proof of partial fractions with repeated factors across pages 43 and 44.
+- The Activities directory displays Maths Challenges with its UKMT mark.
 
 ## Luisa v1.17
 

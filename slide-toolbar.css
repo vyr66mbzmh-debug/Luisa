@@ -87,7 +87,6 @@ html[data-luisa-edition="student"] .slide-toolbar #book-pdf { display: none; }
   font-family: Lesson, KaTeX_Main, Georgia, serif;
 }
 
-#lesson-exam-title {flex:none;margin:0;padding:.45em 3vw .1em;color:#183957;background:white;font:400 clamp(18px,2vw,29px)/1.2 Lesson,serif}
 
 .slide-toolbar #lesson-title.extension {color:#ff7878}
 
@@ -95,3 +94,6 @@ html[data-luisa-edition="student"] .slide-toolbar #book-pdf { display: none; }
 .lesson-video-poster { position:absolute; inset:0; width:100%; border:1px solid #b79a60; border-radius:5px; background:#12334b; color:white; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5em; font:24px Lesson,Georgia,serif; cursor:pointer; }
 .lesson-video-poster span { color:#efd28f; border:2px solid currentColor; border-radius:50%; padding:.35em .48em .35em .62em; }
 .lesson-video-poster strong { font-size:1.35em; }
+
+/* Slide navigation returns focus to the canvas. Its controls retain their focus rings. */
+#slide-region:focus { outline:none; }

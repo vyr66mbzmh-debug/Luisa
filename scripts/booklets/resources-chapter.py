@@ -156,12 +156,6 @@ with sync_playwright() as pw:
             else:
                 dat = page.evaluate(panel_exporter, {"edition": edition})
                 w, h = dat["w"], dat["h"]
-                if page.locator("#lesson-exam-title:not([hidden])").count():
-                    h += 52
-                    dat["html"] = (
-                        '<div style="font:32px Lesson;padding:5px 16px;height:52px">Exam style question</div>'
-                        + dat["html"]
-                    )
                 style = (
                     f":root {{--panel-width:{w}px;--panel-height:{h}px;}}"
                     + panel_css + f"@page {{size:{w}px {h}px; margin:0}}"
