@@ -378,6 +378,14 @@
     await document.fonts.ready;
   }
 
+  // A browser-history restore can revive an iframe with its edited construction.
+  root.addEventListener?.('pageshow', event => {
+    if (!event.persisted) return;
+    for (const frame of document.querySelectorAll('iframe[src^="https://www.geogebra.org/"]')) {
+      frame.contentWindow.location.replace(frame.src);
+    }
+  });
+
   const api = {loadBoardFonts,examExample,formatSubparts,markPolicy,prepare,setTitle,updateToolbar,bookletUrl,setChapterDocuments,workedPanelUrl};
   if (typeof module !== 'undefined') module.exports = api;
   root.LUISA_CONTROLS = api;

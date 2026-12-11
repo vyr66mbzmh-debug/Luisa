@@ -442,9 +442,9 @@ class StudentAuthAcceptance(unittest.TestCase):
             materials = {
                 'njaxwn74', 'cttvd57m', 'gfhubxxv', 'gzaf7wub', 'ntaberre',
                 'pjhujytg', 'sh6ctqrv', 'suytyfqa', 'urwjjsas', 'vpnwpepr', 'wfeqnxph',
-                'xaqzuhfn', 'xhqernjx', 'xphszuzu', 'yc8xnqqg', 'yjytgwka', 'zvaywx4c',
+                'xaqzuhfn', 'xhqernjx', 'xphszuzu', 'yjytgwka', 'zvaywx4c',
             }
-            expected.update('https://www.geogebra.org/calculator/' + key for key in materials)
+            expected.update('https://www.geogebra.org/material/iframe/id/' + key + '/' for key in materials)
             self.assertEqual(frames, expected)
         with self.client.get('/' + base + student_pdf, base_url=host) as handout:
             self.assertNotIn('youtube-nocookie.com', handout.headers['Content-Security-Policy'])

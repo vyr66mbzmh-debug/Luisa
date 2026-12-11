@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## GeoGebra classroom controls and the cardioid v1.19
+
+Keep the authored worksheet panels usable and trace the cardioid from the table. [Release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/241).
+
 ## Inline Pearson constructions and Matrices v1.18
 
 Keep the shared teaching banner intact and present each construction alongside its lesson. [Release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/238).
