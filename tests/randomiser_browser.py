@@ -1,4 +1,5 @@
 """Actual first-frame animation and cross-browser selection acceptance."""
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -10,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 from playwright.sync_api import sync_playwright, expect
 from werkzeug.serving import make_server
+from student_server.app import create_app
 from tests import test_randomiser as fixture
 
 
@@ -20,7 +22,14 @@ class PickerBrowser(unittest.TestCase):
         try:
             cert, key = f.f.root/'cert.pem', f.f.root/'key.pem'
             subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-keyout',str(key),'-out',str(cert),'-days','1','-subj','/CN=localhost'],check=True,capture_output=True)
-            server = make_server('127.0.0.1',0,f.f.app,ssl_context=(str(cert),str(key)),threaded=True)
+            root = Path(__file__).resolve().parents[1]
+            manifest_path = f.f.build/'build-manifest.json'
+            manifest = json.loads(manifest_path.read_text())
+            for asset in ('document-viewer.html', 'app-navigation.js'):
+                (f.f.build/asset).write_bytes((root/asset).read_bytes())
+                manifest['files'][asset] = {}
+            manifest_path.write_text(json.dumps(manifest))
+            server = make_server('127.0.0.1',0,create_app(f.f.app.config),ssl_context=(str(cert),str(key)),threaded=True)
             threading.Thread(target=server.serve_forever,daemon=True).start()
             origin='https://127.0.0.1:'+str(server.server_port)
             with sync_playwright() as pw:
@@ -54,6 +63,15 @@ class PickerBrowser(unittest.TestCase):
                 self.assertEqual(response.status,200)
                 self.assertIn('Classes',page.locator('h1').inner_text())
                 ext=context(f.external);ep=ext.new_page();ep.goto(origin+'/');self.assertEqual(ep.locator('#luisa-picker-toggle').count(),0)
+                # The full-screen PDF reader inerts the underlying page and supplies its own toolbar.
+                page.goto(origin+'/')
+                page.add_script_tag(url=origin+'/app-navigation.js')
+                page.evaluate("window.LUISA_NAVIGATION.openDocument('/resources/printouts/sample.pdf', 'Booklet')")
+                reader=page.frame_locator('iframe[role="dialog"]')
+                reader.locator('#luisa-picker-toggle').click()
+                expect(reader.locator('.picker-spin')).to_be_enabled(timeout=10000)
+                self.assertIn(reader.locator('.picker-result').inner_text(), ['Alex G','Alex H','Robin'])
+                self.assertEqual(reader.locator('.picker-bottom a').get_attribute('target'), '_top')
                 self.assertFalse(errors,errors)
                 browser.close()
         finally:

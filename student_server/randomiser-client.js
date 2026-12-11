@@ -1,7 +1,10 @@
 /* Shared wheel presentation. ADA and the Cloudflare owner edition provide distinct draw services. */
 (() => {
   'use strict';
-  if (window !== window.top || document.getElementById('luisa-picker-toggle')) return;
+  const documentDialog = /\/document-viewer(?:\.html)?\/?$/.test(location.pathname)
+    && window.frameElement?.matches('iframe[role="dialog"]');
+  if (window !== window.top && !documentDialog) return;
+  if (document.getElementById('luisa-picker-toggle')) return;
   const banner = document.querySelector('body > header, [role="banner"], .library-header, .slide-toolbar, .extension-header, header');
   if (!banner) return;
   const ownerAsset = document.currentScript?.dataset.roster;
@@ -64,6 +67,7 @@
   const select = menu.querySelector('select'), wheel = menu.querySelector('svg'), result = menu.querySelector('.picker-result');
   const spin = menu.querySelector('.picker-spin'), repeats = menu.querySelector('input'), edit = menu.querySelector('a'), error = menu.querySelector('.picker-error');
   if (local) edit.remove();
+  else if (documentDialog) edit.target = '_top';
   let meta, pupils = [], angle = 0, busy = false, epoch = 0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
