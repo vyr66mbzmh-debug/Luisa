@@ -12,6 +12,10 @@ Extensions groups mathematical explorations and classroom activities. Matrices a
 See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/232). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## Pending release correction · Pearson models
+
+Issue #238 restores the standard slide banner and embeds the sixteen Pearson constructions where their mathematics is taught. The working branch uses the existing lesson-media renderer. The original booklets and the static lesson figures are retained.
+
 ## Tooling, access and where everything lives
 
 Everything needed to import papers, build, test, land, deploy, verify, archive and report a release is in this repository (OPS-064). Only private values stay outside Git (OPS-065).

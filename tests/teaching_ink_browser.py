@@ -26,23 +26,32 @@ class TeachingInkBrowser(unittest.TestCase):
     def tearDownClass(cls):
         cls.browser.close();cls.pw.stop();cls.server.shutdown();cls.server.server_close();cls.thread.join()
 
-    def test_pearson_returns_to_keyboard_teaching(self):
+    def test_pearson_model_is_in_slide_on_entry_and_reset(self):
         page = self.browser.new_page()
+        page.route('https://www.geogebra.org/**', lambda route: route.fulfill(
+            content_type='text/html', body='<button style="position:fixed;inset:0" onclick="this.textContent=2">1</button>'))
         try:
-            page.route('https://www.geogebra.org/**', lambda route: route.fulfill(body='<canvas></canvas>'))
             page.goto(self.base + 'v026-lesson-viewer.html?book=maths-applied-year-2&chapter=7&slide=26')
-            for dismiss in ('Return to slide', 'Escape'):
-                page.get_by_role('button', name='Pearson activity').click()
-                if dismiss == 'Escape':
-                    page.keyboard.press('Escape')
-                else:
-                    page.get_by_role('button', name=dismiss).click()
-                page.wait_for_function("document.activeElement.id === 'slide-region'")
-                page.keyboard.press('Space')
-                self.assertEqual(page.locator('dialog:modal').count(), 0)
-                self.assertEqual(page.locator('#next-step').inner_text().strip(), '')
+            for _ in range(2):
+                model = page.locator('#slide-content [data-shape="pearson-construction"] iframe')
+                model.wait_for()
+                self.assertIn('/calculator/zvaywx4c?embed', model.get_attribute('src'))
+                self.assertEqual(page.locator('header .pearson-launch, dialog:modal').count(), 0)
+                button = model.content_frame.get_by_role('button')
+                model.click()
+                button.filter(has_text='2').wait_for()
+                self.assertEqual(button.inner_text(), '2')
+                page.locator('#next-step').click()
                 self.assertGreater(page.locator('[aria-expanded=true]').count(), 0)
+                self.assertEqual(button.inner_text(), '2')
                 page.locator('#reset').click()
+            page.context.set_offline(True)
+            page.wait_for_selector('.lesson-media-offline:visible')
+            self.assertEqual(page.locator('.lesson-media-frame').count(), 0)
+            page.context.set_offline(False)
+            page.locator('.lesson-media-frame').wait_for()
+            page.locator('#next').click()
+            page.wait_for_function("!document.querySelector('[data-shape=pearson-construction]')")
         finally:
             page.close()
 

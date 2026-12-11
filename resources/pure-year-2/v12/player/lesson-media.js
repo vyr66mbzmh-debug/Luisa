@@ -8,14 +8,14 @@ window.mountLessonMedia = function (slide, find) {
     const host = find(shape.id);
     const {type, id} = shape.media;
     const movie = type === 'youtube';
-    if (!host || !(movie ? /^[\w-]{11}$/ : /^[a-z0-9]{8}$/).test(id)) continue;
+    if (!host || !(movie ? /^[\w-]{11}$/ : /^[a-z0-9]{8}$/i).test(id)) continue;
     const link = document.createElement('a');
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.className = 'lesson-media-link';
     link.href = movie ? 'https://www.youtube.com/watch?v=' + id : 'https://www.geogebra.org/calculator/' + id;
     link.textContent = movie ? 'Open in YouTube ↗' : 'Open in GeoGebra ↗';
-    const worksheet = !movie && /^[a-z0-9]{8}$/.test(shape.media.worksheet || '');
+    const worksheet = !movie && /^[a-z0-9]{8}$/i.test(shape.media.worksheet || '');
     if (worksheet) {
       host.classList.add('lesson-worksheet-media');
       link.href = 'https://www.geogebra.org/m/' + shape.media.worksheet;
@@ -33,7 +33,13 @@ window.mountLessonMedia = function (slide, find) {
         // Keep the worksheet's authored coordinate range at every board size.
         frame.style.width = shape.media.width + 'px';
         frame.style.height = shape.media.height + 'px';
-        frame.style.transform = 'scale(' + shape.box.w / shape.media.width + ')';
+        let scale = shape.box.w / shape.media.width;
+        if (shape.media.fit === 'contain') {
+          // Leave the worksheet link below the model without cropping its controls.
+          scale = Math.min(scale, (shape.box.h - 48) / shape.media.height);
+          frame.style.left = (shape.box.w - shape.media.width * scale) / 2 + 'px';
+        }
+        frame.style.transform = 'scale(' + scale + ')';
       }
       host.append(frame);
       return frame;

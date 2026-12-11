@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -7869,6 +7869,22 @@
       "evidence": [
         "GitHub issue #233",
         "docs/evidence/matrices-pack-review.md"
+      ]
+    },
+    {
+      "id": "RES-238",
+      "scope": "All teaching slides",
+      "requirement": "Keep the established teaching banner intact. Embed Pearson GeoGebra constructions in the slide body where their mathematics is taught. Display them on slide entry alongside the question or working.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner correction, 11 December 2026.",
+      "acceptance": [
+        "Open each mapped slide and interact with the embedded construction while the teaching content is visible. Verify that navigation, answer reveals, reset and the standard banner still work. Retain the static printed and offline teaching material."
+      ],
+      "evidence": [
+        "GitHub issue #238",
+        "tests/teaching_ink_browser.py"
       ]
     }
   ]
