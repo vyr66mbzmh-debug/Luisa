@@ -820,8 +820,8 @@ def check_further_mechanics(page, url, role):
     expect(page.locator('[data-shape="c1-1"]')).to_be_hidden()
     for chapter, number in [(1, 25), (2, 31)]:
         page.goto(viewer + f'further-mechanics-1&chapter={chapter}&slide={number}')
-        expect(page.locator('#lesson-title')).to_have_text('Test your understanding')
-        expect(page.locator('#lesson-exam-title')).to_have_text('Exam style question')
+        expect(page.locator('#lesson-title')).to_have_text('Exam style question')
+        expect(page.locator('#lesson-exam-title')).to_have_count(0)
         page.get_by_role('button', name='Solution', exact=True).click()
         assert not re.search(r'\[\d+ marks?\]', page.locator('#slide-content').inner_text())
     page.goto(viewer + 'further-mechanics-1&chapter=2&slide=30')
@@ -841,8 +841,8 @@ def check_further_mechanics(page, url, role):
     assert not prompt.locator('[data-math*="driving force"]').count()
     for example in ('further-core-pure-1&chapter=3&slide=21', 'further-core-pure-2&chapter=1&slide=19'):
         page.goto(viewer + example)
-        expect(page.locator('#lesson-title')).to_have_text('Test your understanding')
-        expect(page.locator('#lesson-exam-title')).to_have_text('Exam style question')
+        expect(page.locator('#lesson-title')).to_have_text('Exam style question')
+        expect(page.locator('#lesson-exam-title')).to_have_count(0)
     page.goto(viewer + 'further-core-pure-2&chapter=1&slide=30')
     expansion = page.get_by_role('button', name='Expansion of (cos θ + i sin θ)⁶', exact=True)
     expect(page.locator('[data-shape="native-2"]')).to_be_hidden()

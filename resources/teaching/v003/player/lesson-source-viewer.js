@@ -144,7 +144,6 @@ function activityProgress() {
 }
 document.addEventListener('calculus-step-changed', () => updateStatus());
 function updateStatus(){
- window.luisaPearsonActivities?.(slide);
  const progress = activityProgress();
  const full = embeddedFrame && slide.matrixActivity.wholeSlide;
  $('next-step').disabled=full ? progress.current >= progress.total : !(progress && progress.current < progress.total) && !LUISA_CALCULUS.pending()&&step>=slide.animation.steps.length&&!nextInteraction()&&!moreWorking();$('previous').disabled=position===0;$('next').disabled=position===refs.length-1;}

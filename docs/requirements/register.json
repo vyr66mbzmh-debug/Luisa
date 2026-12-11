@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-10",
+  "asOf": "2026-12-11",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -6696,14 +6696,14 @@
     },
     {
       "id": "RES-084",
-      "requirement": "Separate exam banner and body title, require complete one-by-one mark allocations, and review actual diagrams, buttons and intermediate reveal states.",
+      "requirement": "Use the single exam-style banner title specified in RES-231, require complete one-by-one mark allocations and review diagrams, buttons and intermediate reveal states.",
       "scope": "Global teaching standards; all Further Mechanics 1 chapters.",
       "priority": "P1",
       "implementation": "implemented",
       "verification": "agent_checked",
       "origin": "Owner request v0.84, GitHub #156",
       "acceptance": [
-        "Exam banner reads Test your understanding, with separate Exam style question title. Omit unsupported totals and marks.",
+        "The sole exam-style heading is Exam style question in the standard banner. Keep the question body free of the duplicate heading and the printed paper reference. Omit unsupported totals and marks.",
         "Remove legacy exclamation callouts and stretched text. Verify first click and ordered parts on Work, Energy and Power page 30.",
         "Review all slides in chapters 1, 3, 4 and 5 including intermediate states, buttons, diagrams, print and reset. Keep English prose outside math mode, including the power hint on chapter 2 page 39."
       ],
@@ -7869,6 +7869,97 @@
       "evidence": [
         "GitHub issue #233",
         "docs/evidence/matrices-pack-review.md"
+      ]
+    },
+    {
+      "id": "RES-238",
+      "scope": "All teaching slides",
+      "requirement": "Keep the established teaching banner intact. Embed Pearson GeoGebra constructions in the slide body where their mathematics is taught. Display them on slide entry alongside the question or working.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner correction, 11 December 2026.",
+      "acceptance": [
+        "Open each mapped slide and interact with the embedded construction while the teaching content is visible. Verify that navigation, answer reveals, reset and the standard banner still work. Retain the static printed and offline teaching material."
+      ],
+      "evidence": [
+        "GitHub issue #238",
+        "tests/teaching_ink_browser.py"
+      ]
+    },
+    {
+      "id": "RES-235",
+      "scope": "Core Pure Year 1 Matrices",
+      "requirement": "Show the square matrix on entry to Matrices page 10. On the first tap add the zero matrix and the two-dimensional identity. On the second tap add the three-dimensional identity.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, December 2026.",
+      "acceptance": [
+        "Previously visible definitions and examples persist. Reset starts with the square matrix."
+      ],
+      "evidence": [
+        "GitHub issue #235"
+      ]
+    },
+    {
+      "id": "RES-236",
+      "scope": "Core Pure Year 1 Matrices",
+      "requirement": "Use the approved fx-CG100 preview on Matrices page 21, including the supplied calculator image, the two side-by-side methods and all seven questions.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, December 2026.",
+      "acceptance": [
+        "Open each of the seven solutions independently. Verify both booklet editions and the comparison of AB with BA."
+      ],
+      "evidence": [
+        "GitHub issue #236"
+      ]
+    },
+    {
+      "id": "RES-237",
+      "scope": "Core Pure Year 1 Matrices",
+      "requirement": "Show four worked systems of simultaneous equations on Matrices page 59, one at a time, and two coincident-plane cases on page 60, also one at a time.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, December 2026.",
+      "acceptance": [
+        "Distinguish a unique point, a sheaf, a prism and a parallel pair. Compare one free parameter with two. Include the examples in the corresponding numbered booklet panels."
+      ],
+      "evidence": [
+        "GitHub issue #237"
+      ]
+    },
+    {
+      "id": "RES-231",
+      "scope": "Teaching slides and Algebraic Methods",
+      "requirement": "Use “Exam style question” as the sole banner title for an exam example. Keep the question body free of the redundant heading, blue rule and visible paper reference. Correct Algebraic Methods part labels, wrapping and the repeated-factor proof.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, December 2026.",
+      "acceptance": [
+        "Check board/tablet navigation, two-up print, all proof stages and matching question and solution part labels."
+      ],
+      "evidence": [
+        "GitHub issue #231"
+      ]
+    },
+    {
+      "id": "EXT-240",
+      "scope": "Extensions Activities",
+      "requirement": "Display Maths Challenges under Activities with UKMT centred below the supplied triangular logo, with clear space between the lettering and artwork at all viewport sizes. Keep the preparation page and materials private pending the owner’s approval.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner instructions, December 2026.",
+      "acceptance": [
+        "The production directory has the name and logo only. The local UKMT prototype links to a private development page."
+      ],
+      "evidence": [
+        "GitHub issue #240"
       ]
     }
   ]

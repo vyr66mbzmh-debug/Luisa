@@ -120,6 +120,13 @@ with sync_playwright() as pw:
     for n, slide in enumerate(deck, 1):
         if n == 1 or (n not in changed and mapping[n - 1] == n):
             continue
+        # Some teaching slides replace examples on tap. Use their simultaneous
+        # print layout so every example appears on the same numbered paper panel.
+        if slide.get("bookletLayout"):
+            page.evaluate("""({index, layout}) => {
+                const record = FMQ_TEST.getState().deck.slides[index];
+                Object.assign(record, layout, {animation: {steps: [], initialHidden: [], triggers: {}}});
+            }""", {"index": n - 1, "layout": slide["bookletLayout"]})
         page.evaluate("n=>FMQ_TEST.show(n-1)", n)
         page.evaluate("document.fonts.ready")
         banner = page.locator("#lesson-title")
@@ -149,12 +156,6 @@ with sync_playwright() as pw:
             else:
                 dat = page.evaluate(panel_exporter, {"edition": edition})
                 w, h = dat["w"], dat["h"]
-                if page.locator("#lesson-exam-title:not([hidden])").count():
-                    h += 52
-                    dat["html"] = (
-                        '<div style="font:32px Lesson;padding:5px 16px;height:52px">Exam style question</div>'
-                        + dat["html"]
-                    )
                 style = (
                     f":root {{--panel-width:{w}px;--panel-height:{h}px;}}"
                     + panel_css + f"@page {{size:{w}px {h}px; margin:0}}"

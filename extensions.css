@@ -127,3 +127,19 @@
     width: 58px;
   }
 }
+
+.ukmt-mark {
+  display: grid;
+  justify-items: center;
+  align-self: center;
+  gap: 5px;
+}
+.entry .ukmt-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ukmt-mark strong {
+  color: #23375c;
+  font: bold 16px/1.1 Georgia, serif;
+}

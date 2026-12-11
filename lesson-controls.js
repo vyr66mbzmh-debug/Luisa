@@ -322,17 +322,9 @@
     const extension = slide.extension || /^Extension\b/i.test(slide.title);
     heading.classList.toggle('extension', Boolean(extension));
     const exam = !extension && examExample(slide);
-    if (exam) setTitle(heading, 'Test your understanding');
+    if (exam) setTitle(heading, 'Exam style question');
     else if (slide.titleTex) root.katex.render(slide.titleTex, heading, {throwOnError:true,trust:false});
     else setTitle(heading, slide.title);
-    let subtitle = document.getElementById('lesson-exam-title');
-    if (exam && !subtitle) {
-      subtitle = document.createElement('h2');
-      subtitle.id = 'lesson-exam-title';
-      subtitle.textContent = 'Exam style question';
-      document.getElementById('slide-region').before(subtitle);
-    }
-    if (subtitle) subtitle.hidden = !exam;
     heading.title = slide.title;
     root.dispatchEvent(new CustomEvent('luisa-slide', {detail: Number(number)}));
     document.getElementById('slide-number').textContent = number;
