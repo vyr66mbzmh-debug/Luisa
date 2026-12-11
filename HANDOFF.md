@@ -1,15 +1,15 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.19 -->
-## Luisa v1.19 handoff
+<!-- LUISA-REPORT-HANDOFF v1.20 -->
+## Luisa v1.20 handoff
 
-Core Pure Year 2 Polar Coordinates page 13 traces the cardioid through the five table angles. Select Show rolling coin to follow the same point on the moving rim.
+The name wheel is available on Luisa banners, including the course entrance, lessons, Extensions and the Pirate Game.
 
-GeoGebra activities open in the authored worksheet layout, including worksheets with separate controls and 3D diagrams. Use the navy Open in link to visit the activity on GeoGebra.
+On Cloudflare the wheel opens with the six AL classes. It uses preferred first names and adds surname letters when two pupils in a class share a name.
 
-Further Kinematics page 3 presents Vector Motion without its former GeoGebra activity.
+Cloudflare remembers selections on the current device. ADA teachers and rooms retain their existing class permissions and shared draws.
 
-See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/241). Token counts unavailable.
+See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/245). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

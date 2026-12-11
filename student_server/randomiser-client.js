@@ -1,17 +1,24 @@
-/* Private ADA control, emitted only for internal teachers and approved Rooms. */
+/* Shared wheel presentation. ADA and the Cloudflare owner edition provide distinct draw services. */
 (() => {
   'use strict';
   if (window !== window.top || document.getElementById('luisa-picker-toggle')) return;
-  const config = JSON.parse(document.getElementById('luisa-picker-config').textContent);
-  const root = new URL(config.root, location.href);
-  const geo = document.querySelector('a[href*="geogebra.org"]');
-  if (!geo) return;
+  const banner = document.querySelector('body > header, [role="banner"], .library-header, .slide-toolbar, .extension-header, header');
+  if (!banner) return;
+  const ownerAsset = document.currentScript?.dataset.roster;
+  const local = ownerAsset ? window.luisaOwnerWheel(new URL(ownerAsset, document.baseURI)) : null;
+  const config = local ? null : JSON.parse(document.getElementById('luisa-picker-config').textContent);
+  const root = config && new URL(config.root, location.href);
+  const geo = banner.querySelector('a[href*="geogebra.org"]');
   const style = document.createElement('style');
   style.textContent = `
   #luisa-picker-toggle{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:8px;background:transparent;color:#e1bb76;border:1px solid transparent;border-radius:6px;cursor:pointer;flex-shrink:0}
+  #luisa-picker-toggle.picker-entrance{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:20;color:#193b56}
+  .pirate-controls #luisa-picker-toggle{width:32px;padding:4px}
+  @media(max-width:550px){#luisa-picker-toggle{width:30px;height:32px;padding:3px}.pirate-controls #luisa-picker-toggle{width:26px}}
+  @media print{#luisa-picker-toggle,#luisa-picker{display:none!important}}
   #luisa-picker-toggle:hover,#luisa-picker-toggle[aria-expanded=true]{border-color:#b99960;background:#ffffff12}
   #luisa-picker-toggle svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.5}
-  #luisa-picker{box-sizing:border-box;position:fixed;z-index:10050;width:min(352px,calc(100vw - 24px));padding:18px;border:1px solid #cbd7df;border-radius:10px;background:#fff;color:#193b56;box-shadow:0 10px 32px #102b4326;font:15px/1.45 Arial,sans-serif;max-height:calc(100dvh - 90px);overflow-y:auto;text-align:left}
+  #luisa-picker{box-sizing:border-box;position:fixed;margin:0;z-index:10050;width:min(352px,calc(100vw - 24px));padding:18px;border:1px solid #cbd7df;border-radius:10px;background:#fff;color:#193b56;box-shadow:0 10px 32px #102b4326;font:15px/1.45 Arial,sans-serif;max-height:calc(100dvh - 90px);overflow-y:auto;text-align:left}
   #luisa-picker *{box-sizing:border-box}#luisa-picker[hidden]{display:none}#luisa-picker h2{font:22px Georgia,serif;margin:0 0 14px;color:#193b56}#luisa-picker label{display:flex;align-items:center;gap:10px;font:14px Arial,sans-serif;color:#193b56;margin:0}
   #luisa-picker select{min-width:0;flex:1;background:#f6f8fa;border:1px solid #cbd7df;border-radius:5px;color:#193b56;padding:9px;font:16px Arial,sans-serif}
   #luisa-picker .picker-wheel-wrap{height:286px;position:relative;display:flex;align-items:center;justify-content:center;margin:5px 0}
@@ -32,13 +39,31 @@
   button.setAttribute('aria-label', 'Class randomiser'); button.setAttribute('aria-expanded', 'false');
   button.setAttribute('aria-controls', 'luisa-picker');
   button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="2"/><path d="M14 4v8m0 4v8M4 14h8m4 0h8M7 7l6 6m2 2l6 6M7 21l6-6m2-2l6-6"/><path d="M11 1h6l-3 5z" fill="currentColor"/></svg>';
-  geo.before(button);
+  const narrowBanner = matchMedia('(max-width: 800px)');
+  const libraryToolbar = banner.querySelector('.library-toolbar');
+  function placeButton() {
+    const entrance = document.body.dataset.view === 'entrance';
+    button.classList.toggle('picker-entrance', entrance);
+    if (entrance) document.body.append(button);
+    else if (libraryToolbar && narrowBanner.matches) libraryToolbar.before(button);
+    else if (geo) geo.before(button);
+    else {
+      const controls = banner.querySelector('.pirate-controls') || banner.querySelector('.extension-account, .controls, nav[aria-label="Document pages"]');
+      (controls || banner).append(button);
+    }
+  }
+  placeButton();
+  narrowBanner.addEventListener('change', placeButton);
+  if (banner.querySelector('#up')) {
+    new MutationObserver(placeButton).observe(document.body, {attributes:true, attributeFilter:['data-view']});
+  }
   const menu = document.createElement('section'); menu.id = 'luisa-picker'; menu.hidden = true;
   menu.setAttribute('aria-label', 'Class randomiser');
   menu.innerHTML = '<h2>Class randomiser</h2><label>Class<select aria-label="Class"></select></label><div class="picker-wheel-wrap"><span class="picker-pointer"></span><svg class="picker-wheel" viewBox="0 0 280 280" role="img" aria-label="Pupil selection wheel"></svg></div><p class="picker-result" role="status" aria-live="polite">Loading…</p><button class="picker-spin" type="button">Spin the wheel</button><div class="picker-bottom"><label><input type="checkbox">Allow repeats</label><a>Edit class</a></div><p class="picker-error" role="alert" hidden></p>';
   document.body.append(menu);
   const select = menu.querySelector('select'), wheel = menu.querySelector('svg'), result = menu.querySelector('.picker-result');
   const spin = menu.querySelector('.picker-spin'), repeats = menu.querySelector('input'), edit = menu.querySelector('a'), error = menu.querySelector('.picker-error');
+  if (local) edit.remove();
   let meta, pupils = [], angle = 0, busy = false, epoch = 0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -75,10 +100,10 @@
     wheel.append(svg('circle',{cx:140,cy:140,r:22,fill:'#123047'}),svg('circle',{cx:140,cy:140,r:7,fill:'#d4af6f'}));
   }
   async function loadClass() {
-    const data = await api('roster?class='+encodeURIComponent(select.value)); pupils=data.members;
+    const data = local ? await local.roster(select.value) : await api('roster?class='+encodeURIComponent(select.value)); pupils=data.members;
     wheel.style.transition='none'; angle=0; wheel.style.transform='rotate(0deg)'; drawWheel();
-    edit.href=meta.editor+'?code='+encodeURIComponent(select.value);
-    spin.disabled=!pupils.length;
+    if (!local) edit.href=meta.editor+'?code='+encodeURIComponent(select.value);
+    spin.disabled=true;
     result.textContent=pupils.length?'Who’s next?':'This class is empty';
   }
   async function choose() {
@@ -90,7 +115,7 @@
       wheel.getBoundingClientRect();
       if (!reduced.matches) { angle+=1440; wheel.style.transition='transform 4s linear'; wheel.style.transform=`rotate(${angle}deg)`; }
       result.textContent='Spinning…';
-      const data=await api('draw',{method:'POST',body:new URLSearchParams({_csrf:meta.csrf,class:select.value,repeats:repeats.checked?'1':'0'})});
+      const data=local ? await local.draw(select.value, repeats.checked) : await api('draw',{method:'POST',body:new URLSearchParams({_csrf:meta.csrf,class:select.value,repeats:repeats.checked?'1':'0'})});
       const initial=JSON.stringify(pupils);pupils=data.members;if(JSON.stringify(pupils)!==initial)drawWheel();
       const index=pupils.findIndex(p=>p.id===data.chosen.id);
       if (index<0) throw Error('The class changed. Reopen the randomiser.');
@@ -111,7 +136,7 @@
     const opening=++epoch;menu.hidden=false;button.setAttribute('aria-expanded','true');position();error.hidden=true;spin.disabled=true;
     if(busy)return;
     try{
-      meta=await api('meta');if(opening!==epoch)return;select.replaceChildren();
+      meta=local ? await local.meta() : await api('meta');if(opening!==epoch)return;select.replaceChildren();
       for(const row of meta.classes){const option=document.createElement('option');option.value=row.code;option.textContent=row.label;select.append(option);}
       if(!meta.classes.length){result.textContent='No classes assigned';edit.href=meta.editor;return;}
       let saved='',savedLesson='';try{const raw=sessionStorage.getItem('luisa-picker-class')||'';try{const record=JSON.parse(raw);saved=record.code||'';savedLesson=record.lesson||'';}catch{saved=raw;}}catch{}

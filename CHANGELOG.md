@@ -1,3 +1,9 @@
+## Luisa v1.20
+
+- The name wheel is available on Luisa banners, including the course entrance, lessons, Extensions and the Pirate Game.
+- On Cloudflare the wheel opens with the six AL classes. It uses preferred first names and adds surname letters when two pupils in a class share a name.
+- Cloudflare remembers selections on the current device. ADA teachers and rooms retain their existing class permissions and shared draws.
+
 ## Luisa v1.19
 
 - Core Pure Year 2 Polar Coordinates page 13 traces the cardioid through the five table angles. Select Show rolling coin to follow the same point on the moving rim.

@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Name wheel across teaching banners v1.20
+
+Provide the temporary Cloudflare wheel while ADA is offline. [Release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/245).
+
 ## GeoGebra classroom controls and the cardioid v1.19
 
 Keep the authored worksheet panels usable and trace the cardioid from the table. [Release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/241).
