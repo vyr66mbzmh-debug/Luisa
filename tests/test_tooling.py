@@ -18,6 +18,13 @@ app = load('luisa')
 usage = load('usage')
 
 class ToolingAcceptance(unittest.TestCase):
+    def test_ada_editions_remove_public_challenges_destination(self):
+        metadata = b'{"challengesOrigin":"https://teacher.example.org"}'
+        for staff in (False, True):
+            with self.subTest(staff=staff):
+                output = app.student_content('release.json', metadata, set(), set(), ROOT, staff=staff)
+                self.assertNotIn('challengesOrigin', json.loads(output))
+
     def test_pages_reuses_identical_numbered_booklets_in_the_same_directory(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

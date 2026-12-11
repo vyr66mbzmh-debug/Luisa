@@ -1,15 +1,11 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.21 -->
-## Luisa v1.21 handoff
+<!-- LUISA-REPORT-HANDOFF v1.22 -->
+## Luisa v1.22 handoff
 
-On ADA, signed-in school pupils and internal teachers can use Maths Challenges practice and past papers. Internal teachers can also open mentoring sheets.
+Maths Challenges includes mentoring sheets, practice, original papers and worked solutions. The owner confirmed the school allows public access through Cloudflare. The activity requires an internet connection. ADA retains its existing pupil and teacher permissions.
 
-The activity requires a connection to ADA. Mathematical and accessibility review items are tracked under EXT-247.
-
-The pack is staged separately with a release fingerprint. Confirm teacher and pupil access on ADA before sending the two-host release report.
-
-Token counts unavailable.
+Verify the public activity from Extensions, including a mentoring reveal and both PDF downloads. Record the live status of each host in [issue #249](https://github.com/vyr66mbzmh-debug/Luisa/issues/249). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

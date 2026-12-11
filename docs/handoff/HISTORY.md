@@ -2,6 +2,17 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.21 -->
+## Luisa v1.21 handoff
+
+On ADA, signed-in school pupils and internal teachers can use Maths Challenges practice and past papers. Internal teachers can also open mentoring sheets.
+
+The activity requires a connection to ADA. Mathematical and accessibility review items are tracked under EXT-247.
+
+The pack is staged separately with a release fingerprint. Confirm teacher and pupil access on ADA before sending the two-host release report.
+
+Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.20 -->
 ## Luisa v1.20 handoff
 

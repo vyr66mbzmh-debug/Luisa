@@ -1,3 +1,8 @@
+## Luisa v1.22
+
+- The Cloudflare Maths Challenges entry opens the teaching activities, including mentoring, practice, past papers and solutions.
+- The activity is hosted independently of ADA. ADA continues to apply its own account permissions.
+
 ## Luisa v1.21
 
 - On ADA, signed-in school pupils and internal teachers can use Maths Challenges practice and past papers. Internal teachers can also open mentoring sheets.

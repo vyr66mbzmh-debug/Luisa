@@ -271,6 +271,7 @@ def student_content(name, content, restricted_urls, restricted_hashes, root, *, 
         data['edition'] = 'staff' if staff else 'student'
         data['publicBaseUrl'] = ''
         data.pop('repository', None)
+        data.pop('challengesOrigin', None)
         data['note'] = 'Online student edition; content requires authenticated server delivery.'
         return (json.dumps(data, indent=2) + '\n').encode()
     if not staff and path.suffix == '.json':
@@ -397,6 +398,17 @@ def student_content(name, content, restricted_urls, restricted_hashes, root, *, 
     return content
 
 
+def owner_challenges_entry(content, origin):
+    if not re.fullmatch(r'https://[a-z0-9-]+(?:\.[a-z0-9-]+)+', origin):
+        raise ValueError('Expected an HTTPS host for the Maths Challenges activity')
+    start = b'<!--maths-challenges-entry--><div class="entry">'
+    end = b'</div><!--/maths-challenges-entry-->'
+    if content.count(start) != 1 or content.count(end) != 1:
+        raise ValueError('Maths Challenges activity card missing or ambiguous')
+    href = origin + '/maths-challenges/index.html'
+    return content.replace(start, f'<a class="entry" href="{href}">'.encode()).replace(end, b'</a>')
+
+
 def build(root=ROOT, output=None, profile='owner'):
     if profile not in {'owner', 'student', 'staff'}:
         raise ValueError('Unknown Luisa build profile')
@@ -412,12 +424,15 @@ def build(root=ROOT, output=None, profile='owner'):
     (output / '.luisa-build').write_text('Generated static artifact; safe to rebuild.\n')
     entries = {}
     restricted_urls, restricted_hashes = student_restricted_pdfs(root) if profile == 'student' else (set(), set())
-    version = json.loads((root / 'release.json').read_text())['version']
+    release = json.loads((root / 'release.json').read_text())
+    version = release['version']
     # Validate filesystem symlinks, but retrieve unchanged bytes from the Git object store.
     list(public_files(root))
     for name, content in source_files(root):
         if not is_public(name):
             continue
+        if name == 'extensions.html' and profile == 'owner' and release.get('challengesOrigin'):
+            content = owner_challenges_entry(content, release['challengesOrigin'])
         if name in LIBRARY_PAGES:
             # Keep standalone source pages usable and stamp both labels from release metadata.
             content, count = re.subn(rb'(class="version" href="./development-progress.html" aria-label="Development progress, version )[^"]+(">v)[^<]+',
@@ -593,6 +608,8 @@ def check_artifact(directory, profile, root=ROOT):
     for source, alias in downloads.items():
         if source not in files or alias not in files or manifest['files'][source] != manifest['files'][alias]:
             raise ValueError('Named PDF differs from its original: ' + alias)
+    if profile != 'owner' and 'challengesOrigin' in json.loads((directory / 'release.json').read_text()):
+        raise ValueError('ADA release metadata contains the public teaching activity URL')
     if profile == 'staff':
         chapter_urls, _ = student_restricted_pdfs(root)
         if not chapter_urls <= files:

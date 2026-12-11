@@ -765,41 +765,66 @@ def check_moments(page, url, role):
 
 
 def check_maths_challenges(page, url, role):
+    main_url = url
     page.goto(url + 'extensions.html')
     entry = page.locator('a[href$="maths-challenges/index.html"]')
     if role == 'owner':
-        assert entry.count() == 0
-    else:
-        entry.click()
-        expect(page.locator('a[href="practice.html"]')).to_be_visible()
-        assert page.locator('a[href="training.html"]').count() == int(role == 'staff')
-        if role == 'staff':
-            page.locator('a[href="training.html"]').click()
-            page.locator('#sheets a.present').first.click()
-            expect(page.locator('#left')).not_to_be_empty()
-            page.keyboard.press('ArrowRight')
-            expect(page.locator('#right')).not_to_be_empty()
-            page.goto(url + 'maths-challenges/index.html')
-        page.locator('a[href="practice.html"]').click()
-        expect(page.locator('#card')).not_to_be_empty()
-        page.locator('#tab-papers').click()
-        table = page.locator('#grid')
-        for column in ('Paper', 'Solutions'):
-            index = table.locator('thead th').all_text_contents().index(column) + 1
-            link = table.locator(f'tbody td:nth-child({index}) a').first.evaluate('(a) => a.href')
-            pdf = live_get(page, link)
-            assert pdf.status == 200 and pdf.body().startswith(b'%PDF')
-            assert 'no-store' in pdf.headers['cache-control']
-        table.locator('a.present').first.click()
-        expect(page.locator('#left img').first).to_be_visible()
-        assert page.locator('#left img').first.evaluate('(img) => img.decode().then(() => img.naturalWidth > 0)')
-        for name in ('practice.js', 'papers-data.js', 'training.js'):
-            response = live_get(page, url + 'maths-challenges/' + name)
-            expected = 404 if role == 'student' and name == 'training.js' else 200
-            assert response.status == expected
-            if expected == 200:
-                assert 'javascript' in response.headers['content-type']
-            assert 'no-store' in response.headers['cache-control']
+        origin = json.loads((ROOT / 'release.json').read_text()).get('challengesOrigin')
+        if not origin:
+            assert entry.count() == 0
+            ok('Owner Maths Challenges listing passed')
+            return
+        assert entry.get_attribute('href') == origin + '/maths-challenges/index.html'
+        url = origin + '/'
+        if urlsplit(main_url).hostname in ('localhost', '127.0.0.1', '::1'):
+            preview = os.environ.get('LUISA_CHALLENGES_PREVIEW_URL', '').rstrip('/')
+            if urlsplit(preview).hostname not in ('localhost', '127.0.0.1', '::1'):
+                raise ValueError('Set LUISA_CHALLENGES_PREVIEW_URL to the local staged activity server')
+            destination = 'maths-challenges/index.html'
+            page.route(url + destination, lambda r: r.fulfill(status=302, headers={'Location': preview + '/' + destination}), times=1)
+            url = preview + '/'
+    entry.click()
+    expect(page.locator('a[href="practice.html"]')).to_be_visible()
+    assert page.locator('a[href="training.html"]').count() == int(role in ('staff', 'owner'))
+    if role in ('staff', 'owner'):
+        page.locator('a[href="training.html"]').click()
+        page.locator('#sheets a.present').first.click()
+        expect(page.locator('#left')).not_to_be_empty()
+        page.keyboard.press('ArrowRight')
+        expect(page.locator('#right')).not_to_be_empty()
+        page.goto(url + 'maths-challenges/index.html')
+    page.locator('a[href="practice.html"]').click()
+    expect(page.locator('#card')).not_to_be_empty()
+    page.locator('#tab-papers').click()
+    table = page.locator('#grid')
+    for column in ('Paper', 'Solutions'):
+        index = table.locator('thead th').all_text_contents().index(column) + 1
+        link = table.locator(f'tbody td:nth-child({index}) a').first.evaluate('(a) => a.href')
+        pdf = live_get(page, link)
+        assert pdf.status == 200 and pdf.body().startswith(b'%PDF')
+        assert 'no-store' in pdf.headers['cache-control']
+    table.locator('a.present').first.click()
+    expect(page.locator('#left img').first).to_be_visible()
+    assert page.locator('#left img').first.evaluate('(img) => img.decode().then(() => img.naturalWidth > 0)')
+    for name in ('practice.js', 'papers-data.js', 'training.js'):
+        response = live_get(page, url + 'maths-challenges/' + name)
+        expected = 404 if role == 'student' and name == 'training.js' else 200
+        assert response.status == expected
+        if expected == 200:
+            assert 'javascript' in response.headers['content-type']
+        assert 'no-store' in response.headers['cache-control']
+    page.goto(url + 'maths-challenges/index.html')
+    if role == 'owner' and urlsplit(main_url).hostname in ('localhost', '127.0.0.1', '::1'):
+        public_site = json.loads((ROOT / 'release.json').read_text())['publicBaseUrl'].rstrip('/')
+        def preview_return(route):
+            response = route.fetch(max_redirects=0)
+            assert response.status == 302
+            assert response.headers['location'] in (public_site + '/extensions.html', public_site + '/extensions')
+            route.fulfill(status=302, headers={'Location': main_url + 'extensions.html'})
+        page.route(url + 'extensions.html', preview_return, times=1)
+    page.locator('a[href="../extensions.html"]').click()
+    expect(page).to_have_url(re.compile(re.escape(main_url) + r'extensions(?:\.html)?/?$'))
+    expect(page.locator('a[href$="maths-challenges/index.html"]')).to_be_visible()
     ok(f'{role} Maths Challenges access passed')
 
 

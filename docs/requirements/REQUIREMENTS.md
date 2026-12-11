@@ -411,3 +411,4 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-res-244'></a>RES-244 | Remove the GeoGebra position under constant velocity activity. | Mechanics Year 2 Further Kinematics, page 3 | implemented | agent_checked |
 | <a name='req-nav-245'></a>NAV-245 | Offer the name wheel across Luisa banners and default Cloudflare to the six AL classes during the ADA outage. | Luisa teaching banners and temporary Cloudflare class wheel | implemented | agent_checked |
 | <a name='req-ext-247'></a>EXT-247 | Provide online Maths Challenges for signed-in school pupils and internal teachers. Reserve mentoring for internal teachers. | ADA Maths Challenges | implemented | partially_checked |
+| <a name='req-ext-249'></a>EXT-249 | Open the complete AL Maths Challenges teaching experience from Cloudflare independently of the ADA server. | Cloudflare owner edition / Maths Challenges | in_progress | partially_checked |

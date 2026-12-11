@@ -49,6 +49,8 @@ def apply(spec_path, tokens):
     if release['version'] not in (v, prev):
         raise SystemExit(f'release.json is {release["version"]}; expected {prev} or {v}')
     release.update(version=v, note=spec['note'])
+    if 'challengesOrigin' in spec:
+        release['challengesOrigin'] = spec['challengesOrigin']
     write_json(ROOT / 'release.json', release)
     history = json.loads((ROOT / 'version-history.json').read_text())
     history['current'] = v
