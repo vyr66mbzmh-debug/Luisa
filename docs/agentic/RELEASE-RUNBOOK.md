@@ -39,6 +39,7 @@ These steps work for any AI agent, any engine or any person, and need no earlier
     - In the background, `python3 scripts/luisa.py serve`, which serves `dist/` at `http://127.0.0.1:8778/`.
     - `python3 scripts/release/qa_live.py owner --url http://127.0.0.1:8778/`, then stop the server.
     - `python3 scripts/release/qa_offline.py --local` (it serves `dist/` itself).
+    For an owner release with `challengesOrigin`, run a local Pages preview of the staged companion and set `LUISA_CHALLENGES_PREVIEW_URL` to its loopback origin before the dry run. Verify the public companion separately after upload.
 11. Commit with the required trailers, push, and open a PR that names the issue and the requirement IDs.
 
 ## C. Independent review

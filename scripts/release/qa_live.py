@@ -765,6 +765,7 @@ def check_moments(page, url, role):
 
 
 def check_maths_challenges(page, url, role):
+    main_url = url
     page.goto(url + 'extensions.html')
     entry = page.locator('a[href$="maths-challenges/index.html"]')
     if role == 'owner':
@@ -775,6 +776,13 @@ def check_maths_challenges(page, url, role):
             return
         assert entry.get_attribute('href') == origin + '/maths-challenges/index.html'
         url = origin + '/'
+        if urlsplit(main_url).hostname in ('localhost', '127.0.0.1', '::1'):
+            preview = os.environ.get('LUISA_CHALLENGES_PREVIEW_URL', '').rstrip('/')
+            if urlsplit(preview).hostname not in ('localhost', '127.0.0.1', '::1'):
+                raise ValueError('Set LUISA_CHALLENGES_PREVIEW_URL to the local staged activity server')
+            destination = 'maths-challenges/index.html'
+            page.route(url + destination, lambda r: r.fulfill(status=302, headers={'Location': preview + '/' + destination}), times=1)
+            url = preview + '/'
     entry.click()
     expect(page.locator('a[href="practice.html"]')).to_be_visible()
     assert page.locator('a[href="training.html"]').count() == int(role in ('staff', 'owner'))
@@ -805,6 +813,14 @@ def check_maths_challenges(page, url, role):
         if expected == 200:
             assert 'javascript' in response.headers['content-type']
         assert 'no-store' in response.headers['cache-control']
+    page.goto(url + 'maths-challenges/index.html')
+    if role == 'owner' and urlsplit(main_url).hostname in ('localhost', '127.0.0.1', '::1'):
+        public_site = json.loads((ROOT / 'release.json').read_text())['publicBaseUrl'].rstrip('/')
+        for path in ('/extensions', '/extensions.html'):
+            page.route(public_site + path, lambda r: r.fulfill(status=302, headers={'Location': main_url + 'extensions.html'}), times=1)
+    page.locator('a[href="../extensions.html"]').click()
+    expect(page).to_have_url(re.compile(re.escape(main_url) + r'extensions(?:\.html)?/?$'))
+    expect(page.locator('a[href$="maths-challenges/index.html"]')).to_be_visible()
     ok(f'{role} Maths Challenges access passed')
 
 

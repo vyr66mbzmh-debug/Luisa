@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 from urllib.parse import urlsplit
 
@@ -25,12 +26,22 @@ def stage(source, destination, site):
         shutil.copytree(source, pack)
         if fingerprint(inventory(pack)) != expected:
             raise ValueError('The activity changed during staging.')
-        for name in ('assets/luisa/logo.png', 'extensions.css', 'pirate-game.css',
-                     'courses/assets/KaTeX_Main-Regular.woff2', 'vendor/LICENSE-katex.txt',
-                     'vendor/katex.min.css', 'vendor/katex.min.js'):
-            (staged / name).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / name, staged / name)
-        shutil.copytree(ROOT / 'vendor/fonts', staged / 'vendor/fonts')
+        assets = ('assets/luisa/logo.png', 'extensions.css', 'pirate-game.css',
+                  'courses/assets/KaTeX_Main-Regular.woff2', 'vendor/LICENSE-katex.txt',
+                  'vendor/katex.min.css', 'vendor/katex.min.js')
+        tracked = subprocess.check_output(['git', 'ls-tree', '-r', '-z', 'HEAD', '--', *assets, 'vendor/fonts'], cwd=ROOT)
+        copied = set()
+        for entry in tracked.rstrip(b'\0').split(b'\0'):
+            metadata, path = entry.decode().split('\t', 1)
+            mode, kind, oid = metadata.split()
+            if mode != '100644' or kind != 'blob':
+                raise ValueError('Expected a regular tracked teaching asset: ' + path)
+            target = staged / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(subprocess.check_output(['git', 'cat-file', 'blob', oid], cwd=ROOT))
+            copied.add(path)
+        if not set(assets) <= copied or not any(name.startswith('vendor/fonts/') for name in copied):
+            raise ValueError('Missing tracked teaching asset or fonts')
         # The source pages link one level up to the main site's course and Extensions navigation.
         origin = site.rstrip('/')
         (staged / '_redirects').write_text(''.join(f'{path} {origin}{path} 302\n' for path in

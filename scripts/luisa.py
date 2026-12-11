@@ -271,6 +271,7 @@ def student_content(name, content, restricted_urls, restricted_hashes, root, *, 
         data['edition'] = 'staff' if staff else 'student'
         data['publicBaseUrl'] = ''
         data.pop('repository', None)
+        data.pop('challengesOrigin', None)
         data['note'] = 'Online student edition; content requires authenticated server delivery.'
         return (json.dumps(data, indent=2) + '\n').encode()
     if not staff and path.suffix == '.json':
@@ -607,6 +608,8 @@ def check_artifact(directory, profile, root=ROOT):
     for source, alias in downloads.items():
         if source not in files or alias not in files or manifest['files'][source] != manifest['files'][alias]:
             raise ValueError('Named PDF differs from its original: ' + alias)
+    if profile != 'owner' and 'challengesOrigin' in json.loads((directory / 'release.json').read_text()):
+        raise ValueError('ADA release metadata contains the public teaching activity URL')
     if profile == 'staff':
         chapter_urls, _ = student_restricted_pdfs(root)
         if not chapter_urls <= files:
