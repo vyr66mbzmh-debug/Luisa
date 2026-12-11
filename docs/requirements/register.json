@@ -8058,6 +8058,23 @@
       "evidence": [
         "GitHub issue #245"
       ]
+    },
+    {
+      "id": "EXT-247",
+      "scope": "ADA Maths Challenges",
+      "requirement": "Provide online Maths Challenges for signed-in school pupils and internal teachers. Reserve mentoring for internal teachers.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "origin": "Owner, GitHub issue #247",
+      "acceptance": [
+        "Practice, past papers and their solutions are available to pupils and teachers on ADA. Restrict mentoring pages, data, diagrams and PDFs to internal teachers. Enforce access on direct requests.",
+        "Serve the private pack outside static artifacts, Git and offline caches. Keep the public listing inactive. Verify pack integrity and transfer only changed files.",
+        "Follow-up before marking the content fully checked: replace image-only questions, diagrams and solutions with accessible typeset maths and scalable board-readable text. Complete shortened working and mentor guidance. Independently solve and verify each answer, proof, hint and source discrepancy. Identify missing papers, unavailable solutions and unsplit reports; fill confirmed gaps and test on the classroom board."
+      ],
+      "evidence": [
+        "GitHub issue #247"
+      ]
     }
   ]
 }

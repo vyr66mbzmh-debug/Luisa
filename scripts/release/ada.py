@@ -92,37 +92,54 @@ def upload(dest, files):
 
 
 def stage_school_resources(previous, release):
-    """Install the hash-checked FM1 pack beside the private edition directories."""
-    pack = 'further-mechanics-1'
-    manifest = json.loads((ROOT / 'docs/evidence/further-mechanics-1.json').read_text())
-    files = manifest['files']
-    local = private.state_dir() / 'school-resources' / pack
+    """Stage private packs alongside the editions, independently of public manifests."""
+    import challenge_pack
+    root = private.state_dir() / 'school-resources'
+    name = 'maths-challenges'
+    files = challenge_pack.inventory(root / name)
+    if challenge_pack.fingerprint(files) != json.loads(challenge_pack.EVIDENCE.read_text()):
+        raise SystemExit('Local Maths Challenges pack differs from its release fingerprint.')
+    stage_pack(name, files, root / name, previous, release)
+
+    name = 'further-mechanics-1'
+    files = json.loads((ROOT / 'docs/evidence/further-mechanics-1.json').read_text())['files']
+    stage_pack(name, files, root / name, previous, release)
+
+
+def stage_pack(pack, files, local, previous, release):
+    if previous == release:
+        raise ValueError('Refusing to stage over the active release')
     dest = release + '/school-resources/' + pack
     source = previous + '/school-resources/' + pack
     setup = f"""from pathlib import Path
-import os,json,hashlib
+import os,json,hashlib,shutil
 dest=Path({dest!r});old=Path({source!r});files={files!r}
 def matches(path, expected):
- return path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==expected
+ return path.resolve()==path and path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==expected
 """
     missing = json.loads(private.remote_python(setup + """
 need=[]
 for name,expected in files.items():
  target=dest/name
+ if target.parent.resolve()!=target.parent: raise SystemExit("Linked directory in staged pack")
  target.parent.mkdir(parents=True,exist_ok=True)
  if matches(target,expected):continue
- if target.exists():target.unlink()
+ if target.is_symlink() or target.exists():target.unlink()
  if matches(old/name,expected):os.link(old/name,target)
  else:need.append(name)
 print(json.dumps(need))
 """))
     if missing:
+        required_bytes = 0
         for name in missing:
             path = local / name
             if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != files[name]:
-                raise SystemExit('Missing or changed local Further Mechanics resource: ' + name)
+                raise SystemExit('Missing or changed local private resource')
+            required_bytes += path.stat().st_size
+        private.remote_python(setup + f"\nif shutil.disk_usage(dest).free < {required_bytes}: raise SystemExit('Insufficient staging space')")
         upload(dest, [(name, local / name) for name in missing])
     private.remote_python(setup + """
+assert not any(p.is_symlink() for p in dest.rglob('*'))
 assert all(matches(dest/name,h) for name,h in files.items())
 assert {p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()}==set(files)
 """)

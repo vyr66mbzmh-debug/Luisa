@@ -2,6 +2,17 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.20 -->
+## Luisa v1.20 handoff
+
+The name wheel is available on Luisa banners, including the course entrance, lessons, Extensions and the Pirate Game.
+
+On Cloudflare the wheel opens with the six AL classes. It uses preferred first names and adds surname letters when two pupils in a class share a name.
+
+Cloudflare remembers selections on the current device. ADA teachers and rooms retain their existing class permissions and shared draws.
+
+See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/245). Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.19 -->
 ## Luisa v1.19 handoff
 

@@ -37,7 +37,7 @@ _DUMMY_PASSWORD_HASH = _PH.hash(secrets.token_urlsafe(32))
 _SCHOOL_NUMBER = re.compile(r"[0-9]{5}\Z", re.ASCII)
 _SIGN_IN = re.compile(r"[0-9]{5}@marlboroughcollege\.org\Z", re.ASCII | re.IGNORECASE)
 _UTC = timezone.utc
-from . import further_mechanics, signin_summary
+from . import further_mechanics, maths_challenges, signin_summary
 
 # Shared by the PDF, password and administration screens.
 SIGN_OUT_FORM = """<form method="post" target="_top" action="{{ (url_for('admin_home') + '/logout') if request.path.startswith('/admin') else url_for('logout') }}" style="display:inline;margin:0">
@@ -1249,6 +1249,20 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         member = db().execute('SELECT content_access FROM staff_accounts WHERE username=?', (session['staff_username'],)).fetchone()
         return bool(member and member['content_access'] == 'teacher')
 
+    challenges_root = build_dir.parent / 'school-resources' / 'maths-challenges'
+
+    def challenges_audience():
+        session = g.luisa_session
+        if session['role'] == 'student':
+            return 'pupil'
+        if session['role'] == 'staff' and db().execute(
+            "SELECT 1 FROM staff_accounts WHERE username=? AND category='teachers' "
+            "AND active=1 AND force_change=0 AND content_access='teacher'",
+            (session['staff_username'],),
+        ).fetchone():
+            return 'teacher'
+        return None
+
     def course_artifact():
         if teacher_access():
             return staff_dir, staff_paths
@@ -1262,6 +1276,12 @@ else document.getElementById('status').textContent='Open Offline downloads from 
 
     def course_page(target):
         page = target.read_text(encoding='utf-8')
+        if (target.name == 'extensions.html' and not request.headers.get('X-Luisa-Offline-Pack')
+                and challenges_audience() and (challenges_root / 'index.html').is_file()):
+            href = url_for('private_asset', asset=maths_challenges.PREFIX + 'index.html')
+            page = page.replace('<!--maths-challenges-entry--><div class="entry">',
+                                f'<a class="entry" href="{escape(href)}">').replace(
+                                    '</div><!--/maths-challenges-entry-->', '</a>')
         identity = g.luisa_session['school_number'] or g.luisa_session['staff_username']
         if g.luisa_session['role'] == 'student':
             preview = db().execute('SELECT username FROM pupil_preview_logins WHERE school_number=?', (identity,)).fetchone()
@@ -1298,7 +1318,12 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             return index()
         directory, allowed = course_artifact()
         request_asset = asset
-        if asset.startswith(further_mechanics.PREFIX):
+        if asset.startswith(maths_challenges.PREFIX):
+            asset = asset[len(maths_challenges.PREFIX):]
+            if not maths_challenges.permitted(asset, challenges_audience()):
+                abort(404)
+            directory = challenges_root
+        elif asset.startswith(further_mechanics.PREFIX):
             asset = asset[len(further_mechanics.PREFIX):]
             if not further_mechanics.permitted(asset, teacher_access()):
                 abort(404)
@@ -1312,7 +1337,10 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         if not target.is_relative_to(directory) or not target.is_file():
             abort(404)
         if target.suffix.lower() == '.html':
-            return course_page(target)
+            page = course_page(target)
+            if request_asset == maths_challenges.PREFIX + 'index.html' and challenges_audience() == 'pupil':
+                page = re.sub(r'<!--luisa-teacher-exam-->.*?<!--/luisa-teacher-exam-->', '', page, flags=re.S)
+            return page
         if target.suffix.lower() == '.pdf' and request.headers.get('Sec-Fetch-Dest') == 'document' and 'download' not in request.args:
             return watch_pupil_session(render_template_string(PDF_PAGE, title=target.stem, csrf=base_context(), file=url_for('private_asset', asset=request_asset), page_number=request.args.get('page', type=int)))
         return send_from_directory(str(directory), asset, conditional=False, etag=False, max_age=0,

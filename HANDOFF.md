@@ -1,15 +1,15 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.20 -->
-## Luisa v1.20 handoff
+<!-- LUISA-REPORT-HANDOFF v1.21 -->
+## Luisa v1.21 handoff
 
-The name wheel is available on Luisa banners, including the course entrance, lessons, Extensions and the Pirate Game.
+On ADA, signed-in school pupils and internal teachers can use Maths Challenges practice and past papers. Internal teachers can also open mentoring sheets.
 
-On Cloudflare the wheel opens with the six AL classes. It uses preferred first names and adds surname letters when two pupils in a class share a name.
+The activity requires a connection to ADA. Mathematical and accessibility review items are tracked under EXT-247.
 
-Cloudflare remembers selections on the current device. ADA teachers and rooms retain their existing class permissions and shared draws.
+The pack is staged separately with a release fingerprint. Confirm teacher and pupil access on ADA before sending the two-host release report.
 
-See [release checks](https://github.com/vyr66mbzmh-debug/Luisa/issues/245). Token counts unavailable.
+Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
