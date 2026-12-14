@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Efficiency v1.25
+
+[Issue #255](https://github.com/vyr66mbzmh-debug/Luisa/issues/255) tracks shared publishing, host checks, storage and workflow measurements. The [remaining stages](requirements/EFFICIENCY.md) cover private preparation, printing and assessment pilots.
+
 ## Number Theory v1.24
 
 Track deployment in [issue #253](https://github.com/vyr66mbzmh-debug/Luisa/issues/253).

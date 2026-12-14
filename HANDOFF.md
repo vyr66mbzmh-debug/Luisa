@@ -1,11 +1,11 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.24 -->
-## Luisa v1.24 handoff
+<!-- LUISA-REPORT-HANDOFF v1.25 -->
+## Luisa v1.25 handoff
 
-Open Number Theory from Extensions. The third video is “The Goldbach conjecture”. YouTube playback requires an internet connection.
+The three mathematical extension pages read one public library. The private Mac editor previews changes and publishes just the library. Open a series, choose Edit and save a draft. Check the preview before publishing. History restores a previous revision as a draft. Only publish material intended for everyone.
 
-See [issue #253](https://github.com/vyr66mbzmh-debug/Luisa/issues/253) for publication checks. If the school connection remains unavailable, bring ADA directly to the latest verified release once it returns. Token counts unavailable.
+See [issue #255](https://github.com/vyr66mbzmh-debug/Luisa/issues/255) for host checks and follow-up work. Bring ADA to the latest verified build when its deployment connection is available. Preparation, personalisation and marking remain private workstreams. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
