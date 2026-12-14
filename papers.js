@@ -41,9 +41,71 @@
   const contextLabel = row => `${row.courseTitle} · ${row.bookTitle} · ${row.topicTitle}`;
   const printLayout = () => $('papers-condensed').checked ? 'condensed' : 'one';
   const draftOf = () => ({selected: selected.map(row => row.id), selectionOrder: [...selectionOrder], order: $('papers-order').value});
+  const archive=window.LuisaHistory;
+  const levels=[...$('papers-difficulty').options].slice(1).map(o=>o.value);
+  const chosenLevels=new Set();
+  const identity=r=>r.canonicalId||r.duplicateOf||r.id;
+  const used=r=>archive.used(identity(r))||archive.used(r.id);
+  const historyIds={};
+  let started=false, archiveLimit=5;
+  function renderHistory(){
+    const entries=archive.list();
+    $('archive-info').textContent=archive.failed()?'Saved papers unavailable. Check your connection.':
+      entries.length?(resume?.edition==='ada'?'Saved to your account.':'Saved in this browser.')+' Open a copy to keep the original unchanged.':'Papers appear here as you choose questions.';
+    const root=$('archives');root.replaceChildren();
+    for(const item of entries.slice(0,archiveLimit)){
+      const row=element('article'),s=item.state,info=element('div');
+      info.append(element('strong',item.label),element('small',[
+        new Date(item.date).toLocaleDateString('en-GB'),s.selected.length+' question'+(s.selected.length===1?'':'s'),
+        s.book?.split('/').pop(),s.pastPaper,(s.chapters||[]).map(k=>chapters.get(k)?.title).filter(Boolean).join(', '),
+        Object.keys(s.sources||{}).filter(k=>s.sources[k]).join(', '),
+        s.difficulty||s.levels?.join(', '),s.skipUsed?'Unused only':'',
+        item.exam?item.exam.targetMinutes+' min':s.mode==='time'?s.minutes+' min':''
+      ].filter(Boolean).join(' · ')));
+      row.append(info);
+      for(const [txt,only] of [[item.exam?'Reuse exam':'Open copy',false],['Use search',true]]){
+        if(only&&!s.sources)continue;
+        const b=element('button',txt,'quiet');b.onclick=()=>archive.reuse(item,only);row.append(b);
+      }
+      root.append(row);
+    }
+    if(entries.length>archiveLimit){
+      const more=element('button','Show more','quiet');more.onclick=()=>{archiveLimit+=10;renderHistory()};root.append(more);
+    }
+  }
+  function remember(seal=false){
+    if(!started||!selected.length){delete historyIds[activeDraft];return}
+    const s=paperState();delete s.drafts;
+    const exam=activeDraft==='exam'?window.LuisaExamSettings?.():null;
+    if(activeDraft==='exam'&&!exam)return;
+    const label=exam?[exam.yearGroup,exam.title||'Exam paper',exam.monthYear].filter(Boolean).join(' · '):
+      ($('papers-book').value?$('papers-book').selectedOptions[0].textContent:'Practice paper');
+    const id=historyIds[activeDraft] ||= archive.newId();
+    if(seal)delete historyIds[activeDraft];
+    const saved=archive.save(s,label,exam,id,selected.map(identity));
+    renderHistory();
+    $('archive-info').textContent='Saving…';
+    saved.then(()=>{renderHistory();if(seal)status('Saved for reuse. Choose a fresh class when you reopen it.')})
+      .catch(()=>{$('archive-info').textContent='Could not save. Check your connection and try again.';status('This paper has not been saved.',true)});
+  }
+  function setMix(values){
+    chosenLevels.clear();
+    $('levels').replaceChildren(...levels.map((level,i)=>{
+      const label=element('label'),input=element('input');
+      input.type='checkbox';input.value=level;input.checked=values.includes(level);
+      if(input.checked)chosenLevels.add(level);
+      input.onchange=()=>{
+        if(input.checked)chosenLevels.add(level);else chosenLevels.delete(level);
+        $('papers-difficulty').value=chosenLevels.size?'mix':'';
+        refreshPapers();refreshFilters();
+      };
+      label.append(input,$('papers-difficulty').options[i+1].textContent);return label;
+    }));
+    if(chosenLevels.size){$('mix').open=true;$('papers-difficulty').value='mix'}
+  }
   function paperState() {
     const state = {
-      version: 4, sources: Object.fromEntries(sources.map(source => [source, $('papers-source-' + source).checked])),
+      version: 4, levels:[...chosenLevels], skipUsed:$('skip-used').checked, sources: Object.fromEntries(sources.map(source => [source, $('papers-source-' + source).checked])),
       pastPaper: $('papers-past-paper').value, difficulty: $('papers-difficulty').value, imSection: $('papers-im-section').value,
       layout: printLayout(), includeAnswers: $('papers-answers').checked, order: $('papers-order').value,
       selected: selected.map(row => row.id), selectionOrder, course: $('papers-course').value,
@@ -75,7 +137,8 @@
     if (paper && (!['past-papers', 'old-spec'].includes(row.bank) || row.paperId !== paper)) return false;
     return (row.bank === 'madas' && includeMadas !== undefined ? includeMadas : $('papers-source-' + row.bank).checked) &&
       (row.bank !== 'im' || !$('papers-im-section').value || imSection(row) === $('papers-im-section').value) &&
-      (!difficulty || (row.difficulty || 'unclassified') === difficulty) &&
+      (!$('skip-used').checked || !used(row)) &&
+      (chosenLevels.size?chosenLevels.has(row.difficulty):(!difficulty || row.difficulty === difficulty)) &&
       (!['past-papers', 'old-spec'].includes(row.bank) || !paper || row.paperId === paper);
   }
   function inHierarchy(chapter) {
@@ -216,7 +279,7 @@
   }
   // Narrow hook for the teacher-only exam paper (papers-exam.js), which uses the same selection.
   window.LUISA_PAPERS_BUILDER = Object.freeze({
-    snapshot: printSnapshot, busy: () => Boolean(operation) || printing, status,
+    remember, snapshot: printSnapshot, busy: () => Boolean(operation) || printing, status,
     async run(task) {
       if (!selected.length || operation || printing) return;
       printing = true; updateControls();
@@ -265,8 +328,9 @@
       return Object.assign(loaded, {failed});
     },
     // Replace or reorder the selection in an explicit order; printed "As selected".
-    arrange(rows, message) {
+    arrange(rows, message, generated=false) {
       if (operation || printing) return false;
+      if(generated)delete historyIds[activeDraft];
       selected = withoutDuplicateCopies(preferOldSpec(rows)); selectionOrder = selected.map(row => row.id);
       $('papers-order').value = 'selection';
       updateSelection();
@@ -433,7 +497,41 @@
     const placeMarks = window.LUISA_PAPERS_PRINT?.placeMarks;
     if (typeof placeMarks === 'function' && container.querySelector('.marks')) new ResizeObserver(() => placeMarks(container)).observe(container);
   }
-  function updateSelection() {
+  function swap(row){
+    const dialog=$('swap-question'),blocked=new Set(selected.map(identity));
+    const rank=r=>levels.indexOf(r.difficulty);
+    const score=r=>(r.chapterKeys.some(k=>row.chapterKeys.includes(k))?0:1000)+Math.abs(rank(r)-rank(row))*100+Math.abs((r.marks||0)-(row.marks||0));
+    const candidates=withoutDuplicateCopies(visiblePool()).filter(r=>!blocked.has(identity(r))).sort((a,b)=>score(a)-score(b));
+    let run=0;
+    $('swap-level').replaceChildren();
+    $('swap-body').replaceChildren();$('swap-info').textContent='Choose a replacement within the current filters.';
+    $('swap-use').disabled=$('swap-next').disabled=true;
+    for(const [name,delta] of [['Easier',-1],['Same difficulty',0],['Harder',1]]){
+      const choices=candidates.filter(r=>delta===0?r.difficulty===row.difficulty:
+        r.difficulty!=='unclassified'&&row.difficulty!=='unclassified'&&Math.sign(rank(r)-rank(row))===delta);
+      const b=element('button',name,'quiet');b.disabled=!choices.length;
+      let index=0;
+      b.onclick=async()=>{
+        const token=++run;
+        $('swap-body').replaceChildren();$('swap-info').textContent='Loading question…';$('swap-use').disabled=true;
+        $('swap-next').disabled=choices.length<2;$('swap-next').onclick=b.onclick;
+        try{
+          const next=await loadRow(choices[index++%choices.length]);
+          if(token!==run)return;
+          $('swap-info').textContent=sourceLabel(next)+' · '+questionMetadata(next);
+          fillPreview($('swap-body'),next);$('swap-use').disabled=false;
+          $('swap-use').onclick=()=>{
+            const order=selected.map(r=>r===row?next:r);
+            if(window.LUISA_PAPERS_BUILDER.arrange(order,'Question replaced. Check the new mark total.'))dialog.close();
+          };
+        }catch{$('swap-info').textContent='Question unavailable. Try another.'}
+      };
+      $('swap-level').append(b);
+    }
+    if(!$('swap-level').querySelector('button:enabled'))$('swap-info').textContent='No alternatives. Widen the difficulty or topic filters.';
+    dialog.onclose=()=>{run++};dialog.showModal();
+  }
+  function updateSelection(record=true) {
     const currentIds = new Set(selected.map(r => r.id));
     selectionOrder = selectionOrder.filter(id => currentIds.has(id));
     const ordered = new Set(selectionOrder);
@@ -448,6 +546,10 @@
     if (known.length) summary += known.length === selected.length ? ` · ${marks} marks` : ` · ${marks} known marks (${known.length} of ${selected.length} questions)`;
     // Owner rule B (v0.65): any paper with a complete mark total states 6 minutes per 5 marks, rounded down.
     if (selected.length && known.length === selected.length && marks > 0) summary += ` · Time: ${Math.floor(marks * 6 / 5)} minutes`;
+    if(chosenLevels.size&&selected.length){
+      const counts=levels.map(l=>[l,selected.filter(q=>q.difficulty===l).length]);
+      summary+=' · '+counts.filter(([l,n])=>n||chosenLevels.has(l)).map(([l,n])=>n+' '+l.replace('-',' ')).join(', ');
+    }
     $('papers-summary').textContent = summary + duplicateNote();
     $('papers-empty').hidden = Boolean(selected.length);
     $('papers-selected').replaceChildren(...selected.map(row => {
@@ -461,9 +563,28 @@
       details.addEventListener('toggle', () => { if (details.open && !preview.childNodes.length) fillPreview(preview, row); });
       const remove = element('button', 'Remove', 'remove-question'); remove.type = 'button'; remove.dataset.remove = row.id;
       remove.setAttribute('aria-label', `Remove ${sourceLabel(row)} from ${row.bookTitle}`);
-      li.append(details, remove); return li;
+      const actions=element('div',undefined,'row-actions');
+      const replace=element('button','Swap','quiet');replace.type='button';replace.onclick=()=>{if(!operation&&!printing)swap(row)};
+      actions.append(replace,remove);
+      if(activeDraft==='practice'){
+        for(const [title,direction] of [['Move up',-1],['Move down',1]]){
+          const move=element('button',direction<0?'↑':'↓','quiet');move.title=title;move.setAttribute('aria-label',title);
+          const i=selected.indexOf(row),j=i+direction;move.disabled=!selected[j];
+          move.onclick=()=>{const order=[...selected];[order[i],order[j]]=[order[j],order[i]];window.LUISA_PAPERS_BUILDER.arrange(order,'Question moved.')};
+          actions.append(move);
+        }
+      }
+      li.append(details, actions); return li;
     }));
     syncAddButtons(); updateControls(); persist();
+    if(started&&record){
+      remember();
+      if($('skip-used').checked)updatePool();
+      else for(const b of document.querySelectorAll('[data-add]')){
+        const card=b.parentElement;
+        if(archive.used(b.dataset.add)&&!card.querySelector('.used-label'))card.prepend(element('small','Previously used','used-label'));
+      }
+    }
   }
   function syncAddButtons() {
     const ids = new Set(selected.map(row => row.id));
@@ -485,6 +606,7 @@
         if (next.length % 20 === 0) status(`Loading questions: ${next.length} of ${descriptors.length}…`);
       }
       if (operation !== controller) return;
+      if(resetOrder)delete historyIds[activeDraft];
       selected = next; if (resetOrder) selectionOrder = next.map(r => r.id); operation = null; updateSelection(); status(message);
     } catch (error) {
       if (operation !== controller) return;
@@ -500,10 +622,15 @@
       status(`Choose a whole number from 1 to ${candidates.length.toLocaleString()} for this question pool.`, true);
       $('papers-count').focus(); return;
     }
-    // Partial Fisher–Yates sampling, without replacement.
-    for (let i = 0; i < count; i++) {
+    // Shuffle before round-robin sampling. Exhausted levels yield to available ones.
+    for (let i = 0; i < candidates.length; i++) {
       const j = i + Math.floor(Math.random() * (candidates.length - i));
       [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+    }
+    if(chosenLevels.size>1){
+      const groups=new Map();
+      for(const q of candidates){if(!groups.has(q.difficulty))groups.set(q.difficulty,[]);groups.get(q.difficulty).push(q)}
+      for(let i=0;i<candidates.length;)for(const g of groups.values())if(g.length)candidates[i++]=g.pop();
     }
     const next = candidates.slice(0, count), previous = new Set(selected.map(row => row.id));
     if (count < candidates.length && next.length === selected.length && next.every(row => previous.has(row.id))) next[count - 1] = candidates[count];
@@ -552,6 +679,7 @@
   }
   const timedSummary = plan => `${plural(plan.rows.length, 'question')} · ${plan.marks} marks · estimated time ${plan.minutes} minutes`;
   function applyTimed(rowsInOrder, message) {
+    delete historyIds[activeDraft];
     selected = withoutDuplicateCopies(preferOldSpec(rowsInOrder)); selectionOrder = selected.map(row => row.id);
     // The generated order is kept through preview and print until the student changes it.
     $('papers-order').value = 'selection';
@@ -579,7 +707,7 @@
         } else loaded.push(descriptor);
       }
       if (operation !== controller) return;
-      const plan = timing.plan(loaded, minutes, {eligible: timedEligible});
+      const plan = timing.plan(loaded, minutes, {eligible: timedEligible, balance:chosenLevels.size>1});
       const note = failed ? ` ${plural(failed, 'question')} could not be loaded and ${failed === 1 ? 'was' : 'were'} left out.` : '';
       const drawn = ` Drawn from ${plural(plan.available, 'question')} with a known mark total.`;
       if (!plan.available) { operation = null; updateControls(); timeEligibility(); timeReport('The current filters contain no questions with a known mark total. Add sources or topics, or generate by number of questions.' + note, true); return; }
@@ -633,6 +761,7 @@
     const course = resume?.defaultCourse || $('papers-course').value;
     for (const source of sources) $('papers-source-' + source).checked = !$('papers-source-' + source).disabled;
     $('papers-difficulty').value = '';
+    setMix([]);$('skip-used').checked=false;
     $('papers-im-section').value = '';
     if ([...$('papers-course').options].some(option => option.value === course)) $('papers-course').value = course;
     refreshBooks('');
@@ -678,7 +807,7 @@
       operation = null;
       selected = result.rows; selectionOrder = result.rows.map(row => row.id);
       if ([...$('papers-order').options].some(option => option.value === result.order)) $('papers-order').value = result.order;
-      updateSelection();
+      updateSelection(false);
       status((name === 'exam' ? `Exam draft: ${plural(selected.length, 'question')}.` : `Practice paper: ${plural(selected.length, 'question')}.`) + omittedNote(result.omitted, name === 'exam' ? 'the exam draft' : 'the practice paper'));
       return true;
     } catch (error) {
@@ -691,7 +820,7 @@
   function validateDraft(validate, where = 'the exam draft') {
     const omitted = selected.filter(row => !validate(row));
     if (!omitted.length) return [];
-    selected = selected.filter(validate); updateSelection();
+    selected = selected.filter(validate); updateSelection(false);
     status(omittedNote(omitted.map(row => sourceLabel(row).replace(/^Source: /, '')), where).trim());
     return omitted;
   }
@@ -712,6 +841,7 @@
       if (browseOperation !== controller) return;
       if (loaded.length) target.replaceChildren(...loaded.map(row => {
         const card = element('article', undefined, 'question-card');
+        if(used(row))card.append(element('small','Previously used','used-label'));
         card.append(element('h3', sourceLabel(row), 'source-label'));
         if (showTopicContext(row)) card.append(element('p', `${contextLabel(row)} · ${row.skillTitle}`, 'question-context'));
         card.append(element('p', questionMetadata(row), 'question-meta'));
@@ -858,6 +988,13 @@
     for (const q of pmtCatalogue.questions) if (q.duplicateOf && !ids.has(q.duplicateOf)) throw Error('A PMT question is marked as a copy of a missing question.');
     // PAP-077-1: a removed duplicate maps to the question kept in its place (an official past paper or the earlier PMT question).
     migrations = new Map(Object.entries({...practiceCatalogue.migrations, ...pmtCatalogue.migrations, ...madas.migrations}).filter(([from, to]) => !ids.has(from) && ids.has(to)));
+    await archive.ready;
+    $('papers-difficulty').add(new Option('Custom mix','mix'));
+    $('papers-difficulty').addEventListener('change',()=>{
+      if($('papers-difficulty').value==='mix'){$('mix').open=true;setMix([...levels])}
+      else {setMix([]);$('mix').open=false}
+    });
+    $('skip-used').onchange=refreshFilters;
     let saved = null;
     try { saved = JSON.parse(sessionStorage.getItem(storageKey)); } catch (_) { /* A new session or unavailable storage. */ }
     // NAV-091: this tab's own state wins; a new sign-in or another device starts from the account's latest Papers state.
@@ -871,7 +1008,7 @@
     for (const source of sources) {
       // A version-2 session had one 'exam' box for exam-style and past papers. A saved 'pmt' box (v0.75-v0.76) is ignored (PAP-077-3).
       const key = saved?.version === 2 && ['exam-style', 'past-papers'].includes(source) ? 'exam' : source;
-      $('papers-source-' + source).checked = saved?.sources?.[key] ?? !saved;
+      $('papers-source-' + source).checked = saved?.sources?.[key] ?? !saved?.sources;
     }
     paperChoices = [...papers].sort(([,a],[,b]) => b.date.localeCompare(a.date) || a.code.localeCompare(b.code))
       .map(([id, paper]) => {
@@ -886,6 +1023,8 @@
       const bucket = difficultyBucket(saved.difficulty);
       if ([...$('papers-difficulty').options].some(option => option.value === bucket)) $('papers-difficulty').value = bucket;
     }
+    setMix(Array.isArray(saved?.levels)?saved.levels:[]);
+    $('skip-used').checked=!!saved?.skipUsed;
     $('papers-condensed').checked = saved?.layout === 'condensed';
     if (typeof saved?.includeAnswers === 'boolean') $('papers-answers').checked = saved.includeAnswers;
     // An explicit saved course (including All courses) wins; otherwise a pupil starts with their class's course.
@@ -916,7 +1055,7 @@
     }
     $('papers-im-section').addEventListener('change', refreshFilters);
     for (const id of ['papers-condensed','papers-answers']) $(id).addEventListener('change', persist);
-    $('papers-order').addEventListener('change', updateSelection);
+    $('papers-order').addEventListener('change',()=>updateSelection());
     const hierarchyChanged = () => {
       const order = $('papers-order').value;
       chosenTopics.clear(); refreshPapers(); refreshOrder(); refreshFilters();
@@ -992,7 +1131,7 @@
       await setSelection(restoredRows, `${restoredRows.length} questions restored${resume ? '' : ' from this browser session'}.` +
         (replaced ? ` ${replaced === 1 ? 'One duplicate question was' : `${replaced} duplicate questions were`} replaced by the same question from its original source.` : '') + retiredNote);
     } else { persist(); status(retiredNote.trim() || `${withoutDuplicateCopies(catalogue).length.toLocaleString()} Edexcel-filtered worked questions available. Choose topics to begin.`, Boolean(retiredNote)); }
-    resolveRestored();
+    started=true;renderHistory();resolveRestored();
   } catch (error) {
     status(error.message || 'The paper builder could not start. Reload the page to retry.', true);
     for (const id of ['papers-generate', 'papers-regenerate', 'papers-print', 'papers-browse']) $(id).disabled = true;

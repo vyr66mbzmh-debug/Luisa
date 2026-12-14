@@ -128,6 +128,8 @@
     if (!Array.isArray(rows) || !rows.length) throw Error('Select at least one question first.');
     if (new Set(rows.map(row => row.canonicalId || row.id)).size !== rows.length) throw Error('A paper cannot contain duplicate questions.');
     if (rows.some(row => !row.id || !row.question)) throw Error('Every selected question needs its original prompt.');
+    const stride = Number(options.stride) === 1 ? 1 : 2;
+    const recipients = options.recipients || [];
     const choice = options.content ?? 'questions';
     if (!CONTENTS.includes(choice)) throw Error('Choose Questions only, Mark scheme only or Questions and mark scheme.');
     const withQuestions = choice !== 'scheme', withScheme = choice !== 'questions';
@@ -162,6 +164,7 @@
     win.addEventListener('beforeprint', () => doc.body.classList.toggle('not-ready', !ready));
     try {
       await whileOpen(win, Promise.all([asset(doc, 'link', 'papers-print.css'), asset(doc, 'link', 'papers-exam.css'), asset(doc, 'link', 'vendor/katex.min.css'), asset(doc, 'script', 'vendor/katex.min.js')]));
+      if (recipients.length) pages.classList.add("exam-personal");
       const front = frontPage(doc, rows, options, totals);
       const staging = element(doc, 'div', 'print-staging exam-staging marks-pending'); doc.body.append(staging);
       const rendered = withQuestions ? rows.map(row => {
@@ -242,7 +245,7 @@
         }
         // Two pages per question; longer questions round up to an even count so each starts on an odd page.
         const finish = () => {
-          while (own.length < 2 || own.length % 2) { const blank = newPage(); blank.parentElement.classList.add('exam-blank-page'); own.push(blank); }
+          while (stride===2 && (own.length < 2 || own.length % 2)) { const blank = newPage(); blank.parentElement.classList.add('exam-blank-page'); own.push(blank); }
           own.forEach((page, index) => { if (index >= own.indexOf(body)) answerLines(page); });
           const last = own.at(-1);
           last.append(element(doc, 'p', 'question-total', `(Total for Question ${number} is ${plural(row.marks, 'mark')})`));
@@ -254,7 +257,7 @@
           // Content filled the final page: the totals move to the next pair of pages.
           last.querySelectorAll('.question-total, .paper-end-rule, .paper-total').forEach(node => node.remove());
           body = own.at(-1);
-          for (let k = 0; k < 2; k++) { const blank = newPage(); blank.parentElement.classList.add('exam-blank-page'); own.push(blank); }
+          for (let k = 0; k < stride; k++) { const blank = newPage(); blank.parentElement.classList.add('exam-blank-page'); own.push(blank); }
           own.forEach(page => page.querySelector('.answer-lines')?.remove());
           last = finish();
           if (overflows(last)) warnings.push(`Question ${number} totals do not fit on its final page.`);
@@ -328,9 +331,14 @@
         const list = element(doc, 'ul', 'print-errors'); [...new Set(warnings)].forEach(warning => list.append(element(doc, 'li', '', warning))); toolbar.append(list);
         return {window: win, pageCount: total, schemePageCount: schemePages.length, warnings: [...new Set(warnings)], ready: false};
       }
+      if (withQuestions && recipients.length) {
+        window.LuisaExamExport.duplicate(pages,recipients);
+        window.LuisaExamExport.addDownload(win,pages,recipients,options.title || 'Exam',toolbar,status);
+      }
       ready = true;
       const parts = withQuestions ? `front page and ${total} A4 pages${withScheme ? `, then ${schemePages.length} mark scheme pages` : ''}` : `mark scheme only, ${schemePages.length} A4 pages`;
       status.textContent = `${rows.length} questions · ${totals.marks} marks · ${totals.minutes} minutes · ${parts}. Choose A4, 100% scale and turn off browser headers and footers in the print dialog.`;
+      if (withQuestions && recipients.length) status.textContent = recipients.length+' named copies · '+(total+1)+' A4 pages each. The ZIP omits the mark scheme and duplex separator pages.';
       printButton.disabled = false; printButton.onclick = () => win.print();
       return {window: win, pageCount: total, schemePageCount: schemePages.length, warnings: [], ready: true};
     } catch (error) {
@@ -392,6 +400,8 @@
   $('papers-exam-year').value = saved.yearGroup ?? '';
   $('papers-exam-month').value = saved.monthYear ?? monthYear();
   // PAP-067-8: today's date unless the teacher typed or cleared the field in this session.
+  $('exam-stride').value = saved.stride === '1' ? '1' : '2';
+  $('exam-stride').addEventListener('change', save);
   let dateEdited = saved.dateEdited === true;
   $('papers-exam-date').value = dateEdited ? saved.date ?? '' : todayLabel();
   $('papers-exam-instructions').value = saved.instructions ?? defaultInstructions;
@@ -420,10 +430,15 @@
   const contentInputs = [...document.querySelectorAll('input[name="papers-exam-content"]')];
   const chosenContent = () => contentInputs.find(input => input.checked)?.value || 'questions';
   if (CONTENTS.includes(saved.printContent)) contentInputs.forEach(input => { input.checked = input.value === saved.printContent; });
-  function save() {
+  window.LuisaExamSettings = () => {
     const state = Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(id).value]));
     state.printContent = chosenContent();
+    state.stride = $('exam-stride').value;
     state.dateEdited = dateEdited;
+    return state;
+  };
+  function save() {
+    const state=window.LuisaExamSettings();
     try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch (_) { /* Optional convenience only. */ }
     if (resume?.touched()) resume.save('exam', state);
   }
@@ -440,6 +455,7 @@
     const totals = paperTotals(rows), busy = builder.busy();
     const candidates = examPool();
     const eligible = candidates.filter(carriesScheme).length;
+    $('save-template').disabled=busy||!rows.length||builder.mode()!=='exam';
     $('papers-exam-print').disabled = busy || !rows.length || Boolean(totals.unknown.length) || Boolean(totals.noScheme.length);
     $('papers-exam-generate').disabled = busy || !eligible;
     const total = candidates.length;
@@ -509,7 +525,7 @@
         const descriptors = examPool().filter(carriesScheme);
         const pool = await builder.load(descriptors, count => showReport(`Loading the questions in the chosen topics… ${count} of ${descriptors.length}`));
         if (signature() !== before) return {stale: true};
-        return {plan: planTimedPaper(pool, minutes), failed: pool.failed};
+        return {plan: planTimedPaper(pool, minutes, {balance:$('papers-difficulty').value==='mix'}), failed: pool.failed};
       });
       if (!work) { showReport('Luisa is busy with another paper task. Wait for it to finish, then generate again.', true); return; }
       if (work.stale) { showReport('The sources or topics changed while the questions were loading. Generate the timed paper again.', true); return; }
@@ -517,7 +533,7 @@
       const note = failed ? ` ${plural(failed, 'question')} could not be loaded and were left out.` : '';
       const summary = plan.rows.length ? `${plural(plan.rows.length, 'question')} · ${plan.marks} marks · ${plan.minutes} minutes (+${plan.extra} minutes extra time)` : '';
       if (plan.ok) {
-        if (!builder.arrange(plan.rows, `Timed exam paper selected: ${summary}. Review it, reorder if needed, or choose Preview exam paper.`)) {
+        if (!builder.arrange(plan.rows, `Timed exam paper selected: ${summary}. Review it, reorder if needed, or choose Preview exam paper.`,true)) {
           showReport('Luisa is busy with another paper task, so the timed paper was not applied. Generate again when it finishes.', true); return;
         }
         showReport(`Target ${minutes} minutes met: ${summary}, ordered easy to difficult.${note}`);
@@ -532,16 +548,19 @@
   });
   accept.addEventListener('click', () => {
     if (!proposal) return;
-    if (builder.arrange(proposal, 'Closest timed paper selected. Review it or choose Preview exam paper.')) { proposal = null; accept.hidden = true; showReport(''); }
+    if (builder.arrange(proposal, 'Closest timed paper selected. Review it or choose Preview exam paper.',true)) { proposal = null; accept.hidden = true; showReport(''); }
     else showReport('Luisa is busy with another paper task. Try again when it finishes.', true);
   });
   document.addEventListener('luisa-papers-state', refresh);
+  $('save-template').onclick=()=>{save();builder.remember(true)};
   $('papers-exam-print').addEventListener('click', () => builder.run(async () => {
     const rows = examSelection();
     const choice = chosenContent();
     builder.status(choice === 'scheme' ? 'Preparing the mark scheme…' : 'Preparing the exam paper…');
     try {
-      const options = {...Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(id).value])), content: choice};
+      const options = {...Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(id).value])), content: choice, stride: $('exam-stride').value,
+        recipients: choice==='scheme' ? [] : window.LuisaClassPrint?.recipients() || []};
+      save();builder.remember(true);
       const result = await create(rows, options);
       if (result.ready === false) builder.status(`The ${choice === 'scheme' ? 'mark scheme' : 'exam paper'} needs attention before printing. ${result.warnings.join(' ')}`, true);
       else builder.status(`${choice === 'scheme' ? 'Mark scheme' : choice === 'both' ? 'Exam paper and mark scheme' : 'Exam paper'} ready in a new window. Use its Print / Save PDF button.`);

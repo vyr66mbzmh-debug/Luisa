@@ -1,24 +1,14 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.25 -->
-## Luisa v1.25 handoff
+<!-- LUISA-REPORT-HANDOFF v1.26 -->
+## Luisa v1.26 handoff
 
-The three mathematical extension pages read one public library. The private Mac editor previews changes and publishes just the library. Open a series, choose Edit and save a draft. Check the preview before publishing. History restores a previous revision as a draft. Only publish material intended for everyone.
+Open Previously created papers to reuse a copy. The original stays available. Teachers can save an exam without its recipients. Choose one or two pages per question, select a fresh group in ADA and tick Produce individual papers. Download the ZIP from the exam preview. Keep the separate mark scheme with the teacher.
 
-See [issue #255](https://github.com/vyr66mbzmh-debug/Luisa/issues/255) for host checks and follow-up work. Bring ADA to the latest verified build when its deployment connection is available. Preparation, personalisation and marking remain private workstreams. Token counts unavailable.
+The classroom sign-in accepts one board at a time. In Account management, removing access is reversible. Permanent deletion removes the account and linked active data. Clear offline devices separately. Check roster imports and backup restores to avoid reintroducing deleted records. Previously downloaded files are independent.
+
+See [issue #259](https://github.com/vyr66mbzmh-debug/Luisa/issues/259) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
-
-## Pending v1.26 preview · 14 December 2026
-
-[Issue #259](https://github.com/vyr66mbzmh-debug/Luisa/issues/259) tracks P126-01 through P126-04. Both sites remain on verified v1.25. Its ADA catch-up is complete. Wait for feedback on the interactive prototype before publication. The room changes on this branch allow password sign-in on the first board and retain one binding, rate limits, password overrides and revocation. Review the risk of a known password claiming an available room before landing. The Number Theory item is only in the private editor draft. Its YouTube metadata check passed. Verify playback before publishing.
-
-For a fresh local preview, set OUT to a private output folder outside the checkout, create the folder, run `python3 scripts/preview126/build.py "$OUT/Luisa-v1.26.html"` and `python3 scripts/preview126/check.py "$OUT"`. Keep generated files out of Git and the site. The sample uses local browser state and simulated roles. After feedback integrate the approved controls into the actual builder, skill and topic views. Use authenticated per-user storage on ADA, keep anonymous history device-local, and verify isolation and existing timed, exam, print and solution workflows. Retain canonical source identities. No deployment or email for this prototype.
-
-### Teacher printing and administration previews
-
-P126-05 and P126-06 are additional prototype requirements in #259. The teacher demonstration uses the real print styles and renderer with three fixed sample questions and fictional recipients. Two pages per question remains the default. The optional batch has one named copy per unique school number, with Code 128 on every exam page and one unpersonalised marking section if requested. Use single-sided output in this demonstration. Before release handle duplex boundaries, private marker tests and account permissions. Administration is simulated with three layouts and reset-on-reload mock data. Await layout choice, and resolve deletion across active data, imports, offline devices, logs and backups before production. No live deletion, account connection or release.
-
-Run `python3 scripts/preview126/build_extra.py "$OUT"` with python-barcode 0.16.1 in a separate local environment. Run `python3 scripts/preview126/check_extra.py "$OUT"` in the normal browser environment. Never commit the resulting previews or PDFs. All 22 sample pages decoded to the expected synthetic identifier at 160 dpi. No physical printer or private marker was tested.
 
 ## Tooling, access and where everything lives
 

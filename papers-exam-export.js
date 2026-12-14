@@ -1,0 +1,170 @@
+/* Teacher only. All rendering, PDF assembly and ZIP packaging stay in the current browser. */
+(() => {
+  'use strict';
+  const utf = s => new TextEncoder().encode(s);
+  const bytes = list => {
+    const out = new Uint8Array(list.reduce((n, a) => n + a.length, 0));
+    let pos = 0;
+    for (const a of list) { out.set(a, pos); pos += a.length; }
+    return out;
+  };
+  // ISO/IEC 15417 widths in symbol order. Code B keeps all five digits, including leading zeroes.
+  const widths = ('212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112').split(' ');
+  function bars(id,vector=false) {
+    if (!/^[0-9]{5}$/.test(id)) throw Error('A pupil needs a five-digit school number.');
+    const values = [104,...Array.from(id, c => Number(c) + 16)];
+    const check = values.reduce((s,x,i) => s+x*(i||1),0)%103;
+    const symbols = [...values,check,106].map(x=>widths[x]).join('');
+    let x=0;
+    return [...symbols].map((n,i)=>{
+      const rect = i%2 ? '' : vector ? (457+x)+' 20 '+n+' 25 re f\n' : '<rect x="'+x+'" width="'+n+'" height="26"/>';
+      x+=Number(n); return rect;
+    }).join('');
+  }
+  function personalise(page, pupil) {
+    const name = page.querySelector('.exam-name-blank');
+    if (name) name.textContent = pupil.name;
+    const box = page.ownerDocument.createElement('div');
+    box.className = 'exam-code';
+    box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 114 26" aria-label="School number" preserveAspectRatio="none">'+bars(pupil.number)+'</svg>';
+    page.append(box);
+  }
+  function duplicate(root, copies) {
+    const original = [...root.querySelectorAll('.exam-front-page,.exam-page')];
+    const batch = root.ownerDocument.createDocumentFragment();
+    const scheme = root.querySelector('.exam-scheme-page');
+    for (const [i,pupil] of copies.entries()) {
+      for (const sheet of original) {
+        const page=sheet.cloneNode(true); personalise(page,pupil); batch.append(page);
+      }
+      // A duplex print job must never put the next child's cover on the previous exam.
+      if (original.length%2 && (i+1<copies.length || scheme)) {
+        const blank = root.ownerDocument.createElement('section');
+        blank.className='print-page exam-separator'; batch.append(blank);
+      }
+    }
+    original.forEach(node=>node.remove()); root.insertBefore(batch,scheme);
+  }
+  const asURL = blob=>new Promise((resolve,reject)=>{
+    const f=new FileReader(); f.onload=()=>resolve(f.result); f.onerror=reject; f.readAsDataURL(blob);
+  });
+  async function local(url) {
+    const u=new URL(url,document.baseURI);
+    if (u.protocol==='data:') return u.href;
+    if (u.origin!==location.origin) throw Error('A print asset is outside Luisa.');
+    const r=await fetch(u);
+    if (!r.ok || !/^(image|font|application)/.test(r.headers.get('Content-Type')||'')) throw Error('Cannot load a print asset. Reconnect and retry.');
+    return asURL(await r.blob());
+  }
+  async function styles(doc) {
+    let css='';
+    for (const sheet of doc.styleSheets) {
+      for (const rule of sheet.cssRules) {
+        if (rule.type===CSSRule.FONT_FACE_RULE) {
+          const source=rule.style.getPropertyValue('src').split(',')[0];
+          const match=source.match(/url\(["']?([^"')]+)/);
+          if (!match) continue;
+          const embedded=await local(new URL(match[1],sheet.href));
+          css+=rule.cssText.replace(/src:[^;]+;/,'src:url('+embedded+');');
+        } else if (rule.type===CSSRule.STYLE_RULE) css+=rule.cssText;
+      }
+    }
+    return css+' .print-page {margin:0;box-shadow:none}';
+  }
+  // Serialize only an already measured, trusted Luisa A4 page. Images and fonts must be self-contained.
+  async function raster(sheet,css,pupil) {
+    const clone=sheet.cloneNode(true);
+    if (pupil) clone.querySelector('.exam-name-blank').textContent=pupil.name;
+    for (const img of clone.querySelectorAll('img')) {
+      img.removeAttribute('srcset'); img.removeAttribute('loading');
+      img.setAttribute('src',await local(img.src));
+    }
+    const box=document.createElement('div'); box.className='exam-paper print-pages exam-personal';
+    const rules=document.createElement('style');rules.textContent=css;box.append(rules,clone);
+    const xml=new XMLSerializer().serializeToString(box);
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="2382" height="3369" viewBox="0 0 794 1123"><foreignObject width="794" height="1123">'+xml+'</foreignObject></svg>';
+    const img=new Image();
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    await img.decode();
+    const c=document.createElement('canvas'); c.width=2382;c.height=3369;
+    const ctx=c.getContext('2d'); ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0);
+    const jpeg=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',0.948));
+    c.width=c.height=0;
+    if (!jpeg) throw Error('The browser ran out of print memory. Try a smaller group.');
+    return new Uint8Array(await jpeg.arrayBuffer());
+  }
+  function pdf(images,number) {
+    const chunks=[],offsets=[0]; let length=0;
+    function write(value){const part=typeof value==='string'?utf(value):value;chunks.push(part);length+=part.length}
+    function obj(id,body){offsets[id]=length;write(id+' 0 obj\n'+body)}
+    write('%PDF-1.4\n');
+    obj(1,'<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+    obj(2,'<< /Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>\nendobj\n');
+    images.forEach((image,i)=>{
+      const n=3+i*3, commands='q 595.28 0 0 841.89 0 0 cm /P Do Q\n'+bars(number,true);
+      obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /P '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>\nendobj\n');
+      obj(n+1,'<< /Type /XObject /Subtype /Image /Width 2382 /Height 3369 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+image.length+' >>\nstream\n');
+      write(image); write('\nendstream\nendobj\n');
+      obj(n+2,'<< /Length '+commands.length+' >>\nstream\n'+commands+'endstream\nendobj\n');
+    });
+    const xref=length;
+    write('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+    for(const pos of offsets.slice(1)) write(String(pos).padStart(10,'0')+' 00000 n \n');
+    write('trailer\n<< /Root 1 0 R /Size '+offsets.length+' >>\nstartxref\n'+xref+'\n%%EOF\n');
+    return bytes(chunks);
+  }
+  const crcTable=Uint32Array.from({length:256},(_,c)=>{
+    for(let n=0;n<8;n++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;
+    return c;
+  });
+  // Stored ZIP entries. PDF images are already JPEG compressed.
+  function zip(){
+    const entries=[],index=[];let offset=0;
+    const short=n=>new Uint8Array([n,n>>>8]),long=n=>new Uint8Array([n,n>>>8,n>>>16,n>>>24]);
+    return {add(name,body){
+      const path=utf(name);let crc=-1;
+      for(const byte of body)crc=(crc>>>8)^crcTable[(crc^byte)&255];
+      const common=bytes([short(20),short(2048),short(0),short(0),short(33),long(~crc),long(body.length),long(body.length),short(path.length),short(0)]);
+      const header=bytes([long(0x04034b50),common,path]);
+      index.push(bytes([long(0x02014b50),short(20),common,new Uint8Array(10),long(offset),path]));
+      offset+=header.length+body.length;
+      if(offset>0xf0000000)throw Error('The ZIP is too large. Select fewer pupils.');
+      entries.push(new Blob([header,body]));
+    },finish(){
+      const directory=bytes(index);
+      return new Blob([...entries,directory,long(0x06054b50),long(0),short(index.length),short(index.length),long(directory.length),long(offset),short(0)],{type:'application/zip'});
+    }};
+  }
+  const safe=s=>s.normalize('NFC').replace(/[^\p{L}\p{N}-]+/gu,' ').trim().slice(0,45)||'Paper';
+  function addDownload(win,root,recipients,title,toolbar,status){
+    const button=win.document.createElement('button');button.textContent='Download individual PDFs (.zip)';
+    toolbar.append(button);
+    button.onclick=async()=>{
+      button.disabled=true;
+      try{
+        const css=await styles(win.document),archive=zip(),names=new Set();
+        const sheets=[...root.querySelectorAll('.exam-front-page,.exam-page')].slice(0,root.querySelectorAll('.exam-page').length/recipients.length+1);
+        const base=sheets.map(s=>{const el=s.cloneNode(true);el.querySelector('.exam-code')?.remove();return el});
+        const shared=[];
+        for(const [i,pupil] of recipients.entries()){
+          const images=[];
+          for(const [j,sheet] of base.entries()){
+            if(win.closed) return;
+            status.textContent='Preparing paper '+(i+1)+' of '+recipients.length+' · Page '+(j+1)+' of '+base.length;
+            images.push(j===0?await raster(sheet,css,pupil):(shared[j] ||= await raster(sheet,css)));
+          }
+          const stem=[pupil.group,pupil.name,title].map(safe).join('_');
+          let name=stem+'.pdf',n=2;
+          while(names.has(name.toLowerCase()))name=stem+' ('+(n++)+').pdf';
+          names.add(name.toLowerCase());archive.add(name,pdf(images,pupil.number));
+        }
+        const link=win.document.createElement('a');
+        link.href=win.URL.createObjectURL(archive.finish());link.download=safe(title)+'.zip';link.click();
+        win.setTimeout(()=>win.URL.revokeObjectURL(link.href),60000);
+        status.textContent=recipients.length+' individual papers prepared. The ZIP contains questions only.';
+      }catch(e){status.textContent='ZIP unavailable. '+e.message}
+      finally{button.disabled=false}
+    };
+  }
+  window.LuisaExamExport={duplicate,addDownload};
+})();

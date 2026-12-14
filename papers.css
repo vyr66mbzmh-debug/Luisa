@@ -54,3 +54,28 @@
 .generate-panel.exam-disabled{opacity:.48}
 
 .source-grid{clear:both;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px}.source-grid .source-choice{font-size:.84rem;line-height:1.25}.source-grid .source-choice:has(input:disabled){opacity:.48}.source-fieldset>select{width:100%}
+#class-print{padding:14px;border:1px solid #ced8df;border-radius:8px;margin:12px 0}
+#class-print summary{font-weight:600;cursor:pointer}
+.class-tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid #d8dfe4;margin:12px 0}
+.class-tabs button{border:0;border-bottom:3px solid transparent;background:white;color:#496171;border-radius:0}
+.class-tabs button[aria-pressed=true]{border-color:#b48b45;color:#102b43}
+.class-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.class-grid>div{min-width:0}.class-grid select,.class-grid input[type=search]{width:100%;margin-bottom:6px}
+#class-choices,#class-picked{max-height:235px;overflow:auto}
+#class-choices label,#class-picked button{display:flex;align-items:center;gap:8px;min-height:39px;width:100%;padding:5px;text-align:left}
+#class-choices label:nth-child(odd){background:#f1f5f8}
+@media(max-width:620px){.class-grid{grid-template-columns:1fr}}
+.mix-line{font-size:.91rem;line-height:1.65;margin:.75rem 0;color:#173b55}
+#mix summary{cursor:pointer;font-weight:650;color:#155855}
+#levels{display:flex;gap:.2em .7em;flex-wrap:wrap}
+#levels label,.row-actions{display:flex;gap:.3rem;align-items:center;flex-wrap:wrap}
+#levels input,.mix-line input{accent-color:#143852}
+.row-actions{justify-content:flex-end}
+.row-actions button,#archives button{padding:.4em .65em;font-size:.87rem}
+#archives article{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;border-top:1px solid #dfd9cb;padding:1rem 0}
+#archives article>div{flex:1 1 16rem;overflow-wrap:anywhere}
+#archives small{display:block;margin-top:.35rem;color:#526477;line-height:1.4}
+#swap-question{width:min(94vw,760px);max-height:88vh;color:#12334b;margin:auto}
+#swap-question::backdrop{background:#0d294b73}
+#swap-body{max-height:49vh;overflow:auto;margin-bottom:1em}
+.used-label{color:#825b12;font-weight:bold}

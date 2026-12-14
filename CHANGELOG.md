@@ -1,3 +1,11 @@
+## Luisa v1.26
+
+- Previously created papers keep their question order and search settings. Reuse a copy or exclude previously used questions across Papers, By skill and By topic.
+- Choose a mix of difficulty levels, preview replacements and move questions into the desired order.
+- Teachers can save reusable exam templates and choose one or two pages per question. On ADA, select classes or individuals to download a ZIP of named papers with school-number barcodes. Mark schemes stay separate.
+- Classrooms can sign in with their room credentials on one board at a time. Administration uses four matching tables and separates disabling access from permanent deletion.
+- Number Theory adds Srinivasa Ramanujan.
+
 ## Luisa v1.25
 
 - Number Theory, Matrices and Vectors and Quantitative Finance share one library of videos, links and files.

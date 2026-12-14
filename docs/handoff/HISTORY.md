@@ -2,6 +2,13 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.25 -->
+## Luisa v1.25 handoff
+
+The three mathematical extension pages read one public library. The private Mac editor previews changes and publishes just the library. Open a series, choose Edit and save a draft. Check the preview before publishing. History restores a previous revision as a draft. Only publish material intended for everyone.
+
+See [issue #255](https://github.com/vyr66mbzmh-debug/Luisa/issues/255) for host checks and follow-up work. Bring ADA to the latest verified build when its deployment connection is available. Preparation, personalisation and marking remain private workstreams. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.24 -->
 ## Luisa v1.24 handoff
 

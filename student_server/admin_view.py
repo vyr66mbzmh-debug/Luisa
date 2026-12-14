@@ -41,15 +41,33 @@ tbody tr{padding:12px 16px;border-top:1px solid var(--line)}tbody tr+tr>*{border
 td{display:grid;grid-template-columns:minmax(100px,35%) 1fr;gap:8px;padding:4px 0}td:before{content:attr(data-title);color:var(--quiet);font-size:.85rem}.controls{width:100%}
 }
 @media(max-width:520px){.tools{width:100%;margin:4px 0 0}.bar{padding-block:10px}h1{margin-top:22px}}
-.home-logo{background:transparent;border:0;padding:0;display:flex}.title-tools{display:flex;align-items:baseline;gap:14px}.password-key,.tools .library-tool{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}.password-key{align-self:center;color:#89672d;border:1px solid #d1bc95;border-radius:8px}.library-tool svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}</style></head><body>
+.home-logo{background:transparent;border:0;padding:0;display:flex}.title-tools{display:flex;align-items:baseline;gap:14px}.password-key,.tools .library-tool{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}.password-key{align-self:center;color:#89672d;border:1px solid #d1bc95;border-radius:8px}.library-tool svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
+body{background:#f8f6f1}.card{border-radius:9px}.controls summary{color:#193b56}
+nav[aria-label]{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:white;border:1px solid #d7dddf;border-radius:10px;overflow:hidden}
+nav[aria-label] a{justify-content:center;border-radius:0;padding:16px 6px;border-right:1px solid #e4e6e5;border-bottom:3px solid transparent}
+nav[aria-label] a[aria-current=page]{border-bottom-color:#d7aa58;background:#102e48}
+nav[aria-label] a:hover:not([aria-current]){background:#f1eee6}.count{opacity:.85}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 18px 18px}.filters input{flex:1 1 200px}
+.delete{margin-top:14px;border-top:1px solid #efdad5;padding-top:10px}.controls .delete summary{color:#922b27}.delete button{background:#922b27;border-color:#922b27}
+[hidden]{display:none!important}
+@media(max-width:660px){nav[aria-label]{grid-template-columns:1fr 1fr}.filters>*{width:100%}}
+</style></head><body>
 {% macro token() %}<input type=hidden name=_csrf value="{{ csrf }}">{% endmacro %}
+{% macro remove_account(group,identifier,login) %}
+<details class="delete"><summary>Delete account…</summary>
+<form method="post" action="{{ url_for('delete_account',role=group) }}">{{ token() }}
+<input type="hidden" name="identifier" value="{{ identifier }}">
+<p>Permanently remove this account, its saved work and linked class or device records. This cannot be undone.</p>
+<label>Type {{ login }} to confirm<input name="confirm" required autocomplete="off" spellcheck="false"></label>
+<button>Delete permanently</button></form></details>
+{% endmacro %}
 <header><div class="bar"><form method="post" action="{{ url_for('admin_home') }}/logout">{{ token() }}<input type="hidden" name="library" value="1"><button class="home-logo" aria-label="Sign out of admin and open Luisa" title="Sign out of admin and open Luisa"><img class="luisa-logo" src="{{ url_for('admin_logo') }}" alt="Luisa golden spiral logo"></button></form><span class="context">Administration</span><div class="tools">
 <a class="library-tool" href="https://www.geogebra.org/classic?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Open GeoGebra Classic in a new tab" title="Open GeoGebra Classic in a new tab"><img src="{{ url_for('admin_tool_asset', name='geogebra-gold.png') }}" alt="" width="23" height="23"></a>
 <a class="library-tool" aria-label="Open CG100 calculator" title="Open CG100 calculator" href="https://classpad.net/note/#/tools/math" target="_blank" rel="noopener" onclick="window.open(this.href,'_blank','popup,noopener,width='+Math.round(screen.availWidth/4)+',height='+screen.availHeight);return false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ url_for('admin_tool_asset', name='slide-controls.svg') }}#calculator"/></svg></a>
 <a href="{{ url_for('admin_progress') }}" target="_blank" rel="noopener">v{{ release_version }}</a>
 <form method="post" action="{{ url_for('admin_home') }}/logout">{{ token() }}<button type="submit" class="luisa-signout" aria-label="Sign out" title="Sign out"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5m-1-8h12m-4-4 4 4-4 4"/></svg></button></form></div></div></header>
 <main><div class="title-tools"><h1>Account management</h1><a class="password-key" href="{{ url_for('teacher_password') }}" aria-label="Change admin password" title="Change admin password"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.6 3a5.7 5.7 0 0 0-5.2 8L3 17.4V21h3.6v-2.6h2.6v-2.5l2.6-2.6A5.7 5.7 0 1 0 14.6 3Z"/><circle cx="16.5" cy="7.5" r="1"/></svg></a></div><nav aria-label="Account directories">
-{% for key, count in [('students',rows|length),('teachers',staff|length),('rooms',''),('external','')] %}
+{% for key, count in directory_counts.items() %}
 <a href="{{ url_for('admin_home', role=key) }}"{% if role==key %} aria-current="page"{% endif %}>{{ key|title }} <span class="count">{{ count }}</span></a>{% endfor %}</nav>
 {% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
 {% if teacher_password or temp_password %}<section class="password-box" aria-label="Temporary password">
@@ -71,6 +89,30 @@ td{display:grid;grid-template-columns:minmax(100px,35%) 1fr;gap:8px;padding:4px 
 {% endif %}</div>
 {% set teachers=role=='teachers' %}{% set title='Teacher' if teachers else 'Student' %}
 <section class="card"><div class="directory-head"><h2>{{ title }} accounts</h2><p class="hint">All times GMT · Sign-ins counted since {{ count_since }}.</p></div>
+<div class="filters"><input id="directory-search" type="search" placeholder="Search accounts" aria-label="Search accounts">
+<select id="directory-status" aria-label="Status"><option value="">All statuses</option><option value="1">Active</option><option value="0">Disabled</option></select>
+<select id="directory-sort" aria-label="Order accounts"><option value="">Default order</option><option value="name">Name A–Z</option><option value="stamp">Latest sign-in</option><option value="total">Most sign-ins</option></select>
+<button type="button" id="reset-search">Reset filters</button><span class="hint" role="status" id="matches"></span></div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const el=id=>document.getElementById(id),search=el('directory-search'),filter=el('directory-status'),sort=el('directory-sort');
+ const rows=[...document.querySelectorAll('tbody tr[data-live]')];
+ function apply(){
+   const term=search.value.toLowerCase().trim(),field=sort.value,ordered=rows.slice();
+   if(field)ordered.sort((a,b)=>field==='total'?Number(b.dataset.total)-Number(a.dataset.total):
+     field==='name'?a.dataset.name.localeCompare(b.dataset.name):b.dataset.stamp.localeCompare(a.dataset.stamp));
+   let total=0;
+   for(const row of ordered){
+     row.hidden=(filter.value!==''&&filter.value!==row.dataset.live)||![row.dataset.name,row.dataset.login,row.cells[2].textContent].join(' ').toLowerCase().includes(term);
+     if(!row.hidden)total++;
+     row.parentElement.append(row);
+   }
+   el('matches').textContent=total+' of '+rows.length;
+ }
+ search.oninput=filter.onchange=sort.onchange=apply;
+ el('reset-search').onclick=()=>{search.value=sort.value=filter.value='';apply()};
+});
+</script>
 <form class="mobile-sort" action="{{ url_for('admin_home') }}" method="get"><input type="hidden" name="role" value="{{ role }}">
 <label>Sort by<select name="sort">{% for key,label in headers %}<option value="{{ key }}"{% if key==sort %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
 <label>Order<select name="direction"><option value="asc"{% if not descending %} selected{% endif %}>Ascending</option><option value="desc"{% if descending %} selected{% endif %}>Descending</option></select></label><button>Sort</button></form>
@@ -78,7 +120,7 @@ td{display:grid;grid-template-columns:minmax(100px,35%) 1fr;gap:8px;padding:4px 
 <th scope="col"{% if key==sort %} aria-sort="{{ 'descending' if descending else 'ascending' }}"{% endif %}><a href="{{ url_for('admin_home',role=role,sort=key,direction=('desc' if (key==sort and not descending) or (key!=sort and key=='signin') else 'asc')) }}">{{ label }} <span aria-hidden="true">{{ ('↓' if descending else '↑') if key==sort else '↕' }}</span></a></th>
 {% endfor %}<th scope="col">Account controls</th></tr></thead><tbody>
 {% for row in (staff if teachers else rows) %}{% set identity=row.username if teachers else row.number %}{% set display=row.username if teachers else row.label %}
-<tr><td class="id" data-title="{{ 'Username' if teachers else 'School number' }}"><span>{{ display }}</span></td>
+<tr data-live="{{ 1 if row.active else 0 }}" data-login="{{ display }}" data-name="{{ row.first_name or '' }}" data-stamp="{{ row.stamp or '' }}" data-total="{{ row.count }}"><td class="id" data-title="{{ 'Username' if teachers else 'School number' }}"><span>{{ display }}</span></td>
 <td data-title="First name">{{ row.first_name or '—' }}</td>
 {% if not teachers %}<td data-title="Class / cohort"><div>{{ row.class_code or '—' }}<span class="note">{{ row.cohort }}</span></div></td>{% endif %}
 <td data-title="Access"><div><span class="badge{% if not row.active %} off{% endif %}">{{ 'Active' if row.active else 'Suspended' }}</span>{% if row.force_change %}<span class="note">Password change required</span>{% endif %}</div></td>
@@ -90,7 +132,7 @@ td{display:grid;grid-template-columns:minmax(100px,35%) 1fr;gap:8px;padding:4px 
 <input type="hidden" name="{{ 'username' if teachers else 'school_number' }}" value="{{ identity }}">
 <label>Action<select name="action">{% if row.active %}<option value="reset">Issue temporary password</option><option value="force">Require password change</option><option value="suspend">Remove access</option>{% else %}<option value="reactivate">Reactivate access</option>{% endif %}<option value="revoke">Revoke all sessions</option></select></label>
 {% if row.active %}<label>Optional password for issue<input type="password" name="chosen_password" minlength="8" maxlength="128" autocomplete="new-password"></label>{% endif %}
-<button>Apply</button></form></details></td></tr>
+<button>Apply</button></form>{{ remove_account(role,identity,display) }}</details></td></tr>
 {% else %}<tr><td colspan="{{ headers|length + 1 }}" class="empty">No {{ role }} yet.</td></tr>{% endfor %}
 </tbody></table></section></main>
 {% if teacher_password or temp_password %}<script>
@@ -110,3 +152,12 @@ document.getElementById('copy-password').addEventListener('click', async () => {
   }
 });
 </script>{% endif %}</body></html>"""
+
+
+def directory_counts(connection):
+    counts = dict.fromkeys(('students','teachers','rooms','external'), 0)
+    counts['students'] = connection.execute('SELECT count(*) FROM accounts').fetchone()[0]
+    for category, count in connection.execute('SELECT category,count(*) FROM staff_accounts GROUP BY category'):
+        if category in ('teachers','rooms','external'):
+            counts[category] = count
+    return counts

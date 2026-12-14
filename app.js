@@ -23,6 +23,14 @@ function resolve(s={}){
  return {course,book,topic,skill,state};
 }
 function populate(id,items,selected){$(id).replaceChildren(...items.map(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.title;return o;}));$(id).value=selected;}
+function questionKey(s,q){
+ return s.skill.startsWith('im/')&&q.level?s.skill+'/level-'+q.level+'/q'+q.sourceNumber:key(s)+'/q'+q.number;
+}
+const log=window.LuisaHistory;
+log?.picker(()=>{
+ const r=resolve(current);
+ return {id:questionKey(current,r.skill.questions[current.question-1]),label:r.skill.title+' · Question '+current.question};
+},()=>{if(current)navigate(current,false)});
 async function navigate(s,record=true){
  const textbookEntries=library.textbookOnlySkills?.[s.skill];
  if(textbookEntries?.length){
@@ -33,7 +41,11 @@ async function navigate(s,record=true){
  const revision=++navigationRevision,r=resolve(s),next=r.state;
  $('question').setAttribute('aria-busy','true');
  try{if(r.skill.available)await loadSkill(r.skill);}catch(error){console.error('FMQ skill load failed:',error);if(revision!==navigationRevision)return;$('question').textContent='This skill could not be loaded. Please check the prototype folder and try again.';$('question').removeAttribute('aria-busy');return;}
+ if(log)await log.ready;
  if(revision!==navigationRevision)return;$('question').removeAttribute('aria-busy');
+ const exclude=!!$('exclude-previous')?.checked;
+ const available=r.skill.questions.filter(q=>!exclude||!log?.used(questionKey(next,q)));
+ if(available.length&&!available.some(q=>q.number===next.question))next.question=available[0].number;
  if(current){remembered.set(key(current),current.question);if(record&&(key(current)!==key(next)||current.question!==next.question))history.push({...current});}
  current=next;mode='hidden';stage=0;$('edexcel-only').closest('label').hidden=r.course.supportsEdexcelFilter===false;
  populate('course',library.courses,next.course);populate('book',r.course.books,next.book);populate('topic',isEdexcelOnly()?r.book.topics.filter(t=>t.skills.some(s=>s.edexcel)):r.book.topics,next.topic);
@@ -55,10 +67,11 @@ async function navigate(s,record=true){
   button.onclick=()=>{const target={...current,skill:skill.id};target.question=remembered.get(key(target))||1;navigate(target);};return button;
  }));
  const choices=document.createDocumentFragment(),levels=new Map();
- for(const q of r.skill.questions){
+ for(const q of available){
   const option=document.createElement('option');
   option.value=q.number;
   option.textContent=q.reference?'Reference tables':q.supplementary?`Additional solution ${q.number}`:`Question ${q.sourceNumber||q.number}`;
+  if(log?.used(questionKey(next,q)))option.textContent+=' · Used';
   if(q.level){
    if(!levels.has(q.level)){
     const group=document.createElement('optgroup');
@@ -73,6 +86,17 @@ async function navigate(s,record=true){
  const q=r.skill.questions[next.question-1]||{question:'<p>This skill is awaiting LaTeX conversion.</p>',steps:[]};$('question').innerHTML=q.question;$('question').parentElement.scrollTop=0;
  $('solution').innerHTML=q.steps.map((html,i)=>`<div class="solution-step" data-step="${i}">${html}</div>`).join('');$('solution').parentElement.parentElement.scrollTop=0;
  $('previous').disabled=!r.skill.available||(!history.length&&next.question===1);for(const id of ['skip','random','choose','full','hide'])$(id).disabled=!r.skill.available||r.skill.reference;
+ if($('use-question')){
+   const exhausted=exclude&&!available.length;
+   $('use-question').disabled=exhausted||!selected||!!selected.reference||!r.skill.edexcel&&!r.skill.id.startsWith('im/');
+   $('used-state').textContent=log.failed()?'History unavailable':!exhausted&&selected&&log.used(questionKey(next,selected))?'Previously used':'';
+   if(exhausted){
+     $('question').textContent='No unused questions here. Choose another skill or clear the exclusion.';
+     $('solution').replaceChildren();$('qtitle').textContent='No unused questions';
+     for(const id of ['skip','random','choose','full','hide','nextstep','previous'])$(id).disabled=true;
+     return;
+   }
+ }
  const hash=new URLSearchParams({course:next.course,book:next.book,topic:next.topic,skill:next.skill,question:next.question});
  try{window.history.replaceState(null,'','#'+hash);}catch{}
  // NAV-091: an explicit destination, or a change the user makes, is this account's latest By skill selection.
@@ -103,9 +127,22 @@ $('course').onchange=()=>navigate({course:$('course').value});
 $('book').onchange=()=>navigate({course:current.course,book:$('book').value});
 $('topic').onchange=()=>navigate({course:current.course,book:current.book,topic:$('topic').value});
 $('choose').onchange=e=>navigate({...current,question:Number(e.target.value)});
-$('previous').onclick=()=>history.length?navigate(history.pop(),false):navigate({...current,question:Math.max(1,current.question-1)},false);
-$('skip').onclick=()=>navigate({...current,question:current.question%resolve(current).skill.questions.length+1});
+function unusedDistance(direction){
+ const skill=resolve(current).skill,qs=skill.questions;
+ for(let n=1;n<=qs.length;n++){
+   const index=(current.question-1+direction*n+qs.length)%qs.length;
+   if(!log.used(questionKey(current,qs[index])))return index+1;
+ }
+ return current.question;
+}
+$('previous').onclick=()=>$('exclude-previous')?.checked?navigate({...current,question:unusedDistance(-1)},false):history.length?navigate(history.pop(),false):navigate({...current,question:Math.max(1,current.question-1)},false);
+$('skip').onclick=()=>navigate({...current,question:$('exclude-previous')?.checked?unusedDistance(1):current.question%resolve(current).skill.questions.length+1});
 $('random').onclick=()=>{
+ if($('exclude-previous')?.checked){
+  const pool=[...$('choose').options].map(o=>Number(o.value)).filter(n=>n!==current.question);
+  if(pool.length)navigate({...current,question:pool[Math.floor(Math.random()*pool.length)]});
+  return;
+ }
  const k=key(current),count=resolve(current).skill.questionCount;if(count<2)return;let pool=pools.get(k);
  if(!pool?.some(n=>n!==current.question))pool=Array.from({length:count},(_,i)=>i+1).filter(n=>n!==current.question);
  const candidates=pool.filter(n=>n!==current.question),n=candidates[Math.floor(Math.random()*candidates.length)];

@@ -20,7 +20,7 @@ from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatc
 from flask import Flask, abort, g, make_response, redirect, render_template_string, request, send_from_directory, url_for
 import pyotp
 
-from .admin_view import ADMIN_PAGE
+from .admin_view import ADMIN_PAGE, directory_counts
 from . import account_groups, room_access
 from . import randomiser
 
@@ -330,6 +330,11 @@ def create_app(overrides: dict | None = None) -> Flask:
             conn.execute('''CREATE TABLE IF NOT EXISTS staff_preferences (
                 username TEXT NOT NULL REFERENCES staff_accounts(username) ON DELETE CASCADE,
                 module TEXT NOT NULL, state TEXT NOT NULL, PRIMARY KEY(username, module))''')
+            for prefix, account, key in [('pupil','accounts','school_number'), ('staff','staff_accounts','username')]:
+                conn.execute(f"""CREATE TABLE IF NOT EXISTS {prefix}_papers (
+                    owner TEXT NOT NULL REFERENCES {account}({key}) ON DELETE CASCADE,
+                    paper_id TEXT NOT NULL, payload TEXT NOT NULL, updated TEXT NOT NULL,
+                    PRIMARY KEY(owner, paper_id))""")
             signin_summary.migrate(conn, app.config['SESSION_ABSOLUTE_SECONDS'])
             conn.execute('INSERT OR IGNORE INTO teacher_credential VALUES(1, ?)', (app.config['ADMIN_PASSWORD_HASH'],))
             conn.commit()
@@ -952,10 +957,56 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         directory.sort(key=sort_value, reverse=descending)
         if sort == 'signin':
             directory.sort(key=lambda row: not row['stamp'])
-        return render_template_string(ADMIN_PAGE, release_version=manifest.get('version'), count_since=db().execute('SELECT started FROM signin_policy').fetchone()[0], headers=headers, sort=sort, descending=descending, role='teachers' if teachers else 'students', staff=staff, rows=rows, csrf=base_context(), notice=notice,
+        return render_template_string(ADMIN_PAGE, directory_counts=directory_counts(db()), release_version=manifest.get('version'), count_since=db().execute('SELECT started FROM signin_policy').fetchone()[0], headers=headers, sort=sort, descending=descending, role='teachers' if teachers else 'students', staff=staff, rows=rows, csrf=base_context(), notice=notice,
                                       temp_password=temp_password, temp_school_number=temp_school_number,
                                       new_teacher=new_teacher, teacher_password=teacher_password,
                                       classes=sorted({row['class_code'] for row in rows if row['class_code']})), status
+
+    @app.post('/admin/delete/<any(students,teachers,rooms,external):role>')
+    @admin_only
+    def delete_account(role):
+        require_csrf()
+        identity = request.form.get('identifier', '')
+        c = db()
+        c.execute('BEGIN IMMEDIATE')
+        try:
+            if role == 'students':
+                row = c.execute("""SELECT coalesce(p.username,a.school_number) FROM accounts a
+                    LEFT JOIN pupil_preview_logins p USING(school_number) WHERE a.school_number=?""",(identity,)).fetchone()
+            else:
+                row = c.execute("SELECT username FROM staff_accounts WHERE username=? AND category=?",(identity,role)).fetchone()
+            if row is None:
+                abort(404)
+            login = row[0][5:] if role == 'rooms' else row[0]
+            if not login or request.form.get('confirm') != login:
+                abort(400, 'Type the displayed login exactly to confirm permanent deletion.')
+            # Foreign keys remove sessions, saved papers, names, preferences and credentials.
+            if role == 'students':
+                c.execute('DELETE FROM picker_rounds WHERE code IN (SELECT code FROM picker_members WHERE number=?)',(identity,))
+                c.execute('DELETE FROM picker_members WHERE number=?',(identity,))
+                c.execute('DELETE FROM picker_pupils WHERE number=?',(identity,))
+                c.execute('DELETE FROM accounts WHERE school_number=?',(identity,))
+            else:
+                if role in ('rooms','teachers'):
+                    field = 'room' if role == 'rooms' else 'teacher'
+                    c.execute(f'DELETE FROM picker_rounds WHERE code IN (SELECT code FROM picker_lessons WHERE {field}=? COLLATE NOCASE)',(login,))
+                    c.execute(f'DELETE FROM picker_lessons WHERE {field}=? COLLATE NOCASE',(login,))
+                if role == 'teachers':
+                    for group in c.execute('SELECT code,teachers FROM picker_classes').fetchall():
+                        teachers = json.loads(group['teachers'])
+                        kept = [t for t in teachers if t.casefold()!=login.casefold()]
+                        if teachers!=kept:
+                            c.execute('UPDATE picker_classes SET teachers=?,version=version+1 WHERE code=?',(json.dumps(kept),group['code']))
+                            c.execute('DELETE FROM picker_rounds WHERE code=?',(group['code'],))
+                c.execute('DELETE FROM room_devices WHERE username=?',(identity,))
+                c.execute('DELETE FROM staff_accounts WHERE username=? AND category=?',(identity,role))
+            if role!='external':
+                c.execute('DELETE FROM picker_drafts WHERE instr(lower(payload),lower(?))>0',(json.dumps(identity if role=='students' else login),))
+            c.commit()
+        except Exception:
+            c.rollback()
+            raise
+        return redirect(url_for('admin_home',role=role),code=303)
 
     @app.get('/admin')
     @admin_only
@@ -968,6 +1019,48 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         if name not in {'slide-controls.svg','geogebra-gold.png'}:
             abort(404)
         return send_from_directory(build_dir / 'assets/luisa', name, conditional=False, etag=False)
+
+    @app.route('/paper-history', methods=['GET', 'POST'])
+    def paper_history():
+        session = g.luisa_session
+        if not session or session['role'] not in {'student', 'staff'} or session['must_change']:
+            abort(403)
+        table, _, identity = preference_table()
+        table = 'staff_papers' if table == 'staff_preferences' else 'pupil_papers'
+        teacher = teacher_access() and db().execute(
+            "SELECT 1 FROM staff_accounts WHERE username=? AND category='teachers' AND active=1",
+            (identity,)).fetchone()
+        if request.method == 'GET':
+            entries = [json.loads(row[0]) for row in db().execute(
+                f'SELECT payload FROM {table} WHERE owner=? ORDER BY updated DESC, rowid DESC', (identity,))]
+            return {'papers': [item for item in entries if teacher or item['state']['draft']=='practice']}, 200, {'Cache-Control':'private, no-store'}
+        require_csrf()
+        try:
+            item = json.loads(request.form.get('paper',''))
+            if not isinstance(item, dict) or set(item) - {'id','state','exam','used','date','label'}:
+                abort(400)
+            key, state = item['id'], item['state']
+            if not isinstance(key,str) or not re.fullmatch('[a-zA-Z0-9-]{8,64}',key) or not isinstance(state,dict):
+                abort(400)
+            if state.get('draft') not in ('practice','exam') or not isinstance(item['label'],str):
+                abort(400)
+            if (state['draft']=='exam' or item.get('exam') is not None) and not teacher:
+                abort(403)
+            if not state.get('selected') or any(not isinstance(lst,list) or not all(isinstance(q,str) for q in lst)
+                    for lst in (state['selected'],item['used'],state.get('selectionOrder',[]),state.get('chapters',[]))):
+                abort(400)
+            if any(field in data for data in (item.get('exam') or {},state)
+                   for field in ('recipients','pupils','members','schoolNumber','classes','drafts')):
+                abort(400)
+            item['date'] = datetime.now(timezone.utc).isoformat()
+            payload = json.dumps(item,allow_nan=False,separators=(',',':'))
+        except (ValueError,TypeError,KeyError,RecursionError):
+            abort(400)
+        db().execute(f"""INSERT INTO {table}(owner,paper_id,payload,updated) VALUES(?,?,?,?)
+            ON CONFLICT(owner,paper_id) DO UPDATE SET payload=excluded.payload, updated=excluded.updated""",
+            (identity,key,payload,item['date']))
+        db().commit()
+        return '', 204
 
     @app.post('/preferences')
     def preferences():
@@ -1289,6 +1382,12 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             page = page.replace('__LUISA_TEACHER_ACRONYM__', escape(identity.upper()))
             page = page.replace('__LUISA_OFFLINE_LOGOUT__', offline_logout_ticket())
         page = page.replace('<!--luisa-account-name-->', escape(identity))
+        if target.name == 'papers.html' and teacher_access() and db().execute(
+                "SELECT 1 FROM staff_accounts WHERE username=? AND category='teachers' AND active=1",
+                (identity,)).fetchone():
+            page = page.replace('</head>', '<meta name="exam-teacher" content="yes"></head>', 1)
+        elif target.name == 'papers.html':
+            page = re.sub(r'<!--luisa-teacher-exam-->.*?<!--/luisa-teacher-exam-->', '', page, flags=re.S)
         if '__LUISA_PREFERENCES__' in page:
             role = g.luisa_session['role']
             # A JSON escape keeps saved text from matching a later page placeholder.
@@ -1316,6 +1415,8 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             return index()
         directory, allowed = course_artifact()
         request_asset = asset
+        if asset.startswith('papers-exam') and challenges_audience() != 'teacher':
+            abort(404)
         if asset.startswith(maths_challenges.PREFIX):
             asset = asset[len(maths_challenges.PREFIX):]
             if not maths_challenges.permitted(asset, challenges_audience()):
