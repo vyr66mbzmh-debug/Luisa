@@ -1,5 +1,4 @@
 """Loopback-only Luisa editor. No upload or write endpoint in the public site."""
-import argparse
 import datetime
 import fcntl
 import io
@@ -123,24 +122,22 @@ class Library:
         write(self.history/(stamp+'.json'), data)
         write(self.base, doc)
 
-    def publish(self, tag, first=False):
+    def publish(self, tag):
         state = self.snapshot()
         require(tag == state['tag'], 'Reload the latest draft before publishing.')
         data = clean(state['data'], self.files)
         doc = public(data)
-        previous = read(self.base) if self.base.exists() else {'groups':[]}
-        if first:
-            require(not self.base.exists() and doc == public(clean(initial(),self.files)), 'Only seed the original library once.')
-        else:
-            remote = self.remote()
-            if remote == doc:
-                if previous != doc:
-                    for name in assets(doc)-assets(previous):
-                        require(digest(get(ORIGIN+'/files/'+name)) == name[:64], 'File readback failed.')
-                    self.record(data,doc)
-                return self.snapshot()
-            require(remote == previous, 'The public revision differs from this Mac. Nothing overwritten. Compare the library with the latest export.')
-            check_destinations(doc, previous)
+        require(self.base.exists(), 'Restore the private publishing backup before making changes.')
+        previous = read(self.base)
+        remote = self.remote()
+        if remote == doc:
+            if previous != doc:
+                for name in assets(doc)-assets(previous):
+                    require(digest(get(ORIGIN+'/files/'+name)) == name[:64], 'File readback failed.')
+                self.record(data,doc)
+            return self.snapshot()
+        require(remote == previous, 'The public revision differs from this Mac. Nothing overwritten. Compare the library with the latest export.')
+        check_destinations(doc, previous)
         start = time.monotonic()
         with tempfile.TemporaryDirectory(dir=self.home) as folder:
             out = Path(folder)/'public'
@@ -232,16 +229,11 @@ def handler(lib, origin, secret):
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--seed', action='store_true')
-    args = parser.parse_args()
+    require(len(sys.argv) == 1, 'This editor does not take arguments.')
     os.umask(0o077)
     lib = Library(state_dir()/'extension-library')
     with (lib.home/'editor.lock').open('w') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        if args.seed:
-            print(lib.publish(lib.snapshot()['tag'],first=True)['published'])
-            return
         secret = secrets.token_urlsafe(32)
         with HTTPServer(('127.0.0.1',0), BaseHTTPRequestHandler) as server:
             origin = 'http://127.0.0.1:'+str(server.server_port)

@@ -80,7 +80,7 @@
         row.description=caption.value;
         row.url=lesson?'lesson':upload||url.value.trim()||(isFile?row.url:'');
       }
-      if (!existing) rows.push(row);
+      if (!rows.includes(row)) rows.push(row);
       await save(data);
     },'gold');
     modal.append(submit,button('Cancel',()=>list(groupId)));

@@ -29,7 +29,8 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual(self.doc['groups'][2]['items'][1]['url'], 'lesson')
         self.assertEqual(resource('https://youtu.be/x32Zq-XvID4?t=1m3s'),
                          'https://www.youtube-nocookie.com/embed/x32Zq-XvID4?start=63')
-        for bad in ['data:text/html,bad','file:///etc','https://youtu.be/bad','https://host.invalid@evil.example/','http://a.example']:
+        self.assertEqual(resource('HTTPS://Example.ORG:443/path'), 'https://example.org/path')
+        for bad in ['https://bad%.com','https://example.123','https://bad..org','data:text/html,bad','file:///etc','https://youtu.be/bad','https://host.invalid@evil.example/','http://a.example']:
             with self.assertRaises(ValueError):
                 resource(bad)
 
@@ -63,6 +64,12 @@ class LibraryTests(unittest.TestCase):
         (self.lib.files/name).write_bytes(b'broken')
         with self.assertRaises(ValueError):
             self.lib.save(self.lib.snapshot())
+
+    def test_missing_state_cannot_overwrite_published_library(self):
+        self.lib.base.unlink()
+        with patch.object(self.lib, 'remote') as remote, self.assertRaises(ValueError):
+            self.lib.publish(self.old['tag'])
+        remote.assert_not_called()
 
     def test_local_auth(self):
         with HTTPServer(('127.0.0.1',0),editor.BaseHTTPRequestHandler) as server:

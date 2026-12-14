@@ -35,6 +35,13 @@ def resource(value):
     require(u.scheme == 'https' and u.hostname and '.' in u.hostname and not u.username and
             not u.password and u.port in (None, 443) and not re.search(r'[\s\\\x00-\x1f]', address),
             'Use a full HTTPS address without login details.')
+    # Keep the saved representation valid in both urllib and the browser URL parser.
+    labels = u.hostname.split('.')
+    require('@' not in u.netloc and len(u.hostname) <= 253 and
+            all(re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', part) and
+                not part.startswith('xn--') for part in labels) and
+            re.fullmatch('[a-z]{2,63}', labels[-1]), 'Check the website domain.')
+    address = u._replace(scheme='https', netloc=u.hostname).geturl()
     if u.hostname not in {'youtu.be', 'youtube.com', 'www.youtube.com', 'm.youtube.com', 'www.youtube-nocookie.com'}:
         return address
     query = parse_qs(u.query)
