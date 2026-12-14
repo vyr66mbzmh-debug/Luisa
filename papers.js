@@ -575,7 +575,7 @@
       actions.append(replace,remove);
       if(activeDraft==='practice'){
         for(const [title,direction] of [['Move up',-1],['Move down',1]]){
-          const move=element('button',direction<0?'↑':'↓','quiet');move.title=title;move.setAttribute('aria-label',title);
+          const move=element('button',direction<0?'↑':'↓','quiet practice-move');move.title=title;move.setAttribute('aria-label',title);
           const i=selected.indexOf(row),j=i+direction;move.disabled=!selected[j];
           move.onclick=()=>{const order=[...selected];[order[i],order[j]]=[order[j],order[i]];window.LUISA_PAPERS_BUILDER.arrange(order,'Question moved.')};
           actions.append(move);

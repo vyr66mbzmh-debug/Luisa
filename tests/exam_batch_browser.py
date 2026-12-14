@@ -65,6 +65,11 @@ class TeacherBatch(unittest.TestCase):
             p.wait_for_selector('#archives article')
             levels=p.evaluate('LUISA_PAPERS_BUILDER.snapshot().map(r=>r.difficulty)')
             self.assertEqual(sorted(levels),['difficult']*3+['easy']*3)
+            for width in (390, 768):
+                p.set_viewport_size({'width':width,'height':844})
+                self.assertTrue(p.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+                self.assertEqual(p.locator('.selected-item').first.get_by_role('button',name='Move up').count(),1)
+            p.set_viewport_size({'width':1280,'height':800})
             p.check('#skip-used')
             p.click('#papers-regenerate')
             p.wait_for_selector('#archives article:nth-child(2)')

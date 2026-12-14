@@ -79,3 +79,15 @@
 #swap-question::backdrop{background:#0d294b73}
 #swap-body{max-height:49vh;overflow:auto;margin-bottom:1em}
 .used-label{color:#825b12;font-weight:bold}
+/* Keep question text readable when the exam controls share a narrow selection panel. */
+.selected-item:has(.exam-move) .row-actions .practice-move{display:none}
+.exam-move{flex-wrap:wrap;align-items:center;min-width:0}
+.exam-no-scheme{white-space:normal}
+@media(max-width:1250px){
+  .selected-item:has(.exam-move){grid-template-columns:26px minmax(0,1fr) auto}
+  .selected-item .exam-move{grid-column:2/-1;margin-left:0}
+}
+@media(max-width:850px){
+  .selected-item,.selected-item:has(.exam-move){grid-template-columns:22px minmax(0,1fr)}
+  .selected-item .row-actions{grid-column:2/-1;justify-content:flex-start}
+}
