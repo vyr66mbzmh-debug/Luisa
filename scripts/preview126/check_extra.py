@@ -14,7 +14,7 @@ with sync_playwright() as w:
  def value(s):return p.locator(s).inner_text()
  def snap(s):p.screenshot(path=out/(s+'.png'),full_page=True)
  def wait():
-  p.wait_for_function('valid&&!loading')
+  p.locator('#send:enabled').wait_for(state='visible')
   assert p.evaluate("!document.querySelector('#unavailable').textContent")
  def width(n):
   p.set_viewport_size({'width':n,'height':970})
