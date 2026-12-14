@@ -224,6 +224,7 @@ TEACHING_VIEWERS = {
 def standalone_account_menu(name):
     # Embedded lesson demonstrations use the toolbar on their containing teaching page.
     return (name not in TEACHING_VIEWERS
+            and name != 'resources/teaching/v003/encryption/lesson.html'
             and name != 'resources/teaching/v003/core-pure-2/assets/cardioid.html'
             and not name.startswith('resources/teaching/v003/core-pure-1/animations/'))
 

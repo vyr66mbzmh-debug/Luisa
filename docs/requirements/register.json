@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-14",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -8091,6 +8091,23 @@
       ],
       "evidence": [
         "GitHub issue #249"
+      ]
+    },
+    {
+      "id": "EXT-251",
+      "scope": "Mathematical extensions / Quantitative Finance",
+      "requirement": "Quantitative Finance and the Diffie–Hellman key exchange.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner, GitHub issue #251",
+      "acceptance": [
+        "Use the selected spiral and the subtitle The mathematics of financial markets. Include the embedded Bitcoin video and the approved Twin dials lesson link. Keep the classroom characters in the presentation only.",
+        "Keep the 19-slide teaching sequence, animations, notation, activities and FP2 corrections. Use the existing A Level viewer with the logo returning to Quantitative Finance and supply the corresponding booklets.",
+        "Use the common logo, heading and gold rule on all three mathematical extensions. Remove duplicate YouTube links. Verify the Cloudflare release even when the school deployment connection is unavailable."
+      ],
+      "evidence": [
+        "GitHub issue #251"
       ]
     }
   ]

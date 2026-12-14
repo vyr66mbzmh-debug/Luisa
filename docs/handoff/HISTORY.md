@@ -2,6 +2,13 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.22 -->
+## Luisa v1.22 handoff
+
+Maths Challenges includes mentoring sheets, practice, original papers and worked solutions. The owner confirmed the school allows public access through Cloudflare. The activity requires an internet connection. ADA retains its existing pupil and teacher permissions.
+
+Verify the public activity from Extensions, including a mentoring reveal and both PDF downloads. Record the live status of each host in [issue #249](https://github.com/vyr66mbzmh-debug/Luisa/issues/249). Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.21 -->
 ## Luisa v1.21 handoff
 

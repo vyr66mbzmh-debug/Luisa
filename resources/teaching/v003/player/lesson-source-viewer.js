@@ -2,7 +2,7 @@
 (()=>{
 const buildRevision='luisa034';
 const bookKey=new URLSearchParams(location.search).get('book')||'further-core-pure-2';
-const bookBases={'further-statistics-1':'further-statistics-1','further-mechanics-1':'further-mechanics-1','maths-applied-year-1':'applied-year-1','further-core-pure-1':'core-pure-1','maths-pure-year-2':'pure-year-2','further-core-pure-2':'core-pure-2','maths-applied-year-2':'applied-year-2'};
+const bookBases={'quantitative-finance':'encryption','further-statistics-1':'further-statistics-1','further-mechanics-1':'further-mechanics-1','maths-applied-year-1':'applied-year-1','further-core-pure-1':'core-pure-1','maths-pure-year-2':'pure-year-2','further-core-pure-2':'core-pure-2','maths-applied-year-2':'applied-year-2'};
 const resourceBase='resources/teaching/v003/'+(bookBases[bookKey]||'core-pure-2')+'/';
 const $=id=>document.getElementById(id),base=resourceBase,assets=resourceBase,params=new URLSearchParams(location.search),decks=new Map();let index,skill,refs=[],position=0,slide,deck,step=0,counts={},timers=[],running=[],lastPlayed=null;
 const flat=xs=>xs.flatMap(x=>[x,...flat(x.children||[])]),find=id=>$('slide-content').querySelector(`[data-shape="${CSS.escape(id)}"]`);
@@ -184,5 +184,12 @@ $('previous').onclick=()=>show(Math.max(0,position-1));$('next').onclick=()=>sho
 async function openChapter(c,n=1){if(!decks.has(c)){const r=await fetch(base+`chapter-${String(c).padStart(2,'0')}.json?build=${buildRevision}`,{cache:'no-store'});if(!r.ok)throw Error('Chapter unavailable');decks.set(c,await r.json());}refs=decks.get(c).slides.map((_,i)=>[c,i+1]);$('slide-select').innerHTML=decks.get(c).slides.map((s,i)=>`<option value="${i}">${i+1}. ${FMQ_SLIDE_RENDERER.escape(s.navigationTitle||s.title)}</option>`).join('');await show(Math.max(0,refs.findIndex(r=>r[1]===n)));}
 window.FMQ_TEST={openChapter,show,reset,reveal:id=>doTrigger(id),getState:()=>({slide,deck,counts,step}),revealAll:()=>{for(const group of slide.animation.steps)play(group,true);step=slide.animation.steps.length;for(const [id,groups] of Object.entries(slide.animation.triggers)){if(!slide.covers.includes(id)){for(const group of groups)play(group,true);counts[id]=groups.length;}}for(const id of slide.covers){counts[id]=1;paintAnswer(id,true);for(const action of slide.afterAnswerActions?.[id]||[])apply(action,true);}renderSolutionPage(0);updateStatus();},next:()=>$('next-step').click()};
 $('chapter-select').onchange=e=>openChapter(Number(e.target.value));
-(async()=>{index=await(await fetch(base+'index.json?v=003')).json();const code=params.get('skill')||'1.01';skill=index.skills[code];const topic=Object.entries(index.topics).find(([,t])=>t.skills.includes(code));$('chapter-select').innerHTML=index.chapters.map(c=>`<option value="${c.number}">${c.number}. ${c.title}</option>`).join('');await LUISA_CONTROLS.loadBoardFonts();await openChapter(Number(params.get('chapter'))||skill?.primaryChapter||1,Number(params.get('slide'))||1);})().catch(e=>{$('status').textContent='Unable to open teaching slides: '+e.message;console.error(e);});
+(async()=>{index=await(await fetch(base+'index.json?v=003')).json();if(bookKey==='quantitative-finance'){
+  const link=$('library');
+  link.href='quantitative-finance.html';
+  link.title='Back to Quantitative Finance';
+  link.setAttribute('aria-label',link.title);
+  window.LUISA_TEACHING[bookKey]={chapters:index.chapters};
+ }
+ const code=params.get('skill')||'1.01';skill=index.skills[code];const topic=Object.entries(index.topics).find(([,t])=>t.skills.includes(code));$('chapter-select').innerHTML=index.chapters.map(c=>`<option value="${c.number}">${c.number}. ${c.title}</option>`).join('');await LUISA_CONTROLS.loadBoardFonts();await openChapter(Number(params.get('chapter'))||skill?.primaryChapter||1,Number(params.get('slide'))||1);})().catch(e=>{$('status').textContent='Unable to open teaching slides: '+e.message;console.error(e);});
 })();
