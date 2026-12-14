@@ -15,6 +15,16 @@ These steps work for any AI agent, any engine or any person, and need no earlier
 
 **When to stop.** Stop only for a genuine blocker: an expired login, a macOS permission only the owner can grant, a doctor MISSING line that needs a human, or a usage limit. Never stop because of repository state (an open PR, an odd version number, a missing or duplicate file). Decide using the defaults in the brief, record the decision in the issue and in HANDOFF.md, and continue.
 
+## ADA connection gate (OPS-071)
+
+Run ADA operations from the local publishing Mac as the normal release user. The private state file `ada-preflight-path` contains one absolute path to the approved helper in the local Python/System directory. Compare installed bytes against the approved copy before first use or upgrade. Back up an existing different file first. Keep this path, the helper, site-specific handoff, diagnostics and credentials out of Git. Use the bootstrapped Python. The public CI and Cloudflare build need no ADA connection.
+
+The shared SSH command checks the configured destination once per process before the first remote command. It invokes the helper with `--check --json`, independently of any reused transport. Only exit zero, an affirmative ready result and matching destination permit proceeding. A failed probe blocks remote work. Inspect the private state record `ada-preflight.jsonl` and the corresponding local log. Treat authentication, host trust, service failure, local permissions and unavailable tools separately. Never reset networking for them.
+
+For network unavailability only, establish the stable college-approved network and VPN state. Check the active release lock, transfers, SSH sessions and other users of the local overlay. If uncertain, ask. Do not change the VPN, routes, trust, identities or system permissions. If the network is approved and stable and no transfer will be interrupted, invoke the installed helper once with `--recover --network-ready --json` from the local Mac. The helper checks membership, status, route and privilege before any restart. Respect its single attempt, 15-minute cooldown and 60-second verification window. If blocked or exhausted, stop remote changes. If service restoration failed, follow the private handoff for restoration alone. Never automate another restart.
+
+Report connection status separately. After a fresh pass, inspect the active revision, incomplete folders, available space, transfer and account snapshot state. Reuse verified files through the standard stage command. If already activated, verify instead of repeating activation. Follow steps 16–25 including identity checks, rollback rules and live application checks. Record outcomes in the release issue without private diagnostics.
+
 ## A. Cold start
 1. Clone `https://github.com/vyr66mbzmh-debug/Luisa`. Read `AGENTS.md`, `HANDOFF.md` and the assigned issue. Inspect the current state with `git status`, `git worktree list` and `gh pr list`.
 2. Run `python3 scripts/bootstrap.py`, then apply the two environment lines it prints.

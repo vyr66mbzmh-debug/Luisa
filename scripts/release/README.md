@@ -5,6 +5,7 @@ These tools take a reviewed change from a PR to a verified, archived and reporte
 | Script | Use |
 |---|---|
 | `private.py` | The only reader of `WORKSPACE.json` (`$LUISA_STATE_DIR` or `~/.local/share/luisa-agent-state`). Required key names, leak checks (`assert_no_private_values`), the private work folder, and SSH helpers (BatchMode, strict host keys) |
+| `connection_gate.py` | Read-only check before ADA SSH operations. Configure the approved private helper and follow OPS-071 in the release runbook. Recovery is always explicit. |
 | `doctor.py` | `luisa.py doctor`: read-only cold-start check. Prints PASS, MISSING (with the human action) or OPTIONAL |
 | `docs.py` | `apply docs/releases/v<v>.json --tokens "..."`: release.json, version history, CHANGELOG, ROADMAP, the HANDOFF release block (the old block goes to `docs/handoff/HISTORY.md`) and the report |
 | `report.py` | `build`, `check` and `email`: the release report and development-progress page with exactly one handoff (OPS-069). `check` runs in the gate (`luisa.py report`) |
