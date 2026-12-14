@@ -152,3 +152,12 @@
 .preview .scene{width:94%;height:53%}.scene svg{display:block}
 .preview .launch{font-size:3.9cqw}.launch b{color:#976b21}
 .preview:hover .launch{text-decoration:underline;text-decoration-color:#ae8a48;text-underline-offset:4px}
+.episodes article > a.resource-link {
+  display: inline-block;
+  border-bottom: 2px solid #bb9959;
+  font-size: 20px;
+  padding: 10px 0;
+  text-decoration: none;
+}
+.resource-description { color: #385569; margin: 0 0 14px; line-height: 1.45; }
+.episodes h2, .resource-description, .series-head h1, .entry h2 { overflow-wrap: anywhere; }

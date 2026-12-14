@@ -1,0 +1,15 @@
+.editing,dialog{color:#12354e;font:16px/1.5 system-ui,sans-serif;background:#fffefa}
+.editing{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 4%;border-bottom:1px solid #cfbe9a}
+.editing span{margin-right:auto}
+dialog{width:min(760px,95vw);max-height:90dvh;border:1px solid #b99454;border-radius:12px;padding:clamp(14px,3vw,32px)}
+dialog::backdrop{background:#102d435c}
+dialog h2{font-size:32px;margin:0 0 18px}
+dialog label{display:block;margin:14px 0}
+dialog input{display:block;border:1px solid #a1b0b9;border-radius:6px;width:100%;padding:10px;margin-top:5px;font:inherit}
+.editing button,dialog button{border:1px solid #bdc9cd;background:#fff;border-radius:7px;padding:8px 12px;min-height:42px;margin:3px}
+button.gold{color:#684609;background:#fff3d3;border-color:#be9648;font-weight:600}
+button.navy{background:#15374e;color:white}
+button:hover{border-color:#aa792a}
+.edit-row{display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #dce2e3}
+.edit-row strong{flex:1;min-width:160px;overflow-wrap:anywhere}
+@media(max-width:600px){.edit-row strong{flex-basis:100%}.editing span{font-size:14px}}

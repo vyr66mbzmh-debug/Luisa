@@ -2,6 +2,13 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.24 -->
+## Luisa v1.24 handoff
+
+Open Number Theory from Extensions. The third video is “The Goldbach conjecture”. YouTube playback requires an internet connection.
+
+See [issue #253](https://github.com/vyr66mbzmh-debug/Luisa/issues/253) for publication checks. If the school connection remains unavailable, bring ADA directly to the latest verified release once it returns. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.23 -->
 ## Luisa v1.23 handoff
 

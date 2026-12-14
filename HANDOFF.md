@@ -1,11 +1,11 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.24 -->
-## Luisa v1.24 handoff
+<!-- LUISA-REPORT-HANDOFF v1.25 -->
+## Luisa v1.25 handoff
 
-Open Number Theory from Extensions. The third video is “The Goldbach conjecture”. YouTube playback requires an internet connection.
+The three mathematical extension pages read one public library. The private Mac editor previews changes and publishes just the library. Open a series, choose Edit and save a draft. Check the preview before publishing. History restores a previous revision as a draft. Only publish material intended for everyone.
 
-See [issue #253](https://github.com/vyr66mbzmh-debug/Luisa/issues/253) for publication checks. If the school connection remains unavailable, bring ADA directly to the latest verified release once it returns. Token counts unavailable.
+See [issue #255](https://github.com/vyr66mbzmh-debug/Luisa/issues/255) for host checks and follow-up work. Bring ADA to the latest verified build when its deployment connection is available. Preparation, personalisation and marking remain private workstreams. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
@@ -56,10 +56,6 @@ The repository is public, so anything committed is visible to everyone. `python3
 - **Report:** one handoff in every form (OPS-069). A release is complete only when `scripts/release/finish.py complete` passes (OPS-070).
 - **Usage limits:** never schedule wakeups. On a usage limit, write the exact resume point to `<state>/v<version-without-dot>/PROGRESS.md` (the agent's notes folder; the tools' work folder is `<state>/releases/v<version>/`, see the runbook) and stop; the owner restarts the work.
 - **Legacy Maths progress:** questions 3423/3423 (100%) and sections 132/132, reported separately from slide, booklet and expanded-index progress.
-
-## Future Efficiency release
-
-[Issue #255](https://github.com/vyr66mbzmh-debug/Luisa/issues/255) records EFF-01 through EFF-07. See [the plan](docs/requirements/EFFICIENCY.md) for the shared editor, storage and release measurements, project-local Codex workflow, preparation tools, offline class printing and teacher-reviewed marking. Planning only. No version assigned. Begin with a single video edit on both hosts without an application release. Confirm the marker format and report sample before the assessment pilot. Token counts unavailable.
 
 ## History
 Earlier release handoffs (v0.51 onwards) and the historical notes kept here before v0.73 are in `docs/handoff/HISTORY.md`.

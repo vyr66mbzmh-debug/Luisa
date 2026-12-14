@@ -1,6 +1,6 @@
 # Luisa · Efficiency
 
-[Planning issue #255](https://github.com/vyr66mbzmh-debug/Luisa/issues/255) · Proposed future release · No version assigned
+[Planning issue #255](https://github.com/vyr66mbzmh-debug/Luisa/issues/255) · v1.25 begins with shared publishing. See [the editor guide](../../scripts/library/README.md). The remaining stages are tracked separately.
 
 **The first test is adding a fourth Number Theory video.** An administrator should be able to paste a URL, enter the classroom title, preview it and publish once. Both sites should pick it up. There should be no code change, Git checkout, build, model call or new release email for that edit.
 

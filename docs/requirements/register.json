@@ -8131,8 +8131,8 @@
       "scope": "Shared Extensions editor",
       "requirement": "Allow the administrator to manage videos, files, links and categories from the extension pages.",
       "priority": "P2",
-      "implementation": "planned",
-      "verification": "not_checked",
+      "implementation": "implemented",
+      "verification": "partially_checked",
       "origin": "Owner, GitHub issue #255",
       "acceptance": [
         "Offer private editing on Number Theory, Matrices and Vectors and Quantitative Finance. Only a separately authenticated and authorised administrator may change content.",
@@ -8141,7 +8141,9 @@
       ],
       "evidence": [
         "GitHub issue #255",
-        "docs/requirements/EFFICIENCY.md"
+        "docs/requirements/EFFICIENCY.md",
+        "docs/releases/v1.25.json",
+        "scripts/library/README.md"
       ]
     },
     {
@@ -8149,8 +8151,8 @@
       "scope": "Shared content and offline access",
       "requirement": "Publish once on either site and preserve changes across ADA and Cloudflare deployments.",
       "priority": "P2",
-      "implementation": "planned",
-      "verification": "not_checked",
+      "implementation": "in_progress",
+      "verification": "partially_checked",
       "origin": "Owner, GitHub issue #255",
       "acceptance": [
         "Use one versioned content library with independent recovery. Verify that a returning host catches up without re-entry or data loss.",
@@ -8158,7 +8160,9 @@
       ],
       "evidence": [
         "GitHub issue #255",
-        "docs/requirements/EFFICIENCY.md"
+        "docs/requirements/EFFICIENCY.md",
+        "docs/releases/v1.25.json",
+        "scripts/library/README.md"
       ]
     },
     {
@@ -8166,8 +8170,8 @@
       "scope": "Release and storage efficiency",
       "requirement": "Measure and reduce release time, storage and repeat work while preserving release quality.",
       "priority": "P2",
-      "implementation": "planned",
-      "verification": "not_checked",
+      "implementation": "in_progress",
+      "verification": "partially_checked",
       "origin": "Owner, GitHub issue #255",
       "acceptance": [
         "Record elapsed time, bytes, reuse, review effort and actual usage where available. Compare a link edit, chapter correction and shared change.",
@@ -8176,7 +8180,9 @@
       ],
       "evidence": [
         "GitHub issue #255",
-        "docs/requirements/EFFICIENCY.md"
+        "docs/requirements/EFFICIENCY.md",
+        "docs/releases/v1.25.json",
+        "scripts/library/README.md"
       ]
     },
     {
@@ -8184,8 +8190,8 @@
       "scope": "Project Codex workflow",
       "requirement": "Design task-specific model selection and concise project guidance to reduce unnecessary token use.",
       "priority": "P2",
-      "implementation": "planned",
-      "verification": "not_checked",
+      "implementation": "in_progress",
+      "verification": "partially_checked",
       "origin": "Owner, GitHub issue #255",
       "acceptance": [
         "Use project-local instructions and small context packets. Prefer scripts for deterministic jobs. Escalate by task risk, ambiguity and test outcome.",
@@ -8193,7 +8199,9 @@
       ],
       "evidence": [
         "GitHub issue #255",
-        "docs/requirements/EFFICIENCY.md"
+        "docs/requirements/EFFICIENCY.md",
+        "docs/releases/v1.25.json",
+        "scripts/library/README.md"
       ]
     },
     {

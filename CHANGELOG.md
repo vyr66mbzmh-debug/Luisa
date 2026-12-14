@@ -1,3 +1,9 @@
+## Luisa v1.25
+
+- Number Theory, Matrices and Vectors and Quantitative Finance share one library of videos, links and files.
+- The private Mac editor saves drafts, previews changes and restores previous versions. Routine content changes no longer require a website build.
+- Extension pages retain the last complete library when a refresh fails. Online videos still require a connection.
+
 ## Luisa v1.24
 
 - Number Theory now includes “The Goldbach conjecture” after the videos on Pythagorean triples and the Riemann hypothesis.

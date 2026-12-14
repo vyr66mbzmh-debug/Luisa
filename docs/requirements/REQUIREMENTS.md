@@ -414,10 +414,10 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-ext-249'></a>EXT-249 | Open the complete AL Maths Challenges teaching experience from Cloudflare independently of the ADA server. | Cloudflare owner edition / Maths Challenges | in_progress | partially_checked |
 | <a name='req-ext-251'></a>EXT-251 | Quantitative Finance and the Diffie–Hellman key exchange. | Mathematical extensions / Quantitative Finance | implemented | agent_checked |
 | <a name='req-ext-goldbach'></a>EXT-GOLDBACH | Add The Goldbach conjecture to Number Theory. | Mathematical extensions / Number Theory | implemented | agent_checked |
-| <a name='req-eff-01'></a>EFF-01 | Allow the administrator to manage videos, files, links and categories from the extension pages. | Shared Extensions editor | planned | not_checked |
-| <a name='req-eff-02'></a>EFF-02 | Publish once on either site and preserve changes across ADA and Cloudflare deployments. | Shared content and offline access | planned | not_checked |
-| <a name='req-eff-03'></a>EFF-03 | Measure and reduce release time, storage and repeat work while preserving release quality. | Release and storage efficiency | planned | not_checked |
-| <a name='req-eff-04'></a>EFF-04 | Design task-specific model selection and concise project guidance to reduce unnecessary token use. | Project Codex workflow | planned | not_checked |
+| <a name='req-eff-01'></a>EFF-01 | Allow the administrator to manage videos, files, links and categories from the extension pages. | Shared Extensions editor | implemented | partially_checked |
+| <a name='req-eff-02'></a>EFF-02 | Publish once on either site and preserve changes across ADA and Cloudflare deployments. | Shared content and offline access | in_progress | partially_checked |
+| <a name='req-eff-03'></a>EFF-03 | Measure and reduce release time, storage and repeat work while preserving release quality. | Release and storage efficiency | in_progress | partially_checked |
+| <a name='req-eff-04'></a>EFF-04 | Design task-specific model selection and concise project guidance to reduce unnecessary token use. | Project Codex workflow | in_progress | partially_checked |
 | <a name='req-eff-05'></a>EFF-05 | Prepare Luisa-ready LaTeX, diagrams and import bundles from PDFs or images in resumable independent jobs. | Standalone document preparation | planned | not_checked |
 | <a name='req-eff-06'></a>EFF-06 | Create named class copies of a supplied PDF offline with a school-number barcode in the footer for the marker. | Offline personalised papers | planned | not_checked |
 | <a name='req-eff-07'></a>EFF-07 | Mark scanned responses against a supplied mark scheme with teacher handwriting support and reproduce the existing reports. | Assessment marking and reports | planned | not_checked |
