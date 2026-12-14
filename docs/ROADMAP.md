@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Quantitative Finance v1.23
+
+Track publication and school availability in [issue #251](https://github.com/vyr66mbzmh-debug/Luisa/issues/251).
+
 ## Cloudflare Maths Challenges v1.22
 
 Track deployment and verification in [issue #249](https://github.com/vyr66mbzmh-debug/Luisa/issues/249).

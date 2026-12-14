@@ -143,3 +143,12 @@
   color: #23375c;
   font: bold 16px/1.1 Georgia, serif;
 }
+
+/* Quantitative Finance lesson link */
+.episodes .lessonLink{color:inherit;text-decoration:none}
+.episodes .lessonLink:hover{text-decoration:underline}
+.episodes article>a.preview{background:linear-gradient(125deg,#fff 25%,#f6f1e6);width:100%;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;margin:0;box-shadow:inset 0 0 0 1px #c2a568;border-radius:4px;text-decoration:none;container-type:inline-size;color:#12344c}
+.preview strong{font: bold 5.2cqw Lesson,Georgia,serif}
+.preview .scene{width:94%;height:53%}.scene svg{display:block}
+.preview .launch{font-size:3.9cqw}.launch b{color:#976b21}
+.preview:hover .launch{text-decoration:underline;text-decoration-color:#ae8a48;text-underline-offset:4px}

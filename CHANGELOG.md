@@ -1,3 +1,9 @@
+## Luisa v1.23
+
+- Quantitative Finance pairs a Bitcoin video with a 19-slide introduction to encryption. The twin dials show how two people arrive at the same secret.
+- Teach the colour analogy and modular arithmetic step by step. Open the student booklet or worked solutions from the lesson toolbar.
+- Number Theory, Matrices and Vectors and Quantitative Finance share a consistent heading and rely on the video player for YouTube links.
+
 ## Luisa v1.22
 
 - The Cloudflare Maths Challenges entry opens the teaching activities, including mentoring, practice, past papers and solutions.

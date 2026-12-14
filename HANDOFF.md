@@ -1,11 +1,11 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.22 -->
-## Luisa v1.22 handoff
+<!-- LUISA-REPORT-HANDOFF v1.23 -->
+## Luisa v1.23 handoff
 
-Maths Challenges includes mentoring sheets, practice, original papers and worked solutions. The owner confirmed the school allows public access through Cloudflare. The activity requires an internet connection. ADA retains its existing pupil and teacher permissions.
+Open Quantitative Finance from Extensions. Check the twin dials, both sides of the key exchange on slide 14, the FP2 table on slide 19 and the printable resources. The embedded video requires internet access.
 
-Verify the public activity from Extensions, including a mentoring reveal and both PDF downloads. Record the live status of each host in [issue #249](https://github.com/vyr66mbzmh-debug/Luisa/issues/249). Token counts unavailable.
+See [issue #251](https://github.com/vyr66mbzmh-debug/Luisa/issues/251) for checks on each host. If school deployment is unavailable, publish Cloudflare independently and bring ADA directly to the latest verified release once its connection returns. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
