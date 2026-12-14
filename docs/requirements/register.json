@@ -8316,6 +8316,39 @@
       "evidence": [
         "GitHub issue #259"
       ]
+    },
+    {
+      "id": "P126-05",
+      "requirement": "Preserve existing teacher exam formatting. Offer one or two pages per question, optional class selection and individual papers.",
+      "scope": "Luisa v1.26",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #259",
+      "acceptance": [
+        "Keep cover, order, answer ruling, timing, marks and scheme formatting. Two pages remains the default. Prevent clipping of long questions.",
+        "Provide a single class dropdown, multiple classes and individual pupils across classes. Allow select all, deselection, deduplication and optional unnamed output.",
+        "Produce individual papers gives one named copy per selected pupil and a bottom barcode encoding the school number. Confirm private marker compatibility, identity, pagination and pupil data isolation before release."
+      ],
+      "evidence": [
+        "GitHub issue #259"
+      ]
+    },
+    {
+      "id": "P126-06",
+      "requirement": "Provide consistent administration in four tabs with permanent account removal.",
+      "scope": "Luisa v1.26",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #259",
+      "acceptance": [
+        "Offer alternative Luisa layouts. Give students, teachers, rooms and external users the same list and detail structure.",
+        "Allow authorised permanent removal, clearing the account and linked application information as though never added. Keep this distinct from disabling access. Confirm identity before erasure. Account for offline devices, reimports, logs and backup restoration before release."
+      ],
+      "evidence": [
+        "GitHub issue #259"
+      ]
     }
   ]
 }

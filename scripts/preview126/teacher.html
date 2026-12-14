@@ -1,0 +1,175 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luisa · Teacher exam paper</title>
+<style>/*SHARED*/
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(385px,1fr);align-items:start;gap:22px}
+#settings>.bar{margin-bottom:15px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:block;font-size:14px;font-weight:600}.field input,.field select,.field textarea{display:block;width:100%;margin-top:5px;font-weight:400}
+details{margin-top:12px}summary{cursor:pointer;color:#225779;font-weight:600;font-size:14px}
+details .controls{margin:10px 0}
+#personal{margin:12px 0 0;padding:12px 14px;background:#edf4f8;border-radius:8px}
+#personal small{display:block;margin:0 0 3px}
+#picker{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:15px}
+#picker>div{min-width:0}#selected{border-left:1px solid var(--line);padding-left:18px}
+#list,#names{max-height:224px;overflow:auto;scrollbar-width:thin}
+#list .check,#names .bar{font-size:14px;min-height:39px;padding:5px 8px}
+#list .check:nth-child(odd),#names .bar:nth-child(odd){background:#f5f7f9}
+#names .bar{flex-wrap:nowrap;gap:3px}#names button{padding:0;min-width:30px;font-size:19px;min-height:30px}
+#picker select,#picker input[type=search]{width:100%}#picker select{margin-bottom:4px}
+#names small{display:block;font-size:12px}#total{font-size:13px;color:#365773}#submit{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+#frameBox{background:#e2e7eb;border:1px solid #d7dedf;display:flex;justify-content:center;padding:14px 0;overflow:hidden;border-radius:6px;margin:13px 0}
+iframe{width:800px;height:1126px;border:0;transform-origin:0 0;display:block}
+#preview{text-align:left;position:sticky;top:14px;padding:18px}#preview select{padding:5px;min-height:34px;font-size:14px}
+#preview .bar button{min-height:34px;padding:5px 12px}
+#preview h2{font-size:22px}#preview #focusName{max-width:50%}
+#unavailable{color:#933824}#list .check small{margin-left:auto}#navtext{font-size:14px;text-align:center}
+#measure{max-width:100%;min-width:0}.bottom{margin-top:14px}
+@media(min-width:1000px){#frameBox{max-height:none}}
+@media(max-width:930px){.layout{grid-template-columns:1fr}#preview{position:static}}
+@media(max-width:600px){#picker,.controls{grid-template-columns:1fr}#selected{border:0!important;padding:0!important}#preview{padding:12px}.tabs{gap:8px}.tabs button{flex:1}#stride{width:100%}}
+</style>
+<header><img src="LOGO_IMAGE" alt="Luisa"><b>Exam paper</b><span>Teacher · v1.26 preview</span></header>
+<main>
+<div class="topline"><div><h1>Prepare exam papers</h1><p class="muted">Pure mathematics · 3 questions · 14 marks · 16 minutes</p></div><span class="badge">Fictional class lists</span></div>
+<div class="layout">
+<section class="card" id="settings">
+<div class="bar"><h2>Paper layout</h2><div class="seg" id="stride"><button data-size="1">1 page per question</button><button data-size="2" aria-pressed="true">2 pages per question</button></div></div>
+<div class="controls"><label class="field">Title<input id="title" value="Pure Mathematics" maxlength="90"></label>
+<label class="field">Print<select id="kind"><option value="questions">Questions only</option><option value="both">Questions and mark scheme</option><option value="scheme">Mark scheme only</option></select></label></div>
+<details><summary>Cover details and instructions</summary><div class="controls">
+<label class="field">Year group<input id="year" value="L6"></label><label class="field">Month and year<input id="month" value="December 2026"></label>
+<label class="field">Date (optional)<input id="date" value="Monday 14th December"></label></div>
+<label class="field">Instructions<textarea id="notes" rows="6"></textarea></label></details>
+<hr>
+<div id="people"><div class="bar"><h2>Who is taking the paper?</h2><button class="text" id="clear">Clear selection</button></div>
+<p class="muted">Optional. You can also print a blank master copy.</p>
+<div class="tabs" id="modes"><button data-mode="0">Single class</button><button data-mode="1">Multiple classes</button><button data-mode="2" aria-pressed="true">Individuals</button></div>
+<div id="picker">
+<div><div id="filter"></div><div id="list"></div></div>
+<div id="selected"><div class="bar"><b>Current selection</b><span id="total" class="badge"></span></div><div style="height:10px"></div><div id="names"></div></div></div>
+<label class="check" id="personal"><input id="named" type="checkbox" checked><span><b>Produce individual papers</b><small>Print each pupil’s name on the cover and their school number as a barcode on every exam page.</small></span></label></div>
+<div id="submit" class="bar"><div><b id="batch"></b><p id="hint" class="muted"></p></div><button class="primary" id="send" disabled>Print / Save PDF</button></div>
+<p id="unavailable" role="alert"></p>
+</section>
+<section class="card" id="preview"><div class="bar"><h2>Print preview</h2><select aria-label="Preview pupil" id="focusName"></select></div>
+<div id="frameBox"><div id="measure"><iframe title="Actual A4 exam paper" id="paper" scrolling="no"></iframe></div></div>
+<div class="bar"><button id="prev" aria-label="Previous page">←</button><span id="navtext"></span><button id="next" aria-label="Next page">→</button></div>
+</section></div>
+<p class="muted bottom">Local demonstration · Three fixed sample questions. No pupil data is connected. Use A4 at 100% with browser headers and footers switched off.</p></main>
+<script>/*ENGINE*/</script>
+<script>
+const qs=/*ROWS*/,codes=/*CODES*/;
+const paperCSS=/*PRINTCSS*/+`
+.print-toolbar{display:none!important}.print-page{position:relative}.exam-name-blank{text-align:left;padding-left:3mm}
+.markID{position:absolute;bottom:7mm;right:14mm;display:flex;align-items:center;background:white;line-height:1}
+.markID svg{width:38mm;height:9mm}.printedName{position:absolute;bottom:8mm;left:13mm;font:9pt Arial;color:#151515}
+.exam-page:has(.markID) .exam-footer{height:10mm}.exam-front-page:has(.markID){padding-bottom:22mm}
+@media screen{html,body{overflow:hidden;margin:0}.print-page{margin:0;box-shadow:none}.ready .print-page:not(.show){display:none}}
+`;
+const $=id=>document.getElementById(id), frame=$('paper'), roster=['Noor Ahmed','Tessa Bell','Milo Carter','Esme Davies','Eli Fisher','Lina Greene','Sami Harris','Holly Ives','Arun Joshi','Iris King','Matteo Long','Clara Moss','Theo Nash','Eva Owen','Jude Patel','Amelia Reed','Jonas Scott','Ada Turner','Kai Wood','Zoe Young'];
+const groups={'L6-Ma-1x':[0,1,2,3,4,5,6,7],'L6-Ma-1y':[8,9,10,11,12,13,14,15],'L6-FM-1':[0,4,5,8,12,15],'U6-Ma-5x':[16,17,18,19]};
+let group='L6-Ma-1x',mode=2,chosen=new Set([0,2,5,8]),classes=new Set(),query='',page=0,focus=0,templates=[],loading=false,redo=false,valid=false;
+const all=()=>[...chosen].sort((a,b)=>a-b), chosenGroups=i=>Object.keys(groups).filter(g=>groups[g].includes(i)).join(' · ');
+const personalise=()=>$('named').checked&&$('kind').value!=='scheme';
+$('notes').value=window.instructions;
+function code(i){
+ const digits=String(90001+i), bits=codes[digits];
+ return '<div class="markID"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="School number '+digits+'" viewBox="0 0 '+(bits.length+24)+' 28" preserveAspectRatio="none">'+Array.from(bits,(b,j)=>b==='1'?'<rect x="'+(j+12)+'" width="1" height="28" fill="black"/>':'').join('')+'</svg></div>'
+}
+function people(){
+ $('people').hidden=$('kind').value==='scheme';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===mode));
+ const dropdown='<select id="class" aria-label="Class">'+(mode===0?'<option value="">Select a class</option>':'')+Object.keys(groups).map(g=>'<option '+(group===g?'selected':'')+'>'+g+'</option>').join('')+'</select>';
+ $('filter').innerHTML=mode===1?'<b>Choose classes</b><p class="muted" style="margin:6px 0 10px">Shared pupils are counted once.</p>':dropdown+(mode===2?'<input type="search" id="find" placeholder="Find a pupil" aria-label="Find a pupil">':'');
+ if($('find'))$('find').value=query;
+ list();
+}
+function displayed(){return (groups[group]||[]).filter(i=>roster[i].toLowerCase().includes(query.toLowerCase()))}
+function list(){
+ let ids=displayed();
+ $('list').innerHTML=mode===1?Object.entries(groups).map(([g,ids])=>'<label class="check"><input type="checkbox" data-group="'+g+'" '+(classes.has(g)?'checked':'')+'>'+g+'<small>'+ids.length+'</small></label>').join(''):
+ (ids.length?'<label class="check"><input type="checkbox" id="all"><b>'+(query?'Select matches':'Select all')+'</b><small>'+ids.length+'</small></label>':'<p class="muted">'+(group?'No matching pupils.':'Choose a class above.')+'</p>')+
+ ids.map(i=>'<label class="check"><input type="checkbox" data-id="'+i+'" '+(chosen.has(i)?'checked':'')+'>'+roster[i]+'</label>').join('');
+ if($('all')){$('all').checked=ids.every(i=>chosen.has(i));$('all').indeterminate=!$('all').checked&&ids.some(i=>chosen.has(i))}
+ $('total').textContent=chosen.size+' selected';
+ $('names').innerHTML=all().map(i=>'<div class="bar"><div>'+roster[i]+'<small>'+chosenGroups(i)+'</small></div><button class="text" aria-label="Remove '+roster[i]+'" data-remove="'+i+'">×</button></div>').join('')||'<p class="muted">No pupils selected.</p>';
+}
+function selectMode(n){
+ mode=n;query='';classes.clear();
+ if(n===0){group='';chosen.clear()}
+ if(n===1)chosen.clear();
+ if(n===2&&!group)group=Object.keys(groups)[0];
+ people();batch()
+}
+function buildCopies(){
+ const d=frame.contentDocument,root=d.querySelector('main'),parts=d.createDocumentFragment();
+ const named=personalise(),ids=named?all():[null];
+ if(!ids.length)ids.push(null);
+ const sheets=templates.filter(p=>!p.classList.contains('exam-scheme-page')),schemes=templates.filter(p=>p.classList.contains('exam-scheme-page'));
+ if(!ids.includes(focus))focus=ids[0];
+ $('focusName').innerHTML=ids.map(i=>'<option value="'+i+'" '+(i===focus?'selected':'')+'>'+(i===null?'Unnamed copy':roster[i])+'</option>').join('');
+ $('focusName').hidden=!named||!chosen.size;
+ for(const i of ids)for(const sheet of sheets){
+  const copy=sheet.cloneNode(true);copy.dataset.owner=String(i);
+  if(i!==null){
+   const name=copy.querySelector('.exam-name-blank');
+   if(name)name.textContent=roster[i];
+   copy.insertAdjacentHTML('beforeend',code(i));
+  }
+  parts.append(copy);
+ }
+ for(const s of schemes)parts.append(s.cloneNode(true));
+ root.replaceChildren(parts);
+ $('batch').textContent=(!sheets.length?'Mark scheme only':named?chosen.size+' individual paper'+(chosen.size===1?'':'s'):'1 unnamed paper')+(schemes.length&&sheets.length?' + 1 mark scheme':'');
+ $('hint').textContent=named&&!chosen.size?'Choose pupils or untick individual papers.':root.children.length+' A4 pages in total'+(sheets.length?' · '+sheets.length+' per paper':'');
+ $('send').disabled=named&&!chosen.size||!valid;
+ root.classList.add('ready');show()
+}
+function batch(){if(valid&&!loading)buildCopies()}
+function show(){
+ const sheets=[...frame.contentDocument.querySelectorAll('main .print-page')],own=sheets.filter(s=>!s.dataset.owner||s.dataset.owner===String(focus));
+ if(!own.length)return;
+ page=Math.min(Math.max(page,0),own.length-1);
+ sheets.forEach(s=>s.classList.toggle('show',s===own[page]));
+ const node=own[page];
+ $('navtext').textContent=(node.classList.contains('exam-front-page')?'Cover':node.querySelector('.page-number').textContent)+' · '+(page+1)+' / '+own.length;
+ $('prev').disabled=!page;$('next').disabled=page>=own.length-1;
+}
+function scale(){const k=Math.min(($('frameBox').clientWidth-24)/800,(Math.max(innerHeight-310,450))/1126);$('measure').style.cssText='width:'+800*k+'px;height:'+1126*k+'px';frame.style.transform='scale('+k+')'}
+async function refresh(){
+ $('send').disabled=true;valid=false;
+ if(loading){redo=true;return}
+ loading=true;$('unavailable').textContent='';page=0;
+ try{
+ const r=await makeExam(qs,{frame,yearGroup:$('year').value,title:$('title').value,monthYear:$('month').value,date:$('date').value,instructions:$('notes').value,content:$('kind').value,stride:+document.querySelector('[data-size][aria-pressed=true]').dataset.size});
+ if(!r.ready)throw Error(r.warnings.join(' '));
+ templates=[...frame.contentDocument.querySelectorAll('main .print-page')];valid=true;buildCopies();scale()
+ }catch(e){$('unavailable').textContent=e.message;console.error(e)}
+ finally{loading=false;if(redo){redo=false;refresh()}}
+}
+$('settings').onchange=e=>{
+ const t=e.target,d=t.dataset;
+ if(t.id==='class'){group=t.value;query='';if(!mode)chosen=new Set(groups[group]||[])}
+ else if(d.group){t.checked?classes.add(d.group):classes.delete(d.group);chosen=new Set([...classes].flatMap(g=>groups[g]))}
+ else if(t.id==='all'){displayed().forEach(i=>t.checked?chosen.add(i):chosen.delete(i))}
+ else if(d.id!==undefined){t.checked?chosen.add(+d.id):chosen.delete(+d.id)}
+ else if(t.id==='find')return;
+ else if(t.id!=='named'){people();refresh();return}
+ const scroll=$('list').scrollTop;
+ if(t.id==='class')people();else list();
+ $('list').scrollTop=scroll;batch()
+};
+$('settings').oninput=e=>{if(e.target.id==='find'){query=e.target.value;list()}};
+$('settings').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.size){document.querySelectorAll('[data-size]').forEach(x=>x.setAttribute('aria-pressed',x===b));refresh()}
+ if(d.mode!==undefined&&+d.mode!==mode)selectMode(+d.mode);
+ if(d.remove!==undefined){chosen.delete(+d.remove);if(mode===1)mode=2;people();batch()}
+ if(b.id==='clear'){chosen.clear();classes.clear();list();batch()}
+};
+$('focusName').onchange=e=>{focus=Number(e.target.value);show()};
+$('prev').onclick=()=>{page--;show()};$('next').onclick=()=>{page++;show()};
+$('send').onclick=()=>frame.contentWindow.print();
+window.addEventListener('resize',scale);
+people();scale();refresh()
+</script></html>

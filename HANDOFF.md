@@ -14,6 +14,12 @@ See [issue #255](https://github.com/vyr66mbzmh-debug/Luisa/issues/255) for host 
 
 For a fresh local preview, set OUT to a private output folder outside the checkout, create the folder, run `python3 scripts/preview126/build.py "$OUT/Luisa-v1.26.html"` and `python3 scripts/preview126/check.py "$OUT"`. Keep generated files out of Git and the site. The sample uses local browser state and simulated roles. After feedback integrate the approved controls into the actual builder, skill and topic views. Use authenticated per-user storage on ADA, keep anonymous history device-local, and verify isolation and existing timed, exam, print and solution workflows. Retain canonical source identities. No deployment or email for this prototype.
 
+### Teacher printing and administration previews
+
+P126-05 and P126-06 are additional prototype requirements in #259. The teacher demonstration uses the real print styles and renderer with three fixed sample questions and fictional recipients. Two pages per question remains the default. The optional batch has one named copy per unique school number, with Code 128 on every exam page and one unpersonalised marking section if requested. Use single-sided output in this demonstration. Before release handle duplex boundaries, private marker tests and account permissions. Administration is simulated with three layouts and reset-on-reload mock data. Await layout choice, and resolve deletion across active data, imports, offline devices, logs and backups before production. No live deletion, account connection or release.
+
+Run `python3 scripts/preview126/build_extra.py "$OUT"` with python-barcode 0.16.1 in a separate local environment. Run `python3 scripts/preview126/check_extra.py "$OUT"` in the normal browser environment. Never commit the resulting previews or PDFs. All 22 sample pages decoded to the expected synthetic identifier at 160 dpi. No physical printer or private marker was tested.
+
 ## Tooling, access and where everything lives
 
 Everything needed to import papers, build, test, land, deploy, verify, archive and report a release is in this repository (OPS-064). Only private values stay outside Git (OPS-065).

@@ -425,3 +425,5 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-p126-02'></a>P126-02 | Add Srinivasa Ramanujan to Number Theory via the shared library. | Luisa v1.26 | planned | not_checked |
 | <a name='req-p126-03'></a>P126-03 | Keep previously created A Level papers and their searches per pupil. | Luisa v1.26 | planned | not_checked |
 | <a name='req-p126-04'></a>P126-04 | Allow teachers to mix difficulties, replace a question with an easier or harder one and reorder a paper. | Luisa v1.26 | planned | not_checked |
+| <a name='req-p126-05'></a>P126-05 | Preserve existing teacher exam formatting. Offer one or two pages per question, optional class selection and individual papers. | Luisa v1.26 | planned | not_checked |
+| <a name='req-p126-06'></a>P126-06 | Provide consistent administration in four tabs with permanent account removal. | Luisa v1.26 | planned | not_checked |
