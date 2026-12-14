@@ -1,0 +1,121 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luisa · Administration preview</title>
+<style>/*SHARED*/
+#accounts{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+#accounts button{min-height:66px;gap:12px;align-items:center;font-size:16px}
+#accounts svg{width:23px;height:23px}
+#accounts em{font:600 13px system-ui;min-width:26px;padding:3px 8px;border-radius:25px;background:#edf1f4;color:#455d70}
+#accounts button[aria-pressed=true] em{background:#f2e6cc;color:#694a18}
+#tools{display:flex;gap:10px;padding:18px 20px;flex-wrap:wrap;align-items:center}
+#tools input{flex:1;min-width:185px;max-width:410px}
+#tools .text{margin-left:auto}
+#tools select{font-size:14px}
+#wrap{padding:0;overflow:hidden}#desk{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:13px 20px;border-top:1px solid #e2e6e7;white-space:nowrap;font-size:14px}
+th{background:#f2f5f7;color:#496171;font-weight:600;font-size:13px}
+th:last-child,td:last-child{text-align:right}td button{min-height:34px}td strong{font-size:15px}
+tbody tr:hover{background:#faf9f5}
+#foot{border-top:1px solid #deddd7;padding:14px 20px}
+.status{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;font-size:13px;font-weight:500;line-height:1.4;background:#e7f4ec;color:#1f684e}
+.status::before{content:"";background:currentColor;width:7px;height:7px;border-radius:50%}
+.off{background:#f0eeee;color:#6d5956}
+.account{display:flex;align-items:center;gap:12px}.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#e9eff4;color:#1c4868;font-weight:600;font-size:14px;flex:none}
+.account b{font-size:15px}.account small{display:block}.account span{text-align:left}
+.B #accounts{background:#142f48;gap:5px;padding:8px;border:0}.B #accounts button{background:none;border:0;border-radius:7px;color:#f3f6f8;min-height:55px}
+.B #accounts button[aria-pressed=true]{background:white;color:#112f48;box-shadow:inset 0 -3px #bc9044}
+.B #accounts button:not([aria-pressed=true]) em{background:#ffffff16;color:#fff}
+.split{display:grid;grid-template-columns:42% 1fr;min-height:430px;border-top:1px solid var(--line)}
+#directory{border-right:1px solid var(--line);overflow:auto;max-height:535px}
+#directory button{width:100%;border-radius:0;border:0;border-bottom:1px solid #e5e8ea;padding:14px 18px;justify-content:space-between}
+#directory button[aria-current=true]{background:#edf3f8;box-shadow:inset 4px 0 #b68b45}
+#detail{padding:30px 32px}
+#detail .avatar,dialog .avatar{width:55px;height:55px;font-size:18px;background:#163b58;color:#fff}
+#detail .account b,dialog .account b{font:25px Georgia,serif}
+dl{margin:16px 0}dl div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #e7e6e2}
+dt{color:var(--muted)}dd{font-weight:600;margin:0;text-align:right}
+.C #wrap{background:none;border:none;box-shadow:none}.C #accounts{gap:12px;border:0}
+.C #accounts button{background:white;border:1px solid #d8d7d1;border-radius:10px;min-height:84px;justify-content:flex-start;padding:16px}
+.C #accounts button[aria-pressed=true]{border-color:#bb914d;box-shadow:inset 0 -3px #bb914d}
+.C #accounts button[aria-pressed=true] svg{color:#a47d39}.C #accounts em{margin-left:auto}
+.C #tools{padding:20px 0}.C #foot{border:0;padding:14px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid .card{padding:18px 20px}.grid .bottom{border-top:1px solid #e9e6df;margin-top:16px;padding-top:13px}
+.grid .badge{margin-top:14px}.grid .account b{font-size:16px}.grid .bar{gap:6px}
+#notice{background:#eaf4ed;color:#21593b;border-radius:7px;margin:12px 0;padding:10px 14px}
+#confirm input{display:block;width:100%;margin:8px 0 20px}#confirm h2{color:#8f3328}
+@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}td,th{padding:12px 9px}#detail{padding:20px 15px}#accounts button{gap:7px;font-size:14px}.C #accounts button{padding:8px}.split{grid-template-columns:45% 1fr}}
+@media(max-width:720px){#accounts{grid-template-columns:1fr 1fr}#accounts button,.C #accounts button{min-height:52px;padding:8px;gap:6px}.C #accounts{gap:6px}.split,.grid{grid-template-columns:1fr}#directory{border-bottom:1px solid var(--line);max-height:188px}#tools{padding:14px}#tools .text{margin:0}#tools input{max-width:none;flex-basis:100%}#tools select{flex:1}#accounts svg{width:18px}.C #accounts em{margin-left:0}#accounts em{padding:3px 6px}.topline .seg{width:100%}.topline .seg button{font-size:13px;padding:6px 4px}}
+</style>
+<header><img src="LOGO_IMAGE" alt="Luisa"><b>Administration</b><span>v1.26 preview</span></header>
+<main><div class="topline"><div><h1>Manage accounts</h1><p class="muted">Fictional accounts · Changes last until you reload this preview.</p></div>
+<div class="seg" aria-label="Layout"><button data-layout="A">A · Table</button><button data-layout="B">B · Split view</button><button data-layout="C">C · Cards</button></div></div>
+<div id="notice" hidden role="status"></div>
+<section class="card" id="wrap"><nav id="accounts" class="tabs" aria-label="Account type"></nav>
+<div id="tools"><input id="search" type="search" placeholder="Search accounts" aria-label="Search accounts">
+<select id="filter" aria-label="Filter status"><option value="all">All statuses</option><option value="active">Active</option><option value="off">Disabled</option></select>
+<select id="sort" aria-label="Order by"><option value="name">Name A–Z</option><option value="last">Latest sign-in</option><option value="count">Most sign-ins</option></select>
+<button id="reset" class="text">Reset filters</button></div>
+<div id="desk"></div><div class="bar" id="foot"></div></section>
+</main>
+<dialog id="manage"></dialog>
+<dialog id="confirm"><h2>Delete account permanently?</h2>
+<p id="warning"></p><label id="verify"></label><p class="muted">This preview only removes a fictional record. No live account will change.</p>
+<div class="bar"><button data-action="cancel">Cancel</button><button class="confirm" id="remove" disabled data-action="remove">Delete permanently</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),roles=['Students','Teachers','Rooms','External'];
+const paths=['M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8','M4 18a5 5 0 0 1 10 0v2H4zM12 7a3 3 0 1 0-6 0 3 3 0 1 0 6 0M15 5h6v11h-4M16 10h2','M3 4h18v13H3zM12 17v4M8 21h8M6 13h4','M12 4a8 8 0 1 0 8 8M12 12l9-9M15 3h6v6'];
+const icon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>';
+const samples=[
+['Noor Ahmed','Tessa Bell','Milo Carter','Esme Davies','Eli Fisher','Lina Greene','Sami Harris','Holly Ives','Arun Joshi','Iris King','Matteo Long','Clara Moss'],
+['Iona Bennett','Lewis Chen','Vera Davies','Toby Ford','Sofia Hunt','Max Laurent','Bea Mori','Callum Reed'],
+['HA','HB','HC','H10','H11','H12','H14','H17'],
+['Amelia Berry','Jonas Cole','Ivy Patel','Sam Stone','Anya West']];
+const db=samples.map((arr,k)=>arr.map((name,i)=>({name:k===2?'Classroom '+name:name,login:[String(90001+i),name.split(' ').map(s=>s[0]).join(''),name,'guest-'+(i+1)][k],access:[i<8?'L6-Ma-1x':'L6-Ma-1y','Teacher','Classroom',i%2?'Teacher':'Student'][k],active:i!==4,last:i===4?'No sign-in':(i<3?'Today':'Yesterday')+', '+(i%3===0?'13:20':i%3===1?'11:15':'08:40'),count:[35,18,61,44,0,12,37,26,52,28,6,17][i],index:i})));
+let mode=['A','B','C'].includes(location.hash.slice(1))?location.hash.slice(1):'A',k=2,chosen=null,filtered=[];
+const avatar=r=>'<div class="account"><span class="avatar">'+(k===2?icon(2):r.name.split(' ').map(x=>x[0]).join(''))+'</span><span><b>'+r.name+'</b><small>'+r.login+'</small></span></div>';
+const status=r=>'<span class="status '+(r.active?'':'off')+'">'+(r.active?'Active':'Disabled')+'</span>';
+const actions=r=>'<div class="bar"><button data-action="toggle">'+(r.active?'Disable access':'Restore access')+'</button><button class="danger" data-action="delete">Delete account…</button></div>';
+function detail(r){return '<div class="bar">'+avatar(r)+status(r)+'</div><dl>'+[[k===0?'Class':'Access',r.access],['Last successful sign-in',r.last],['Sign-ins',r.count],['Account type',roles[k]]].map(([key,v])=>'<div><dt>'+key+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'+actions(r)}
+function render(){
+ document.body.className=mode;
+ document.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layout===mode));
+ $('accounts').innerHTML=roles.map((r,i)=>'<button data-k="'+i+'" aria-pressed="'+(k===i)+'">'+icon(i)+r+'<em>'+db[i].length+'</em></button>').join('');
+ $('search').placeholder='Search '+roles[k].toLowerCase()+' by name or '+(k===0?'school number':k===2?'room code':'username');
+ const term=$('search').value.trim().toLowerCase(),filter=$('filter').value;
+ filtered=db[k].filter(r=>(r.name+' '+r.login+' '+r.access).toLowerCase().includes(term)&&(filter==='all'||r.active===(filter==='active')));
+ filtered.sort((a,b)=>$('sort').value==='name'?a.name.localeCompare(b.name,'en',{numeric:true}):$('sort').value==='count'?b.count-a.count:(a.last==='No sign-in'?2:a.last.startsWith('Today')?0:1)-(b.last==='No sign-in'?2:b.last.startsWith('Today')?0:1)||b.last.localeCompare(a.last));
+ if(!filtered.includes(chosen))chosen=filtered[0];
+ const manage=r=>'<button data-i="'+r.index+'">Manage →</button>';
+ const t=filtered.map(r=>'<tr><td><strong>'+r.login+'</strong></td><td>'+r.name+'</td><td>'+r.access+'</td><td>'+status(r)+'</td><td>'+r.last+'</td><td>'+r.count+'</td><td>'+manage(r)+'</td></tr>').join('');
+ $('desk').innerHTML=!chosen?'<div style="padding:30px">No matching accounts.</div>':mode==='A'?'<table><thead><tr><th>'+(k===0?'School number':k===2?'Room code':'Username')+'</th><th>Name</th><th>'+(k===0?'Class':'Access')+'</th><th>Status</th><th>Last sign-in</th><th>Sign-ins</th><th>Account</th></tr></thead><tbody>'+t+'</tbody></table>':mode==='B'?'<div class="split"><div id="directory">'+filtered.map(r=>'<button data-i="'+r.index+'" aria-current="'+(chosen===r)+'">'+avatar(r)+status(r)+'</button>').join('')+'</div><div id="detail">'+detail(chosen)+'</div></div>':'<div class="grid">'+filtered.map(r=>'<div class="card"><div class="bar">'+avatar(r)+status(r)+'</div><div class="bar"><span class="badge">'+r.access+'</span></div><div class="bar bottom"><div><small>Last sign-in · '+r.count+' total</small><div>'+r.last+'</div></div>'+manage(r)+'</div></div>').join('')+'</div>';
+ $('foot').innerHTML='<small>Showing '+filtered.length+' of '+db[k].length+' '+roles[k].toLowerCase()+' accounts</small><small>'+db[k].filter(x=>x.active).length+' active · '+db[k].filter(x=>!x.active).length+' disabled</small>';
+}
+function reset(){$('search').value='';$('filter').value='all';$('sort').value='name';chosen=null;render()}
+$('search').oninput=render;$('filter').onchange=render;$('sort').onchange=render;$('reset').onclick=reset;
+document.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ $('notice').hidden=true;
+ if(d.layout){mode=d.layout;location.hash=mode;render()}
+ if(d.k!==undefined){k=+d.k;reset()}
+ if(d.i!==undefined){
+  chosen=db[k].find(x=>x.index===+d.i);
+  if(mode==='B'){const y=$('directory').scrollTop;render();$('directory').scrollTop=y;return}
+  $('manage').innerHTML='<div class="bar"><h2>Manage account</h2><button class="text" data-action="close" aria-label="Close">✕</button></div><hr>'+detail(chosen);$('manage').showModal()
+ }
+ if(d.action==='close')$('manage').close();
+ if(d.action==='cancel')$('confirm').close();
+ if(d.action==='toggle'){
+  $('manage').close();chosen.active=!chosen.active;render()
+ }
+ if(d.action==='delete'){
+  $('manage').close();$('warning').textContent='Remove '+chosen.name+' and the associated account data, including saved preferences, paper history, device registrations and sessions. This cannot be undone.';
+  $('verify').innerHTML='Type <b>'+chosen.login+'</b> to confirm<input id="typed" autocomplete="off" spellcheck="false">';
+  $('remove').disabled=true;$('typed').oninput=()=>{$('remove').disabled=$('typed').value!==chosen.login};$('confirm').showModal()
+ }
+ if(d.action==='remove'&&$('confirm').open&&$('typed').value===chosen.login){
+  db[k]=db[k].filter(x=>x!==chosen);$('confirm').close();$('verify').replaceChildren();$('warning').textContent='';$('manage').replaceChildren();
+  $('notice').textContent='Sample account removed. Reload the preview to restore all sample data.';$('notice').hidden=false;render()
+ }
+}
+window.onhashchange=()=>{if(['A','B','C'].includes(location.hash.slice(1))){mode=location.hash.slice(1);render()}};
+render()
+</script></html>

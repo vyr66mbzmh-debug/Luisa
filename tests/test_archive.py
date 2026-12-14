@@ -1,0 +1,97 @@
+"""Synthetic accounts only. Confirm private history, class access and account erasure."""
+import json
+import sqlite3
+import unittest
+from contextlib import closing
+
+from argon2 import PasswordHasher
+from tests import test_student_auth as fixtures
+
+HOST='https://ada.test'
+
+
+class Archive(unittest.TestCase):
+    def setUp(self):
+        self.f=f=fixtures.StudentAuthAcceptance()
+        f.setUp()
+        f.preference_build()
+        self.addCleanup(f.tearDown)
+
+    def test_own_history_and_permanent_removal(self):
+        f=self.f
+        a=f.pupil('02341','L6','Example-pupil-one')
+        b=f.pupil('02342','L6','Example-pupil-two')
+        csrf=f.page_preferences(a)['csrf']
+        item=dict(id='12345678',state=dict(selected=['abc'],draft='practice'),used=['abc'],label='Sample')
+        def save(token=csrf):
+            return a.post('/paper-history',data={'_csrf':token,'paper':json.dumps(item)},base_url=HOST).status_code
+        self.assertEqual(save('incorrect'),400)
+        self.assertEqual(save(),204)
+        item['label']='updated'
+        self.assertEqual(save(),204)
+        self.assertEqual(len(a.get('/paper-history',base_url=HOST).json['papers']),1)
+        self.assertEqual(b.get('/paper-history',base_url=HOST).json['papers'],[])
+        item['state']['draft']='exam'
+        self.assertEqual(save(),403)
+        self.assertEqual(a.get('/exam-classes',base_url=HOST).status_code,403)
+        path='/admin/delete/students'
+        data={'identifier':'02341','confirm':'02342'}
+        self.assertEqual(f.post_form(f.admin,path,data).status_code,400)
+        data['confirm']='02341'
+        self.assertNotEqual(a.post(path,data={**data,'_csrf':csrf},base_url=HOST).status_code,303)
+        with closing(sqlite3.connect(f.db_path)) as c,c:
+            c.execute("INSERT INTO picker_pupils(number,preferred,initials) VALUES('02341','Test','AB')")
+            c.execute("INSERT INTO picker_classes(code,label) VALUES('A','Test')")
+            c.execute("INSERT INTO picker_members VALUES('A','02341')")
+        self.assertEqual(f.post_form(f.admin,path,data).status_code,303)
+        self.assertIsNone(f.database_account('02341'))
+        self.assertIsNotNone(f.database_account('02342'))
+        self.assertEqual(a.get('/papers.html',base_url=HOST).location,'/login?next=/papers.html')
+        with closing(sqlite3.connect(f.db_path)) as c:
+            for table in ('pupil_papers','picker_members','picker_pupils'):
+                self.assertEqual(c.execute('SELECT count(*) FROM '+table).fetchone()[0],0)
+
+    def test_class_scope_and_delete_by_category(self):
+        f=self.f
+        secret='Synthetic-teacher-example'
+        encoded=PasswordHasher().hash(secret)
+        with closing(sqlite3.connect(f.db_path)) as c,c:
+            for name,role in [('tt','teachers'),('guest','external'),('Room_ZZ','rooms')]:
+                c.execute('INSERT INTO staff_accounts(username,password_hash,force_change,category) VALUES(?,?,0,?)',(name,encoded,role))
+            c.execute("""INSERT INTO picker_classes(code,label,teachers) VALUES('A','A','["tt"]'),('B','B','["other"]')""")
+            c.execute("INSERT INTO picker_pupils(number,preferred,initials) VALUES('00001','Example','AB')")
+            c.execute("INSERT INTO picker_members VALUES('A','00001')")
+        t=f.app.test_client()
+        self.assertEqual(f.post_form(t,'/login',dict(email='tt',password=secret)).location,'/')
+        groups=t.get('/exam-classes',base_url=HOST).json['classes']
+        self.assertEqual([g['code'] for g in groups],['A'])
+        self.assertEqual(groups[0]['members'][0]['number'],'00001')
+        csrf=f.page_preferences(t)['csrf']
+        item=dict(id='test-saved',state=dict(selected=['abc'],draft='exam'),used=['abc'],label='Sample',exam={'stride':'2'})
+        self.assertEqual(t.post('/paper-history',data={'_csrf':csrf,'paper':json.dumps(item)},base_url=HOST).status_code,204)
+        for category,name in [('teachers','tt'),('rooms','Room_ZZ'),('external','guest')]:
+            html=f.admin.get('/admin?role='+category,base_url=HOST).text
+            self.assertIn('Delete permanently',html)
+            self.assertIn('directory-search',html)
+            res=f.post_form(f.admin,'/admin/delete/'+category,dict(identifier=name,confirm=name.removeprefix('Room_')))
+            self.assertEqual(res.status_code,303)
+        with closing(sqlite3.connect(f.db_path)) as c:
+            self.assertEqual(c.execute('SELECT count(*) FROM staff_papers').fetchone()[0],0)
+            self.assertEqual(c.execute("SELECT teachers FROM picker_classes WHERE code='A'").fetchone()[0],'[]')
+
+    def test_existing_database_migration_and_long_paper(self):
+        from student_server import group_schema
+        f=self.f
+        pupil=f.pupil('02341','L6','Example-pupil-three')
+        with closing(sqlite3.connect(f.db_path)) as c,c:
+            c.row_factory=sqlite3.Row
+            for table in ('pupil_papers','staff_papers'):
+                c.execute('DROP TABLE '+table)
+            group_schema.migrate(c)
+            group_schema.migrate(c)
+            self.assertEqual(c.execute('SELECT COUNT(*) FROM staff_papers').fetchone()[0],0)
+        csrf=f.page_preferences(pupil)['csrf']
+        q=[f'exam/edexcel-9ma0-01-2025-june/q{i}' for i in range(150)]
+        item=dict(id='long-selection',state=dict(selected=q,selectionOrder=q,draft='practice'),used=q,label='Long sample')
+        self.assertEqual(pupil.post('/paper-history',data={'_csrf':csrf,'paper':json.dumps(item)},base_url=HOST).status_code,204)
+        self.assertEqual(pupil.get('/paper-history',base_url=HOST).json['papers'][0]['state']['selected'],q)

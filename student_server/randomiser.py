@@ -141,6 +141,17 @@ def register(app, *, db, require_csrf, base_context, admin_only):
         return dict(classes=[dict(code=r['code'], label=r['display']) for r in choices], suggested=matches[0] if len(matches) == 1 else None,
                     csrf=base_context(), editor=url_for('picker_editor'), lesson=f'{local.date()}:{period or "manual"}')
 
+    @app.get('/exam-classes')
+    @eligible
+    def exam_classes():
+        if actor()['category'] != 'teachers':
+            abort(403)
+        output = []
+        for group in metadata()['classes']:
+            people = display_members(members(group['code']))
+            output.append(dict(group, members=[dict(number=p['id'], name=p['name']) for p in people]))
+        return jsonify(classes=output)
+
     @app.get('/randomiser/meta')
     @eligible
     def picker_meta():

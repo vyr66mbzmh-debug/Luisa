@@ -10,6 +10,12 @@ function renderMath(root){for(const node of root.querySelectorAll('[data-math]')
 function matches(r,b,ch,sub){return r.targets.some(t=>t.book===b&&t.chapter===ch&&(!sub||t.subtopics.includes(sub)));}
 function renderResource(r){const a=document.createElement('a');a.className='resource-link';a.textContent=r.title;if(r.url&&r.access==='available'){a.href=r.url;}else{a.setAttribute('aria-disabled','true');a.title='Not yet uploaded';}return a;}
 function change(patch){const s={...state,...patch};location.hash=hash(s);}
+function questionKey(r){
+ const sk=catalogue.skills[r.skill];
+ return r.eligibility==='integral'?r.id:[sk.course,sk.book,sk.topic,r.skill,'q'+r.question].join('/');
+}
+function wasUsed(r){return window.LuisaHistory.used(questionKey(r))}
+window.LuisaHistory.picker(()=>({id:questionKey(selected),label:catalogue.skills[selected.skill].title+' · '+selected.label}),render);
 function render(){
  const input=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));const from=input.fromSkill&&catalogue.questions.find(r=>r.skill===input.fromSkill&&String(r.question)===input.fromQuestion);
  const course=catalogue.courses.find(c=>c.id===input.course)||catalogue.courses[0];let book=catalogue.books.find(b=>b.id===input.book&&b.course===course.id)||catalogue.books.find(b=>b.course===course.id);
@@ -22,7 +28,7 @@ function render(){
  $('breadcrumbs').textContent=[catalogue.courses.find(c=>c.id===book.course).title,book.title].join(' › ');$('chapter-title').textContent=`Chapter ${chapter.id}: ${chapter.title}`;
  $('resources').replaceChildren(...chapter.resources.filter(r=>['slides','pdf','booklet','solutions','practice'].includes(r.type)).map(renderResource));
  $('additional-resources').replaceChildren(...chapter.resources.filter(r=>!['slides','pdf','booklet','solutions','practice'].includes(r.type)&&(!sub||!r.subtopics?.length||r.subtopics.includes(sub))).map(renderResource));
- const all=catalogue.questions.filter(r=>matches(r,book.id,chapter.id,''));pool=all.filter(r=>matches(r,book.id,chapter.id,sub));
+ const all=catalogue.questions.filter(r=>matches(r,book.id,chapter.id,''));pool=all.filter(r=>matches(r,book.id,chapter.id,sub)&&(!$('exclude-previous').checked||!wasUsed(r)));
  const reviewed=all.filter(r=>r.mapping==='question-reviewed').length;
  $('coverage').textContent=all.length ? `${all.length} practice entries · ${reviewed} individually mapped`+(all.length>reviewed?` · ${all.length-reviewed} grouped by skill, awaiting individual review.`:". Further mapping is in progress.") : "Practice mapping is pending. Chapter resources are listed below as they become available.";
  $('chapter-choices').hidden=!input.fromSkill;
@@ -37,9 +43,12 @@ function render(){
  const wanted=input.entry||(from?.targets.length===1?from.id:null);let record=pool.find(r=>r.id===wanted);let group=record?.skill||(pool.some(r=>r.skill===input.group)?input.group:pool[0]?.skill);
  const groups=[...new Set(pool.map(r=>r.skill))];options('practice-skill',groups.map(id=>({id,title:catalogue.skills[id].title})),group);
  const questions=pool.filter(r=>r.skill===group);record=record||questions[0];
- options('question-select',questions.map(r=>({id:r.id,title:r.label})),record?.id);
+ options('question-select',questions.map(r=>({id:r.id,title:r.label+(wasUsed(r)?" · Used":"")})),record?.id);
  const empty=!record;$('empty').hidden=!empty;$('panels').hidden=empty;$('practice-selection').hidden=empty;
  $('empty-message').textContent=sub?'No individually mapped questions are available for this subtopic yet. Choose Whole chapter for broader practice, or use the chapter resources above.':'The chapter is ready to browse, but its eligible practice questions have not yet been mapped. Available teaching slides, book chapters and handouts remain accessible above.';
+ $('use-question').disabled=!record;
+ $('used-state').textContent=record&&wasUsed(record)?'Previously used':window.LuisaHistory.failed()?'History unavailable':'';
+ if(!record&&$('exclude-previous').checked)$('empty-message').textContent='No unused questions here. Clear the exclusion or choose a different chapter.';
  if(record){state.entry=record.id;state.group=group;showQuestion(record,questions);}else{revision++;selected=null;}
  // Keep incoming context until the user changes selection, so multi-chapter choices remain recoverable.
  if(input.fromSkill){state.fromSkill=input.fromSkill;state.fromQuestion=input.fromQuestion;}
@@ -87,4 +96,4 @@ function restoreSelection(){if(openedExplicitly)return;const saved=window.LUISA_
  if(saved&&catalogue.courses.some(c=>c.id===saved.course)){const book=catalogue.books.find(b=>b.id===saved.book&&b.course===saved.course);wanted={course:saved.course};if(book){wanted.book=book.id;const chapter=book.chapters.find(c=>c.id===saved.chapter);if(chapter){wanted.chapter=chapter.id;if(chapter.subtopics.some(t=>t.id===saved.subtopic))wanted.subtopic=saved.subtopic;if(saved.group)wanted.group=saved.group;if(saved.entry)wanted.entry=saved.entry;}}}
  else if(course&&catalogue.courses.some(c=>c.id===course))wanted={course};
  if(wanted)window.history.replaceState(null,'',hash(wanted));}
-fetch('textbook-catalogue.json').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json();}).then(data=>{catalogue=data;restoreSelection();render();window.addEventListener('hashchange',render);}).catch(error=>{$('chapter-title').textContent='The textbook catalogue could not be loaded. Please reload.';console.error(error);});
+fetch('textbook-catalogue.json').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json();}).then(async data=>{await window.LuisaHistory.ready;catalogue=data;restoreSelection();render();window.addEventListener('hashchange',render);}).catch(error=>{$('chapter-title').textContent='The textbook catalogue could not be loaded. Please reload.';console.error(error);});

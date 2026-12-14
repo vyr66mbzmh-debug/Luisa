@@ -66,15 +66,10 @@ class RoomOfflineBrowser(unittest.TestCase):
                 page.locator('[name=email]').fill('ZZ')
                 page.locator('[name=password]').fill('synthetic board password')
                 page.get_by_role('button',name='Sign in').click()
-                page.get_by_text('Awaiting administrator approval',exact=False).wait_for()
+                page.locator('link[rel=manifest]').wait_for(state='attached')
                 conn = sqlite3.connect(f.db_path)
                 device = conn.execute('SELECT token_hash FROM room_devices').fetchone()[0]
                 conn.close()
-                f.post_form(f.admin, '/admin/room-device', {'device': device, 'action': 'approve'})
-                page.locator('[name=email]').fill('ZZ')
-                page.locator('[name=password]').fill('synthetic board password')
-                page.get_by_role('button',name='Sign in').click()
-                page.locator('link[rel=manifest]').wait_for(state='attached')
                 page.wait_for_function("() => document.body.innerText.includes('Ready offline')", timeout=60000)
                 # Chrome's installation fetch omits the room session. It must
                 # receive actual metadata/icons, never a sign-in HTML redirect.

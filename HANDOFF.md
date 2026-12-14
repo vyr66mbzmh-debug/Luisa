@@ -1,11 +1,13 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.25 -->
-## Luisa v1.25 handoff
+<!-- LUISA-REPORT-HANDOFF v1.26 -->
+## Luisa v1.26 handoff
 
-The three mathematical extension pages read one public library. The private Mac editor previews changes and publishes just the library. Open a series, choose Edit and save a draft. Check the preview before publishing. History restores a previous revision as a draft. Only publish material intended for everyone.
+Open Previously created papers to reuse a copy. The original stays available. Teachers can save an exam without its recipients. Choose one or two pages per question, select a fresh group in ADA and tick Produce individual papers. Download the ZIP from the exam preview. Keep the separate mark scheme with the teacher.
 
-See [issue #255](https://github.com/vyr66mbzmh-debug/Luisa/issues/255) for host checks and follow-up work. Bring ADA to the latest verified build when its deployment connection is available. Preparation, personalisation and marking remain private workstreams. Token counts unavailable.
+The classroom sign-in accepts one board at a time. In Account management, removing access is reversible. Permanent deletion removes the account and linked active data. Clear offline devices separately. Check roster imports and backup restores to avoid reintroducing deleted records. Previously downloaded files are independent.
+
+See [issue #259](https://github.com/vyr66mbzmh-debug/Luisa/issues/259) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

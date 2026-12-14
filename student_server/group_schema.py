@@ -1,5 +1,11 @@
 """Additive private account-group migration, usable before service activation."""
 def migrate(conn):
+    # Shared by fresh setup and the ADA upgrade before the service switches.
+    for prefix, account, key in [('pupil','accounts','school_number'), ('staff','staff_accounts','username')]:
+        conn.execute(f"""CREATE TABLE IF NOT EXISTS {prefix}_papers (
+            owner TEXT NOT NULL REFERENCES {account}({key}) ON DELETE CASCADE,
+            paper_id TEXT NOT NULL, payload TEXT NOT NULL, updated TEXT NOT NULL,
+            PRIMARY KEY(owner, paper_id))""")
     columns = {r['name'] for r in conn.execute('PRAGMA table_info(staff_accounts)')}
     for name, definition in [('category', "TEXT NOT NULL DEFAULT 'teachers'"),
                              ('content_access', "TEXT NOT NULL DEFAULT 'teacher'")]:

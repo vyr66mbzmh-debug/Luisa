@@ -266,7 +266,7 @@ class StudentAuthAcceptance(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         spec = importlib.util.spec_from_file_location('luisa_build', root / 'scripts/luisa.py')
         luisa = importlib.util.module_from_spec(spec); spec.loader.exec_module(luisa)
-        self.assertEqual(luisa.TEACHER_ONLY_FILES, {'papers-exam.js', 'papers-exam.css'})
+        self.assertEqual(luisa.TEACHER_ONLY_FILES, {'papers-exam.js', 'papers-exam.css', 'papers-exam-class.js', 'papers-exam-export.js'})
         source = (root / 'papers.html').read_bytes()
         staff_dir = self.root / 'staff-library'
         staff_dir.mkdir()

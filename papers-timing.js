@@ -143,7 +143,7 @@
   const compare = (a, b) => a.timeMiss - b.timeMiss || a.bandProblems - b.bandProblems || b.variety - a.variety || a.offBy - b.offBy;
   // Whole questions only. `eligible` is the entry point's own rule; rows failing it, or without a
   // known positive mark total, are never used. The result reports time and order separately.
-  function plan(pool, minutes, {eligible = () => true, attempts = 240, random = Math.random, preferDifficultyCoverage = false} = {}) {
+  function plan(pool, minutes, {eligible = () => true, attempts = 240, random = Math.random, balance = false, preferDifficultyCoverage = false} = {}) {
     if (!validMinutes(minutes)) throw Error('Choose a whole number of minutes from 2 to 600.');
     const rows = markedRows(pool.filter(eligible)), counts = {easy: 0, medium: 0, difficult: 0, 'very-difficult': 0, unclassified: 0}, marksBy = {...counts};
     for (const row of rows) { counts[bandOf(row)]++; marksBy[bandOf(row)] += row.marks; }
@@ -151,7 +151,13 @@
     if (!rows.length) return {...report, rows: [], marks: 0, minutes: null, timeMet: false, bandProblems: 0, problems: [], variety: 0};
     const goals = targetMarks(minutes); let best = null;
     const coverage = paper => new Set(paper.rows.map(bandOf).filter(level => ['easy', 'medium', 'difficult', 'very-difficult'].includes(level)).map(level => level === 'very-difficult' ? 'difficult' : level)).size;
-    const comparePlans = (a, b) => preferDifficultyCoverage
+    const bands=Object.keys(counts).filter(k=>counts[k]);
+    const imbalance=p=>{
+      if(!balance)return 0;
+      const sizes=bands.map(b=>p.rows.filter(r=>bandOf(r)===b).length);
+      return Math.max(0,Math.max(...sizes)-Math.min(...sizes)-1);
+    };
+    const comparePlans = (a, b) => balance ? a.timeMiss-b.timeMiss || imbalance(a)-imbalance(b) || compare(a,b) : preferDifficultyCoverage
       ? a.timeMiss - b.timeMiss || coverage(b) - coverage(a) || a.bandProblems - b.bandProblems || b.variety - a.variety || a.offBy - b.offBy
       : compare(a, b);
     const bestCoverage = new Set(rows.map(bandOf).filter(level => ['easy', 'medium', 'difficult', 'very-difficult'].includes(level)).map(level => level === 'very-difficult' ? 'difficult' : level)).size;
@@ -163,6 +169,17 @@
     }
     for (let attempt = 0; attempt < attempts; attempt++) {
       const order = shuffle(rows, random);
+      if(balance){
+        const groups=bands.map(b=>order.filter(r=>bandOf(r)===b));
+        const mixed=[];
+        while(mixed.length<order.length)for(const g of groups)if(g.length)mixed.push(g.pop());
+        for(const marks of goals.slice(0,5)){
+          const subset=subsetWithSum(mixed.slice(0,200),marks);
+          if(!subset)continue;
+          const candidate=score(orderByBands(subset,{repair:false}),minutes);
+          if(!best||comparePlans(candidate,best)<0)best=candidate;
+        }
+      }
       for (const marks of goals.slice(0, 5)) {
         const opening = bandFill(freshFirst(order.filter(row => bandOf(row) === 'easy'), []), marks);
         const closing = bandFill(freshFirst(order.filter(row => closingBand(row) && !opening.includes(row)), opening.map(topicOf)), marks);
@@ -186,9 +203,9 @@
         // Attempts use the fast greedy order; the order search runs once on the chosen paper.
         const candidate = score(orderByBands(paper, {repair: false}), minutes);
         if (!best || comparePlans(candidate, best) < 0) best = candidate;
-        if (!best.timeMiss && !best.bandProblems && !best.offBy && best.variety === best.rows.length && (!preferDifficultyCoverage || coverage(best) === bestCoverage)) break;
+        if (!imbalance(best) && !best.timeMiss && !best.bandProblems && !best.offBy && best.variety === best.rows.length && (!preferDifficultyCoverage || coverage(best) === bestCoverage)) break;
       }
-      if (best && !best.timeMiss && !best.bandProblems && attempt > 24 && (!preferDifficultyCoverage || coverage(best) === bestCoverage)) break;
+      if (best && !imbalance(best) && !best.timeMiss && !best.bandProblems && attempt > 24 && (!preferDifficultyCoverage || coverage(best) === bestCoverage)) break;
     }
     if (best.bandProblems) { const repaired = score(orderByBands(best.rows), minutes); if (comparePlans(repaired, best) < 0) best = repaired; }
     return {...report, rows: best.rows, marks: best.marks, minutes: best.minutes, timeMet: !best.timeMiss,

@@ -1,4 +1,4 @@
-"""Private account categories and explicitly approved classroom devices."""
+"""Private account categories and password-bound classroom devices."""
 from hashlib import sha256
 from datetime import datetime, timezone
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 import click
 
 from flask import abort, g, redirect, render_template_string, request, send_file, url_for
-from .admin_view import ADMIN_PAGE
+from .admin_view import ADMIN_PAGE, directory_counts
 from . import further_mechanics, room_access
 
 
@@ -52,22 +52,30 @@ PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1"><title>{{ title }} · Luisa</title>
 <style>body{margin:0;color:#183957;background:#f2f5f5;font:16px/1.5 system-ui}header{background:#102b43;padding:18px;color:white}main{max-width:1100px;margin:auto;padding:24px}a{color:inherit}nav{display:flex;gap:20px}article{background:white;border:1px solid #d5dfe3;border-radius:12px;padding:20px;margin:16px 0}input,select,button{font:inherit;padding:8px;margin:5px;max-width:100%}button{background:#116057;color:white;border:0;border-radius:6px}form{margin:12px 0}label{display:inline-block}small{display:block}code{overflow-wrap:anywhere}</style>
 <header><a href="{{ url_for('admin_home') }}">Luisa · Account management</a></header><main>
-<nav>{% for key in ['students','teachers','rooms','external'] %}<a href="{{ url_for('admin_home',role=key) }}">{{ key|title }}</a>{% endfor %}</nav>
-<h1>{{ title }}</h1>{% if notice %}<p role=status>{{ notice }}</p>{% endif %}
+{% if notice %}<p role=status class="notice">{{ notice }}</p>{% endif %}
 {% if password %}<article class="card" style="padding:20px;margin:16px 0">Copy this first password and give it privately: <code id="issued-password">{{ password }}</code> <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('issued-password').textContent).then(()=>this.textContent='Copied').catch(()=>this.textContent='Select and copy the password')">Copy password</button></article>{% endif %}
 <article class="card" style="padding:20px;margin:16px 0"><h2>Add {{ 'room' if rooms else 'external account' }}</h2><form method=post action="{{ url_for('group_add',category=category) }}">
 <input type=hidden name=_csrf value="{{ csrf }}"><label>{{ 'Room name' if rooms else 'Username or email' }}<input name=identifier required maxlength=254></label>
 <label>Name<input name=name maxlength=80></label>{% if not rooms %}<label>Access<select name=access><option value=student>Student</option><option value=teacher>Teacher</option></select></label>{% endif %}<button>Add</button></form></article>
-{% for row in rows %}<article class="card" style="padding:20px;margin:16px 0"><h2>{{ row.username[5:] if rooms else row.username }}</h2><p>{{ row.content_access|title }} access · {{ 'Active' if row.active else 'Access removed' }} · {{ row.display_signin }} · {{ row.signins }} entries<small>{{ row.session_detail }}</small></p>
+<section class="card"><div class="directory-head"><h2>{{ title }} accounts</h2></div><!--directory-filters-->
+<table aria-label="{{ title }} accounts"><thead><tr><th>{{ 'Room code' if rooms else 'Username' }}</th><th>Name</th><th>Access</th><th>Status</th><th>Last successful sign-in</th><th>Sign-ins</th><th>Account controls</th></tr></thead><tbody>
+{% for row in rows %}{% set login=row.username[5:] if rooms else row.username %}
+<tr data-live="{{ 1 if row.active else 0 }}" data-login="{{ login }}" data-name="{{ row.first_name or '' }}" data-stamp="{{ row.last_sign_in_utc or '' }}" data-total="{{ row.signins }}">
+<td class="id" data-title="{{ 'Room code' if rooms else 'Username' }}">{{ login }}</td><td data-title="Name">{{ row.first_name or '—' }}</td><td data-title="Access">{{ row.content_access|title }}</td>
+<td data-title="Status"><span class="badge{% if not row.active %} off{% endif %}">{{ 'Active' if row.active else 'Access removed' }}</span></td>
+<td data-title="Last sign-in">{{ row.display_signin }}<small class="note">{{ row.session_detail }}</small></td>
+<td data-title="Sign-ins">{{ row.signins }}</td><td data-title="Controls"><details class="controls"><summary>Manage</summary>
 <form method=post action="{{ url_for('group_action',category=category) }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=identifier value="{{ row.username }}">
 <label>Name<input name=name value="{{ row.first_name or '' }}" maxlength=80></label>{% if not rooms %}<label>Access<select name=access>{% for access in ['student','teacher'] %}<option value={{ access }} {{ 'selected' if row.content_access==access else '' }}>{{ access|title }}</option>{% endfor %}</select></label>{% endif %}
 <button name=action value=details>Save details</button><button name=action value={{ 'remove' if row.active else 'restore' }}>{{ 'Remove access' if row.active else 'Restore access' }}</button><button name=action value=revoke>Revoke devices and sessions</button>{% if not rooms %}<button name=action value=password>Issue first password</button>{% endif %}</form>
-{% if rooms %}<form method=post action="{{ url_for('group_action',category=category) }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=identifier value="{{ row.username }}"><label>New room password<input type=password name=password minlength=7 maxlength=1024 required autocomplete=new-password></label><button name=action value=password>Set room password</button></form><p>Use the <a href="{{ url_for('login') }}">shared sign-in page</a> on the board. Approve a new browser below.</p>{% for device in devices if device.username==row.username %}<form method=post action="{{ url_for('room_device_action') }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=device value="{{ device.token_hash }}"><span>{{ device.label }} · {{ 'Approved' if device.approved else 'Awaiting approval' }}</span>{% if not device.approved %}<button name=action value=approve>Approve this browser</button>{% endif %}<button name=action value=revoke>Revoke</button></form>{% endfor %}{% endif %}</article>{% endfor %}</main></html>'''
+{% if rooms %}<form method=post action="{{ url_for('group_action',category=category) }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=identifier value="{{ row.username }}"><label>New room password<input type=password name=password minlength=7 maxlength=1024 required autocomplete=new-password></label><button name=action value=password>Set room password</button></form><p>Use the <a href="{{ url_for('login') }}">shared sign-in page</a> on the board. A correct room password signs in one board at a time.</p>{% for device in devices if device.username==row.username %}<form method=post action="{{ url_for('room_device_action') }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=device value="{{ device.token_hash }}"><span>{{ device.label }} · {{ 'Registered' if device.approved else 'Sign in again' }}</span><button name=action value=revoke>Revoke</button></form>{% endfor %}{% endif %}{{ remove_account(category,row.username,login) }}</details></td></tr>
+{% else %}<tr><td colspan="7">No {{ category }} yet.</td></tr>{% endfor %}</tbody></table></section></main></html>'''
 
 
 # Keep the established admin branding, password and sign-out controls in every directory.
 PAGE = PAGE.replace(PAGE[PAGE.index('<style>'):PAGE.index('</style>')+8], ADMIN_PAGE[ADMIN_PAGE.index('<style>'):ADMIN_PAGE.index('</style>')+8])
-PAGE = PAGE.replace(PAGE[PAGE.index('<header>'):PAGE.index('</header>')+9], ADMIN_PAGE[ADMIN_PAGE.index('{% macro token()'):ADMIN_PAGE.index('</header>')+9])
+PAGE = PAGE.replace(PAGE[PAGE.index('<header>'):PAGE.index('</header>')+9+6], ADMIN_PAGE[ADMIN_PAGE.index('{% macro token()'):ADMIN_PAGE.index('</nav>')+6])
+PAGE = PAGE.replace('<!--directory-filters-->', ADMIN_PAGE[ADMIN_PAGE.index('<div class="filters">'):ADMIN_PAGE.index('<form class="mobile-sort"')])
 
 
 def register(app, *, db, admin_only, require_csrf, base_context, new_session, establish,
@@ -124,7 +132,7 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
             LEFT JOIN teacher_directory d USING(username) WHERE category=? ORDER BY username''', (category,)).fetchall()
         sessions = {r['session_hash']: r for r in db().execute('SELECT * FROM sessions')}
         rows = [dict(row, session_detail=signin_summary.describe(row, sessions.get(row['latest_session']), app.config['SESSION_ABSOLUTE_SECONDS'], datetime.now(timezone.utc)), display_signin=(row['last_sign_in_utc'][8:10]+'/'+row['last_sign_in_utc'][5:7]+'/'+row['last_sign_in_utc'][2:4]+' '+row['last_sign_in_utc'][11:16]) if row['last_sign_in_utc'] else 'Never signed in') for row in rows]
-        return render_template_string(PAGE, title=category.title(), category=category,
+        return render_template_string(PAGE, title=category.title(), category=category, role=category, directory_counts=directory_counts(db()),
             rooms=category == 'rooms', rows=rows, devices=db().execute('SELECT * FROM room_devices').fetchall(),
             csrf=base_context(), notice=notice, password=password, release_version=json.loads((staff_dir / 'build-manifest.json').read_text()).get('version', ''))
 
@@ -225,9 +233,7 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         require_csrf()
         token = request.form.get('device', '')
         db().execute('BEGIN IMMEDIATE')
-        if request.form.get('action') == 'approve':
-            db().execute('UPDATE room_devices SET approved=1 WHERE token_hash=?', (token,))
-        elif request.form.get('action') == 'revoke':
+        if request.form.get('action') == 'revoke':
             row = db().execute('SELECT username FROM room_bindings WHERE token_hash=?', (token,)).fetchone()
             db().execute('DELETE FROM room_devices WHERE token_hash=?', (token,))
             if row:
@@ -253,27 +259,32 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
             return render_login(login_page, 'This room is in use on another board. Sign out there or ask an administrator to revoke access.'), 409
         current = device()
         new_cookie = None
-        if not current or current['username'] != username:
-            if current and room_access.binding(conn):
-                conn.rollback()
-                return render_login(login_page, 'Sign out of the current room on this board first.'), 409
-            new_cookie = secrets.token_urlsafe(32)
-            reference = secrets.token_hex(3).upper()
-            conn.execute('INSERT INTO room_devices VALUES(?,?,0,?,?)',
-                (sha256(new_cookie.encode()).hexdigest(), username, reference, utc_text()))
-        elif not current['approved']:
-            reference = current['label']
+        # Only after rate-limited password verification and the transactional
+        # account recheck. A legacy pending cookie alone grants no access.
+        if current and current['username'] != username and room_access.binding(conn):
+            conn.rollback()
+            return render_login(login_page, 'Sign out of the current room on this board first.'), 409
+        if current and current['username'] == username and current['approved']:
+            key = current['token_hash']
         else:
-            if not bound:
-                conn.execute('INSERT INTO room_bindings VALUES(?,?,?)',
-                    (username, current['token_hash'], secrets.token_hex(32)))
-            token = room_access.session_for_board(conn, new_session, utc_text, signin_summary)
-            conn.commit()
-            g.luisa_session = {'must_change': False}
-            app.extensions['luisa_login_limiter'].succeeded(rate_key)
-            return establish(token)
+            if current and current['username'] == username:
+                conn.execute('DELETE FROM room_devices WHERE token_hash=?', (current['token_hash'],))
+            new_cookie = secrets.token_urlsafe(32)
+            key = sha256(new_cookie.encode()).hexdigest()
+            conn.execute('INSERT INTO room_devices VALUES(?,?,1,?,?)',
+                         (key, username, secrets.token_hex(3).upper(), utc_text()))
+        if not bound:
+            conn.execute('INSERT INTO room_bindings VALUES(?,?,?)',
+                         (username, key, secrets.token_hex(32)))
+        token = room_access.session_for_board(conn, new_session, utc_text, signin_summary,
+                                              issued_device=new_cookie)
+        if not token:
+            conn.rollback()
+            return render_login(login_page, 'Sign-in failed. Check your details.'), 401
         conn.commit()
-        response = render_login(login_page, 'Awaiting administrator approval. Browser reference ' + reference + '. Sign in again after approval.')
+        g.luisa_session = {'must_change': False}
+        app.extensions['luisa_login_limiter'].succeeded(rate_key)
+        response = establish(token)
         if new_cookie:
             response.set_cookie(cookie, new_cookie, secure=True, httponly=True, samesite='Strict',
                 max_age=31536000, path=app.config['SESSION_COOKIE_PATH'])
@@ -300,6 +311,8 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
     def offline_pack(identity):
         manifest = json.loads((staff_dir / 'build-manifest.json').read_text())
         files = dict(manifest['files'])
+        if identity != "teacher-AL":
+            files = {k:v for k,v in files.items() if not k.startswith("papers-exam")}
         helper = (Path(__file__).parent / 'room-client.js').read_bytes()
         files['room-client.js'] = dict(sha256=sha256(helper).hexdigest(), bytes=len(helper))
         if (staff_dir / 'teaching-catalogue.js').is_file():

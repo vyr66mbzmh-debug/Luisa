@@ -42,3 +42,9 @@
 .exam-scheme {margin:0 0 5mm}
 /* PAP-074-3: exact source and bank ID for tracing, only in the scheme section. */
 .exam-scheme-source {margin:0 0 2mm; font:9pt Arial,Helvetica,sans-serif; color:#000; overflow-wrap:anywhere}
+.exam-personal .print-page{position:relative}
+.exam-personal .exam-name-blank{text-align:left;padding-left:3mm;box-sizing:border-box}
+.exam-personal .exam-front-page{padding-bottom:22mm}
+.exam-personal .exam-footer{height:10mm}
+.exam-code{position:absolute;bottom:7mm;right:14mm;line-height:0;background:white}
+.exam-code svg{width:40mm;height:9mm}
