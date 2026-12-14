@@ -46,7 +46,7 @@
   const chosenLevels=new Set();
   const identity=r=>r.canonicalId||r.duplicateOf||r.id;
   const used=r=>archive.used(identity(r))||archive.used(r.id);
-  const historyIds={};
+  const historyIds={}, paperIds=new Set();
   let started=false, archiveLimit=5;
   function renderHistory(){
     const entries=archive.list();
@@ -63,6 +63,13 @@
         item.exam?item.exam.targetMinutes+' min':s.mode==='time'?s.minutes+' min':''
       ].filter(Boolean).join(' · ')));
       row.append(info);
+      // Some skill exercises are outside the Edexcel paper pool. Keep their original route.
+      if(s.fromSkill&&!paperIds.has(s.selected[0])){
+        const [course,book,topic,skill,q]=s.selected[0].split('/');
+        const link=element('a','Open question');
+        link.href='./#'+new URLSearchParams({course,book,topic,skill,question:q?.slice(1)});
+        row.append(link);root.append(row);continue;
+      }
       for(const [txt,only] of [[item.exam?'Reuse exam':'Open copy',false],['Use search',true]]){
         if(only&&!s.sources)continue;
         const b=element('button',txt,'quiet');b.onclick=()=>archive.reuse(item,only);row.append(b);
@@ -876,7 +883,7 @@
           courseTitle: courseTitles.get(book.course), bookTitle: book.title});
       }
     }
-    const ids = new Set();
+    const ids = paperIds;
     function add(row, keys) {
       row.difficulty = difficultyBucket(row.difficulty);
       // PAP-074-1: every question carries its derived mark-scheme flag.

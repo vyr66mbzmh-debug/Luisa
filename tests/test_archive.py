@@ -78,3 +78,20 @@ class Archive(unittest.TestCase):
         with closing(sqlite3.connect(f.db_path)) as c:
             self.assertEqual(c.execute('SELECT count(*) FROM staff_papers').fetchone()[0],0)
             self.assertEqual(c.execute("SELECT teachers FROM picker_classes WHERE code='A'").fetchone()[0],'[]')
+
+    def test_existing_database_migration_and_long_paper(self):
+        from student_server import group_schema
+        f=self.f
+        pupil=f.pupil('02341','L6','Example-pupil-three')
+        with closing(sqlite3.connect(f.db_path)) as c,c:
+            c.row_factory=sqlite3.Row
+            for table in ('pupil_papers','staff_papers'):
+                c.execute('DROP TABLE '+table)
+            group_schema.migrate(c)
+            group_schema.migrate(c)
+            self.assertEqual(c.execute('SELECT COUNT(*) FROM staff_papers').fetchone()[0],0)
+        csrf=f.page_preferences(pupil)['csrf']
+        q=[f'exam/edexcel-9ma0-01-2025-june/q{i}' for i in range(150)]
+        item=dict(id='long-selection',state=dict(selected=q,selectionOrder=q,draft='practice'),used=q,label='Long sample')
+        self.assertEqual(pupil.post('/paper-history',data={'_csrf':csrf,'paper':json.dumps(item)},base_url=HOST).status_code,204)
+        self.assertEqual(pupil.get('/paper-history',base_url=HOST).json['papers'][0]['state']['selected'],q)

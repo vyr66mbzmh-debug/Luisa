@@ -14,7 +14,7 @@
   const ready=(async()=>{
     try {
       if(ada){
-        const response=await fetch(endpoint,{cache:'no-store',redirect:'error'});
+        const response=await fetch(endpoint,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(6000)});
         if(!response.ok)throw Error();
         (await response.json()).papers.forEach(index);
       } else JSON.parse(localStorage.getItem(key)||'[]').forEach(index);
@@ -30,11 +30,13 @@
     pending=pending.catch(()=>{}).then(async()=>{
       if(ada){
         const body=new URLSearchParams({_csrf:meta.dataset.csrf,paper:JSON.stringify(item)});
-        const response=await fetch(endpoint,{method:'POST',body,keepalive:true,redirect:'error'});
+        const response=await fetch(endpoint,{method:'POST',body,keepalive:body.toString().length<48000,redirect:'error'});
         if(!response.ok)throw Error('Cannot save this paper to your account.');
       }else{
         if(failed)throw Error('Storage unavailable');
-        localStorage.setItem(key,JSON.stringify(list()));
+        const combined=new Map(JSON.parse(localStorage.getItem(key)||'[]').map(r=>[r.id,r]));
+        combined.set(item.id,item);
+        localStorage.setItem(key,JSON.stringify([...combined.values()]));
       }
     });
     return pending;
@@ -57,11 +59,11 @@
     if(!button)return;
     hide.onchange=refresh;
     button.onclick=async()=>{
-      const {id,label}=current();
+      const {id,label,fromSkill}=current();
       if(!id)return;
       button.disabled=true;
       try{
-        await save({version:4,draft:'practice',selected:[id],selectionOrder:[id],order:'selection',count:'1'},label);
+        await save({version:4,draft:'practice',fromSkill,selected:[id],selectionOrder:[id],order:'selection',count:'1'},label);
         refresh();
       }catch{button.textContent='Could not save · Retry';button.disabled=false}
     };

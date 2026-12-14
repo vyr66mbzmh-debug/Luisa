@@ -29,7 +29,7 @@ function questionKey(s,q){
 const log=window.LuisaHistory;
 log?.picker(()=>{
  const r=resolve(current);
- return {id:questionKey(current,r.skill.questions[current.question-1]),label:r.skill.title+' · Question '+current.question};
+ return {fromSkill:true,id:questionKey(current,r.skill.questions[current.question-1]),label:r.skill.title+' · Question '+current.question};
 },()=>{if(current)navigate(current,false)});
 async function navigate(s,record=true){
  const textbookEntries=library.textbookOnlySkills?.[s.skill];
@@ -88,7 +88,7 @@ async function navigate(s,record=true){
  $('previous').disabled=!r.skill.available||(!history.length&&next.question===1);for(const id of ['skip','random','choose','full','hide'])$(id).disabled=!r.skill.available||r.skill.reference;
  if($('use-question')){
    const exhausted=exclude&&!available.length;
-   $('use-question').disabled=exhausted||!selected||!!selected.reference||!r.skill.edexcel&&!r.skill.id.startsWith('im/');
+   $('use-question').disabled=exhausted||!selected||!!selected.reference;
    $('used-state').textContent=log.failed()?'History unavailable':!exhausted&&selected&&log.used(questionKey(next,selected))?'Previously used':'';
    if(exhausted){
      $('question').textContent='No unused questions here. Choose another skill or clear the exclusion.';

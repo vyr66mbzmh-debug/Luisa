@@ -330,11 +330,6 @@ def create_app(overrides: dict | None = None) -> Flask:
             conn.execute('''CREATE TABLE IF NOT EXISTS staff_preferences (
                 username TEXT NOT NULL REFERENCES staff_accounts(username) ON DELETE CASCADE,
                 module TEXT NOT NULL, state TEXT NOT NULL, PRIMARY KEY(username, module))''')
-            for prefix, account, key in [('pupil','accounts','school_number'), ('staff','staff_accounts','username')]:
-                conn.execute(f"""CREATE TABLE IF NOT EXISTS {prefix}_papers (
-                    owner TEXT NOT NULL REFERENCES {account}({key}) ON DELETE CASCADE,
-                    paper_id TEXT NOT NULL, payload TEXT NOT NULL, updated TEXT NOT NULL,
-                    PRIMARY KEY(owner, paper_id))""")
             signin_summary.migrate(conn, app.config['SESSION_ABSOLUTE_SECONDS'])
             conn.execute('INSERT OR IGNORE INTO teacher_credential VALUES(1, ?)', (app.config['ADMIN_PASSWORD_HASH'],))
             conn.commit()
@@ -1034,6 +1029,8 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             entries = [json.loads(row[0]) for row in db().execute(
                 f'SELECT payload FROM {table} WHERE owner=? ORDER BY updated DESC, rowid DESC', (identity,))]
             return {'papers': [item for item in entries if teacher or item['state']['draft']=='practice']}, 200, {'Cache-Control':'private, no-store'}
+        # Selected IDs, their order and past aliases can exceed the login form limit.
+        request.max_content_length = 256 * 1024
         require_csrf()
         try:
             item = json.loads(request.form.get('paper',''))
@@ -1049,9 +1046,21 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             if not state.get('selected') or any(not isinstance(lst,list) or not all(isinstance(q,str) for q in lst)
                     for lst in (state['selected'],item['used'],state.get('selectionOrder',[]),state.get('chapters',[]))):
                 abort(400)
-            if any(field in data for data in (item.get('exam') or {},state)
-                   for field in ('recipients','pupils','members','schoolNumber','classes','drafts')):
+            settings = item.get('exam')
+            if settings is not None and (not isinstance(settings,dict) or
+                    set(settings) - {'yearGroup','title','monthYear','date','instructions','targetMinutes','printContent','stride','dateEdited'} or
+                    not all(isinstance(v,(str,bool)) for v in settings.values())):
                 abort(400)
+            for field,value in state.items():
+                if field in ('selected','chapters','selectionOrder','levels'):
+                    if not isinstance(value,list) or not all(isinstance(v,str) for v in value):
+                        abort(400)
+                elif field in ('sources','practiceSources'):
+                    if not isinstance(value,dict) or not all(isinstance(v,bool) for v in value.values()):
+                        abort(400)
+                elif field not in ('version','draft','fromSkill','skipUsed','pastPaper','difficulty','imSection',
+                                   'layout','includeAnswers','order','course','book','count','mode','minutes') or not isinstance(value,(str,bool,int)):
+                    abort(400)
             item['date'] = datetime.now(timezone.utc).isoformat()
             payload = json.dumps(item,allow_nan=False,separators=(',',':'))
         except (ValueError,TypeError,KeyError,RecursionError):

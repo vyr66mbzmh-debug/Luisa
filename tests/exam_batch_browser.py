@@ -147,3 +147,16 @@ class TeacherBatch(unittest.TestCase):
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(p=>p.number)'),['00123'])
             p.click('#class-clear')
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients()'),[])
+
+    def test_maths_skill_selection(self):
+        with self.context.new_page() as p:
+            p.set_default_timeout(8000)
+            base=f'http://127.0.0.1:{self.server.server_port}/'
+            p.goto(base+'index.html#course=maths-a-level&book=maths-pure-year-1&topic=algebra-and-functions&skill=smq-1.01&question=1')
+            p.wait_for_selector('#question .katex')
+            p.click('#use-question')
+            p.wait_for_function("document.getElementById('used-state').textContent.includes('Previously')",timeout=8000)
+            p.goto(base+'papers.html')
+            p.click('#archives article:first-child button')
+            p.wait_for_selector('#papers-selected .selected-item')
+            self.assertTrue(p.evaluate("LUISA_PAPERS_BUILDER.snapshot()[0].id.endsWith('/smq-1.01/q1')"))

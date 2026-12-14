@@ -459,7 +459,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     if role == 'student':
         assert p.locator('#papers-exam, #papers-exam-print, #papers-exam-minutes, #papers-exam-generate, [data-exam-preset], script[src$="papers-exam.js"]').count() == 0
         assert p.evaluate('typeof window.LUISA_PAPERS_EXAM') == 'undefined'
-        for name in ('papers-exam.js', 'papers-exam.css'):
+        for name in ('papers-exam.js', 'papers-exam.css', 'papers-exam-class.js', 'papers-exam-export.js'):
             assert live_get(p, url + name, max_redirects=0).status == 404, name
         ok(f'{role} exam paper absent and directly denied')
     else:
@@ -503,6 +503,25 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     p.reload(wait_until='commit', timeout=90000)
     expect(p.locator('#papers-summary')).to_contain_text('6 marks')
     print_paper('labelled-table', 'one', False, '[6 Marks]')
+    if version == '1.26':
+        expect(p.locator('#archives article').first).to_be_visible()
+        if role != 'owner':
+            history = live_get(p, url+'paper-history')
+            assert history.ok and history.json()['papers']
+            if role == 'student':
+                assert live_get(p, url+'exam-classes').status == 403
+                assert all(row['state']['draft']=='practice' for row in history.json()['papers'])
+            else:
+                assert live_get(p, url+'exam-classes').status == 200
+                assert p.locator('meta[name="exam-teacher"]').count()==1
+        if not DRY_RUN:
+            tab=p.context.new_page()
+            try:
+                tab.goto(url+'number-theory.html',wait_until='domcontentloaded')
+                expect(tab.locator('iframe[title="Srinivasa Ramanujan"][src$="/fHRS_NOs24w"]')).to_have_count(1, timeout=25000)
+            finally:
+                tab.close()
+        ok(f'{role} previously created papers and v1.26 access checks passed')
     manifest_checks(p, url, role, rev, version)
     check_classroom_updates(p, url, role)
     if role == 'owner':
