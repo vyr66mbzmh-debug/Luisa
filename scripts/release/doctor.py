@@ -101,8 +101,13 @@ def run():
          'ask the owner to add the missing keys to WORKSPACE.json (names in scripts/release/private.py)')
     if missing:
         return
-    code = subprocess.run(private.ssh_command() + ['test -f ' + private.layout('startScript')], capture_output=True, timeout=40).returncode
-    item('ADA SSH access', code == 0, '', 'ask the owner to authorise this machine\'s SSH key for the ADA host (and accept its host key)')
+    try:
+        private.ensure_ada_ready()
+    except (SystemExit, OSError):
+        item('ADA SSH access', False, '', 'inspect the private preflight result and follow the ADA recovery runbook')
+    else:
+        code = subprocess.run(private.ssh_command() + ['test -f ' + private.layout('startScript')], capture_output=True, timeout=40).returncode
+        item('ADA SSH access', code == 0, '', 'check the gateway start script and deployment session after the fresh SSH probe')
     try:  # Playwright's HTTP stack, as used by the live QA (some Python OpenSSL builds cannot negotiate with this host)
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:

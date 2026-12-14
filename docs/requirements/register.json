@@ -8255,6 +8255,25 @@
         "GitHub issue #255",
         "docs/requirements/EFFICIENCY.md"
       ]
+    },
+    {
+      "id": "OPS-071",
+      "scope": "ADA publishing",
+      "requirement": "Gate ADA operations on fresh authenticated SSH from the publishing environment. Keep connection recovery distinct from publication.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "origin": "Owner, GitHub issue #257",
+      "acceptance": [
+        "Verify the installed private helper and match the configured destination. Stop on any non-ready or malformed result.",
+        "Use the approved stable network. Only a qualifying network failure and no competing transfer permit one documented recovery. Respect the cooldown and existing authentication and host trust.",
+        "Inspect partial deployments, verify the running revision and check actual staff and pupil functionality separately from connectivity."
+      ],
+      "evidence": [
+        "GitHub issue #257",
+        "docs/agentic/RELEASE-RUNBOOK.md",
+        "tests/test_ada_connection_gate.py"
+      ]
     }
   ]
 }
