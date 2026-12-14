@@ -2,6 +2,13 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.23 -->
+## Luisa v1.23 handoff
+
+Open Quantitative Finance from Extensions. Check the twin dials, both sides of the key exchange on slide 14, the FP2 table on slide 19 and the printable resources. The embedded video requires internet access.
+
+See [issue #251](https://github.com/vyr66mbzmh-debug/Luisa/issues/251) for checks on each host. If school deployment is unavailable, publish Cloudflare independently and bring ADA directly to the latest verified release once its connection returns. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.22 -->
 ## Luisa v1.22 handoff
 

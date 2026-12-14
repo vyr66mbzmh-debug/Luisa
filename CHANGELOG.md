@@ -1,3 +1,7 @@
+## Luisa v1.24
+
+- Number Theory now includes “The Goldbach conjecture” after the videos on Pythagorean triples and the Riemann hypothesis.
+
 ## Luisa v1.23
 
 - Quantitative Finance pairs a Bitcoin video with a 19-slide introduction to encryption. The twin dials show how two people arrive at the same secret.

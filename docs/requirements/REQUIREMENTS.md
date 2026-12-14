@@ -413,3 +413,4 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-ext-247'></a>EXT-247 | Provide online Maths Challenges for signed-in school pupils and internal teachers. Reserve mentoring for internal teachers. | ADA Maths Challenges | implemented | partially_checked |
 | <a name='req-ext-249'></a>EXT-249 | Open the complete AL Maths Challenges teaching experience from Cloudflare independently of the ADA server. | Cloudflare owner edition / Maths Challenges | in_progress | partially_checked |
 | <a name='req-ext-251'></a>EXT-251 | Quantitative Finance and the Diffie–Hellman key exchange. | Mathematical extensions / Quantitative Finance | implemented | agent_checked |
+| <a name='req-ext-goldbach'></a>EXT-GOLDBACH | Add The Goldbach conjecture to Number Theory. | Mathematical extensions / Number Theory | implemented | agent_checked |
