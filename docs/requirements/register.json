@@ -8255,6 +8255,67 @@
         "GitHub issue #255",
         "docs/requirements/EFFICIENCY.md"
       ]
+    },
+    {
+      "id": "P126-01",
+      "requirement": "Admit active classroom accounts through shared sign-in on correct credentials without administrator approval.",
+      "scope": "Luisa v1.26",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #259",
+      "acceptance": [
+        "Keep current private password policy and overrides, single-board binding, password checks and revocation. Verify first use, concurrency, logout, disabled access and renewal."
+      ],
+      "evidence": [
+        "GitHub issue #259"
+      ]
+    },
+    {
+      "id": "P126-02",
+      "requirement": "Add Srinivasa Ramanujan to Number Theory via the shared library.",
+      "scope": "Luisa v1.26",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #259",
+      "acceptance": [
+        "Check the embedded video fHRS_NOs24w and exact title on both editions after publication."
+      ],
+      "evidence": [
+        "GitHub issue #259"
+      ]
+    },
+    {
+      "id": "P126-03",
+      "requirement": "Keep previously created A Level papers and their searches per pupil.",
+      "scope": "Luisa v1.26",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #259",
+      "acceptance": [
+        "Automatically retain generated papers and manual selections with question order, filters and search options. Reopen a paper or rerun its search.",
+        "Flag prior use by canonical question and offer exclusion in Papers, By skill and By topic. Verify isolation and a working prototype before publication."
+      ],
+      "evidence": [
+        "GitHub issue #259"
+      ]
+    },
+    {
+      "id": "P126-04",
+      "requirement": "Allow teachers to mix difficulties, replace a question with an easier or harder one and reorder a paper.",
+      "scope": "Luisa v1.26",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #259",
+      "acceptance": [
+        "Only include enabled levels. Aim for roughly equal numbers per selected level, allowing shortages. Report the actual mix. Test sparse and empty pools, duplicates, swaps, touch reorder, and printed order. Preview before publication."
+      ],
+      "evidence": [
+        "GitHub issue #259"
+      ]
     }
   ]
 }

@@ -1,4 +1,4 @@
-"""Bind classroom access and silent session renewal to the approved browser."""
+"""Bind classroom access and silent session renewal to the bound browser."""
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import hmac
@@ -21,22 +21,22 @@ def device_hash():
     return sha256(value.encode()).hexdigest() if value else None
 
 
-def binding(conn):
-    key = device_hash()
+def binding(conn, *, issued_device=None):
+    key = sha256(issued_device.encode()).hexdigest() if issued_device else device_hash()
     if key:
         return conn.execute('''SELECT b.* FROM room_bindings b JOIN room_devices d
             ON d.token_hash=b.token_hash AND d.username=b.username JOIN staff_accounts a ON a.username=b.username
             WHERE b.token_hash=? AND d.approved=1 AND a.active=1 AND a.category='rooms' ''', (key,)).fetchone()
 
 
-def session_for_board(conn, new_session, utc_text, signin_summary):
+def session_for_board(conn, new_session, utc_text, signin_summary, *, issued_device=None):
     """Called in a write transaction. Concurrent board requests reuse one session."""
-    bound = binding(conn)
+    bound = binding(conn, issued_device=issued_device)
     if not bound:
         return None
     username = bound['username']
     def token_for(nonce):
-        return hmac.new(request.cookies['luisa_room_device'].encode(), nonce.encode(), sha256).hexdigest()
+        return hmac.new((issued_device or request.cookies['luisa_room_device']).encode(), nonce.encode(), sha256).hexdigest()
     token = token_for(bound['nonce'])
     oldest = datetime.now(timezone.utc) - timedelta(seconds=current_app.config['SESSION_ABSOLUTE_SECONDS'])
     if conn.execute('''SELECT 1 FROM sessions WHERE session_hash=? AND staff_username=?

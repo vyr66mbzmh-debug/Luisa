@@ -421,3 +421,7 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-eff-05'></a>EFF-05 | Prepare Luisa-ready LaTeX, diagrams and import bundles from PDFs or images in resumable independent jobs. | Standalone document preparation | planned | not_checked |
 | <a name='req-eff-06'></a>EFF-06 | Create named class copies of a supplied PDF offline with a school-number barcode in the footer for the marker. | Offline personalised papers | planned | not_checked |
 | <a name='req-eff-07'></a>EFF-07 | Mark scanned responses against a supplied mark scheme with teacher handwriting support and reproduce the existing reports. | Assessment marking and reports | planned | not_checked |
+| <a name='req-p126-01'></a>P126-01 | Admit active classroom accounts through shared sign-in on correct credentials without administrator approval. | Luisa v1.26 | planned | not_checked |
+| <a name='req-p126-02'></a>P126-02 | Add Srinivasa Ramanujan to Number Theory via the shared library. | Luisa v1.26 | planned | not_checked |
+| <a name='req-p126-03'></a>P126-03 | Keep previously created A Level papers and their searches per pupil. | Luisa v1.26 | planned | not_checked |
+| <a name='req-p126-04'></a>P126-04 | Allow teachers to mix difficulties, replace a question with an easier or harder one and reorder a paper. | Luisa v1.26 | planned | not_checked |

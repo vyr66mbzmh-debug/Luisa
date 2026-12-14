@@ -1,4 +1,4 @@
-"""Permissions, credential continuity and classroom approval regressions."""
+"""Permissions, credential continuity and classroom sign-in regressions."""
 import json
 import re
 import unittest
@@ -36,7 +36,7 @@ class AccountGroups(unittest.TestCase):
             prior=original.replace('</head>','<meta name="room-session" data-csrf="csrf" data-scope="scope" data-ticket="ticket"></head>').replace('</head>','<meta name="personal-offline" content="AL"><link rel="manifest" href="/room.webmanifest"><link rel="apple-touch-icon" href="/room-app-icon/192.png"><script defer src="/room-client.js?mode=teacher"></script></head>')
             self.assertEqual(decorate_room(original,'csrf','scope','ticket',personal=True),prior)
 
-    def test_room_requires_private_device_approval_and_can_be_revoked(self):
+    def test_room_password_binds_first_board_and_can_be_revoked(self):
         f = self.f
         self.assertEqual(self.post('/admin/groups/rooms/add', {'identifier': 'ZZ', 'name': 'Test room'}).status_code, 200)
         import sqlite3
@@ -51,11 +51,9 @@ class AccountGroups(unittest.TestCase):
         self.assertEqual(change('short').status_code, 400)
         self.assertEqual(change(new_password).status_code, 200)
         self.assertEqual(f.sign_in('ZZ', 'invalid')[1].status_code, 401)
-        self.assertIn('Awaiting administrator approval', login(board).text)
-        self.assertIn('/login', board.get('/', base_url='https://ada.test').location)
+        self.assertEqual(login(board).location, '/')
         with closing(sqlite3.connect(f.db_path)) as c:
             device = c.execute('SELECT token_hash FROM room_devices').fetchone()[0]
-        self.post('/admin/room-device', {'device':device, 'action':'approve'})
         self.assertEqual(login(board).location, '/')
         self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 200)
         self.assertEqual(board.get('/admin', base_url='https://ada.test').status_code, 403)
@@ -76,7 +74,30 @@ class AccountGroups(unittest.TestCase):
         self.assertEqual(login(board).location, '/')
         self.post('/admin/room-device', {'device':device, 'action':'revoke'})
         self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 401)
-        self.assertIn('Awaiting administrator approval', login(other).text)
+        self.assertEqual(login(other).location, '/')
+        self.post('/admin/groups/rooms/action', {'identifier':'Room_ZZ', 'action':'remove'})
+        self.assertEqual(other.get('/room-pack', base_url='https://ada.test').status_code, 401)
+        self.assertEqual(login(board).status_code, 401)
+
+    def test_legacy_pending_board_needs_password_and_gets_fresh_cookie(self):
+        import sqlite3
+        from hashlib import sha256
+        from contextlib import closing
+        self.post('/admin/groups/rooms/add', {'identifier':'ZZ'})
+        credentials = {'email':'ZZ', 'password':'synthetic board password'}
+        self.post('/admin/groups/rooms/action', {'identifier':'Room_ZZ','action':'password',
+                                                 'password':credentials['password']})
+        board = self.f.app.test_client()
+        board.set_cookie('luisa_room_device', 'pending', domain='ada.test', secure=True)
+        with closing(sqlite3.connect(self.f.db_path)) as conn, conn:
+            conn.execute('INSERT INTO room_devices VALUES(?,?,0,?,?)',
+                         (sha256(b'pending').hexdigest(), 'Room_ZZ', 'test', 'test'))
+        self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 401)
+        self.assertEqual(self.f.post_form(board, '/login', dict(credentials, password='wrong')).status_code, 401)
+        self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 401)
+        self.assertEqual(self.f.post_form(board, '/login', credentials).location, '/')
+        self.assertNotEqual(board.get_cookie('luisa_room_device', domain='ada.test').value, 'pending')
+        self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 200)
 
     def test_new_room_uses_private_default_and_preserves_admin_changes(self):
         import sqlite3
@@ -85,13 +106,13 @@ class AccountGroups(unittest.TestCase):
             c.execute('INSERT INTO room_password_policy VALUES(1,?)', ('local-',))
         self.post('/admin/groups/rooms/add', {'identifier':'QR'})
         board, result = self.f.sign_in('qr', 'local-qr')
-        self.assertIn('Awaiting administrator approval', result.text)
+        self.assertEqual(result.location,'/')
         self.post('/admin/groups/rooms/action', {'identifier':'Room_QR','action':'password','password':'private fixture password'})
         self.f.app.extensions['luisa_init_db']()
         self.assertEqual(self.f.sign_in('QR','local-qr')[1].status_code,401)
-        self.assertIn('Awaiting administrator approval', self.f.sign_in('QR','private fixture password')[1].text)
+        self.assertEqual(self.f.sign_in('QR','private fixture password')[1].location,'/')
 
-    def test_two_approved_browsers_cannot_claim_a_room_concurrently(self):
+    def test_two_new_browsers_cannot_claim_a_room_concurrently(self):
         import sqlite3
         from concurrent.futures import ThreadPoolExecutor
         from contextlib import closing
@@ -101,12 +122,6 @@ class AccountGroups(unittest.TestCase):
         boards = [self.f.app.test_client(), self.f.app.test_client()]
         def sign_in(board):
             return self.f.post_form(board, '/login', {'email':'ZZ','password':password})
-        for board in boards:
-            self.assertIn('Awaiting administrator approval', sign_in(board).text)
-        with closing(sqlite3.connect(self.f.db_path)) as conn:
-            devices = [r[0] for r in conn.execute('SELECT token_hash FROM room_devices')]
-        for device in devices:
-            self.post('/admin/room-device', {'device':device,'action':'approve'})
         with ThreadPoolExecutor(max_workers=2) as workers:
             responses = list(workers.map(sign_in, boards))
         self.assertEqual(sorted(r.status_code for r in responses), [302,409])

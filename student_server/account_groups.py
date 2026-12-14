@@ -1,4 +1,4 @@
-"""Private account categories and explicitly approved classroom devices."""
+"""Private account categories and password-bound classroom devices."""
 from hashlib import sha256
 from datetime import datetime, timezone
 import json
@@ -62,7 +62,7 @@ PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>
 <form method=post action="{{ url_for('group_action',category=category) }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=identifier value="{{ row.username }}">
 <label>Name<input name=name value="{{ row.first_name or '' }}" maxlength=80></label>{% if not rooms %}<label>Access<select name=access>{% for access in ['student','teacher'] %}<option value={{ access }} {{ 'selected' if row.content_access==access else '' }}>{{ access|title }}</option>{% endfor %}</select></label>{% endif %}
 <button name=action value=details>Save details</button><button name=action value={{ 'remove' if row.active else 'restore' }}>{{ 'Remove access' if row.active else 'Restore access' }}</button><button name=action value=revoke>Revoke devices and sessions</button>{% if not rooms %}<button name=action value=password>Issue first password</button>{% endif %}</form>
-{% if rooms %}<form method=post action="{{ url_for('group_action',category=category) }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=identifier value="{{ row.username }}"><label>New room password<input type=password name=password minlength=7 maxlength=1024 required autocomplete=new-password></label><button name=action value=password>Set room password</button></form><p>Use the <a href="{{ url_for('login') }}">shared sign-in page</a> on the board. Approve a new browser below.</p>{% for device in devices if device.username==row.username %}<form method=post action="{{ url_for('room_device_action') }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=device value="{{ device.token_hash }}"><span>{{ device.label }} · {{ 'Approved' if device.approved else 'Awaiting approval' }}</span>{% if not device.approved %}<button name=action value=approve>Approve this browser</button>{% endif %}<button name=action value=revoke>Revoke</button></form>{% endfor %}{% endif %}</article>{% endfor %}</main></html>'''
+{% if rooms %}<form method=post action="{{ url_for('group_action',category=category) }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=identifier value="{{ row.username }}"><label>New room password<input type=password name=password minlength=7 maxlength=1024 required autocomplete=new-password></label><button name=action value=password>Set room password</button></form><p>Use the <a href="{{ url_for('login') }}">shared sign-in page</a> on the board. A correct room password signs in one board at a time.</p>{% for device in devices if device.username==row.username %}<form method=post action="{{ url_for('room_device_action') }}"><input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=device value="{{ device.token_hash }}"><span>{{ device.label }} · {{ 'Registered' if device.approved else 'Sign in again' }}</span><button name=action value=revoke>Revoke</button></form>{% endfor %}{% endif %}</article>{% endfor %}</main></html>'''
 
 
 # Keep the established admin branding, password and sign-out controls in every directory.
@@ -225,9 +225,7 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         require_csrf()
         token = request.form.get('device', '')
         db().execute('BEGIN IMMEDIATE')
-        if request.form.get('action') == 'approve':
-            db().execute('UPDATE room_devices SET approved=1 WHERE token_hash=?', (token,))
-        elif request.form.get('action') == 'revoke':
+        if request.form.get('action') == 'revoke':
             row = db().execute('SELECT username FROM room_bindings WHERE token_hash=?', (token,)).fetchone()
             db().execute('DELETE FROM room_devices WHERE token_hash=?', (token,))
             if row:
@@ -253,27 +251,32 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
             return render_login(login_page, 'This room is in use on another board. Sign out there or ask an administrator to revoke access.'), 409
         current = device()
         new_cookie = None
-        if not current or current['username'] != username:
-            if current and room_access.binding(conn):
-                conn.rollback()
-                return render_login(login_page, 'Sign out of the current room on this board first.'), 409
-            new_cookie = secrets.token_urlsafe(32)
-            reference = secrets.token_hex(3).upper()
-            conn.execute('INSERT INTO room_devices VALUES(?,?,0,?,?)',
-                (sha256(new_cookie.encode()).hexdigest(), username, reference, utc_text()))
-        elif not current['approved']:
-            reference = current['label']
+        # Only after rate-limited password verification and the transactional
+        # account recheck. A legacy pending cookie alone grants no access.
+        if current and current['username'] != username and room_access.binding(conn):
+            conn.rollback()
+            return render_login(login_page, 'Sign out of the current room on this board first.'), 409
+        if current and current['username'] == username and current['approved']:
+            key = current['token_hash']
         else:
-            if not bound:
-                conn.execute('INSERT INTO room_bindings VALUES(?,?,?)',
-                    (username, current['token_hash'], secrets.token_hex(32)))
-            token = room_access.session_for_board(conn, new_session, utc_text, signin_summary)
-            conn.commit()
-            g.luisa_session = {'must_change': False}
-            app.extensions['luisa_login_limiter'].succeeded(rate_key)
-            return establish(token)
+            if current and current['username'] == username:
+                conn.execute('DELETE FROM room_devices WHERE token_hash=?', (current['token_hash'],))
+            new_cookie = secrets.token_urlsafe(32)
+            key = sha256(new_cookie.encode()).hexdigest()
+            conn.execute('INSERT INTO room_devices VALUES(?,?,1,?,?)',
+                         (key, username, secrets.token_hex(3).upper(), utc_text()))
+        if not bound:
+            conn.execute('INSERT INTO room_bindings VALUES(?,?,?)',
+                         (username, key, secrets.token_hex(32)))
+        token = room_access.session_for_board(conn, new_session, utc_text, signin_summary,
+                                              issued_device=new_cookie)
+        if not token:
+            conn.rollback()
+            return render_login(login_page, 'Sign-in failed. Check your details.'), 401
         conn.commit()
-        response = render_login(login_page, 'Awaiting administrator approval. Browser reference ' + reference + '. Sign in again after approval.')
+        g.luisa_session = {'must_change': False}
+        app.extensions['luisa_login_limiter'].succeeded(rate_key)
+        response = establish(token)
         if new_cookie:
             response.set_cookie(cookie, new_cookie, secure=True, httponly=True, samesite='Strict',
                 max_age=31536000, path=app.config['SESSION_COOKIE_PATH'])

@@ -8,6 +8,12 @@ The three mathematical extension pages read one public library. The private Mac 
 See [issue #255](https://github.com/vyr66mbzmh-debug/Luisa/issues/255) for host checks and follow-up work. Bring ADA to the latest verified build when its deployment connection is available. Preparation, personalisation and marking remain private workstreams. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## Pending v1.26 preview · 14 December 2026
+
+[Issue #259](https://github.com/vyr66mbzmh-debug/Luisa/issues/259) tracks P126-01 through P126-04. Both sites remain on verified v1.25. Its ADA catch-up is complete. Wait for feedback on the interactive prototype before publication. The room changes on this branch allow password sign-in on the first board and retain one binding, rate limits, password overrides and revocation. Review the risk of a known password claiming an available room before landing. The Number Theory item is only in the private editor draft. Its YouTube metadata check passed. Verify playback before publishing.
+
+For a fresh local preview, set OUT to a private output folder outside the checkout, create the folder, run `python3 scripts/preview126/build.py "$OUT/Luisa-v1.26.html"` and `python3 scripts/preview126/check.py "$OUT"`. Keep generated files out of Git and the site. The sample uses local browser state and simulated roles. After feedback integrate the approved controls into the actual builder, skill and topic views. Use authenticated per-user storage on ADA, keep anonymous history device-local, and verify isolation and existing timed, exam, print and solution workflows. Retain canonical source identities. No deployment or email for this prototype.
+
 ## Tooling, access and where everything lives
 
 Everything needed to import papers, build, test, land, deploy, verify, archive and report a release is in this repository (OPS-064). Only private values stay outside Git (OPS-065).
