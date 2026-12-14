@@ -8125,6 +8125,128 @@
       "evidence": [
         "GitHub issue #253"
       ]
+    },
+    {
+      "id": "EFF-01",
+      "scope": "Shared Extensions editor",
+      "requirement": "Allow the administrator to manage videos, files, links and categories from the extension pages.",
+      "priority": "P2",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #255",
+      "acceptance": [
+        "Offer private editing on Number Theory, Matrices and Vectors and Quantitative Finance. Only a separately authenticated and authorised administrator may change content.",
+        "Add YouTube embeds, web links and files. Support title, description, order, preview, visibility, restore and categories with logos and subtitles. Preserve the Luisa layout and existing entries.",
+        "Demonstrate one routine video edit with no model call or application release."
+      ],
+      "evidence": [
+        "GitHub issue #255",
+        "docs/requirements/EFFICIENCY.md"
+      ]
+    },
+    {
+      "id": "EFF-02",
+      "scope": "Shared content and offline access",
+      "requirement": "Publish once on either site and preserve changes across ADA and Cloudflare deployments.",
+      "priority": "P2",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #255",
+      "acceptance": [
+        "Use one versioned content library with independent recovery. Verify that a returning host catches up without re-entry or data loss.",
+        "Keep existing role restrictions. Test interrupted updates, rollback, concurrent changes and offline use of downloaded resources. Transfer only new or changed files."
+      ],
+      "evidence": [
+        "GitHub issue #255",
+        "docs/requirements/EFFICIENCY.md"
+      ]
+    },
+    {
+      "id": "EFF-03",
+      "scope": "Release and storage efficiency",
+      "requirement": "Measure and reduce release time, storage and repeat work while preserving release quality.",
+      "priority": "P2",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #255",
+      "acceptance": [
+        "Record elapsed time, bytes, reuse, review effort and actual usage where available. Compare a link edit, chapter correction and shared change.",
+        "Inventory physical usage and duplicate content before cleanup. Protect unique work and recovery copies. Preserve URLs, print filenames, permissions and offline support.",
+        "Plan verified artifact reuse and risk-based tests with full checks on uncertainty. Validate equivalence before replacing any current release check."
+      ],
+      "evidence": [
+        "GitHub issue #255",
+        "docs/requirements/EFFICIENCY.md"
+      ]
+    },
+    {
+      "id": "EFF-04",
+      "scope": "Project Codex workflow",
+      "requirement": "Design task-specific model selection and concise project guidance to reduce unnecessary token use.",
+      "priority": "P2",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #255",
+      "acceptance": [
+        "Use project-local instructions and small context packets. Prefer scripts for deterministic jobs. Escalate by task risk, ambiguity and test outcome.",
+        "Benchmark actual available models on accepted examples. Track tokens where measured and record unknowns. Keep full logs outside model context by default."
+      ],
+      "evidence": [
+        "GitHub issue #255",
+        "docs/requirements/EFFICIENCY.md"
+      ]
+    },
+    {
+      "id": "EFF-05",
+      "scope": "Standalone document preparation",
+      "requirement": "Prepare Luisa-ready LaTeX, diagrams and import bundles from PDFs or images in resumable independent jobs.",
+      "priority": "P2",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #255",
+      "acceptance": [
+        "Extend the existing importer. Support scanned and digital booklets, past papers, schemes and handwritten solutions with source comparison and approval.",
+        "Preserve wording, all parts, notation, marks, figures and solution steps. Show uncertainties. Validate print and web previews. Regenerate only affected outputs."
+      ],
+      "evidence": [
+        "GitHub issue #255",
+        "docs/requirements/EFFICIENCY.md"
+      ]
+    },
+    {
+      "id": "EFF-06",
+      "scope": "Offline personalised papers",
+      "requirement": "Create named class copies of a supplied PDF offline with a school-number barcode in the footer for the marker.",
+      "priority": "P2",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #255",
+      "acceptance": [
+        "Confirm marker compatibility. Preserve identifiers including leading zeros. Detect collisions and prevent obscuring content. Generate a local roster manifest and reprints.",
+        "Round-trip fictional names and numbers through printing and scanning with shuffled, duplicate, missing or damaged pages. Block ambiguous matches. Keep identity data private."
+      ],
+      "evidence": [
+        "GitHub issue #255",
+        "docs/requirements/EFFICIENCY.md"
+      ]
+    },
+    {
+      "id": "EFF-07",
+      "scope": "Assessment marking and reports",
+      "requirement": "Mark scanned responses against a supplied mark scheme with teacher handwriting support and reproduce the existing reports.",
+      "priority": "P2",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #255",
+      "acceptance": [
+        "Confirm handwriting input and output using redacted samples. Verify each scheme once, including alternatives, follow-through and dependent marks.",
+        "Link every proposed mark to the work and scheme. Support review, teacher override, recalculation, audit and private reports. Require verified identity, complete pages and teacher sign-off.",
+        "Compare against teacher-marked scripts and the existing report format before rollout. Keep pupil data out of public resources."
+      ],
+      "evidence": [
+        "GitHub issue #255",
+        "docs/requirements/EFFICIENCY.md"
+      ]
     }
   ]
 }

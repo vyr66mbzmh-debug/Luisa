@@ -57,5 +57,9 @@ The repository is public, so anything committed is visible to everyone. `python3
 - **Usage limits:** never schedule wakeups. On a usage limit, write the exact resume point to `<state>/v<version-without-dot>/PROGRESS.md` (the agent's notes folder; the tools' work folder is `<state>/releases/v<version>/`, see the runbook) and stop; the owner restarts the work.
 - **Legacy Maths progress:** questions 3423/3423 (100%) and sections 132/132, reported separately from slide, booklet and expanded-index progress.
 
+## Future Efficiency release
+
+[Issue #255](https://github.com/vyr66mbzmh-debug/Luisa/issues/255) records EFF-01 through EFF-07. See [the plan](docs/requirements/EFFICIENCY.md) for the shared editor, storage and release measurements, project-local Codex workflow, preparation tools, offline class printing and teacher-reviewed marking. Planning only. No version assigned. Begin with a single video edit on both hosts without an application release. Confirm the marker format and report sample before the assessment pilot. Token counts unavailable.
+
 ## History
 Earlier release handoffs (v0.51 onwards) and the historical notes kept here before v0.73 are in `docs/handoff/HISTORY.md`.
