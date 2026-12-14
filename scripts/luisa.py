@@ -536,6 +536,19 @@ def compact_pages_upload(directory, file_limit=20000):
                 aliases[name] = named_booklets[key]
                 if physical_count - len(aliases) + 1 <= file_limit:
                     break
+    pdf_count = len(aliases) - image_count
+    if physical_count - len(aliases) + bool(aliases) > file_limit:
+        # A diagram can contain relative links. Only share identical SVGs in the same directory.
+        siblings = {}
+        for name, metadata in sorted(manifest['files'].items()):
+            if not re.fullmatch(r'resources/(?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_.-]+\.svg', name):
+                continue
+            key = (name.rsplit('/', 1)[0], metadata['sha256'])
+            target = siblings.setdefault(key, name)
+            if name != target:
+                aliases[name] = target
+                if physical_count - len(aliases) + 1 <= file_limit:
+                    break
     count = physical_count - len(aliases) + bool(aliases)
     if count > file_limit or len(aliases) > 2000:
         raise ValueError(f'Pages upload requires {count} files and {len(aliases)} rewrite rules')
@@ -544,7 +557,7 @@ def compact_pages_upload(directory, file_limit=20000):
             f'/{alias} /{urllib.parse.quote(original)} 200\n' for alias, original in aliases.items()))
         for alias in aliases:
             (directory / alias).unlink()
-    emit('pages_upload_ready', files=count, image_aliases=image_count, pdf_aliases=len(aliases) - image_count)
+    emit('pages_upload_ready', files=count, image_aliases=len(aliases) - pdf_count, pdf_aliases=pdf_count)
 
 
 def check_artifact(directory, profile, root=ROOT):

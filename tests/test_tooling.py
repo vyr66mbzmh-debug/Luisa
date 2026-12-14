@@ -49,6 +49,29 @@ class ToolingAcceptance(unittest.TestCase):
             self.assertTrue((root / other).exists())
             self.assertEqual(app.digest(root / target), files[alias]['sha256'])
 
+    def test_pages_reuses_identical_sibling_diagrams_only_when_needed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            files = {}
+            for name, data in [('one/a.svg', b'a'), ('two/b.svg', b'a'), ('two/c.svg', b'a'),
+                               ('two/d.svg', b'b'), ('two/e.svg', b'b')]:
+                key = 'resources/' + name
+                (root / key).parent.mkdir(parents=True, exist_ok=True)
+                (root / key).write_bytes(data)
+                files[key] = {'sha256': app.digest(root / key), 'bytes': len(data)}
+            (root / 'data.js').write_text('window.data={"printDownloads":{}};')
+            manifest = json.dumps({'edition': 'owner', 'files': files})
+            (root / 'build-manifest.json').write_text(manifest)
+            app.compact_pages_upload(root, file_limit=7)
+            self.assertFalse((root / '_redirects').exists())
+            app.compact_pages_upload(root, file_limit=6)
+            self.assertEqual((root / '_redirects').read_text().splitlines(), [
+                '/resources/two/c.svg /resources/two/b.svg 200',
+                '/resources/two/e.svg /resources/two/d.svg 200'])
+            self.assertEqual((root / 'build-manifest.json').read_text(), manifest)
+            self.assertEqual(sum(p.is_file() for p in root.rglob('*')), 6)
+            self.assertEqual(app.digest(root / 'resources/two/b.svg'), files['resources/two/c.svg']['sha256'])
+
     def test_pages_upload_preserves_duplicate_image_urls_and_manifest(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
