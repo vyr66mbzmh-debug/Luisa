@@ -119,6 +119,31 @@ class TeacherBatch(unittest.TestCase):
             p.click('#archives article:first-child button')
             p.wait_for_selector('#papers-selected .selected-item')
 
+    def test_month_rollover_and_tabs(self):
+        with self.browser.new_context(service_workers='block') as context, context.new_page() as p:
+            p.set_default_timeout(8000)
+            p.clock.set_fixed_time('2026-12-31T23:59:30Z')
+            p.goto(f'http://127.0.0.1:{self.server.server_port}/papers.html')
+            p.wait_for_selector('#papers-source-past-papers:enabled')
+            p.click('#papers-exam > summary')
+            self.assertEqual(p.input_value('#papers-exam-month'),'December 2026')
+            self.assertFalse(p.is_visible('#papers-print'))
+            self.assertTrue(p.is_visible('#class-open'))
+            p.click('#pupil-mode')
+            p.wait_for_selector('#papers-print')
+            self.assertFalse(p.is_visible('#class-open'))
+            p.clock.set_fixed_time('2027-01-01T00:01:00Z')
+            p.click('#papers-exam > summary')
+            from playwright.sync_api import expect
+            expect(p.locator('#papers-exam-month')).to_have_value('January 2027')
+            p.fill('#papers-exam-month','March 2027')
+            self.assertTrue(p.evaluate('LuisaExamSettings().monthEdited'))
+            p.reload()
+            self.assertEqual(p.input_value('#papers-exam-month'),'March 2027')
+            with context.new_page() as fresh:
+                fresh.goto(p.url)
+                self.assertEqual(fresh.input_value('#papers-exam-month'),'March 2027')
+
     def test_teacher_class_selection(self):
         with self.browser.new_context(service_workers="block") as context, context.new_page() as p:
             p.set_default_timeout(8000)
@@ -165,3 +190,49 @@ class TeacherBatch(unittest.TestCase):
             p.click('#archives article:first-child button')
             p.wait_for_selector('#papers-selected .selected-item')
             self.assertTrue(p.evaluate("LUISA_PAPERS_BUILDER.snapshot()[0].id.endsWith('/smq-1.01/q1')"))
+
+    def test_cloudflare_classes_with_teacher_consent(self):
+        from tests.test_student_auth import StudentAuthAcceptance
+        from argon2 import PasswordHasher
+        import sqlite3
+        from contextlib import closing
+        import urllib.parse
+        f=StudentAuthAcceptance()
+        f.setUp()
+        self.addCleanup(f.tearDown)
+        with closing(sqlite3.connect(f.db_path)) as c,c:
+            c.execute('INSERT INTO staff_accounts(username,password_hash,force_change) VALUES(?,?,0)',('tt',PasswordHasher().hash('Synthetic-teacher-example')))
+            c.execute("""INSERT INTO picker_classes(code,label,teachers) VALUES('A','A','["tt"]')""")
+            c.execute("INSERT INTO picker_pupils(number,preferred,initials) VALUES('00123','Example','AB')")
+            c.execute("INSERT INTO picker_members VALUES('A','00123')")
+        teacher,result=f.sign_in('tt','Synthetic-teacher-example')
+        self.assertEqual(result.location,'/')
+        def fixture(route):
+            url=urllib.parse.urlsplit(route.request.url)
+            if url.hostname=='fmq-6d9.pages.dev':
+                path=url.path.strip('/')
+                if not path or '..' in path or not (suite.ROOT/path).is_file():
+                    route.fulfill(status=404)
+                else:
+                    route.fulfill(path=suite.ROOT/path)
+            elif url.hostname=='adazmq.marlboroughcollege.org':
+                reply=teacher.get(url.path.removeprefix('/AL'),base_url='https://ada.test')
+                route.fulfill(body=reply.data,status=reply.status_code,content_type=reply.content_type)
+            else:
+                route.abort()
+        with self.browser.new_context(service_workers='block') as context, context.new_page() as p:
+            context.route('**/*',fixture)
+            p.set_default_timeout(10000)
+            p.goto('https://fmq-6d9.pages.dev/papers.html')
+            p.wait_for_selector('#papers-source-past-papers:enabled')
+            p.click('#papers-exam > summary')
+            with p.expect_popup() as opener:
+                p.click('#class-open')
+            confirm=opener.value
+            confirm.wait_for_selector('#allow')
+            self.assertTrue(p.is_hidden('#class-controls'))
+            confirm.click('#allow')
+            p.select_option('#exam-class','A')
+            p.check('#class-personal')
+            self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(r=>r.number)'),['00123'])
+            self.assertNotIn('Example',p.evaluate('JSON.stringify([localStorage,sessionStorage])'))

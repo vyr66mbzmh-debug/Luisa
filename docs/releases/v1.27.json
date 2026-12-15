@@ -1,0 +1,44 @@
+{
+  "version": "1.27",
+  "previous": "1.26",
+  "date": "2026-12-15",
+  "issue": 261,
+  "note": "Teacher papers and room access",
+  "changes": [
+    "Build a paper now gives teachers separate Teacher and Pupil tabs. Signed-in pupils see their own builder.",
+    "In Teacher, choose classes and pupils to download a ZIP of individual PDFs with school-number barcodes. Cloudflare connects to your ADA teacher account for class lists.",
+    "New exams start with the current month and year. You can edit both.",
+    "The admin sign-in page links to User login. Reset usage clears only the counter and opens Home on the next sign-in. Current sessions and last-use details are preserved.",
+    "Administrators can log out all rooms or reset usage for all rooms. Boards check access on reconnect and start preparing offline resources automatically when signed in."
+  ],
+  "reportIntro": [
+    "Build a paper now gives teachers separate Teacher and Pupil tabs. Signed-in pupils see their own builder.",
+    "In Teacher, choose classes and pupils to download a ZIP of individual PDFs with school-number barcodes. Cloudflare connects to your ADA teacher account for class lists.",
+    "New exams start with the current month and year. You can edit both.",
+    "The admin sign-in page links to User login. Reset usage clears only the counter and opens Home on the next sign-in. Current sessions and last-use details are preserved.",
+    "Administrators can log out all rooms or reset usage for all rooms. Boards check access on reconnect and start preparing offline resources automatically when signed in."
+  ],
+  "requirements": [
+    "P127-01",
+    "P127-02",
+    "P127-03",
+    "P127-04",
+    "P127-05",
+    "P127-06",
+    "P127-07",
+    "P127-08",
+    "P127-09",
+    "P127-10"
+  ],
+  "changelog": [
+    "Build a paper now gives teachers separate Teacher and Pupil tabs. Signed-in pupils see their own builder.",
+    "In Teacher, choose classes and pupils to download a ZIP of individual PDFs with school-number barcodes. Cloudflare connects to your ADA teacher account for class lists.",
+    "New exams start with the current month and year. You can edit both.",
+    "The admin sign-in page links to User login. Reset usage clears only the counter and opens Home on the next sign-in. Current sessions and last-use details are preserved.",
+    "Administrators can log out all rooms or reset usage for all rooms. Boards check access on reconnect and start preparing offline resources automatically when signed in."
+  ],
+  "roadmapHeading": "Teacher papers and room access v1.27",
+  "roadmap": "[Issue #261](https://github.com/vyr66mbzmh-debug/Luisa/issues/261) covers teacher and pupil paper views, private class printing, current exam dates, individual and bulk usage controls, room downloads and the standing LUISA TEST account policy.",
+  "handoff": "docs/releases/v1.27-handoff.md",
+  "challengesOrigin": "https://luisa-maths-challenges.pages.dev"
+}

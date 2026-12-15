@@ -57,7 +57,16 @@ PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>
 <article class="card" style="padding:20px;margin:16px 0"><h2>Add {{ 'room' if rooms else 'external account' }}</h2><form method=post action="{{ url_for('group_add',category=category) }}">
 <input type=hidden name=_csrf value="{{ csrf }}"><label>{{ 'Room name' if rooms else 'Username or email' }}<input name=identifier required maxlength=254></label>
 <label>Name<input name=name maxlength=80></label>{% if not rooms %}<label>Access<select name=access><option value=student>Student</option><option value=teacher>Teacher</option></select></label>{% endif %}<button>Add</button></form></article>
-<section class="card"><div class="directory-head"><h2>{{ title }} accounts</h2></div><!--directory-filters-->
+<section class="card"><div class="directory-head"><h2>{{ title }} accounts</h2></div>
+{% if rooms %}
+<div class="filters">
+{% for action,label in [('logout','Log out all rooms'),('reset','Reset usage for all rooms')] %}
+<details><summary>{{ label }}</summary>
+<form method="post" action="{{ url_for('all_rooms',action=action) }}">{{ token() }}
+<p>{% if action=='reset' %}Clear sign-in counts. Keep boards signed in and preserve last-use details. The next login opens Home.{% else %}Every board will need to sign in again when online. Keep sign-in counts and saved work.{% endif %}</p>
+<button name="confirm" value="{{ action }}">Confirm · {{ label }}</button></form></details>
+{% endfor %}</div>
+{% endif %}<!--directory-filters-->
 <table aria-label="{{ title }} accounts"><thead><tr><th>{{ 'Room code' if rooms else 'Username' }}</th><th>Name</th><th>Access</th><th>Status</th><th>Last successful sign-in</th><th>Sign-ins</th><th>Account controls</th></tr></thead><tbody>
 {% for row in rows %}{% set login=row.username[5:] if rooms else row.username %}
 <tr data-live="{{ 1 if row.active else 0 }}" data-login="{{ login }}" data-name="{{ row.first_name or '' }}" data-stamp="{{ row.last_sign_in_utc or '' }}" data-total="{{ row.signins }}">
@@ -246,7 +255,7 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
     def room_sign_in(room, rate_key):
         conn = db()
         conn.execute('BEGIN IMMEDIATE')
-        valid = conn.execute("""SELECT 1 FROM room_passwords p JOIN staff_accounts a USING(username)
+        valid = conn.execute("""SELECT a.home_once FROM room_passwords p JOIN staff_accounts a USING(username)
             WHERE p.username=? AND a.active=1 AND a.category='rooms' AND p.password_hash=?""",
             (room['username'], room['password_hash'])).fetchone()
         if not valid:
@@ -281,10 +290,13 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         if not token:
             conn.rollback()
             return render_login(login_page, 'Sign-in failed. Check your details.'), 401
+        # Only credential sign-in consumes Home. Background board renewals do not.
+        if valid['home_once']:
+            conn.execute('UPDATE staff_accounts SET home_once=0 WHERE username=?', (username,))
         conn.commit()
         g.luisa_session = {'must_change': False}
         app.extensions['luisa_login_limiter'].succeeded(rate_key)
-        response = establish(token)
+        response = establish(token, url_for('index') + '#home' if valid['home_once'] else None)
         if new_cookie:
             response.set_cookie(cookie, new_cookie, secure=True, httponly=True, samesite='Strict',
                 max_age=31536000, path=app.config['SESSION_COOKIE_PATH'])

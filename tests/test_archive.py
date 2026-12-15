@@ -17,6 +17,57 @@ class Archive(unittest.TestCase):
         f.preference_build()
         self.addCleanup(f.tearDown)
 
+    def test_usage_and_board_scope(self):
+        f=self.f
+        self.assertIn('href="/login"',f.app.test_client().get('/admin/login',base_url=HOST).text)
+        pupil=f.pupil('02345','L6','Test-pupil-passphrase')
+        def action(path,**data):
+            return f.post_form(f.admin,'/admin/'+path,data)
+        rooms=[]
+        for code in ('ZZ','YY'):
+            action('groups/rooms/add',identifier=code,name='LUISA TEST')
+            action('groups/rooms/action',identifier='Room_'+code,action='password',password='Example-test-room')
+            board,response=f.sign_in(code,'Example-test-room')
+            self.assertEqual(response.location,'/')
+            rooms.append(board)
+        def status():
+            return [r.get('/room-status',base_url=HOST).status_code for r in rooms]
+        self.assertEqual(status(),[204,204])
+        self.assertEqual(f.admin.post('/admin/all-rooms/reset',base_url=HOST).status_code,400)
+        self.assertEqual(action('all-rooms/reset',confirm='logout').status_code,400)
+        self.assertEqual(pupil.post('/admin/all-rooms/reset',base_url=HOST).status_code,403)
+        self.assertEqual(action('reset-usage/teachers',identifier='Room_ZZ').status_code,404)
+        self.assertEqual(action('reset-usage/rooms',identifier='Room_ZZ').status_code,303)
+        self.assertEqual(status(),[204,204])
+        with closing(sqlite3.connect(f.db_path)) as c:
+            self.assertEqual(c.execute("SELECT signins, last_sign_in_utc IS NOT NULL FROM staff_accounts WHERE username='Room_ZZ'").fetchone(),(0,1))
+            self.assertEqual(c.execute("SELECT signins FROM staff_accounts WHERE username='Room_YY'").fetchone()[0],1)
+        self.assertEqual(f.sign_in('ZZ','Example-test-room')[1].status_code,409)
+        response=f.post_form(rooms[0],'/login?next=/papers.html',dict(email='ZZ',password='Example-test-room',fragment='#year9'))
+        self.assertEqual(response.location,'/#home')
+        self.assertEqual(f.sign_in('ZZ','Example-test-room')[1].status_code,409)
+        self.assertEqual(action('all-rooms/logout',confirm='logout').status_code,303)
+        self.assertEqual(status(),[401,401])
+        with closing(sqlite3.connect(f.db_path)) as c:
+            self.assertEqual(c.execute("SELECT sum(signins) FROM staff_accounts WHERE category='rooms'").fetchone()[0],1)
+            self.assertEqual(c.execute('SELECT COUNT(*) FROM room_devices').fetchone()[0],0)
+        rooms[1],_=f.sign_in('YY','Example-test-room')
+        self.assertEqual(action('all-rooms/reset',confirm='reset').status_code,303)
+        self.assertEqual(status(),[401,204])
+        with closing(sqlite3.connect(f.db_path)) as c:
+            self.assertEqual(c.execute("SELECT sum(signins),count(last_sign_in_utc),sum(home_once) FROM staff_accounts WHERE category='rooms'").fetchone(),(0,2,2))
+        self.assertEqual(pupil.get('/papers.html',base_url=HOST).status_code,200)
+        self.assertEqual(action('reset-usage/students',identifier='02345').status_code,303)
+        self.assertEqual(pupil.get('/papers.html',base_url=HOST).status_code,200)
+        for destination in ('/#home','/papers.html#old'):
+            _,response=f.sign_in('02345@marlboroughcollege.org','Test-pupil-passphrase','/login?next=/papers.html','#old')
+            self.assertEqual(response.location,destination)
+        f.action('02345','force')
+        self.assertEqual(action('reset-usage/students',identifier='02345').status_code,303)
+        changing,response=f.sign_in('02345@marlboroughcollege.org','Test-pupil-passphrase','/login','#year9')
+        self.assertEqual(response.location,'/change-password')
+        self.assertEqual(f.change_password(changing,'New-test-passphrase').location,'/#home')
+
     def test_own_history_and_permanent_removal(self):
         f=self.f
         a=f.pupil('02341','L6','Example-pupil-one')
@@ -33,6 +84,7 @@ class Archive(unittest.TestCase):
         self.assertEqual(b.get('/paper-history',base_url=HOST).json['papers'],[])
         item['state']['draft']='exam'
         self.assertEqual(save(),403)
+        self.assertEqual(a.get('/exam-classes.html',base_url=HOST).status_code,403)
         self.assertEqual(a.get('/exam-classes',base_url=HOST).status_code,403)
         path='/admin/delete/students'
         data={'identifier':'02341','confirm':'02342'}
@@ -63,11 +115,16 @@ class Archive(unittest.TestCase):
             c.execute("INSERT INTO picker_members VALUES('A','00001')")
         t=f.app.test_client()
         self.assertEqual(f.post_form(t,'/login',dict(email='tt',password=secret)).location,'/')
+        consent=t.get('/exam-classes.html',base_url=HOST)
+        self.assertEqual(consent.status_code,200)
+        self.assertIn('Use my classes',consent.text)
+        self.assertNotIn('00001',consent.text)
+        self.assertIn('no-store',consent.headers['Cache-Control'])
         groups=t.get('/exam-classes',base_url=HOST).json['classes']
         self.assertEqual([g['code'] for g in groups],['A'])
         self.assertEqual(groups[0]['members'][0]['number'],'00001')
         csrf=f.page_preferences(t)['csrf']
-        item=dict(id='test-saved',state=dict(selected=['abc'],draft='exam'),used=['abc'],label='Sample',exam={'stride':'2'})
+        item=dict(id='test-saved',state=dict(selected=['abc'],draft='exam'),used=['abc'],label='Sample',exam={'stride':'2','monthEdited':True,'monthYear':'March 2027'})
         self.assertEqual(t.post('/paper-history',data={'_csrf':csrf,'paper':json.dumps(item)},base_url=HOST).status_code,204)
         for category,name in [('teachers','tt'),('rooms','Room_ZZ'),('external','guest')]:
             html=f.admin.get('/admin?role='+category,base_url=HOST).text
@@ -87,8 +144,12 @@ class Archive(unittest.TestCase):
             c.row_factory=sqlite3.Row
             for table in ('pupil_papers','staff_papers'):
                 c.execute('DROP TABLE '+table)
+            for table in ('accounts','staff_accounts'):
+                c.execute('ALTER TABLE '+table+' DROP COLUMN home_once')
             group_schema.migrate(c)
             group_schema.migrate(c)
+            self.assertEqual(c.execute('SELECT home_once FROM accounts WHERE school_number=?',('02341',)).fetchone()[0],0)
+            c.execute('SELECT home_once FROM staff_accounts')
             self.assertEqual(c.execute('SELECT COUNT(*) FROM staff_papers').fetchone()[0],0)
         csrf=f.page_preferences(pupil)['csrf']
         q=[f'exam/edexcel-9ma0-01-2025-june/q{i}' for i in range(150)]

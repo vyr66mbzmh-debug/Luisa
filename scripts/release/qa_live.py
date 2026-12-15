@@ -503,7 +503,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     p.reload(wait_until='commit', timeout=90000)
     expect(p.locator('#papers-summary')).to_contain_text('6 marks')
     print_paper('labelled-table', 'one', False, '[6 Marks]')
-    if version == '1.26':
+    if version in ('1.26','1.27'):
         expect(p.locator('#archives article').first).to_be_visible()
         if role != 'owner':
             history = live_get(p, url+'paper-history')
@@ -535,6 +535,13 @@ def exam_checks(p, role, out, expected24):
     import datetime
     import zoneinfo
     p.locator('#papers-exam summary').click()
+    expect(p.locator('#class-open')).to_be_visible()
+    expect(p.locator('#class-print')).to_contain_text('school-number barcode')
+    expect(p.locator('#pupil-mode')).to_have_attribute('aria-pressed','false')
+    if role == 'staff':
+        p.locator('#class-open').click()
+        expect(p.locator('#class-note')).to_have_text('No classes are assigned to this teacher.')
+        p.locator('#class-open').click()
     # NAV-091: the exam draft is kept apart from the practice paper (it was first opened for the MADAS note above).
     expect(p.locator('#papers-status')).to_contain_text('Exam draft:')
     # Exam mode intentionally disables the ordinary practice generator. Select the
@@ -1017,19 +1024,25 @@ def remove_qa_accounts(pending):
     if not pending.exists():
         return
     made = json.loads(pending.read_text())
-    staff, pupil = made['staff'], made['pupil']
-    if not made.get('created'):
-        # Interrupted between recording and confirming: delete only if the rows exist with this tool's exact identities
-        # and were not there before (the names were checked unused just before; a pupil row is removed only together
-        # with its paired, freshly created qa staff row).
-        exists = ada_fixture(f"print(bool(c.execute('select 1 from staff_accounts where username=?',({staff!r},)).fetchone()))").strip()
-        if exists != b'True':
-            pending.unlink()
-            print('no temporary QA accounts were created', flush=True)
-            return
-    ada_fixture(f"c.execute('delete from sessions where staff_username=? or school_number=?',({staff!r},{pupil!r}))\n"
-                f"c.execute('delete from staff_accounts where username=?',({staff!r},))\n"
-                f"c.execute('delete from accounts where school_number=?',({pupil!r},));c.commit()")
+    staff, pupil, proof = made['staff'], made['pupil'], made['proof']
+    # Pre-commit interruption or identity reuse must never delete a real account.
+    result = ada_fixture(f"""import hashlib
+c.execute('begin immediate')
+for table, directory, key, ident in [('accounts','student_directory','school_number',{pupil!r}),
+                                    ('staff_accounts','teacher_directory','username',{staff!r})]:
+    row = c.execute(f'select password_hash,first_name from {{table}} left join {{directory}} using({{key}}) where {{key}}=?',(ident,)).fetchone()
+    if row is None: continue
+    if row[1]!='LUISA TEST' or hashlib.sha256((row[0] or '').encode()).hexdigest()!={proof!r}:
+        raise SystemExit('QA identity ownership could not be verified. Inspect privately.')
+    c.execute(f'delete from {{table}} where {{key}}=?',(ident,))
+    for name in (table,directory,'sessions'):
+        field = 'staff_username' if name=='sessions' and key=='username' else key
+        if c.execute(f'select 1 from {{name}} where {{field}}=?',(ident,)).fetchone():
+            raise SystemExit('QA identity cleanup incomplete')
+c.commit()
+print('verified')""").strip()
+    if result != b'verified':
+        raise SystemExit('Could not verify fixture cleanup')
     pending.unlink()
     print('temporary QA accounts removed', flush=True)
 
@@ -1066,16 +1079,35 @@ def main():
                 raise SystemExit('Temporary QA accounts from an earlier run still exist; run: qa_live.py ada-cleanup')
             for _ in range(20):  # identities that do not exist yet; created together in one transaction
                 staff, pupil = 'qa' + secrets.token_hex(5), '0' + str(secrets.randbelow(10000)).zfill(4)
-                pending.write_text(json.dumps({'staff': staff, 'pupil': pupil, 'created': False}))  # before the insert
-                os.chmod(pending, 0o600)
-                created = ada_fixture(f"if c.execute('select 1 from staff_accounts where username=?',({staff!r},)).fetchone() or "
-                                      f"c.execute('select 1 from accounts where school_number=?',({pupil!r},)).fetchone(): print('taken'); raise SystemExit\n"
-                                      f"h=PasswordHasher().hash({pw!r})\n"
-                                      f"c.execute('insert into staff_accounts(username,password_hash,force_change)values(?,?,0)',({staff!r},h))\n"
-                                      f"c.execute('insert into accounts(school_number,password_hash)values(?,?)',({pupil!r},h));c.commit();print('created')").strip()
+                from argon2 import PasswordHasher
+                h = PasswordHasher().hash(pw)
+                with pending.open('x') as record:
+                    os.chmod(pending, 0o600)
+                    json.dump(dict(staff=staff, pupil=pupil, proof=hashlib.sha256(h.encode()).hexdigest()), record)
+                try:
+                    created = ada_fixture(f"""c.execute('begin immediate')
+staff,pupil,h={staff!r},{pupil!r},{h!r}
+if (c.execute('select 1 from staff_accounts where username=? collate nocase',(staff,)).fetchone()
+    or c.execute('select 1 from accounts where school_number=?',(pupil,)).fetchone()
+    or c.execute('select 1 from picker_pupils where number=?',(pupil,)).fetchone()
+    or c.execute('select 1 from pupil_preview_logins where username=? collate nocase',(staff,)).fetchone()
+    or any(staff.casefold() in teachers.casefold() for teachers, in c.execute('select teachers from picker_classes'))):
+    print('taken')
+    raise SystemExit
+c.execute('insert into staff_accounts(username,password_hash,force_change)values(?,?,0)',(staff,h))
+c.execute('insert into accounts(school_number,password_hash)values(?,?)',(pupil,h))
+c.execute('insert into teacher_directory(username,first_name)values(?,?)',(staff,'LUISA TEST'))
+c.execute('insert into student_directory(school_number,first_name)values(?,?)',(pupil,'LUISA TEST'))
+c.commit()
+print('created')""").strip()
+                except BaseException:
+                    remove_qa_accounts(pending)
+                    raise
                 if created == b'created':
-                    pending.write_text(json.dumps({'staff': staff, 'pupil': pupil, 'created': True}))
                     break
+                if created != b'taken':
+                    remove_qa_accounts(pending)
+                    raise SystemExit('Unexpected fixture response')
                 pending.unlink()
             else:
                 raise SystemExit('Could not find unused temporary QA identities')

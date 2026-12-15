@@ -50,7 +50,10 @@
       const {selected,selectionOrder,order}=existing;
       state.drafts={[other]:existing.draft===other?{selected,selectionOrder,order}:existing.drafts?.[other]};
     }
-    if(item.exam)sessionStorage.setItem('luisa-papers-exam-v1',JSON.stringify(item.exam));
+    if(item.exam){
+      // A copy starts a new exam period without changing the archived original.
+      sessionStorage.setItem('luisa-papers-exam-v1',JSON.stringify({...item.exam,monthEdited:false}));
+    }
     sessionStorage.setItem('luisa-papers-v1',JSON.stringify(state));
     location.assign(new URL('papers.html',base));
   }

@@ -55,23 +55,66 @@
     selected.clear();checked.clear();$('class-find').value='';$('exam-class').value='';
     $('class-personal').checked=false;mode=0;draw();
   }
+  const ada = new URL('https://adazmq.marlboroughcollege.org/AL/exam-classes.html');
+  const direct = document.querySelector('meta[name="exam-teacher"]');
+  let popup, watcher;
+  function accept(groups) {
+    if(!Array.isArray(groups)||!groups.length){notice('No classes are assigned to this teacher.');return}
+    classes=groups;
+    $('exam-class').replaceChildren(new Option('Choose a class',''),...classes.map(g=>new Option(g.label,g.code)));
+    $('class-controls').hidden=false;
+    draw();
+  }
+  function disconnect() {
+    clearInterval(watcher);
+    popup?.close();
+    popup=null;
+  }
+  window.addEventListener('message', event=>{
+    if (!popup || event.source!==popup || event.origin!==ada.origin ||
+        event.data?.type!=='luisa-exam-classes') return;
+    disconnect();
+    accept(event.data.classes);
+  });
   async function load(){
     if(loading||classes.length)return;
+    if(!direct){
+      if(location.origin!=='https://fmq-6d9.pages.dev'){
+        notice('Open the live Luisa site to connect to your ADA teacher account.');
+        return;
+      }
+      disconnect();
+      popup=window.open(ada.href,'_blank','popup,width=560,height=650');
+      if(!popup){notice('Allow pop-ups for Luisa, then reopen this panel.');return}
+      notice('Confirm your teacher account in the ADA window to load your classes.');
+      watcher=setInterval(()=>{
+        if(popup?.closed){disconnect();notice('No classes connected. Reopen this panel to try again.')}
+      },500);
+      return;
+    }
     loading=true;
     try{
       const response=await fetch('exam-classes',{cache:'no-store',redirect:'error'});
       if(!response.ok)throw Error();
-      const data=await response.json();
-      if(!data.classes.length){notice('No classes are assigned to this teacher.');return}
-      classes=data.classes;
-      $('exam-class').replaceChildren(new Option('Choose a class',''),...classes.map(g=>new Option(g.label,g.code)));
-      $('class-controls').hidden=false;draw()
+      accept((await response.json()).classes);
     }catch{notice('Class lists need an online ADA teacher sign-in. Reopen to retry.')}
     finally{loading=false}
   }
-  if(meta?.content==='ada'&&document.querySelector('meta[name="exam-teacher"]')){
+  if(direct||meta?.content==='local'){
     box.hidden=false;
-    on('class-open','click',()=>{const panel=$('class-content');panel.hidden=!panel.hidden;$('class-open').setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)load()});
+    on('class-open','click',()=>{
+      const panel=$('class-content');
+      panel.hidden=!panel.hidden;
+      $('class-open').setAttribute('aria-expanded',String(!panel.hidden));
+      if(!panel.hidden)load();
+      else disconnect();
+    });
+    window.addEventListener('pagehide',()=>{
+      disconnect();classes=[];reset();
+      $('exam-class').replaceChildren();
+      $('class-controls').hidden=$('class-content').hidden=true;
+      $('class-open').setAttribute('aria-expanded','false');
+    });
   }
   box.querySelectorAll('[data-class-mode]').forEach((b,i)=>b.onclick=()=>{
     if(mode===i)return;

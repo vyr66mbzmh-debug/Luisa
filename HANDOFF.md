@@ -1,13 +1,13 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.26 -->
-## Luisa v1.26 handoff
+<!-- LUISA-REPORT-HANDOFF v1.27 -->
+## Luisa v1.27 handoff
 
-Open Previously created papers to reuse a copy. The original stays available. Teachers can save an exam without its recipients. Choose one or two pages per question, select a fresh group in ADA and tick Produce individual papers. Download the ZIP from the exam preview. Keep the separate mark scheme with the teacher.
+In Build a paper, select Teacher, then Choose classes and pupils. On Cloudflare, confirm the connection to your ADA teacher account in the new window. Tick Produce individual papers and use the exam preview to download the ZIP. Reusable papers exclude the recipient list.
 
-The classroom sign-in accepts one board at a time. In Account management, removing access is reversible. Permanent deletion removes the account and linked active data. Clear offline devices separately. Check roster imports and backup restores to avoid reintroducing deleted records. Previously downloaded files are independent.
+The Rooms directory offers separate bulk sign-out and usage reset actions. Reset clears only the sign-in count and opens Home next time. It keeps current sessions and last-use details. A disconnected board checks access on reconnect.
 
-See [issue #259](https://github.com/vyr66mbzmh-debug/Luisa/issues/259) for verification and deployment evidence. Token counts unavailable.
+See [issue #261](https://github.com/vyr66mbzmh-debug/Luisa/issues/261) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

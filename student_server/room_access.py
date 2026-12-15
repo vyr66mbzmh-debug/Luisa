@@ -49,5 +49,5 @@ def session_for_board(conn, new_session, utc_text, signin_summary, *, issued_dev
     conn.execute('UPDATE room_bindings SET nonce=? WHERE username=?', (nonce, username))
     new_session('staff', username, token=token)
     conn.execute('UPDATE staff_accounts SET last_sign_in_utc=? WHERE username=?', (utc_text(), username))
-    signin_summary.record(conn, 'staff_accounts', 'username', username, sha256(token.encode()).hexdigest())
+    signin_summary.record(conn, 'staff_accounts', 'username', username, sha256(token.encode()).hexdigest(), defer_home=True)
     return token

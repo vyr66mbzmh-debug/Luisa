@@ -19,9 +19,38 @@ def migrate(conn, absolute_seconds):
             END""")
 
 
-def record(conn, table, key, identity, session_hash):
-    conn.execute(f'UPDATE {table} SET signins=signins+1, latest_session=?, session_ended=NULL WHERE {key}=?',
-                 (session_hash, identity))
+def record(conn, table, key, identity, session_hash, *, defer_home=False):
+    # Read and consume inside the same sign-in transaction. Failed attempts do not count.
+    home = conn.execute(f'SELECT home_once FROM {table} WHERE {key}=?', (identity,)).fetchone()[0]
+    conn.execute(f'UPDATE {table} SET home_once=?, signins=signins+1, latest_session=?, session_ended=NULL WHERE {key}=?',
+                 (home if defer_home else 0, session_hash, identity))
+    return bool(home)
+
+
+def manage_usage(conn, role, identity, reset):
+    # Only the dedicated all-room endpoint passes None.
+    pupil = role == 'students'
+    table, key = ('accounts', 'school_number') if pupil else ('staff_accounts', 'username')
+    if identity is None:
+        if role != 'rooms':
+            raise ValueError('Bulk actions require rooms')
+        targets = conn.execute("SELECT username FROM staff_accounts WHERE category='rooms'").fetchall()
+    elif pupil:
+        targets = conn.execute('SELECT school_number FROM accounts WHERE school_number=?', (identity,)).fetchall()
+    else:
+        targets = conn.execute('SELECT username FROM staff_accounts WHERE username=? AND category=?', (identity, role)).fetchall()
+    for row in targets:
+        args = (row[0],)
+        if reset:
+            # A statistics reset must not interrupt a lesson or release a device.
+            conn.execute(f'UPDATE {table} SET home_once=1, signins=0 WHERE {key}=?', args)
+        elif role == 'rooms':
+            conn.execute('DELETE FROM room_bindings WHERE username=?', args)
+            conn.execute('DELETE FROM room_devices WHERE username=?', args)
+            conn.execute('DELETE FROM sessions WHERE staff_username=?', args)
+        else:
+            raise ValueError('Bulk logout requires rooms')
+    return len(targets)
 
 
 def moment(value):

@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Teacher papers and room access v1.27
+
+[Issue #261](https://github.com/vyr66mbzmh-debug/Luisa/issues/261) covers teacher and pupil paper views, private class printing, current exam dates, individual and bulk usage controls, room downloads and the standing LUISA TEST account policy.
+
 ## Paper preparation and account management v1.26
 
 [Issue #259](https://github.com/vyr66mbzmh-debug/Luisa/issues/259) tracks reusable exams, private class printing, paper history, classroom access and administration.

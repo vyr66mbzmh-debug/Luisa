@@ -48,6 +48,50 @@
 <fieldset class="topic-fieldset"><legend>Topics</legend><p class="help">All listed topics are included until you tick specific topics.</p><button id="papers-all-topics" type="button" class="quiet" disabled>Use all listed topics</button><div id="papers-topics" class="topic-list"></div></fieldset>
 </aside>
 <div class="builder-content">
+<!--luisa-teacher-exam-->
+<div class="paper-tabs">
+<button id="pupil-mode" type="button" aria-pressed="true">Pupil</button>
+<details id="papers-exam" class="exam-panel">
+<summary aria-label="Teacher">Teacher<small class="visually-hidden">Teachers only</small></summary>
+<section id="class-print" hidden><button class="quiet" type="button" aria-expanded="false" id="class-open">Choose classes and pupils</button><p class="help">Optional · Produce individual papers with a school-number barcode at the foot of each page. Download all PDFs in one ZIP.</p><div id="class-content" hidden>
+<div id="class-controls" hidden>
+<div class="class-tabs"><button type="button" data-class-mode="0">Single class</button><button type="button" data-class-mode="1">Multiple classes</button><button type="button" data-class-mode="2">Individuals</button></div>
+<div class="class-grid"><div><select id="exam-class" aria-label="Class"></select><input type="search" id="class-find" aria-label="Find a pupil" placeholder="Find a pupil"><div id="class-choices"></div></div>
+<div><strong id="class-total"></strong><div id="class-picked"></div><button type="button" class="quiet" id="class-clear">Clear selection</button></div></div>
+<label><input id="class-personal" type="checkbox"> Produce individual papers</label>
+<p class="help">One copy per pupil, including their name and a school-number barcode. Recipients stay out of saved templates.</p></div>
+<p id="class-note" class="help" role="status"></p></div></section>
+<p class="help">Exam paper has its own draft, kept separately from your practice paper. While it is open, the question browser and generators offer only questions with a mark scheme.</p>
+<div class="exam-fields">
+<label class="field" for="papers-exam-year">Year group<input id="papers-exam-year" type="text" autocomplete="off" placeholder="e.g. L6"></label>
+<label class="field" for="papers-exam-title">Title<input id="papers-exam-title" type="text" autocomplete="off"></label>
+<label class="field" for="papers-exam-month">Month and year<input id="papers-exam-month" type="text" autocomplete="off"></label>
+<label class="field" for="papers-exam-date">Date (optional)<input id="papers-exam-date" type="text" autocomplete="off" placeholder="e.g. Friday 20th November P4 &amp; P5"></label>
+</div>
+<label class="field" for="papers-exam-instructions">Instructions (leave a blank line between paragraphs)<textarea id="papers-exam-instructions" rows="7"></textarea></label>
+
+<p id="papers-exam-eligible" class="help" aria-live="polite"></p>
+<fieldset class="exam-timed"><legend>Timed paper from the chosen topics</legend>
+<p class="help">Uses the sources, difficulty and topics you select, and questions with a mark scheme. MADAS questions use editorial mark allocations. Time is 6 minutes per 5 marks, rounded down; the paper is chosen to within ±2 minutes and ordered from easy to difficult where classifications are available.</p>
+<div class="button-row"><button type="button" class="quiet" data-exam-preset="32">1 period · 32 minutes (+8)</button><button type="button" class="quiet" data-exam-preset="60">2 periods · 60 minutes (+15)</button></div>
+<label class="field" for="papers-exam-minutes">Target time in minutes<input id="papers-exam-minutes" type="number" min="2" max="600" step="1" inputmode="numeric"></label>
+<p id="papers-exam-target-help" class="help"></p>
+<div class="button-row"><button id="papers-exam-generate" type="button">Generate timed paper</button><button id="papers-exam-accept" type="button" class="quiet" hidden>Use the closest paper</button></div>
+<p id="papers-exam-target-report" class="help" aria-live="polite" hidden></p>
+</fieldset>
+<p id="papers-exam-order-warning" class="help error" aria-live="polite" hidden></p>
+<label class="field" for="exam-stride">Answer space<select id="exam-stride"><option value="1">1 page per question</option><option value="2" selected>2 pages per question</option></select></label>
+
+<fieldset class="exam-content"><legend>Print</legend>
+<label><input type="radio" name="papers-exam-content" value="questions" checked> Questions only</label>
+<label><input type="radio" name="papers-exam-content" value="scheme"> Mark scheme only</label>
+<label><input type="radio" name="papers-exam-content" value="both"> Questions and mark scheme</label>
+</fieldset>
+<div class="button-row"><button id="papers-exam-order" type="button" class="quiet" disabled>Order by difficulty</button><button id="save-template" class="quiet" type="button">Save exam for reuse</button><button id="papers-exam-print" class="primary" type="button" disabled>Preview exam paper</button></div>
+<p id="papers-exam-summary" class="help" aria-live="polite"></p>
+</details></div>
+<script defer src="papers-exam-export.js"></script><script defer src="papers-exam-class.js"></script><script defer src="papers-exam.js"></script>
+<!--/luisa-teacher-exam-->
 <section class="panel generate-panel" aria-labelledby="generate-title">
 <h2 id="generate-title">Generate a paper</h2>
 <fieldset class="generate-mode"><legend class="visually-hidden">Generate</legend>
@@ -77,47 +121,7 @@
 </div>
 </div>
 <p id="papers-summary" class="paper-summary" aria-live="polite"></p>
-<!--luisa-teacher-exam-->
-<details id="papers-exam" class="exam-panel">
-<summary>Exam paper <small>Teachers only</small></summary>
-<p class="help">Exam paper has its own draft, kept separately from your practice paper. While it is open, the question browser and generators offer only questions with a mark scheme.</p>
-<div class="exam-fields">
-<label class="field" for="papers-exam-year">Year group<input id="papers-exam-year" type="text" autocomplete="off" placeholder="e.g. L6"></label>
-<label class="field" for="papers-exam-title">Title<input id="papers-exam-title" type="text" autocomplete="off"></label>
-<label class="field" for="papers-exam-month">Month and year<input id="papers-exam-month" type="text" autocomplete="off"></label>
-<label class="field" for="papers-exam-date">Date (optional)<input id="papers-exam-date" type="text" autocomplete="off" placeholder="e.g. Friday 20th November P4 &amp; P5"></label>
-</div>
-<label class="field" for="papers-exam-instructions">Instructions (leave a blank line between paragraphs)<textarea id="papers-exam-instructions" rows="7"></textarea></label>
 
-<p id="papers-exam-eligible" class="help" aria-live="polite"></p>
-<fieldset class="exam-timed"><legend>Timed paper from the chosen topics</legend>
-<p class="help">Uses the sources, difficulty and topics chosen above, and questions with a mark scheme. MADAS questions use editorial mark allocations. Time is 6 minutes per 5 marks, rounded down; the paper is chosen to within ±2 minutes and ordered from easy to difficult where classifications are available.</p>
-<div class="button-row"><button type="button" class="quiet" data-exam-preset="32">1 period · 32 minutes (+8)</button><button type="button" class="quiet" data-exam-preset="60">2 periods · 60 minutes (+15)</button></div>
-<label class="field" for="papers-exam-minutes">Target time in minutes<input id="papers-exam-minutes" type="number" min="2" max="600" step="1" inputmode="numeric"></label>
-<p id="papers-exam-target-help" class="help"></p>
-<div class="button-row"><button id="papers-exam-generate" type="button">Generate timed paper</button><button id="papers-exam-accept" type="button" class="quiet" hidden>Use the closest paper</button></div>
-<p id="papers-exam-target-report" class="help" aria-live="polite" hidden></p>
-</fieldset>
-<p id="papers-exam-order-warning" class="help error" aria-live="polite" hidden></p>
-<label class="field" for="exam-stride">Answer space<select id="exam-stride"><option value="1">1 page per question</option><option value="2" selected>2 pages per question</option></select></label>
-<section id="class-print" hidden><button class="quiet" type="button" aria-expanded="false" id="class-open">Class and individual papers · Optional</button><div id="class-content" hidden>
-<div id="class-controls" hidden>
-<div class="class-tabs"><button type="button" data-class-mode="0">Single class</button><button type="button" data-class-mode="1">Multiple classes</button><button type="button" data-class-mode="2">Individuals</button></div>
-<div class="class-grid"><div><select id="exam-class" aria-label="Class"></select><input type="search" id="class-find" aria-label="Find a pupil" placeholder="Find a pupil"><div id="class-choices"></div></div>
-<div><strong id="class-total"></strong><div id="class-picked"></div><button type="button" class="quiet" id="class-clear">Clear selection</button></div></div>
-<label><input id="class-personal" type="checkbox"> Produce individual papers</label>
-<p class="help">One copy per pupil, including their name and a school-number barcode. Recipients stay out of saved templates.</p></div>
-<p id="class-note" class="help" role="status"></p></div></section>
-<fieldset class="exam-content"><legend>Print</legend>
-<label><input type="radio" name="papers-exam-content" value="questions" checked> Questions only</label>
-<label><input type="radio" name="papers-exam-content" value="scheme"> Mark scheme only</label>
-<label><input type="radio" name="papers-exam-content" value="both"> Questions and mark scheme</label>
-</fieldset>
-<div class="button-row"><button id="papers-exam-order" type="button" class="quiet" disabled>Order by difficulty</button><button id="save-template" class="quiet" type="button">Save exam for reuse</button><button id="papers-exam-print" class="primary" type="button" disabled>Preview exam paper</button></div>
-<p id="papers-exam-summary" class="help" aria-live="polite"></p>
-</details>
-<script defer src="papers-exam-export.js"></script><script defer src="papers-exam-class.js"></script><script defer src="papers-exam.js"></script>
-<!--/luisa-teacher-exam-->
 <p id="papers-selection-note" class="help">Your selection stays in this browser tab for this session.</p><p id="papers-empty">No questions selected. Generate a paper or browse the questions below.</p><ol id="papers-selected" class="selected-list"></ol>
 </section>
 <section class="panel" aria-labelledby="browse-title"><div class="section-heading"><h2 id="browse-title">Pick individual questions</h2><button id="papers-browse" type="button" disabled>Browse questions</button></div><p class="help">Preview the original question before adding it. You can combine questions from different topics and books.</p>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -8366,6 +8366,172 @@
       "evidence": [
         "GitHub issue #259"
       ]
+    },
+    {
+      "id": "P127-01",
+      "requirement": "Add a User login link to the admin login page.",
+      "scope": "Admin sign-in",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "The link opens the standard user sign-in page without requiring an admin sign-in."
+      ],
+      "evidence": [
+        "GitHub issue #261",
+        "tests/test_archive.py"
+      ]
+    },
+    {
+      "id": "P127-02",
+      "requirement": "Let an administrator reset usage for a single user or room.",
+      "scope": "Account management",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "Clear only the selected sign-in counter. Preserve active sessions, room device bindings, last-use details, credentials, preferences and saved work. The next credential sign-in opens Home."
+      ],
+      "evidence": [
+        "GitHub issue #261",
+        "tests/test_archive.py"
+      ]
+    },
+    {
+      "id": "P127-03",
+      "requirement": "After a usage reset, take the selected user or room to the Luisa home page on their next successful sign-in.",
+      "scope": "Sign-in routing",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "Test both account types with a previously open resource or saved return address. The home page takes priority on that first sign-in. Unrelated accounts are unaffected."
+      ],
+      "evidence": [
+        "GitHub issue #261",
+        "tests/test_archive.py"
+      ]
+    },
+    {
+      "id": "P127-04",
+      "requirement": "Start offline downloads automatically when a room signs in.",
+      "scope": "Classroom offline access",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "No manual visit to Downloads is needed. Reuse unchanged files and resume interrupted downloads across navigation. After completion, disconnect the network and verify that the installed app opens the home page and downloaded resources offline."
+      ],
+      "evidence": [
+        "GitHub issue #261",
+        "tests/test_archive.py",
+        "tests/room_offline_browser.py"
+      ]
+    },
+    {
+      "id": "P127-05",
+      "requirement": "Let an administrator reset usage for all rooms in one action.",
+      "scope": "Room administration",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "Apply the individual room reset to every room, including those currently signed out. Each room opens Home at its next successful login. Leave all non-room accounts unchanged."
+      ],
+      "evidence": [
+        "GitHub issue #261",
+        "tests/test_archive.py"
+      ]
+    },
+    {
+      "id": "P127-06",
+      "requirement": "Let an administrator log out all rooms in one action, independently of resetting usage.",
+      "scope": "Room administration",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "End all active room sessions and require a fresh sign-in. Preserve usage data, room credentials and non-room sessions. A disconnected board must recognise the sign-out when it reconnects."
+      ],
+      "evidence": [
+        "GitHub issue #261",
+        "tests/test_archive.py",
+        "tests/room_offline_browser.py"
+      ]
+    },
+    {
+      "id": "P127-07",
+      "requirement": "Always identify test accounts by the same visible name and remove them after testing unless needed for further tests.",
+      "scope": "All Luisa test accounts, every release",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "Use LUISA TEST as the fixed display name in every relevant admin list and detail view, including pupil and teacher accounts. A numeric login alone is insufficient. Keep test identities separate from real users and never take over an existing account.",
+        "Verify removal of test accounts and sessions after use, including failed or interrupted runs. Disabling alone is insufficient. If an account is still needed, record the remaining test privately and remove it when finished."
+      ],
+      "evidence": [
+        "GitHub issue #261",
+        "scripts/release/qa_live.py"
+      ]
+    },
+    {
+      "id": "P127-08",
+      "requirement": "Teacher and Pupil tabs in Build a paper.",
+      "scope": "Build a paper",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "Teachers can switch between separate drafts. A signed-in pupil gets only the pupil builder and cannot retrieve teacher controls or exam scripts."
+      ],
+      "evidence": [
+        "GitHub issue #261",
+        "scripts/release/qa_live.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P127-09",
+      "requirement": "Class and pupil selection with barcoded exam papers on ADA and Cloudflare.",
+      "scope": "Build a paper",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "All teachers can use their own assigned classes. Cloudflare requires an online ADA teacher confirmation. Keep names and school numbers out of public files, saved exams and browser storage. Verify individual PDFs, ZIP names and leading zeroes."
+      ],
+      "evidence": [
+        "GitHub issue #261",
+        "scripts/release/qa_live.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P127-10",
+      "requirement": "Default the teacher exam month and year to the current month and year.",
+      "scope": "Build a paper",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "Use the UK calendar on new papers, including the December to January rollover. Preserve manual edits on the current draft."
+      ],
+      "evidence": [
+        "GitHub issue #261",
+        "scripts/release/qa_live.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
     }
   ]
 }
