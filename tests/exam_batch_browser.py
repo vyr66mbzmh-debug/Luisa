@@ -144,6 +144,53 @@ class TeacherBatch(unittest.TestCase):
                 fresh.goto(p.url)
                 self.assertEqual(fresh.input_value('#papers-exam-month'),'March 2027')
 
+    def test_teacher_class_selection(self):
+        with self.browser.new_context(service_workers="block") as context, context.new_page() as p:
+            p.set_default_timeout(8000)
+            def teacher(route):
+                text=route.fetch().text().replace('name="luisa-preferences" content="local"','name="luisa-preferences" content="ada"')
+                route.fulfill(body=text.replace('</head>','<meta name="exam-teacher" content="yes"></head>'),content_type='text/html')
+            p.route('**/papers.html',teacher)
+            p.route('**/paper-history',lambda r:r.fulfill(json={'papers':[]}))
+            p.route('**/preferences',lambda r:r.fulfill(status=204))
+            first=dict(name='Example',number='00123')
+            second=dict(name='Test',number='00124')
+            p.route('**/exam-classes',lambda r:r.fulfill(json={'classes':[
+                dict(code='A',label='Group A',members=[first]),dict(code='B',label='Group B',members=[first,second])]}))
+            p.goto(f'http://127.0.0.1:{self.server.server_port}/papers.html')
+            p.wait_for_selector('#papers-source-past-papers:enabled')
+            p.click('#papers-exam > summary')
+            p.click('#class-open')
+            p.wait_for_function("document.getElementById('class-note').textContent.length>0",timeout=4000)
+            self.assertFalse(p.locator('#class-controls').is_hidden(),p.locator('#class-note').inner_text())
+            p.select_option('#exam-class','A')
+            self.assertEqual(p.evaluate('LuisaClassPrint.recipients()'),[])
+            p.check('#class-personal')
+            self.assertEqual(len(p.evaluate('LuisaClassPrint.recipients()')),1)
+            p.click('[data-class-mode="1"]')
+            for i in range(2):
+                p.locator('#class-choices input').nth(i).check()
+            self.assertEqual(len(p.evaluate('LuisaClassPrint.recipients()')),2)
+            p.click('[data-class-mode="2"]')
+            p.select_option('#exam-class','B')
+            p.locator('#class-choices label',has_text='Test').locator('input').uncheck()
+            self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(p=>p.number)'),['00123'])
+            p.click('#class-clear')
+            self.assertEqual(p.evaluate('LuisaClassPrint.recipients()'),[])
+
+    def test_maths_skill_selection(self):
+        with self.context.new_page() as p:
+            p.set_default_timeout(8000)
+            base=f'http://127.0.0.1:{self.server.server_port}/'
+            p.goto(base+'index.html#course=maths-a-level&book=maths-pure-year-1&topic=algebra-and-functions&skill=smq-1.01&question=1')
+            p.wait_for_selector('#question .katex')
+            p.click('#use-question')
+            p.wait_for_function("document.getElementById('used-state').textContent.includes('Previously')",timeout=8000)
+            p.goto(base+'papers.html')
+            p.click('#archives article:first-child button')
+            p.wait_for_selector('#papers-selected .selected-item')
+            self.assertTrue(p.evaluate("LUISA_PAPERS_BUILDER.snapshot()[0].id.endsWith('/smq-1.01/q1')"))
+
     def test_cloudflare_classes_with_teacher_consent(self):
         from tests.test_student_auth import StudentAuthAcceptance
         from argon2 import PasswordHasher
