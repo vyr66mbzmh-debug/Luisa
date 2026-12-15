@@ -1,18 +1,14 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.26 -->
-## Luisa v1.26 handoff
+<!-- LUISA-REPORT-HANDOFF v1.27 -->
+## Luisa v1.27 handoff
 
-Open Previously created papers to reuse a copy. The original stays available. Teachers can save an exam without its recipients. Choose one or two pages per question, select a fresh group in ADA and tick Produce individual papers. Download the ZIP from the exam preview. Keep the separate mark scheme with the teacher.
+In Build a paper, select Teacher, then Choose classes and pupils. On Cloudflare, confirm the connection to your ADA teacher account in the new window. Tick Produce individual papers and use the exam preview to download the ZIP. Reusable papers exclude the recipient list.
 
-The classroom sign-in accepts one board at a time. In Account management, removing access is reversible. Permanent deletion removes the account and linked active data. Clear offline devices separately. Check roster imports and backup restores to avoid reintroducing deleted records. Previously downloaded files are independent.
+The Rooms directory offers separate bulk sign-out and usage reset actions. Only reset clears sign-in statistics and routes the next login to Home. A disconnected board checks access on reconnect.
 
-See [issue #259](https://github.com/vyr66mbzmh-debug/Luisa/issues/259) for verification and deployment evidence. Token counts unavailable.
+See [issue #261](https://github.com/vyr66mbzmh-debug/Luisa/issues/261) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
-
-## Pending v1.27 requirements · 15 December 2026
-
-[Issue #261](https://github.com/vyr66mbzmh-debug/Luisa/issues/261) records P127-01 through P127-07. The standing test-account rule applies immediately. Update the release test helper before its next live use to show LUISA TEST for all test accounts and verify cleanup after use, including interrupted runs. Administrators need separate actions to reset usage for all rooms and to log out all rooms. Only a reset forces Home on next login. Continue gathering requirements before implementation. Confirm whether resetting usage means ending sessions and releasing the room device slot, with saved history intact. The next login must open Home. Include a User login link on admin sign-in and automatic room downloads. No accounts, application code or deployments changed.
 
 ## Tooling, access and where everything lives
 

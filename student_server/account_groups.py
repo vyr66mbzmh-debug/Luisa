@@ -57,7 +57,17 @@ PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>
 <article class="card" style="padding:20px;margin:16px 0"><h2>Add {{ 'room' if rooms else 'external account' }}</h2><form method=post action="{{ url_for('group_add',category=category) }}">
 <input type=hidden name=_csrf value="{{ csrf }}"><label>{{ 'Room name' if rooms else 'Username or email' }}<input name=identifier required maxlength=254></label>
 <label>Name<input name=name maxlength=80></label>{% if not rooms %}<label>Access<select name=access><option value=student>Student</option><option value=teacher>Teacher</option></select></label>{% endif %}<button>Add</button></form></article>
-<section class="card"><div class="directory-head"><h2>{{ title }} accounts</h2></div><!--directory-filters-->
+<section class="card"><div class="directory-head"><h2>{{ title }} accounts</h2></div>
+{% if rooms %}
+<div class="filters">
+{% for action,label in [('logout','Log out all rooms'),('reset','Reset usage for all rooms')] %}
+<details><summary>{{ label }}</summary>
+<form method="post" action="{{ url_for('all_rooms',action=action) }}">{{ token() }}
+<p>Every board will need to sign in again when online.
+{% if action=='reset' %}Clear room sign-in statistics and open Home next time. Saved work stays intact.{% else %}Keep sign-in statistics and saved work.{% endif %}</p>
+<button name="confirm" value="{{ action }}">Confirm · {{ label }}</button></form></details>
+{% endfor %}</div>
+{% endif %}<!--directory-filters-->
 <table aria-label="{{ title }} accounts"><thead><tr><th>{{ 'Room code' if rooms else 'Username' }}</th><th>Name</th><th>Access</th><th>Status</th><th>Last successful sign-in</th><th>Sign-ins</th><th>Account controls</th></tr></thead><tbody>
 {% for row in rows %}{% set login=row.username[5:] if rooms else row.username %}
 <tr data-live="{{ 1 if row.active else 0 }}" data-login="{{ login }}" data-name="{{ row.first_name or '' }}" data-stamp="{{ row.last_sign_in_utc or '' }}" data-total="{{ row.signins }}">

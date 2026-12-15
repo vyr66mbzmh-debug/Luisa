@@ -141,6 +141,44 @@ def register(app, *, db, require_csrf, base_context, admin_only):
         return dict(classes=[dict(code=r['code'], label=r['display']) for r in choices], suggested=matches[0] if len(matches) == 1 else None,
                     csrf=base_context(), editor=url_for('picker_editor'), lesson=f'{local.date()}:{period or "manual"}')
 
+    @app.get('/exam-classes.html')
+    @eligible
+    def authorise_class_print():
+        if actor()['category'] != 'teachers':
+            abort(403)
+        # No list, credentials or return URL in the page. Only a teacher gesture
+        # authorises this transfer to the one production owner origin.
+        return render_template_string("""<!doctype html><html lang="en">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luisa · Teacher access</title>
+<style>body{font:17px/1.55 system-ui;max-width:32em;margin:8vh auto;padding:1em;color:#143450}
+h1{font:2rem Georgia;border-bottom:2px solid #bc985b}
+button{background:#143450;color:white;padding:.8em 1.3em;font:inherit;border:none;border-radius:6px}</style>
+<h1>Luisa · Individual papers</h1>
+<p>Signed in as <strong>{{ username }}</strong></p>
+<p>Allow the Luisa paper builder at fmq-6d9.pages.dev to use your assigned classes,
+pupil names and school numbers for this tab? Pupil details stay out of saved papers.</p>
+<button id="allow">Use my classes</button> <button onclick="window.close()">Cancel</button>
+<p id="status" role="status"></p>
+<script>
+const button=document.getElementById('allow'), note=document.getElementById('status');
+button.onclick=async()=>{
+  button.disabled=true;
+  try {
+    if (!window.opener || window.opener.closed) throw Error();
+    const reply=await fetch({{ url_for('exam_classes')|tojson }},{cache:'no-store',redirect:'error'});
+    if(!reply.ok)throw Error();
+    const data=await reply.json();
+    if(data.teacher!=={{ username|tojson }})throw Error();
+    window.opener.postMessage({type:'luisa-exam-classes',classes:data.classes},'https://fmq-6d9.pages.dev');
+    note.textContent='Return to your Luisa paper.';
+  } catch {
+    note.textContent='Reopen the class picker from your Luisa paper and sign in again.';
+    button.disabled=false;
+  }
+};
+</script></html>""", username=actor()['username'])
+
     @app.get('/exam-classes')
     @eligible
     def exam_classes():
@@ -150,7 +188,7 @@ def register(app, *, db, require_csrf, base_context, admin_only):
         for group in metadata()['classes']:
             people = display_members(members(group['code']))
             output.append(dict(group, members=[dict(number=p['id'], name=p['name']) for p in people]))
-        return jsonify(classes=output)
+        return jsonify(classes=output, teacher=actor()['username'])
 
     @app.get('/randomiser/meta')
     @eligible

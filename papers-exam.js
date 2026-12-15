@@ -48,7 +48,7 @@
   // PAP-074-3: the scheme section names each question's exact source and bank ID; question pages never do.
   // PAP-077-5: a PMT question whose original exam was confirmed by sight names that exam in the scheme only.
   const schemeSource = row => `${print.sourceLabel(row)}${row.sourceKind === 'madas' ? ' · Adapted mark scheme · editorial mark allocations' : ''}${row.originalExam ? ` · Original: ${row.originalExam}` : ''} · ID ${row.id}`;
-  const monthYear = (date = new Date()) => date.toLocaleDateString('en-GB', {month: 'long', year: 'numeric'});
+  const monthYear = (date = new Date()) => date.toLocaleDateString('en-GB', {timeZone:'Europe/London', month: 'long', year: 'numeric'});
   // PAP-067-8: today in the teacher's local date (Europe/London), template style "Sunday 22nd November".
   function todayLabel(date = new Date()) {
     const part = type => new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/London', [type]: type === 'day' ? 'numeric' : 'long'}).format(date);
@@ -398,7 +398,28 @@
   try { saved = JSON.parse(sessionStorage.getItem(storageKey)) || resume?.get('exam') || {}; } catch (_) { saved = resume?.get('exam') || {}; }
   $('papers-exam-title').value = saved.title ?? 'Maths Assessment';
   $('papers-exam-year').value = saved.yearGroup ?? '';
-  $('papers-exam-month').value = saved.monthYear ?? monthYear();
+  const month = $('papers-exam-month');
+  const editKey = storageKey + '-explicit-month';
+  let monthEdited = false;
+  try { monthEdited = !!saved.monthYear && sessionStorage.getItem(editKey) === saved.monthYear; } catch {}
+  function currentMonth() { if (!monthEdited) month.value = monthYear(); }
+  if (monthEdited) month.value = saved.monthYear;
+  else currentMonth();
+  month.addEventListener('input', () => {
+    monthEdited = true;
+    try { sessionStorage.setItem(editKey, month.value); } catch {}
+  });
+  $('papers-clear').addEventListener('click', () => {
+    if (!$('papers-exam').open) return;
+    monthEdited = false;
+    try { sessionStorage.removeItem(editKey); } catch {}
+    currentMonth();
+    window.LuisaClassPrint?.reset();
+    save();
+  });
+  window.addEventListener('pageshow', currentMonth);
+  document.addEventListener('visibilitychange', currentMonth);
+  $('pupil-mode').onclick = () => { $('papers-exam').open = false; };
   // PAP-067-8: today's date unless the teacher typed or cleared the field in this session.
   $('exam-stride').value = saved.stride === '1' ? '1' : '2';
   $('exam-stride').addEventListener('change', save);
@@ -413,6 +434,8 @@
   // (the first time, the practice paper's questions with a mark scheme); closing it returns to the practice paper.
   $('papers-exam').addEventListener('toggle', async () => {
     syncExamBrowse();
+    currentMonth();
+    $('pupil-mode').setAttribute('aria-pressed', String(!$('papers-exam').open));
     const wanted = $('papers-exam').open ? 'exam' : 'practice';
     if (builder.mode() !== wanted && !(await builder.switchDraft(wanted, wanted === 'exam' ? includeInExam : null))) {
       $('papers-exam').open = builder.mode() === 'exam';

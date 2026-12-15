@@ -17,6 +17,48 @@ class Archive(unittest.TestCase):
         f.preference_build()
         self.addCleanup(f.tearDown)
 
+    def test_usage_and_board_scope(self):
+        f=self.f
+        self.assertIn('href="/login"',f.app.test_client().get('/admin/login',base_url=HOST).text)
+        pupil=f.pupil('02345','L6','Test-pupil-passphrase')
+        def action(path,**data):
+            return f.post_form(f.admin,'/admin/'+path,data)
+        rooms=[]
+        for code in ('ZZ','YY'):
+            action('groups/rooms/add',identifier=code,name='LUISA TEST')
+            action('groups/rooms/action',identifier='Room_'+code,action='password',password='Example-test-room')
+            board,response=f.sign_in(code,'Example-test-room')
+            self.assertEqual(response.location,'/')
+            rooms.append(board)
+        def status():
+            return [r.get('/room-status',base_url=HOST).status_code for r in rooms]
+        self.assertEqual(status(),[204,204])
+        self.assertEqual(f.admin.post('/admin/all-rooms/reset',base_url=HOST).status_code,400)
+        self.assertEqual(action('all-rooms/reset',confirm='logout').status_code,400)
+        self.assertEqual(pupil.post('/admin/all-rooms/reset',base_url=HOST).status_code,403)
+        self.assertEqual(action('reset-usage/teachers',identifier='Room_ZZ').status_code,404)
+        self.assertEqual(action('reset-usage/rooms',identifier='Room_ZZ').status_code,303)
+        self.assertEqual(status(),[401,204])
+        rooms[0],response=f.sign_in('ZZ','Example-test-room','/login?next=/papers.html')
+        self.assertEqual(response.location,'/')
+        self.assertEqual(f.sign_in('ZZ','Example-test-room')[1].status_code,409)
+        self.assertEqual(action('all-rooms/logout',confirm='logout').status_code,303)
+        self.assertEqual(status(),[401,401])
+        with closing(sqlite3.connect(f.db_path)) as c:
+            self.assertEqual(c.execute("SELECT sum(signins) FROM staff_accounts WHERE category='rooms'").fetchone()[0],2)
+            self.assertEqual(c.execute('SELECT COUNT(*) FROM room_devices').fetchone()[0],0)
+        rooms[1],_=f.sign_in('YY','Example-test-room')
+        self.assertEqual(action('all-rooms/reset',confirm='reset').status_code,303)
+        self.assertEqual(status(),[401,401])
+        with closing(sqlite3.connect(f.db_path)) as c:
+            self.assertEqual(c.execute("SELECT sum(signins),count(last_sign_in_utc),sum(home_once) FROM staff_accounts WHERE category='rooms'").fetchone(),(0,0,2))
+        self.assertEqual(pupil.get('/papers.html',base_url=HOST).status_code,200)
+        self.assertEqual(action('reset-usage/students',identifier='02345').status_code,303)
+        self.assertEqual(pupil.get('/papers.html',base_url=HOST).status_code,302)
+        for destination in ('/#home','/papers.html#old'):
+            _,response=f.sign_in('02345@marlboroughcollege.org','Test-pupil-passphrase','/login?next=/papers.html','#old')
+            self.assertEqual(response.location,destination)
+
     def test_own_history_and_permanent_removal(self):
         f=self.f
         a=f.pupil('02341','L6','Example-pupil-one')
@@ -33,6 +75,7 @@ class Archive(unittest.TestCase):
         self.assertEqual(b.get('/paper-history',base_url=HOST).json['papers'],[])
         item['state']['draft']='exam'
         self.assertEqual(save(),403)
+        self.assertEqual(a.get('/exam-classes.html',base_url=HOST).status_code,403)
         self.assertEqual(a.get('/exam-classes',base_url=HOST).status_code,403)
         path='/admin/delete/students'
         data={'identifier':'02341','confirm':'02342'}
@@ -63,6 +106,11 @@ class Archive(unittest.TestCase):
             c.execute("INSERT INTO picker_members VALUES('A','00001')")
         t=f.app.test_client()
         self.assertEqual(f.post_form(t,'/login',dict(email='tt',password=secret)).location,'/')
+        consent=t.get('/exam-classes.html',base_url=HOST)
+        self.assertEqual(consent.status_code,200)
+        self.assertIn('Use my classes',consent.text)
+        self.assertNotIn('00001',consent.text)
+        self.assertIn('no-store',consent.headers['Cache-Control'])
         groups=t.get('/exam-classes',base_url=HOST).json['classes']
         self.assertEqual([g['code'] for g in groups],['A'])
         self.assertEqual(groups[0]['members'][0]['number'],'00001')

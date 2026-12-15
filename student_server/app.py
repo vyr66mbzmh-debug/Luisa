@@ -70,7 +70,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:.6rem 
 iframe{width:100%;border:0;flex:1}</style><nav><a href="{{ file }}?download=1" download>Download PDF</a>
 """ + SIGN_OUT_FORM + """</nav><iframe src="{{ file }}?inline=1{% if page_number %}#page={{ page_number }}{% endif %}" title="{{ title }}"></iframe></html>"""
 LOGIN_PAGE = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Luisa sign in</title><style>body{font:17px system-ui;max-width:32rem;margin:8vh auto;padding:1.5rem;color:#183957}label,input,button{display:block;width:100%;box-sizing:border-box;margin:.5rem 0 1rem}input,button{font:inherit;padding:.7rem}button{background:#183957;color:white;border:0;border-radius:.3rem}.error{color:#8b2020}</style><h1>Luisa sign in</h1>{% if error %}<p class=error role=alert>{{ error }}</p>{% endif %}<form method=post><input type=hidden name=_csrf value='{{ csrf }}'><input type=hidden name=fragment><script>document.currentScript.closest('form').elements.fragment.value=location.hash</script><label>School email, username or room code<input name=email type=text autocomplete=username required maxlength=254></label><label>Luisa password<input name=password type=password autocomplete=current-password required maxlength=1024></label><button>Sign in</button></form><p><a href="{{ url_for('admin_login') }}">Admin login</a></p></html>"""
-ADMIN_LOGIN_PAGE = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Luisa admin login</title><style>body{font:17px system-ui;max-width:32rem;margin:8vh auto;padding:1.5rem;color:#183957}label,input,button{display:block;width:100%;box-sizing:border-box;margin:.5rem 0 1rem}input,button{font:inherit;padding:.7rem}button{background:#183957;color:white;border:0;border-radius:.3rem}.error{color:#8b2020}</style><h1>Admin login</h1>{% if error %}<p class=error role=alert>{{ error }}</p>{% endif %}<form method=post><input type=hidden name=_csrf value='{{ csrf }}'><label>Admin password<input name=password type=password autocomplete=current-password required maxlength=1024></label>{% if config.ADMIN_AUTH_MODE == "totp" %}<label>Authenticator code<input name=totp inputmode=numeric autocomplete=one-time-code required pattern='[0-9]{6}'></label>{% endif %}<button>Sign in</button></form></html>"""
+ADMIN_LOGIN_PAGE = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Luisa admin login</title><style>body{font:17px system-ui;max-width:32rem;margin:8vh auto;padding:1.5rem;color:#183957}label,input,button{display:block;width:100%;box-sizing:border-box;margin:.5rem 0 1rem}input,button{font:inherit;padding:.7rem}button{background:#183957;color:white;border:0;border-radius:.3rem}.error{color:#8b2020}</style><h1>Admin login</h1>{% if error %}<p class=error role=alert>{{ error }}</p>{% endif %}<form method=post><input type=hidden name=_csrf value='{{ csrf }}'><label>Admin password<input name=password type=password autocomplete=current-password required maxlength=1024></label>{% if config.ADMIN_AUTH_MODE == "totp" %}<label>Authenticator code<input name=totp inputmode=numeric autocomplete=one-time-code required pattern='[0-9]{6}'></label>{% endif %}<button>Sign in</button></form><p><a href="{{ url_for('login') }}">User login</a></p></html>"""
 CHANGE_PAGE = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Change Luisa password</title><style>body{font:17px system-ui;max-width:32rem;margin:8vh auto;padding:1.5rem;color:#183957}label,input,button{display:block;width:100%;box-sizing:border-box;margin:.5rem 0 1rem}input,button{font:inherit;padding:.7rem}button{background:#183957;color:white;border:0;border-radius:.3rem}.error{color:#8b2020}</style><div style="text-align:right">""" + SIGN_OUT_FORM + """</div><h1>Choose a new Luisa password</h1><p>Change your temporary password before opening course content.</p>{% if error %}<p class=error role=alert>{{ error }}</p>{% endif %}<form method=post><input type=hidden name=_csrf value='{{ csrf }}'><label>New password<input name=password type=password autocomplete=new-password required minlength=8 maxlength=1024></label><label>Repeat new password<input name=confirm type=password autocomplete=new-password required minlength=8 maxlength=1024></label><button>Save password</button></form></html>"""
 TEACHER_PASSWORD_PAGE = """<!doctype html><html lang=en><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1"><title>Change admin password · Luisa</title>
@@ -678,10 +678,10 @@ def create_app(overrides: dict | None = None) -> Flask:
                 return render_login(LOGIN_PAGE, 'Sign-in failed. Check your details or contact your teacher.'), 401
         limiter.succeeded(key)
         token = new_session('student', school_number, needs_change)
-        signin_summary.record(db(), 'accounts', 'school_number', school_number, digest_session(token))
+        home = signin_summary.record(db(), 'accounts', 'school_number', school_number, digest_session(token))
         db().execute('COMMIT')
         g.luisa_session = {'must_change': int(needs_change)}
-        destination = signed_in_destination({'role': 'student', 'school_number': school_number},
+        destination = url_for('index') + '#home' if home else signed_in_destination({'role': 'student', 'school_number': school_number},
                                             request.args.get('next', ''), request.form.get('fragment', ''))
         response = redirect(url_for('change_password') if needs_change else destination)
         response.set_cookie(app.config['SESSION_COOKIE'], token, max_age=app.config['SESSION_SECONDS'], secure=True,
@@ -704,11 +704,11 @@ def create_app(overrides: dict | None = None) -> Flask:
                 db().execute('UPDATE staff_accounts SET last_sign_in_utc=? WHERE username=?', (utc_text(), username))
                 must_change = first or bool(valid['force_change'])
                 token = new_session('staff', username, must_change)
-                signin_summary.record(db(), 'staff_accounts', 'username', username, digest_session(token))
+                home = signin_summary.record(db(), 'staff_accounts', 'username', username, digest_session(token))
                 db().commit()
                 limiter.succeeded(key)
                 g.luisa_session = {'must_change': must_change}
-                return establish(token, signed_in_destination({'role': 'staff', 'staff_username': username},
+                return establish(token, url_for('index') + '#home' if home else signed_in_destination({'role': 'staff', 'staff_username': username},
                                                                request.args.get('next', ''), request.form.get('fragment', '')))
             db().rollback()
         limiter.failed(key)
@@ -956,6 +956,33 @@ else document.getElementById('status').textContent='Open Offline downloads from 
                                       temp_password=temp_password, temp_school_number=temp_school_number,
                                       new_teacher=new_teacher, teacher_password=teacher_password,
                                       classes=sorted({row['class_code'] for row in rows if row['class_code']})), status
+
+    def end_usage(role, identity, reset):
+        c = db()
+        c.execute('BEGIN IMMEDIATE')
+        try:
+            count = signin_summary.end_access(c, role, identity, reset)
+            if identity is not None and not count:
+                abort(404)
+            c.commit()
+        except Exception:
+            c.rollback()
+            raise
+        return redirect(url_for('admin_home', role=role), code=303)
+
+    @app.post('/admin/reset-usage/<any(students,teachers,rooms,external):role>')
+    @admin_only
+    def reset_usage(role):
+        require_csrf()
+        return end_usage(role, request.form['identifier'], True)
+
+    @app.post('/admin/all-rooms/<any(reset,logout):action>')
+    @admin_only
+    def all_rooms(action):
+        require_csrf()
+        if request.form.get('confirm') != action:
+            abort(400)
+        return end_usage('rooms', None, action == 'reset')
 
     @app.post('/admin/delete/<any(students,teachers,rooms,external):role>')
     @admin_only

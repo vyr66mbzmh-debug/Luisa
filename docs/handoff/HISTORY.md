@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.26 -->
+## Luisa v1.26 handoff
+
+Open Previously created papers to reuse a copy. The original stays available. Teachers can save an exam without its recipients. Choose one or two pages per question, select a fresh group in ADA and tick Produce individual papers. Download the ZIP from the exam preview. Keep the separate mark scheme with the teacher.
+
+The classroom sign-in accepts one board at a time. In Account management, removing access is reversible. Permanent deletion removes the account and linked active data. Clear offline devices separately. Check roster imports and backup restores to avoid reintroducing deleted records. Previously downloaded files are independent.
+
+See [issue #259](https://github.com/vyr66mbzmh-debug/Luisa/issues/259) for verification and deployment evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.25 -->
 ## Luisa v1.25 handoff
 

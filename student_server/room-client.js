@@ -17,10 +17,10 @@
   });
   async function update() {
     try {
-      await navigator.storage?.persist?.();
+      navigator.storage?.persist?.().catch(() => {});
       const registration = await navigator.serviceWorker.register(new URL('room-sw.js' + (personal ? '?mode=teacher' : ''), root), {scope: root.pathname});
-      await navigator.serviceWorker.ready;
-      const worker=registration.active || registration.waiting;
+      const ready = await navigator.serviceWorker.ready;
+      const worker=ready.active || registration.active || registration.waiting;
       worker?.postMessage({type:'room-status'});
       if(navigator.onLine)worker?.postMessage({type: 'room-update',automatic:true});
     } catch { status.textContent = 'Offline setup needs attention'; }
@@ -40,5 +40,8 @@
       }
     } catch { /* Connectivity failure keeps the approved offline pack usable. */ }
   }
+  window.addEventListener('online', permission);
+  window.addEventListener('pageshow', permission);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) permission(); });
   setInterval(permission, 10000);
 })();

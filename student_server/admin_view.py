@@ -54,6 +54,11 @@ nav[aria-label] a:hover:not([aria-current]){background:#f1eee6}.count{opacity:.8
 </style></head><body>
 {% macro token() %}<input type=hidden name=_csrf value="{{ csrf }}">{% endmacro %}
 {% macro remove_account(group,identifier,login) %}
+<details><summary>Reset usage</summary>
+<form method="post" action="{{ url_for('reset_usage',role=group) }}">{{ token() }}
+<input type="hidden" name="identifier" value="{{ identifier }}">
+<p>Sign out {{ login }} and clear sign-in statistics. Next login opens Home. Passwords and saved work stay intact.</p>
+<button>Confirm reset for {{ login }}</button></form></details>
 <details class="delete"><summary>Delete account…</summary>
 <form method="post" action="{{ url_for('delete_account',role=group) }}">{{ token() }}
 <input type="hidden" name="identifier" value="{{ identifier }}">

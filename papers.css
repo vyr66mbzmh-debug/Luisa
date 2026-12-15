@@ -91,3 +91,16 @@
   .selected-item,.selected-item:has(.exam-move){grid-template-columns:22px minmax(0,1fr)}
   .selected-item .row-actions{grid-column:2/-1;justify-content:flex-start}
 }
+
+/* The two drafts share filters, question selection and history. */
+.paper-tabs{position:relative;border-bottom:1px solid #d9cfbd}
+.paper-tabs .exam-panel{margin:0;padding:0;border:0;background:none}
+.paper-tabs .exam-panel[open]{background:white;padding:0 16px 14px;border-radius:8px}
+.paper-tabs summary,.paper-tabs #pupil-mode{display:block;list-style:none;width:46%;max-width:11rem;text-align:center;font:600 1.02rem/1.3 system-ui;color:#425b70;border:0;border-radius:8px 8px 0 0;background:transparent;padding:12px 0;cursor:pointer}
+.paper-tabs summary::-webkit-details-marker{display:none}
+.paper-tabs .exam-panel[open]{padding:0}
+.paper-tabs #pupil-mode{position:absolute;top:0;left:min(49%,11.4rem)}
+.paper-tabs [open]>summary,.paper-tabs #pupil-mode[aria-pressed=true]{background:#153651;color:white;box-shadow:inset 0 -3px #c49a50}
+.paper-tabs #class-print{background:#fbf9f5;margin:12px 0}
+.paper-tabs #class-print .help{margin-bottom:0}
+.builder-content:has(.exam-panel[open]) :is(.generate-panel,.print-choices,#papers-print){display:none}

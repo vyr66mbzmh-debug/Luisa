@@ -7,7 +7,7 @@ def migrate(conn, absolute_seconds):
     conn.execute("INSERT OR IGNORE INTO signin_policy VALUES(1, CURRENT_DATE)")
     for table, key, session_key in (('accounts','school_number','school_number'), ('staff_accounts','username','staff_username')):
         columns = {row['name'] for row in conn.execute(f'PRAGMA table_info({table})')}
-        for name, declaration in [('signins','INTEGER NOT NULL DEFAULT 0'), ('latest_session','TEXT'), ('session_ended','TEXT'), ('session_expired','INTEGER DEFAULT 0')]:
+        for name, declaration in [('home_once','INTEGER NOT NULL DEFAULT 0'), ('signins','INTEGER NOT NULL DEFAULT 0'), ('latest_session','TEXT'), ('session_ended','TEXT'), ('session_expired','INTEGER DEFAULT 0')]:
             if name not in columns:
                 conn.execute(f'ALTER TABLE {table} ADD COLUMN {name} {declaration}')
         # Covers logout, replacement, credential resets and administrative revocation.
@@ -20,8 +20,36 @@ def migrate(conn, absolute_seconds):
 
 
 def record(conn, table, key, identity, session_hash):
-    conn.execute(f'UPDATE {table} SET signins=signins+1, latest_session=?, session_ended=NULL WHERE {key}=?',
+    # Read and consume inside the same sign-in transaction. Failed attempts do not count.
+    home = conn.execute(f'SELECT home_once FROM {table} WHERE {key}=?', (identity,)).fetchone()[0]
+    conn.execute(f'UPDATE {table} SET home_once=0, signins=signins+1, latest_session=?, session_ended=NULL WHERE {key}=?',
                  (session_hash, identity))
+    return bool(home)
+
+
+def end_access(conn, role, identity, reset):
+    # Only the dedicated all-room endpoint passes None.
+    pupil = role == 'students'
+    table, key = ('accounts', 'school_number') if pupil else ('staff_accounts', 'username')
+    if identity is None:
+        if role != 'rooms':
+            raise ValueError('Bulk actions require rooms')
+        targets = conn.execute("SELECT username FROM staff_accounts WHERE category='rooms'").fetchall()
+    elif pupil:
+        targets = conn.execute('SELECT school_number FROM accounts WHERE school_number=?', (identity,)).fetchall()
+    else:
+        targets = conn.execute('SELECT username FROM staff_accounts WHERE username=? AND category=?', (identity, role)).fetchall()
+    for row in targets:
+        args = (row[0],)
+        if role == 'rooms':
+            conn.execute('DELETE FROM room_bindings WHERE username=?', args)
+            conn.execute('DELETE FROM room_devices WHERE username=?', args)
+        field = 'school_number' if pupil else 'staff_username'
+        conn.execute(f'DELETE FROM sessions WHERE {field}=?', args)
+        if reset:
+            conn.execute(f'''UPDATE {table} SET home_once=1, signins=0, last_sign_in_utc=NULL,
+                       latest_session=NULL, session_ended=NULL, session_expired=0 WHERE {key}=?''', args)
+    return len(targets)
 
 
 def moment(value):
