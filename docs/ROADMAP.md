@@ -6,7 +6,7 @@ Product chapter backlog is derived from current catalogue availability, not old 
 
 ## Sign-in and offline access v1.27
 
-[Issue #261](https://github.com/vyr66mbzmh-debug/Luisa/issues/261) tracks the admin-to-user login link, individual user and room usage resets, the first sign-in after reset and automatic classroom downloads. Requirements gathering is open.
+[Issue #261](https://github.com/vyr66mbzmh-debug/Luisa/issues/261) tracks the admin-to-user login link, individual user and room usage resets, separate actions to reset or sign out all rooms, the first sign-in after reset and automatic classroom downloads. Requirements gathering is open.
 
 ## Paper preparation and account management v1.26
 

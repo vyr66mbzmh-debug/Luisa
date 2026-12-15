@@ -432,3 +432,5 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-p127-02'></a>P127-02 | Let an administrator reset usage for a single user or room. | Account management | planned | not_checked |
 | <a name='req-p127-03'></a>P127-03 | After a usage reset, take the selected user or room to the Luisa home page on their next successful sign-in. | Sign-in routing | planned | not_checked |
 | <a name='req-p127-04'></a>P127-04 | Start offline downloads automatically when a room signs in. | Classroom offline access | planned | not_checked |
+| <a name='req-p127-05'></a>P127-05 | Let an administrator reset usage for all rooms in one action. | Room administration | planned | not_checked |
+| <a name='req-p127-06'></a>P127-06 | Let an administrator log out all rooms in one action, independently of resetting usage. | Room administration | planned | not_checked |

@@ -8426,6 +8426,36 @@
       "evidence": [
         "GitHub issue #261"
       ]
+    },
+    {
+      "id": "P127-05",
+      "requirement": "Let an administrator reset usage for all rooms in one action.",
+      "scope": "Room administration",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "Apply the individual room reset to every room, including those currently signed out. Each room opens Home at its next successful login. Leave all non-room accounts unchanged."
+      ],
+      "evidence": [
+        "GitHub issue #261"
+      ]
+    },
+    {
+      "id": "P127-06",
+      "requirement": "Let an administrator log out all rooms in one action, independently of resetting usage.",
+      "scope": "Room administration",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "End all active room sessions and require a fresh sign-in. Preserve usage data, room credentials and non-room sessions. A disconnected board must recognise the sign-out when it reconnects."
+      ],
+      "evidence": [
+        "GitHub issue #261"
+      ]
     }
   ]
 }
