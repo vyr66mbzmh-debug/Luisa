@@ -678,7 +678,7 @@ def create_app(overrides: dict | None = None) -> Flask:
                 return render_login(LOGIN_PAGE, 'Sign-in failed. Check your details or contact your teacher.'), 401
         limiter.succeeded(key)
         token = new_session('student', school_number, needs_change)
-        home = signin_summary.record(db(), 'accounts', 'school_number', school_number, digest_session(token))
+        home = signin_summary.record(db(), 'accounts', 'school_number', school_number, digest_session(token), defer_home=needs_change)
         db().execute('COMMIT')
         g.luisa_session = {'must_change': int(needs_change)}
         destination = url_for('index') + '#home' if home else signed_in_destination({'role': 'student', 'school_number': school_number},
@@ -704,7 +704,7 @@ def create_app(overrides: dict | None = None) -> Flask:
                 db().execute('UPDATE staff_accounts SET last_sign_in_utc=? WHERE username=?', (utc_text(), username))
                 must_change = first or bool(valid['force_change'])
                 token = new_session('staff', username, must_change)
-                home = signin_summary.record(db(), 'staff_accounts', 'username', username, digest_session(token))
+                home = signin_summary.record(db(), 'staff_accounts', 'username', username, digest_session(token), defer_home=must_change)
                 db().commit()
                 limiter.succeeded(key)
                 g.luisa_session = {'must_change': must_change}
@@ -853,7 +853,8 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         if not db().execute('SELECT 1 FROM sessions WHERE session_hash=? AND must_change=1', (g.luisa_session['session_hash'],)).fetchone():
             db().execute('ROLLBACK')
             abort(403)
-        changed = db().execute(f'UPDATE {table} SET password_hash=?,force_change=0,temporary_hash=NULL,temporary_available=0 WHERE {column}=? AND active=1', (new_hash, number))
+        home = db().execute(f'SELECT home_once FROM {table} WHERE {column}=?', (number,)).fetchone()[0]
+        changed = db().execute(f'UPDATE {table} SET password_hash=?,home_once=0,force_change=0,temporary_hash=NULL,temporary_available=0 WHERE {column}=? AND active=1', (new_hash, number))
         if changed.rowcount != 1:
             abort(403)
         db().execute(f'DELETE FROM sessions WHERE {session_column}=?', (number,))
@@ -862,7 +863,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
                      (digest_session(token), number, g.luisa_session['session_hash']))
         db().execute('COMMIT')
         g.luisa_session = {'must_change': 0}
-        response = redirect(url_for('index'))
+        response = redirect(url_for('index') + ('#home' if home else ''))
         response.set_cookie(app.config['SESSION_COOKIE'], token, max_age=app.config['SESSION_SECONDS'], secure=True,
                             httponly=True, samesite='Lax', path=app.config['SESSION_COOKIE_PATH'])
         return response
@@ -1075,7 +1076,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
                 abort(400)
             settings = item.get('exam')
             if settings is not None and (not isinstance(settings,dict) or
-                    set(settings) - {'yearGroup','title','monthYear','date','instructions','targetMinutes','printContent','stride','dateEdited'} or
+                    set(settings) - {'yearGroup','title','monthYear','date','instructions','targetMinutes','printContent','stride','dateEdited','monthEdited'} or
                     not all(isinstance(v,(str,bool)) for v in settings.values())):
                 abort(400)
             for field,value in state.items():

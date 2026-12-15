@@ -19,11 +19,11 @@ def migrate(conn, absolute_seconds):
             END""")
 
 
-def record(conn, table, key, identity, session_hash):
+def record(conn, table, key, identity, session_hash, *, defer_home=False):
     # Read and consume inside the same sign-in transaction. Failed attempts do not count.
     home = conn.execute(f'SELECT home_once FROM {table} WHERE {key}=?', (identity,)).fetchone()[0]
-    conn.execute(f'UPDATE {table} SET home_once=0, signins=signins+1, latest_session=?, session_ended=NULL WHERE {key}=?',
-                 (session_hash, identity))
+    conn.execute(f'UPDATE {table} SET home_once=?, signins=signins+1, latest_session=?, session_ended=NULL WHERE {key}=?',
+                 (home if defer_home else 0, session_hash, identity))
     return bool(home)
 
 

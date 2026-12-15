@@ -399,20 +399,16 @@
   $('papers-exam-title').value = saved.title ?? 'Maths Assessment';
   $('papers-exam-year').value = saved.yearGroup ?? '';
   const month = $('papers-exam-month');
-  const editKey = storageKey + '-explicit-month';
-  let monthEdited = false;
-  try { monthEdited = !!saved.monthYear && sessionStorage.getItem(editKey) === saved.monthYear; } catch {}
+  let monthEdited = saved.monthEdited === true && typeof saved.monthYear === 'string';
   function currentMonth() { if (!monthEdited) month.value = monthYear(); }
   if (monthEdited) month.value = saved.monthYear;
   else currentMonth();
   month.addEventListener('input', () => {
     monthEdited = true;
-    try { sessionStorage.setItem(editKey, month.value); } catch {}
   });
   $('papers-clear').addEventListener('click', () => {
     if (!$('papers-exam').open) return;
     monthEdited = false;
-    try { sessionStorage.removeItem(editKey); } catch {}
     currentMonth();
     window.LuisaClassPrint?.reset();
     save();
@@ -457,6 +453,7 @@
     const state = Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(id).value]));
     state.printContent = chosenContent();
     state.stride = $('exam-stride').value;
+    state.monthEdited = monthEdited;
     state.dateEdited = dateEdited;
     return state;
   };

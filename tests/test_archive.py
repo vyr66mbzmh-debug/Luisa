@@ -58,6 +58,11 @@ class Archive(unittest.TestCase):
         for destination in ('/#home','/papers.html#old'):
             _,response=f.sign_in('02345@marlboroughcollege.org','Test-pupil-passphrase','/login?next=/papers.html','#old')
             self.assertEqual(response.location,destination)
+        f.action('02345','force')
+        self.assertEqual(action('reset-usage/students',identifier='02345').status_code,303)
+        changing,response=f.sign_in('02345@marlboroughcollege.org','Test-pupil-passphrase','/login','#year9')
+        self.assertEqual(response.location,'/change-password')
+        self.assertEqual(f.change_password(changing,'New-test-passphrase').location,'/#home')
 
     def test_own_history_and_permanent_removal(self):
         f=self.f
@@ -115,7 +120,7 @@ class Archive(unittest.TestCase):
         self.assertEqual([g['code'] for g in groups],['A'])
         self.assertEqual(groups[0]['members'][0]['number'],'00001')
         csrf=f.page_preferences(t)['csrf']
-        item=dict(id='test-saved',state=dict(selected=['abc'],draft='exam'),used=['abc'],label='Sample',exam={'stride':'2'})
+        item=dict(id='test-saved',state=dict(selected=['abc'],draft='exam'),used=['abc'],label='Sample',exam={'stride':'2','monthEdited':True,'monthYear':'March 2027'})
         self.assertEqual(t.post('/paper-history',data={'_csrf':csrf,'paper':json.dumps(item)},base_url=HOST).status_code,204)
         for category,name in [('teachers','tt'),('rooms','Room_ZZ'),('external','guest')]:
             html=f.admin.get('/admin?role='+category,base_url=HOST).text
