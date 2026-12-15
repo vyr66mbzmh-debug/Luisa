@@ -40,8 +40,12 @@
       }
     } catch { /* Connectivity failure keeps the approved offline pack usable. */ }
   }
-  window.addEventListener('online', permission);
-  window.addEventListener('pageshow', permission);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) permission(); });
+  // Only rooms support bulk logout. Personal sessions keep their existing
+  // lock-and-login flow without racing an explicit sign-in on reconnect.
+  if (!personal) {
+    window.addEventListener('online', permission);
+    window.addEventListener('pageshow', permission);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) permission(); });
+  }
   setInterval(permission, 10000);
 })();
