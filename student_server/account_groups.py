@@ -63,8 +63,7 @@ PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>
 {% for action,label in [('logout','Log out all rooms'),('reset','Reset usage for all rooms')] %}
 <details><summary>{{ label }}</summary>
 <form method="post" action="{{ url_for('all_rooms',action=action) }}">{{ token() }}
-<p>Every board will need to sign in again when online.
-{% if action=='reset' %}Clear room sign-in statistics and open Home next time. Saved work stays intact.{% else %}Keep sign-in statistics and saved work.{% endif %}</p>
+<p>{% if action=='reset' %}Clear sign-in counts. Keep boards signed in and preserve last-use details. The next login opens Home.{% else %}Every board will need to sign in again when online. Keep sign-in counts and saved work.{% endif %}</p>
 <button name="confirm" value="{{ action }}">Confirm · {{ label }}</button></form></details>
 {% endfor %}</div>
 {% endif %}<!--directory-filters-->
@@ -291,6 +290,9 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         if not token:
             conn.rollback()
             return render_login(login_page, 'Sign-in failed. Check your details.'), 401
+        # Only credential sign-in consumes Home. Background board renewals do not.
+        if valid['home_once']:
+            conn.execute('UPDATE staff_accounts SET home_once=0 WHERE username=?', (username,))
         conn.commit()
         g.luisa_session = {'must_change': False}
         app.extensions['luisa_login_limiter'].succeeded(rate_key)

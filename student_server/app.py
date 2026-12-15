@@ -958,11 +958,11 @@ else document.getElementById('status').textContent='Open Offline downloads from 
                                       new_teacher=new_teacher, teacher_password=teacher_password,
                                       classes=sorted({row['class_code'] for row in rows if row['class_code']})), status
 
-    def end_usage(role, identity, reset):
+    def manage_usage(role, identity, reset):
         c = db()
         c.execute('BEGIN IMMEDIATE')
         try:
-            count = signin_summary.end_access(c, role, identity, reset)
+            count = signin_summary.manage_usage(c, role, identity, reset)
             if identity is not None and not count:
                 abort(404)
             c.commit()
@@ -975,7 +975,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
     @admin_only
     def reset_usage(role):
         require_csrf()
-        return end_usage(role, request.form['identifier'], True)
+        return manage_usage(role, request.form['identifier'], True)
 
     @app.post('/admin/all-rooms/<any(reset,logout):action>')
     @admin_only
@@ -983,7 +983,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         require_csrf()
         if request.form.get('confirm') != action:
             abort(400)
-        return end_usage('rooms', None, action == 'reset')
+        return manage_usage('rooms', None, action == 'reset')
 
     @app.post('/admin/delete/<any(students,teachers,rooms,external):role>')
     @admin_only

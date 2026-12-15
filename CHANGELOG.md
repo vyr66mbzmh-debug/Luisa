@@ -3,7 +3,7 @@
 - Build a paper now gives teachers separate Teacher and Pupil tabs. Signed-in pupils see their own builder.
 - In Teacher, choose classes and pupils to download a ZIP of individual PDFs with school-number barcodes. Cloudflare connects to your ADA teacher account for class lists.
 - New exams start with the current month and year. You can edit both.
-- The admin sign-in page links to User login. Reset usage signs an account out, clears sign-in statistics and opens Home on the next sign-in. Passwords and saved papers are preserved.
+- The admin sign-in page links to User login. Reset usage clears only the counter and opens Home on the next sign-in. Current sessions and last-use details are preserved.
 - Administrators can log out all rooms or reset usage for all rooms. Boards check access on reconnect and start preparing offline resources automatically when signed in.
 
 ## Luisa v1.26
