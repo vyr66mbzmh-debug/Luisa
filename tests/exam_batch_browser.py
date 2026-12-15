@@ -335,3 +335,14 @@ class TeacherBatch(unittest.TestCase):
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(r=>r.name)'),['Example TestSurname'])
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(r=>r.number)'),['00123'])
             self.assertNotIn('Example',p.evaluate('JSON.stringify([localStorage,sessionStorage])'))
+            self.assertEqual(p.input_value('#papers-exam-year'),'L6')
+            p.fill('#papers-exam-title','Outgoing exam')
+            # Simulate the handoff after Reuse has staged the incoming exam.
+            incoming={'title':'Incoming exam','instructions':'Different','pageOverrides':{'qB':2}}
+            p.evaluate('''settings=>{
+              sessionStorage.setItem('luisa-papers-exam-v1',JSON.stringify(settings));
+              dispatchEvent(new PageTransitionEvent('pagehide'));
+            }''',incoming)
+            self.assertEqual(p.evaluate("JSON.parse(sessionStorage.getItem('luisa-papers-exam-v1'))"),incoming)
+            self.assertEqual(p.evaluate("LuisaClassPrint.recipients()"),[])
+            self.assertEqual(p.locator('#class-picked button,#class-missing input,#exam-class option').count(),0)
