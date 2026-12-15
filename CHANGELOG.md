@@ -1,3 +1,8 @@
+## Luisa v1.28
+
+- Tap Random location or press Enter to call the next square in the Pirate Game.
+- Tap Undo or press Backspace to reverse the latest call, including a square chosen by hand.
+
 ## Luisa v1.27
 
 - Build a paper now gives teachers separate Teacher and Pupil tabs. Signed-in pupils see their own builder.

@@ -1,6 +1,24 @@
 {
-  "current": "1.27",
+  "current": "1.28",
   "releases": [
+    {
+      "version": "1.28",
+      "previous": "1.27",
+      "date": "2026-12-15",
+      "issue": 263,
+      "changes": [
+        "Tap Random location or press Enter to call the next square in the Pirate Game.",
+        "Tap Undo or press Backspace to reverse the latest call, including a square chosen by hand."
+      ],
+      "reportIntro": [
+        "Tap Random location or press Enter to call the next square in the Pirate Game.",
+        "Tap Undo or press Backspace to reverse the latest call, including a square chosen by hand."
+      ],
+      "requirements": [
+        "P128-01",
+        "P128-02"
+      ]
+    },
     {
       "version": "1.27",
       "previous": "1.26",

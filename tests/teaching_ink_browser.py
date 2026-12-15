@@ -94,6 +94,68 @@ class TeachingInkBrowser(unittest.TestCase):
         finally:
             page.close()
 
+    def test_pirate_shortcuts_and_touch(self):
+        page = self.browser.new_page(has_touch=True, reduced_motion='reduce')
+        try:
+            page.goto(self.base+'pirate-game.html')
+            called = page.locator('.square[data-called=true]')
+            draw = page.locator('#random-location')
+            keyboard = page.keyboard
+            keyboard.press('Backspace')
+            self.assertEqual(called.count(), 0)
+            draw.tap()
+            self.assertEqual(called.count(), 1)
+            first = page.locator('#last-location').inner_text()
+            keyboard.press('Enter')
+            self.assertEqual(called.count(), 2)
+            keyboard.press('Backspace')
+            self.assertEqual(page.locator('#last-location').inner_text(), first)
+            keyboard.press('Enter')
+            page.locator('#undo').tap()
+            self.assertEqual(called.count(), 1)
+            for key, count in [('Enter', 2), ('Backspace', 1)]:
+                keyboard.down(key)
+                keyboard.down(key)
+                keyboard.up(key)
+                self.assertEqual(called.count(), count)
+            for key in ['Control+Enter', 'Shift+Backspace']:
+                keyboard.press(key)
+                self.assertEqual(called.count(), 1)
+            square = page.locator('.square:enabled').first
+            coord = square.get_attribute('aria-label').split(',')[0]
+            square.focus()
+            keyboard.press('Enter')
+            self.assertEqual(page.locator('#last-location').inner_text(), coord)
+            keyboard.press('Backspace')
+            self.assertEqual(page.locator('#last-location').inner_text(), first)
+            page.locator('#reset').tap()
+            page.evaluate('document.activeElement.blur()')
+            for key in ['Enter', 'Backspace']:
+                keyboard.press(key)
+                self.assertEqual(called.count(), 1)
+            page.locator('#cancel-reset').tap()
+            page.evaluate("document.body.appendChild(document.createElement('textarea')).focus()")
+            keyboard.type('x')
+            keyboard.press('Backspace')
+            keyboard.press('Enter')
+            self.assertEqual(page.locator('textarea').input_value(), '\n')
+            self.assertEqual(called.count(), 1)
+            draw.focus()
+            page.evaluate("document.body.appendChild(document.createElement('section')).id='luisa-picker'")
+            for key in ['Enter', 'Backspace']:
+                keyboard.press(key)
+                self.assertEqual(called.count(), 1)
+            page.locator('#luisa-picker').evaluate('el=>el.remove()')
+            page.emulate_media(reduced_motion='no-preference')
+            keyboard.press('Enter')
+            self.assertTrue(draw.is_disabled())
+            keyboard.press('Enter')
+            keyboard.press('Backspace')
+            page.locator('#random-location:enabled').wait_for()
+            self.assertEqual(called.count(), 2)
+        finally:
+            page.close()
+
     def test_grid_full_manual_undo_reset_and_rules(self):
         page=self.browser.new_page(reduced_motion='reduce')
         try:
@@ -102,6 +164,12 @@ class TeachingInkBrowser(unittest.TestCase):
             for _ in range(48):page.locator('#random-location').click()
             self.assertEqual(sorted(map(int,page.locator('.square').all_text_contents())),list(range(1,50)))
             self.assertTrue(page.locator('#random-location').is_disabled())
+            page.keyboard.press('Enter')
+            self.assertEqual(page.locator('[data-called=true]').count(),49)
+            page.keyboard.press('Backspace')
+            self.assertEqual(page.locator('[data-called=true]').count(),48)
+            page.keyboard.press('Enter')
+            self.assertEqual(page.locator('[data-called=true]').count(),49)
             page.locator('#undo').click();self.assertEqual(page.locator('[data-called=true]').count(),48)
             page.locator('#reset').click();page.locator('#cancel-reset').click();self.assertEqual(page.locator('[data-called=true]').count(),48)
             page.locator('#reset').click();page.locator('#confirm-reset').click();self.assertEqual(page.locator('[data-called=true]').count(),0)
