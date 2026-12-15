@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Sign-in and offline access v1.27
+
+[Issue #261](https://github.com/vyr66mbzmh-debug/Luisa/issues/261) tracks the admin-to-user login link, individual user and room usage resets, the first sign-in after reset and automatic classroom downloads. Requirements gathering is open.
+
 ## Paper preparation and account management v1.26
 
 [Issue #259](https://github.com/vyr66mbzmh-debug/Luisa/issues/259) tracks reusable exams, private class printing, paper history, classroom access and administration.

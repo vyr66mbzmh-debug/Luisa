@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-15",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -8365,6 +8365,66 @@
       ],
       "evidence": [
         "GitHub issue #259"
+      ]
+    },
+    {
+      "id": "P127-01",
+      "requirement": "Add a User login link to the admin login page.",
+      "scope": "Admin sign-in",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "The link opens the standard user sign-in page without requiring an admin sign-in."
+      ],
+      "evidence": [
+        "GitHub issue #261"
+      ]
+    },
+    {
+      "id": "P127-02",
+      "requirement": "Let an administrator reset usage for a single user or room.",
+      "scope": "Account management",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "Limit the reset to the selected account. Confirm the exact scope before implementation. The proposed reset ends active sessions and releases any room device binding while preserving credentials, saved work and history."
+      ],
+      "evidence": [
+        "GitHub issue #261"
+      ]
+    },
+    {
+      "id": "P127-03",
+      "requirement": "After a usage reset, take the selected user or room to the Luisa home page on their next successful sign-in.",
+      "scope": "Sign-in routing",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "Test both account types with a previously open resource or saved return address. The home page takes priority on that first sign-in. Unrelated accounts are unaffected."
+      ],
+      "evidence": [
+        "GitHub issue #261"
+      ]
+    },
+    {
+      "id": "P127-04",
+      "requirement": "Start offline downloads automatically when a room signs in.",
+      "scope": "Classroom offline access",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "No manual visit to Downloads is needed. Reuse unchanged files and resume interrupted downloads across navigation. After completion, disconnect the network and verify that the installed app opens the home page and downloaded resources offline."
+      ],
+      "evidence": [
+        "GitHub issue #261"
       ]
     }
   ]

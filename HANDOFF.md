@@ -10,6 +10,10 @@ The classroom sign-in accepts one board at a time. In Account management, removi
 See [issue #259](https://github.com/vyr66mbzmh-debug/Luisa/issues/259) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## Pending v1.27 requirements · 15 December 2026
+
+[Issue #261](https://github.com/vyr66mbzmh-debug/Luisa/issues/261) records P127-01 through P127-04. Continue gathering requirements before implementation. Confirm whether resetting usage means ending sessions and releasing the room device slot, with saved history intact. The next login must open Home. Include a User login link on admin sign-in and automatic room downloads. No accounts, application code or deployments changed.
+
 ## Tooling, access and where everything lives
 
 Everything needed to import papers, build, test, land, deploy, verify, archive and report a release is in this repository (OPS-064). Only private values stay outside Git (OPS-065).
