@@ -40,7 +40,7 @@ class Archive(unittest.TestCase):
         self.assertEqual(action('reset-usage/rooms',identifier='Room_ZZ').status_code,303)
         self.assertEqual(status(),[401,204])
         rooms[0],response=f.sign_in('ZZ','Example-test-room','/login?next=/papers.html')
-        self.assertEqual(response.location,'/')
+        self.assertEqual(response.location,'/#home')
         self.assertEqual(f.sign_in('ZZ','Example-test-room')[1].status_code,409)
         self.assertEqual(action('all-rooms/logout',confirm='logout').status_code,303)
         self.assertEqual(status(),[401,401])
@@ -135,8 +135,12 @@ class Archive(unittest.TestCase):
             c.row_factory=sqlite3.Row
             for table in ('pupil_papers','staff_papers'):
                 c.execute('DROP TABLE '+table)
+            for table in ('accounts','staff_accounts'):
+                c.execute('ALTER TABLE '+table+' DROP COLUMN home_once')
             group_schema.migrate(c)
             group_schema.migrate(c)
+            self.assertEqual(c.execute('SELECT home_once FROM accounts WHERE school_number=?',('02341',)).fetchone()[0],0)
+            c.execute('SELECT home_once FROM staff_accounts')
             self.assertEqual(c.execute('SELECT COUNT(*) FROM staff_papers').fetchone()[0],0)
         csrf=f.page_preferences(pupil)['csrf']
         q=[f'exam/edexcel-9ma0-01-2025-june/q{i}' for i in range(150)]

@@ -7,7 +7,7 @@ def migrate(conn, absolute_seconds):
     conn.execute("INSERT OR IGNORE INTO signin_policy VALUES(1, CURRENT_DATE)")
     for table, key, session_key in (('accounts','school_number','school_number'), ('staff_accounts','username','staff_username')):
         columns = {row['name'] for row in conn.execute(f'PRAGMA table_info({table})')}
-        for name, declaration in [('home_once','INTEGER NOT NULL DEFAULT 0'), ('signins','INTEGER NOT NULL DEFAULT 0'), ('latest_session','TEXT'), ('session_ended','TEXT'), ('session_expired','INTEGER DEFAULT 0')]:
+        for name, declaration in [('signins','INTEGER NOT NULL DEFAULT 0'), ('latest_session','TEXT'), ('session_ended','TEXT'), ('session_expired','INTEGER DEFAULT 0')]:
             if name not in columns:
                 conn.execute(f'ALTER TABLE {table} ADD COLUMN {name} {declaration}')
         # Covers logout, replacement, credential resets and administrative revocation.

@@ -2,6 +2,9 @@
 def migrate(conn):
     # Shared by fresh setup and the ADA upgrade before the service switches.
     for prefix, account, key in [('pupil','accounts','school_number'), ('staff','staff_accounts','username')]:
+        # ADA upgrades call this migration before switching the service.
+        if not any(row['name']=='home_once' for row in conn.execute(f'PRAGMA table_info({account})')):
+            conn.execute(f'ALTER TABLE {account} ADD COLUMN home_once INTEGER NOT NULL DEFAULT 0')
         conn.execute(f"""CREATE TABLE IF NOT EXISTS {prefix}_papers (
             owner TEXT NOT NULL REFERENCES {account}({key}) ON DELETE CASCADE,
             paper_id TEXT NOT NULL, payload TEXT NOT NULL, updated TEXT NOT NULL,
