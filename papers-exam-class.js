@@ -5,7 +5,7 @@
   const box=$('class-print');
   if (!box) return;
   const meta=document.querySelector('meta[name="luisa-preferences"]');
-  const selected=new Map(), checked=new Set();
+  const selected=new Map(), checked=new Set(), supplied=new Map();
   let classes=[],mode=0,loading=false;
   const notice=t=>{$('class-note').textContent=t};
   const on=(id,event,cb)=>$(id).addEventListener(event,cb);
@@ -19,9 +19,9 @@
   }
   const mark=(group,p,yes)=>{
     if(!yes)selected.delete(p.number);
-    else if(!selected.has(p.number))selected.set(p.number,{...p,group:group.code});
+    else if(!selected.has(p.number))selected.set(p.number,{...p,group:group.code,year:group.year});
   };
-  function draw(){
+  function draw(notifyYear=true){
     const scroll=$('class-choices').scrollTop;
     $('class-choices').replaceChildren();$('class-picked').replaceChildren();
     $('exam-class').hidden=mode===1;$('class-find').hidden=mode!==2;
@@ -47,21 +47,49 @@
       b.onclick=()=>{selected.delete(p.number);if(mode===1){mode=2;checked.clear()}draw()};
       $('class-picked').append(b);
     }
+    $('class-missing').replaceChildren();
+    for(const p of selected.values()){
+      if(p.surname!=='' || !$('class-personal').checked)continue;
+      const row=document.createElement('label'), input=document.createElement('input');
+      row.className='field';
+      input.type='text';input.maxLength=80;input.autocomplete='off';
+      input.value=supplied.get(p.number)||'';
+      input.oninput=()=>supplied.set(p.number,input.value.trim());
+      row.append('Surname for '+p.preferred+' · '+p.group+' (this paper only)',input);
+      $('class-missing').append(row);
+    }
+    const years=new Set([...selected.values()].map(p=>p.year));
+    if(mode===1)for(const g of classes)if(checked.has(g.code))years.add(g.year);
+    if(!mode&&cls())years.add(cls().year);
+    $('exam-year-warning').hidden=years.size<2;
+    if(notifyYear)document.dispatchEvent(new CustomEvent('luisa-exam-year',{detail:years.size>1?'Sixth Form':[...years][0]||''}));
     $('class-choices').scrollTop=scroll;
     $('class-total').textContent='Current selection ('+selected.size+')';
-    notice($('class-personal').checked?(selected.size?selected.size+' named papers · Download the ZIP from the preview.':'Select pupils or untick individual papers.'):'One unnamed paper.');
+    notice($('class-personal').checked?(selected.size?selected.size+' named papers · Choose a pupil in the preview or download the class set.':'Select pupils or untick individual papers.'):'One unnamed paper.');
   }
-  function reset(){
-    selected.clear();checked.clear();$('class-find').value='';$('exam-class').value='';
-    $('class-personal').checked=false;mode=0;draw();
+  function reset(notifyYear=true){
+    selected.clear();checked.clear();supplied.clear();$('class-find').value='';$('exam-class').value='';
+    $('class-personal').checked=false;mode=0;draw(notifyYear);
   }
   const ada = new URL('https://adazmq.marlboroughcollege.org/AL/exam-classes.html');
   const direct = document.querySelector('meta[name="exam-teacher"]');
   let popup, watcher;
   function accept(groups) {
-    if(!Array.isArray(groups)||!groups.length){notice('No classes are assigned to this teacher.');return}
-    classes=groups;
-    $('exam-class').replaceChildren(new Option('Choose a class',''),...classes.map(g=>new Option(g.label,g.code)));
+    if(!Array.isArray(groups))return;
+    classes=groups.filter(g=>/^(L6|U6)/i.test(g.code)).map(g=>({
+      ...g,year:g.code.slice(0,2).toUpperCase(),
+      members:g.members.map(p=>({...p,name:[p.preferred,p.surname].filter(Boolean).join(' ')}))
+    })).sort((a,b)=>Number(Boolean(b.own))-Number(Boolean(a.own))||a.label.localeCompare(b.label,'en',{numeric:true}));
+    if(!classes.length){notice('No A-level classes are available.');return}
+    const options=[new Option('Choose a class','')];
+    classes.forEach((g,i)=>{
+      if(i&&classes[i-1].own&&!g.own){
+        const separator=new Option('── Other A-level classes ──','');
+        separator.disabled=true;options.push(separator);
+      }
+      options.push(new Option(g.label,g.code));
+    });
+    $('exam-class').replaceChildren(...options);
     $('class-controls').hidden=false;
     draw();
   }
@@ -110,7 +138,8 @@
       else disconnect();
     });
     window.addEventListener('pagehide',()=>{
-      disconnect();classes=[];reset();
+      // Reuse may already have written the incoming paper to session storage.
+      disconnect();classes=[];reset(false);
       $('exam-class').replaceChildren();
       $('class-controls').hidden=$('class-content').hidden=true;
       $('class-open').setAttribute('aria-expanded','false');
@@ -125,10 +154,14 @@
     if(!mode){selected.clear();for(const p of cls()?.members||[])mark(cls(),p,true)}
     $('class-find').value='';draw();
   });
-  on('class-find','input',draw);on('class-personal','change',draw);on('class-clear','click',reset);
+  on('class-find','input',draw);on('class-personal','change',draw);on('class-clear','click',()=>reset());
   window.LuisaClassPrint={reset,recipients(){
     if(!$('class-personal').checked)return [];
     if(!selected.size)throw Error('Choose pupils for individual papers or untick the option.');
-    return [...selected.values()];
+    return [...selected.values()].map(p=>{
+      const surname=p.surname||supplied.get(p.number);
+      if(!surname||!p.preferred)throw Error('Complete the missing surname in Choose classes and pupils before printing.');
+      return {...p,surname,name:p.preferred+' '+surname};
+    }).sort((a,b)=>a.surname.localeCompare(b.surname,'en')||a.name.localeCompare(b.name,'en'));
   }};
 })();

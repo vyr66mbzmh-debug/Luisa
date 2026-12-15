@@ -113,7 +113,10 @@ def set_lists(blob, resolve):
                 while n<len(surname) and any(other is not pupil and normal(other['preferred'])==normal(pupil['preferred']) and normal(other['initials'][:n])==normal(surname[:n]) for other in members):
                     n+=1
                 pupil['_minimal']=surname[:n]
-            for pupil in members:pupil['initials']=pupil.pop('_minimal')
+            for pupil in members:
+                if code.startswith(('L6-', 'U6-')):
+                    pupil['exam_surname'] = pupil['initials']
+                pupil['initials'] = pupil.pop('_minimal')
             classes.append(dict(code=code, label=short_label(code), members=members))
     if not classes:
         raise ValueError('No supported mathematics sets found.')

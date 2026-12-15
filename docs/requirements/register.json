@@ -8564,6 +8564,118 @@
       ],
       "implementation": "implemented",
       "verification": "agent_checked"
+    },
+    {
+      "id": "P129-01",
+      "requirement": "Default exam year from recipients and warn when combining years.",
+      "scope": "Teacher exams",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #265",
+      "acceptance": [
+        "Show L6 or U6 for one year and Sixth Form for mixed years. Warn without blocking. Preserve manual year edits."
+      ],
+      "evidence": [
+        "GitHub issue #265",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P129-02",
+      "requirement": "Default the exam title from the selected topics.",
+      "scope": "Teacher exams",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #265",
+      "acceptance": [
+        "Remove chapter numbers. Use one topic plus ‘topic test’, two joined by ‘and’ plus ‘test’, or ‘Maths Assessment’ for three or more. Preserve manual edits."
+      ],
+      "evidence": [
+        "GitHub issue #265",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P129-03",
+      "requirement": "Use A-level classes and preferred names with surnames for individual papers.",
+      "scope": "Teacher exams",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #265",
+      "acceptance": [
+        "Teacher’s own classes first in single class, then a separator and other permitted A-level classes. No Shell, Remove or Hundred. Enforce teacher access and deduplicate pupils."
+      ],
+      "evidence": [
+        "GitHub issue #265",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P129-04",
+      "requirement": "Set answer space per question and show a live paper summary.",
+      "scope": "Teacher exams",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #265",
+      "acceptance": [
+        "Suggest one or two pages automatically, with per-question overrides. Show marks, estimated time, question and page counts. Preserve settings on reorder and reuse."
+      ],
+      "evidence": [
+        "GitHub issue #265",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P129-05",
+      "requirement": "Preview one selected pupil and print a combined class PDF.",
+      "scope": "Teacher exams",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #265",
+      "acceptance": [
+        "Use the same personalised rendering with barcode for preview, individual ZIP and alphabetical PDF. Start each pupil on a fresh duplex sheet and offer one unnamed barcode-free spare."
+      ],
+      "evidence": [
+        "GitHub issue #265",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P129-06",
+      "requirement": "Keep mark schemes in sync with current question order.",
+      "scope": "Teacher exams",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #265",
+      "acceptance": [
+        "Reorder, swap or remove questions and renumber both outputs. One unnamed mark scheme only, independent of the recipient list."
+      ],
+      "evidence": [
+        "GitHub issue #265",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P129-07",
+      "requirement": "Allow Space alongside Enter for the Pirate Game.",
+      "scope": "Pirate Game",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #265",
+      "acceptance": [
+        "Use the existing draw button. One draw per press. Prevent scrolling during gameplay and preserve focus, touch and Backspace behaviour."
+      ],
+      "evidence": [
+        "GitHub issue #265",
+        "tests/teaching_ink_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
     }
   ]
 }

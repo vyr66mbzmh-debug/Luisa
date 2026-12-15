@@ -440,3 +440,10 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-p127-10'></a>P127-10 | Default the teacher exam month and year to the current month and year. | Build a paper | implemented | agent_checked |
 | <a name='req-p128-01'></a>P128-01 | Tap Random location or press Enter to call the next square in the Pirate Game. | Pirate Game | implemented | agent_checked |
 | <a name='req-p128-02'></a>P128-02 | Tap Undo or press Backspace to reverse the latest call, including a square chosen by hand. | Pirate Game | implemented | agent_checked |
+| <a name='req-p129-01'></a>P129-01 | Default exam year from recipients and warn when combining years. | Teacher exams | implemented | agent_checked |
+| <a name='req-p129-02'></a>P129-02 | Default the exam title from the selected topics. | Teacher exams | implemented | agent_checked |
+| <a name='req-p129-03'></a>P129-03 | Use A-level classes and preferred names with surnames for individual papers. | Teacher exams | implemented | agent_checked |
+| <a name='req-p129-04'></a>P129-04 | Set answer space per question and show a live paper summary. | Teacher exams | implemented | agent_checked |
+| <a name='req-p129-05'></a>P129-05 | Preview one selected pupil and print a combined class PDF. | Teacher exams | implemented | agent_checked |
+| <a name='req-p129-06'></a>P129-06 | Keep mark schemes in sync with current question order. | Teacher exams | implemented | agent_checked |
+| <a name='req-p129-07'></a>P129-07 | Allow Space alongside Enter for the Pirate Game. | Pirate Game | implemented | agent_checked |

@@ -110,3 +110,9 @@
  .builder-grid:has(.paper-tabs){grid-template-columns:minmax(0,1fr)}
  .builder-grid:has(.paper-tabs) .panel{min-width:0}
 }
+.exam-move select{width:auto;max-width:100%;min-height:36px;font-size:.88rem;color:#143450;border:1px solid #c3a468;border-radius:5px;background:white;padding:5px}
+#class-missing label{max-width:30rem;margin:.65rem 0}
+#exam-year-warning{border-left:3px solid #ba842e;padding:.5rem .8rem;background:#fff7df;color:#633e06}
+.selected-item:has(.exam-move select){grid-template-columns:26px minmax(0,1fr) auto}
+.selected-item:has(.exam-move select) .exam-move{grid-column:2/-1;margin-left:0}
+@media(max-width:850px){.selected-item:has(.exam-move select){grid-template-columns:22px minmax(0,1fr)}}

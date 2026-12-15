@@ -53,14 +53,16 @@
 <button id="pupil-mode" type="button" aria-pressed="true">Pupil</button>
 <details id="papers-exam" class="exam-panel">
 <summary aria-label="Teacher">Teacher<small class="visually-hidden">Teachers only</small></summary>
-<section id="class-print" hidden><button class="quiet" type="button" aria-expanded="false" id="class-open">Choose classes and pupils</button><p class="help">Optional · Produce individual papers with a school-number barcode at the foot of each page. Download all PDFs in one ZIP.</p><div id="class-content" hidden>
+<section id="class-print" hidden><button class="quiet" type="button" aria-expanded="false" id="class-open">Choose classes and pupils</button><p class="help">Optional · Produce individual papers with a school-number barcode at the foot of each page. Preview one pupil, download a class PDF or save individual PDFs in a ZIP.</p><div id="class-content" hidden>
 <div id="class-controls" hidden>
 <div class="class-tabs"><button type="button" data-class-mode="0">Single class</button><button type="button" data-class-mode="1">Multiple classes</button><button type="button" data-class-mode="2">Individuals</button></div>
 <div class="class-grid"><div><select id="exam-class" aria-label="Class"></select><input type="search" id="class-find" aria-label="Find a pupil" placeholder="Find a pupil"><div id="class-choices"></div></div>
 <div><strong id="class-total"></strong><div id="class-picked"></div><button type="button" class="quiet" id="class-clear">Clear selection</button></div></div>
+<div id="class-missing"></div>
 <label><input id="class-personal" type="checkbox"> Produce individual papers</label>
 <p class="help">One copy per pupil, including their name and a school-number barcode. Recipients stay out of saved templates.</p></div>
 <p id="class-note" class="help" role="status"></p></div></section>
+<p class="help error" id="exam-year-warning" role="alert" hidden>You have selected pupils from both L6 and U6. Check that this paper is suitable for both years before printing.</p>
 <p class="help">Exam paper has its own draft, kept separately from your practice paper. While it is open, the question browser and generators offer only questions with a mark scheme.</p>
 <div class="exam-fields">
 <label class="field" for="papers-exam-year">Year group<input id="papers-exam-year" type="text" autocomplete="off" placeholder="e.g. L6"></label>
@@ -80,7 +82,7 @@
 <p id="papers-exam-target-report" class="help" aria-live="polite" hidden></p>
 </fieldset>
 <p id="papers-exam-order-warning" class="help error" aria-live="polite" hidden></p>
-<label class="field" for="exam-stride">Answer space<select id="exam-stride"><option value="1">1 page per question</option><option value="2" selected>2 pages per question</option></select></label>
+<p class="help">Each question has an automatic page allowance. Change it beside the question in your selection.</p>
 
 <fieldset class="exam-content"><legend>Print</legend>
 <label><input type="radio" name="papers-exam-content" value="questions" checked> Questions only</label>

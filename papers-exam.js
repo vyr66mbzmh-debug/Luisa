@@ -124,12 +124,21 @@
     return sheet;
   }
 
+  function suggestedPages(row) {
+    const prompt=(row.contextHtml||'')+(row.question||'');
+    const length=prompt.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().length;
+    return row.marks>=7 || length>650 || (row.marks>=4 && /<(img|svg|table)\b/i.test(prompt)) ? 2 : 1;
+  }
+  function allowance(row, overrides) {
+    const manual=overrides[row.id];
+    return manual===1||manual===2 ? manual : suggestedPages(row);
+  }
+
   async function create(rows, options = {}) {
     if (!Array.isArray(rows) || !rows.length) throw Error('Select at least one question first.');
     if (new Set(rows.map(row => row.canonicalId || row.id)).size !== rows.length) throw Error('A paper cannot contain duplicate questions.');
     if (rows.some(row => !row.id || !row.question)) throw Error('Every selected question needs its original prompt.');
-    const stride = Number(options.stride) === 1 ? 1 : 2;
-    const recipients = options.recipients || [];
+    const recipients = options.content==='scheme' ? [] : options.recipients || [];
     const choice = options.content ?? 'questions';
     if (!CONTENTS.includes(choice)) throw Error('Choose Questions only, Mark scheme only or Questions and mark scheme.');
     const withQuestions = choice !== 'scheme', withScheme = choice !== 'questions';
@@ -243,9 +252,10 @@
           if (overflows(body) || wideContent(holder)) warnings.push(`Question ${number} (${row.sourceLabel || row.id}) has an indivisible expression or figure that does not fit a full page at readable size.`);
           hasContent = true;
         }
-        // Two pages per question; longer questions round up to an even count so each starts on an odd page.
+        // Old direct callers keep their fixed layout. New exams choose per question.
+        const stride=options.pageOverrides ? allowance(row,options.pageOverrides) : Number(options.stride)===1 ? 1 : 2;
         const finish = () => {
-          while (stride===2 && (own.length < 2 || own.length % 2)) { const blank = newPage(); blank.parentElement.classList.add('exam-blank-page'); own.push(blank); }
+          while (own.length < stride || (!options.pageOverrides && stride===2 && own.length % 2)) { const blank = newPage(); blank.parentElement.classList.add('exam-blank-page'); own.push(blank); }
           own.forEach((page, index) => { if (index >= own.indexOf(body)) answerLines(page); });
           const last = own.at(-1);
           last.append(element(doc, 'p', 'question-total', `(Total for Question ${number} is ${plural(row.marks, 'mark')})`));
@@ -254,10 +264,10 @@
         };
         let last = finish();
         if (overflows(last)) {
-          // Content filled the final page: the totals move to the next pair of pages.
+          // Content filled the final page: provide extra room rather than losing a line.
           last.querySelectorAll('.question-total, .paper-end-rule, .paper-total').forEach(node => node.remove());
           body = own.at(-1);
-          for (let k = 0; k < stride; k++) { const blank = newPage(); blank.parentElement.classList.add('exam-blank-page'); own.push(blank); }
+          for (let k = 0; k < (options.pageOverrides ? 1 : stride); k++) { const blank = newPage(); blank.parentElement.classList.add('exam-blank-page'); own.push(blank); }
           own.forEach(page => page.querySelector('.answer-lines')?.remove());
           last = finish();
           if (overflows(last)) warnings.push(`Question ${number} totals do not fit on its final page.`);
@@ -331,14 +341,12 @@
         const list = element(doc, 'ul', 'print-errors'); [...new Set(warnings)].forEach(warning => list.append(element(doc, 'li', '', warning))); toolbar.append(list);
         return {window: win, pageCount: total, schemePageCount: schemePages.length, warnings: [...new Set(warnings)], ready: false};
       }
-      if (withQuestions && recipients.length) {
-        window.LuisaExamExport.duplicate(pages,recipients);
-        window.LuisaExamExport.addDownload(win,pages,recipients,options.title || 'Exam',toolbar,status);
-      }
       ready = true;
       const parts = withQuestions ? `front page and ${total} A4 pages${withScheme ? `, then ${schemePages.length} mark scheme pages` : ''}` : `mark scheme only, ${schemePages.length} A4 pages`;
       status.textContent = `${rows.length} questions · ${totals.marks} marks · ${totals.minutes} minutes · ${parts}. Choose A4, 100% scale and turn off browser headers and footers in the print dialog.`;
-      if (withQuestions && recipients.length) status.textContent = recipients.length+' named copies · '+(total+1)+' A4 pages each. The ZIP omits the mark scheme and duplex separator pages.';
+      if (withQuestions && recipients.length) {
+        window.LuisaExamExport.setup(win,pages,recipients,options.title || 'Exam',toolbar,status);
+      }
       printButton.disabled = false; printButton.onclick = () => win.print();
       return {window: win, pageCount: total, schemePageCount: schemePages.length, warnings: [], ready: true};
     } catch (error) {
@@ -398,6 +406,23 @@
   try { saved = JSON.parse(sessionStorage.getItem(storageKey)) || resume?.get('exam') || {}; } catch (_) { saved = resume?.get('exam') || {}; }
   $('papers-exam-title').value = saved.title ?? 'Maths Assessment';
   $('papers-exam-year').value = saved.yearGroup ?? '';
+  let titleEdited = saved.titleEdited ?? Boolean(saved.title && saved.title!=='Maths Assessment');
+  let yearEdited = saved.yearEdited ?? Boolean(saved.yearGroup);
+  const overrides = new Map(Object.entries(saved.pageOverrides||{}));
+  function updateTitle() {
+    if(titleEdited || builder.mode()!=='exam')return;
+    const topics=builder.topicTitles().map(t=>t.replace(/^\s*(?:chapter\s+)?\d+\s*(?:[.:–—-]\s*|\s+)/i,'').trim());
+    $(fields.title).value=topics.length===1 ? topics[0]+' topic test' :
+      topics.length===2 ? topics.join(' and ')+' test' : 'Maths Assessment';
+  }
+  document.addEventListener('luisa-exam-year',event=>{
+    if(yearEdited||builder.mode()!=='exam'||$(fields.yearGroup).value===event.detail)return;
+    $(fields.yearGroup).value=event.detail;
+    save();
+  });
+  function pageOverrides() {
+    return Object.fromEntries(builder.snapshot().filter(row=>overrides.has(row.id)).map(row=>[row.id,overrides.get(row.id)]));
+  }
   const month = $('papers-exam-month');
   let monthEdited = saved.monthEdited === true && typeof saved.monthYear === 'string';
   function currentMonth() { if (!monthEdited) month.value = monthYear(); }
@@ -408,7 +433,9 @@
   });
   $('papers-clear').addEventListener('click', () => {
     if (!$('papers-exam').open) return;
-    monthEdited = false;
+    monthEdited = titleEdited = yearEdited = false;
+    overrides.clear();
+    updateTitle();
     currentMonth();
     window.LuisaClassPrint?.reset();
     save();
@@ -417,8 +444,6 @@
   document.addEventListener('visibilitychange', currentMonth);
   $('pupil-mode').onclick = () => { $('papers-exam').open = false; };
   // PAP-067-8: today's date unless the teacher typed or cleared the field in this session.
-  $('exam-stride').value = saved.stride === '1' ? '1' : '2';
-  $('exam-stride').addEventListener('change', save);
   let dateEdited = saved.dateEdited === true;
   $('papers-exam-date').value = dateEdited ? saved.date ?? '' : todayLabel();
   $('papers-exam-instructions').value = saved.instructions ?? defaultInstructions;
@@ -452,7 +477,9 @@
   window.LuisaExamSettings = () => {
     const state = Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(id).value]));
     state.printContent = chosenContent();
-    state.stride = $('exam-stride').value;
+    state.pageOverrides = pageOverrides();
+    state.titleEdited = titleEdited;
+    state.yearEdited = yearEdited;
     state.monthEdited = monthEdited;
     state.dateEdited = dateEdited;
     return state;
@@ -471,6 +498,7 @@
       ? `Target ${minutes} minutes (+${extraMinutes(minutes)} minutes extra time): about ${Math.ceil(minutes * 5 / 6)} marks, within ±${TOLERANCE} minutes.` : 'Enter a whole number of minutes.';
   }
   function refresh() {
+    updateTitle();
     const rows = examSelection();
     const totals = paperTotals(rows), busy = builder.busy();
     const candidates = examPool();
@@ -485,6 +513,11 @@
     $('papers-exam-summary').textContent = !rows.length ? 'Select questions to build an exam paper.'
       : totals.unknown.length ? `${plural(totals.unknown.length, 'selected question')} without known marks cannot go in an exam paper.`
       : `${plural(rows.length, 'question')} · ${totals.marks} marks · Time: ${totals.minutes} minutes (+${totals.extra} minutes extra time)`;
+    if(rows.length&&!totals.unknown.length){
+      const settings=pageOverrides();
+      const pages=1+rows.reduce((count,row)=>count+allowance(row,settings),0);
+      $('papers-exam-summary').textContent += ' · '+pages+' pages per paper including cover (estimated)';
+    }
     const selected = builder.snapshot();
     const unmarked = selected.filter(row => !includeInExam(row)).length;
     if (unmarked) $('papers-exam-summary').textContent += ' ' + plural(unmarked, 'practice-paper question') + ' excluded from this exam because of its source or marking status.';
@@ -498,11 +531,30 @@
   function decorate(rows) {
     const items = [...document.querySelectorAll('#papers-selected > li.selected-item')];
     items.forEach((li, index) => {
-      if (li.querySelector('.exam-move')) return;
+      const existing=li.querySelector('.exam-move');
+      if(existing && Boolean(existing.querySelector('select'))===(builder.mode()==='exam'&&Boolean(includeInExam(rows[index])))){
+        const select=existing.querySelector('select');
+        if(select)select.disabled=builder.busy();
+        return;
+      }
+      existing?.remove();
       const id = rows[index]?.id; if (!id) return;
       const group = document.createElement('span'); group.className = 'exam-move';
       // Shown in the same grid cell as the move buttons so the selection layout is unchanged.
       if (!includeInExam(rows[index])) group.append(Object.assign(document.createElement('span'), {className: 'exam-no-scheme', textContent: 'Not available for exams'}));
+      if(builder.mode()==='exam'&&includeInExam(rows[index])){
+        const select=document.createElement('select');
+        const suggested=suggestedPages(rows[index]);
+        select.setAttribute('aria-label','Answer space for question '+(index+1));
+        select.append(new Option('Auto · '+plural(suggested,'page'),''),new Option('1 page','1'),new Option('2 pages','2'));
+        select.value=String(overrides.get(id)||'');
+        select.disabled=builder.busy();
+        select.onchange=()=>{
+          if(select.value)overrides.set(id,Number(select.value));else overrides.delete(id);
+          save();refresh();builder.remember();
+        };
+        group.append(select);
+      }
       for (const [label, delta] of [['Move up', -1], ['Move down', 1]]) {
         const button = document.createElement('button'); button.type = 'button'; button.className = 'quiet'; button.textContent = label;
         button.dataset.examMove = String(delta); button.dataset.id = id; button.disabled = builder.busy() || (delta < 0 ? index === 0 : index === rows.length - 1);
@@ -519,7 +571,12 @@
     [rows[index], rows[to]] = [rows[to], rows[index]];
     builder.arrange(rows, `Question moved to position ${to + 1}. Order is now As selected.`);
   });
-  for (const id of Object.values(fields)) $(id).addEventListener('input', () => { save(); if (id === fields.targetMinutes) targetPreview(); });
+  for (const id of Object.values(fields)) $(id).addEventListener('input', () => {
+    if(id===fields.title)titleEdited=true;
+    if(id===fields.yearGroup)yearEdited=true;
+    save();
+    if (id === fields.targetMinutes) targetPreview();
+  });
   for (const source of document.querySelectorAll('.source-choice input')) {
     source.addEventListener('change', () => { proposal = null; accept.hidden = true; syncExamBrowse(); refresh(); });
   }
@@ -578,7 +635,7 @@
     const choice = chosenContent();
     builder.status(choice === 'scheme' ? 'Preparing the mark scheme…' : 'Preparing the exam paper…');
     try {
-      const options = {...Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(id).value])), content: choice, stride: $('exam-stride').value,
+      const options = {...Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(id).value])), content: choice, pageOverrides: pageOverrides(),
         recipients: choice==='scheme' ? [] : window.LuisaClassPrint?.recipients() || []};
       save();builder.remember(true);
       const result = await create(rows, options);

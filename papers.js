@@ -286,6 +286,7 @@
   }
   // Narrow hook for the teacher-only exam paper (papers-exam.js), which uses the same selection.
   window.LUISA_PAPERS_BUILDER = Object.freeze({
+    topicTitles: () => [...chosenTopics].map(key=>chapters.get(key)?.title).filter(Boolean),
     remember, snapshot: printSnapshot, busy: () => Boolean(operation) || printing, status,
     async run(task) {
       if (!selected.length || operation || printing) return;

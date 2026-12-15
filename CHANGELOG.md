@@ -1,3 +1,11 @@
+## Luisa v1.29
+
+- Teacher exams suggest a title from the selected topics and a year from your classes. Mixed L6 and U6 selections show a warning. Your own title and year take priority.
+- The A-level class picker lists your classes first. Named covers use preferred names and surnames. You can fill a missing surname in the picker for this paper.
+- Question length, diagrams and marks guide the page allowance. Override it beside any question. The summary includes questions, marks, time and estimated pages including the cover.
+- Preview a selected pupil, download an alphabetical duplex class PDF or a ZIP of named papers, or save one blank copy. Each pupil starts on a new sheet. One unnamed mark scheme follows the current question order.
+- In the Pirate Game, press Space or Enter to draw a square and Backspace to undo. Touch controls still work.
+
 ## Luisa v1.28
 
 - Tap Random location or press Enter to call the next square in the Pirate Game.

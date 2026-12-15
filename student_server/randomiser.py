@@ -42,6 +42,8 @@ def validate_classes(classes):
                 raise ValueError('Each pupil needs a unique five-digit school number within the class.')
             numbers.add(number)
             pupil['preferred'] = clean(pupil['preferred'])
+            if 'exam_surname' in pupil:
+                pupil['exam_surname'] = clean(pupil['exam_surname'])
             pupil['initials'] = clean(pupil.get('initials', '—'), 80)
     return classes
 
@@ -156,8 +158,8 @@ h1{font:2rem Georgia;border-bottom:2px solid #bc985b}
 button{background:#143450;color:white;padding:.8em 1.3em;font:inherit;border:none;border-radius:6px}</style>
 <h1>Luisa · Individual papers</h1>
 <p>Signed in as <strong>{{ username }}</strong></p>
-<p>Allow the Luisa paper builder at fmq-6d9.pages.dev to use your assigned classes,
-pupil names and school numbers for this tab? Pupil details stay out of saved papers.</p>
+<p>Allow the Luisa paper builder at fmq-6d9.pages.dev to use all A-level maths classes,
+preferred names, surnames and school numbers for this tab? Pupil details stay out of saved papers.</p>
 <button id="allow">Use my classes</button> <button onclick="window.close()">Cancel</button>
 <p id="status" role="status"></p>
 <script>
@@ -184,11 +186,26 @@ button.onclick=async()=>{
     def exam_classes():
         if actor()['category'] != 'teachers':
             abort(403)
+        # Only the authenticated teacher exam picker can access all sixth-form sets.
+        # The wheel and class editor continue to use their existing assignments.
+        groups = [dict(row) for row in db().execute('SELECT * FROM picker_classes ORDER BY label,code')
+                  if row['code'].upper().startswith(('L6', 'U6'))]
+        labels = Counter(g['label'] for g in groups)
         output = []
-        for group in metadata()['classes']:
-            people = display_members(members(group['code']))
-            output.append(dict(group, members=[dict(number=p['id'], name=p['name']) for p in people]))
-        return jsonify(classes=output, teacher=actor()['username'])
+        for group in groups:
+            code = group['code']
+            label = group['label']
+            if labels[label] > 1:
+                label += ' · ' + ('Further Maths' if '-Ma-5' in code else 'Maths')
+            people = db().execute('''SELECT p.number,p.preferred,s.surname FROM picker_members m
+                JOIN picker_pupils p USING(number) LEFT JOIN exam_surnames s USING(number)
+                WHERE m.code=? ORDER BY s.surname COLLATE NOCASE,p.preferred,p.number''', (code,))
+            output.append(dict(code=code, label=label, year=code[:2].upper(), own=permitted(group),
+                               members=[dict(number=p['number'], preferred=p['preferred'],
+                                             surname=p['surname'] or '') for p in people]))
+        response = jsonify(classes=sorted(output, key=lambda g: not g['own']), teacher=actor()['username'])
+        response.headers['Cache-Control'] = 'private, no-store'
+        return response
 
     @app.get('/randomiser/meta')
     @eligible
@@ -258,6 +275,9 @@ button.onclick=async()=>{
             for pupil in item['members']:
                 c.execute('INSERT INTO picker_pupils VALUES(?,?,?,?) ON CONFLICT(number) DO UPDATE SET preferred=CASE WHEN picker_pupils.manual=1 AND excluded.manual=0 THEN picker_pupils.preferred ELSE excluded.preferred END,initials=CASE WHEN picker_pupils.manual=1 AND excluded.manual=0 THEN picker_pupils.initials ELSE excluded.initials END,manual=MAX(picker_pupils.manual,excluded.manual)',
                           (pupil['number'], pupil['preferred'], pupil['initials'], int(manual or pupil.get('confirmed', False))))
+                if pupil.get('exam_surname') and item['code'].upper().startswith(('L6','U6')):
+                    c.execute('INSERT INTO exam_surnames VALUES(?,?) ON CONFLICT(number) DO UPDATE SET surname=excluded.surname',
+                              (pupil['number'], pupil['exam_surname']))
                 c.execute('INSERT INTO picker_members VALUES(?,?)', (item['code'], pupil['number']))
             c.execute('DELETE FROM picker_rounds WHERE code=?', (item['code'],))
 

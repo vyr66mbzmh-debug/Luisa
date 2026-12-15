@@ -48,3 +48,8 @@
 .exam-personal .exam-footer{height:10mm}
 .exam-code{position:absolute;bottom:7mm;right:14mm;line-height:0;background:white}
 .exam-code svg{width:40mm;height:9mm}
+.exam-downloads{display:flex;align-items:center;gap:9px;flex-wrap:wrap;flex-basis:100%;border-top:1px solid #ffffff38;padding-top:10px}
+.exam-downloads select{max-width:min(100%,24rem);border-radius:5px;border:1px solid #dbb771;padding:10px;background:white;color:#102b43;font:inherit}
+.exam-downloads button:first-of-type{background:#f1dfb9;border-color:#dbb771}
+.exam-personal .exam-name-blank{overflow-wrap:anywhere}
+@media screen and (max-height:650px){.print-toolbar:has(.exam-downloads){position:static}}
