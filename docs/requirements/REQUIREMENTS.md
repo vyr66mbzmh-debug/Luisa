@@ -438,3 +438,5 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-p127-08'></a>P127-08 | Teacher and Pupil tabs in Build a paper. | Build a paper | implemented | agent_checked |
 | <a name='req-p127-09'></a>P127-09 | Class and pupil selection with barcoded exam papers on ADA and Cloudflare. | Build a paper | implemented | agent_checked |
 | <a name='req-p127-10'></a>P127-10 | Default the teacher exam month and year to the current month and year. | Build a paper | implemented | agent_checked |
+| <a name='req-p128-01'></a>P128-01 | Tap Random location or press Enter to call the next square in the Pirate Game. | Pirate Game | implemented | agent_checked |
+| <a name='req-p128-02'></a>P128-02 | Tap Undo or press Backspace to reverse the latest call, including a square chosen by hand. | Pirate Game | implemented | agent_checked |

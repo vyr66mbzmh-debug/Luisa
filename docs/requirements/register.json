@@ -8532,6 +8532,38 @@
       ],
       "implementation": "implemented",
       "verification": "agent_checked"
+    },
+    {
+      "id": "P128-01",
+      "requirement": "Tap Random location or press Enter to call the next square in the Pirate Game.",
+      "scope": "Pirate Game",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #263",
+      "acceptance": [
+        "One call per tap or press. Ignore held keys, full grids and calls during the animation. Keep keyboard access to other controls."
+      ],
+      "evidence": [
+        "GitHub issue #263",
+        "tests/teaching_ink_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P128-02",
+      "requirement": "Tap Undo or press Backspace to reverse the latest call, including a square chosen by hand.",
+      "scope": "Pirate Game",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #263",
+      "acceptance": [
+        "Undo one call per press or tap. Ignore held keys and empty grids. Preserve editing, the class picker and New game confirmation."
+      ],
+      "evidence": [
+        "GitHub issue #263",
+        "tests/teaching_ink_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
     }
   ]
 }

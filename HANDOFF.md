@@ -1,13 +1,11 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.27 -->
-## Luisa v1.27 handoff
+<!-- LUISA-REPORT-HANDOFF v1.28 -->
+## Luisa v1.28 handoff
 
-In Build a paper, select Teacher, then Choose classes and pupils. On Cloudflare, confirm the connection to your ADA teacher account in the new window. Tick Produce individual papers and use the exam preview to download the ZIP. Reusable papers exclude the recipient list.
+Tap Random location or press Enter to call the next square in the Pirate Game. Tap Undo or press Backspace to reverse the latest call, including a square chosen by hand. Holding a key does not repeat the move.
 
-The Rooms directory offers separate bulk sign-out and usage reset actions. Reset clears only the sign-in count and opens Home next time. It keeps current sessions and last-use details. A disconnected board checks access on reconnect.
-
-See [issue #261](https://github.com/vyr66mbzmh-debug/Luisa/issues/261) for verification and deployment evidence. Token counts unavailable.
+See [issue #263](https://github.com/vyr66mbzmh-debug/Luisa/issues/263) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
