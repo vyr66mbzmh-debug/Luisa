@@ -8456,6 +8456,22 @@
       "evidence": [
         "GitHub issue #261"
       ]
+    },
+    {
+      "id": "P127-07",
+      "requirement": "Always identify test accounts by the same visible name and remove them after testing unless needed for further tests.",
+      "scope": "All Luisa test accounts, every release",
+      "priority": "P1",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "origin": "Owner, GitHub issue #261",
+      "acceptance": [
+        "Use LUISA TEST as the fixed display name in every relevant admin list and detail view, including pupil and teacher accounts. A numeric login alone is insufficient. Keep test identities separate from real users and never take over an existing account.",
+        "Verify removal of test accounts and sessions after use, including failed or interrupted runs. Disabling alone is insufficient. If an account is still needed, record the remaining test privately and remove it when finished."
+      ],
+      "evidence": [
+        "GitHub issue #261"
+      ]
     }
   ]
 }

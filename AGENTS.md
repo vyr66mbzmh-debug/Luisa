@@ -10,6 +10,8 @@ These steps work with any engine or person, and need no earlier conversation:
 Vendor files (CLAUDE.md and similar) only point here.
 
 ## Privacy and authority
+P127-07 applies to every release. Always show the fixed name LUISA TEST for test accounts, including in admin lists. Never use an unlabelled numeric account or take over an existing identity. Remove test accounts and sessions after use and verify removal. If further tests require retention, record the reason privately and clean up afterwards.
+
 Never commit credentials, account usage snapshots, personal paths/contact data, unpublished source corrections or owner documents. Source materials remain read-only outside this public Git repository. Respect runtime permissions; never disguise a denied operation. Preserve unrelated changes.
 
 ## Start with small context

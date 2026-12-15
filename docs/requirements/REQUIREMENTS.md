@@ -434,3 +434,4 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-p127-04'></a>P127-04 | Start offline downloads automatically when a room signs in. | Classroom offline access | planned | not_checked |
 | <a name='req-p127-05'></a>P127-05 | Let an administrator reset usage for all rooms in one action. | Room administration | planned | not_checked |
 | <a name='req-p127-06'></a>P127-06 | Let an administrator log out all rooms in one action, independently of resetting usage. | Room administration | planned | not_checked |
+| <a name='req-p127-07'></a>P127-07 | Always identify test accounts by the same visible name and remove them after testing unless needed for further tests. | All Luisa test accounts, every release | planned | not_checked |
