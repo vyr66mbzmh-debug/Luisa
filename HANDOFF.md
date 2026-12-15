@@ -1,11 +1,13 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.28 -->
-## Luisa v1.28 handoff
+<!-- LUISA-REPORT-HANDOFF v1.29 -->
+## Luisa v1.29 handoff
 
-Tap Random location or press Enter to call the next square in the Pirate Game. Tap Undo or press Backspace to reverse the latest call, including a square chosen by hand. Holding a key does not repeat the move.
+In Build a paper, choose Teacher and select topics. Choose classes and pupils, then tick Produce individual papers. On Cloudflare, confirm your ADA teacher sign-in. Choose the page allowance beside each question or leave it on Auto. Preview one pupil before downloading the class PDF for double-sided printing, the ZIP or a single blank spare. Mark scheme only produces one unnamed copy. Reusable exams keep page choices and exclude pupil details.
 
-See [issue #263](https://github.com/vyr66mbzmh-debug/Luisa/issues/263) for verification and deployment evidence. Token counts unavailable.
+In the Pirate Game, press Space or Enter to draw a square and Backspace to undo. Touch controls still work.
+
+See [issue #265](https://github.com/vyr66mbzmh-debug/Luisa/issues/265) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

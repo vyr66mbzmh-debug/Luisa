@@ -110,9 +110,10 @@ class Archive(unittest.TestCase):
         with closing(sqlite3.connect(f.db_path)) as c,c:
             for name,role in [('tt','teachers'),('guest','external'),('Room_ZZ','rooms')]:
                 c.execute('INSERT INTO staff_accounts(username,password_hash,force_change,category) VALUES(?,?,0,?)',(name,encoded,role))
-            c.execute("""INSERT INTO picker_classes(code,label,teachers) VALUES('A','A','["tt"]'),('B','B','["other"]')""")
+            c.execute("""INSERT INTO picker_classes(code,label,teachers) VALUES('L6X','X','["tt"]'),('U6A','A','["other"]'),('H1','Hundred','["tt"]'),('S1','Shell','["tt"]'),('R9','Remove','["tt"]')""")
             c.execute("INSERT INTO picker_pupils(number,preferred,initials) VALUES('00001','Example','AB')")
-            c.execute("INSERT INTO picker_members VALUES('A','00001')")
+            c.execute("INSERT INTO picker_members VALUES('L6X','00001')")
+            c.execute("INSERT INTO exam_surnames VALUES('00001','Abel')")
         t=f.app.test_client()
         self.assertEqual(f.post_form(t,'/login',dict(email='tt',password=secret)).location,'/')
         consent=t.get('/exam-classes.html',base_url=HOST)
@@ -121,10 +122,13 @@ class Archive(unittest.TestCase):
         self.assertNotIn('00001',consent.text)
         self.assertIn('no-store',consent.headers['Cache-Control'])
         groups=t.get('/exam-classes',base_url=HOST).json['classes']
-        self.assertEqual([g['code'] for g in groups],['A'])
+        self.assertEqual([(g['code'],g['own']) for g in groups],[('L6X',True),('U6A',False)])
+        self.assertEqual(groups[0]['members'][0]['surname'],'Abel')
+        self.assertEqual(t.get('/randomiser/roster?class=U6A',base_url=HOST).status_code,403)
+        self.assertNotIn('Abel',t.get('/randomiser/roster?class=L6X',base_url=HOST).text)
         self.assertEqual(groups[0]['members'][0]['number'],'00001')
         csrf=f.page_preferences(t)['csrf']
-        item=dict(id='test-saved',state=dict(selected=['abc'],draft='exam'),used=['abc'],label='Sample',exam={'stride':'2','monthEdited':True,'monthYear':'March 2027'})
+        item=dict(id='test-saved',state=dict(selected=['abc'],draft='exam'),used=['abc'],label='Sample',exam={'pageOverrides':{'abc':2},'titleEdited':True,'yearEdited':True,'monthEdited':True,'monthYear':'March 2027'})
         self.assertEqual(t.post('/paper-history',data={'_csrf':csrf,'paper':json.dumps(item)},base_url=HOST).status_code,204)
         for category,name in [('teachers','tt'),('rooms','Room_ZZ'),('external','guest')]:
             html=f.admin.get('/admin?role='+category,base_url=HOST).text
@@ -134,7 +138,7 @@ class Archive(unittest.TestCase):
             self.assertEqual(res.status_code,303)
         with closing(sqlite3.connect(f.db_path)) as c:
             self.assertEqual(c.execute('SELECT count(*) FROM staff_papers').fetchone()[0],0)
-            self.assertEqual(c.execute("SELECT teachers FROM picker_classes WHERE code='A'").fetchone()[0],'[]')
+            self.assertEqual(c.execute("SELECT teachers FROM picker_classes WHERE code='L6X'").fetchone()[0],'[]')
 
     def test_existing_database_migration_and_long_paper(self):
         from student_server import group_schema

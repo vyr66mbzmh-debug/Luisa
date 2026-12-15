@@ -2,6 +2,7 @@
 import zipfile
 import os
 from pathlib import Path
+from playwright.sync_api import expect
 import pymupdf as fitz
 from tests import papers_print_browser as suite
 import unittest
@@ -31,11 +32,15 @@ class TeacherBatch(unittest.TestCase):
             self.assertTrue(result)
             win=opened.value
             try:
+                self.assertEqual(win.locator('.exam-code').count(),2)
+                win.locator('select').select_option('1')
+                self.assertEqual(win.locator('.exam-name-blank').inner_text(),'Tess Bell')
+                win.locator('select').select_option('all')
                 self.assertEqual(win.locator('.exam-code').count(),4)
                 self.assertEqual(win.locator('.exam-scheme-page .exam-code').count(),0)
                 with win.expect_download(timeout=30000) as pending:
                     win.locator('button',has_text='Download individual').click()
-                    win.wait_for_function("document.querySelector('.print-status').textContent.includes('ZIP')", timeout=29000)
+                    expect(win.locator('.print-status')).to_contain_text('ZIP',timeout=29000)
                     self.assertNotIn('unavailable',win.locator('.print-status').inner_text())
                 with zipfile.ZipFile(pending.value.path()) as z:
                     self.assertIsNone(z.testzip())
@@ -47,6 +52,71 @@ class TeacherBatch(unittest.TestCase):
                                 pdf.save(str(Path(os.environ['LUISA_BATCH_CHECK'])/f'check{i}.pdf'))
             finally:
                 win.close()
+
+    def test_combined_spare_and_scheme(self):
+        with self.context.new_page() as page:
+            page.goto(f'http://127.0.0.1:{self.server.server_port}/papers.html')
+            page.wait_for_function("!!window.LUISA_PAPERS_EXAM")
+            for mode in ('both','scheme'):
+                with page.expect_popup() as opened:
+                    result=page.evaluate("""async mode=>{
+                        const source=(await (await fetch('exam-catalogue.json')).json()).questions[0];
+                        const q=(await (await fetch(source.dataPath)).json()).questions[0];
+                        const result=await LUISA_PAPERS_EXAM.create([{...q,...source,sourceKind:'past-exam'}],
+                          {title:'Test',pageOverrides:{[source.id]:2},content:mode,recipients:[
+                            {name:'Tess Bell',number:'00105',group:'L6A'},
+                            {name:'Alex Green',number:'95310',group:'U6B'}]});
+                        return [result.ready,result.schemePageCount];
+                    }""",mode)
+                win=opened.value
+                try:
+                    self.assertTrue(result[0])
+                    self.assertEqual(win.locator('.exam-scheme-title').count(),1)
+                    if mode=='scheme':
+                        self.assertEqual(win.locator('.exam-name-blank,.exam-code,.exam-downloads').count(),0)
+                        continue
+                    win.locator('select').select_option('1')
+                    self.assertEqual(win.locator('.exam-name-blank').inner_text(),'Alex Green')
+                    self.assertEqual(win.locator('.exam-code').count(),3)
+                    for label in ('Download class PDF','Download blank copy'):
+                        with win.expect_download(timeout=45000) as download:
+                            win.get_by_role('button',name=label).click()
+                        with fitz.open(download.value.path(),filetype='pdf') as pdf:
+                            if label=='Download class PDF':
+                                self.assertEqual(len(pdf),8+result[1])
+                                for i in (0,1,2,4,5,6):
+                                    self.assertTrue(pdf[i].get_drawings())
+                                for i in (3,7):
+                                    self.assertEqual(pdf[i].get_images(),[])
+                                    self.assertEqual(pdf[i].get_drawings(),[])
+                                self.assertFalse(pdf[8].get_drawings())
+                                self.assertEqual(pdf[1].get_images()[0][0],pdf[5].get_images()[0][0])
+                            else:
+                                self.assertEqual(len(pdf),3)
+                                self.assertTrue(all(not sh.get_drawings() for sh in pdf))
+                            if os.getenv('LUISA_BATCH_CHECK'):
+                                pdf.save(str(Path(os.environ['LUISA_BATCH_CHECK'])/(label+'.pdf')))
+                finally:win.close()
+
+    def test_topic_title(self):
+        with self.browser.new_context() as context, context.new_page() as p:
+            p.goto(f'http://127.0.0.1:{self.server.server_port}/papers.html')
+            p.wait_for_selector('#papers-source-past-papers:enabled')
+            p.click('#papers-exam > summary')
+            expect(p.locator('#pupil-mode')).to_have_attribute('aria-pressed','false')
+            topics=p.locator('#papers-topics input')
+            field=p.locator('#papers-exam-title')
+            p.locator('#papers-topics input').first.evaluate("e=>e.click()")
+            titles=p.evaluate("LUISA_PAPERS_BUILDER.topicTitles()")
+            self.assertEqual(field.input_value(),titles[0]+' topic test')
+            topics.nth(1).evaluate("e=>e.click()")
+            titles=p.evaluate("LUISA_PAPERS_BUILDER.topicTitles()")
+            self.assertEqual(field.input_value(),' and '.join(titles)+' test')
+            topics.nth(2).evaluate("e=>e.click()")
+            self.assertEqual(field.input_value(),'Maths Assessment')
+            field.fill('My exam')
+            topics.nth(1).evaluate("e=>e.click()")
+            self.assertEqual(field.input_value(),'My exam')
 
     def test_history_mix_reuse(self):
         with self.context.new_page() as p:
@@ -78,22 +148,42 @@ class TeacherBatch(unittest.TestCase):
             p.click('#papers-exam > summary')
             p.wait_for_selector('#save-template:enabled')
             p.fill('#papers-exam-title','Mock summer')
-            p.select_option('#exam-stride','1')
+            self.assertEqual(p.locator('#exam-stride').count(),0)
+            control=p.locator('.exam-move select').first
+            self.assertEqual(control.input_value(),'')
+            control.select_option('1')
             p.locator('.exam-move [data-exam-move="1"]').first.click()
             p.locator('.row-actions button').first.click()
             p.locator('#swap-level button:enabled').first.click()
             p.click('#swap-use')
             ordered=p.evaluate('LUISA_PAPERS_BUILDER.snapshot().map(q=>q.id)')
+            p.set_viewport_size({'width':390,'height':844})
+            self.assertTrue(p.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+            p.set_viewport_size({'width':1280,'height':800})
             p.click('#save-template')
             p.evaluate('LuisaHistory.flush()')
             p.click('#papers-clear')
             p.locator('#archives button',has_text='Reuse exam').first.click()
             p.wait_for_selector('#papers-exam[open] #save-template:enabled')
             self.assertEqual(p.input_value('#papers-exam-title'),'Mock summer')
-            self.assertEqual(p.input_value('#exam-stride'),'1')
+            self.assertEqual(p.locator('.exam-move select').nth(1).input_value(),'1')
             self.assertEqual(p.evaluate('LUISA_PAPERS_BUILDER.snapshot().map(q=>q.id)'),ordered)
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients()'),[])
             self.assertEqual(p.locator('#levels :checked').count(),2)
+            p.locator('[data-remove]').last.click()
+            ordered.pop()
+            p.locator('input[name="papers-exam-content"][value="both"]').check()
+            with p.expect_popup() as preview:
+                p.click('#papers-exam-print')
+            win=preview.value
+            try:
+                expect(win.get_by_role('button',name='Print / Save PDF')).to_be_enabled(timeout=45000)
+                for selector in ('.exam-question','.exam-scheme'):
+                    self.assertEqual(win.locator(selector).evaluate_all('els=>[...new Set(els.map(e=>e.dataset.questionId))]'),ordered)
+                    self.assertEqual([h for h in win.locator(selector+' .exam-heading h2').all_inner_texts() if 'continued' not in h],
+                                     ['Question '+str(n+1) for n in range(len(ordered))])
+            finally:
+                win.close()
 
     def test_cross_view(self):
         with self.context.new_page() as p:
@@ -153,28 +243,35 @@ class TeacherBatch(unittest.TestCase):
             p.route('**/papers.html',teacher)
             p.route('**/paper-history',lambda r:r.fulfill(json={'papers':[]}))
             p.route('**/preferences',lambda r:r.fulfill(status=204))
-            first=dict(name='Example',number='00123')
-            second=dict(name='Test',number='00124')
+            first=dict(preferred='Example',surname='Wood',number='00123')
+            second=dict(preferred='Test',surname='Ash',number='00124')
             p.route('**/exam-classes',lambda r:r.fulfill(json={'classes':[
-                dict(code='A',label='Group A',members=[first]),dict(code='B',label='Group B',members=[first,second])]}))
+                dict(code='U6B',label='Group B',members=[first,second],own=False),
+                dict(code='H1',label='Hundred',members=[first]),dict(code='L6X',label='X',members=[first],own=True)]}))
             p.goto(f'http://127.0.0.1:{self.server.server_port}/papers.html')
             p.wait_for_selector('#papers-source-past-papers:enabled')
             p.click('#papers-exam > summary')
             p.click('#class-open')
             p.wait_for_function("document.getElementById('class-note').textContent.length>0",timeout=4000)
             self.assertFalse(p.locator('#class-controls').is_hidden(),p.locator('#class-note').inner_text())
-            p.select_option('#exam-class','A')
+            p.select_option('#exam-class','L6X')
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients()'),[])
             p.check('#class-personal')
-            self.assertEqual(len(p.evaluate('LuisaClassPrint.recipients()')),1)
+            self.assertEqual(p.input_value('#papers-exam-year'),'L6')
+            self.assertEqual(p.locator('#exam-class option').all_text_contents(),['Choose a class','X','── Other A-level classes ──','Group B'])
+            self.assertEqual(p.evaluate('LuisaClassPrint.recipients()[0].name'),'Example Wood')
             p.click('[data-class-mode="1"]')
             for i in range(2):
                 p.locator('#class-choices input').nth(i).check()
-            self.assertEqual(len(p.evaluate('LuisaClassPrint.recipients()')),2)
+            self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(r=>r.name)'),['Test Ash','Example Wood'])
+            self.assertEqual(p.input_value('#papers-exam-year'),'Sixth Form')
+            self.assertTrue(p.is_visible('#exam-year-warning'))
+            p.fill('#papers-exam-year','Custom year')
             p.click('[data-class-mode="2"]')
-            p.select_option('#exam-class','B')
+            p.select_option('#exam-class','U6B')
             p.locator('#class-choices label',has_text='Test').locator('input').uncheck()
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(p=>p.number)'),['00123'])
+            self.assertEqual(p.input_value('#papers-exam-year'),'Custom year')
             p.click('#class-clear')
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients()'),[])
 
@@ -202,9 +299,9 @@ class TeacherBatch(unittest.TestCase):
         self.addCleanup(f.tearDown)
         with closing(sqlite3.connect(f.db_path)) as c,c:
             c.execute('INSERT INTO staff_accounts(username,password_hash,force_change) VALUES(?,?,0)',('tt',PasswordHasher().hash('Synthetic-teacher-example')))
-            c.execute("""INSERT INTO picker_classes(code,label,teachers) VALUES('A','A','["tt"]')""")
+            c.execute("""INSERT INTO picker_classes(code,label,teachers) VALUES('L6X','L6X','["tt"]')""")
             c.execute("INSERT INTO picker_pupils(number,preferred,initials) VALUES('00123','Example','AB')")
-            c.execute("INSERT INTO picker_members VALUES('A','00123')")
+            c.execute("INSERT INTO picker_members VALUES('L6X','00123')")
         teacher,result=f.sign_in('tt','Synthetic-teacher-example')
         self.assertEqual(result.location,'/')
         def fixture(route):
@@ -232,7 +329,9 @@ class TeacherBatch(unittest.TestCase):
             confirm.wait_for_selector('#allow')
             self.assertTrue(p.is_hidden('#class-controls'))
             confirm.click('#allow')
-            p.select_option('#exam-class','A')
+            p.select_option('#exam-class','L6X')
             p.check('#class-personal')
+            p.fill('#class-missing input','TestSurname')
+            self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(r=>r.name)'),['Example TestSurname'])
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(r=>r.number)'),['00123'])
             self.assertNotIn('Example',p.evaluate('JSON.stringify([localStorage,sessionStorage])'))

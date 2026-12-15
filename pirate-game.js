@@ -20,7 +20,8 @@
     render();
   });
   document.addEventListener('keydown',event=>{
-    const action=event.key==='Enter'?random:event.key==='Backspace'?undo:null;
+    const space=event.key===' ';
+    const action=event.key==='Enter'||space?random:event.key==='Backspace'?undo:null;
     if(!action||event.defaultPrevented)return;
     const target=event.target;
     const blocked=event.isComposing||event.keyCode===229||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||
@@ -31,7 +32,7 @@
       return;
     }
     if(target.isContentEditable||target.closest('input,textarea,select,[role="textbox"]'))return;
-    // Enter still activates a focused square, link or other keyboard control.
+    // Enter and Space still activate a focused square, link or other keyboard control.
     if(action===random&&target!==random&&target.closest('button,a,summary,[role="button"]')){
       if(event.repeat)event.preventDefault();
       return;

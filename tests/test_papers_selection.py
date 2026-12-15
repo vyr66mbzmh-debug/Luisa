@@ -1124,7 +1124,7 @@ class PapersSelection(unittest.TestCase):
         self.page.locator('#papers-order').select_option('selection')
         self.assertEqual(self.page.locator('#papers-summary').inner_text(), '3 questions · 20 marks · Time: 24 minutes')
         # PAP-067-7: with a mechanics question the status still has no g text.
-        self.assertEqual(self.page.locator('#papers-exam-summary').inner_text(), '3 questions · 20 marks · Time: 24 minutes (+6 minutes extra time)')
+        self.assertRegex(self.page.locator('#papers-exam-summary').inner_text(),r'^3 questions · 20 marks · Time: 24 minutes \(\+6 minutes extra time\) · [4-7] pages per paper including cover \(estimated\)$')
         self.assertNotIn('g = 9.8', panel.inner_text())
         # PAP-066-2/3: no course map field and no Regenerate control.
         self.assertEqual(self.page.locator('#papers-exam-map, #papers-exam-map-reset').count(), 0)

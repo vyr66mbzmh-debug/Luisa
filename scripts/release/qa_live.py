@@ -503,7 +503,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     p.reload(wait_until='commit', timeout=90000)
     expect(p.locator('#papers-summary')).to_contain_text('6 marks')
     print_paper('labelled-table', 'one', False, '[6 Marks]')
-    if version in ('1.26','1.27'):
+    if version in ('1.26','1.27','1.29'):
         expect(p.locator('#archives article').first).to_be_visible()
         if role != 'owner':
             history = live_get(p, url+'paper-history')
@@ -540,7 +540,10 @@ def exam_checks(p, role, out, expected24):
     expect(p.locator('#pupil-mode')).to_have_attribute('aria-pressed','false')
     if role == 'staff':
         p.locator('#class-open').click()
-        expect(p.locator('#class-note')).to_have_text('No classes are assigned to this teacher.')
+        expect(p.locator('#class-controls')).to_be_visible()
+        assert p.locator('#exam-class option').evaluate_all(
+            "options=>options.some(o=>o.value)&&options.every(o=>!o.value||/^(L6|U6)/i.test(o.value))")
+        expect(p.locator('#class-note')).to_have_text('One unnamed paper.')
         p.locator('#class-open').click()
     # NAV-091: the exam draft is kept apart from the practice paper (it was first opened for the MADAS note above).
     expect(p.locator('#papers-status')).to_contain_text('Exam draft:')
@@ -578,7 +581,12 @@ def exam_checks(p, role, out, expected24):
     ok(f'{role} exam defaults and removed texts passed')
     p.locator('#papers-exam-year').fill('L6')
     p.locator('#papers-exam-title').fill('Further Maths Assessment 1')
-    expect(p.locator('#papers-exam-summary')).to_have_text('9 questions · 75 marks · Time: 90 minutes (+23 minutes extra time)')
+    expect(p.locator('#papers-exam-summary')).to_have_text(re.compile(r'^9 questions · 75 marks · Time: 90 minutes \(\+23 minutes extra time\) · 1[0-9] pages per paper including cover \(estimated\)$'))
+    controls=p.locator('.exam-move select')
+    assert controls.count()==9 and all(value=='' for value in controls.evaluate_all('els=>els.map(e=>e.value)'))
+    for i in range(9):
+        controls.nth(i).select_option('2')
+    expect(p.locator('#papers-exam-summary')).to_contain_text('19 pages per paper')
 
     def popup():
         with p.expect_popup() as event:
@@ -720,6 +728,10 @@ def check_classroom_updates(page, url, role):
         assert frame_url in response.headers['content-security-policy'], 'ADA must permit the slide 60 applet'
     ok(role + ' Complex Numbers slide 60 embeds the requested GeoGebra construction')
     page.goto(url + 'pirate-game.html')
+    page.keyboard.press('Space')
+    expect(page.locator('#next-number')).to_have_text('2')
+    page.keyboard.press('Backspace')
+    expect(page.locator('#next-number')).to_have_text('1')
     expect(page.locator('header #undo')).to_be_disabled()
     page.locator('[data-cell="48"]').click()
     expect(page.locator('header #next-number')).to_have_text('2')

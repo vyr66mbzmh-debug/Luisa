@@ -1076,8 +1076,11 @@ else document.getElementById('status').textContent='Open Offline downloads from 
                 abort(400)
             settings = item.get('exam')
             if settings is not None and (not isinstance(settings,dict) or
-                    set(settings) - {'yearGroup','title','monthYear','date','instructions','targetMinutes','printContent','stride','dateEdited','monthEdited'} or
-                    not all(isinstance(v,(str,bool)) for v in settings.values())):
+                    set(settings) - {'yearGroup','title','monthYear','date','instructions','targetMinutes','printContent','stride','dateEdited','monthEdited','titleEdited','yearEdited','pageOverrides'} or
+                    not all(isinstance(v,(str,bool)) for k,v in settings.items() if k != 'pageOverrides') or
+                    not isinstance(settings.get('pageOverrides',{}),dict) or
+                    any(key not in state['selected'] or type(value) is not int or value not in (1,2)
+                        for key,value in settings.get('pageOverrides',{}).items())):
                 abort(400)
             for field,value in state.items():
                 if field in ('selected','chapters','selectionOrder','levels'):

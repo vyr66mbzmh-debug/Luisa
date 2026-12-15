@@ -2,6 +2,13 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.28 -->
+## Luisa v1.28 handoff
+
+Tap Random location or press Enter to call the next square in the Pirate Game. Tap Undo or press Backspace to reverse the latest call, including a square chosen by hand. Holding a key does not repeat the move.
+
+See [issue #263](https://github.com/vyr66mbzmh-debug/Luisa/issues/263) for verification and deployment evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.27 -->
 ## Luisa v1.27 handoff
 

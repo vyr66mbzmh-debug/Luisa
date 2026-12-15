@@ -29,22 +29,6 @@
     box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 114 26" aria-label="School number" preserveAspectRatio="none">'+bars(pupil.number)+'</svg>';
     page.append(box);
   }
-  function duplicate(root, copies) {
-    const original = [...root.querySelectorAll('.exam-front-page,.exam-page')];
-    const batch = root.ownerDocument.createDocumentFragment();
-    const scheme = root.querySelector('.exam-scheme-page');
-    for (const [i,pupil] of copies.entries()) {
-      for (const sheet of original) {
-        const page=sheet.cloneNode(true); personalise(page,pupil); batch.append(page);
-      }
-      // A duplex print job must never put the next child's cover on the previous exam.
-      if (original.length%2 && (i+1<copies.length || scheme)) {
-        const blank = root.ownerDocument.createElement('section');
-        blank.className='print-page exam-separator'; batch.append(blank);
-      }
-    }
-    original.forEach(node=>node.remove()); root.insertBefore(batch,scheme);
-  }
   const asURL = blob=>new Promise((resolve,reject)=>{
     const f=new FileReader(); f.onload=()=>resolve(f.result); f.onerror=reject; f.readAsDataURL(blob);
   });
@@ -93,20 +77,27 @@
     if (!jpeg) throw Error('The browser ran out of print memory. Try a smaller group.');
     return new Uint8Array(await jpeg.arrayBuffer());
   }
-  function pdf(images,number) {
+  // Reuse each shared question image across all pupils in a combined PDF.
+  function pdf(pages) {
     const chunks=[],offsets=[0]; let length=0;
     function write(value){const part=typeof value==='string'?utf(value):value;chunks.push(part);length+=part.length}
     function obj(id,body){offsets[id]=length;write(id+' 0 obj\n'+body)}
     write('%PDF-1.4\n');
     obj(1,'<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-    obj(2,'<< /Type /Pages /Count '+images.length+' /Kids ['+images.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>\nendobj\n');
-    images.forEach((image,i)=>{
-      const n=3+i*3, commands='q 595.28 0 0 841.89 0 0 cm /P Do Q\n'+bars(number,true);
-      obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /P '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>\nendobj\n');
-      obj(n+1,'<< /Type /XObject /Subtype /Image /Width 2382 /Height 3369 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+image.length+' >>\nstream\n');
-      write(image); write('\nendstream\nendobj\n');
-      obj(n+2,'<< /Length '+commands.length+' >>\nstream\n'+commands+'endstream\nendobj\n');
+    const images=new Map();
+    obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*2)+' 0 R').join(' ')+'] >>\nendobj\n');
+    pages.forEach(({image,number},i)=>{
+      if(image&&!images.has(image))images.set(image,3+pages.length*2+images.size);
+      const n=3+i*2;
+      const resources=image?' /XObject << /P '+images.get(image)+' 0 R >>':'';
+      const commands=(image?'q 595.28 0 0 841.89 0 0 cm /P Do Q\n':'')+(number?bars(number,true):'');
+      obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources <<'+resources+' >> /Contents '+(n+1)+' 0 R >>\nendobj\n');
+      obj(n+1,'<< /Length '+commands.length+' >>\nstream\n'+commands+'endstream\nendobj\n');
     });
+    for(const [image,id] of images){
+      obj(id,'<< /Type /XObject /Subtype /Image /Width 2382 /Height 3369 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+image.length+' >>\nstream\n');
+      write(image); write('\nendstream\nendobj\n');
+    }
     const xref=length;
     write('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
     for(const pos of offsets.slice(1)) write(String(pos).padStart(10,'0')+' 00000 n \n');
@@ -136,35 +127,85 @@
     }};
   }
   const safe=s=>s.normalize('NFC').replace(/[^\p{L}\p{N}-]+/gu,' ').trim().slice(0,45)||'Paper';
-  function addDownload(win,root,recipients,title,toolbar,status){
-    const button=win.document.createElement('button');button.textContent='Download individual PDFs (.zip)';
-    toolbar.append(button);
-    button.onclick=async()=>{
-      button.disabled=true;
-      try{
-        const css=await styles(win.document),archive=zip(),names=new Set();
-        const sheets=[...root.querySelectorAll('.exam-front-page,.exam-page')].slice(0,root.querySelectorAll('.exam-page').length/recipients.length+1);
-        const base=sheets.map(s=>{const el=s.cloneNode(true);el.querySelector('.exam-code')?.remove();return el});
-        const shared=[];
-        for(const [i,pupil] of recipients.entries()){
-          const images=[];
-          for(const [j,sheet] of base.entries()){
-            if(win.closed) return;
-            status.textContent='Preparing paper '+(i+1)+' of '+recipients.length+' · Page '+(j+1)+' of '+base.length;
-            images.push(j===0?await raster(sheet,css,pupil):(shared[j] ||= await raster(sheet,css)));
-          }
-          const stem=[pupil.group,pupil.name,title].map(safe).join('_');
-          let name=stem+'.pdf',n=2;
-          while(names.has(name.toLowerCase()))name=stem+' ('+(n++)+').pdf';
-          names.add(name.toLowerCase());archive.add(name,pdf(images,pupil.number));
+  function setup(win,root,recipients,title,toolbar,status) {
+    const doc=win.document;
+    const sheets=[...root.querySelectorAll('.exam-front-page,.exam-page')];
+    const schemes=[...root.querySelectorAll('.exam-scheme-page')];
+    const picker=doc.createElement('select');
+    picker.setAttribute('aria-label','Preview pupil');
+    recipients.forEach((p,i)=>picker.add(new win.Option(p.name+' · '+p.group,String(i))));
+    picker.add(new win.Option('All selected pupils','all'));
+    const actions=doc.createElement('div');
+    actions.className='exam-downloads';
+    actions.append('Preview ',picker);
+    toolbar.append(actions);
+    function preview(){
+      const all=picker.value==='all';
+      const copies=all?recipients:[recipients[Number(picker.value)]];
+      const batch=doc.createDocumentFragment();
+      for(const [i,pupil] of copies.entries()){
+        for(const sheet of sheets){
+          const page=sheet.cloneNode(true);
+          personalise(page,pupil);
+          batch.append(page);
         }
-        const link=win.document.createElement('a');
-        link.href=win.URL.createObjectURL(archive.finish());link.download=safe(title)+'.zip';link.click();
-        win.setTimeout(()=>win.URL.revokeObjectURL(link.href),60000);
-        status.textContent=recipients.length+' individual papers prepared. The ZIP contains questions only.';
-      }catch(e){status.textContent='ZIP unavailable. '+e.message}
-      finally{button.disabled=false}
-    };
+        if(sheets.length%2 && (i+1<copies.length||schemes.length)){
+          const blank=doc.createElement('section');
+          blank.className='print-page exam-separator';batch.append(blank);
+        }
+      }
+      root.replaceChildren(batch,...schemes);
+      status.textContent=copies.length+' of '+recipients.length+' selected · '+sheets.length+' A4 pages per pupil'+
+        (schemes.length?' · One mark scheme at the end':'')+'. Print this preview or download the full set below.';
+      win.scrollTo(0,0);
+    }
+    picker.onchange=preview;preview();
+    function download(blob,filename){
+      const link=doc.createElement('a');
+      link.href=win.URL.createObjectURL(blob);link.download=filename;link.click();
+      win.setTimeout(()=>win.URL.revokeObjectURL(link.href),60000);
+    }
+    async function prepare(kind){
+      const controls=actions.querySelectorAll('button,select');
+      controls.forEach(c=>c.disabled=true);
+      try{
+        const css=await styles(doc), archive=kind==='zip'?zip():null, names=new Set();
+        const output=[],shared=[];
+        const copies=kind==='blank'?[null]:recipients;
+        for(const [i,pupil] of copies.entries()){
+          const paper=[];
+          for(const [j,sheet] of sheets.entries()){
+            if(win.closed)return;
+            status.textContent='Preparing paper '+(i+1)+' of '+copies.length+' · Page '+(j+1)+' of '+sheets.length;
+            const image=j===0?await raster(sheet,css,pupil):(shared[j] ||= await raster(sheet,css));
+            paper.push({image,number:pupil?.number});
+          }
+          if(archive){
+            const stem=[pupil.group,pupil.name,title].map(safe).join('_');
+            let name=stem+'.pdf',n=2;
+            while(names.has(name.toLowerCase()))name=stem+' ('+(n++)+').pdf';
+            names.add(name.toLowerCase());archive.add(name,pdf(paper));
+          }else{
+            if(output.length%2)output.push({});
+            output.push(...paper);
+          }
+        }
+        if(kind==='combined'&&schemes.length){
+          if(output.length%2)output.push({});
+          for(const sheet of schemes)output.push({image:await raster(sheet,css)});
+        }
+        if(archive)download(archive.finish(),safe(title)+'.zip');
+        else download(new Blob([pdf(output)],{type:'application/pdf'}),safe(title)+'_'+kind+'.pdf');
+        status.textContent=archive?'Individual papers prepared. The ZIP contains questions only.':
+          kind==='blank'?'One unnamed paper prepared without barcodes.':
+          'Class PDF prepared · '+output.length+' pages. Print double-sided, flipping on the long edge.';
+      }catch(e){status.textContent='Download unavailable. '+e.message}
+      finally{controls.forEach(c=>c.disabled=false)}
+    }
+    for(const [kind,text] of [['combined','Download class PDF'],['zip','Download individual PDFs (.zip)'],['blank','Download blank copy']]){
+      const button=doc.createElement('button');
+      button.type='button';button.textContent=text;button.onclick=()=>prepare(kind);actions.append(button);
+    }
   }
-  window.LuisaExamExport={duplicate,addDownload};
+  window.LuisaExamExport={setup};
 })();
