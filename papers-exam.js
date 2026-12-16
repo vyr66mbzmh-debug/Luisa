@@ -520,6 +520,7 @@
       ? `Target ${minutes} minutes (+${extraMinutes(minutes)} minutes extra time): about ${Math.ceil(minutes * 5 / 6)} marks, within ±${TOLERANCE} minutes.` : 'Enter a whole number of minutes.';
   }
   function refresh() {
+    if(builder.mode()==='exam')window.LuisaClassPrint?.syncClass();
     updateTitle();
     const rows = examSelection();
     const totals = paperTotals(rows), busy = builder.busy();

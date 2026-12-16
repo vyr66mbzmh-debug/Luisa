@@ -6,7 +6,10 @@
   if (!box) return;
   const meta=document.querySelector('meta[name="luisa-preferences"]');
   const selected=new Map(), checked=new Set(), supplied=new Map();
-  let classes=[],mode=0,loading=false;
+  let classes=[],mode=0,loading=false,edited=false,lastClass;
+  const active=()=>window.LuisaHistory.currentClass();
+  const activeYear=()=>active().match(/^[LU]6/i)?.[0].toUpperCase()||'';
+  const setYear=year=>document.dispatchEvent(new CustomEvent('luisa-exam-year',{detail:year}));
   const notice=t=>{$('class-note').textContent=t};
   const on=(id,event,cb)=>$(id).addEventListener(event,cb);
   const cls=()=>classes.find(g=>g.code===$('exam-class').value);
@@ -14,13 +17,33 @@
   function label(text,active,fn) {
     const row=document.createElement('label'), input=document.createElement('input');
     input.type='checkbox';input.checked=active;
-    input.onchange=()=>{fn(input.checked);draw()};
+    input.onchange=()=>{edited=true;fn(input.checked);draw()};
     row.append(input,text);$('class-choices').append(row);return input;
   }
   const mark=(group,p,yes)=>{
     if(!yes)selected.delete(p.number);
     else if(!selected.has(p.number))selected.set(p.number,{...p,group:group.code,year:group.year});
   };
+  function selectClass(group){
+    selected.clear();
+    $('exam-class').value=group?.code||'';
+    for(const p of group?.members||[])mark(group,p,true);
+  }
+  function syncClass(force=false){
+    const code=active();
+    if(!force&&lastClass===code)return;
+    lastClass=code;
+    if(!classes.length){setYear(activeYear());return}
+    // The timetable and the top buttons supply defaults only. Never replace
+    // a teacher's chosen class, individual pupils or mixed-year selection.
+    if(!mode&&!edited){
+      const group=classes.find(g=>g.code===code);
+      // The public owner edition has short display labels instead of ISAMS codes.
+      const matches=!direct&&code?classes.filter(g=>g.label.toLowerCase()===code.toLowerCase()):[];
+      selectClass(group||(matches.length===1?matches[0]:null));
+    }
+    draw();
+  }
   function draw(notifyYear=true){
     const scroll=$('class-choices').scrollTop;
     $('class-choices').replaceChildren();$('class-picked').replaceChildren();
@@ -44,7 +67,7 @@
     for(const p of selected.values()){
       const b=document.createElement('button');b.type='button';b.className='quiet';
       b.textContent=p.name+' · '+p.group+' ×';b.setAttribute('aria-label','Remove '+p.name);
-      b.onclick=()=>{selected.delete(p.number);if(mode===1){mode=2;checked.clear()}draw()};
+      b.onclick=()=>{edited=true;selected.delete(p.number);if(mode===1){mode=2;checked.clear()}draw()};
       $('class-picked').append(b);
     }
     $('class-missing').replaceChildren();
@@ -62,14 +85,15 @@
     if(mode===1)for(const g of classes)if(checked.has(g.code))years.add(g.year);
     if(!mode&&cls())years.add(cls().year);
     $('exam-year-warning').hidden=years.size<2;
-    if(notifyYear)document.dispatchEvent(new CustomEvent('luisa-exam-year',{detail:years.size>1?'Sixth Form':[...years][0]||''}));
+    if(notifyYear)setYear(years.size>1?'Sixth Form':[...years][0]||activeYear());
     $('class-choices').scrollTop=scroll;
     $('class-total').textContent='Current selection ('+selected.size+')';
     notice($('class-personal').checked?(selected.size?selected.size+' named papers · Choose a pupil in the preview or download the class set.':'Select pupils or untick individual papers.'):'One unnamed paper.');
   }
-  function reset(notifyYear=true){
+  function clearSelection(notifyYear=true){
     selected.clear();checked.clear();supplied.clear();$('class-find').value='';$('exam-class').value='';
-    $('class-personal').checked=false;mode=0;draw(notifyYear);
+    $('class-personal').checked=false;mode=0;edited=false;
+    draw(notifyYear);
   }
   const ada = new URL('https://adazmq.marlboroughcollege.org/AL/exam-classes.html');
   const direct = document.querySelector('meta[name="exam-teacher"]');
@@ -91,7 +115,7 @@
     });
     $('exam-class').replaceChildren(...options);
     $('class-controls').hidden=false;
-    draw();
+    syncClass(true);
   }
   function disconnect() {
     clearInterval(watcher);
@@ -139,7 +163,7 @@
     });
     window.addEventListener('pagehide',()=>{
       // Reuse may already have written the incoming paper to session storage.
-      disconnect();classes=[];reset(false);
+      disconnect();classes=[];clearSelection(false);
       $('exam-class').replaceChildren();
       $('class-controls').hidden=$('class-content').hidden=true;
       $('class-open').setAttribute('aria-expanded','false');
@@ -151,12 +175,16 @@
     $('class-find').value='';mode=i;draw();
   });
   on('exam-class','change',()=>{
-    if(!mode)document.dispatchEvent(new CustomEvent('luisa-history-class',{detail:cls()&&{code:cls().code,label:cls().label}}));
-    if(!mode){selected.clear();for(const p of cls()?.members||[])mark(cls(),p,true)}
+    edited=true;
+    if(!mode){
+      const group=cls();
+      selectClass(group);
+      document.dispatchEvent(new CustomEvent('luisa-history-class',{detail:group&&{code:group.code,label:group.label}}));
+    }
     $('class-find').value='';draw();
   });
-  on('class-find','input',draw);on('class-personal','change',draw);on('class-clear','click',()=>reset());
-  window.LuisaClassPrint={reset,recipients(){
+  on('class-find','input',draw);on('class-personal','change',draw);on('class-clear','click',()=>clearSelection());
+  window.LuisaClassPrint={syncClass,reset(){clearSelection(false);syncClass(true)},recipients(){
     if(!$('class-personal').checked)return [];
     if(!selected.size)throw Error('Choose pupils for individual papers or untick the option.');
     return [...selected.values()].map(p=>{

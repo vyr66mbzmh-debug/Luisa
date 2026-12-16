@@ -93,7 +93,8 @@
       buttons.set(code,b);container.append(b);
     }
     document.addEventListener('luisa-history-class',event=>{
-      const match=data.classes.find(c=>c.code===event.detail?.code||c.label===event.detail?.label);
+      const match=data.classes.find(c=>c.code===event.detail?.code)||
+        (!ada&&data.classes.find(c=>c.label.toLowerCase()===event.detail?.label?.toLowerCase()));
       choose(match?.code||'');
     });
   }
