@@ -127,6 +127,7 @@ async function verified(response,path,info,transform,legacy){
  try{
   const bytes=await response.arrayBuffer();
   if(!path.endsWith('.html'))return bytes.byteLength===info.bytes&&await digest(bytes)===info.sha256;
+  if(!new TextDecoder().decode(bytes).includes('<meta name="room-session"'))return false;
   const hash=await digest(bytes);
   const savedHash=response.headers.get('X-Luisa-Offline-Digest');
   if(savedHash)return hash===savedHash&&response.headers.get('X-Luisa-Offline-Source')===info.sha256&&response.headers.get('X-Luisa-Offline-Transform')===transform;
@@ -134,7 +135,6 @@ async function verified(response,path,info,transform,legacy){
   // response from the same admitted device/source/transform.
   if(!legacy)return false;
   if(legacy.digest)return legacy.digest===hash;
-  if(!new TextDecoder().decode(bytes).includes('<meta name="room-session"'))return false;
   info.digest=hash;
   return true;
  }catch{return false;}
@@ -215,15 +215,9 @@ async function update(queue=true) {
       const url=new URL(path,scope);
       let asset=await fetch(url,{cache:'no-store',redirect:'error',headers:{'X-Luisa-Offline-Pack':'1'}});
       if(!asset.ok)throw Error('download');
-      if(path.endsWith('.html')){
-        const bytes=await asset.arrayBuffer(),headers=new Headers(asset.headers);
-        headers.delete('Content-Encoding');headers.delete('Transfer-Encoding');
-        headers.set('Content-Length',String(bytes.byteLength));
-        headers.set('X-Luisa-Offline-Digest',await digest(bytes));
-        headers.set('X-Luisa-Offline-Source',info.sha256);
-        headers.set('X-Luisa-Offline-Transform',transform);
-        asset=new Response(bytes,{headers});
-      }else if(!await verified(asset.clone(),path,info,transform))throw Error('integrity');
+      // Require the gateway's source, transformer and delivered-byte digest.
+      // A proxy can return a successful HTTP status with an error page.
+      if(!await verified(asset.clone(),path,info,transform))throw Error('integrity');
       admitted();
       await staged.put(url,asset);
       if(!await verified(await staged.match(url),path,info,transform))throw Error('integrity');

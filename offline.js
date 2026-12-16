@@ -5,7 +5,7 @@ const incomingTicket=new URLSearchParams(location.hash.slice(1)).get('ada-staff'
 const staffFragment=/^[0-9a-f]{64}$/.test(incomingTicket||'')?'#ada-staff='+incomingTicket:'';
 if(staffFragment){
   const college='https://adazmq.marlboroughcollege.org/AL/';
-  for(const link of document.querySelectorAll('.view-tabs a, #offline-version')){
+  for(const link of document.querySelectorAll('.library-header > a:has(.luisa-logo), .view-tabs a, #offline-version')){
     link.href=new URL(link.getAttribute('href'),college).href;
   }
   const signout=$('offline-signout');

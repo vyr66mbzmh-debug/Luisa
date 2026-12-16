@@ -447,6 +447,13 @@ def build(root=ROOT, output=None, profile='owner'):
         name, content = owner_page(name, content)
         if profile == 'owner' and Path(name).suffix == '.html' and len(Path(name).parts) == 1:
             content = content.replace(b'</head>', b'<script defer src="automatic-downloads.js"></script></head>', 1)
+        if name == 'OPEN_FMQ.html':
+            content = content.replace(b'<header class="top">', b'<header class="top legacy-fmq">'
+                b'<a href="./"><img src="assets/luisa/logo.png" alt="Luisa" width="84" height="42"></a>', 1)
+        if name in {'version-history.html', 'release-report-0.24.html'}:
+            content = re.sub(rb'<header><a href="./">[^<]*Luisa library</a>',
+                b'<header class="legacy-report"><a href="./"><img src="assets/luisa/logo.png" alt="Luisa"></a>',
+                content, count=1)
         if name.endswith('.html') and b'<header' in content:
             content = banner.add_assets(content.decode(), '../' * (len(Path(name).parts)-1)).encode()
         if profile == 'owner' and name != 'pirate-game.html' and name.endswith('.html') and re.search(rb'<header\b|role=["\']banner["\']', content, re.I):

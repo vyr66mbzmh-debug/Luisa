@@ -532,8 +532,8 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
             # The shell arrives before the two catalogues. Require the actual question
             # and bound handler before testing the visible full-solution action.
             expect(q.locator('#question .katex').first).to_be_visible(timeout=45000)
-            q.wait_for_function("typeof document.getElementById('full').onclick === 'function'",timeout=45000)
             expect(q.locator('#full')).to_be_enabled(timeout=45000)
+            assert q.locator('#full').evaluate("b => typeof b.onclick === 'function'")
             expect(q.locator('nav.view-tabs a')).to_have_text(['Questions','Resources','Papers'])
             if role=='owner':
                 expect(q.locator('#question-classes button[aria-pressed=true]')).to_have_text('General')

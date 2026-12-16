@@ -287,7 +287,7 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                         page.goto(base)
                         return context, page
 
-                    def check(page, expected, automatic=False, quota=False):
+                    def check(page, expected, automatic=False, quota=False, invalid_html=False):
                         requests.clear()
                         writes.clear()
                         result = page.evaluate("""async ([privateMode,automatic])=>{
@@ -316,6 +316,10 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                         }""", [private, automatic])
                         self.assertNotIn('timeout', result)
                         self.assertEqual(requests, [manifest, *expected], result)
+                        if invalid_html:
+                            self.assertEqual(writes, [])
+                            self.assertIn('update will retry', result[-1])
+                            return
                         self.assertEqual(writes, expected[:-1] if quota else expected, result)
                         self.assertEqual('Storage is full' in result[-1], quota, result)
                         if not quota:
@@ -345,6 +349,15 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                       await navigator.serviceWorker.ready;
                     }""", [private, worker, original, bodies])
                     check(page, [], automatic=True)
+                    if private:
+                        bodies['index.html'] = '<h1>Temporary maintenance error</h1>'
+                        publish('bad-html')
+                        check(page, ['index.html'], invalid_html=True)
+                        context.set_offline(True)
+                        page.reload()
+                        self.assertEqual(page.locator('h1').inner_text(), 'Offline lesson')
+                        context.set_offline(False)
+                        bodies['index.html'] = html
                     bodies.update({'lesson.pdf': 'second', 'new.pdf': 'added'})
                     publish('1.31')
                     check(page, ['lesson.pdf', 'new.pdf'])

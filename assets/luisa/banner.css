@@ -77,8 +77,28 @@ header.pirate-header .luisa-session .luisa-account{display:inline;max-width:10ch
 @media(max-width:550px){
   header.pirate-header .luisa-parent img{width:37px!important}
   header.pirate-header .luisa-session .luisa-account{max-width:4ch}
+}
+@media(max-width:960px){
   header.slide-toolbar .slide-actions{min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}
   header.slide-toolbar .slide-actions>*{flex:none}
+}
+@media(max-width:650px){
   header.slide-toolbar #lesson-title{flex:0 0 0}
 }
 @media print{.luisa-parent-tip,.luisa-session,header .luisa-chevron{display:none!important}}
+
+header .luisa-signout#offline-signout:not([hidden]){
+  display:inline-grid;place-items:center;flex:none;order:99;width:37px;height:35px;
+  border:1px solid #b69a65;border-radius:6px;color:#f0d6a1;margin-left:auto;
+}
+header #offline-signout svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none}
+header.legacy-report{position:relative}
+header.legacy-report .luisa-session{position:absolute;top:12px;right:12px}
+header.legacy-report .luisa-parent img{width:84px;height:42px;object-fit:contain}
+@media(max-width:390px){
+  header.pirate-header .luisa-session{margin-left:2px}
+  header.pirate-header .luisa-session .luisa-account{max-width:3.5ch}
+}
+header.legacy-fmq:has(.luisa-session){padding-right:70px}
+header.legacy-fmq .luisa-session{position:absolute;top:10px;right:12px}
+header.legacy-fmq .luisa-account{display:none}

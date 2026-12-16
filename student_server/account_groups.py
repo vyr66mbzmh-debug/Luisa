@@ -28,6 +28,13 @@ def automatic_teacher(db, session):
                      (session.get('staff_username'),)).fetchone())
 
 
+def offline_transform():
+    # A release can change the gateway decoration without changing the static source.
+    source = Path(__file__).parent
+    return sha256(b''.join(name.encode()+b'\0'+(source/name).read_bytes()
+        for name in ('app.py', 'account_groups.py', 'randomiser.py'))).hexdigest()
+
+
 def decorate_room(page, csrf, scope, ticket, personal=False):
     mode = '?mode=teacher' if personal else ''
     marker = '<meta name="personal-offline" content="AL">' if personal else ''
@@ -337,12 +344,7 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
                 if path.is_file() and not path.is_symlink() and further_mechanics.permitted(relative, True):
                     raw = path.read_bytes()
                     files[further_mechanics.PREFIX + relative] = dict(sha256=sha256(raw).hexdigest(), bytes=len(raw))
-        # HTML is decorated by the gateway after static packaging. Its reusable
-        # source hash alone cannot identify a change to those decorations.
-        source = Path(__file__).parent
-        transform = sha256(b''.join(name.encode()+b'\0'+(source/name).read_bytes()
-            for name in ('app.py', 'account_groups.py', 'randomiser.py'))).hexdigest()
-        return dict(revision=manifest['revision'], device=identity, files=files, htmlTransform=transform)
+        return dict(revision=manifest['revision'], device=identity, files=files, htmlTransform=offline_transform())
 
     @app.get('/room-pack')
     def room_pack():
