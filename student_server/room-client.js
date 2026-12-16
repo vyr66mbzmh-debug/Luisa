@@ -17,7 +17,7 @@
   });
   async function update() {
     try {
-      navigator.storage?.persist?.().catch(() => {});
+      try { navigator.storage?.persist?.().catch(() => {}); } catch { /* Persistence is optional. */ }
       const registration = await navigator.serviceWorker.register(new URL('room-sw.js' + (personal ? '?mode=teacher' : ''), root), {scope: root.pathname});
       const ready = await navigator.serviceWorker.ready;
       const worker=ready.active || registration.active || registration.waiting;

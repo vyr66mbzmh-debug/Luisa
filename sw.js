@@ -5,12 +5,16 @@ const SCOPE=self.registration.scope;
 const PREFIX='luisa-offline-v1-'+encodeURIComponent(new URL(SCOPE).pathname)+'-';
 const META=PREFIX+'meta';
 const key=name=>new URL('__offline/'+name,SCOPE).href;
-let mutating=false, activeDownload=null, activeSelection=null;
+let mutating=false, activeDownload=null, activeSelection=null, liveProgress=null;
 const downloadListeners=new Set();
+const quotaFailure=error=>error.name==='QuotaExceededError'||/disk full|no space left|out of (?:disk )?space|quota exceeded/i.test(error.message);
+const failureMessage=error=>quotaFailure(error)?'Storage is full. Free some space and retry. Verified downloads have been kept.':error.message;
 async function publishProgress(message){
- await write('progress',message);
+ // A fresh worker reconstructs progress from verified staged bytes. Joining
+ // clients only need this worker's current count, even when storage is full.
+ liveProgress=message.type==='progress'?message:null;
  for(const listener of downloadListeners){try{listener(message);}catch{downloadListeners.delete(listener);}}
- for(const client of await self.clients.matchAll())client.postMessage({type:'automatic-progress',progress:message});
+ if(liveProgress)for(const client of await self.clients.matchAll())client.postMessage({type:'automatic-progress',progress:message});
 }
 const canonical=url=>{const u=new URL(url,SCOPE);u.search='';u.hash='';if(u.pathname===new URL(SCOPE).pathname)u.pathname+='index.html';else if(!u.pathname.split('/').pop().includes('.'))u.pathname+='.html';return u.href;};
 async function read(name){const r=await(await caches.open(META)).match(key(name));return r?r.json():null;}
@@ -20,124 +24,178 @@ function safePath(path){if(typeof path!=='string'||path.startsWith('/')||path.in
 const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
 async function network(path){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);try{const r=await fetch(safePath(path),{cache:'no-store',headers:{'X-Luisa-Offline':'network'},signal:controller.signal});if(!r.ok)throw Error('Could not download '+path+' ('+r.status+')');const bytes=await r.arrayBuffer();return new Response(bytes,{status:r.status,headers:r.headers});}finally{clearTimeout(timer);}}
 async function catalog(){const r=await network('offline-catalogue.json');const d=await r.json();if(d.schemaVersion!==1||!Array.isArray(d.packs)||!Array.isArray(d.shared)||!/^[a-f0-9]{64}$/.test(d.revision))throw Error('Offline downloads are not available for this release.');return d;}
-async function available(gen){if(!gen)return false;const names=new Set(await caches.keys());return names.has(gen.shell)&&Object.values(gen.packs).every(p=>names.has(p.cache));}
-async function verifyFiles(cacheName,files){if(!(await caches.keys()).includes(cacheName))return false;const c=await caches.open(cacheName);for(const path of files)if(!await c.match(safePath(path)))return false;return true;}
-async function status(){const active=await read('active');if(!active)return {active:null,packs:[],error:null};const shellOK=await verifyFiles(active.shell,active.shared);const packs=[];for(const [id,p]of Object.entries(active.packs))packs.push({id,title:p.title,ready:shellOK&&await verifyFiles(p.cache,p.files)});return {active,packs,error:shellOK?null:'Some saved files are missing. Reconnect and download again.'};}
+// A generation lists its physical cache per file. v1.30 has no bucket
+// indexes; its original shell and chapter caches remain valid in place.
+const legacyLocations=new WeakMap();
+function locationFor(gen,path){
+ if(path==='offline-catalogue.json')return gen.catalogue||gen.shell;
+ if(gen.buckets)return gen.buckets[gen.sources[path]];
+ if(!legacyLocations.has(gen)){
+  const map=new Map(gen.shared.map(file=>[file,gen.shell]));
+  for(const p of Object.values(gen.packs))for(const file of p.files)if(!map.has(file))map.set(file,p.cache);
+  legacyLocations.set(gen,map);
+ }
+ return legacyLocations.get(gen).get(path);
+}
+async function inventory(){
+ const locations=new Map(),stores=new Map();
+ for(const name of await caches.keys()){
+  if(name===META||!name.startsWith(PREFIX))continue;
+  const cache=await caches.open(name);stores.set(name,cache);
+  for(const {url} of await cache.keys()){
+   if(!locations.has(url))locations.set(url,[]);
+   locations.get(url).push(name);
+  }
+ }
+ return {stores,locations};
+}
+async function status(active=undefined){
+ if(active===undefined)active=await read('active');
+ if(!active)return {active:null,packs:[],error:null};
+ const {locations}=await inventory();
+ const present=path=>locations.get(safePath(path))?.includes(locationFor(active,path));
+ const shellOK=active.shared.every(present)&&present('offline-catalogue.json');
+ const packs=Object.entries(active.packs).map(([id,p])=>({id,title:p.title,ready:shellOK&&p.files.every(present)}));
+ return {active,packs,error:shellOK?null:'Some saved files are missing. Reconnect and download again.'};
+}
+async function valid(response,info){
+ if(!response?.ok)return false;
+ try{
+  const bytes=await response.arrayBuffer();
+  return bytes.byteLength===info.bytes&&await hash(bytes)===info.sha256;
+ }catch{return false;}
+}
 async function download(ids,send,all=false){
  const d=await catalog(),old=await read('active');
  const selected=new Set([...Object.keys(old?.packs||{}).filter(id=>d.packs.some(p=>p.id===id)),...(all?d.packs.map(p=>p.id):ids)]);
  const packs=[...selected].map(id=>{const p=d.packs.find(p=>p.id===id);if(!p)throw Error('A previously downloaded chapter is no longer available. The previous copy has been kept.');return p;});
  const files=[...new Set([...d.shared,...packs.flatMap(p=>p.files)])];
- for(const path of files){safePath(path);if(!d.files[path]||!Number.isSafeInteger(d.files[path].bytes)||!/^[a-f0-9]{64}$/.test(d.files[path].sha256))throw Error('Invalid file inventory');}
- // Even an unchanged release must check saved bytes, not just cache keys.
- // Keep the same complete generation when all fingerprints still match.
- await send({type:'progress',done:0,total:0,filesDone:0,filesTotal:0,checking:true});
- if(old?.revision===d.revision&&Object.keys(old.packs).length===packs.length){
-   let intact=true,checked=0;
-   for(const path of files){
-     if(++checked%100===0)await send({type:'progress',done:0,total:0,filesDone:0,filesTotal:0,checking:true});
-     const locations=d.shared.includes(path)?[old.shell]:packs.filter(p=>p.files.includes(path)).map(p=>old.packs[p.id]?.cache);
-     for(const name of locations){
-       const r=name&&await(await caches.open(name)).match(safePath(path));
-       const bytes=r&&await r.arrayBuffer();
-       if(!bytes||bytes.byteLength!==d.files[path].bytes||await hash(bytes)!==d.files[path].sha256){intact=false;break;}
-     }
-     if(!intact)break;
-   }
-   if(intact){await send({type:'complete',generation:old.id,status:await status(),catalogue:d});return;}
- }
+ const checking=checked=>send({type:'progress',checking:true,checked,count:files.length,done:0,total:0,filesDone:0,filesTotal:0});
+ await checking(0);
+ const {stores,locations}=await inventory(),sources=new Map(),missing=[];
+ const prior=await read('pending');
  const signature=await hash(new TextEncoder().encode(packs.map(p=>p.id).sort().join('\n')));
- let pending=await read('pending');
- if(pending?.revision!==d.revision||pending.signature!==signature){
-   const id=d.revision+'-'+crypto.randomUUID();
-   pending={id,revision:d.revision,signature,shell:PREFIX+id+'-shell',packs:Object.fromEntries(packs.map(p=>[p.id,PREFIX+id+'-'+encodeURIComponent(p.id)]))};
-   await write('pending',pending);
- }
- const stamp=pending.id,shell=pending.shell,packNames=pending.packs,staged=[shell,...Object.values(packNames)],shared=new Set(d.shared);
- await cleanup();
- const present=new Map();for(const name of staged)present.set(name,new Set((await(await caches.open(name)).keys()).map(key=>key.url)));
- const destinations=path=>shared.has(path)?[shell]:packs.filter(p=>p.files.includes(path)).map(p=>packNames[p.id]);
- const storageBytes=files.reduce((n,p)=>n+destinations(p).filter(name=>!present.get(name).has(safePath(p))).length*d.files[p].bytes,0),estimate=await navigator.storage?.estimate?.();
- if(estimate?.quota&&estimate?.usage&&storageBytes>estimate.quota-estimate.usage)throw Error('Not enough free storage for a safe download. Free some space and retry; your previous downloads are unchanged.');
- // The previous generation's exact inventory enables an upgrade from older workers.
- const oldShell=old&&await caches.open(old.shell);
- const oldCatalogue=oldShell&&await oldShell.match(new URL('offline-catalogue.json',SCOPE));
- const previous=oldCatalogue?((await oldCatalogue.json()).files||{}):{};
- const reusable=new Map();
- await send({type:'progress',done:0,total:0,filesDone:0,filesTotal:0,checking:true});
- let checked=0;
+ const continuing=prior?.id!==old?.id&&prior?.revision===d.revision&&prior.signature===signature;
+ const staged=new Set(continuing?[prior.shell,...Object.values(prior.packs||{})]:[]);
+ let resumed=0,checked=0;
+ let unchanged=old?.revision===d.revision&&old.version===d.version&&Object.keys(old.packs).length===packs.length&&packs.every(p=>old.packs[p.id])&&
+  locations.get(safePath('offline-catalogue.json'))?.includes(locationFor(old,'offline-catalogue.json'));
+ // Include older interrupted stages, even if the user selected more chapters
+ // this time. Trust the bytes, never a saved revision or progress counter.
  for(const path of files){
-   if(++checked%100===0)await send({type:'progress',done:0,total:0,filesDone:0,filesTotal:0,checking:true});
-   for(const name of destinations(path))if(present.get(name).has(safePath(path))){
-     const r=await(await caches.open(name)).match(safePath(path)),bytes=await r.arrayBuffer();
-     if(bytes.byteLength===d.files[path].bytes&&await hash(bytes)===d.files[path].sha256){reusable.set(path,name);break;}
+  const url=safePath(path),info=d.files[path];
+  if(!Number.isSafeInteger(info?.bytes)||!/^[a-f0-9]{64}$/.test(info.sha256))throw Error('Invalid file inventory');
+  const active=old&&locationFor(old,path);
+  const candidates=locations.get(url)||[];
+  if(active&&candidates.includes(active))candidates.sort((a,b)=>Number(b===active)-Number(a===active));
+  for(const name of candidates){
+   if(await valid(await stores.get(name).match(url).catch(()=>null),info)){
+    sources.set(path,name);
+    if(staged.has(name)&&name!==active)resumed++;
+    break;
    }
-   if(reusable.has(path))continue;
-   if(previous[path]?.sha256!==d.files[path].sha256)continue;
-   const locations=[old?.shell,...Object.values(old?.packs||{}).filter(p=>p.files.includes(path)).map(p=>p.cache)].filter(Boolean);
-   for(const name of locations)if(await(await caches.open(name)).match(safePath(path))){reusable.set(path,name);break;}
- }
- const resumed=pending.filesDone||0;
- let total=files.filter(p=>!reusable.has(p)).reduce((n,p)=>n+d.files[p].bytes,0),filesTotal=files.length-reusable.size+resumed,filesDone=resumed,reused=0;
- await send({type:'progress',done:0,total,filesDone,filesTotal,reused});
- let done=0;
- try{
-  for(const path of files){
-   let r=reusable.has(path)?await(await caches.open(reusable.get(path))).match(safePath(path)):null;
-   let bytes=r&&await r.arrayBuffer();
-   if(bytes&&(bytes.byteLength!==d.files[path].bytes||await hash(bytes)!==d.files[path].sha256)){r=null;bytes=null;total+=d.files[path].bytes;filesTotal++;}
-   if(!r){r=await network(path);bytes=await r.arrayBuffer();done+=bytes.byteLength;filesDone++;}else reused++;
-   if(bytes.byteLength!==d.files[path].bytes||await hash(bytes)!==d.files[path].sha256)throw Error('The release changed or a file was incomplete. Retry when online. Previous downloads are unchanged.');
-   const names=destinations(path);
-   // Persist full 200 responses, including PDFs; range requests are served below.
-   const headers=new Headers(r.headers);headers.delete('content-encoding');headers.delete('transfer-encoding');headers.set('Content-Length',String(bytes.byteLength));
-   for(const name of names)await(await caches.open(name)).put(safePath(path),new Response(bytes.slice(0),{status:200,headers}));
-   pending.filesDone=filesDone;await write('pending',pending);
-   await send({type:'progress',done,total,file:path,filesDone,filesTotal,reused});
   }
-  const gen={id:stamp,revision:d.revision,version:d.version,shell,shared:d.shared,packs:Object.fromEntries(packs.map(p=>[p.id,{cache:packNames[p.id],files:p.files,title:p.book+' · '+p.chapter+'. '+p.title}]))};
-  // Keep the exact inventory with the snapshot so offline management survives a cold launch.
-  await(await caches.open(shell)).put(new URL('offline-catalogue.json',SCOPE),new Response(JSON.stringify(d),{headers:{'Content-Type':'application/json'}}));
-  for(const p of packs)if(!await verifyFiles(packNames[p.id],p.files))throw Error('Download verification failed.');
-  if(!await verifyFiles(shell,d.shared))throw Error('Shared download verification failed.');
-  await write('generation/'+stamp,gen);
-  await write('active',gen);
-  await write('pending',null);
-  await send({type:'complete',generation:stamp,status:await status(),catalogue:d});
- }catch(e){throw e;} // Keep verified staged bytes for a resumed attempt; active is untouched.
+  if(!sources.has(path))missing.push(path);
+  if(!active||sources.get(path)!==active)unchanged=false;
+  if(++checked%100===0)await checking(checked);
+ }
+ if(unchanged){
+  if(prior)await(await caches.open(META)).delete(key('pending'));
+  await send({type:'complete',generation:old.id,status:await status(),catalogue:d});return;
+ }
+ const id=continuing?prior.id:d.revision+'-'+crypto.randomUUID();
+ const shell=continuing?prior.shell:PREFIX+id+'-shell';
+ if(!continuing)await write('pending',{id,shell,revision:d.revision,signature});
+ const cache=await caches.open(shell);
+ const total=missing.reduce((n,p)=>n+d.files[p].bytes,0),filesTotal=missing.length+resumed;
+ let done=0,filesDone=resumed;
+ if(missing.length)await send({type:'progress',done,total,filesDone,filesTotal});
+ for(const path of missing){
+  const url=safePath(path),r=await network(path),bytes=await r.arrayBuffer(),info=d.files[path];
+  if(bytes.byteLength!==info.bytes||await hash(bytes)!==info.sha256)throw Error('The release changed or a file was incomplete. Retry when online. Previous downloads are unchanged.');
+  const headers=new Headers(r.headers);
+  headers.delete('content-encoding');headers.delete('transfer-encoding');headers.set('Content-Length',String(bytes.byteLength));
+  await cache.put(url,new Response(bytes,{headers}));
+  if(!await valid(await cache.match(url),info))throw Error('Download verification failed.');
+  sources.set(path,shell);done+=bytes.byteLength;filesDone++;
+  await send({type:'progress',done,total,file:path,filesDone,filesTotal});
+ }
+ // Use compact numeric bucket indexes; a chapter may share a file with
+ // other chapters and a new release can reference many older caches.
+ const buckets=[...new Set(sources.values())],indexes=new Map(buckets.map((name,i)=>[name,i]));
+ const gen={id,revision:d.revision,version:d.version,shell:sources.get(d.shared[0])||shell,shared:d.shared,catalogue:shell,
+  buckets,sources:Object.fromEntries(files.map(path=>[path,indexes.get(sources.get(path))])),
+  packs:Object.fromEntries(packs.map(p=>[p.id,{cache:sources.get(p.files[0])||shell,files:p.files,title:p.book+' · '+p.chapter+'. '+p.title}]))};
+ await cache.put(safePath('offline-catalogue.json'),Response.json(d));
+ const result=await status(gen);
+ if(result.error||result.packs.some(p=>!p.ready))throw Error('Download verification failed.');
+ await write('generation/'+id,gen);
+ await write('active',gen);
+ await(await caches.open(META)).delete(key('pending')).catch(()=>{});
+ await send({type:'complete',generation:id,status:result,catalogue:d});
 }
-async function remove(id){const old=await read('active');if(!old?.packs[id])return;const packs={...old.packs};delete packs[id];const gen={...old,id:old.id+'-remove-'+crypto.randomUUID(),packs};await write('generation/'+gen.id,gen);await write('active',gen);await cleanup();}
+async function remove(id){
+ const old=await read('active');if(!old?.packs[id])return;
+ const packs={...old.packs};delete packs[id];
+ const gen={...old,id:crypto.randomUUID(),packs};
+ if(gen.sources){
+  const retained=new Set([...gen.shared,...Object.values(packs).flatMap(p=>p.files)]);
+  for(const path of Object.keys(gen.sources))if(!retained.has(path))delete gen.sources[path];
+ }
+ await write('generation/'+gen.id,gen);await write('active',gen);await cleanup();
+}
 async function cleanup(){
- // Retain snapshots pinned by open windows as well as the active generation.
- const active=await read('active'),keep=new Set([META]);const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
- const pending=await read('pending');if(pending){keep.add(pending.shell);for(const name of Object.values(pending.packs))keep.add(name);}
- const gens=[active];for(const c of clients){const pin=await read('client/'+c.id);if(pin)gens.push(await read('generation/'+pin));}
- for(const g of gens.filter(Boolean)){keep.add(g.shell);for(const p of Object.values(g.packs))keep.add(p.cache);}
- for(const name of await caches.keys())if(name.startsWith(PREFIX)&&!keep.has(name))await caches.delete(name);
+ // Nothing in an interrupted download is disposable until another download
+ // completes. An open lesson may still need an older version of one file.
+ if(await read('pending'))return;
+ const active=await read('active'),keep=new Map(),pins=new Set();
+ if(active)pins.add(active.id);
+ const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+ for(const c of clients){const pin=await read('client/'+c.id);if(pin)pins.add(pin);}
+ for(const id of pins){
+  const gen=id===active?.id?active:await read('generation/'+id);
+  if(!gen)continue;
+  for(const path of ['offline-catalogue.json',...gen.shared,...Object.values(gen.packs).flatMap(p=>p.files)]){
+   const name=locationFor(gen,path);
+   if(!keep.has(name))keep.set(name,new Set());
+   keep.get(name).add(safePath(path));
+  }
+ }
+ for(const name of await caches.keys()){
+  if(!name.startsWith(PREFIX)||name===META)continue;
+  if(!keep.has(name)){await caches.delete(name);continue;}
+  const cache=await caches.open(name);
+  for(const key of await cache.keys())if(!keep.get(name).has(key.url))await cache.delete(key);
+ }
+ const meta=await caches.open(META),live=new Set(clients.map(c=>key('client/'+c.id)));
+ for(const request of await meta.keys()){
+  if(request.url.startsWith(key('client/'))&&!live.has(request.url))await meta.delete(request);
+  if(request.url.startsWith(key('generation/'))&&!pins.has(request.url.slice(key('generation/').length)))await meta.delete(request);
+ }
 }
 // A replacement worker waits until existing windows close; it cannot interrupt a download.
 self.addEventListener('install',()=>{});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('message',e=>{
  const port=e.ports[0];if(!port||!e.source?.url||!owned(e.source.url))return;
- const send=x=>port.postMessage(x);const mutation=['download','remove','cleanup'].includes(e.data?.type);
+ const send=x=>port.postMessage(e.data.summary&&x.type==='complete'?{type:'complete'}:x);const mutation=['download','remove','cleanup'].includes(e.data?.type);
  const task=async()=>{
   if(e.data?.type==='download'&&activeDownload){
    const equivalent=activeSelection?.all===true||(e.data.all!==true&&JSON.stringify([...(e.data.ids||[])].sort())===activeSelection?.ids);
    if(!equivalent){send({type:'error',message:'A different download is in progress. Your full selection will retry after it finishes.'});return;}
-   downloadListeners.add(send);const progress=await read('progress');if(progress)send(progress);
-   try{await activeDownload;}catch(error){send({type:'error',message:error.message});}finally{downloadListeners.delete(send);}return;
+   downloadListeners.add(send);if(liveProgress)send(liveProgress);
+   try{await activeDownload;}catch(error){send({type:'error',message:failureMessage(error),quota:quotaFailure(error)});}finally{downloadListeners.delete(send);}return;
   }
   if(mutation&&mutating){send({type:'error',message:'Another download or removal is in progress. Wait for it to finish, then retry.'});return;}
   if(mutation)mutating=true;
   try{switch(e.data?.type){
-   case 'status':send({type:'status',...await status(),progress:await read('progress')});break;
+   case 'status':send({type:'status',...(e.data.summary?{active:!!await read('active')}:await status()),progress:activeDownload?liveProgress:null});break;
    case 'catalogue':send({type:'catalogue',catalogue:await catalog()});break;
    case 'download':if(e.data.all!==true&&(!Array.isArray(e.data.ids)||!e.data.ids.length))throw Error('Choose a chapter.');downloadListeners.add(send);activeSelection={all:e.data.all===true,ids:JSON.stringify([...(e.data.ids||[])].sort())};activeDownload=download(e.data.ids||[],publishProgress,e.data.all===true);try{await activeDownload;}finally{activeDownload=null;activeSelection=null;downloadListeners.delete(send);}break;
    case 'remove':await remove(e.data.id);send({type:'status',...await status()});break;
-   case 'cleanup':await cleanup();send({type:'status',...await status()});break;
+   case 'cleanup':await cleanup();send(e.data.summary?{type:'status'}:{type:'status',...await status()});break;
    default:throw Error('Unknown offline request');
-  }}catch(error){const failure={type:'error',message:error.name==='QuotaExceededError'?'Storage is full. Free space and retry. Your previous downloads have been kept.':error.message};send(failure);if(e.data?.type==='download')await publishProgress(failure);}finally{if(mutation)mutating=false;}
+  }}catch(error){const failure={type:'error',message:failureMessage(error),quota:quotaFailure(error)};send(failure);if(e.data?.type==='download')await publishProgress(failure);}finally{if(mutation)mutating=false;}
  };
  e.waitUntil(task());
 });
@@ -179,21 +237,24 @@ async function respond(e){
   catch(error){return repairMessage('Reconnect, then retry the repair.');}
  }
  let pinned=e.clientId&&await read('client/'+e.clientId);
- if(pinned)gen=await read('generation/'+pinned)||active;
+ if(pinned&&pinned!==active?.id)gen=await read('generation/'+pinned)||active;
  if(e.request.mode==='navigate'){
   // Already open documents retain their complete generation. A new navigation
   // uses the latest verified copy unless the owner explicitly chose an older one.
   const requested=u.searchParams.get('offlineRelease');
   gen=requested?(await read('generation/'+requested)||active):active;
-  if(e.resultingClientId&&gen)await write('client/'+e.resultingClientId,gen.id);
+  if(e.resultingClientId&&gen)await write('client/'+e.resultingClientId,gen.id).catch(()=>{});
  }
  if(gen){
   const url=canonical(u.href);
   const path=decodeURI(new URL(url).pathname.slice(new URL(SCOPE).pathname.length));
-  const candidates=[gen.shell,...Object.values(gen.packs).filter(p=>p.files.includes(path)).map(p=>p.cache)];
-  for(const name of candidates){if(!(await caches.keys()).includes(name))continue;const hit=await(await caches.open(name)).match(url);if(hit)return bootstrapAutomatic(e.request,await rangeResponse(e.request,hit),path);}
-  if((gen.shared.includes(path)||Object.values(gen.packs).some(p=>p.files.includes(path)))&&e.request.mode==='navigate')return repairMessage('Reconnect to restore the missing saved files.');
-  if(gen.shared.includes(path)||Object.values(gen.packs).some(p=>p.files.includes(path)))return new Response('Saved file missing. Reconnect and download this chapter again from Offline downloads.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+  const name=locationFor(gen,path);
+  if(name){
+   const hit=await(await caches.open(name)).match(url);
+   if(hit)return bootstrapAutomatic(e.request,await rangeResponse(e.request,hit),path);
+   if(e.request.mode==='navigate')return repairMessage('Reconnect to restore the missing saved files.');
+   return new Response('Saved file missing. Reconnect and download this chapter again from Offline downloads.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+  }
  }
  try{return await fetch(e.request);}catch(error){
   if(e.request.mode==='navigate')return new Response('<!doctype html><meta name="viewport" content="width=device-width"><title>Luisa · Offline</title><h1>This resource is not downloaded</h1><p>Reconnect to download this chapter. Existing downloads remain available.</p><p><a href="'+new URL('offline.html',SCOPE).href+'">Open offline downloads</a></p>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});

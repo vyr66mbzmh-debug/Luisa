@@ -23,7 +23,7 @@ async function run(kind){
  const bodies=kind==='quota'?{'saved.js':'x'.repeat(400),'missing.js':'y'.repeat(200)}:{'bundle.js':'valid'};
  const files={};for(const [path,body]of Object.entries(bodies))files[path]={bytes:Buffer.byteLength(body),sha256:Buffer.from(await webcrypto.subtle.digest('SHA-256',Buffer.from(body))).toString('hex')};
  const pack={device:'teacher-AL',revision:'one',htmlTransform:'a'.repeat(64),files};
- const context={URL,Response,Request,Headers,crypto:webcrypto,caches,navigator:{storage:{estimate:async()=>({quota:kind==='quota'?1000:1e9,usage:kind==='quota'?400:0})}},
+ const context={URL,Response,Request,Headers,crypto:webcrypto,caches,navigator:{storage:{estimate:async()=>({quota:kind==='quota'?401:1e9,usage:kind==='quota'?400:0})}},
  self:{registration:{scope:'https://test/'},location:{href:'https://test/room-sw.js?mode=teacher',origin:'https://test'},clients:{matchAll:async()=>[{id:'c',postMessage:x=>messages.push(x)}]},addEventListener:()=>{}},
  fetch:async u=>{const url=String(u);requests.push(url);return url.endsWith('teacher-pack')?Response.json(pack):new Response(bodies[new URL(url).pathname.slice(1)])}};
  vm.createContext(context);vm.runInContext(fs.readFileSync('student_server/room-sw.js','utf8'),context);

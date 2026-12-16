@@ -202,3 +202,176 @@ class AutomaticDownloadContinuity(unittest.TestCase):
      result=page.evaluate("ask({type:'download',all:true})");self.assertEqual(result['type'],'complete');self.assertEqual(sorted(p['id'] for p in result['status']['packs']),['a','b']);self.assertEqual(requests.count('a.pdf'),1);self.assertEqual(requests.count('b.pdf'),1)
      browser.close()
    finally:release.set();server.shutdown();server.server_close();thread.join()
+
+
+class OfflineUpgradeBrowser(unittest.TestCase):
+    """P131-03/04. Exercise real Cache Storage with v1.30's on-disk format."""
+    def test_public_upgrade(self):
+        self.check_upgrade(False)
+
+    def test_authenticated_upgrade(self):
+        self.check_upgrade(True)
+
+    def check_upgrade(self, private):
+        # Instrument only the localhost fixture. Estimates pretend there is
+        # one byte left. A later put() genuinely rejects with the quota error,
+        # including subsequent writes of progress/status until browser exit.
+        instrumentation = """
+        Object.defineProperty(navigator.storage,'estimate',{value:async()=>({usage:999,quota:1000})});
+        let exhausted=false;
+        const originalPut=Cache.prototype.put;
+        Cache.prototype.put=async function(request,value){
+          const url=String(request.url||request);
+          if(url.endsWith('/blocked.pdf')&&value.headers.has('X-Test-Full'))exhausted=true;
+          if(exhausted)throw new DOMException('Test write failure','QuotaExceededError');
+          if(url.endsWith('.pdf'))await fetch('put-log?'+url.split('/').pop());
+          return originalPut.call(this,request,value);
+        };
+        """
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / "assets"
+            root.mkdir()
+            worker = 'room-sw.js' if private else 'sw.js'
+            source = ROOT / ('student_server' if private else '') / worker
+            (root / worker).write_text(instrumentation + source.read_text())
+            manifest = 'teacher-pack' if private else 'offline-catalogue.json'
+            html = '<!doctype html><meta name="room-session"><h1>Offline lesson</h1>'
+            bodies = {'index.html': html, 'same.pdf': 'same', 'lesson.pdf': 'first'}
+            def publish(version):
+                files = {}
+                for path, body in bodies.items():
+                    data = body.encode()
+                    (root / path).write_bytes(data)
+                    files[path] = dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+                pack = dict(revision=hashlib.sha256(version.encode()).hexdigest(), files=files,
+                            device='teacher-AL', htmlTransform='e'*64, version=version,
+                            schemaVersion=1, shared=['index.html'],
+                            packs=[dict(id='test', book='Test', chapter=1, title='Lesson',
+                                        files=[p for p in files if p.endswith('.pdf')])])
+                (root / manifest).write_text(json.dumps(pack))
+                return pack
+
+            original = publish('1.30')
+            requests, writes, failures = [], [], set()
+            class Handler(SimpleHTTPRequestHandler):
+                def log_message(self, *_):
+                    pass
+
+                def end_headers(self):
+                    if self.path in failures:
+                        self.send_header('X-Test-Full', 'yes')
+                    super().end_headers()
+
+                def do_GET(self):
+                    if self.path.startswith('/put-log?'):
+                        writes.append(self.path.split('?')[1])
+                        self.send_response(204)
+                        self.end_headers()
+                        return
+                    if self.headers.get('X-Luisa-Offline-Pack') or self.headers.get('X-Luisa-Offline') or self.path == '/teacher-pack':
+                        requests.append(self.path.lstrip('/'))
+                    super().do_GET()
+
+            server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory=str(root)))
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            base = f'http://127.0.0.1:{server.server_port}/'
+            try:
+                with sync_playwright() as playwright:
+                    def start():
+                        executable = os.environ.get('LUISA_TEST_BROWSER_PATH')
+                        options = ({'executable_path': executable} if executable else
+                                   {'channel': os.environ.get('LUISA_BROWSER_CHANNEL', 'chrome')})
+                        context = playwright.chromium.launch_persistent_context(Path(folder)/'profile', **options)
+                        page = context.pages[0]
+                        page.goto(base)
+                        return context, page
+
+                    def check(page, expected, automatic=False, quota=False):
+                        requests.clear()
+                        writes.clear()
+                        result = page.evaluate("""async ([privateMode,automatic])=>{
+                          const registration=await navigator.serviceWorker.ready;
+                          const messages=[];
+                          return new Promise(resolve=>{
+                            const timer=setTimeout(()=>resolve(['timeout',...messages]),15000);
+                            const receive=e=>{
+                              const d=e.data;
+                              if(privateMode&&d.type!=='room-status')return;
+                              messages.push(d.text||(d.type==='progress'?(d.checking?'checking':d.filesDone+'/'+d.filesTotal):d.message||d.type));
+                              if(privateMode?/ready offline|retry|incomplete/i.test(d.text):d.type!=='progress'){
+                                clearTimeout(timer);
+                                navigator.serviceWorker.removeEventListener('message',receive);
+                                resolve(messages);
+                              }
+                            };
+                            if(privateMode){
+                              navigator.serviceWorker.addEventListener('message',receive);
+                              registration.active.postMessage({type:'room-update',automatic});
+                            }else{
+                              const channel=new MessageChannel();channel.port1.onmessage=receive;
+                              registration.active.postMessage({type:'download',ids:['test'],all:automatic},[channel.port2]);
+                            }
+                          });
+                        }""", [private, automatic])
+                        self.assertNotIn('timeout', result)
+                        self.assertEqual(requests, [manifest, *expected], result)
+                        self.assertEqual(writes, expected[:-1] if quota else expected, result)
+                        self.assertEqual('Storage is full' in result[-1], quota, result)
+                        if not quota:
+                            self.assertIn('Ready offline' if private else 'complete', result[-1])
+                            if expected:
+                                self.assertTrue(any(f'{len(expected)}/{len(expected)}' in m for m in result), result)
+
+                    context, page = start()
+                    page.evaluate("""async ([privateMode,worker,pack,bodies])=>{
+                      const scope=location.origin+'/';
+                      const base='luisa-offline-v1-%2F-';
+                      const meta=await caches.open(privateMode?'luisa-teacher-metadata-v1-/':base+'meta');
+                      const name='luisa-teacher-teacher-AL-'+pack.revision+'-eeeeeeeeeeee-/';
+                      const shell=privateMode?name:base+'old-shell',chapter=privateMode?name:base+'old-test';
+                      for(const [path,body] of Object.entries(bodies)){
+                        const cache=await caches.open(path==='index.html'?shell:chapter);
+                        await cache.put(scope+path,new Response(body,{headers:{'Content-Type':path.endsWith('html')?'text/html':'application/pdf'}}));
+                      }
+                      if(privateMode){
+                        await meta.put(scope+'room-cache-state',Response.json({name,revision:pack.revision,files:pack.files,htmlTransform:pack.htmlTransform}));
+                      }else{
+                        const gen={id:'old',revision:pack.revision,version:pack.version,shell,shared:pack.shared,packs:{test:{cache:chapter,files:pack.packs[0].files}}};
+                        await(await caches.open(shell)).put(scope+'offline-catalogue.json',Response.json(pack));
+                        for(const key of ['active','generation/old'])await meta.put(scope+'__offline/'+key,Response.json(gen));
+                      }
+                      await navigator.serviceWorker.register(worker+(privateMode?'?mode=teacher':''));
+                      await navigator.serviceWorker.ready;
+                    }""", [private, worker, original, bodies])
+                    check(page, [], automatic=True)
+                    bodies.update({'lesson.pdf': 'second', 'new.pdf': 'added'})
+                    publish('1.31')
+                    check(page, ['lesson.pdf', 'new.pdf'])
+                    check(page, [])
+                    bodies.update({'lesson.pdf': 'third', 'blocked.pdf': 'retry'})
+                    publish('1.32')
+                    failures.add('/blocked.pdf')
+                    check(page, ['lesson.pdf', 'blocked.pdf'], quota=True)
+                    context.set_offline(True)
+                    page.reload()
+                    self.assertEqual(page.evaluate("fetch('lesson.pdf').then(r=>r.text())"), 'second')
+                    context.close()
+
+                    # A browser restart plus another release must not discard
+                    # the verified first write from the interrupted update.
+                    failures.clear()
+                    publish('1.33')
+                    context, page = start()
+                    check(page, ['blocked.pdf'], automatic=True)
+                    context.set_offline(True)
+                    page.reload()
+                    self.assertEqual(page.locator('h1').inner_text(), 'Offline lesson')
+                    for name, body in bodies.items():
+                        if name.endswith('.pdf'):
+                            self.assertEqual(page.evaluate("name=>fetch(name).then(r=>r.text())", name), body)
+                    context.close()
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join()
