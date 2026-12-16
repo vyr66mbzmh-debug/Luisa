@@ -10,6 +10,10 @@ In the Pirate Game, press Space or Enter to draw a square and Backspace to undo.
 See [issue #265](https://github.com/vyr66mbzmh-debug/Luisa/issues/265) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## v1.30 planning only · 16 December 2026
+
+[Issue #267](https://github.com/vyr66mbzmh-debug/Luisa/issues/267) records P130-01 through P130-07. Pupil paper numbers, linked amber history, per-question reset, consistent topic and skill views, live counts, Reuse filters and removal of both difficulty notes are planned. Control wording is under discussion. Wait for owner approval before development or publication. v1.29 remains live. Token counts unavailable.
+
 ## Tooling, access and where everything lives
 
 Everything needed to import papers, build, test, land, deploy, verify, archive and report a release is in this repository (OPS-064). Only private values stay outside Git (OPS-065).

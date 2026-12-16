@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-16",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -8676,6 +8676,111 @@
       ],
       "implementation": "implemented",
       "verification": "agent_checked"
+    },
+    {
+      "id": "P130-01",
+      "requirement": "Number each pupil’s saved papers.",
+      "scope": "v1.30 pupil paper selection",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Show stable sequential numbers such as Paper 001, Paper 002 and Paper 003 in Previously created papers, scoped to the pupil. Include existing papers and keep numbers stable when the list is reordered or a paper is edited."
+      ],
+      "evidence": [
+        "GitHub issue #267"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P130-02",
+      "requirement": "Identify previously selected questions and link them to the relevant papers.",
+      "scope": "v1.30 pupil paper selection",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "With Exclude previously used questions unticked, keep the questions selectable. Use subtle amber highlighting and a text label such as “Previously selected in Paper 003 and Paper 007”. Each paper reference opens the corresponding saved paper. With exclusion ticked, omit previously selected questions."
+      ],
+      "evidence": [
+        "GitHub issue #267"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P130-03",
+      "requirement": "Let pupils reset the selection status of a single question.",
+      "scope": "v1.30 pupil paper selection",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Add a small, clearly labelled reset icon beside Swap and Remove. Clear the prior selection flag for this pupil and question only, even if selected in several papers. Make it eligible again when exclusion is on. Preserve saved papers and their contents. A later selection counts again."
+      ],
+      "evidence": [
+        "GitHub issue #267"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P130-04",
+      "requirement": "Keep question history consistent across Build a paper, By topic and By skill.",
+      "scope": "v1.30 pupil paper selection",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Use the same pupil-specific status, amber highlighting, paper references, reset behaviour and exclusion rules across the three views. A change in one view must carry through to the others."
+      ],
+      "evidence": [
+        "GitHub issue #267"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P130-05",
+      "requirement": "Show live question counts and make the exclusion option easy to find.",
+      "scope": "v1.30 pupil paper selection",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Beside Generate paper, show the matching total, unseen count and previously selected count, for example “248 matching questions · 196 unseen · 52 previously selected”. Count each question once, even if it occurs in several papers. Update the summary as filters, history or resets change. Place the Exclude previously used questions checkbox alongside it and make clear how many are eligible when ticked."
+      ],
+      "evidence": [
+        "GitHub issue #267"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P130-06",
+      "requirement": "Rename “Use search” to “Reuse filters”.",
+      "scope": "v1.30 pupil paper selection",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "In Previously created papers, restore the saved sources, course, book, topics, difficulty, question count or time target and exclusion setting. Start with an empty selection. Keep Open copy available for the original questions and preserve the saved paper."
+      ],
+      "evidence": [
+        "GitHub issue #267"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P130-07",
+      "requirement": "Remove both explanatory notes beneath the difficulty controls.",
+      "scope": "v1.30 pupil paper selection",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Remove the conditional paragraph beginning “Most Integral topic assessments start with two Easy questions” including the FS1 exception, and the entire paragraph beginning “Difficulty is a guide” including Bronze, Silver, Gold and Old Spec guidance. Check with and without Integral selected. Preserve the grading and selection logic."
+      ],
+      "evidence": [
+        "GitHub issue #267"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
     }
   ]
 }
