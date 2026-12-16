@@ -9077,13 +9077,15 @@
     },
     {
       "id": "P131-07",
-      "requirement": "Preserve one-level navigation through the Luisa logo on every page with a parent.",
+      "requirement": "Add the approved golden back chevron beside the logo on every Luisa banner except the main home page.",
       "scope": "v1.31 Navigation and account controls",
       "priority": "P1",
       "origin": "Owner, GitHub issue #269",
       "acceptance": [
-        "Selecting the logo opens the immediate parent in the same tab, including when a page is opened directly. For example, the Pirate Game returns to Extensions and Extensions returns to Home.",
-        "Keep Home free of a back indicator. The design of any new visual cue on child pages awaits owner selection."
+        "Keep the chevron visible to the left of the original logo on ADA and Cloudflare, including lessons, Questions, Papers, Extensions, the Pirate Game and Maths Challenges. Omit it on Home. Preserve banner height, logo proportions, title alignment and other controls.",
+        "Match the approved Pirate Game preview. Use a 14 × 24 SVG with path M11.5 2.5 2.5 12l9 9.5, no fill, rounded ends and join, 1.45 stroke in #e6bf78 and a 9 px gap to the logo. Scale down to 12 px with a 7 px gap, then 11 px with a 5 px gap on narrow screens.",
+        "Use a single keyboard and touch target for the chevron and logo. Open the immediate parent in the same tab even from a direct link. The Pirate Game returns to Extensions and Extensions returns to Home.",
+        "On hover or keyboard focus, show the destination, brighten the chevron to #ffde9e and move it 3 px left over 220 ms with ease-out. Keep the logo stationary and visible. Respect reduced motion. Verify on desktop, tablet and classroom touchscreens."
       ],
       "evidence": [
         "GitHub issue #269"

@@ -20,7 +20,7 @@ P131-01 and P131-02 are planned. Use the active class at the top of Build a pape
 
 P131-03 and P131-04 cover offline downloads. Treat browser storage estimates as advisory, preserve verified files through interruptions and releases, and verify incremental transfers on ADA and Cloudflare. Reproduce the low estimate on Brave for Mac and separately test an actual quota failure.
 
-P131-05 through P131-07 cover the rightmost Log off control, including Home and Maths Challenges, the Pirate Game account layout without the class wheel, and one-level logo navigation. Keep Random allocation. The proposed visual cue beside the logo awaits a decision.
+P131-05 through P131-07 cover the rightmost Log off control, including Home and Maths Challenges, the Pirate Game account layout without the class wheel, and one-level logo navigation. Keep Random allocation. The owner approved the golden chevron in the Pirate Game preview for every Luisa banner except Home. Follow P131-07 for exact appearance, responsive spacing, hover and focus motion, and one shared link with the original logo.
 
 Implementation and product checks are pending. Production remains at v1.30.
 
