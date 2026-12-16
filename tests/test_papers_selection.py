@@ -63,7 +63,7 @@ class PapersSelection(unittest.TestCase):
         self.page.route('**/old-spec-catalogue.json', lambda route: route.fulfill(json={'version': 1, 'group': 'old spec revision questions', 'questions': []}))
         self.page.route('**/pmt-catalogue.json', lambda route: route.fulfill(content_type='application/json', body=json.dumps({'version':1,'questions':[]})))
         self.page.goto(self.url)
-        self.page.wait_for_function("document.querySelector('#papers-status').textContent.includes('6,147')")
+        self.page.wait_for_function("document.querySelector('#papers-status').textContent.includes('6,146')")
         for source in ('im', 'madas', 'old-spec'):
             self.page.locator('#papers-source-' + source).uncheck()
 
@@ -781,7 +781,10 @@ class PapersSelection(unittest.TestCase):
         self.assertNotIn('time',self.page.locator('#papers-summary').inner_text())
 
     def test_all_actual_questions_reference_exclusion_and_qualified_ids(self):
-        self.assertEqual(self.page.locator('#filter-title').inner_text(), '6,147 questions in the selection')
+        self.assertEqual(self.page.locator('#filter-title').inner_text(), '6,146 questions in the selection')
+        ids=self.page.evaluate("LUISA_PAPERS_BUILDER.pool().map(row=>row.id)")
+        self.assertIn('further-maths-a-level/pure-core-2/hyperbolic-functions/2.20/q13',ids)
+        self.assertNotIn('further-maths-a-level/pure-core-2/further-calculus/2.30/q4',ids)
         self.page.locator('#papers-course').select_option('maths-a-level')
         self.assertEqual(self.page.locator('#filter-title').inner_text(), '3,353 questions in the selection')
         self.assertEqual(self.page.locator('#papers-skills').count(), 0)
