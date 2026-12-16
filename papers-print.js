@@ -258,6 +258,8 @@
     const print = element(doc, 'button', '', 'Print / Save PDF'); print.type = 'button'; print.disabled = true;
     const close = element(doc, 'button', 'secondary', 'Close preview'); close.type = 'button'; close.onclick = () => win.close();
     toolbar.append(title, status, print, close); doc.body.append(toolbar);
+    const signOut = document.querySelector('header .luisa-session form');
+    if (signOut) toolbar.append(doc.importNode(signOut, true));
     const pages = element(doc, 'main', 'print-pages marks-pending'); pages.classList.add(`layout-${layout}`); pages.setAttribute('aria-label', includeAnswers ? 'Question paper and Solution/Mark Scheme' : 'Question paper'); doc.body.append(pages);
     let ready = false;
     win.addEventListener('beforeprint', () => doc.body.classList.toggle('not-ready', !ready));

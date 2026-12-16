@@ -168,6 +168,8 @@
     const printButton = element(doc, 'button', '', 'Print / Save PDF'); printButton.type = 'button'; printButton.disabled = true;
     const close = element(doc, 'button', 'secondary', 'Close preview'); close.type = 'button'; close.onclick = () => win.close();
     toolbar.append(element(doc, 'strong', '', withQuestions ? 'Luisa · Exam paper' : 'Luisa · Mark scheme'), status, printButton, close); doc.body.append(toolbar);
+    const signOut = document.querySelector('header .luisa-session form');
+    if (signOut) toolbar.append(doc.importNode(signOut, true));
     const pages = element(doc, 'main', 'print-pages exam-paper marks-pending'); pages.setAttribute('aria-label', 'Exam paper'); doc.body.append(pages);
     let ready = false;
     win.addEventListener('beforeprint', () => doc.body.classList.toggle('not-ready', !ready));

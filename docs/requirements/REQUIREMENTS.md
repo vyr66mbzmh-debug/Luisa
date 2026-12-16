@@ -464,10 +464,10 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-p130-15'></a>P130-15 | Offer one assigned A level class or General. | v1.30 Questions and Papers | implemented | agent_checked |
 | <a name='req-p130-16'></a>P130-16 | Keep class history separate from personal history. | v1.30 Questions and Papers | implemented | agent_checked |
 | <a name='req-p130-17'></a>P130-17 | Resume work and keep difficulty controls relevant. | v1.30 Questions and Papers | implemented | agent_checked |
-| <a name='req-p131-01'></a>P131-01 | Default the year group on the paper title from the class selected at the top of Build a paper. | v1.31 Teacher papers | planned | not_checked |
-| <a name='req-p131-02'></a>P131-02 | Preselect the same class when the teacher opens Choose classes and pupils. | v1.31 Teacher papers | planned | not_checked |
-| <a name='req-p131-03'></a>P131-03 | Allow progressive offline downloads when the browser reports a low storage estimate. | v1.31 Offline downloads | planned | not_checked |
-| <a name='req-p131-04'></a>P131-04 | Download only new or changed offline files and resume interrupted downloads across releases. | v1.31 Offline downloads | planned | not_checked |
-| <a name='req-p131-05'></a>P131-05 | Put Log off at the extreme top right of every signed-in page, including the Luisa home page and all Maths Challenges pages. | v1.31 Navigation and account controls | planned | not_checked |
-| <a name='req-p131-06'></a>P131-06 | Remove the class name randomiser from the Pirate Game and move the username and Log off to the top right. | v1.31 Navigation and account controls | planned | not_checked |
-| <a name='req-p131-07'></a>P131-07 | Add the approved golden back chevron beside the logo on every Luisa banner except the main home page. | v1.31 Navigation and account controls | planned | not_checked |
+| <a name='req-p131-01'></a>P131-01 | Default the year group on the paper title from the class selected at the top of Build a paper. | v1.31 Teacher papers | implemented | agent_checked |
+| <a name='req-p131-02'></a>P131-02 | Preselect the same class when the teacher opens Choose classes and pupils. | v1.31 Teacher papers | implemented | agent_checked |
+| <a name='req-p131-03'></a>P131-03 | Allow progressive offline downloads when the browser reports a low storage estimate. | v1.31 Offline downloads | implemented | agent_checked |
+| <a name='req-p131-04'></a>P131-04 | Download only new or changed offline files and resume interrupted downloads across releases. | v1.31 Offline downloads | implemented | agent_checked |
+| <a name='req-p131-05'></a>P131-05 | Put Log off at the extreme top right of every signed-in page, including the Luisa home page and all Maths Challenges pages. | v1.31 Navigation and account controls | implemented | agent_checked |
+| <a name='req-p131-06'></a>P131-06 | Remove the class name randomiser from the Pirate Game and move the username and Log off to the top right. | v1.31 Navigation and account controls | implemented | agent_checked |
+| <a name='req-p131-07'></a>P131-07 | Add the approved golden back chevron beside the logo on every Luisa banner except the main home page. | v1.31 Navigation and account controls | implemented | agent_checked |

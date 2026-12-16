@@ -529,6 +529,10 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
         try:
             q.goto(url+'by-skill.html#course=maths-a-level&book=maths-pure-year-1&topic=algebra-and-functions&skill=smq-1.01&question=1',
                    wait_until='domcontentloaded', timeout=90000)
+            # The shell arrives before the two catalogues. Require the actual question
+            # and bound handler before testing the visible full-solution action.
+            expect(q.locator('#question .katex').first).to_be_visible(timeout=45000)
+            q.wait_for_function("typeof document.getElementById('full').onclick === 'function'",timeout=45000)
             expect(q.locator('#full')).to_be_enabled(timeout=45000)
             expect(q.locator('nav.view-tabs a')).to_have_text(['Questions','Resources','Papers'])
             if role=='owner':
@@ -732,6 +736,16 @@ def manifest_checks(p, url, role, rev, version):
         ok('owner published release report has exactly one correctly titled handoff')
 
 
+def check_banner(page, role, parent):
+    expect(page.locator('header .luisa-parent')).to_have_attribute('href', parent)
+    expect(page.locator('header .luisa-chevron')).to_be_visible()
+    signout = page.locator('header .luisa-signout')
+    expect(signout).to_have_count(int(role != 'owner'))
+    if role != 'owner':
+        expect(signout).to_be_visible()
+        assert signout.evaluate('(b) => Math.abs(window.innerWidth-b.getBoundingClientRect().right)<65')
+
+
 def check_classroom_updates(page, url, role):
     catalogue = json.loads((ROOT / 'teaching-catalogue.js').read_text().split('=', 1)[1].strip().rstrip(';'))
     for book, number in [('maths-pure-year-1', 14), ('maths-applied-year-2', 6), ('further-core-pure-2', 1)]:
@@ -751,6 +765,10 @@ def check_classroom_updates(page, url, role):
         assert frame_url in response.headers['content-security-policy'], 'ADA must permit the slide 60 applet'
     ok(role + ' Complex Numbers slide 60 embeds the requested GeoGebra construction')
     page.goto(url + 'pirate-game.html')
+    check_banner(page, role, 'extensions.html')
+    expect(page.locator('#luisa-picker-toggle')).to_have_count(0)
+    if role != 'owner':
+        expect(page.locator('.luisa-account')).to_be_visible()
     page.keyboard.press('Space')
     expect(page.locator('#next-number')).to_have_text('2')
     page.keyboard.press('Backspace')
@@ -845,16 +863,20 @@ def check_maths_challenges(page, url, role):
             page.route(url + destination, lambda r: r.fulfill(status=302, headers={'Location': preview + '/' + destination}), times=1)
             url = preview + '/'
     entry.click()
+    check_banner(page, role, '../extensions.html')
     expect(page.locator('a[href="practice.html"]')).to_be_visible()
     assert page.locator('a[href="training.html"]').count() == int(role in ('staff', 'owner'))
     if role in ('staff', 'owner'):
         page.locator('a[href="training.html"]').click()
+        check_banner(page, role, 'index.html')
         page.locator('#sheets a.present').first.click()
+        check_banner(page, role, 'training.html')
         expect(page.locator('#left')).not_to_be_empty()
         page.keyboard.press('ArrowRight')
         expect(page.locator('#right')).not_to_be_empty()
         page.goto(url + 'maths-challenges/index.html')
     page.locator('a[href="practice.html"]').click()
+    check_banner(page, role, 'index.html')
     expect(page.locator('#card')).not_to_be_empty()
     page.locator('#tab-papers').click()
     table = page.locator('#grid')
@@ -865,6 +887,7 @@ def check_maths_challenges(page, url, role):
         assert pdf.status == 200 and pdf.body().startswith(b'%PDF')
         assert 'no-store' in pdf.headers['cache-control']
     table.locator('a.present').first.click()
+    check_banner(page, role, 'practice.html#papers')
     expect(page.locator('#left img').first).to_be_visible()
     assert page.locator('#left img').first.evaluate('(img) => img.decode().then(() => img.naturalWidth > 0)')
     for name in ('practice.js', 'papers-data.js', 'training.js'):

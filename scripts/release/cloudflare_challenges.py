@@ -8,6 +8,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from challenge_pack import EVIDENCE, ROOT, fingerprint, inventory
+from student_server import banner, maths_challenges
 
 
 def stage(source, destination, site):
@@ -26,7 +27,10 @@ def stage(source, destination, site):
         shutil.copytree(source, pack)
         if fingerprint(inventory(pack)) != expected:
             raise ValueError('The activity changed during staging.')
-        assets = ('assets/luisa/logo.png', 'extensions.css', 'pirate-game.css',
+        for name in maths_challenges.PAGES:
+            page = pack / name
+            page.write_text(banner.challenge_page(page.read_text(), name))
+        assets = ('assets/luisa/banner.css', 'assets/luisa/banner.js', 'assets/luisa/logo.png', 'extensions.css', 'pirate-game.css',
                   'courses/assets/KaTeX_Main-Regular.woff2', 'vendor/LICENSE-katex.txt',
                   'vendor/katex.min.css', 'vendor/katex.min.js')
         tracked = subprocess.check_output(['git', 'ls-tree', '-r', '-z', 'HEAD', '--', *assets, 'vendor/fonts'], cwd=ROOT)

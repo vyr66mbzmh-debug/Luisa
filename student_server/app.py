@@ -21,7 +21,7 @@ from flask import Flask, abort, g, make_response, redirect, render_template_stri
 import pyotp
 
 from .admin_view import ADMIN_PAGE, directory_counts
-from . import account_groups, room_access
+from . import account_groups, room_access, banner
 from . import randomiser
 
 
@@ -1039,7 +1039,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
     @app.get('/admin/tools/<name>')
     @admin_only
     def admin_tool_asset(name):
-        if name not in {'slide-controls.svg','geogebra-gold.png'}:
+        if name not in {'slide-controls.svg','geogebra-gold.png','banner.css','banner.js'}:
             abort(404)
         return send_from_directory(build_dir / 'assets/luisa', name, conditional=False, etag=False)
 
@@ -1474,6 +1474,8 @@ else document.getElementById('status').textContent='Open Offline downloads from 
 
     def course_page(target):
         page = target.read_text(encoding='utf-8')
+        if target.parent == challenges_root.resolve() and target.name in maths_challenges.PAGES:
+            page = banner.challenge_page(page, target.name, signed_in=True)
         if (target.name == 'extensions.html' and not request.headers.get('X-Luisa-Offline-Pack')
                 and challenges_audience() and (challenges_root / 'index.html').is_file()):
             href = url_for('private_asset', asset=maths_challenges.PREFIX + 'index.html')

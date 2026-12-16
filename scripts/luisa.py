@@ -16,6 +16,8 @@ import tarfile
 import urllib.parse
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from student_server import banner
 PUBLIC_DIRS = {'courses', 'assets', 'content', 'printouts', 'resources', 'vendor'}
 PUBLIC_SUFFIXES = {'.html', '.js', '.css', '.svg', '.webmanifest'}
 PUBLIC_JSON = {'im-catalogue.json', 'exam-catalogue.json', 'pmt-catalogue.json', 'madas-catalogue.json', 'old-spec-catalogue.json', 'practice-catalogue.json', 'textbook-catalogue.json', 'version-history.json', 'release.json'}
@@ -223,8 +225,7 @@ TEACHING_VIEWERS = {
 
 def standalone_account_menu(name):
     # Embedded lesson demonstrations use the toolbar on their containing teaching page.
-    return (name not in TEACHING_VIEWERS
-            and name != 'resources/teaching/v003/encryption/lesson.html'
+    return (name != 'resources/teaching/v003/encryption/lesson.html'
             and name != 'resources/teaching/v003/core-pure-2/assets/cardioid.html'
             and not name.startswith('resources/teaching/v003/core-pure-1/animations/'))
 
@@ -352,24 +353,13 @@ def student_content(name, content, restricted_urls, restricted_hashes, root, *, 
                 text = re.sub(r'(<html\b[^>]*)(>)', r'\1 data-luisa-edition="student"\2', text, count=1, flags=re.I)
                 text = re.sub(r"""<a\b[^>]*href=["'][^"']*development-progress\.html(?:[?#][^"']*)?["'][^>]*>.*?</a>""", '', text, flags=re.I|re.S)
             if standalone_account_menu(name):
-                logout = '../' * (len(path.parts) - 1) + 'logout'
+                logout = 'logout' if name == 'courses/index.html' else '../' * (len(path.parts) - 1) + 'logout'
                 teacher_toolbar = staff and name in LIBRARY_PAGES
-                identity = '' if teacher_toolbar else '<span class="luisa-account"><!--luisa-account-name--></span>'
-                signout = 'Sign out __LUISA_TEACHER_ACRONYM__' if teacher_toolbar else 'Sign out'
-                account_link = (
-                    '<span style="display:inline-flex;align-items:center;gap:8px;margin-inline-start:auto">'
-                    f'{identity}'
-                    f'<form action="{logout}" method="post" target="_top" style="display:inline-flex;margin:0">'
-                    '<input type="hidden" name="_csrf" value="__LUISA_SESSION_CSRF__">'
-                    f'<button type="submit" class="luisa-signout" aria-label="{signout}" title="{signout}" '
-                    'style="display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;'
-                    'width:37px;height:35px;padding:0;cursor:pointer;background:#102b43;color:#f0d6a1;'
-                    'border:1px solid #b69a65;border-radius:6px">'
-                    '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" '
-                    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-                    '<path d="M10 4H5v16h5m-1-8h12m-4-4 4 4-4 4"/></svg></button></form></span>'
-                )
-                if '<!--edition-account-->' in text:
+                account_link = banner.account_link(logout, teacher_toolbar, name not in TEACHING_VIEWERS)
+                if name in LIBRARY_PAGES:
+                    # Keep sign-out outside the horizontally scrollable library actions.
+                    text = text.replace('</header>', account_link + '</header>', 1)
+                elif '<!--edition-account-->' in text:
                     text = text.replace('<!--edition-account-->', account_link, 1)
                 elif '</header>' in text:
                     end = text.index('</header>')
@@ -457,7 +447,9 @@ def build(root=ROOT, output=None, profile='owner'):
         name, content = owner_page(name, content)
         if profile == 'owner' and Path(name).suffix == '.html' and len(Path(name).parts) == 1:
             content = content.replace(b'</head>', b'<script defer src="automatic-downloads.js"></script></head>', 1)
-        if profile == 'owner' and name.endswith('.html') and re.search(rb'<header\b|role=["\']banner["\']', content, re.I):
+        if name.endswith('.html') and b'<header' in content:
+            content = banner.add_assets(content.decode(), '../' * (len(Path(name).parts)-1)).encode()
+        if profile == 'owner' and name != 'pirate-game.html' and name.endswith('.html') and re.search(rb'<header\b|role=["\']banner["\']', content, re.I):
             prefix = '../' * (len(Path(name).parts) - 1)
             tag = f'<script defer src="{prefix}assets/luisa/name-wheel.js" data-roster="{prefix}assets/luisa/al-wheel.json"></script>'
             content = content.replace(b'</head>', tag.encode() + b'</head>', 1)
@@ -612,7 +604,7 @@ def check_artifact(directory, profile, root=ROOT):
     for name in TEACHING_VIEWERS:
         page = (directory / name).read_text()
         if ('id="library" href="teaching-chapters.html"' not in page or
-                'class="luisa-signout"' in page or 'class="luisa-account"' in page or
+                page.count('class="luisa-signout"') != int(profile != 'owner') or 'class="luisa-account"' in page or
                 ('id="slide-calculator"' in page) != (profile != 'student')):
             raise ValueError('Incorrect teaching slide toolbar for ' + profile + ': ' + name)
     library = json.loads((directory / 'data.js').read_text().split('=', 1)[1].strip().rstrip(';'))

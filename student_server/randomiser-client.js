@@ -6,7 +6,7 @@
   if (window !== window.top && !documentDialog) return;
   if (document.getElementById('luisa-picker-toggle')) return;
   const banner = document.querySelector('body > header, [role="banner"], .library-header, .slide-toolbar, .extension-header, header');
-  if (!banner) return;
+  if (!banner || banner.classList.contains('pirate-header')) return;
   const ownerAsset = document.currentScript?.dataset.roster;
   const local = ownerAsset ? window.luisaOwnerWheel(new URL(ownerAsset, document.baseURI)) : null;
   const config = local ? null : JSON.parse(document.getElementById('luisa-picker-config').textContent);
@@ -51,8 +51,9 @@
     else if (libraryToolbar && narrowBanner.matches) libraryToolbar.before(button);
     else if (geo) geo.before(button);
     else {
-      const controls = banner.querySelector('.pirate-controls') || banner.querySelector('.extension-account, .controls, nav[aria-label="Document pages"]');
-      (controls || banner).append(button);
+      const controls = banner.querySelector('.extension-account, .controls, nav[aria-label="Document pages"]') || banner;
+      const account = controls.querySelector(':scope > .luisa-session');
+      controls.insertBefore(button, account);
     }
   }
   placeButton();
