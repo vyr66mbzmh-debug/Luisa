@@ -9008,6 +9008,40 @@
       ],
       "implementation": "planned",
       "verification": "not_checked"
+    },
+    {
+      "id": "P131-03",
+      "requirement": "Allow progressive offline downloads when the browser reports a low storage estimate.",
+      "scope": "v1.31 Offline downloads",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "On Brave for Mac and other supported browsers, a low or unavailable storage estimate alone must never block a download or trigger a storage warning.",
+        "Write and verify files progressively. Only show a storage warning on an actual quota or out-of-space failure. Preserve verified progress and the last working offline copy. Allow retry after space becomes available.",
+        "Test a low estimate with successful writes and a real or simulated quota failure followed by a successful resume."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P131-04",
+      "requirement": "Download only new or changed offline files and resume interrupted downloads across releases.",
+      "scope": "v1.31 Offline downloads",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "Apply to automatic and manual offline downloads on ADA and Cloudflare, within the same authorised account and browser. Reuse verified content across versions, including unchanged files from v1.30. Repair only missing or damaged files.",
+        "Use content identity rather than the release number. Avoid a second full copy of unchanged files. Preserve progress across navigation, reloads, app restarts, lost connections and storage retries. The counter tracks actual transfers, separately from local checks.",
+        "Verify with network records. An unchanged library transfers zero resource files after the manifest check. Adding one file and changing one transfers just those two. After interruption, already verified files are not fetched again. Confirm offline use after the update."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
     }
   ]
 }
