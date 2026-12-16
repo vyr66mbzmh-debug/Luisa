@@ -692,7 +692,10 @@ class PapersSelection(unittest.TestCase):
         descriptor, _ = self.practice_fixture()
         self.page.locator('#papers-source-practice').uncheck()
         self.assertEqual(self.page.locator('#filter-title').inner_text(), '1 questions in the selection')
-        select_levels(self.page, 'difficult')
+        # An Easy-only source hides Difficult. Clearing all visible levels still exercises the empty pool.
+        self.assertFalse(self.page.locator('#levels input[value=difficult]').is_visible())
+        self.assertTrue(self.page.locator('#levels input[value=easy]').is_visible())
+        self.page.locator('#toggle-levels').click()
         self.assertEqual(self.page.locator('#filter-title').inner_text(), '0 questions in the selection')
         self.assertTrue(self.page.locator('#papers-generate').is_disabled())
         select_levels(self.page, 'easy')

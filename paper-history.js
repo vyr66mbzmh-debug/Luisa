@@ -278,6 +278,11 @@
   }
   function reuse(item,filters=false){
     const state={...item.state};
+    const previewKey='luisa-preview-v130';
+    try{
+      const keep=JSON.parse(sessionStorage.getItem(previewKey)||'[]').filter(([draft])=>draft!==state.draft);
+      sessionStorage.setItem(previewKey,JSON.stringify(keep));
+    }catch{}
     if(filters){state.selected=[];state.selectionOrder=[]}
     const existing=JSON.parse(sessionStorage.getItem('luisa-papers-v1')||'null');
     if(existing?.version===4){

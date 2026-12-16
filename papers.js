@@ -48,6 +48,22 @@
   const identity=r=>r.canonicalId||r.duplicateOf||r.id;
   const used=r=>archive.used(r.id);
   const lastPreview=new Map(), paperIds=new Set();
+  const previewKey='luisa-preview-v130';
+  function recordPreview(draft,item,signature){
+    if(item)lastPreview.set(draft,{signature,item});
+    else lastPreview.delete(draft);
+    try{
+      sessionStorage.setItem(previewKey,JSON.stringify([...lastPreview].map(([key,value])=>[key,value.item.id,value.signature])));
+    }catch{/* In-memory protection still applies in this tab. */}
+  }
+  function restorePreviews(){
+    try{
+      for(const [draft,id,signature] of JSON.parse(sessionStorage.getItem(previewKey)||'[]')){
+        const item=archive.list().find(p=>p.id===id);
+        if(item&&item.state.draft===draft)lastPreview.set(draft,{signature,item});
+      }
+    }catch{/* Missing or invalid tab data. */}
+  }
   let started=false, archiveLimit=5;
   function renderHistory(){
     const entries=archive.list();
@@ -80,7 +96,7 @@
         try{
           await archive.edit(item.id,action,title);
           if(action==='delete'){
-            for(const [draft,last] of lastPreview)if(last.item.id===item.id)lastPreview.delete(draft);
+            for(const [draft,last] of lastPreview)if(last.item.id===item.id)recordPreview(draft);
             refreshFilters();updateSelection(false);
           }
           renderHistory();
@@ -133,7 +149,7 @@
         status($('archive-info').textContent,true);
         return;
       }
-      lastPreview.set(draft,{signature,item:archive.list().find(item=>item.id===id)});
+      recordPreview(draft,archive.list().find(item=>item.id===id),signature);
       renderHistory();
       refreshFilters();
       updateSelection(false);
@@ -215,7 +231,7 @@
   let examFilter = null, examMadas = false, examRowCheck = null, practiceSources = null;
   function pool(includeMadas, filter = null, includeUsed=false) {
     const eligible = catalogue.filter(row => (!filter || filter(row)) && sourceMatches(row, includeMadas, includeUsed) && matchingChapters(row).length);
-    return preferOldSpec(eligible);
+    return preferOldSpec(eligible).filter(row=>!row.sameExercise);
   }
   const visiblePool = () => pool(examFilter ? examMadas : undefined, examFilter);
   // Use the converted solution and marking table when both copies pass the filters.
@@ -236,9 +252,6 @@
   }
   function refreshFilters() {
     refreshImSections();
-    const available=new Set(catalogue.filter(row=>(!examFilter||examFilter(row))&&
-      sourceMatches(row,examFilter?examMadas:undefined,true,true)&&matchingChapters(row).length).map(row=>row.difficulty));
-    for(const input of $('levels').querySelectorAll('input'))input.parentElement.hidden=available.size>0&&!available.has(input.value);
     const topics = [...chapters.values()].filter(inHierarchy);
     const idsByChapter = new Map();
     for (const row of catalogue) if ((!examFilter || examFilter(row)) && sourceMatches(row, examFilter ? examMadas : undefined)) for (const key of row.chapterKeys) {
@@ -333,11 +346,15 @@
     $('pool-new').textContent=archive.failed()?'–':(total-previous).toLocaleString();
     $('pool-used').textContent=archive.failed()?'–':previous.toLocaleString();
     $('pool-ready').textContent=archive.failed()?'History unavailable':plural(eligible,'question')+' available';
-    $('skip-label').textContent=examFilter?'Only questions I haven’t used in a paper':'Only questions I haven’t selected before';
+    $('skip-label').textContent='Only show new questions';
     const slot=$(examFilter?'exam-history-slot':'practice-history-slot');
     if(slot!==$('pool-history').parentElement)slot.append($('pool-history'));
   }
   function updatePool() {
+    const available=new Set(catalogue.filter(row=>(!examFilter||examFilter(row))&&
+      sourceMatches(row,examFilter?examMadas:undefined,true,true)&&matchingChapters(row).length).map(row=>row.difficulty));
+    for(const input of $('levels').querySelectorAll('input'))input.parentElement.hidden=available.size>0&&!available.has(input.value);
+
     cancelLoading();
     clearOffer();
     updateHistoryCounts();
@@ -660,7 +677,7 @@
       return li;
     }));
     syncAddButtons(); updateControls(); persist();
-    if(!selected.length)lastPreview.delete(activeDraft);
+    if(started&&!selected.length)recordPreview(activeDraft);
     if(started&&record){
       if($('skip-used').checked)refreshFilters();
       else {
@@ -988,7 +1005,9 @@
         const entry = eligible.get(skill.id + '/' + question.number), targets = entry?.targets;
         if (question.reference || !targets) continue;
         const id = [course.id,book.id,topic.id,skill.id,'q' + question.number].join('/');
-        add({id, sourceKind: 'luisa', bank: 'practice', difficulty: null, number: question.number, markScheme: entry.markScheme,
+        const sameExercise=skill.id==='2.30'&&question.number===4;
+        const canonicalId=sameExercise?'further-maths-a-level/pure-core-2/hyperbolic-functions/2.20/q13':undefined;
+        add({id, sameExercise, canonicalId, sourceKind: 'luisa', bank: 'practice', difficulty: null, number: question.number, markScheme: entry.markScheme,
           courseId: course.id, bookId: book.id, topicId: topic.id, skillId: skill.id,
           courseTitle: course.title, bookTitle: book.title, topicTitle: topic.title, skillCode: skill.code, skillTitle: skill.title},
           targets.map(target => bookKeys.get(target.book) + '/' + target.chapter));
@@ -1080,6 +1099,7 @@
     // PAP-077-1: a removed duplicate maps to the question kept in its place (an official past paper or the earlier PMT question).
     migrations = new Map(Object.entries({...practiceCatalogue.migrations, ...pmtCatalogue.migrations, ...madas.migrations}).filter(([from, to]) => !ids.has(from) && ids.has(to)));
     await archive.ready;
+    restorePreviews();
     archive.registerAliases([...migrations,...catalogue.map(row=>[row.id,identity(row)])]);
     archive.mountClasses($('paper-classes'),()=>{refreshFilters();updateSelection(false)});
     setupLevels();

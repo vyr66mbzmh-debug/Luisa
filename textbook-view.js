@@ -103,4 +103,9 @@ function restoreSelection(){if(openedExplicitly)return;const saved=window.LUISA_
  if(saved&&catalogue.courses.some(c=>c.id===saved.course)){const book=catalogue.books.find(b=>b.id===saved.book&&b.course===saved.course);wanted={course:saved.course};if(book){wanted.book=book.id;const chapter=book.chapters.find(c=>c.id===saved.chapter);if(chapter){wanted.chapter=chapter.id;if(chapter.subtopics.some(t=>t.id===saved.subtopic))wanted.subtopic=saved.subtopic;if(saved.group)wanted.group=saved.group;if(saved.entry)wanted.entry=saved.entry;}}}
  else if(course&&catalogue.courses.some(c=>c.id===course))wanted={course};
  if(wanted)window.history.replaceState(null,'',hash(wanted));}
-fetch('textbook-catalogue.json').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json();}).then(async data=>{await window.LuisaHistory.ready;catalogue=data;restoreSelection();render();window.addEventListener('hashchange',render);}).catch(error=>{$('chapter-title').textContent='The textbook catalogue could not be loaded. Please reload.';console.error(error);});
+fetch('textbook-catalogue.json').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json();}).then(async data=>{await window.LuisaHistory.ready;catalogue=data;
+ window.LuisaHistory.mountClasses($('legacy-classes'),()=>{
+   $('exclude-previous').checked=false;
+   render();
+ });
+ restoreSelection();render();window.addEventListener('hashchange',render);}).catch(error=>{$('chapter-title').textContent='The textbook catalogue could not be loaded. Please reload.';console.error(error);});

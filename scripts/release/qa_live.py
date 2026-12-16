@@ -523,6 +523,28 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
             finally:
                 tab.close()
         ok(f'{role} previously created papers and v1.26 access checks passed')
+    if version == '1.30':
+        # Use a fresh page so the paper draft and its print layout remain unchanged.
+        q=p.context.new_page()
+        try:
+            q.goto(url+'by-skill.html#course=maths-a-level&book=maths-pure-year-1&topic=algebra-and-functions&skill=smq-1.01&question=1',
+                   wait_until='domcontentloaded', timeout=90000)
+            expect(q.locator('#full')).to_be_enabled(timeout=45000)
+            expect(q.locator('nav.view-tabs a')).to_have_text(['Questions','Resources','Papers'])
+            if role=='owner':
+                expect(q.locator('#question-classes button[aria-pressed=true]')).to_have_text('General')
+            else:
+                # Never record coverage on behalf of a class during QA.
+                assert not q.evaluate('LuisaHistory.currentClass()')
+            q.locator('#full').click()
+            expect(q.locator('#used-state .history-view')).to_contain_text('Solution viewed on',timeout=25000)
+            q.reload(wait_until='domcontentloaded')
+            expect(q.locator('#used-state .history-view')).to_be_visible(timeout=45000)
+            q.locator('.reset-history').click()
+            expect(q.locator('#used-state .history-view')).to_have_count(0,timeout=25000)
+            ok(role+' Questions navigation, reveal, persistence and reset passed')
+        finally:
+            q.close()
     manifest_checks(p, url, role, rev, version)
     check_classroom_updates(p, url, role)
     if role == 'owner':

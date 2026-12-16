@@ -13,7 +13,7 @@
   const ada = meta?.content === 'ada';
   const MAX_STATE = 12000;
   // Tab-session data that belongs to one signed-in account (or, on ADA, one sign-in).
-  const TAB_KEYS = ['luisa-papers-v1', 'luisa-papers-exam-v1', 'luisa-lesson-return', 'luisa-resume-pending', 'luisa-nav-intent'];
+  const TAB_KEYS = ['luisa-preview-v130', 'luisa-papers-v1', 'luisa-papers-exam-v1', 'luisa-lesson-return', 'luisa-resume-pending', 'luisa-nav-intent'];
   const localKey = 'luisa-preferences-v1:' + base.pathname;
   const parse = text => { try { const value = JSON.parse(text); return value && typeof value === 'object' && !Array.isArray(value) ? value : null; } catch { return null; } };
   const session = {

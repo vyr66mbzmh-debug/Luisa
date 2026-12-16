@@ -359,6 +359,8 @@ class TimedPapers(unittest.TestCase):
         self.preview_and_save(1)
         self.assertEqual(page.evaluate('LuisaHistory.list()[0].state.selected'),[r[0] for r in expected])
         self.assertEqual(page.inner_text('#pool-used'),'2')
+        page.reload()
+        page.wait_for_selector('.selected-item:nth-child(2)')
         self.preview_and_save(1)
         page.locator('[data-remove]').last.click()
         self.assertEqual(page.evaluate('LuisaHistory.list()[0].state.selected'),[r[0] for r in expected])
