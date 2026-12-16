@@ -5,7 +5,7 @@ const incomingTicket=new URLSearchParams(location.hash.slice(1)).get('ada-staff'
 const staffFragment=/^[0-9a-f]{64}$/.test(incomingTicket||'')?'#ada-staff='+incomingTicket:'';
 if(staffFragment){
   const college='https://adazmq.marlboroughcollege.org/AL/';
-  for(const link of document.querySelectorAll('.view-tabs a, #offline-version')){
+  for(const link of document.querySelectorAll('.library-header > a:has(.luisa-logo), .view-tabs a, #offline-version')){
     link.href=new URL(link.getAttribute('href'),college).href;
   }
   const signout=$('offline-signout');
@@ -34,7 +34,7 @@ function render(){
   const saved=snapshot?.packs.find(x=>x.id===p.id),ready=saved?.ready,update=ready&&snapshot.active.revision!==catalogue.revision;
   const card=document.createElement('article');card.className='chapter';const title=document.createElement('h2'),label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=selected.has(p.id);input.disabled=busy;input.setAttribute('aria-label','Select '+p.book+' chapter '+p.chapter);input.onchange=()=>{input.checked?selected.add(p.id):selected.delete(p.id);state(busy);};const text=document.createElement('span');text.textContent=p.book+' · '+p.chapter+'. '+p.title;label.append(input,text);title.append(label);card.append(title);
   const status=document.createElement('p');status.className=ready?'ready':saved?'missing':'';status.textContent=ready?(update?'Ready offline · update available':'Ready offline · v'+snapshot.active.version):saved?'Saved files missing — download again':'Not downloaded';card.append(status);
-  const detail=document.createElement('p');detail.className='detail';const bytes=p.files.reduce((sum,f)=>sum+catalogue.files[f].bytes,0);detail.textContent=mb(bytes)+' chapter files. Shared app files and safe replacements of existing downloads are added to the total. '+p.practiceEntries+' practice entries.';card.append(detail);
+  const detail=document.createElement('p');detail.className='detail';const bytes=p.files.reduce((sum,f)=>sum+catalogue.files[f].bytes,0);detail.textContent=mb(bytes)+' chapter files. Verified files are reused across chapters and updates. '+p.practiceEntries+' practice entries.';card.append(detail);
   if(p.unavailable.length){const missing=document.createElement('p');missing.className='detail';missing.textContent='Not included: '+p.unavailable.join('; ')+'.';card.append(missing);}
   const nav=document.createElement('nav');const library=document.createElement('a');library.href=savedURL((p.chapter==='Additional'?'index.html#':'textbook-view.html#')+new URLSearchParams({course:p.course,book:p.bookId,...(p.chapter==='Additional'?{skill:p.skill,topic:p.topic}:{chapter:p.chapter})}));library.textContent=p.chapter==='Additional'?'Open skill library':'Open chapter';nav.append(library);
   for(const [kind,url]of Object.entries(p.links)){const link=document.createElement('a');link.href=savedURL(url);link.textContent={slides:'Slides',booklet:'Student booklet',solutions:'Solutions',pdf:'Textbook',practice:'Practice Chapter'}[kind];nav.append(link);}
@@ -44,7 +44,7 @@ function render(){
 function catalogueControls(){
   const allFiles=[...new Set([...catalogue.shared,...catalogue.packs.flatMap(p=>p.files)])];
   const missing=catalogue.packs.filter(p=>p.unavailable.length).length;
-  $('all-summary').textContent='Download all includes '+catalogue.packs.length+' chapters across all books (estimated download size: '+mb(allFiles.reduce((n,p)=>n+catalogue.files[p].bytes,0))+'). Includes available slides, booklets, textbooks and practice resources. '+(missing?missing+' chapters have unavailable resources listed below. ':'')+'Extra free space is needed to keep existing downloads during replacement. This downloads the available learning library; it cannot include unpublished or unavailable resources.';
+  $('all-summary').textContent='Download all includes '+catalogue.packs.length+' chapters across all books (full library size '+mb(allFiles.reduce((n,p)=>n+catalogue.files[p].bytes,0))+'). Includes available slides, booklets, textbooks and practice resources. '+(missing?missing+' chapters have unavailable resources listed below. ':'')+'Only new, changed, damaged or missing files need downloading.';
   const prior=$('book').value;$('book').replaceChildren(new Option('All books',''),...[...new Map(catalogue.packs.map(p=>[p.bookId,p.book])).entries()].map(([id,title])=>new Option(title,id)));$('book').value=prior;
 }
 async function load(online=false){
@@ -55,14 +55,30 @@ async function load(online=false){
   else{const r=await fetch('offline-catalogue.json');if(!r.ok)throw Error('Connect to the internet to prepare downloads.');catalogue=await r.json();}
   catalogueControls();
   render();$('status').textContent=snapshot.error||'Choose chapters below. Downloaded chapters remain available without a connection.';
-  const estimate=await navigator.storage?.estimate?.();$('storage').textContent=estimate?.quota?'Storage used by this site: '+mb(estimate.usage||0)+'. Estimated space available: '+mb(estimate.quota-(estimate.usage||0))+'.':'';
+  try{
+   $('storage').textContent='';
+   navigator.storage?.estimate?.().then(estimate=>{
+    if(estimate?.usage)$('storage').textContent='This site uses about '+mb(estimate.usage)+'.';
+   }).catch(()=>{});
+  }catch{$('storage').textContent='';}
  }catch(e){$('error').textContent=e.message;}finally{state(false);}
 }
 $('book').onchange=render;$('refresh').onclick=()=>load(true);
 async function downloadSelected(all=false){
  state(true);$('error').textContent='';$('progress').hidden=false;$('progress').value=0;$('status').textContent='Downloading and checking files. Keep Luisa open…';
- try{await navigator.storage?.persist?.();const result=await request('download',{ids:[...selected],all},p=>{$('progress').max=p.total;$('progress').value=p.done;$('status').textContent='Downloaded and checked '+mb(p.done)+' of '+mb(p.total)+'. Keep Luisa open…';});snapshot=result.status;if(result.catalogue){catalogue=result.catalogue;catalogueControls();}newGeneration=result.generation;selected.clear();render();$('status').textContent='Download complete. Open the checked downloads below, then test with Wi-Fi and mobile data off.';$('open-new').hidden=false;}
- catch(e){$('error').textContent=e.message;$('status').textContent='Download incomplete. Previous complete downloads are unchanged.';snapshot=await request('status').catch(()=>snapshot);render();}
+ try{
+  try{navigator.storage?.persist?.().catch(()=>{});}catch{/* The cache can still accept writes. */}
+  const result=await request('download',{ids:[...selected],all},p=>{
+   if(p.checking){
+    $('progress').removeAttribute('value');
+    $('status').textContent='Checking saved files…';
+   }else{
+    $('progress').max=p.total||1;$('progress').value=p.done;
+    $('status').textContent='Downloading updates · '+p.filesDone+'/'+p.filesTotal+' files · '+mb(p.done)+' of '+mb(p.total)+' this attempt.';
+   }
+  });
+  snapshot=result.status;if(result.catalogue){catalogue=result.catalogue;catalogueControls();}newGeneration=result.generation;selected.clear();render();$('status').textContent='Download complete. Open the checked downloads below, then test with Wi-Fi and mobile data off.';$('open-new').hidden=false;}
+ catch(e){$('error').textContent=e.message;$('status').textContent='Download incomplete. Previous complete downloads are unchanged. Retry to continue with the remaining files.';snapshot=await request('status').catch(()=>snapshot);render();}
  finally{$('progress').hidden=true;state(false);}
 }
 $('download').onclick=()=>downloadSelected();

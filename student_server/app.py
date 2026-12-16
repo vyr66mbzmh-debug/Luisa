@@ -21,7 +21,7 @@ from flask import Flask, abort, g, make_response, redirect, render_template_stri
 import pyotp
 
 from .admin_view import ADMIN_PAGE, directory_counts
-from . import account_groups, room_access
+from . import account_groups, room_access, banner
 from . import randomiser
 
 
@@ -1039,7 +1039,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
     @app.get('/admin/tools/<name>')
     @admin_only
     def admin_tool_asset(name):
-        if name not in {'slide-controls.svg','geogebra-gold.png'}:
+        if name not in {'slide-controls.svg','geogebra-gold.png','banner.css','banner.js'}:
             abort(404)
         return send_from_directory(build_dir / 'assets/luisa', name, conditional=False, etag=False)
 
@@ -1473,7 +1473,10 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         return page + script.replace('__LOGIN_URL__', json.dumps(url_for('login')))
 
     def course_page(target):
-        page = target.read_text(encoding='utf-8')
+        source = target.read_bytes()
+        page = source.decode('utf-8')
+        if target.parent == challenges_root.resolve() and target.name in maths_challenges.PAGES:
+            page = banner.challenge_page(page, target.name, signed_in=True)
         if (target.name == 'extensions.html' and not request.headers.get('X-Luisa-Offline-Pack')
                 and challenges_audience() and (challenges_root / 'index.html').is_file()):
             href = url_for('private_asset', asset=maths_challenges.PREFIX + 'index.html')
@@ -1508,7 +1511,14 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             page = account_groups.decorate_room(page, base_context(), tab_scope(), offline_logout_ticket())
         elif account_groups.automatic_teacher(db, g.luisa_session):
             page = account_groups.decorate_room(page, base_context(), tab_scope(), offline_logout_ticket(), personal=True)
-        return watch_pupil_session(app.extensions['picker_decorate'](page))
+        page = watch_pupil_session(app.extensions['picker_decorate'](page))
+        if request.headers.get('X-Luisa-Offline-Pack') == '1' and '<meta name="room-session"' in page:
+            response = make_response(page)
+            response.headers['X-Luisa-Offline-Source'] = sha256(source).hexdigest()
+            response.headers['X-Luisa-Offline-Transform'] = account_groups.offline_transform()
+            response.headers['X-Luisa-Offline-Digest'] = sha256(response.get_data()).hexdigest()
+            return response
+        return page
 
     def teaching_script(directory):
         book = further_mechanics.teaching_catalogue(teacher_access())

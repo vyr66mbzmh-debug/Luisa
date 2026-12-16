@@ -1,3 +1,10 @@
+## Luisa v1.31
+
+- Build a paper sets L6 or U6 from your selected class and opens the pupil picker on that class. Your own edits take priority.
+- Offline updates reuse verified files across releases. A low storage estimate no longer stops the download. If space runs out, free some space and retry to pick up where you left off.
+- The gold chevron beside the Luisa logo takes you up one level. Signed-in pages have a sign-out button at the top right, including Home and Maths Challenges.
+- The Pirate Game keeps Random allocation and its keyboard shortcuts. The name wheel is gone from the game and your username sits beside Sign out.
+
 ## Luisa v1.30
 
 - Questions follows the Edexcel books and chapters. Choose a skill, search across books or try mixed exercises, including practice booklet questions.

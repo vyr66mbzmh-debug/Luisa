@@ -1,0 +1,104 @@
+/* P131-05..07. Keep the original logo dimensions and one touch target. */
+header .luisa-parent {
+  display:inline-flex;align-items:center;gap:9px;flex:none;
+  line-height:1;white-space:nowrap;text-decoration:none;
+}
+header .luisa-parent .luisa-chevron {
+  display:block;width:14px;height:24px;flex:none;overflow:visible;
+  fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
+  stroke-width:1.45;color:#e6bf78;transition:transform .22s ease-out,color .22s ease-out;
+}
+header .luisa-parent:is(:hover,:focus-visible) .luisa-chevron {transform:translateX(-3px);color:#ffde9e}
+@media(prefers-reduced-motion:reduce){header .luisa-parent .luisa-chevron{transition:none}}
+.luisa-parent-tip:not([hidden]){
+  display:block;position:fixed;z-index:2147483646;pointer-events:none;
+  font:13px/1.4 system-ui,sans-serif;letter-spacing:normal;
+  background:#102b43;color:white;border:1px solid #bc995b;border-radius:5px;padding:5px 9px;
+}
+header .luisa-session{flex:none;order:99;white-space:nowrap}
+header .luisa-session .luisa-account{max-width:12ch;overflow:hidden;text-overflow:ellipsis}
+header .luisa-session .luisa-signout{min-height:0;min-width:0}
+header .luisa-session .luisa-signout:hover{box-shadow:inset 0 0 0 1px #f0d6a1}
+header .luisa-session .luisa-signout svg{width:19px;height:19px}
+body[data-view="entrance"]>header:has(.luisa-session){
+  display:contents;
+}
+body[data-view="entrance"]>header>:not(.luisa-session){display:none!important}
+body[data-view="entrance"]>header>.luisa-session {
+  position:fixed;top:max(11px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:21;
+}
+body[data-view="entrance"] .luisa-account{display:none}
+body:has(.luisa-session) #luisa-picker-toggle.picker-entrance{right:calc(max(12px,env(safe-area-inset-right)) + 44px)}
+header.extension-header>a.luisa-parent{display:inline-flex;width:auto}
+header.extension-header>a.luisa-parent>img{width:84px;object-fit:contain}
+header.extension-header .extension-account{gap:6px}
+header.extension-header nav{min-width:0}
+header.extension-header .luisa-session{flex:0 1 auto;min-width:0}
+header.s-top{position:relative}
+header.s-top:has(.luisa-session){padding-right:65px}
+header.s-top .luisa-session{position:absolute;top:12px;right:12px}
+header #return.luisa-parent{border:0;padding:0}
+header #return.luisa-parent img{width:84px;height:42px}
+header:has(#return) nav{min-width:0;flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto}
+header:has(#return) nav>*{flex:none}
+header:has(#return){flex-wrap:nowrap}
+header.pirate-header .luisa-session{margin-left:8px;font-size:15px}
+header.pirate-header .luisa-session .luisa-account{display:inline;max-width:10ch}
+@media(max-width:960px){
+  header.pirate-header .luisa-session .luisa-account{max-width:6ch}
+  header.pirate-header .pirate-controls>button{width:30px}
+  header.pirate-header .pirate-next{display:grid;justify-items:center;padding-inline:3px;line-height:1.15}
+  header.pirate-header .pirate-next span{font-size:11px}
+}
+@media(max-width:790px){
+  header .luisa-parent{gap:7px}
+  header .luisa-parent .luisa-chevron{width:12px;height:21px}
+  header.extension-header>a.luisa-parent>img{width:60px}
+  header .luisa-session .luisa-account{max-width:7ch}
+  header:has(#return) #title{display:none}
+}
+@media(max-width:690px){
+  header.pirate-header .pirate-next span{width:40px;white-space:normal;text-align:center}
+  header.pirate-header .luisa-session .luisa-account{max-width:5ch}
+}
+@media(max-width:590px){
+  header .luisa-parent{gap:5px}
+  header .luisa-parent .luisa-chevron{width:11px;height:19px}
+  header.extension-header>a.luisa-parent>img,header #return.luisa-parent img{width:48px}
+  header:not(.pirate-header) .luisa-session .luisa-account{display:none}
+  header:has(#up){gap:4px;padding-inline:5px}
+  header #up.luisa-parent img{width:50px}
+  header #location{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  header .luisa-session .luisa-signout{width:30px!important;height:32px!important}
+  header.pirate-header .luisa-session{font-size:12px;gap:3px!important}
+  header.extension-header:not(.pirate-header) nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+  header.extension-header:not(.pirate-header){gap:5px}
+}
+@media(max-width:550px){
+  header.pirate-header .luisa-parent img{width:37px!important}
+  header.pirate-header .luisa-session .luisa-account{max-width:4ch}
+}
+@media(max-width:960px){
+  header.slide-toolbar .slide-actions{min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}
+  header.slide-toolbar .slide-actions>*{flex:none}
+}
+@media(max-width:650px){
+  header.slide-toolbar #lesson-title{flex:0 0 0}
+}
+@media print{.luisa-parent-tip,.luisa-session,header .luisa-chevron{display:none!important}}
+
+header .luisa-signout#offline-signout:not([hidden]){
+  display:inline-grid;place-items:center;flex:none;order:99;width:37px;height:35px;
+  border:1px solid #b69a65;border-radius:6px;color:#f0d6a1;margin-left:auto;
+}
+header #offline-signout svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none}
+header.legacy-report{position:relative}
+header.legacy-report .luisa-session{position:absolute;top:12px;right:12px}
+header.legacy-report .luisa-parent img{width:84px;height:42px;object-fit:contain}
+@media(max-width:390px){
+  header.pirate-header .luisa-session{margin-left:2px}
+  header.pirate-header .luisa-session .luisa-account{max-width:3.5ch}
+}
+header.legacy-fmq:has(.luisa-session){padding-right:70px}
+header.legacy-fmq .luisa-session{position:absolute;top:10px;right:12px}
+header.legacy-fmq .luisa-account{display:none}

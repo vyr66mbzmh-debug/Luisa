@@ -16,7 +16,7 @@ async function readPin(id) {
   return response ? response.text() : null;
 }
 async function pin(id, name) {
-  if (id) await (await caches.open(metadata)).put(pinUrl(id), new Response(name));
+  if (id) await (await caches.open(metadata)).put(pinUrl(id), new Response(name)).catch(()=>{});
 }
 const forbidden = url => !url.href.startsWith(self.registration.scope) ||
   (url.pathname !== new URL('room-client.js',self.registration.scope).pathname &&
@@ -27,7 +27,7 @@ async function savedProgress() {
   const r=await(await caches.open(metadata)).match(progressKey);return r?await r.json():null;
 }
 async function inform(text) {
-  if(!revoked)await(await caches.open(metadata)).put(progressKey,new Response(JSON.stringify({text})));
+  if(!revoked)await(await caches.open(metadata)).put(progressKey,Response.json({text})).catch(()=>{});
   for (const client of await self.clients.matchAll()) client.postMessage({type: 'room-status', text});
 }
 async function state() {
@@ -42,7 +42,13 @@ async function clear() {
 async function lockPersonal() {
   admissionEpoch++;
   const current=await state();
-  if(current)await(await caches.open(metadata)).put(marker,new Response(JSON.stringify({...current,locked:true})));
+  if(current){
+    const meta=await caches.open(metadata);
+    // A full cache must never prevent locking an expired session. Removing
+    // the pointer denies access while preserving bytes for re-admission.
+    try{await meta.put(marker,Response.json({...current,locked:true}));}
+    catch{await meta.delete(marker);}
+  }
 }
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => event.waitUntil((async()=>{
@@ -62,129 +68,199 @@ self.addEventListener('message', event => {
     await update(event.data.automatic!==true);
   })());
 });
+const scope=self.registration.scope;
+const manifestKey=name=>new URL('room-generation/'+encodeURIComponent(name),scope).href;
+const digest=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const locationFor=(gen,path)=>gen.buckets?.[gen.files[path]?.bucket]||gen.name;
+const full=error=>error.name==='QuotaExceededError'||/disk full|no space left|out of (?:disk )?space|quota exceeded/i.test(error.message);
+async function generation(current,name){
+ if(!current||current.locked)return null;
+ if(!name||name===current.name)return current;
+ const previous=await(await caches.open(metadata)).match(manifestKey(name));
+ // Older clients pinned v1.30 caches directly, without a generation record.
+ return previous?previous.json():{name,files:{}};
+}
+async function saved(gen,url){
+ if(!gen)return null;
+ const key=new URL(url);key.search='';key.hash='';
+ const path=decodeURI(key.pathname.slice(prefix.length))||'index.html';
+ if(gen.buckets&&!gen.files[path])return null;
+ const cache=await caches.open(locationFor(gen,path));
+ return cache.match(new URL(path,scope));
+}
+async function pins(meta){
+ const live=new Set((await self.clients.matchAll()).map(client=>client.id)),names=new Set();
+ for(const key of await meta.keys())if(key.url.startsWith(pinUrl(''))){
+  const id=key.url.split('/').pop();
+  if(live.has(id))names.add(await(await meta.match(key)).text());
+  else await meta.delete(key);
+ }
+ return names;
+}
+async function cleanup(meta,active){
+ const pinned=await pins(meta),keep=new Map(),unknown=new Set();
+ pinned.add(active.name);
+ for(const name of pinned){
+  const gen=await generation(active,name);
+  if(!Object.keys(gen.files).length){unknown.add(name);continue;}
+  keep.set(name,keep.get(name)||new Set());
+  keep.get(name).add(scope);
+  for(const path of Object.keys(gen.files)){
+   const bucket=locationFor(gen,path);
+   if(!keep.has(bucket))keep.set(bucket,new Set());
+   keep.get(bucket).add(new URL(path,scope).href);
+  }
+ }
+ for(const name of await caches.keys()){
+  if(!name.startsWith(family)||!name.endsWith('-'+prefix)||name===metadata||unknown.has(name))continue;
+  if(!keep.has(name)){await caches.delete(name);continue;}
+  const cache=await caches.open(name);
+  for(const key of await cache.keys())if(!keep.get(name).has(key.url))await cache.delete(key);
+ }
+ const retained=new Set([...pinned].map(manifestKey));
+ for(const key of await meta.keys())if(key.url.startsWith(manifestKey(''))&&!retained.has(key.url))await meta.delete(key);
+}
+// HTML contains the gateway's authenticated decorations. Bind its actual
+// digest to both the static source and the transform, even in a partial pack.
+async function verified(response,path,info,transform,legacy){
+ if(!response?.ok)return false;
+ try{
+  const bytes=await response.arrayBuffer();
+  if(!path.endsWith('.html'))return bytes.byteLength===info.bytes&&await digest(bytes)===info.sha256;
+  if(!new TextDecoder().decode(bytes).includes('<meta name="room-session"'))return false;
+  const hash=await digest(bytes);
+  const savedHash=response.headers.get('X-Luisa-Offline-Digest');
+  if(savedHash)return hash===savedHash&&response.headers.get('X-Luisa-Offline-Source')===info.sha256&&response.headers.get('X-Luisa-Offline-Transform')===transform;
+  // v1.30 stored decorated HTML with no digest. Only adopt a recognised
+  // response from the same admitted device/source/transform.
+  if(!legacy)return false;
+  if(legacy.digest)return legacy.digest===hash;
+  info.digest=hash;
+  return true;
+ }catch{return false;}
+}
 async function update(queue=true) {
-  // An online event and a manual refresh can overlap. Preserve the later
-  // request so it checks the newest manifest after the active download ends.
-  if (working) { if(queue){updateRequested=true;requestedEpoch=admissionEpoch;}return; } // Page attachment does not queue a scan; explicit refresh intent is retained.
+  if (working) { if(queue){updateRequested=true;requestedEpoch=admissionEpoch;}return; }
   working = true;
   const epoch = admissionEpoch;
-  let stagedName = null;
+  const admitted=()=>{if(epoch!==admissionEpoch)throw Error('admission changed');};
   try {
-    const response = await fetch(new URL(personal?'teacher-pack':'room-pack', self.registration.scope), {cache: 'no-store', redirect: 'error'});
-    if ([401, 403].includes(response.status)) {
+    const response = await fetch(new URL(personal?'teacher-pack':'room-pack',scope),{cache:'no-store',redirect:'error'});
+    admitted();
+    if ([401,403].includes(response.status)) {
       if(personal&&response.status===401)await lockPersonal();else await clear();
       await inform(personal?'Sign in to prepare offline resources':'Classroom approval required');return;
     }
     if (!response.ok) throw Error('manifest');
-    const pack = await response.json();
-    if (epoch !== admissionEpoch) return;
-    revoked=false;
-    const current = await state();
-    const name = family + pack.device + '-' + pack.revision + '-' + (pack.htmlTransform || 'legacy').slice(0,12) + '-' + prefix;
-    // Retain the active complete pack while preparing its replacement. Remove older
-    // rollback packs first so later updates never require three full libraries.
-    const live = new Set((await self.clients.matchAll()).map(client => client.id));
-    const pinned = new Set();
-    const metadataCache = await caches.open(metadata);
-    for (const key of await metadataCache.keys()) if (key.url.includes('/room-pin/')) {
-      const id = key.url.split('/').pop();
-      if (live.has(id)) pinned.add(await (await metadataCache.match(key)).text());
-      else await metadataCache.delete(key);
+    const pack=await response.json();
+    admitted();revoked=false;
+    const device=family+pack.device+'-',transform=pack.htmlTransform||'legacy';
+    const current=await state();
+    if(current&&!current.name.startsWith(device)){
+      // Do not let a new room/device inherit any earlier admission.
+      await clear();updateRequested=true;requestedEpoch=admissionEpoch;return;
     }
-    // Interrupted previous releases can still hold unchanged verified assets.
-    // Keep them until the new complete pack is committed.
-    const previousStages=(await caches.keys()).filter(old=>old.startsWith(family)&&old.endsWith('-'+prefix)&&![name,current?.name,metadata].includes(old));
-    const staged = await caches.open(name);
-    stagedName = name;
-    const entries = Object.entries(pack.files).filter(([path]) => !forbidden(new URL(path, self.registration.scope)));
-    const oldCache = current && await caches.open(current.name);
-    const reusable = new Map();
-    const present = new Set((await staged.keys()).map(key=>key.url));
-    // Cached non-HTML bytes, including an interrupted stage, must still match
-    // the manifest. HTML is authenticated/decorated and keyed by htmlTransform.
-    async function valid(cache,url,path,info){
-      const response=await cache.match(url);if(!response)return false;
-      if(path.endsWith('.html'))return true;
-      const bytes=await response.arrayBuffer();
-      if(bytes.byteLength!==info.bytes)return false;
-      const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
-      return hash===info.sha256;
+    const meta=await caches.open(metadata),pinned=await pins(meta);
+    const entries=Object.entries(pack.files).filter(([path])=>!forbidden(new URL(path,scope)));
+    const same=current?.revision===pack.revision&&current.htmlTransform===pack.htmlTransform&&
+      entries.length===Object.keys(current.files).length&&entries.every(([p,i])=>i.sha256===current.files[p]?.sha256);
+    let name=same?current.name:device+pack.revision+'-'+transform.slice(0,12)+'-'+prefix;
+    // Server-provided helpers may change independently of the static release.
+    if(!same){
+      const reserved=new Set([current?.name,...(current?.buckets||[]),...pinned]);
+      for(const pin of pinned){
+        const gen=await generation(current,pin);
+        for(const bucket of gen?.buckets||[])reserved.add(bucket);
+      }
+      if(reserved.has(name))name=device+crypto.randomUUID()+'-'+prefix;
     }
-    let examined=0;
-    for(const[path,info]of entries){
-      if(epoch!==admissionEpoch)throw Error('admission changed');
-      const url=new URL(path,self.registration.scope);
-      if(present.has(url.href)&&!await valid(staged,url,path,info)){await staged.delete(url);present.delete(url.href);}
-      if(!present.has(url.href)&&current?.files?.[path]?.sha256===info.sha256&&oldCache&&(!path.endsWith('.html')||current.htmlTransform===pack.htmlTransform)&&await valid(oldCache,url,path,info))reusable.set(path,current.name);
-      if(!present.has(url.href)&&!reusable.has(path)&&!path.endsWith('.html'))for(const candidate of previousStages){if(await valid(await caches.open(candidate),url,path,info)){reusable.set(path,candidate);break;}}
-      if(++examined%100===0)await inform('Checking saved files…');
-    }
-    if(epoch!==admissionEpoch)throw Error('admission changed');
-    // Repair the PWA start URL on every check, including unchanged releases.
-    const savedIndex=await staged.match(new URL('index.html',self.registration.scope));
-    if(savedIndex)await staged.put(self.registration.scope,savedIndex);
-    if(current?.name===name&&entries.every(([path])=>present.has(new URL(path,self.registration.scope).href))){
-      if(current.locked)await(await caches.open(metadata)).put(marker,new Response(JSON.stringify({...current,locked:false})));
-      await inform('Ready offline · up to date');return;
-    }
-    const operationKey=new URL('room-operation',self.registration.scope).href;
-    const oldOperationResponse=await metadataCache.match(operationKey);
-    let operation=oldOperationResponse?await oldOperationResponse.json():null;
-    let transferTotal=entries.filter(([path])=>!present.has(new URL(path,self.registration.scope).href)&&!reusable.has(path)).length,transferred=0;
-    if(operation?.name===name){transferred=operation.transferred||0;transferTotal+=transferred;}
-    operation={name,transferred,total:transferTotal};
-    await metadataCache.put(operationKey,new Response(JSON.stringify(operation)));
-    const estimate = await navigator.storage.estimate();
-    // Charge only additional destinations, including local copies. Verified
-    // staged bytes already consume storage and must not be charged a second time.
-    const needed = entries.reduce((n,[path,info])=>n+(present.has(new URL(path,self.registration.scope).href)?0:info.bytes),0);
-    if (estimate.quota && estimate.quota - estimate.usage < needed * 1.1) {
-      await inform(current ? 'Ready offline · more storage needed for update' : 'More storage needed for offline download');
-      return;
-    }
-    await inform(transferTotal?'Downloading updates · '+transferred+'/'+transferTotal+' files':'Checking saved files…');
-    for (const [path, info] of entries) {
-      if (epoch !== admissionEpoch) throw Error('admission changed');
-      const url = new URL(path, self.registration.scope);
-      if (!await staged.match(url)) {
-        if (reusable.has(path)) {
-          const reusableResponse = await(await caches.open(reusable.get(path))).match(url);
-          if (reusableResponse) {
-            const bytes=await reusableResponse.clone().arrayBuffer();
-            const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
-            if(path.endsWith('.html')||(hash===info.sha256&&bytes.byteLength===info.bytes)){await staged.put(url,reusableResponse);continue;}
-          }
-          transferTotal++;
-        }
-        const asset = await fetch(url, {cache: 'no-store', redirect: 'error', headers: {'X-Luisa-Offline-Pack': '1'}});
-        if (!asset.ok) throw Error('download');
-        const bytes = await asset.clone().arrayBuffer();
-        // HTML is decorated by the authenticated gateway. Other bytes must match the release.
-        if (!path.endsWith('.html')) {
-          const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(x => x.toString(16).padStart(2, '0')).join('');
-          if (hash !== info.sha256 || bytes.byteLength !== info.bytes) throw Error('integrity');
-        }
-        if (epoch !== admissionEpoch) throw Error('admission changed');
-        await staged.put(url, asset);
-        transferred++;
-        await metadataCache.put(operationKey,new Response(JSON.stringify({name,transferred,total:transferTotal})));
-        await inform('Downloading updates · '+transferred+'/'+transferTotal+' files');
+    const locations=new Map(),stores=new Map();
+    for(const candidate of await caches.keys()){
+      if(!candidate.startsWith(device)||!candidate.endsWith('-'+prefix))continue;
+      const cache=await caches.open(candidate);stores.set(candidate,cache);
+      for(const {url} of await cache.keys()){
+        if(!locations.has(url))locations.set(url,[]);
+        locations.get(url).push(candidate);
       }
     }
-    // The root URL and index.html are the same content but distinct cache keys.
-    const index = await staged.match(new URL('index.html', self.registration.scope));
-    if (index) await staged.put(self.registration.scope, index);
-    if (epoch !== admissionEpoch) throw Error('admission changed');
-    await (await caches.open(metadata)).put(marker, new Response(JSON.stringify({name, revision: pack.revision, files: pack.files, htmlTransform: pack.htmlTransform})));
-    if(epoch!==admissionEpoch){await caches.delete(name);await caches.delete(metadata);return;}
-    for (const client of await self.clients.matchAll()) if (!await readPin(client.id)) await pin(client.id, name);
-    await metadataCache.delete(operationKey);
+    const sources=new Map(),missing=[];
+    let examined=0,transferred=0,unchanged=same&&!!current.buckets;
+    await inform('Checking saved files…');
+    for(const [path,info] of entries){
+      admitted();
+      const url=new URL(path,scope),previous=current?.files[path],active=previous&&locationFor(current,path);
+      const candidates=locations.get(url.href)||[];
+      candidates.sort((a,b)=>Number(b===active)-Number(a===active));
+      for(const candidate of candidates){
+        const old=active===candidate&&current.htmlTransform===pack.htmlTransform&&previous.sha256===info.sha256?previous:null;
+        if(path.endsWith('.html')&&candidate===active&&!old)continue;
+        const asset=await stores.get(candidate).match(url).catch(()=>null);
+        if(await verified(asset,path,info,transform,old)){
+          sources.set(path,candidate);
+          if(candidate===name&&candidate!==active)transferred++;
+          if(old?.digest)info.digest=old.digest;
+          break;
+        }
+      }
+      if(!sources.has(path))missing.push([path,info]);
+      if(!active||sources.get(path)!==active)unchanged=false;
+      if(++examined%100===0)await inform('Checking saved files…');
+    }
+    admitted();
+    const staged=await caches.open(name);
+    const total=transferred+missing.length;
+    if(missing.length)await inform('Downloading updates · '+transferred+'/'+total+' files');
+    for(const [path,info] of missing){
+      admitted();
+      const url=new URL(path,scope);
+      let asset=await fetch(url,{cache:'no-store',redirect:'error',headers:{'X-Luisa-Offline-Pack':'1'}});
+      if(!asset.ok)throw Error('download');
+      // Require the gateway's source, transformer and delivered-byte digest.
+      // A proxy can return a successful HTTP status with an error page.
+      if(!await verified(asset.clone(),path,info,transform))throw Error('integrity');
+      admitted();
+      await staged.put(url,asset);
+      if(!await verified(await staged.match(url),path,info,transform))throw Error('integrity');
+      sources.set(path,name);
+      admitted();
+      await inform('Downloading updates · '+(++transferred)+'/'+total+' files');
+    }
+    // Retain the installed app's start alias for older clients.
+    const index=sources.get('index.html');
+    if(index&&(!unchanged||!await staged.match(scope))){
+      const page=await(await caches.open(index)).match(new URL('index.html',scope));
+      await staged.put(scope,page);
+    }
+    admitted();
+    if(unchanged){
+      if(current.locked)await meta.put(marker,Response.json({...current,locked:false}));
+      await inform('Ready offline · up to date');
+      await cleanup(meta,{...current,locked:false});return;
+    }
+    // Publish one pointer only after all writes succeed. A pinned page retains
+    // its previous file mapping without duplicating the body of each resource.
+    const buckets=[...new Set(sources.values())],indexes=new Map(buckets.map((bucket,i)=>[bucket,i]));
+    for(const [path,info] of entries)info.bucket=indexes.get(sources.get(path));
+    const next={name,revision:pack.revision,buckets,files:Object.fromEntries(entries),htmlTransform:pack.htmlTransform};
+    if(current&&current.name!==name)await meta.put(manifestKey(current.name),Response.json(current));
+    admitted();
+    const present=new Map();
+    for(const bucket of buckets){
+      const keys=await(await caches.open(bucket)).keys();
+      present.set(bucket,new Set(keys.map(key=>key.url)));
+    }
+    for(const [path,bucket] of sources)if(!present.get(bucket).has(new URL(path,scope).href))throw Error('incomplete');
+    admitted();
+    await meta.put(marker,Response.json(next));
+    admitted();
+    for(const client of await self.clients.matchAll())if(!await readPin(client.id))await pin(client.id,name);
     await inform('Ready offline · latest version downloaded');
-    // Keep one previous complete pack so an open older lesson remains self-consistent.
-    for (const old of await caches.keys()) if (old.startsWith(family) && old.endsWith('-' + prefix) && ![name, current?.name, metadata].includes(old) && !pinned.has(old)) await caches.delete(old);
-  } catch {
-    if(epoch!==admissionEpoch){if(stagedName)await caches.delete(stagedName);return;}
-    await inform(await state() ? 'Ready offline · update will retry' : 'Download incomplete · reconnect to finish');
+    await cleanup(meta,next);
+  } catch(error) {
+    if(epoch!==admissionEpoch)return;
+    const current=await state();
+    if(full(error))await inform((current&&!current.locked?'Ready offline · ':'')+'Storage is full. Free space to retry the download.');
+    else await inform(current&&!current.locked?'Ready offline · update will retry':'Download incomplete · reconnect to finish');
   } finally {
     working = false;
     if (updateRequested) { const retry=requestedEpoch===admissionEpoch;updateRequested = false;if(retry)await update(); }
@@ -233,8 +309,7 @@ self.addEventListener('fetch', event => {
     }
     if (event.request.mode !== 'navigate') {
       const pinnedName = await readPin(event.clientId);
-      const pinnedCache = selected && pinnedName && await caches.open(pinnedName);
-      const cached = pinnedCache && await pinnedCache.match(event.request);
+      const cached = pinnedName && await saved(await generation(selected,pinnedName),url);
       if (cached) return cached;
     }
     try {
@@ -253,9 +328,7 @@ self.addEventListener('fetch', event => {
       }
       if (url.pathname === new URL('extensions.html', self.registration.scope).pathname) return response;
       if (event.request.mode === 'navigate' && response.ok && selected) {
-        const releaseCache = await caches.open(selected.name);
-        const pageUrl = new URL(url); pageUrl.search = '';
-        const complete = await releaseCache.match(url.href) || await releaseCache.match(pageUrl);
+        const complete = await saved(selected,url);
         if (complete) {
           const oldText = await complete.text();
           const freshText = await response.clone().text();
@@ -274,10 +347,7 @@ self.addEventListener('fetch', event => {
       const current = await state();
       if(current?.locked)return new Response('Sign in to unlock the saved personal library.',{status:503,headers:{'Content-Type':'text/plain'}});
       const packName = event.request.mode === 'navigate' ? current?.name : (await readPin(event.clientId) || current?.name);
-      const cached = packName && await (await caches.open(packName)).match(url.href.split('#')[0]);
-      if (cached) return cached;
-      const bare = new URL(url); bare.search = '';
-      const resource = packName && await (await caches.open(packName)).match(bare);
+      const resource=await saved(await generation(current,packName),url);
       return resource || new Response('This resource has not finished downloading. Reconnect to prepare it.', {status: 503, headers: {'Content-Type':'text/plain'}});
     }
   })());

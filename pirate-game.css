@@ -21,23 +21,28 @@
 #pirate-grid{width:93%;justify-self:end}
 @media(min-width:730px) and (orientation:landscape){#pirate-grid{max-width:calc((100dvh - 112px)*1.25)}}
 
-/* The logo and account share the left track. Equal outer tracks keep the title centred. */
-.pirate-header>a,.pirate-header>.extension-account{grid-column:1;grid-row:1}
-.pirate-header>a{justify-self:start}
-.pirate-header>.extension-account{justify-self:start;margin-left:96px;max-width:calc(100% - 100px)}
+.pirate-header>a{grid-column:1;grid-row:1;justify-self:start}
+.pirate-controls .extension-account{margin:0;display:flex;align-items:center}
 .pirate-header .extension-account>span{min-width:0}
 .pirate-header .luisa-account{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pirate-header h1{grid-column:2;grid-row:1}
 .pirate-controls{grid-column:3;grid-row:1}
 @media(max-width:760px){
- .pirate-header>.extension-account{margin-left:64px;max-width:calc(100% - 66px)}
  .pirate-controls{gap:0}
+ .pirate-header .luisa-account{display:inline-block;max-width:5ch}
+ .pirate-header h1{max-width:140px;white-space:normal;line-height:1.05}
  .pirate-next{display:grid;justify-items:center;padding-inline:4px;line-height:1.15}
  .pirate-next span{font-size:11px}
  .pirate-controls>button{width:32px}
 }
 @media(max-width:550px){
- .pirate-header>.extension-account{margin-left:47px;max-width:calc(100% - 49px)}
+ .pirate-header h1{white-space:normal;max-width:70px;line-height:1.05}
+ .pirate-controls:has(.extension-account:not(:empty)){display:grid;grid-template-columns:29px 29px auto;grid-template-rows:25px 18px}
+ .pirate-controls:has(.extension-account:not(:empty))>button{height:25px;font-size:19px;padding:0}
+ .pirate-controls:has(.extension-account:not(:empty)) .pirate-next{grid-area:2/1/3/3;display:flex;gap:3px;justify-content:center;font-size:12px}
+ .pirate-controls:has(.extension-account:not(:empty)) .pirate-next span{font-size:0;width:32px}
+ .pirate-controls:has(.extension-account:not(:empty)) .pirate-next span::before{content:'Next';font-size:11px}
+ .pirate-controls .extension-account{grid-area:1/3/3/4}
  .pirate-header .luisa-account{display:none}
  .pirate-next span{width:40px;font-size:10px;white-space:normal;text-align:center}
  .pirate-next{padding-inline:2px}

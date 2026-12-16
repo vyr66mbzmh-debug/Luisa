@@ -255,15 +255,88 @@ class TeacherBatch(unittest.TestCase):
                 fresh.goto(p.url)
                 self.assertEqual(fresh.input_value('#papers-exam-month'),'March 2027')
 
+    def route_teacher(self, p, **history):
+        def teacher(route):
+            text=route.fetch().text().replace('name="luisa-preferences" content="local"','name="luisa-preferences" content="ada"')
+            route.fulfill(body=text.replace('</head>','<meta name="exam-teacher" content="yes"></head>'),content_type='text/html')
+        p.route('**/papers.html',teacher)
+        p.route('**/paper-history',lambda r:r.fulfill(json={'papers':[]}))
+        p.route('**/preferences',lambda r:r.fulfill(status=204))
+        p.route('**/question-history',lambda r:r.fulfill(json=dict(personal={},coverage={},positions={},**history)))
+
+    def test_active_class_defaults_and_preview(self):
+        with self.browser.new_context(service_workers='block') as context, context.new_page() as p:
+            p.set_default_timeout(12000)
+            classes=[dict(code='L6-Ma-1e',label='L6e'),dict(code='U6-Ma-5Y',label='U6Y')]
+            self.route_teacher(p,classes=classes,lesson='day:1',suggested='U6-Ma-5Y')
+            groups=[dict(**group,own=True,members=[dict(preferred='Example',surname=name,number=number)])
+                    for group,name,number in zip(classes,['Wood','Ash'],['00123','00124'])]
+            p.route('**/exam-classes',lambda r:r.fulfill(json={'classes':groups}))
+            p.goto(f'http://127.0.0.1:{self.server.server_port}/papers.html')
+            p.wait_for_selector('#papers-source-past-papers:enabled')
+            def choose(name):
+                p.locator('#paper-classes').get_by_role('button',name=name).click()
+            year=p.locator('#papers-exam-year')
+            picker=p.locator('#exam-class')
+            p.click('#papers-exam > summary')
+            expect(year).to_have_value('U6')
+            choose('L6e')
+            expect(year).to_have_value('L6')
+            choose('General')
+            expect(year).to_have_value('')
+            choose('U6Y')
+            expect(year).to_have_value('U6')
+            for source in ('practice','exam-style','im','madas','old-spec'):
+                p.locator('#papers-source-'+source).uncheck()
+            p.check('[name="exam-mode"][value="count"]')
+            p.fill('#exam-count','1')
+            p.click('#papers-exam-generate')
+            with p.expect_popup() as preview:
+                p.click('#papers-exam-print')
+            try:
+                win=preview.value
+                expect(win.get_by_role('button',name='Print / Save PDF')).to_be_enabled(timeout=45000)
+                expect(win.locator('.exam-title')).to_have_text('U6 Maths Assessment')
+                expect(win.locator('.exam-code')).to_have_count(0)
+                expect(p.locator('#archives article')).to_have_count(1)
+            finally:
+                preview.value.close()
+            expect(picker.locator('option')).to_have_count(0)
+            p.click('#class-open')
+            expect(picker).to_have_value('U6-Ma-5Y')
+            expect(p.locator('#class-personal')).not_to_be_checked()
+            self.assertEqual(p.evaluate('LuisaClassPrint.recipients()'),[])
+            choose('General')
+            expect(picker).to_have_value('')
+            expect(p.locator('#class-picked button')).to_have_count(0)
+            p.click('#class-open')
+            choose('L6e')
+            p.click('#class-open')
+            expect(picker).to_have_value('L6-Ma-1e')
+            p.check('#class-personal')
+            self.assertEqual(p.evaluate('LuisaClassPrint.recipients()[0].name'),'Example Wood')
+            p.fill('#papers-exam-year','Custom')
+            picker.select_option('U6-Ma-5Y')
+            choose('L6e')
+            p.click('#class-open')
+            p.click('#class-open')
+            expect(picker).to_have_value('U6-Ma-5Y')
+            expect(year).to_have_value('Custom')
+            self.assertEqual(p.evaluate('LuisaClassPrint.recipients()[0].name'),'Example Ash')
+            p.locator('#class-choices input').last.uncheck()
+            choose('General')
+            expect(p.locator('#class-picked button')).to_have_count(0)
+            expect(year).to_have_value('Custom')
+            choose('L6e')
+            p.click('#papers-clear')
+            expect(year).to_have_value('L6')
+            expect(picker).to_have_value('L6-Ma-1e')
+            expect(p.locator('#class-personal')).not_to_be_checked()
+
     def test_teacher_class_selection(self):
         with self.browser.new_context(service_workers="block") as context, context.new_page() as p:
             p.set_default_timeout(8000)
-            def teacher(route):
-                text=route.fetch().text().replace('name="luisa-preferences" content="local"','name="luisa-preferences" content="ada"')
-                route.fulfill(body=text.replace('</head>','<meta name="exam-teacher" content="yes"></head>'),content_type='text/html')
-            p.route('**/papers.html',teacher)
-            p.route('**/paper-history',lambda r:r.fulfill(json={'papers':[]}))
-            p.route('**/preferences',lambda r:r.fulfill(status=204))
+            self.route_teacher(p,classes=[dict(code='L6X',label='X')])
             first=dict(preferred='Example',surname='Wood',number='00123')
             second=dict(preferred='Test',surname='Ash',number='00124')
             p.route('**/exam-classes',lambda r:r.fulfill(json={'classes':[
@@ -285,6 +358,9 @@ class TeacherBatch(unittest.TestCase):
             for i in range(2):
                 p.locator('#class-choices input').nth(i).check()
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(r=>r.name)'),['Test Ash','Example Wood'])
+            self.assertEqual(p.input_value('#papers-exam-year'),'Sixth Form')
+            self.assertTrue(p.is_visible('#exam-year-warning'))
+            p.locator('#paper-classes').get_by_role('button',name='General').click()
             self.assertEqual(p.input_value('#papers-exam-year'),'Sixth Form')
             self.assertTrue(p.is_visible('#exam-year-warning'))
             p.fill('#papers-exam-year','Custom year')
@@ -322,16 +398,21 @@ class TeacherBatch(unittest.TestCase):
         self.addCleanup(f.tearDown)
         with closing(sqlite3.connect(f.db_path)) as c,c:
             c.execute('INSERT INTO staff_accounts(username,password_hash,force_change) VALUES(?,?,0)',('tt',PasswordHasher().hash('Synthetic-teacher-example')))
-            c.execute("""INSERT INTO picker_classes(code,label,teachers) VALUES('L6X','L6X','["tt"]')""")
+            c.execute("""INSERT INTO picker_classes(code,label,teachers) VALUES('L6-Ma-1x','L6X','["tt"]')""")
             c.execute("INSERT INTO picker_pupils(number,preferred,initials) VALUES('00123','Example','AB')")
-            c.execute("INSERT INTO picker_members VALUES('L6X','00123')")
+            c.execute("INSERT INTO picker_members VALUES('L6-Ma-1x','00123')")
         teacher,result=f.sign_in('tt','Synthetic-teacher-example')
         self.assertEqual(result.location,'/')
         def fixture(route):
             url=urllib.parse.urlsplit(route.request.url)
             if url.hostname=='fmq-6d9.pages.dev':
                 path=url.path.strip('/')
-                if not path or '..' in path or not (suite.ROOT/path).is_file():
+                if path=='papers.html':
+                    text=(suite.ROOT/path).read_text().replace('</head>','<script data-roster="al-wheel.json"></script></head>')
+                    route.fulfill(body=text,content_type='text/html')
+                elif path=='al-wheel.json':
+                    route.fulfill(json={'L6x':[],'u6c':[]})
+                elif not path or '..' in path or not (suite.ROOT/path).is_file():
                     route.fulfill(status=404)
                 else:
                     route.fulfill(path=suite.ROOT/path)
@@ -346,13 +427,22 @@ class TeacherBatch(unittest.TestCase):
             p.goto('https://fmq-6d9.pages.dev/papers.html')
             p.wait_for_selector('#papers-source-past-papers:enabled')
             p.click('#papers-exam > summary')
+            p.locator('#paper-classes').get_by_role('button',name='u6c').click()
+            expect(p.locator('#papers-exam-year')).to_have_value('U6')
+            p.locator('#paper-classes').get_by_role('button',name='L6x').click()
+            expect(p.locator('#papers-exam-year')).to_have_value('L6')
             with p.expect_popup() as opener:
                 p.click('#class-open')
             confirm=opener.value
             confirm.wait_for_selector('#allow')
             self.assertTrue(p.is_hidden('#class-controls'))
             confirm.click('#allow')
-            p.select_option('#exam-class','L6X')
+            expect(p.locator('#exam-class')).to_have_value('L6-Ma-1x')
+            p.locator('#paper-classes').get_by_role('button',name='u6c').click()
+            expect(p.locator('#exam-class')).to_have_value('')
+            expect(p.locator('#papers-exam-year')).to_have_value('U6')
+            p.select_option('#exam-class','L6-Ma-1x')
+            self.assertEqual(p.evaluate('LuisaHistory.currentClass()'),'L6x')
             p.check('#class-personal')
             p.fill('#class-missing input','TestSurname')
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(r=>r.name)'),['Example TestSurname'])

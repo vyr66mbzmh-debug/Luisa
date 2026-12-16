@@ -8976,6 +8976,122 @@
       ],
       "implementation": "implemented",
       "verification": "agent_checked"
+    },
+    {
+      "id": "P131-01",
+      "requirement": "Default the year group on the paper title from the class selected at the top of Build a paper.",
+      "scope": "v1.31 Teacher papers",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "Selecting L6e or L6x sets L6. Selecting U6C or U6Y sets U6. Match the year prefix regardless of case.",
+        "Apply the default before the teacher opens the pupil picker. Changing year updates an automatic value. Preserve manual edits and the existing mixed-year behaviour under P129-01."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P131-02",
+      "requirement": "Preselect the same class when the teacher opens Choose classes and pupils.",
+      "scope": "v1.31 Teacher papers",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "Use the active class at the top of Build a paper even when it is not first in the list. General supplies no class default.",
+        "Keep the picker editable. Preserve explicit recipient choices and leave individual paper production optional."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P131-03",
+      "requirement": "Allow progressive offline downloads when the browser reports a low storage estimate.",
+      "scope": "v1.31 Offline downloads",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "On Brave for Mac and other supported browsers, a low or unavailable storage estimate alone must never block a download or trigger a storage warning.",
+        "Write and verify files progressively. Only show a storage warning on an actual quota or out-of-space failure. Preserve verified progress and the last working offline copy. Allow retry after space becomes available.",
+        "Test a low estimate with successful writes and a real or simulated quota failure followed by a successful resume."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P131-04",
+      "requirement": "Download only new or changed offline files and resume interrupted downloads across releases.",
+      "scope": "v1.31 Offline downloads",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "Apply to automatic and manual offline downloads on ADA and Cloudflare, within the same authorised account and browser. Reuse verified content across versions, including unchanged files from v1.30. Repair only missing or damaged files.",
+        "Use content identity rather than the release number. Avoid a second full copy of unchanged files. Preserve progress across navigation, reloads, app restarts, lost connections and storage retries. The counter tracks actual transfers, separately from local checks.",
+        "Verify with network records. An unchanged library transfers zero resource files after the manifest check. Adding one file and changing one transfers just those two. After interruption, already verified files are not fetched again. Confirm offline use after the update."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P131-05",
+      "requirement": "Put Log off at the extreme top right of every signed-in page, including the Luisa home page and all Maths Challenges pages.",
+      "scope": "v1.31 Navigation and account controls",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "Provide one working Log off control on the main landing page, the Maths Challenges landing page and each of its subpages. Use the existing sign-out flow for the active session.",
+        "Keep Log off as the rightmost control across signed-in pages, including narrow layouts. Keep other controls clear of it and preserve the existing banner height."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P131-06",
+      "requirement": "Remove the class name randomiser from the Pirate Game and move the username and Log off to the top right.",
+      "scope": "v1.31 Navigation and account controls",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "On the Pirate Game only, omit the pupil name wheel. Keep the username immediately to the left of Log off at the far right.",
+        "Keep the game’s Random allocation button, Enter and Space shortcuts and Undo behaviour unchanged. Retain the class randomiser on other pages where available."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P131-07",
+      "requirement": "Add the approved golden back chevron beside the logo on every Luisa banner except the main home page.",
+      "scope": "v1.31 Navigation and account controls",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "Keep the chevron visible to the left of the original logo on ADA and Cloudflare, including lessons, Questions, Papers, Extensions, the Pirate Game and Maths Challenges. Omit it on Home. Preserve banner height, logo proportions, title alignment and other controls.",
+        "Match the approved Pirate Game preview. Use a 14 × 24 SVG with path M11.5 2.5 2.5 12l9 9.5, no fill, rounded ends and join, 1.45 stroke in #e6bf78 and a 9 px gap to the logo. Scale down to 12 px with a 7 px gap, then 11 px with a 5 px gap on narrow screens.",
+        "Use a single keyboard and touch target for the chevron and logo. Open the immediate parent in the same tab even from a direct link. The Pirate Game returns to Extensions and Extensions returns to Home.",
+        "On hover or keyboard focus, show the destination, brighten the chevron to #ffde9e and move it 3 px left over 220 ms with ease-out. Keep the logo stationary and visible. Respect reduced motion. Verify on desktop, tablet and classroom touchscreens."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
     }
   ]
 }

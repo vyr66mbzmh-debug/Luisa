@@ -1,5 +1,7 @@
 /* The preview uses physical page sizes so screen measurement matches printing. */
 .print-toolbar {box-sizing:border-box; position:sticky; top:0; z-index:10; display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:14px 24px; background:#102b43; color:white; font:14px/1.45 system-ui,sans-serif; box-shadow:0 2px 8px #102b4333}
+.print-toolbar:has(.luisa-signout) {padding-right:77px}
+.print-toolbar form:has(.luisa-signout) {position:absolute;right:16px;top:10px}
 .print-toolbar strong {font:22px Georgia,serif; white-space:nowrap}
 .print-status {flex:1; min-width:230px; margin:0}
 .print-toolbar button {border:1px solid #b8c7d1; border-radius:5px; padding:11px 15px; color:#102b43; background:white; font:600 14px system-ui,sans-serif; cursor:pointer}

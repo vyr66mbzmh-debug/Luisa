@@ -51,7 +51,9 @@ nav[aria-label] a:hover:not([aria-current]){background:#f1eee6}.count{opacity:.8
 .delete{margin-top:14px;border-top:1px solid #efdad5;padding-top:10px}.controls .delete summary{color:#922b27}.delete button{background:#922b27;border-color:#922b27}
 [hidden]{display:none!important}
 @media(max-width:660px){nav[aria-label]{grid-template-columns:1fr 1fr}.filters>*{width:100%}}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="{{ url_for('admin_tool_asset', name='banner.css') }}">
+<script defer src="{{ url_for('admin_tool_asset', name='banner.js') }}"></script></head><body>
 {% macro token() %}<input type=hidden name=_csrf value="{{ csrf }}">{% endmacro %}
 {% macro remove_account(group,identifier,login) %}
 <details><summary>Reset usage</summary>

@@ -1,17 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.30 -->
-## Luisa v1.30 handoff
+<!-- LUISA-REPORT-HANDOFF v1.31 -->
+## Luisa v1.31 handoff
 
-Questions follows the Edexcel books and chapters. Choose a skill, search across books or try mixed exercises, including practice booklet questions.
+Build a paper sets L6 or U6 from your selected class and opens the pupil picker on that class. Your own edits take priority.
 
-Only show new questions uses your saved papers and fully revealed solutions. Dated labels distinguish paper use, personal solution views and class coverage. You can reset a question.
+Offline updates reuse verified files across releases. A low storage estimate no longer stops the download. If space runs out, free some space and retry to pick up where you left off.
 
-On ADA a teacher can choose one assigned A level class or General. The timetable suggests the current class. Cloudflare uses browser-local history with the published class labels.
+The gold chevron beside the Luisa logo takes you up one level. Signed-in pages have a sign-out button at the top right, including Home and Maths Challenges.
 
-Choose question count or time and a mix of available difficulties. Previewing a paper saves a numbered copy. Rename it, delete it, open a copy or reuse its filters.
+The Pirate Game keeps Random allocation and its keyboard shortcuts. The name wheel is gone from the game and your username sits beside Sign out.
 
-See [issue #267](https://github.com/vyr66mbzmh-debug/Luisa/issues/267) for verification and deployment evidence. Token counts unavailable.
+See [issue #269](https://github.com/vyr66mbzmh-debug/Luisa/issues/269) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives
