@@ -1054,12 +1054,34 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             "SELECT 1 FROM staff_accounts WHERE username=? AND category='teachers' AND active=1",
             (identity,)).fetchone()
         if request.method == 'GET':
-            entries = [json.loads(row[0]) for row in db().execute(
-                f'SELECT payload FROM {table} WHERE owner=? ORDER BY updated DESC, rowid DESC', (identity,))]
-            return {'papers': [item for item in entries if teacher or item['state']['draft']=='practice']}, 200, {'Cache-Control':'private, no-store'}
+            # Upserts preserve insertion order. Papers are retained until the account is removed.
+            entries = []
+            for number, row in enumerate(db().execute(
+                    f'SELECT payload FROM {table} WHERE owner=? ORDER BY rowid', (identity,)), 1):
+                item = json.loads(row[0])
+                if teacher or item['state']['draft'] == 'practice':
+                    entries.append(dict(item, number=number))
+            entries.sort(key=lambda item: (item['date'], item['number']), reverse=True)
+            return {'papers': entries}, 200, {'Cache-Control':'private, no-store'}
         # Selected IDs, their order and past aliases can exceed the login form limit.
         request.max_content_length = 256 * 1024
         require_csrf()
+        if 'reset' in request.form:
+            keys = request.form.getlist('reset')
+            if len(keys) > 128 or any(not k or len(k) > 1024 for k in keys):
+                abort(400)
+            # Only clear active history flags. Preserve questions, dates and saved searches.
+            with db() as conn:
+                conn.execute('BEGIN IMMEDIATE')
+                for row in conn.execute(f'SELECT paper_id, payload FROM {table} WHERE owner=?', (identity,)).fetchall():
+                    item = json.loads(row[1])
+                    if not teacher and item['state']['draft'] != 'practice':
+                        continue
+                    if set(keys).intersection(item['used']):
+                        item['used'] = [q for q in item['used'] if q not in keys]
+                        conn.execute(f'UPDATE {table} SET payload=? WHERE owner=? AND paper_id=?',
+                                     (json.dumps(item, separators=(',', ':')), identity, row[0]))
+            return '', 204
         try:
             item = json.loads(request.form.get('paper',''))
             if not isinstance(item, dict) or set(item) - {'id','state','exam','used','date','label'}:
@@ -1076,7 +1098,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
                 abort(400)
             settings = item.get('exam')
             if settings is not None and (not isinstance(settings,dict) or
-                    set(settings) - {'yearGroup','title','monthYear','date','instructions','targetMinutes','printContent','stride','dateEdited','monthEdited','titleEdited','yearEdited','pageOverrides'} or
+                    set(settings) - {'yearGroup','title','monthYear','date','instructions','targetMinutes','generationMode','questionCount','printContent','stride','dateEdited','monthEdited','titleEdited','yearEdited','pageOverrides'} or
                     not all(isinstance(v,(str,bool)) for k,v in settings.items() if k != 'pageOverrides') or
                     not isinstance(settings.get('pageOverrides',{}),dict) or
                     any(key not in state['selected'] or type(value) is not int or value not in (1,2)
@@ -1093,14 +1115,27 @@ else document.getElementById('status').textContent='Open Offline downloads from 
                                    'layout','includeAnswers','order','course','book','count','mode','minutes') or not isinstance(value,(str,bool,int)):
                     abort(400)
             item['date'] = datetime.now(timezone.utc).isoformat()
-            payload = json.dumps(item,allow_nan=False,separators=(',',':'))
+            json.dumps(item, allow_nan=False)
         except (ValueError,TypeError,KeyError,RecursionError):
             abort(400)
+        db().execute('BEGIN IMMEDIATE')
+        prior = db().execute(f'SELECT payload FROM {table} WHERE owner=? AND paper_id=?', (identity, key)).fetchone()
+        if prior:
+            previous = json.loads(prior[0])
+            if previous['state']['draft'] != state['draft']:
+                abort(403)
+            # Reordering or saving a different question must not undo a reset.
+            unchanged = set(previous['state']['selected']).intersection(state['selected'])
+            muted = unchanged.difference(previous['used'])
+            item['used'] = [q for q in item['used'] if q not in muted]
+        payload = json.dumps(item, allow_nan=False, separators=(',', ':'))
         db().execute(f"""INSERT INTO {table}(owner,paper_id,payload,updated) VALUES(?,?,?,?)
             ON CONFLICT(owner,paper_id) DO UPDATE SET payload=excluded.payload, updated=excluded.updated""",
             (identity,key,payload,item['date']))
+        number = db().execute(f"""SELECT count(*) FROM {table} WHERE owner=? AND rowid <=
+            (SELECT rowid FROM {table} WHERE owner=? AND paper_id=?)""", (identity, identity, key)).fetchone()[0]
         db().commit()
-        return '', 204
+        return '', 204, {'X-Paper-Number': str(number)}
 
     @app.post('/preferences')
     def preferences():

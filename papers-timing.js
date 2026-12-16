@@ -211,6 +211,6 @@
     return {...report, rows: best.rows, marks: best.marks, minutes: best.minutes, timeMet: !best.timeMiss,
       bandProblems: best.bandProblems, problems: orderProblems(best.rows), variety: best.variety};
   }
-  window.LUISA_PAPERS_TIMING = Object.freeze({tolerance: TOLERANCE, presets: Object.freeze([30, 45, 60, 90, 120]),
+  window.LUISA_PAPERS_TIMING = Object.freeze({tolerance: TOLERANCE, presets: Object.freeze([15, 30, 45, 60, 90, 120]),
     knownMarks, validMinutes, targetMarks, bandPositions, orderProblems, orderByBands, plan});
 })();

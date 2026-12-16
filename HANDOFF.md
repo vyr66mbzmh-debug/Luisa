@@ -10,9 +10,11 @@ In the Pirate Game, press Space or Enter to draw a square and Backspace to undo.
 See [issue #265](https://github.com/vyr66mbzmh-debug/Luisa/issues/265) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
-## v1.30 planning only · 16 December 2026
+## v1.30 development · 16 December 2026
 
-[Issue #267](https://github.com/vyr66mbzmh-debug/Luisa/issues/267) records P130-01 through P130-07. Pupil paper numbers, linked amber history, per-question reset, consistent topic and skill views, live counts, Reuse filters and removal of both difficulty notes are planned. Control wording is under discussion. Wait for owner approval before development or publication. v1.29 remains live. Token counts unavailable.
+[Issue #267](https://github.com/vyr66mbzmh-debug/Luisa/issues/267) covers P130-01 through P130-10. On this branch, both builders have a sliding count/time selector, visible level buttons, live totals, numbered paper links, per-question reset and Reuse filters. History is shared with By skill and By textbook. The teacher count generator keeps exam eligibility and printing rules. ADA uses the existing account tables. Browser storage remains local on Cloudflare. Keep the web assets and ADA handler together at release.
+
+The focused local run passed 69 tests across timed papers, exam batches, paper selection, account history and pupil access. Chromium checks covered widths from 320 to 1440 pixels. No live pupil data or production changes. Token counts unavailable. v1.29 remains live. Prepare release metadata, full gate, independent review and deployments only when publication is requested.
 
 ## Tooling, access and where everything lives
 

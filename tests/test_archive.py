@@ -160,3 +160,36 @@ class Archive(unittest.TestCase):
         item=dict(id='long-selection',state=dict(selected=q,selectionOrder=q,draft='practice'),used=q,label='Long sample')
         self.assertEqual(pupil.post('/paper-history',data={'_csrf':csrf,'paper':json.dumps(item)},base_url=HOST).status_code,204)
         self.assertEqual(pupil.get('/paper-history',base_url=HOST).json['papers'][0]['state']['selected'],q)
+
+    def test_stable_numbers_and_individual_reset(self):
+        f = self.f
+        a = f.pupil('02341', 'L6', 'Example-pupil-one')
+        b = f.pupil('02342', 'L6', 'Example-pupil-two')
+        token = {client: f.page_preferences(client)['csrf'] for client in (a, b)}
+
+        def save(client, key, questions):
+            item = dict(id=key, state=dict(selected=questions, draft='practice'),
+                        used=questions, label='LUISA TEST')
+            response = client.post('/paper-history', data={'_csrf':token[client], 'paper':json.dumps(item)}, base_url=HOST)
+            self.assertEqual(response.status_code, 204)
+            return response.headers['X-Paper-Number']
+
+        def history(client):
+            return client.get('/paper-history', base_url=HOST).json['papers']
+
+        q = ['first', 'second']
+        self.assertEqual(save(a, 'paper-01', q), '1')
+        self.assertEqual(save(a, 'paper-02', q), '2')
+        self.assertEqual(save(b, 'paper-01', q), '1')
+        self.assertEqual(save(a, 'paper-01', q[::-1]), '1')
+        before = history(a)
+        self.assertEqual([x['number'] for x in before], [1, 2])
+        for csrf, status in [('invalid', 400), (token[a], 204)]:
+            response = a.post('/paper-history', data={'_csrf':csrf, 'reset':'first'}, base_url=HOST)
+            self.assertEqual(response.status_code, status)
+        self.assertEqual(history(a), [dict(item, used=['second']) for item in before])
+        self.assertEqual(history(b)[0]['used'], q)
+        self.assertEqual(save(a, 'paper-01', q), '1')
+        self.assertEqual(history(a)[0]['used'], ['second'])
+        self.assertEqual(save(a, 'paper-03', q), '3')
+        self.assertEqual(history(a)[0]['used'], q)

@@ -238,3 +238,11 @@ body:has(#slide-region),#slide-region,#slide-region.chapter-opening,#slide-regio
 .statistics-prompt {display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45em}
 .statistics-prompt > span {white-space:nowrap}
 .statistics-parts .part-introduction {margin-bottom:.35em}
+
+/* A shared history cue for Papers, By skill and By textbook. */
+.past-choice.has-history{background:#fff5dc;box-shadow:inset 3px 0 #c99842;padding:8px 12px;flex-wrap:wrap}
+.past-choice.has-history #used-state,.used-label{color:#774a0c}
+:is(.past-choice,.used-label) button.paper-ref{display:inline;width:auto;min-height:0;padding:3px 0;background:none;border:0;color:#774a0c;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+:is(.past-choice,.row-actions,.question-card) button.reset-history{border:1px solid #b68c46;background:#fffcf4;color:#704000;font-weight:600;margin-inline-start:4px}
+:is(.past-choice,.row-actions,.question-card) button.reset-history:hover{background:#f7e7c3}
+@media(pointer:coarse){button.paper-ref,button.reset-history{min-height:44px!important}}

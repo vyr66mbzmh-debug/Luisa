@@ -47,7 +47,7 @@ function render(){
  const empty=!record;$('empty').hidden=!empty;$('panels').hidden=empty;$('practice-selection').hidden=empty;
  $('empty-message').textContent=sub?'No individually mapped questions are available for this subtopic yet. Choose Whole chapter for broader practice, or use the chapter resources above.':'The chapter is ready to browse, but its eligible practice questions have not yet been mapped. Available teaching slides, book chapters and handouts remain accessible above.';
  $('use-question').disabled=!record;
- $('used-state').textContent=record&&wasUsed(record)?'Previously used':window.LuisaHistory.failed()?'History unavailable':'';
+ window.LuisaHistory.markPicker(record?questionKey(record):null,render);
  if(!record&&$('exclude-previous').checked)$('empty-message').textContent='No unused questions here. Clear the exclusion or choose a different chapter.';
  if(record){state.entry=record.id;state.group=group;showQuestion(record,questions);}else{revision++;selected=null;}
  // Keep incoming context until the user changes selection, so multi-chapter choices remain recoverable.

@@ -127,7 +127,7 @@ class TeacherBatch(unittest.TestCase):
             p.wait_for_selector('#papers-source-past-papers:enabled')
             for source in ('practice','exam-style','im','madas','old-spec'):
                 p.locator('#papers-source-'+source).uncheck()
-            p.click('#mix summary')
+            p.click('#toggle-levels')
             for level in ('easy','difficult'):
                 p.check('#levels input[value='+level+']')
             p.fill('#papers-count','6')
@@ -208,6 +208,17 @@ class TeacherBatch(unittest.TestCase):
             p.goto(base+'papers.html')
             p.click('#archives article:first-child button')
             p.wait_for_selector('#papers-selected .selected-item')
+            expect(p.locator('.selected-item .paper-ref')).to_have_text('Paper 001')
+            p.click('.selected-item .reset-history')
+            expect(p.locator('.selected-item .paper-ref')).to_have_count(0)
+            p.goto(base+'index.html'+url[url.index('#'):])
+            p.wait_for_selector('#use-question:enabled')
+            expect(p.locator('#used-state')).to_be_hidden()
+            p.click('#use-question')
+            expect(p.locator('#used-state .paper-ref')).to_have_text('Paper 002')
+            p.goto(base+'textbook-view.html')
+            p.locator('#question-select').select_option(key)
+            expect(p.locator('#used-state .paper-ref')).to_have_text('Paper 002')
 
     def test_month_rollover_and_tabs(self):
         with self.browser.new_context(service_workers='block') as context, context.new_page() as p:

@@ -476,6 +476,8 @@
   if (CONTENTS.includes(saved.printContent)) contentInputs.forEach(input => { input.checked = input.value === saved.printContent; });
   window.LuisaExamSettings = () => {
     const state = Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(id).value]));
+    state.generationMode=document.querySelector('[name="exam-mode"]:checked').value;
+    state.questionCount=$('exam-count').value;
     state.printContent = chosenContent();
     state.pageOverrides = pageOverrides();
     state.titleEdited = titleEdited;
@@ -492,7 +494,27 @@
   let proposal = null;
   const report = $('papers-exam-target-report'), accept = $('papers-exam-accept');
   function showReport(text, isError) { report.textContent = text; report.classList.toggle('error', Boolean(isError)); report.hidden = !text; }
+  const byCount=()=>document.querySelector('[name="exam-mode"]:checked').value==='count';
+  function invalidatePlan(){
+    proposal=null;accept.hidden=true;showReport('');
+  }
+  function syncMode(){
+    $('exam-count-field').hidden=!byCount();
+    $('exam-time-fields').hidden=byCount();
+    $('papers-exam-generate').textContent=byCount()?'Generate paper':'Generate timed paper';
+    invalidatePlan();
+  }
+  if(saved.generationMode==='count')document.querySelector('[name="exam-mode"][value="count"]').checked=true;
+  $('exam-count').value=saved.questionCount||'10';
+  syncMode();
+  document.querySelectorAll('[name="exam-mode"]').forEach(input=>input.onchange=()=>{syncMode();save()});
+  $('exam-count').oninput=()=>{invalidatePlan();save()};
+  document.addEventListener('luisa-pool-changed',invalidatePlan);
   function targetPreview() {
+    invalidatePlan();
+    document.querySelectorAll('[data-exam-preset]').forEach(button=>{
+      button.setAttribute('aria-pressed',String(button.dataset.examPreset===$('papers-exam-minutes').value));
+    });
     const minutes = Number($('papers-exam-minutes').value);
     $('papers-exam-target-help').textContent = Number.isInteger(minutes) && minutes > 0
       ? `Target ${minutes} minutes (+${extraMinutes(minutes)} minutes extra time): about ${Math.ceil(minutes * 5 / 6)} marks, within ±${TOLERANCE} minutes.` : 'Enter a whole number of minutes.';
@@ -592,20 +614,33 @@
   });
   $('papers-exam-generate').addEventListener('click', async () => {
     const minutes = Number($('papers-exam-minutes').value);
-    if (!Number.isInteger(minutes) || minutes < 2 || minutes > 600) { showReport('Choose a whole number of minutes from 2 to 600.', true); $('papers-exam-minutes').focus(); return; }
+    const count=Number($('exam-count').value), counted=byCount();
+    if(counted&&(!Number.isInteger(count)||count<1)){
+      showReport('Enter a whole number of questions greater than zero.',true);return;
+    }
+    if (!counted && (!Number.isInteger(minutes) || minutes < 2 || minutes > 600)) { showReport('Choose a whole number of minutes from 2 to 600.', true); $('papers-exam-minutes').focus(); return; }
     proposal = null; accept.hidden = true; showReport('Loading the questions in the chosen topics…');
-    const signature = () => examPool().map(row => row.id).join('|');
+    const signature = () => [byCount(),$('exam-count').value,$('papers-exam-minutes').value,...examPool().map(row=>row.id)].join('|');
     try {
       const work = await builder.exclusive(async () => {
         const before = signature();
         // Only questions with an official mark scheme (PAP-074-2); questions without marks are excluded as before.
         const descriptors = examPool().filter(carriesScheme);
-        const pool = await builder.load(descriptors, count => showReport(`Loading the questions in the chosen topics… ${count} of ${descriptors.length}`));
+        const pool = await builder.load(descriptors, loaded => showReport(`Loading the questions in the chosen topics… ${loaded} of ${descriptors.length}`));
         if (signature() !== before) return {stale: true};
-        return {plan: planTimedPaper(pool, minutes, {balance:$('papers-difficulty').value==='mix'}), failed: pool.failed};
+        if(counted){
+          const valid=pool.filter(row=>includeInExam(row)&&Number.isInteger(row.marks)&&row.marks>0);
+          return {available:valid.length,rows:orderByBands(builder.sample(valid,count))};
+        }
+        return {plan: planTimedPaper(pool, minutes, {balance:builder.mixed()}), failed: pool.failed};
       });
       if (!work) { showReport('Luisa is busy with another paper task. Wait for it to finish, then generate again.', true); return; }
-      if (work.stale) { showReport('The sources or topics changed while the questions were loading. Generate the timed paper again.', true); return; }
+      if (work.stale) { showReport('The settings changed while the questions were loading. Generate the paper again.', true); return; }
+      if(counted){
+        if(work.available<count){showReport('Only '+plural(work.available,'eligible question')+' available. Select fewer or widen your filters.',true);return}
+        if(builder.arrange(work.rows,'Exam questions selected.',true))showReport(plural(count,'question')+' selected, ordered easy to difficult.');
+        return;
+      }
       const {plan, failed} = work;
       const note = failed ? ` ${plural(failed, 'question')} could not be loaded and were left out.` : '';
       const summary = plan.rows.length ? `${plural(plan.rows.length, 'question')} · ${plan.marks} marks · ${plan.minutes} minutes (+${plan.extra} minutes extra time)` : '';

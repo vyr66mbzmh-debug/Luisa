@@ -89,7 +89,7 @@ async function navigate(s,record=true){
  if($('use-question')){
    const exhausted=exclude&&!available.length;
    $('use-question').disabled=exhausted||!selected||!!selected.reference;
-   $('used-state').textContent=log.failed()?'History unavailable':!exhausted&&selected&&log.used(questionKey(next,selected))?'Previously used':'';
+   log.markPicker(!exhausted&&selected?questionKey(next,selected):null,()=>navigate(current,false));
    if(exhausted){
      $('question').textContent='No unused questions here. Choose another skill or clear the exclusion.';
      $('solution').replaceChildren();$('qtitle').textContent='No unused questions';
