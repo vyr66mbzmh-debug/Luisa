@@ -30,7 +30,7 @@
   function update() {
     const label = destination();
     const title = link.classList.contains('home-logo') ? label : 'Back to ' + label;
-    if (link.id !== 'up') link.setAttribute('aria-label',title);
+    if (link.id !== 'up') link.setAttribute('aria-label',label === 'Home' ? 'Home' : title);
     link.removeAttribute('title');
     link.dataset.parentLabel = title;
   }
