@@ -46,7 +46,7 @@ function render(){
  options('question-select',questions.map(r=>({id:r.id,title:r.label+(wasUsed(r)?" · Used":"")})),record?.id);
  const empty=!record;$('empty').hidden=!empty;$('panels').hidden=empty;$('practice-selection').hidden=empty;
  $('empty-message').textContent=sub?'No individually mapped questions are available for this subtopic yet. Choose Whole chapter for broader practice, or use the chapter resources above.':'The chapter is ready to browse, but its eligible practice questions have not yet been mapped. Available teaching slides, book chapters and handouts remain accessible above.';
- $('use-question').disabled=!record;
+
  window.LuisaHistory.markPicker(record?questionKey(record):null,render);
  if(!record&&$('exclude-previous').checked)$('empty-message').textContent='No unused questions here. Clear the exclusion or choose a different chapter.';
  if(record){state.entry=record.id;state.group=group;showQuestion(record,questions);}else{revision++;selected=null;}
@@ -87,7 +87,14 @@ function appendChapterNotes(question,targets){
   question.append(note);
  }
 }
-function solution(){const container=$('solution');container.replaceChildren();for(const step of steps.slice(0,shown)){const div=document.createElement('div');div.className='solution-step';div.innerHTML=step;container.append(div);}renderMath(container);$('solution-hint').hidden=shown>0;$('reveal').disabled=shown>=steps.length;$('show-all').disabled=shown>=steps.length;$('hide').disabled=shown===0;}
+function solution(){
+ if(steps.length&&shown===steps.length&&selected){
+   const id=questionKey(selected);
+   window.LuisaHistory.complete(id).then(()=>{
+     if(selected&&questionKey(selected)===id)window.LuisaHistory.markPicker(id,render);
+   }).catch(()=>{$('used-state').hidden=false;$('used-state').textContent='History unavailable'});
+ }
+ const container=$('solution');container.replaceChildren();for(const step of steps.slice(0,shown)){const div=document.createElement('div');div.className='solution-step';div.innerHTML=step;container.append(div);}renderMath(container);$('solution-hint').hidden=shown>0;$('reveal').disabled=shown>=steps.length;$('show-all').disabled=shown>=steps.length;$('hide').disabled=shown===0;}
 $('reveal').onclick=()=>{shown=Math.min(shown+1,steps.length);solution();};$('show-all').onclick=()=>{shown=steps.length;solution();};$('hide').onclick=()=>{shown=0;solution();};
 $('course').onchange=()=>{location.hash=hash({course:$('course').value});};$('book').onchange=()=>{location.hash=hash({course:state.course,book:$('book').value});};$('chapter').onchange=()=>{location.hash=hash({course:state.course,book:state.book,chapter:$('chapter').value});};$('subtopic').onchange=()=>change({subtopic:$('subtopic').value,entry:'',group:'',fromSkill:'',fromQuestion:''});$('practice-skill').onchange=()=>change({group:$('practice-skill').value,entry:'',fromSkill:'',fromQuestion:''});$('question-select').onchange=()=>change({entry:$('question-select').value,fromSkill:'',fromQuestion:''});
 // NAV-091: a hash is an explicit destination; otherwise reopen this account's textbook selection after the catalogue loads.

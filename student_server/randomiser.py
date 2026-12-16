@@ -143,6 +143,85 @@ def register(app, *, db, require_csrf, base_context, admin_only):
         return dict(classes=[dict(code=r['code'], label=r['display']) for r in choices], suggested=matches[0] if len(matches) == 1 else None,
                     csrf=base_context(), editor=url_for('picker_editor'), lesson=f'{local.date()}:{period or "manual"}')
 
+    @app.route('/question-history', methods=['GET', 'POST'])
+    def question_history():
+        session = g.luisa_session
+        if not session or session['role'] not in {'student', 'staff'} or session['must_change']:
+            abort(403)
+        pupil = session['role'] == 'student'
+        owner = session['school_number' if pupil else 'staff_username']
+        table = 'pupil_question_state' if pupil else 'staff_question_state'
+        conn = db()
+        now = datetime.now(ZoneInfo('Europe/London'))
+        year = now.year - int(now.month < 9)
+        choices = dict(classes=[], suggested=None, lesson='general')
+        member = actor()
+        # Only assigned teachers write coverage. Pupil membership comes from the
+        # signed-in account, never from a code or number supplied by the client.
+        if member and member['category'] == 'teachers':
+            info = metadata()
+            choices['classes'] = [r for r in info['classes'] if r['code'].upper().startswith(('L6', 'U6'))]
+            choices['lesson'] = info['lesson']
+            if any(r['code'] == info['suggested'] for r in choices['classes']):
+                choices['suggested'] = info['suggested']
+        codes = {r['code'] for r in choices['classes']}
+        if pupil:
+            codes = {r[0] for r in conn.execute('SELECT code FROM picker_members WHERE number=?', (owner,))}
+        if request.method == 'GET':
+            coverage = {}
+            for code in codes:
+                entries = dict(conn.execute('SELECT question,seen FROM question_coverage WHERE code=? AND year=?', (code, year)))
+                if pupil:
+                    for q, seen in entries.items():
+                        coverage[q] = max(coverage.get(q, ''), seen)
+                else:
+                    coverage[code] = entries
+            personal, dismissed, positions = {}, {}, {}
+            for kind, key, value in conn.execute(f'SELECT kind,entry,value FROM {table} WHERE owner=?', (owner,)):
+                if kind == 'position' and (not key or key in codes):
+                    positions[key] = value
+                elif kind == 'seen':
+                    personal[key] = value
+                elif kind == 'dismissed':
+                    dismissed[key] = value
+            if pupil:
+                coverage = {'': {q:v for q,v in coverage.items() if v > dismissed.get(q, '')}}
+            return dict(**choices, personal=personal, coverage=coverage, positions=positions, pupil=pupil), 200, {'Cache-Control':'private, no-store'}
+        request.max_content_length = 256 * 1024
+        require_csrf()
+        code = request.form.get('code', '')
+        if code and (pupil or code not in codes):
+            abort(403)
+        action = request.form.get('action')
+        ids = request.form.getlist('question')
+        value = request.form.get('position', '')
+        if action == 'position':
+            if not value or len(value) > 4096:
+                abort(400)
+        elif action not in ('complete', 'reset') or not 1 <= len(ids) <= 128 or any(not q or len(q) > 1024 for q in ids):
+            abort(400)
+        seen = now.astimezone(ZoneInfo('UTC')).isoformat()
+        with conn:
+            conn.execute('BEGIN IMMEDIATE')
+            put = f'INSERT OR REPLACE INTO {table}(owner,kind,entry,value) VALUES(?,?,?,?)'
+            if action == 'position':
+                conn.execute(put, (owner, 'position', code, value))
+            elif action == 'complete':
+                if code:
+                    conn.execute('INSERT OR REPLACE INTO question_coverage(code,year,question,seen) VALUES(?,?,?,?)',
+                                 (code, year, ids[0], seen))
+                else:
+                    conn.execute(put, (owner, 'seen', ids[0], seen))
+            else:
+                for q in ids:
+                    if code:
+                        conn.execute('DELETE FROM question_coverage WHERE code=? AND year=? AND question=?', (code, year, q))
+                    else:
+                        conn.execute(f"DELETE FROM {table} WHERE owner=? AND kind='seen' AND entry=?", (owner,q))
+                        if pupil:
+                            conn.execute(put, (owner, 'dismissed', q, seen))
+        return {'seen': seen}
+
     @app.get('/exam-classes.html')
     @eligible
     def authorise_class_print():

@@ -47,12 +47,12 @@
   const chosenLevels=new Set();
   const identity=r=>r.canonicalId||r.duplicateOf||r.id;
   const used=r=>archive.used(r.id);
-  const historyIds={}, paperIds=new Set();
+  const lastPreview=new Map(), paperIds=new Set();
   let started=false, archiveLimit=5;
   function renderHistory(){
     const entries=archive.list();
     $('archive-info').textContent=archive.failed()?'Saved papers unavailable. Check your connection.':
-      entries.length?(resume?.edition==='ada'?'Saved to your account.':'Saved in this browser.')+' Open a copy to keep the original unchanged.':'Papers appear here as you choose questions.';
+      entries.length?(resume?.edition==='ada'?'Saved to your account.':'Saved in this browser.')+' Open a copy to keep the original unchanged.':'Your paper is saved here when its print preview is ready.';
     const root=$('archives');root.replaceChildren();
     for(const item of entries.slice(0,archiveLimit)){
       const row=element('article'),s=item.state,info=element('div');
@@ -68,33 +68,76 @@
       if(s.fromSkill&&!paperIds.has(s.selected[0])){
         const [course,book,topic,skill,q]=s.selected[0].split('/');
         const link=element('a','Open question');
-        link.href='./#'+new URLSearchParams({course,book,topic,skill,question:q?.slice(1)});
-        row.append(link);root.append(row);continue;
-      }
-      for(const [txt,only] of [[item.exam?'Reuse exam':'Open copy',false],['Reuse filters',true]]){
+        link.href='by-skill.html#'+new URLSearchParams({course,book,topic,skill,question:q?.slice(1)});
+        row.append(link);
+      }else for(const [txt,only] of [[item.exam?'Reuse exam':'Open copy',false],['Reuse filters',true]]){
         if(only&&!s.sources)continue;
         const b=element('button',txt,'quiet');b.onclick=()=>archive.reuse(item,only);row.append(b);
       }
+      const rename=element('button','Rename','quiet'),remove=element('button','Delete','quiet');
+      const change=async(action,title='')=>{
+        rename.disabled=remove.disabled=true;
+        try{
+          await archive.edit(item.id,action,title);
+          if(action==='delete'){
+            for(const [draft,last] of lastPreview)if(last.item.id===item.id)lastPreview.delete(draft);
+            refreshFilters();updateSelection(false);
+          }
+          renderHistory();
+        }catch{
+          $('archive-info').textContent='Could not update this paper. Please try again.';
+          rename.disabled=remove.disabled=false;
+        }
+      };
+      rename.onclick=()=>{
+        const form=element('form'),field=element('input'),save=element('button','Save'),cancel=element('button','Cancel','quiet');
+        field.value=item.label;field.maxLength=160;field.required=true;
+        field.setAttribute('aria-label','Title of '+archive.number(item));
+        cancel.type='button';cancel.onclick=renderHistory;
+        form.onsubmit=e=>{e.preventDefault();if(field.value.trim())change('rename',field.value)};
+        form.append(field,save,cancel);info.replaceChildren(form);field.focus();field.select();
+      };
+      remove.onclick=()=>{
+        if(confirm('Delete '+archive.number(item)+'? This removes its selection flags. Other papers and solution views are kept.'))change('delete');
+      };
+      row.append(rename,remove);
       root.append(row);
     }
     if(entries.length>archiveLimit){
       const more=element('button','Show more','quiet');more.onclick=()=>{archiveLimit+=10;renderHistory()};root.append(more);
     }
   }
-  function remember(seal=false){
-    if(!started||!selected.length){delete historyIds[activeDraft];return}
-    const s=paperState();delete s.drafts;
-    const exam=activeDraft==='exam'?window.LuisaExamSettings?.():null;
-    if(activeDraft==='exam'&&!exam)return;
+  // P130-11: capture the exact paper before opening a popup. Draft changes never
+  // write history. The print renderer must confirm that the whole paper is ready.
+  function capturePreview(rows){
+    const state=paperState(), draft=activeDraft;
+    delete state.drafts;
+    state.historyClass=archive.currentClass();
+    state.selected=rows.map(row=>row.id);
+    const ids=new Set(state.selected);
+    state.selectionOrder=state.selectionOrder.filter(id=>ids.has(id));
+    const exam=draft==='exam'?window.LuisaExamSettings?.():null;
     const label=exam?[exam.yearGroup,exam.title||'Exam paper',exam.monthYear].filter(Boolean).join(' · '):
       ($('papers-book').value?$('papers-book').selectedOptions[0].textContent:'Practice paper');
-    const id=historyIds[activeDraft] ||= archive.newId();
-    if(seal)delete historyIds[activeDraft];
-    const saved=archive.save(s,label,exam,id,selected.map(identity));
-    renderHistory();
-    $('archive-info').textContent='Saving…';
-    saved.then(()=>{renderHistory();if(seal)status('Saved for reuse. Choose a fresh class when you reopen it.')})
-      .catch(()=>{$('archive-info').textContent='Could not save. Check your connection and try again.';status('This paper has not been saved.',true)});
+    const signature=JSON.stringify([state.historyClass,state.selected,exam,state.layout,state.includeAnswers]);
+    return async result=>{
+      if(!result?.ready||result.window?.closed||!rows.length||(draft==='exam'&&!exam))return;
+      const last=lastPreview.get(draft);
+      if(last?.signature===signature && state.selected.every(id=>last.item.used.includes(id)))return;
+      $('archive-info').textContent='Saving…';
+      const id=archive.newId();
+      try {
+        await archive.save(state,label,exam,id,rows.map(identity));
+      } catch {
+        $('archive-info').textContent='Preview ready, but this paper was not saved. Check your connection and preview again.';
+        status($('archive-info').textContent,true);
+        return;
+      }
+      lastPreview.set(draft,{signature,item:archive.list().find(item=>item.id===id)});
+      renderHistory();
+      refreshFilters();
+      updateSelection(false);
+    };
   }
   function setMix(values){
     chosenLevels.clear();
@@ -153,13 +196,13 @@
   }
   const imSectionTitle = row => row.kind === 'assessment' ? row.topicSummary + ' · Topic assessment' : row.topicSummary;
   const imSection = row => `${row.imBook || row.chapterKeys[0].split('/')[1]}|${row.kind}|${row.topicSummary}`;
-  function sourceMatches(row, includeMadas, includeUsed=false) {
+  function sourceMatches(row, includeMadas, includeUsed=false, anyLevel=false) {
     const paper = $('papers-past-paper').disabled ? '' : $('papers-past-paper').value;
     if (paper && (!['past-papers', 'old-spec'].includes(row.bank) || row.paperId !== paper)) return false;
     return (row.bank === 'madas' && includeMadas !== undefined ? includeMadas : $('papers-source-' + row.bank).checked) &&
       (row.bank !== 'im' || !$('papers-im-section').value || imSection(row) === $('papers-im-section').value) &&
       (includeUsed || !$('skip-used').checked || !used(row)) &&
-      chosenLevels.has(row.difficulty) &&
+      (anyLevel||chosenLevels.has(row.difficulty)) &&
       (!['past-papers', 'old-spec'].includes(row.bank) || !paper || row.paperId === paper);
   }
   function inHierarchy(chapter) {
@@ -193,6 +236,9 @@
   }
   function refreshFilters() {
     refreshImSections();
+    const available=new Set(catalogue.filter(row=>(!examFilter||examFilter(row))&&
+      sourceMatches(row,examFilter?examMadas:undefined,true,true)&&matchingChapters(row).length).map(row=>row.difficulty));
+    for(const input of $('levels').querySelectorAll('input'))input.parentElement.hidden=available.size>0&&!available.has(input.value);
     const topics = [...chapters.values()].filter(inHierarchy);
     const idsByChapter = new Map();
     for (const row of catalogue) if ((!examFilter || examFilter(row)) && sourceMatches(row, examFilter ? examMadas : undefined)) for (const key of row.chapterKeys) {
@@ -312,7 +358,7 @@
   window.LUISA_PAPERS_BUILDER = Object.freeze({
     topicTitles: () => [...chosenTopics].map(key=>chapters.get(key)?.title).filter(Boolean),
     sample, mixed:()=>chosenLevels.size>1&&chosenLevels.size<levels.length,
-    remember, snapshot: printSnapshot, busy: () => Boolean(operation) || printing, status,
+    capturePreview, snapshot: printSnapshot, busy: () => Boolean(operation) || printing, status,
     async run(task) {
       if (!selected.length || operation || printing) return;
       printing = true; updateControls();
@@ -361,9 +407,8 @@
       return Object.assign(loaded, {failed});
     },
     // Replace or reorder the selection in an explicit order; printed "As selected".
-    arrange(rows, message, generated=false) {
+    arrange(rows, message) {
       if (operation || printing) return false;
-      if(generated)delete historyIds[activeDraft];
       selected = withoutDuplicateCopies(preferOldSpec(rows)); selectionOrder = selected.map(row => row.id);
       $('papers-order').value = 'selection';
       updateSelection();
@@ -611,12 +656,12 @@
         }
       }
       li.append(info, actions);
-      archive.badge(history,actions,row.id,refreshHistory,historyIds[activeDraft]);
+      archive.badge(history,actions,row.id,refreshHistory);
       return li;
     }));
     syncAddButtons(); updateControls(); persist();
+    if(!selected.length)lastPreview.delete(activeDraft);
     if(started&&record){
-      remember();
       if($('skip-used').checked)refreshFilters();
       else {
         updateHistoryCounts();
@@ -649,7 +694,6 @@
         if (next.length % 20 === 0) status(`Loading questions: ${next.length} of ${descriptors.length}…`);
       }
       if (operation !== controller) return;
-      if(resetOrder)delete historyIds[activeDraft];
       selected = next; if (resetOrder) selectionOrder = next.map(r => r.id); operation = null; updateSelection(); status(message);
     } catch (error) {
       if (operation !== controller) return;
@@ -725,7 +769,6 @@
   }
   const timedSummary = plan => `${plural(plan.rows.length, 'question')} · ${plan.marks} marks · estimated time ${plan.minutes} minutes`;
   function applyTimed(rowsInOrder, message) {
-    delete historyIds[activeDraft];
     selected = withoutDuplicateCopies(preferOldSpec(rowsInOrder)); selectionOrder = selected.map(row => row.id);
     // The generated order is kept through preview and print until the student changes it.
     $('papers-order').value = 'selection';
@@ -1038,6 +1081,7 @@
     migrations = new Map(Object.entries({...practiceCatalogue.migrations, ...pmtCatalogue.migrations, ...madas.migrations}).filter(([from, to]) => !ids.has(from) && ids.has(to)));
     await archive.ready;
     archive.registerAliases([...migrations,...catalogue.map(row=>[row.id,identity(row)])]);
+    archive.mountClasses($('paper-classes'),()=>{refreshFilters();updateSelection(false)});
     setupLevels();
     $('skip-used').onchange=refreshFilters;
     let saved = null;
@@ -1147,17 +1191,19 @@
       if (!selected.length || operation || printing) return;
       // Snapshot before opening: future edits cannot change this paper or its solutions.
       const snapshot = printSnapshot();
+      const savePreview = capturePreview(snapshot);
       printing = true; updateControls(); status('Preparing the print preview…');
       try {
         const result = await window.LUISA_PAPERS_PRINT.create(snapshot, {layout: printLayout(), includeAnswers: $('papers-answers').checked});
         if (result?.ready === false) status(`The preview needs attention before printing. ${(result.warnings || []).join(' ')}`, true);
         else status(result?.warnings?.length ? `Print preview ready. ${result.warnings.join(' ')}` : 'Print preview ready in a new window. Use its Print / Save PDF button.');
+        await savePreview(result);
       } catch (error) { status(error.message || 'The print preview could not be opened. Allow pop-ups for this site and try again.', true); }
       finally { printing = false; updateControls(); }
     });
     for (const id of [...sources.map(source => 'papers-source-' + source), 'papers-difficulty', 'papers-course', 'papers-book', 'papers-all-topics', 'papers-count', 'papers-generate', 'papers-browse', 'papers-reset', 'papers-minutes']) $(id).disabled = false;
     document.querySelectorAll('input[name="papers-generate-mode"]').forEach(input => { input.disabled = !timing; });
-    if (resume && !migrated) $('papers-selection-note').textContent = resume.edition === 'ada' ? 'Your paper and filters are saved to your account and reopen when you next sign in.' : 'Your paper and filters are remembered in this browser.';
+    if (resume && !migrated) $('papers-selection-note').textContent = 'Your selection is a draft. Preview & print saves the paper and marks its questions as previously selected.';
     updateControls();
     // PAP-077-1: a saved selection is migrated once: each removed duplicate becomes the question kept in its place,
     // keeping its position, and a question chosen twice this way is kept once. The new IDs are saved on restore.

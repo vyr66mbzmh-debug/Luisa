@@ -525,7 +525,6 @@
     const totals = paperTotals(rows), busy = builder.busy();
     const candidates = examPool();
     const eligible = candidates.filter(carriesScheme).length;
-    $('save-template').disabled=busy||!rows.length||builder.mode()!=='exam';
     $('papers-exam-print').disabled = busy || !rows.length || Boolean(totals.unknown.length) || Boolean(totals.noScheme.length);
     $('papers-exam-generate').disabled = busy || !eligible;
     const total = candidates.length;
@@ -562,8 +561,6 @@
       existing?.remove();
       const id = rows[index]?.id; if (!id) return;
       const group = document.createElement('span'); group.className = 'exam-move';
-      // Shown in the same grid cell as the move buttons so the selection layout is unchanged.
-      if (!includeInExam(rows[index])) group.append(Object.assign(document.createElement('span'), {className: 'exam-no-scheme', textContent: 'Not available for exams'}));
       if(builder.mode()==='exam'&&includeInExam(rows[index])){
         const select=document.createElement('select');
         const suggested=suggestedPages(rows[index]);
@@ -573,7 +570,7 @@
         select.disabled=builder.busy();
         select.onchange=()=>{
           if(select.value)overrides.set(id,Number(select.value));else overrides.delete(id);
-          save();refresh();builder.remember();
+          save();refresh();
         };
         group.append(select);
       }
@@ -584,6 +581,14 @@
         group.append(button);
       }
       li.append(group);
+      li.querySelector('.exam-no-scheme')?.remove();
+      if(!includeInExam(rows[index])){
+        const note=document.createElement('small');
+        note.className='exam-no-scheme';
+        note.textContent=rows[index].markScheme==='worked'&&!schemeSteps(rows[index])?'Solutions only':
+          !allowedExamSource(rows[index])?'Practice only':'No mark scheme';
+        li.append(note);
+      }
     });
   }
   document.addEventListener('click', event => {
@@ -664,7 +669,6 @@
     else showReport('Luisa is busy with another paper task. Try again when it finishes.', true);
   });
   document.addEventListener('luisa-papers-state', refresh);
-  $('save-template').onclick=()=>{save();builder.remember(true)};
   $('papers-exam-print').addEventListener('click', () => builder.run(async () => {
     const rows = examSelection();
     const choice = chosenContent();
@@ -672,10 +676,12 @@
     try {
       const options = {...Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(id).value])), content: choice, pageOverrides: pageOverrides(),
         recipients: choice==='scheme' ? [] : window.LuisaClassPrint?.recipients() || []};
-      save();builder.remember(true);
+      save();
+      const savePreview = choice === 'scheme' ? null : builder.capturePreview(rows);
       const result = await create(rows, options);
       if (result.ready === false) builder.status(`The ${choice === 'scheme' ? 'mark scheme' : 'exam paper'} needs attention before printing. ${result.warnings.join(' ')}`, true);
       else builder.status(`${choice === 'scheme' ? 'Mark scheme' : choice === 'both' ? 'Exam paper and mark scheme' : 'Exam paper'} ready in a new window. Use its Print / Save PDF button.`);
+      if (savePreview) await savePreview(result);
     } catch (error) { builder.status(error.message || 'The exam paper could not be opened. Allow pop-ups for this site and try again.', true); }
   }));
   targetPreview();

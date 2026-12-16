@@ -588,7 +588,7 @@ def check_artifact(directory, profile, root=ROOT):
         page = (directory / name).read_text()
         navigation = re.search(r'<nav\b[^>]*aria-label="Library view"[^>]*>(.*?)</nav>', page, re.S)
         labels = re.findall(r'<a\b[^>]*>(.*?)</a>', navigation[1], re.S) if navigation else []
-        if labels != ['By skill', 'By textbook', 'Resources', 'Papers']:
+        if labels != ['Questions', 'Resources', 'Papers']:
             raise ValueError('Incorrect library navigation order: ' + name)
     modules = {skill_page: 'skill', 'textbook-view.html': 'textbook', 'teaching-chapters.html': 'resources', 'papers.html': 'papers'}
     for name, module in modules.items():

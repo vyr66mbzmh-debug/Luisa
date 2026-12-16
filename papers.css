@@ -151,7 +151,7 @@
 #exam-time-fields .time-presets{margin:8px 0 12px}
 .exam-timed{min-width:0}
 .question-info{min-width:0;overflow-wrap:anywhere}
-.selected-item.has-history,.question-card.has-history{background:#fff5dc;box-shadow:inset 3px 0 #c99842;padding-inline:10px}
+.selected-item.has-history,.question-card.has-history{background:#f3f6f9;box-shadow:inset 3px 0 #8195a9;padding-inline:10px}
 .selected-item .row-actions{max-width:19rem}
 .used-label{font-size:.87rem;line-height:1.45}
 .used-label:not([hidden]){display:block;margin-block:4px}
@@ -164,3 +164,8 @@
  .pool-totals{font-size:.78rem}
  .generate-mode .mode-choice{min-height:46px}
 }
+#levels label[hidden]{display:none}
+#archives form{display:flex;flex-wrap:wrap;gap:6px}
+#archives input{font:inherit;min-width:0;flex:1;max-width:100%}
+.selected-item .exam-no-scheme{grid-column:2/-1;color:#526479;white-space:normal}
+#pool-used,#pool-ready,#pool-new{color:#234661}

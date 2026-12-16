@@ -1,3 +1,10 @@
+## Luisa v1.30
+
+- Questions follows the Edexcel books and chapters. Choose a skill, search across books or try mixed exercises, including practice booklet questions.
+- Only show new questions uses your saved papers and fully revealed solutions. Dated labels distinguish paper use, personal solution views and class coverage. You can reset a question.
+- On ADA a teacher can choose one assigned A level class or General. The timetable suggests the current class. Cloudflare uses browser-local history with the published class labels.
+- Choose question count or time and a mix of available difficulties. Previewing a paper saves a numbered copy. Rename it, delete it, open a copy or reuse its filters.
+
 ## Luisa v1.29
 
 - Teacher exams suggest a title from the selected topics and a year from your classes. Mixed L6 and U6 selections show a warning. Your own title and year take priority.

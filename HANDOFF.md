@@ -1,20 +1,18 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.29 -->
-## Luisa v1.29 handoff
+<!-- LUISA-REPORT-HANDOFF v1.30 -->
+## Luisa v1.30 handoff
 
-In Build a paper, choose Teacher and select topics. Choose classes and pupils, then tick Produce individual papers. On Cloudflare, confirm your ADA teacher sign-in. Choose the page allowance beside each question or leave it on Auto. Preview one pupil before downloading the class PDF for double-sided printing, the ZIP or a single blank spare. Mark scheme only produces one unnamed copy. Reusable exams keep page choices and exclude pupil details.
+Questions follows the Edexcel books and chapters. Choose a skill, search across books or try mixed exercises, including practice booklet questions.
 
-In the Pirate Game, press Space or Enter to draw a square and Backspace to undo. Touch controls still work.
+Only show new questions uses your saved papers and fully revealed solutions. Dated labels distinguish paper use, personal solution views and class coverage. You can reset a question.
 
-See [issue #265](https://github.com/vyr66mbzmh-debug/Luisa/issues/265) for verification and deployment evidence. Token counts unavailable.
+On ADA a teacher can choose one assigned A level class or General. The timetable suggests the current class. Cloudflare uses browser-local history with the published class labels.
+
+Choose question count or time and a mix of available difficulties. Previewing a paper saves a numbered copy. Rename it, delete it, open a copy or reuse its filters.
+
+See [issue #267](https://github.com/vyr66mbzmh-debug/Luisa/issues/267) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
-
-## v1.30 development · 16 December 2026
-
-[Issue #267](https://github.com/vyr66mbzmh-debug/Luisa/issues/267) covers P130-01 through P130-10. On this branch, both builders have a sliding count/time selector, visible level buttons, live totals, numbered paper links, per-question reset and Reuse filters. History is shared with By skill and By textbook. The teacher count generator keeps exam eligibility and printing rules. ADA uses the existing account tables. Browser storage remains local on Cloudflare. Keep the web assets and ADA handler together at release.
-
-The focused local run passed 69 tests across timed papers, exam batches, paper selection, account history and pupil access. Chromium checks covered widths from 320 to 1440 pixels. No live pupil data or production changes. Token counts unavailable. v1.29 remains live. Prepare release metadata, full gate, independent review and deployments only when publication is requested.
 
 ## Tooling, access and where everything lives
 

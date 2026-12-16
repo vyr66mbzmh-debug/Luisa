@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Questions, class coverage and saved papers v1.30
+
+See [issue #267](https://github.com/vyr66mbzmh-debug/Luisa/issues/267) for Questions, class coverage and print preview history.
+
 ## Teacher exams and Pirate Game controls v1.29
 
 See [issue #265](https://github.com/vyr66mbzmh-debug/Luisa/issues/265) for teacher exam defaults, individual print previews, duplex class sets, mark schemes and the Space shortcut.

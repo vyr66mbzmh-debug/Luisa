@@ -2,6 +2,10 @@
 def migrate(conn):
     # Shared by fresh setup and the ADA upgrade before the service switches.
     for prefix, account, key in [('pupil','accounts','school_number'), ('staff','staff_accounts','username')]:
+        conn.execute(f"""CREATE TABLE IF NOT EXISTS {prefix}_question_state (
+            owner TEXT NOT NULL REFERENCES {account}({key}) ON DELETE CASCADE,
+            kind TEXT NOT NULL, entry TEXT NOT NULL, value TEXT NOT NULL,
+            PRIMARY KEY(owner,kind,entry))""")
         # ADA upgrades call this migration before switching the service.
         if not any(row['name']=='home_once' for row in conn.execute(f'PRAGMA table_info({account})')):
             conn.execute(f'ALTER TABLE {account} ADD COLUMN home_once INTEGER NOT NULL DEFAULT 0')
@@ -9,6 +13,20 @@ def migrate(conn):
             owner TEXT NOT NULL REFERENCES {account}({key}) ON DELETE CASCADE,
             paper_id TEXT NOT NULL, payload TEXT NOT NULL, updated TEXT NOT NULL,
             PRIMARY KEY(owner, paper_id))""")
+        # Preserve the numbers previously displayed by insertion order, including
+        # after deleting the last paper. The counter contains no paper contents.
+        if not any(r['name']=='paper_number' for r in conn.execute(f'PRAGMA table_info({prefix}_papers)')):
+            conn.execute(f'ALTER TABLE {prefix}_papers ADD COLUMN paper_number INTEGER')
+            conn.execute(f"""WITH numbered AS (
+                SELECT rowid AS rid, ROW_NUMBER() OVER (PARTITION BY owner ORDER BY rowid) AS n
+                FROM {prefix}_papers)
+                UPDATE {prefix}_papers SET paper_number=(SELECT n FROM numbered WHERE rid={prefix}_papers.rowid)""")
+        conn.execute(f'CREATE UNIQUE INDEX IF NOT EXISTS {prefix}_paper_numbers ON {prefix}_papers(owner,paper_number)')
+        conn.execute(f"""CREATE TABLE IF NOT EXISTS {prefix}_papers_counter (
+            owner TEXT PRIMARY KEY REFERENCES {account}({key}) ON DELETE CASCADE,
+            last_number INTEGER NOT NULL)""")
+        conn.execute(f"""INSERT OR IGNORE INTO {prefix}_papers_counter(owner,last_number)
+            SELECT owner,MAX(paper_number) FROM {prefix}_papers GROUP BY owner""")
     columns = {r['name'] for r in conn.execute('PRAGMA table_info(staff_accounts)')}
     for name, definition in [('category', "TEXT NOT NULL DEFAULT 'teachers'"),
                              ('content_access', "TEXT NOT NULL DEFAULT 'teacher'")]:

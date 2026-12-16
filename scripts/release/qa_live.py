@@ -504,7 +504,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     p.reload(wait_until='commit', timeout=90000)
     expect(p.locator('#papers-summary')).to_contain_text('6 marks')
     print_paper('labelled-table', 'one', False, '[6 Marks]')
-    if version in ('1.26','1.27','1.29'):
+    if version in ('1.26','1.27','1.29','1.30'):
         expect(p.locator('#archives article').first).to_be_visible()
         if role != 'owner':
             history = live_get(p, url+'paper-history')

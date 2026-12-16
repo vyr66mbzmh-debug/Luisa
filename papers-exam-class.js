@@ -151,6 +151,7 @@
     $('class-find').value='';mode=i;draw();
   });
   on('exam-class','change',()=>{
+    if(!mode)document.dispatchEvent(new CustomEvent('luisa-history-class',{detail:cls()&&{code:cls().code,label:cls().label}}));
     if(!mode){selected.clear();for(const p of cls()?.members||[])mark(cls(),p,true)}
     $('class-find').value='';draw();
   });

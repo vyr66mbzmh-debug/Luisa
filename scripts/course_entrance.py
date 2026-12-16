@@ -13,7 +13,7 @@ def owner_page(name, content):
     if name == 'document-viewer.html':
         content = content.replace(b'\xe2\x86\x90 Back to Luisa</a>', b'<img src="assets/luisa/logo.png" width="84" alt="Luisa"></a>')
     if name in {'index.html', 'teaching-chapters.html', 'papers.html', 'textbook-view.html', 'offline.html'}:
-        content = re.sub(rb'(<a\b[^>]*?href=")\./("[^>]*>By skill</a>)', rb'\g<1>by-skill.html\2', content)
+        content = re.sub(rb'(<a\b[^>]*?href=")\./("[^>]*>Questions</a>)', rb'\g<1>by-skill.html\2', content)
         content = re.sub(rb'(?:<a [^>]+>)?(<img class="luisa-logo"[^>]+>)(?:</a>)?',
                          rb'<a href="./" aria-label="Home">\1</a>', content, count=1)
     if name == 'teaching-chapters.html':
