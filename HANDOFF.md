@@ -14,6 +14,10 @@ The Pirate Game keeps Random allocation and its keyboard shortcuts. The name whe
 See [issue #269](https://github.com/vyr66mbzmh-debug/Luisa/issues/269) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## Pending v1.32 requirements
+
+[Issue #271](https://github.com/vyr66mbzmh-debug/Luisa/issues/271) records P132-01. Every class change resets Year group to L6 or U6, including after a cleared or edited value. Teachers may override the new default until the next class change. This clarifies P131-01 in #269. Requirements only. Await the owner's instruction before developing.
+
 ## Tooling, access and where everything lives
 
 Everything needed to import papers, build, test, land, deploy, verify, archive and report a release is in this repository (OPS-064). Only private values stay outside Git (OPS-065).
