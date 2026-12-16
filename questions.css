@@ -1,0 +1,52 @@
+.workspace {grid-template-columns: 284px minmax(0,1fr); gap: 14px; padding: 14px}
+.library {padding: 15px; max-height: calc(100dvh - 98px); overflow: auto}
+.field {margin: 0 0 12px; min-width: 0}
+.field select, #question-search {display: block; width: 100%; padding: 10px 8px; border: 1px solid #bbc9d3; border-radius: 7px; font: 14px system-ui; background: white; color: #102b43}
+#question-search:focus-visible {outline: 3px solid #62a7dc}
+.library .skill-button {grid-template-columns: auto minmax(0,1fr); gap: 8px; align-items: baseline; font: 14px/1.35 system-ui; padding: 9px; border: 1px solid transparent; border-radius: 6px}
+.library .skill-button .skill-code {font-variant-numeric: tabular-nums; color: #526677; min-width: 30px}
+.library .skill-button[aria-current] {background: #edf4f9; box-shadow: inset 3px 0 #b18a4a; color: #102b43; font-weight: 650}
+.library .skill-button small {display: block; margin-top: 3px; color: #526677}
+.library .skills {grid-template-columns: 1fr; gap: 2px}
+.library .skill-heading {margin-top: 14px}
+summary {cursor: pointer; color: #163a56; padding: 10px 0; font-size: 14px; font-weight: 600}
+#mixed, #all-skills, #hints {border-top: 1px solid #dae2e9; margin-top: 7px; padding-top: 5px}
+#mixed button {font-weight: 600}
+#skill-options, #chapter-resources, #reference, .print-actions {display: flex; flex-wrap: wrap; gap: 6px}
+#skill-options:not(:empty), #chapter-resources:not(:empty) {margin-top: 9px}
+#skill-options button, #chapter-resources a, #reference a {border: 1px solid #bccbd6; border-radius: 6px; padding: 7px 10px; font-size: 13px; text-decoration: none; color: #193247}
+#skill-options button[aria-pressed=true] {background: #163953; color: white}
+#chapter-resources a:hover, #reference a:hover {background: #e7f0fa}
+#reference {font: 14px/1.5 system-ui; color: #526677; margin-top: 1.25rem; padding-top: 12px; border-top: 1px solid #d9e2e9}
+#reference:empty, #browse-library, .focus-view #skill-options, .focus-view #chapter-resources, .focus-view .context-actions, .focus-view #lesson-resources {display: none}
+.context-actions {justify-content: flex-start; margin-bottom: 0}
+#choose {max-width: 100%; min-width: 0; padding: 9px 6px; font-size: 14px}
+.panels {grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px}
+.bar, .question-controls {padding: 10px 13px}
+.controls button {padding: 10px; font-size: 14px}
+.paper {max-height: max(340px, calc(100dvh - 416px)); padding: 14px 18px}
+#question, #solution, .math-content {min-width: 0}
+.math-content img {height: auto; max-width: 100%}
+.math-content .practice-figure {display: block; margin: .8em auto; max-width: 100% !important}
+.practice-table, .practice-layout-table {border-collapse: collapse; margin: .8em 0}
+.practice-table td, .practice-table th {border: 1px solid #aab9c4; padding: .3em .55em}
+.practice-layout-table td {padding: .25em .6em}
+.practice-context {border-left: 2px solid #bd9957; padding-left: 1em}
+.practice-tag, .practice-context-label {font: 600 .85em/1.4 system-ui; color: #465b6d}
+@media(max-width:1100px) {
+  .workspace {grid-template-columns: 248px minmax(0,1fr)}
+  .panels {grid-template-columns: minmax(0,1fr)}
+  .paper {max-height: none; min-height: 210px}
+}
+@media(max-width:760px) {
+  .workspace {grid-template-columns: minmax(0,1fr); padding: 9px; gap: 8px}
+  .library-header .view-tabs a {padding-inline: 6px}
+  .library {max-height: none}
+  .field {margin-bottom: 12px}
+  body:not(.focus-view) #browse-library {display: block}
+  #browse-library[aria-expanded=false] + .library, #browse-library[aria-expanded=true] ~ .stage {display: none}
+  .library .skill-button {display: grid}
+  .paper {padding: 12px}
+  .context {padding-bottom: 4px}
+  .print-actions button {white-space: normal}
+}
