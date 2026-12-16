@@ -8976,6 +8976,38 @@
       ],
       "implementation": "implemented",
       "verification": "agent_checked"
+    },
+    {
+      "id": "P131-01",
+      "requirement": "Default the year group on the paper title from the class selected at the top of Build a paper.",
+      "scope": "v1.31 Teacher papers",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "Selecting L6e or L6x sets L6. Selecting U6C or U6Y sets U6. Match the year prefix regardless of case.",
+        "Apply the default before the teacher opens the pupil picker. Changing year updates an automatic value. Preserve manual edits and the existing mixed-year behaviour under P129-01."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P131-02",
+      "requirement": "Preselect the same class when the teacher opens Choose classes and pupils.",
+      "scope": "v1.31 Teacher papers",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "Use the active class at the top of Build a paper even when it is not first in the list. General supplies no class default.",
+        "Keep the picker editable. Preserve explicit recipient choices and leave individual paper production optional."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
     }
   ]
 }

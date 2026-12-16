@@ -14,6 +14,10 @@ Choose question count or time and a mix of available difficulties. Previewing a 
 See [issue #267](https://github.com/vyr66mbzmh-debug/Luisa/issues/267) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## v1.31 requirements · [issue #269](https://github.com/vyr66mbzmh-debug/Luisa/issues/269)
+
+P131-01 and P131-02 are planned. Use the active class at the top of Build a paper to default the title year and preselect the class in Choose classes and pupils. Preserve explicit edits. Implementation and product checks are pending. Production remains at v1.30.
+
 ## Tooling, access and where everything lives
 
 Everything needed to import papers, build, test, land, deploy, verify, archive and report a release is in this repository (OPS-064). Only private values stay outside Git (OPS-065).
