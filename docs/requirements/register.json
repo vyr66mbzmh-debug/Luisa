@@ -9042,6 +9042,54 @@
       ],
       "implementation": "planned",
       "verification": "not_checked"
+    },
+    {
+      "id": "P131-05",
+      "requirement": "Put Log off at the extreme top right of every signed-in page, including the Luisa home page and all Maths Challenges pages.",
+      "scope": "v1.31 Navigation and account controls",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "Provide one working Log off control on the main landing page, the Maths Challenges landing page and each of its subpages. Use the existing sign-out flow for the active session.",
+        "Keep Log off as the rightmost control across signed-in pages, including narrow layouts. Keep other controls clear of it and preserve the existing banner height."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P131-06",
+      "requirement": "Remove the class name randomiser from the Pirate Game and move the username and Log off to the top right.",
+      "scope": "v1.31 Navigation and account controls",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "On the Pirate Game only, omit the pupil name wheel. Keep the username immediately to the left of Log off at the far right.",
+        "Keep the game’s Random allocation button, Enter and Space shortcuts and Undo behaviour unchanged. Retain the class randomiser on other pages where available."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P131-07",
+      "requirement": "Preserve one-level navigation through the Luisa logo on every page with a parent.",
+      "scope": "v1.31 Navigation and account controls",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #269",
+      "acceptance": [
+        "Selecting the logo opens the immediate parent in the same tab, including when a page is opened directly. For example, the Pirate Game returns to Extensions and Extensions returns to Home.",
+        "Keep Home free of a back indicator. The design of any new visual cue on child pages awaits owner selection."
+      ],
+      "evidence": [
+        "GitHub issue #269"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
     }
   ]
 }
