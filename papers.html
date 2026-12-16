@@ -13,7 +13,7 @@
 <header class="top library-header">
 <a href="./" aria-label="Luisa question library"><img class="luisa-logo" src="assets/luisa/logo.png" alt="Luisa golden spiral logo"></a>
 <div class="library-toolbar">
-<nav class="view-tabs" aria-label="Library view"><a href="./">By skill</a><a href="./textbook-view.html">By textbook</a><a href="./teaching-chapters.html">Resources</a><a href="./papers.html" aria-current="page">Papers</a></nav>
+<nav class="view-tabs" aria-label="Library view"><a href="./">Questions</a><a href="./teaching-chapters.html">Resources</a><a href="./papers.html" aria-current="page">Papers</a></nav>
 <div class="library-actions">
 <a class="library-tool" href="https://www.geogebra.org/classic?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Open GeoGebra Classic in a new tab" title="Open GeoGebra Classic in a new tab"><img src="assets/luisa/geogebra-gold.png" alt="" width="23" height="23"></a>
 <a class="library-tool" aria-label="Open CG100 calculator" title="Open CG100 calculator" href="https://classpad.net/note/#/tools/math" target="_blank" rel="noopener" onclick="window.open(this.href,'_blank','popup,noopener,width='+Math.round(screen.availWidth/4)+',height='+screen.availHeight);return false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="assets/luisa/slide-controls.svg?v=048#calculator"/></svg></a>
@@ -26,6 +26,7 @@
 <div class="page-heading"><h1>Build a paper</h1><p>Choose Edexcel textbook topics, then generate a paper or pick individual questions.</p></div>
 <noscript><p class="notice">Enable JavaScript to choose questions and build a paper.</p></noscript>
 <p id="papers-status" class="notice" role="status" aria-live="polite">Loading the question library…</p>
+<div id="paper-classes" hidden></div>
 <div class="builder-grid">
 <aside class="filter-panel panel" aria-labelledby="filter-title">
 <h2 id="filter-title" aria-live="polite">Loading questions…</h2>
@@ -37,12 +38,11 @@
 <label class="source-choice"><input id="papers-source-past-papers" type="checkbox" checked disabled> Past Papers</label><label class="source-choice"><input id="papers-source-old-spec" type="checkbox" checked disabled> Old Spec</label></div><select id="papers-past-paper" aria-label="Past paper" disabled><option value="">All past papers</option></select>
 </fieldset>
 <label class="field" id="papers-im-section-field" for="papers-im-section" hidden>Integral section<select id="papers-im-section"><option value="">All Integral resources</option></select></label>
-<label class="field" for="papers-difficulty">Difficulty<select id="papers-difficulty" disabled><option value="">All difficulties</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="difficult">Difficult</option><option value="very-difficult">Very difficult</option><option value="unclassified">Unclassified</option></select></label>
-<div class="mix-line"><label><input id="skip-used" type="checkbox"> Exclude previously used questions</label>
-<details id="mix"><summary>Choose a mix of difficulties</summary>
-<div id="levels"></div><small>We aim for an even mix of the levels you tick, subject to available questions and time.</small></details></div>
-<p id="papers-im-difficulty-note" class="help" hidden></p>
-<p class="help">Difficulty is a guide. Bronze, Silver and Gold correspond to Easy, Medium and Difficult; modern past papers use their original question order. For Old Spec, Easy means a direct application of a familiar method, Medium requires linked steps or a choice of method, and Difficult requires a substantial proof, a non-obvious construction or several techniques used together.</p>
+<fieldset id="papers-difficulty" disabled>
+<legend>Difficulty</legend>
+<div class="level-tools"><span>Choose one or more</span><button id="toggle-levels" class="quiet" type="button">Clear all</button></div>
+<div id="levels"></div>
+</fieldset>
 <label class="field" for="papers-course">Course<select id="papers-course" disabled><option value="">All courses</option></select></label>
 <label class="field" for="papers-book">Book<select id="papers-book" disabled><option value="">All books</option></select></label>
 <fieldset class="topic-fieldset"><legend>Topics</legend><p class="help">All listed topics are included until you tick specific topics.</p><button id="papers-all-topics" type="button" class="quiet" disabled>Use all listed topics</button><div id="papers-topics" class="topic-list"></div></fieldset>
@@ -73,12 +73,20 @@
 <label class="field" for="papers-exam-instructions">Instructions (leave a blank line between paragraphs)<textarea id="papers-exam-instructions" rows="7"></textarea></label>
 
 <p id="papers-exam-eligible" class="help" aria-live="polite"></p>
-<fieldset class="exam-timed"><legend>Timed paper from the chosen topics</legend>
+<fieldset class="exam-timed"><legend>Generate an exam paper</legend>
+<fieldset class="generate-mode"><legend>Generate by</legend>
+<label class="mode-choice"><input type="radio" name="exam-mode" value="count"> Number of questions</label>
+<label class="mode-choice"><input type="radio" name="exam-mode" value="time" checked> Time</label>
+</fieldset>
+<label class="field count-field" id="exam-count-field" hidden>Number of questions<input id="exam-count" type="number" min="1" step="1" value="10"></label>
+<div id="exam-time-fields">
 <p class="help">Uses the sources, difficulty and topics you select, and questions with a mark scheme. MADAS questions use editorial mark allocations. Time is 6 minutes per 5 marks, rounded down; the paper is chosen to within ±2 minutes and ordered from easy to difficult where classifications are available.</p>
 <div class="button-row"><button type="button" class="quiet" data-exam-preset="32">1 period · 32 minutes (+8)</button><button type="button" class="quiet" data-exam-preset="60">2 periods · 60 minutes (+15)</button></div>
+<div class="time-presets" aria-label="Exam time presets"><button type="button" class="quiet" data-exam-preset="15">15 min</button><button type="button" class="quiet" data-exam-preset="30">30 min</button><button type="button" class="quiet" data-exam-preset="45">45 min</button><button type="button" class="quiet" data-exam-preset="90">90 min</button><button type="button" class="quiet" data-exam-preset="120">120 min</button></div>
 <label class="field" for="papers-exam-minutes">Target time in minutes<input id="papers-exam-minutes" type="number" min="2" max="600" step="1" inputmode="numeric"></label>
-<p id="papers-exam-target-help" class="help"></p>
-<div class="button-row"><button id="papers-exam-generate" type="button">Generate timed paper</button><button id="papers-exam-accept" type="button" class="quiet" hidden>Use the closest paper</button></div>
+<p id="papers-exam-target-help" class="help"></p></div>
+<div id="exam-history-slot"></div>
+<div class="button-row"><button id="papers-exam-generate" class="primary" type="button">Generate timed paper</button><button id="papers-exam-accept" type="button" class="quiet" hidden>Use the closest paper</button></div>
 <p id="papers-exam-target-report" class="help" aria-live="polite" hidden></p>
 </fieldset>
 <p id="papers-exam-order-warning" class="help error" aria-live="polite" hidden></p>
@@ -89,23 +97,34 @@
 <label><input type="radio" name="papers-exam-content" value="scheme"> Mark scheme only</label>
 <label><input type="radio" name="papers-exam-content" value="both"> Questions and mark scheme</label>
 </fieldset>
-<div class="button-row"><button id="papers-exam-order" type="button" class="quiet" disabled>Order by difficulty</button><button id="save-template" class="quiet" type="button">Save exam for reuse</button><button id="papers-exam-print" class="primary" type="button" disabled>Preview exam paper</button></div>
+<div class="button-row"><button id="papers-exam-order" type="button" class="quiet" disabled>Order by difficulty</button><button id="papers-exam-print" class="primary" type="button" disabled>Preview exam paper</button></div>
+<p class="help">Previewing the exam saves it for reuse. A mark scheme on its own does not save a paper.</p>
 <p id="papers-exam-summary" class="help" aria-live="polite"></p>
 </details></div>
 <script defer src="papers-exam-export.js"></script><script defer src="papers-exam-class.js"></script><script defer src="papers-exam.js"></script>
 <!--/luisa-teacher-exam-->
 <section class="panel generate-panel" aria-labelledby="generate-title">
 <h2 id="generate-title">Generate a paper</h2>
-<fieldset class="generate-mode"><legend class="visually-hidden">Generate</legend>
-<label class="mode-choice"><input type="radio" name="papers-generate-mode" value="count" checked disabled> By number of questions</label>
-<label class="mode-choice"><input type="radio" name="papers-generate-mode" value="time" disabled> By time</label>
+<fieldset class="generate-mode"><legend>Generate by</legend>
+<label class="mode-choice"><input type="radio" name="papers-generate-mode" value="count" checked disabled> Number of questions</label>
+<label class="mode-choice"><input type="radio" name="papers-generate-mode" value="time" disabled> Time</label>
 </fieldset>
 <form id="papers-generate-form" novalidate>
 <label id="papers-count-field" class="field count-field" for="papers-count">Number of questions<input id="papers-count" type="number" min="1" step="1" value="10" required aria-describedby="filter-title" disabled></label>
 <div id="papers-time-fields" class="time-fields" hidden>
-<div class="time-presets" role="group" aria-label="Working time presets"><button type="button" class="quiet" data-minutes="30" aria-pressed="false">30 min</button><button type="button" class="quiet" data-minutes="45" aria-pressed="false">45 min</button><button type="button" class="quiet" data-minutes="60" aria-pressed="false">60 min</button><button type="button" class="quiet" data-minutes="90" aria-pressed="false">90 min</button><button type="button" class="quiet" data-minutes="120" aria-pressed="false">120 min</button></div>
+<div class="time-presets" role="group" aria-label="Working time presets"><button type="button" class="quiet" data-minutes="15" aria-pressed="false">15 min</button><button type="button" class="quiet" data-minutes="30" aria-pressed="false">30 min</button><button type="button" class="quiet" data-minutes="45" aria-pressed="false">45 min</button><button type="button" class="quiet" data-minutes="60" aria-pressed="false">60 min</button><button type="button" class="quiet" data-minutes="90" aria-pressed="false">90 min</button><button type="button" class="quiet" data-minutes="120" aria-pressed="false">120 min</button></div>
 <label class="field minutes-field" for="papers-minutes">Custom minutes<input id="papers-minutes" type="number" min="2" max="600" step="1" inputmode="numeric" value="30" aria-describedby="papers-time-help" disabled></label>
 </div>
+<div id="practice-history-slot">
+<div id="pool-history">
+<div class="pool-totals" role="status">
+<span><strong id="pool-total">–</strong> Matching questions</span>
+<span><strong id="pool-new">–</strong> Unseen</span>
+<span><strong id="pool-used">–</strong> Previously selected</span>
+</div>
+<div class="pool-choice"><label><input id="skip-used" type="checkbox"> <span id="skip-label">Only show new questions</span></label>
+<strong id="pool-ready" aria-live="polite"></strong></div>
+</div></div>
 <div class="generate-actions"><button id="papers-generate" class="primary" type="submit" disabled>Generate paper</button><button id="papers-regenerate" type="button" disabled>Regenerate</button><button id="papers-cancel" type="button" hidden>Cancel loading</button></div>
 </form>
 <p id="papers-count-help" class="help">Each question appears once. Regenerate replaces the current selection using this pool and count.</p>

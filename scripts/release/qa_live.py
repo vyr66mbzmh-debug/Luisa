@@ -31,6 +31,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paper_controls import select_levels  # noqa: E402
 import private  # noqa: E402
 import ada as ada_tool  # noqa: E402
 from artifacts import checked_artifact_bytes  # noqa: E402
@@ -108,9 +109,9 @@ def old_spec(p, role, out):
     select.select_option('old-spec-revision')
     expect(p.locator('#filter-title')).to_have_text('244 questions in the selection')
     for difficulty, count in [('easy', 33), ('medium', 129), ('difficult', 82)]:
-        p.locator('#papers-difficulty').select_option(difficulty)
+        select_levels(p, difficulty)
         expect(p.locator('#filter-title')).to_have_text(f'{count} questions in the selection')
-    p.locator('#papers-difficulty').select_option('easy')
+    select_levels(p, 'easy')
     p.locator('#papers-course').select_option('further-maths-a-level')
     p.locator('#papers-book').select_option('further-maths-a-level/pure-core-1')
     p.locator('#papers-topics input[value="further-maths-a-level/pure-core-1/2"]').check()
@@ -161,7 +162,7 @@ def old_spec(p, role, out):
     expect(opt).to_be_enabled()
     expect(opt).to_be_checked()
     expect(p.locator('#papers-selected-count')).to_have_text('1')
-    expect(p.locator('#papers-difficulty')).to_have_value('')
+    expect(p.locator('#levels input:checked')).to_have_count(5)
     if role != 'student':
         expect(p.locator('#papers-course')).to_have_value('further-maths-a-level')  # teachers and the owner keep their course
     # Return to the unfiltered start for the checks that follow.
@@ -260,7 +261,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     look = lambda i: p.locator(i).evaluate('n=>[n.classList.contains("filter-active"),n.disabled,getComputedStyle(n).backgroundColor,getComputedStyle(n).borderTopColor]')
     white = [False, False, 'rgb(255, 255, 255)', 'rgb(170, 185, 196)']
     assert opts() == [''] + [x['id'] for x in order], opts()
-    for i in ('#papers-past-paper', '#papers-difficulty', '#papers-course', '#papers-book'):
+    for i in ('#papers-past-paper', '#papers-course', '#papers-book'):
         assert look(i) == white, (i, look(i))
     shot('all')
     maths = [x['id'] for x in order if x['paperCode'].startswith(('8MA', '9MA'))]
@@ -272,11 +273,11 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     assert opts() == [''] + mech, opts()
     p.locator('#papers-past-paper').select_option(mech[1])
     assert look('#papers-past-paper')[0]
-    p.locator('#papers-difficulty').select_option('medium')
+    select_levels(p, 'medium')
     assert look('#papers-difficulty')[0]
     shot('active')
-    p.locator('#papers-difficulty').select_option('')
-    assert look('#papers-difficulty') == white
+    select_levels(p, '')
+    assert not look('#papers-difficulty')[0] and p.locator('#levels input:checked').count() == 5
     p.locator('#papers-book').select_option('maths-a-level/maths-pure-year-2')
     assert p.locator('#papers-past-paper').input_value() == '' and look('#papers-past-paper') == white
     p.locator('#papers-book').select_option('')
@@ -377,9 +378,9 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     madas = p.evaluate("LUISA_PAPERS_BUILDER.pool().map(r=>[r.id,r.sourceLabel,r.difficulty,r.markScheme])")
     assert len(madas) == 1018 and all(row[3] == 'worked' for row in madas)
     assert {row[1].split(' Paper ')[0] for row in madas} == {'MADAS AS Pure', 'MADAS A-level Pure', 'MADAS A-level Applied'}
-    p.locator('#papers-difficulty').select_option('very-difficult')
+    select_levels(p, 'very-difficult')
     assert p.evaluate("LUISA_PAPERS_BUILDER.pool().every(r=>r.difficulty==='very-difficult')") and len(p.evaluate("LUISA_PAPERS_BUILDER.pool()")) == 289
-    p.locator('#papers-difficulty').select_option('')
+    select_levels(p, '')
     if p.locator('#papers-exam').count():
         exam_open = p.locator('#papers-exam').evaluate('node => node.open')
         if not exam_open:
@@ -480,7 +481,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     assert len(order_opts()) == 2 and p.locator('#papers-order').input_value() == 'topic'
     p.locator('#papers-source-past-papers').uncheck()
     p.locator('#papers-source-exam-style').check()
-    p.locator('#papers-difficulty').select_option('difficult')
+    select_levels(p, 'difficult')
     p.locator('#papers-course').select_option('maths-a-level')
     p.locator('#papers-book').select_option('maths-a-level/maths-mechanics-year-2')
     p.locator('#papers-topics input[value="maths-a-level/maths-mechanics-year-2/7"]').check()
@@ -503,7 +504,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     p.reload(wait_until='commit', timeout=90000)
     expect(p.locator('#papers-summary')).to_contain_text('6 marks')
     print_paper('labelled-table', 'one', False, '[6 Marks]')
-    if version in ('1.26','1.27','1.29'):
+    if version in ('1.26','1.27','1.29','1.30'):
         expect(p.locator('#archives article').first).to_be_visible()
         if role != 'owner':
             history = live_get(p, url+'paper-history')
@@ -522,6 +523,28 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
             finally:
                 tab.close()
         ok(f'{role} previously created papers and v1.26 access checks passed')
+    if version == '1.30':
+        # Use a fresh page so the paper draft and its print layout remain unchanged.
+        q=p.context.new_page()
+        try:
+            q.goto(url+'by-skill.html#course=maths-a-level&book=maths-pure-year-1&topic=algebra-and-functions&skill=smq-1.01&question=1',
+                   wait_until='domcontentloaded', timeout=90000)
+            expect(q.locator('#full')).to_be_enabled(timeout=45000)
+            expect(q.locator('nav.view-tabs a')).to_have_text(['Questions','Resources','Papers'])
+            if role=='owner':
+                expect(q.locator('#question-classes button[aria-pressed=true]')).to_have_text('General')
+            else:
+                # Never record coverage on behalf of a class during QA.
+                assert not q.evaluate('LuisaHistory.currentClass()')
+            q.locator('#full').click()
+            expect(q.locator('#used-state .history-view')).to_contain_text('Solution viewed on',timeout=25000)
+            q.reload(wait_until='domcontentloaded')
+            expect(q.locator('#used-state .history-view')).to_be_visible(timeout=45000)
+            q.locator('.reset-history').click()
+            expect(q.locator('#used-state .history-view')).to_have_count(0,timeout=25000)
+            ok(role+' Questions navigation, reveal, persistence and reset passed')
+        finally:
+            q.close()
     manifest_checks(p, url, role, rev, version)
     check_classroom_updates(p, url, role)
     if role == 'owner':

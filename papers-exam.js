@@ -476,6 +476,8 @@
   if (CONTENTS.includes(saved.printContent)) contentInputs.forEach(input => { input.checked = input.value === saved.printContent; });
   window.LuisaExamSettings = () => {
     const state = Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(id).value]));
+    state.generationMode=document.querySelector('[name="exam-mode"]:checked').value;
+    state.questionCount=$('exam-count').value;
     state.printContent = chosenContent();
     state.pageOverrides = pageOverrides();
     state.titleEdited = titleEdited;
@@ -492,7 +494,27 @@
   let proposal = null;
   const report = $('papers-exam-target-report'), accept = $('papers-exam-accept');
   function showReport(text, isError) { report.textContent = text; report.classList.toggle('error', Boolean(isError)); report.hidden = !text; }
+  const byCount=()=>document.querySelector('[name="exam-mode"]:checked').value==='count';
+  function invalidatePlan(){
+    proposal=null;accept.hidden=true;showReport('');
+  }
+  function syncMode(){
+    $('exam-count-field').hidden=!byCount();
+    $('exam-time-fields').hidden=byCount();
+    $('papers-exam-generate').textContent=byCount()?'Generate paper':'Generate timed paper';
+    invalidatePlan();
+  }
+  if(saved.generationMode==='count')document.querySelector('[name="exam-mode"][value="count"]').checked=true;
+  $('exam-count').value=saved.questionCount||'10';
+  syncMode();
+  document.querySelectorAll('[name="exam-mode"]').forEach(input=>input.onchange=()=>{syncMode();save()});
+  $('exam-count').oninput=()=>{invalidatePlan();save()};
+  document.addEventListener('luisa-pool-changed',invalidatePlan);
   function targetPreview() {
+    invalidatePlan();
+    document.querySelectorAll('[data-exam-preset]').forEach(button=>{
+      button.setAttribute('aria-pressed',String(button.dataset.examPreset===$('papers-exam-minutes').value));
+    });
     const minutes = Number($('papers-exam-minutes').value);
     $('papers-exam-target-help').textContent = Number.isInteger(minutes) && minutes > 0
       ? `Target ${minutes} minutes (+${extraMinutes(minutes)} minutes extra time): about ${Math.ceil(minutes * 5 / 6)} marks, within ±${TOLERANCE} minutes.` : 'Enter a whole number of minutes.';
@@ -503,7 +525,6 @@
     const totals = paperTotals(rows), busy = builder.busy();
     const candidates = examPool();
     const eligible = candidates.filter(carriesScheme).length;
-    $('save-template').disabled=busy||!rows.length||builder.mode()!=='exam';
     $('papers-exam-print').disabled = busy || !rows.length || Boolean(totals.unknown.length) || Boolean(totals.noScheme.length);
     $('papers-exam-generate').disabled = busy || !eligible;
     const total = candidates.length;
@@ -540,8 +561,6 @@
       existing?.remove();
       const id = rows[index]?.id; if (!id) return;
       const group = document.createElement('span'); group.className = 'exam-move';
-      // Shown in the same grid cell as the move buttons so the selection layout is unchanged.
-      if (!includeInExam(rows[index])) group.append(Object.assign(document.createElement('span'), {className: 'exam-no-scheme', textContent: 'Not available for exams'}));
       if(builder.mode()==='exam'&&includeInExam(rows[index])){
         const select=document.createElement('select');
         const suggested=suggestedPages(rows[index]);
@@ -551,7 +570,7 @@
         select.disabled=builder.busy();
         select.onchange=()=>{
           if(select.value)overrides.set(id,Number(select.value));else overrides.delete(id);
-          save();refresh();builder.remember();
+          save();refresh();
         };
         group.append(select);
       }
@@ -562,6 +581,14 @@
         group.append(button);
       }
       li.append(group);
+      li.querySelector('.exam-no-scheme')?.remove();
+      if(!includeInExam(rows[index])){
+        const note=document.createElement('small');
+        note.className='exam-no-scheme';
+        note.textContent=rows[index].markScheme==='worked'&&!schemeSteps(rows[index])?'Solutions only':
+          !allowedExamSource(rows[index])?'Practice only':'No mark scheme';
+        li.append(note);
+      }
     });
   }
   document.addEventListener('click', event => {
@@ -592,20 +619,33 @@
   });
   $('papers-exam-generate').addEventListener('click', async () => {
     const minutes = Number($('papers-exam-minutes').value);
-    if (!Number.isInteger(minutes) || minutes < 2 || minutes > 600) { showReport('Choose a whole number of minutes from 2 to 600.', true); $('papers-exam-minutes').focus(); return; }
+    const count=Number($('exam-count').value), counted=byCount();
+    if(counted&&(!Number.isInteger(count)||count<1)){
+      showReport('Enter a whole number of questions greater than zero.',true);return;
+    }
+    if (!counted && (!Number.isInteger(minutes) || minutes < 2 || minutes > 600)) { showReport('Choose a whole number of minutes from 2 to 600.', true); $('papers-exam-minutes').focus(); return; }
     proposal = null; accept.hidden = true; showReport('Loading the questions in the chosen topics…');
-    const signature = () => examPool().map(row => row.id).join('|');
+    const signature = () => [byCount(),$('exam-count').value,$('papers-exam-minutes').value,...examPool().map(row=>row.id)].join('|');
     try {
       const work = await builder.exclusive(async () => {
         const before = signature();
         // Only questions with an official mark scheme (PAP-074-2); questions without marks are excluded as before.
         const descriptors = examPool().filter(carriesScheme);
-        const pool = await builder.load(descriptors, count => showReport(`Loading the questions in the chosen topics… ${count} of ${descriptors.length}`));
+        const pool = await builder.load(descriptors, loaded => showReport(`Loading the questions in the chosen topics… ${loaded} of ${descriptors.length}`));
         if (signature() !== before) return {stale: true};
-        return {plan: planTimedPaper(pool, minutes, {balance:$('papers-difficulty').value==='mix'}), failed: pool.failed};
+        if(counted){
+          const valid=pool.filter(row=>includeInExam(row)&&Number.isInteger(row.marks)&&row.marks>0);
+          return {available:valid.length,rows:orderByBands(builder.sample(valid,count))};
+        }
+        return {plan: planTimedPaper(pool, minutes, {balance:builder.mixed()}), failed: pool.failed};
       });
       if (!work) { showReport('Luisa is busy with another paper task. Wait for it to finish, then generate again.', true); return; }
-      if (work.stale) { showReport('The sources or topics changed while the questions were loading. Generate the timed paper again.', true); return; }
+      if (work.stale) { showReport('The settings changed while the questions were loading. Generate the paper again.', true); return; }
+      if(counted){
+        if(work.available<count){showReport('Only '+plural(work.available,'eligible question')+' available. Select fewer or widen your filters.',true);return}
+        if(builder.arrange(work.rows,'Exam questions selected.',true))showReport(plural(count,'question')+' selected, ordered easy to difficult.');
+        return;
+      }
       const {plan, failed} = work;
       const note = failed ? ` ${plural(failed, 'question')} could not be loaded and were left out.` : '';
       const summary = plan.rows.length ? `${plural(plan.rows.length, 'question')} · ${plan.marks} marks · ${plan.minutes} minutes (+${plan.extra} minutes extra time)` : '';
@@ -629,7 +669,6 @@
     else showReport('Luisa is busy with another paper task. Try again when it finishes.', true);
   });
   document.addEventListener('luisa-papers-state', refresh);
-  $('save-template').onclick=()=>{save();builder.remember(true)};
   $('papers-exam-print').addEventListener('click', () => builder.run(async () => {
     const rows = examSelection();
     const choice = chosenContent();
@@ -637,10 +676,12 @@
     try {
       const options = {...Object.fromEntries(Object.entries(fields).map(([key, id]) => [key, $(id).value])), content: choice, pageOverrides: pageOverrides(),
         recipients: choice==='scheme' ? [] : window.LuisaClassPrint?.recipients() || []};
-      save();builder.remember(true);
+      save();
+      const savePreview = choice === 'scheme' ? null : builder.capturePreview(rows);
       const result = await create(rows, options);
       if (result.ready === false) builder.status(`The ${choice === 'scheme' ? 'mark scheme' : 'exam paper'} needs attention before printing. ${result.warnings.join(' ')}`, true);
       else builder.status(`${choice === 'scheme' ? 'Mark scheme' : choice === 'both' ? 'Exam paper and mark scheme' : 'Exam paper'} ready in a new window. Use its Print / Save PDF button.`);
+      if (savePreview) await savePreview(result);
     } catch (error) { builder.status(error.message || 'The exam paper could not be opened. Allow pop-ups for this site and try again.', true); }
   }));
   targetPreview();

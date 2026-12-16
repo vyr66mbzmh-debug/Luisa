@@ -1,13 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.29 -->
-## Luisa v1.29 handoff
+<!-- LUISA-REPORT-HANDOFF v1.30 -->
+## Luisa v1.30 handoff
 
-In Build a paper, choose Teacher and select topics. Choose classes and pupils, then tick Produce individual papers. On Cloudflare, confirm your ADA teacher sign-in. Choose the page allowance beside each question or leave it on Auto. Preview one pupil before downloading the class PDF for double-sided printing, the ZIP or a single blank spare. Mark scheme only produces one unnamed copy. Reusable exams keep page choices and exclude pupil details.
+Questions follows the Edexcel books and chapters. Choose a skill, search across books or try mixed exercises, including practice booklet questions.
 
-In the Pirate Game, press Space or Enter to draw a square and Backspace to undo. Touch controls still work.
+Only show new questions uses your saved papers and fully revealed solutions. Dated labels distinguish paper use, personal solution views and class coverage. You can reset a question.
 
-See [issue #265](https://github.com/vyr66mbzmh-debug/Luisa/issues/265) for verification and deployment evidence. Token counts unavailable.
+On ADA a teacher can choose one assigned A level class or General. The timetable suggests the current class. Cloudflare uses browser-local history with the published class labels.
+
+Choose question count or time and a mix of available difficulties. Previewing a paper saves a numbered copy. Rename it, delete it, open a copy or reuse its filters.
+
+See [issue #267](https://github.com/vyr66mbzmh-debug/Luisa/issues/267) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

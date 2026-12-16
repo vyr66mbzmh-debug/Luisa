@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.29 -->
+## Luisa v1.29 handoff
+
+In Build a paper, choose Teacher and select topics. Choose classes and pupils, then tick Produce individual papers. On Cloudflare, confirm your ADA teacher sign-in. Choose the page allowance beside each question or leave it on Auto. Preview one pupil before downloading the class PDF for double-sided printing, the ZIP or a single blank spare. Mark scheme only produces one unnamed copy. Reusable exams keep page choices and exclude pupil details.
+
+In the Pirate Game, press Space or Enter to draw a square and Backspace to undo. Touch controls still work.
+
+See [issue #265](https://github.com/vyr66mbzmh-debug/Luisa/issues/265) for verification and deployment evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.28 -->
 ## Luisa v1.28 handoff
 

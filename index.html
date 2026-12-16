@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="luisa-preferences" content="local"><script src="luisa-resume.js" data-module="skill"></script><script src="library-entry.js"></script>
+<meta name="luisa-preferences" content="local"><script src="luisa-resume.js" data-module="skill"></script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#11263c">
 <link rel="icon" href="./assets/luisa/logo.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="vendor/katex.min.css">
 <title>Luisa</title>
@@ -41,14 +41,13 @@
 .lesson-resources a{flex:1 1 0;min-width:0;box-sizing:border-box;min-height:44px;padding:8px 9px;font-size:.8rem;font-weight:600;white-space:nowrap;border:1px solid #aebdca;border-radius:7px;background:#fff;color:#193247;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center}
 .lesson-resources a[aria-disabled="true"]{opacity:.4;cursor:default;pointer-events:none}
 </style>
-<link rel="stylesheet" href="./luisa.css?v=048"><script defer src="offline-register.js"></script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/luisa/icon-192.png"><style>.past-choice{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;font-size:.87rem;padding:.45rem .8rem;color:#173956;background:#fffefa}.past-choice input{accent-color:#163953}.past-choice small{color:#86591b}.past-choice button{border-radius:5px;padding:.32rem .65rem}</style></head>
+<link rel="stylesheet" href="./luisa.css?v=048"><script defer src="offline-register.js"></script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/luisa/icon-192.png"><style>.past-choice{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;font-size:.87rem;padding:.45rem .8rem;color:#173956;background:#fffefa}.past-choice input{accent-color:#163953}.past-choice small{color:#86591b}.past-choice button{border-radius:5px;padding:.32rem .65rem}</style><link rel="stylesheet" href="questions.css"></head>
 <body>
 <header class="top library-header">
 <img class="luisa-logo" src="./assets/luisa/logo.png" alt="Luisa golden spiral logo">
 <div class="library-toolbar">
 <nav class="view-tabs" aria-label="Library view">
-<a href="./" aria-current="page">By skill</a>
-<a id="textbook-view-link" href="./textbook-view.html">By textbook</a>
+<a id="textbook-view-link" href="./" aria-current="page">Questions</a>
 <a href="./teaching-chapters.html">Resources</a>
 <a href="./papers.html">Papers</a>
 </nav>
@@ -63,12 +62,35 @@
 </div>
 </header>
 <main class="workspace">
-<nav class="library" aria-label="Question library"><h2>Question library</h2><p id="library-status" class="library-status"></p><div class="fields"><label class="field"><span>Course</span><select id="course" aria-label="Course"></select></label><label class="field"><span>Book</span><select id="book" aria-label="Book"></select></label><label class="field"><span>Topic</span><select id="topic" aria-label="Topic"></select></label></div>
-<label class="edexcel-filter"><input id="edexcel-only" type="checkbox"> Edexcel only</label><div id="lesson-resources" class="lesson-resources" hidden><a id="teaching-slides" role="button" href="#">Teaching slides</a><a id="book-chapter" role="button" href="#">Book chapter</a></div><div class="skill-heading">Skills</div><div id="skills" class="skills"></div></nav>
-<section class="stage"><div class="context"><p id="breadcrumbs" class="breadcrumbs"></p><h1 id="skilltitle"></h1><p id="focus-question-number" class="focus-question-number"></p>
+<button id="browse-library" aria-expanded="false" aria-controls="question-library">Choose book or skill</button>
+<nav class="library" id="question-library" aria-label="Question library">
+<label class="field"><span>Find a section or skill</span><input id="question-search" type="search" placeholder="Search all books" autocomplete="off"></label>
+<div id="matches" hidden></div>
+<div id="browse">
+<label class="field"><span>Book</span><select id="book"></select></label>
+<label class="field"><span>Chapter</span><select id="chapter"></select></label>
+<div id="sections"></div>
+<div id="mixed"></div>
+<details id="all-skills"><summary>All skills in this book</summary>
+<label class="field"><span>Course</span><select id="course"></select></label>
+<label class="field"><span>Topic</span><select id="topic"></select></label>
+<label class="edexcel-filter"><input id="edexcel-only" type="checkbox"> Edexcel only</label>
+<div id="skills" class="skills"></div></details>
+</div>
+<p id="library-status" class="library-status" role="status">Loading questions…</p>
+</nav>
+<section class="stage">
+<div class="context">
+<div id="question-classes"></div>
+<p id="breadcrumbs" class="breadcrumbs"></p>
+<h1 id="skilltitle"></h1>
+<div id="skill-options" aria-label="Skill"></div>
+<p id="focus-question-number" class="focus-question-number"></p>
+<div id="lesson-resources" class="lesson-resources" hidden><a id="teaching-slides" role="button" href="#">Teaching slides</a><a id="book-chapter" role="button" href="#">Book chapter</a></div>
+<div id="chapter-resources"></div>
 <div class="context-actions"><div class="print-actions"><button id="print-topic" class="print-button">Print topic</button><button id="print-skill" class="print-button">Print skill</button><button id="skill-solutions" class="print-button">Skill solutions</button></div></div></div><div class="panels">
-<section id="questioncard" class="card" aria-label="Question"><div class="bar"><strong id="qtitle" aria-live="polite"></strong></div><div class="controls past-choice"><label><input type="checkbox" id="exclude-previous"> Exclude previously used questions</label> <button id="use-question" type="button">Save question</button> <small id="used-state" role="status"></small></div><div class="controls question-controls"><label for="choose" class="muted">Choose:</label><select id="choose"></select><button id="previous">← Previous</button><button id="skip">Skip →</button><button id="random" class="primary">Random</button></div><div class="paper"><div id="question" class="math-content"></div></div></section>
+<section id="questioncard" class="card" aria-label="Question"><div class="bar"><strong id="qtitle" aria-live="polite"></strong></div><div class="controls past-choice"><label><input type="checkbox" id="exclude-previous"> Only show new questions</label> <small id="used-state" role="status"></small></div><div class="controls question-controls"><label for="choose" class="muted">Choose:</label><select id="choose"></select><button id="previous">← Previous</button><button id="skip">Skip →</button><button id="random" class="primary">Random</button></div><div class="paper"><div id="question" class="math-content"></div><details id="hints" hidden><summary>Hint</summary><div id="hint-content" class="math-content"></div></details><div id="reference"></div></div></section>
 <section id="solutioncard" class="card" aria-label="Worked solution"><div class="bar"><strong>Worked solution</strong><div class="controls"><button id="nextstep" class="primary">Reveal next →</button><button id="full">Show full solution</button><button id="hide">Hide</button></div></div><div class="bar" id="stepbar" hidden><span id="stepcount" class="pill" aria-live="polite"></span><div class="controls"><button id="backstep">← Previous step</button><button id="reset">Reset</button></div></div><div class="paper solution"><div id="solutionempty" class="solutionempty">Choose <b>Reveal next</b> or <b>Show full solution</b>.</div><div id="solutionclip" hidden><div id="solution" class="math-content"></div></div></div></section>
 </div></section></main><dialog id="lesson-resource-dialog" aria-labelledby="lesson-resource-title"><div class="lesson-dialog-heading"><h2 id="lesson-resource-title"></h2><button id="close-lesson-resources" type="button" aria-label="Close resources">Close</button></div><p id="lesson-resource-context"></p><div id="lesson-resource-links"></div></dialog>
-<script src="vendor/katex.min.js"></script><script src="data.js"></script><script src="content.js"></script><script src="teaching-catalogue.js?v=003"></script><script src="lesson-resources-data.js?v=e925ad666722"></script><script src="lesson-resources.js?v=004"></script><script src="paper-history.js"></script><script src="app.js"></script>
+<script src="vendor/katex.min.js"></script><script src="data.js"></script><script src="content.js"></script><script src="teaching-catalogue.js?v=003"></script><script src="lesson-resources-data.js?v=e925ad666722"></script><script src="lesson-resources.js?v=004"></script><script src="paper-history.js"></script><script src="questions-library.js"></script><script src="app.js"></script>
 </body></html>

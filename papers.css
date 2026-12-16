@@ -34,10 +34,8 @@
 /* PAP-091: Generate a paper by count or by time, and the filter Reset control. */
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .source-fieldset>legend{float:left;margin:0;padding:7px 0;line-height:22px}.source-fieldset>.reset-filters{margin:0 0 8px 12px}.source-fieldset>.reset-filters+*{clear:both}
-.generate-mode{display:inline-flex;flex-wrap:wrap;border:1px solid #aab9c4;border-radius:8px;padding:3px;margin:0 0 16px;gap:3px;min-width:0;max-width:100%}
+.generate-mode{border:1px solid #aab9c4;border-radius:8px;padding:3px;margin:0 0 16px;min-width:0;max-width:100%}
 .mode-choice{position:relative;display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:6px;font-size:.88rem;font-weight:600;cursor:pointer;color:#465c6d}
-.mode-choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.mode-choice:has(input:checked){background:#153b57;color:#fff}
 .mode-choice:has(input:focus-visible){outline:3px solid #b68c46;outline-offset:2px}
 .mode-choice:has(input:disabled){opacity:.55;cursor:not-allowed}
 .generate-panel form{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px}
@@ -49,7 +47,7 @@
 .generate-actions{display:flex;flex-wrap:wrap;gap:10px}
 #papers-time-report{font-weight:600;color:#153b57}#papers-time-report.error{color:#6c3718}
 #papers-time-accept{margin-top:2px}
-@media(max-width:700px){.generate-mode{display:flex}.mode-choice{flex:1 1 auto;justify-content:center}.time-fields,.generate-actions{width:100%}.minutes-field{width:100%}.generate-actions>button{flex:1 1 auto}.time-presets button{flex:1 1 64px}}
+@media(max-width:700px){.time-fields,.generate-actions{width:100%}.minutes-field{width:100%}.generate-actions>button{flex:1 1 auto}.time-presets button{flex:1 1 64px}}
 
 .generate-panel.exam-disabled{opacity:.48}
 
@@ -65,11 +63,8 @@
 #class-choices label,#class-picked button{display:flex;align-items:center;gap:8px;min-height:39px;width:100%;padding:5px;text-align:left}
 #class-choices label:nth-child(odd){background:#f1f5f8}
 @media(max-width:620px){.class-grid{grid-template-columns:1fr}}
-.mix-line{font-size:.91rem;line-height:1.65;margin:.75rem 0;color:#173b55}
-#mix summary{cursor:pointer;font-weight:650;color:#155855}
-#levels{display:flex;gap:.2em .7em;flex-wrap:wrap}
-#levels label,.row-actions{display:flex;gap:.3rem;align-items:center;flex-wrap:wrap}
-#levels input,.mix-line input{accent-color:#143852}
+.row-actions{display:flex;gap:.3rem;align-items:center;flex-wrap:wrap}
+
 .row-actions{justify-content:flex-end}
 .row-actions button,#archives button{padding:.4em .65em;font-size:.87rem}
 #archives article{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;border-top:1px solid #dfd9cb;padding:1rem 0}
@@ -116,3 +111,61 @@
 .selected-item:has(.exam-move select){grid-template-columns:26px minmax(0,1fr) auto}
 .selected-item:has(.exam-move select) .exam-move{grid-column:2/-1;margin-left:0}
 @media(max-width:850px){.selected-item:has(.exam-move select){grid-template-columns:22px minmax(0,1fr)}}
+
+/* Shared practice and exam filters */
+#papers-difficulty{min-width:0;border:0;margin:0 0 18px;padding:0}
+#papers-difficulty legend,.generate-mode legend{padding:0;color:#102b43;font-weight:600}
+.level-tools,.pool-choice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.level-tools{font-size:.86rem;color:#465c6d;margin:3px 0 8px}
+#toggle-levels{padding:6px 0;background:none;border:none;color:#164b71;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
+#levels{display:grid;gap:5px}
+#levels label{display:flex;align-items:center;justify-content:space-between;position:relative;min-height:42px;padding:7px 12px;background:white;border:1px solid #acbdc9;border-radius:6px;font-size:.9rem;font-weight:550}
+#levels label:has(:checked){background:#153b57;color:white;border-color:#153b57}
+#levels label:has(:checked)::after{content:'✓';color:#f7d580;font-size:1.05rem;line-height:1}
+#levels input,.generate-mode input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+#levels label:has(:focus-visible){outline:3px solid #b68c46;outline-offset:2px}
+.generate-mode{display:grid;position:relative;isolation:isolate;grid-template-columns:1fr 1fr;width:min(100%,27rem);background:white;margin-top:8px;gap:0}
+.generate-mode legend{margin-bottom:8px;font-size:.92rem}
+.generate-mode .mode-choice{justify-content:center;text-align:center;min-width:0;padding:5px;line-height:1.3;font-weight:600}
+.generate-mode .mode-choice:has(input:checked){background:transparent;color:white}
+.generate-mode::before{content:"";grid-column:1;grid-row:1;border-radius:6px;background:#153b57;transition:transform .18s ease}
+.generate-mode:has(input[value=time]:checked)::before{transform:translateX(100%)}
+.generate-mode .mode-choice:first-of-type{grid-column:1;grid-row:1}
+.generate-mode .mode-choice:last-of-type{grid-column:2;grid-row:1}
+@media(prefers-reduced-motion:no-preference){.generate-mode .mode-choice{transition:color .12s ease}}
+@media(prefers-reduced-motion:reduce){.generate-mode::before{transition:none}}
+@media(forced-colors:active){
+ .generate-mode .mode-choice:has(input:checked),#levels label:has(:checked){outline:2px solid Highlight;outline-offset:-3px}
+}
+#practice-history-slot{flex:1 0 100%;min-width:0}
+#pool-history{margin:6px 0 10px}
+.pool-totals{display:grid;grid-template-columns:1fr 1fr 1.2fr;background:#f2f6f8;border-radius:7px;padding:12px 0;color:#41596b;line-height:1.3;font-size:.85rem;text-align:center}
+.pool-totals span{padding:0 5px;min-width:0;overflow-wrap:anywhere}
+.pool-totals span+span{border-left:1px solid #cfdbe2}
+.pool-totals strong{display:block;font:normal clamp(1.35rem,2vw,1.8rem) Georgia,serif;margin-bottom:4px;color:#11334c;font-variant-numeric:tabular-nums}
+#pool-new,#pool-ready{color:#216349}
+#pool-used{color:#885407}
+.pool-choice{margin-top:10px;font-size:.91rem}
+.pool-choice label{font-weight:600;display:flex;align-items:center;gap:9px;min-height:40px;cursor:pointer}
+#skip-used{width:18px;height:18px;flex-shrink:0;margin:0;accent-color:#153b57}
+#exam-time-fields .time-presets{margin:8px 0 12px}
+.exam-timed{min-width:0}
+.question-info{min-width:0;overflow-wrap:anywhere}
+.selected-item.has-history,.question-card.has-history{background:#f3f6f9;box-shadow:inset 3px 0 #8195a9;padding-inline:10px}
+.selected-item .row-actions{max-width:19rem}
+.used-label{font-size:.87rem;line-height:1.45}
+.used-label:not([hidden]){display:block;margin-block:4px}
+@media(max-width:980px){
+ .selected-item,.selected-item:has(.exam-move){grid-template-columns:22px minmax(0,1fr)}
+ .selected-item .row-actions{grid-column:2/-1;justify-content:flex-start;max-width:none}
+}
+@media(max-width:700px){
+ #levels{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+ .pool-totals{font-size:.78rem}
+ .generate-mode .mode-choice{min-height:46px}
+}
+#levels label[hidden]{display:none}
+#archives form{display:flex;flex-wrap:wrap;gap:6px}
+#archives input{font:inherit;min-width:0;flex:1;max-width:100%}
+.selected-item .exam-no-scheme{grid-column:2/-1;color:#526479;white-space:normal}
+#pool-used,#pool-ready,#pool-new{color:#234661}

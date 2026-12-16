@@ -238,3 +238,23 @@ body:has(#slide-region),#slide-region,#slide-region.chapter-opening,#slide-regio
 .statistics-prompt {display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45em}
 .statistics-prompt > span {white-space:nowrap}
 .statistics-parts .part-introduction {margin-bottom:.35em}
+
+/* A shared history cue for Papers, By skill and By textbook. */
+.past-choice.has-history{background:#f3f6f9;box-shadow:inset 3px 0 #8195a9;padding:8px 12px;flex-wrap:wrap}
+.past-choice.has-history #used-state,.used-label{color:#35475a}
+:is(.past-choice,.used-label) button.paper-ref{display:inline;width:auto;min-height:0;padding:3px 0;background:none;border:0;color:#35475a;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+:is(.past-choice,.row-actions,.question-card) button.reset-history{border:1px solid #b68c46;background:#fffcf4;color:#704000;font-weight:600;margin-inline-start:4px}
+:is(.past-choice,.row-actions,.question-card) button.reset-history:hover{background:#f7e7c3}
+@media(pointer:coarse){button.paper-ref,button.reset-history{min-height:44px!important}}
+
+.history-classes{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.history-classes[hidden]{display:none}
+.history-classes button{border:1px solid #c8d2dc;border-radius:7px;padding:8px 16px;background:#fff;color:#12354f;min-height:40px}
+.history-classes button[aria-pressed=true]{background:#12354f;color:white;box-shadow:inset 0 -3px #ceaa63}
+.history-tag{display:inline-block;margin:3px 5px 3px 0;padding:4px 8px;border-radius:5px;font-weight:500;line-height:1.45}
+.history-paper{color:#35475a;background:#e9edf1}
+.history-class{color:#134e85;background:#e3f1ff}
+.history-view{color:#573783;background:#f0ebfd}
+.history-paper button.paper-ref{color:inherit;text-decoration:underline}
+:is(.past-choice,.row-actions,.question-card) button.reset-history{color:#324f66;background:white;border-color:#acbcc9}
+:is(.past-choice,.row-actions,.question-card) button.reset-history:hover{background:#e8eef2}

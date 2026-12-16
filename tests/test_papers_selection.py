@@ -10,6 +10,7 @@ import json
 import os
 import threading
 import unittest
+from scripts.release.paper_controls import select_levels
 
 try:
     from playwright.sync_api import sync_playwright
@@ -62,7 +63,7 @@ class PapersSelection(unittest.TestCase):
         self.page.route('**/old-spec-catalogue.json', lambda route: route.fulfill(json={'version': 1, 'group': 'old spec revision questions', 'questions': []}))
         self.page.route('**/pmt-catalogue.json', lambda route: route.fulfill(content_type='application/json', body=json.dumps({'version':1,'questions':[]})))
         self.page.goto(self.url)
-        self.page.wait_for_function("document.querySelector('#papers-status').textContent.includes('6,147')")
+        self.page.wait_for_function("document.querySelector('#papers-status').textContent.includes('6,146')")
         for source in ('im', 'madas', 'old-spec'):
             self.page.locator('#papers-source-' + source).uncheck()
 
@@ -79,7 +80,7 @@ class PapersSelection(unittest.TestCase):
         self.page.locator('#papers-source-past-papers').check()
         self.page.locator('#papers-exam > summary').click()
         for difficulty in ('easy', 'medium', 'difficult'):
-            self.page.locator('#papers-difficulty').select_option(difficulty)
+            select_levels(self.page, difficulty)
             self.page.locator('#papers-exam-minutes').fill('32')
             self.page.locator('#papers-exam-generate').click()
             self.page.wait_for_function("document.querySelector('#papers-exam-target-report').textContent.includes('Target 32 minutes met')", timeout=120000)
@@ -222,7 +223,7 @@ class PapersSelection(unittest.TestCase):
         self.assertTrue(self.page.locator('#papers-generate').is_disabled())
         self.page.locator('#papers-browse').click()
         for difficulty in ('easy', 'medium', 'difficult'):
-            self.page.locator('#papers-difficulty').select_option(difficulty)
+            select_levels(self.page, difficulty)
             self.page.wait_for_selector('.question-card details summary')
             self.page.wait_for_function("document.querySelector('#papers-questions').getAttribute('aria-busy') === 'false'")
             self.assertGreater(self.page.locator('.question-card').count(), 0)
@@ -578,7 +579,7 @@ class PapersSelection(unittest.TestCase):
             self.page.wait_for_selector('#papers-source-madas:enabled')
             # The saved paper loads asynchronously after the controls are enabled.
             self.page.wait_for_function("/restored/.test(document.querySelector('#papers-status').textContent)")
-            self.assertEqual(self.page.locator('#papers-difficulty').input_value(), new)
+            self.assertEqual(self.page.locator('#levels input:checked').input_value(), new)
             self.assertEqual(self.page.evaluate('LUISA_PAPERS_BUILDER.snapshot().map(q=>q.id)'), list(moves.values()))
             self.assertNotIn('skips', self.page.locator('#filter-title').inner_text())
 
@@ -691,10 +692,13 @@ class PapersSelection(unittest.TestCase):
         descriptor, _ = self.practice_fixture()
         self.page.locator('#papers-source-practice').uncheck()
         self.assertEqual(self.page.locator('#filter-title').inner_text(), '1 questions in the selection')
-        self.page.locator('#papers-difficulty').select_option('difficult')
+        # An Easy-only source hides Difficult. Clearing all visible levels still exercises the empty pool.
+        self.assertFalse(self.page.locator('#levels input[value=difficult]').is_visible())
+        self.assertTrue(self.page.locator('#levels input[value=easy]').is_visible())
+        self.page.locator('#toggle-levels').click()
         self.assertEqual(self.page.locator('#filter-title').inner_text(), '0 questions in the selection')
         self.assertTrue(self.page.locator('#papers-generate').is_disabled())
-        self.page.locator('#papers-difficulty').select_option('easy')
+        select_levels(self.page, 'easy')
         self.generate(1)
         self.assertEqual(self.selection_ids(), [descriptor['id']])
         self.page.locator('#papers-source-exam-style').uncheck()
@@ -777,7 +781,10 @@ class PapersSelection(unittest.TestCase):
         self.assertNotIn('time',self.page.locator('#papers-summary').inner_text())
 
     def test_all_actual_questions_reference_exclusion_and_qualified_ids(self):
-        self.assertEqual(self.page.locator('#filter-title').inner_text(), '6,147 questions in the selection')
+        self.assertEqual(self.page.locator('#filter-title').inner_text(), '6,146 questions in the selection')
+        ids=self.page.evaluate("LUISA_PAPERS_BUILDER.pool().map(row=>row.id)")
+        self.assertIn('further-maths-a-level/pure-core-2/hyperbolic-functions/2.20/q13',ids)
+        self.assertNotIn('further-maths-a-level/pure-core-2/further-calculus/2.30/q4',ids)
         self.page.locator('#papers-course').select_option('maths-a-level')
         self.assertEqual(self.page.locator('#filter-title').inner_text(), '3,353 questions in the selection')
         self.assertEqual(self.page.locator('#papers-skills').count(), 0)
@@ -1193,7 +1200,7 @@ class PapersSelection(unittest.TestCase):
         self.page.locator('#papers-source-practice').uncheck()
         self.page.locator('#papers-source-exam-style').uncheck()
         self.page.locator('#papers-exam summary').click()
-        self.assertEqual(self.page.locator('[data-exam-preset]').all_inner_texts(), ['1 period · 32 minutes (+8)', '2 periods · 60 minutes (+15)'])
+        self.assertEqual(self.page.locator('[data-exam-preset]').all_inner_texts(), ['1 period · 32 minutes (+8)', '2 periods · 60 minutes (+15)', '15 min', '30 min', '45 min', '90 min', '120 min'])
         for preset in (32, 60):
             with self.subTest(preset=preset):
                 report = self.timed(preset)
@@ -1419,7 +1426,7 @@ class PapersSelection(unittest.TestCase):
         self.page.unroute('**/exam-catalogue.json')
         self.page.reload()
         self.page.wait_for_function(f"document.querySelectorAll('#papers-past-paper option').length === {PAPER_OPTIONS}")
-        filters = ['#papers-past-paper', '#papers-difficulty', '#papers-course', '#papers-book']
+        filters = ['#papers-past-paper', '#papers-course', '#papers-book']
         everything = self.paper_options()
         self.assertEqual(len(everything), PAPER_OPTIONS)
         plain = {ident: self.select_style(ident) for ident in filters}
@@ -1474,9 +1481,9 @@ class PapersSelection(unittest.TestCase):
                                                 'edexcel-9fm0-01-2020-october', 'edexcel-9fm0-02-2020-october',
                                                 'edexcel-9fm0-02-2019-june', 'edexcel-9fm0-01-2019-june',
                                                 'edexcel-9fm0-01-sample', 'edexcel-9fm0-02-sample'])
-        self.page.locator('#papers-difficulty').select_option('medium')
+        select_levels(self.page, 'medium')
         self.assertTrue(self.select_style('#papers-difficulty')['active'])
-        self.page.locator('#papers-difficulty').select_option('')
+        select_levels(self.page, '')
         self.assertFalse(self.select_style('#papers-difficulty')['active'])
         self.page.locator('#papers-course').select_option('')
         self.assertEqual(self.paper_options(), everything)
@@ -1497,8 +1504,8 @@ class PapersSelection(unittest.TestCase):
         self.assertEqual(self.page.locator('#filter-title').inner_text(), '554 questions in the selection')
         self.page.evaluate("""() => { const s = document.querySelector('#papers-past-paper');
           s.append(new Option('x', 'edexcel-9ma0-01-2025-june')); s.value = 'edexcel-9ma0-01-2025-june'; }""")
-        self.page.locator('#papers-difficulty').select_option('medium')
-        self.page.locator('#papers-difficulty').select_option('')
+        select_levels(self.page, 'medium')
+        select_levels(self.page, '')
         self.assertEqual(self.page.locator('#filter-title').inner_text(), '554 questions in the selection')
         self.assertNotIn('paper', self.page.locator('#papers-order option').evaluate_all('n=>n.map(o=>o.value)'))
         self.page.locator('#papers-source-past-papers').check()

@@ -160,3 +160,84 @@ class Archive(unittest.TestCase):
         item=dict(id='long-selection',state=dict(selected=q,selectionOrder=q,draft='practice'),used=q,label='Long sample')
         self.assertEqual(pupil.post('/paper-history',data={'_csrf':csrf,'paper':json.dumps(item)},base_url=HOST).status_code,204)
         self.assertEqual(pupil.get('/paper-history',base_url=HOST).json['papers'][0]['state']['selected'],q)
+
+    def test_stable_numbers_and_individual_reset(self):
+        f = self.f
+        a = f.pupil('02341', 'L6', 'Example-pupil-one')
+        b = f.pupil('02342', 'L6', 'Example-pupil-two')
+        token = {client: f.page_preferences(client)['csrf'] for client in (a, b)}
+
+        def save(client, key, questions):
+            item = dict(id=key, state=dict(selected=questions, draft='practice'),
+                        used=questions, label='LUISA TEST')
+            response = client.post('/paper-history', data={'_csrf':token[client], 'paper':json.dumps(item)}, base_url=HOST)
+            self.assertEqual(response.status_code, 204)
+            return response.headers['X-Paper-Number']
+
+        def history(client):
+            return client.get('/paper-history', base_url=HOST).json['papers']
+
+        q = ['first', 'second']
+        self.assertEqual(save(a, 'paper-01', q), '1')
+        self.assertEqual(save(a, 'paper-02', q), '2')
+        self.assertEqual(save(b, 'paper-01', q), '1')
+        self.assertEqual(save(a, 'paper-01', q[::-1]), '1')
+        before = history(a)
+        self.assertEqual([x['number'] for x in before], [1, 2])
+        for csrf, status in [('invalid', 400), (token[a], 204)]:
+            response = a.post('/paper-history', data={'_csrf':csrf, 'reset':'first'}, base_url=HOST)
+            self.assertEqual(response.status_code, status)
+        self.assertEqual(history(a), [dict(item, used=['second']) for item in before])
+        self.assertEqual(history(b)[0]['used'], q)
+        self.assertEqual(save(a, 'paper-01', q), '1')
+        self.assertEqual(history(a)[0]['used'], ['second'])
+        self.assertEqual(save(a, 'paper-03', q), '3')
+        self.assertEqual(history(a)[0]['used'], q)
+        def edit(client,action,key,title=''):
+            return client.post('/paper-history',data={'_csrf':token[client], 'action':action,
+                'id':key,'title':title},base_url=HOST).status_code
+        self.assertEqual(edit(b,'delete','paper-03'),404)
+        self.assertEqual(edit(a,'rename','paper-03','Practice'),204)
+        self.assertEqual(history(a)[0]['label'],'Practice')
+        self.assertEqual(edit(a,'delete','paper-03'),204)
+        self.assertEqual(save(a,'paper-04',q),'4')
+        self.assertEqual(history(b)[0]['number'],1)
+
+    def test_class_history_membership_and_private_reset(self):
+        f=self.f
+        a=f.pupil('02341','L6','Example-pupil-one')
+        b=f.pupil('02342','L6','Example-pupil-two')
+        secret='Test-teacher-example'
+        with closing(sqlite3.connect(f.db_path)) as c,c:
+            c.execute("INSERT INTO staff_accounts(username,password_hash,force_change,category) VALUES('tt',?,0,'teachers')",(PasswordHasher().hash(secret),))
+            c.execute("""INSERT INTO picker_classes(code,label,teachers) VALUES('L6X','X','["tt"]'),('U6Y','Y','[]'),('R1','R','["tt"]')""")
+            c.execute("INSERT INTO picker_pupils(number,preferred,initials) VALUES('02341','LUISA TEST','T')")
+            c.execute("INSERT INTO picker_members VALUES('L6X','02341')")
+        t=f.app.test_client()
+        f.post_form(t,'/login',dict(email='tt',password=secret))
+        url='/question-history'
+        def read(client):
+            return client.get(url,base_url=HOST).json
+        def change(client, action, code=''):
+            return client.post(url,data={'_csrf':f.page_preferences(client)['csrf'],'action':action,
+                'code':code,'question':'example','position':'chapter=3'},base_url=HOST).status_code
+        self.assertEqual(read(t)['classes'],[dict(code='L6X',label='X')])
+        self.assertEqual(t.post(url,data={'action':'reset'},base_url=HOST).status_code,400)
+        self.assertEqual(change(t,'complete','U6Y'),403)
+        self.assertEqual(change(t,'complete','R1'),403)
+        self.assertEqual(change(a,'complete','L6X'),403)
+        self.assertEqual(change(t,'position','L6X'),200)
+        self.assertEqual(change(t,'complete','L6X'),200)
+        self.assertEqual(read(t)['positions'],{'L6X':'chapter=3'})
+        self.assertEqual(read(a)['positions'],{})
+        self.assertIn('example',read(a)['coverage'][''])
+        self.assertNotIn('example',read(b)['coverage'][''])
+        self.assertEqual(change(a,'complete'),200)
+        self.assertIn('example',read(a)['personal'])
+        self.assertEqual(read(b)['personal'],{})
+        self.assertEqual(change(a,'reset'),200)
+        self.assertEqual(read(a)['personal'],{})
+        self.assertEqual(read(a)['coverage'][''],{})
+        self.assertIn('example',read(t)['coverage']['L6X'])
+        self.assertEqual(change(t,'complete','L6X'),200)
+        self.assertIn('example',read(a)['coverage'][''])

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-16",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -8673,6 +8673,306 @@
       "evidence": [
         "GitHub issue #265",
         "tests/teaching_ink_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-01",
+      "requirement": "Number each pupil’s saved papers.",
+      "scope": "v1.30 pupil and teacher paper builders",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Show stable sequential numbers such as Paper 001, Paper 002 and Paper 003 in Previously created papers, scoped to the pupil. Include existing papers and keep numbers stable when the list is reordered or a paper is edited."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_timed_papers.py",
+        "tests/test_archive.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-02",
+      "requirement": "Identify previously selected questions and link them to the relevant papers.",
+      "scope": "v1.30 pupil and teacher paper builders",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "With Exclude previously used questions unticked, keep the questions selectable. Use subtle slate highlighting and a text label such as “Previously selected on 16 Dec 2026 in Paper 003 and Paper 007”. Each paper reference opens the corresponding saved paper. With exclusion ticked, omit previously selected questions."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_timed_papers.py",
+        "tests/test_archive.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-03",
+      "requirement": "Let pupils reset the selection status of a single question.",
+      "scope": "v1.30 pupil and teacher paper builders",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Add a small, clearly labelled reset icon beside Swap and Remove. Clear the prior selection flag for this pupil and question only, even if selected in several papers. Make it eligible again when exclusion is on. Preserve saved papers and their contents. A later selection counts again."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_timed_papers.py",
+        "tests/test_archive.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-04",
+      "requirement": "Keep question history consistent across Build a paper, By topic and By skill.",
+      "scope": "v1.30 Build a paper, By skill and By textbook",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Use the same pupil-specific status, slate highlighting, paper references, reset behaviour and exclusion rules across the three views. A change in one view must carry through to the others."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_timed_papers.py",
+        "tests/test_archive.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-05",
+      "requirement": "Show live question counts and make the exclusion option easy to find.",
+      "scope": "v1.30 pupil and teacher paper builders",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Beside Generate paper, show the matching total, unseen count and previously selected count, for example “248 matching questions · 196 unseen · 52 previously selected”. Count each question once, even if it occurs in several papers. Update the summary as filters, history or resets change. Place the Exclude previously used questions checkbox alongside it and make clear how many are eligible when ticked."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_timed_papers.py",
+        "tests/test_papers_selection.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-06",
+      "requirement": "Rename “Use search” to “Reuse filters”.",
+      "scope": "v1.30 pupil and teacher paper builders",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "In Previously created papers, restore the saved sources, course, book, topics, difficulty, question count or time target and exclusion setting. Start with an empty selection. Keep Open copy available for the original questions and preserve the saved paper."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_timed_papers.py",
+        "tests/test_papers_selection.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-07",
+      "requirement": "Remove both explanatory notes beneath the difficulty controls.",
+      "scope": "v1.30 pupil and teacher paper builders",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Remove the conditional paragraph beginning “Most Integral topic assessments start with two Easy questions” including the FS1 exception, and the entire paragraph beginning “Difficulty is a guide” including Bronze, Silver, Gold and Old Spec guidance. Check with and without Integral selected. Preserve the grading and selection logic."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_timed_papers.py",
+        "Local visual and source checks on 16 December 2026"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-08",
+      "requirement": "Use visible difficulty buttons in the pupil and teacher paper builders.",
+      "scope": "v1.30 pupil and teacher paper builders",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Start with all levels included. Allow one or several levels, show a tick and navy selection, and update counts and the filtered pool immediately. Keep the grading rules and restore older searches."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_timed_papers.py",
+        "tests/test_papers_selection.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-09",
+      "requirement": "Use two sliding segmented buttons for Generate by.",
+      "scope": "v1.30 pupil and teacher paper builders",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Show Number of questions and Time together. Change the field immediately and support keyboard and touch. Offer 15, 30, 45, 60 and 90 minutes, retain 120 and custom minutes. Preserve teacher exam rules, printing and separate drafts."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_timed_papers.py",
+        "tests/test_papers_selection.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-10",
+      "requirement": "Apply the approved history and live filter layout in both editions.",
+      "scope": "v1.30 pupil and teacher paper builders",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Show the personal selection summary and exclusion checkbox beside the active generator, including the teacher exam view. Use separate account histories. Keep recipients out of stored papers."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_timed_papers.py",
+        "tests/test_papers_selection.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-11",
+      "requirement": "Save a numbered paper on successful question preview only.",
+      "scope": "v1.30 Questions and Papers",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Draft changes, closed or blocked previews and mark schemes alone do not record selections. Repeating the same preview without changes preserves its number."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_archive.py",
+        "tests/test_timed_papers.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-12",
+      "requirement": "Manage saved titles and deletion.",
+      "scope": "v1.30 Questions and Papers",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Rename or delete any saved paper. Keep other paper numbers and independent solution views. Place Solutions only or No mark scheme below the question controls."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_archive.py",
+        "tests/test_timed_papers.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-13",
+      "requirement": "Combine By skill and By textbook in Questions.",
+      "scope": "v1.30 Questions and Papers",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Offer textbook order, skills, search and mixed sets by chapter, related topic and book. Include mixed practice booklet exercises and the skill library. Keep question wording and legacy links."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_archive.py",
+        "tests/test_timed_papers.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-14",
+      "requirement": "Show dated personal history only after full reveal.",
+      "scope": "v1.30 Questions and Papers",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Display lavender solution views, slate paper links and blue class coverage. Only show new questions excludes personal usage for pupils. Reset is available for each question and preserves archived papers."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_archive.py",
+        "tests/test_timed_papers.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-15",
+      "requirement": "Offer one assigned A level class or General.",
+      "scope": "v1.30 Questions and Papers",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Use a unique timetable match on ADA and let teachers override it for the lesson. General records no shared coverage. On the public owner site use browser-local history and the published A level class labels."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_archive.py",
+        "tests/test_timed_papers.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-16",
+      "requirement": "Keep class history separate from personal history.",
+      "scope": "v1.30 Questions and Papers",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Only authorised teachers record a full reveal for a class. A pupil can dismiss class coverage privately. Record class-specific paper selections without publishing recipients."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_archive.py",
+        "tests/test_timed_papers.py",
+        "tests/exam_batch_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P130-17",
+      "requirement": "Resume work and keep difficulty controls relevant.",
+      "scope": "v1.30 Questions and Papers",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #267",
+      "acceptance": [
+        "Remember the last position for each context. Offer no difficulty filter in Questions. In Papers show levels available for the chosen sources, including unclassified wherever applicable."
+      ],
+      "evidence": [
+        "GitHub issue #267",
+        "tests/test_archive.py",
+        "tests/test_timed_papers.py",
+        "tests/exam_batch_browser.py"
       ],
       "implementation": "implemented",
       "verification": "agent_checked"
