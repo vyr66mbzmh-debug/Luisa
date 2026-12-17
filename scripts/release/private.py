@@ -17,6 +17,7 @@ WORKSPACE.json keys used by the tooling (names only; values stay private):
 import json
 import re
 import os
+import sys
 import subprocess
 from pathlib import Path
 
@@ -112,7 +113,24 @@ def work_dir(version):
     return path
 
 
+_checked_target = None
+
+
+def ensure_ada_ready():
+    """Check once per release process and destination, before its first remote action."""
+    global _checked_target
+    target = (os.getpid(), state_dir(), get('ada.sshHost'), get('ada.sshPort'))
+    if target != _checked_target:
+        if __package__:
+            from . import connection_gate
+        else:
+            import connection_gate
+        connection_gate.preflight(sys.modules[__name__])
+        _checked_target = target
+
+
 def ssh_command():
+    ensure_ada_ready()
     ada = get('ada')
     return ['ssh', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ConnectTimeout=12',
             '-p', str(ada['sshPort']), ada['sshHost']]

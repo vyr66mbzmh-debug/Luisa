@@ -218,10 +218,15 @@ class OfflineUpgradeBrowser(unittest.TestCase):
         # including subsequent writes of progress/status until browser exit.
         instrumentation = """
         Object.defineProperty(navigator.storage,'estimate',{value:async()=>({usage:999,quota:1000})});
-        let exhausted=false;
+        let exhausted=false,firstWrite=true;
         const originalPut=Cache.prototype.put;
         Cache.prototype.put=async function(request,value){
           const url=String(request.url||request);
+          if(url.endsWith('/new.pdf')&&firstWrite){
+            firstWrite=false;
+            await value.arrayBuffer();
+            throw new DOMException('Refused network stream','QuotaExceededError');
+          }
           if(url.endsWith('/blocked.pdf')&&value.headers.has('X-Test-Full'))exhausted=true;
           if(exhausted)throw new DOMException('Test write failure','QuotaExceededError');
           if(url.endsWith('.pdf'))await fetch('put-log?'+url.split('/').pop());
@@ -236,7 +241,7 @@ class OfflineUpgradeBrowser(unittest.TestCase):
             (root / worker).write_text(instrumentation + source.read_text())
             manifest = 'teacher-pack' if private else 'offline-catalogue.json'
             html = '<!doctype html><meta name="room-session"><h1>Offline lesson</h1>'
-            bodies = {'index.html': html, 'same.pdf': 'same', 'lesson.pdf': 'first'}
+            bodies = {'index.html': html, 'same.pdf': 'same', 'lesson.pdf': 'first', 'removed.pdf': 'old'}
             def publish(version):
                 files = {}
                 for path, body in bodies.items():
@@ -252,7 +257,7 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                 return pack
 
             original = publish('1.30')
-            requests, writes, failures = [], [], set()
+            requests, writes, failures, asset_bytes = [], [], set(), []
             class Handler(SimpleHTTPRequestHandler):
                 def log_message(self, *_):
                     pass
@@ -261,6 +266,15 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                     if self.path in failures:
                         self.send_header('X-Test-Full', 'yes')
                     super().end_headers()
+
+                def copyfile(self, source, outputfile):
+                    # Count asset payload separately from manifests, worker and instrumentation.
+                    if self.path.lstrip('/') in bodies:
+                        data = source.read()
+                        asset_bytes.append(len(data))
+                        outputfile.write(data)
+                    else:
+                        super().copyfile(source, outputfile)
 
                 def do_GET(self):
                     if self.path.startswith('/put-log?'):
@@ -290,6 +304,7 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                     def check(page, expected, automatic=False, quota=False, invalid_html=False):
                         requests.clear()
                         writes.clear()
+                        asset_bytes.clear()
                         result = page.evaluate("""async ([privateMode,automatic])=>{
                           const registration=await navigator.serviceWorker.ready;
                           const messages=[];
@@ -316,6 +331,7 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                         }""", [private, automatic])
                         self.assertNotIn('timeout', result)
                         self.assertEqual(requests, [manifest, *expected], result)
+                        self.assertEqual(sum(asset_bytes), sum(len(bodies[path].encode()) for path in expected))
                         if invalid_html:
                             self.assertEqual(writes, [])
                             self.assertIn('update will retry', result[-1])
@@ -323,6 +339,9 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                         self.assertEqual(writes, expected[:-1] if quota else expected, result)
                         warning = 'Browser storage limit reached while saving file 2 of 2' if private else 'Storage is full'
                         self.assertEqual(warning in result[-1], quota, result)
+                        if private and quota:
+                            self.assertIn('4 of 5 files verified',result[-1])
+                            self.assertIn('5 bytes requested',result[-1])
                         if not quota:
                             self.assertIn('Ready offline' if private else 'complete', result[-1])
                             if expected:
@@ -359,6 +378,10 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                         self.assertEqual(page.locator('h1').inner_text(), 'Offline lesson')
                         context.set_offline(False)
                         bodies['index.html'] = html
+                    publish('metadata-only')
+                    check(page, [])
+                    del bodies['removed.pdf']
+                    (root / 'removed.pdf').unlink()
                     bodies.update({'lesson.pdf': 'second', 'new.pdf': 'added'})
                     publish('1.31')
                     check(page, ['lesson.pdf', 'new.pdf'])

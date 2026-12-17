@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.34 -->
+## Luisa v1.34 handoff
+
+Your paper shows the source, question number, marks in square brackets and small chillies together when space allows.
+
+Chillies replace written difficulty ratings. Screen readers still announce each level. Filters and saved papers keep their existing ratings.
+
+See [issue #275](https://github.com/vyr66mbzmh-debug/Luisa/issues/275) for verification and publication evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.33 -->
 ## Luisa v1.33 handoff
 

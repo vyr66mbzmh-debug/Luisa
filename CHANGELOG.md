@@ -1,3 +1,9 @@
+## Luisa v1.35
+
+- Choose By difficulty in Your paper to start with the easiest questions. Within each level, questions worth fewer marks come first.
+- Offline updates retry a refused file write using the verified download and keep saved progress.
+- The release email includes Further Mechanics 1 and Further Statistics 1.
+
 ## Luisa v1.34
 
 - Your paper shows the source, question number, marks in square brackets and small chillies together when space allows.

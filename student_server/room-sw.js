@@ -38,11 +38,11 @@ async function savedProgress() {
   if(!(await caches.keys()).includes(metadata))return null;
   const r=await(await caches.open(metadata)).match(progressKey);return r?await r.json():null;
 }
-async function inform(text,retryable=false) {
+async function inform(text,retryable=false,persist=true) {
   const progress={text,retryable};
   if(!revoked){
     liveProgress=progress;
-    try { await(await caches.open(metadata)).put(progressKey,Response.json(progress)); }
+    try { if(persist)await(await caches.open(metadata)).put(progressKey,Response.json(progress)); }
     catch { /* Report the original failure even when metadata cannot be opened. */ }
   }
   for (const client of await self.clients.matchAll()) client.postMessage({type:'room-status',...progress});
@@ -89,12 +89,36 @@ const scope=self.registration.scope;
 const manifestKey=name=>new URL('room-generation/'+encodeURIComponent(name),scope).href;
 const digest=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const locationFor=(gen,path)=>gen.buckets?.[gen.files[path]?.bucket]||gen.name;
+const quotaRefusal = error => error.name==='QuotaExceededError'||/quota exceeded/i.test(error.message);
+async function putVerified(cache,url,asset,bytes,admitted){
+ // A streamed network response can fail while writing to the browser cache.
+ // Retry once from already hashed bytes. Never repeat the HTTP request.
+ try { await cache.put(url,asset); }
+ catch(error){
+  if(!quotaRefusal(error))throw error;
+  admitted();
+  const headers=new Headers(asset.headers);
+  for(const key of ['Content-Encoding','Transfer-Encoding','Vary'])headers.delete(key);
+  headers.set('Content-Length',String(bytes.byteLength));
+  await cache.put(url,new Response(bytes,{headers}));
+ }
+}
+async function storageDetail(error,info,savedCount,count){
+ const details=[savedCount+' of '+count+' files verified'];
+ if(error.name==='QuotaExceededError')details.push(error.name);
+ if(info)details.push(info.bytes+' bytes requested', 'ref '+info.sha256.slice(0,10));
+ try{
+  const {usage,quota}=await navigator.storage.estimate();
+  if(Number.isFinite(usage)&&Number.isFinite(quota))details.push('site estimate '+Math.round(usage/1048576)+' / '+Math.round(quota/1048576)+' MiB');
+ }catch{/* Storage estimates are optional. Never use them to block an update. */}
+ return details.join(' · ')+'.';
+}
 function storageFailure(error,operation){
  const message=error.message||'';
  if(/disk (?:is )?full|no space left on device|out of disk space|ENOSPC/i.test(message))
   return 'Disk full while '+operation+'. Free disk space and retry.';
- if(error.name==='QuotaExceededError'||/quota exceeded/i.test(message))
-  return 'Browser storage limit reached while '+operation+'. Close other Luisa tabs, free space and retry.';
+ if(quotaRefusal(error))
+  return 'Browser storage limit reached while '+operation+'. Saved files kept. Retry to resume.';
  return 'Browser could not finish '+operation+'. Check site storage permissions and retry.';
 }
 async function generation(current,name){
@@ -157,9 +181,9 @@ async function cleanup(meta,active,sources,stage){
 }
 // HTML contains the gateway's authenticated decorations. Bind its actual
 // digest to both the static source and the transform, even in a partial pack.
-async function verified(response,path,info,transform,legacy){
+async function verified(response,path,info,transform,legacy,body){
  if(!response?.ok)return false;
- const bytes=await response.arrayBuffer();
+ const bytes=body||await response.arrayBuffer();
  if(!path.endsWith('.html'))return bytes.byteLength===info.bytes&&await digest(bytes)===info.sha256;
  if(!new TextDecoder().decode(bytes).includes('<meta name="room-session"'))return false;
  const hash=await digest(bytes);
@@ -176,7 +200,7 @@ async function update(queue=true) {
   if (working) { if(queue){updateRequested=true;requestedEpoch=admissionEpoch;}return; }
   working = true;
   const epoch = admissionEpoch;
-  let operation;
+  let operation,failedFile,verifiedCount=0,packCount=0;
   const admitted=()=>{if(epoch!==admissionEpoch)throw Error('admission changed');};
   try {
     const response = await fetch(new URL(personal?'teacher-pack':'room-pack',scope),{cache:'no-store',redirect:'error'});
@@ -197,6 +221,7 @@ async function update(queue=true) {
     }
     const meta=await caches.open(metadata),pinned=await pins(meta);
     const entries=Object.entries(pack.files).filter(([path])=>!forbidden(new URL(path,scope)));
+    packCount=entries.length;
     const same=current?.revision===pack.revision&&current.htmlTransform===pack.htmlTransform&&
       entries.length===Object.keys(current.files).length&&entries.every(([p,i])=>i.sha256===current.files[p]?.sha256);
     let name=same?current.name:device+pack.revision+'-'+transform.slice(0,12)+'-'+prefix;
@@ -238,6 +263,7 @@ async function update(queue=true) {
         }
       }
       if(!sources.has(path))missing.push([path,info]);
+      else verifiedCount++;
       if(!active||sources.get(path)!==active)unchanged=false;
       if(++examined%100===0)await inform('Checking saved files…');
     }
@@ -259,17 +285,22 @@ async function update(queue=true) {
       if(!asset.ok)throw Error('download');
       // Require the gateway's source, transformer and delivered-byte digest.
       // A proxy can return a successful HTTP status with an error page.
-      if(!await verified(asset.clone(),path,info,transform))throw Error('integrity');
+      const bytes=await asset.clone().arrayBuffer();
+      if(!await verified(asset,path,info,transform,null,bytes))throw Error('integrity');
       admitted();
       operation='saving file '+(transferred+1)+' of '+total;
-      await staged.put(url,asset);
+      failedFile=info;
+      await putVerified(staged,url,asset,bytes,admitted);
+      failedFile=null;
       operation='checking the downloaded file';
       const valid=await verified(await staged.match(url),path,info,transform);
       operation=null;
       if(!valid)throw Error('integrity');
       sources.set(path,name);
       admitted();
-      await inform('Downloading updates · '+(++transferred)+'/'+total+' files');
+      verifiedCount++;transferred++;
+      // Keep every visible tick, but avoid one additional disk write per asset.
+      await inform('Downloading updates · '+transferred+'/'+total+' files',false,transferred%100===0||transferred===total);
     }
     // Retain the installed app's start alias for older clients.
     operation='saving the start page';
@@ -310,7 +341,10 @@ async function update(queue=true) {
   } catch(error) {
     if(epoch!==admissionEpoch)return;
     const current=await state().catch(()=>null);
-    if(operation)await inform((current&&!current.locked?'Ready offline · ':'')+storageFailure(error,operation),true);
+    if(operation){
+      const detail=quotaRefusal(error)?' '+await storageDetail(error,failedFile,verifiedCount,packCount):'';
+      if(epoch===admissionEpoch)await inform((current&&!current.locked?'Ready offline · ':'')+storageFailure(error,operation)+detail,true);
+    }
     else await inform(current&&!current.locked?'Ready offline · update will retry':'Download incomplete · reconnect to finish');
   } finally {
     working = false;

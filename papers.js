@@ -314,6 +314,11 @@
   const singlePaper = () => (!$('papers-past-paper').disabled && $('papers-past-paper').value) || '';
   function refreshOrder() {
     const select = $('papers-order'), paper = singlePaper();
+    const difficulty = select.querySelector('option[value="difficulty"]');
+    if (activeDraft === 'exam') {
+      if (select.value === 'difficulty') select.value = 'selection';
+      difficulty?.remove();
+    } else if (!difficulty) select.add(new Option('By difficulty', 'difficulty'), select.options[2] || null);
     let option = select.querySelector('option[value="paper"]');
     if (paper && !option) {
       option = document.createElement('option'); option.value = 'paper'; option.textContent = 'In paper order'; select.append(option);
@@ -321,6 +326,11 @@
       if (select.value === 'paper') select.value = 'topic';
       option.remove();
     }
+  }
+  function difficultyOrder(a, b) {
+    const marks = row => Number.isInteger(row.marks) && row.marks > 0 ? row.marks : Infinity;
+    return levels.indexOf(a.difficulty) - levels.indexOf(b.difficulty)
+      || marks(a) - marks(b) || selectionOrder.indexOf(a.id) - selectionOrder.indexOf(b.id);
   }
   function paperOrder(a, b) {
     const paper = singlePaper(), inA = a.paperId === paper, inB = b.paperId === paper;
@@ -380,6 +390,7 @@
     const ordered = [...selected];
     if ($('papers-order').value === 'topic') ordered.sort((a,b) => orderedChapter(a).rank - orderedChapter(b).rank);
     if ($('papers-order').value === 'paper') ordered.sort(paperOrder);
+    if ($('papers-order').value === 'difficulty') ordered.sort(difficultyOrder);
     return Object.freeze(ordered.map(row => Object.freeze({...row, printChapter: orderedChapter(row)})));
   }
   // Narrow hook for the teacher-only exam paper (papers-exam.js), which uses the same selection.
@@ -647,6 +658,7 @@
     if ($('papers-order').value === 'selection') selected.sort((a,b) => selectionOrder.indexOf(a.id)-selectionOrder.indexOf(b.id));
     if ($('papers-order').value === 'topic') selected.sort((a, b) => orderedChapter(a).rank - orderedChapter(b).rank);
     if ($('papers-order').value === 'paper') selected.sort(paperOrder);
+    if ($('papers-order').value === 'difficulty') selected.sort(difficultyOrder);
     $('papers-selected-count').textContent = selected.length.toLocaleString();
     const known = selected.filter(r => Number.isInteger(r.marks) && r.marks > 0);
     const marks = known.reduce((n, r) => n + r.marks, 0);
@@ -913,7 +925,7 @@
         if (validate && !validate(row)) omitted.push(sourceLabel(row).replace(/^Source: /, '')); else loadedRows.push(row);
       } catch (_) { omitted.push(sourceLabel(descriptor).replace(/^Source: /, '')); }
     }
-    return {rows: loadedRows, omitted, order: ['topic', 'selection', 'paper'].includes(draft?.order) ? draft.order : 'selection'};
+    return {rows: loadedRows, omitted, order: ['topic', 'selection', 'paper', 'difficulty'].includes(draft?.order) ? draft.order : 'selection'};
   }
   function omittedNote(omitted, where) {
     return omitted.length ? ` ${omitted.length === 1 ? 'One saved question was' : `${omitted.length} saved questions were`} omitted from ${where} because ${omitted.length === 1 ? 'it is' : 'they are'} no longer usable there: ${omitted.join('; ')}.` : '';
@@ -931,7 +943,9 @@
       if (operation !== controller) return false;
       operation = null;
       selected = result.rows; selectionOrder = result.rows.map(row => row.id);
-      if ([...$('papers-order').options].some(option => option.value === result.order)) $('papers-order').value = result.order;
+      refreshOrder();
+      $('papers-order').value = [...$('papers-order').options].some(option => option.value === result.order)
+        ? result.order : 'selection';
       updateSelection(false);
       status((name === 'exam' ? `Exam draft: ${plural(selected.length, 'question')}.` : `Practice paper: ${plural(selected.length, 'question')}.`) + omittedNote(result.omitted, name === 'exam' ? 'the exam draft' : 'the practice paper'));
       return true;
@@ -1169,7 +1183,7 @@
     refreshBooks(saved?.book);
     refreshPapers(saved?.pastPaper);
     refreshOrder();
-    if (saved?.order === 'selection' || (saved?.order === 'paper' && singlePaper())) $('papers-order').value = saved.order;
+    if ((saved?.order === 'difficulty' && activeDraft === 'practice') || saved?.order === 'selection' || (saved?.order === 'paper' && singlePaper())) $('papers-order').value = saved.order;
     const migrated = saved && saved.version < 3 && (saved.topic || saved.topics?.length || saved.skills?.length);
     if (migrated) $('papers-selection-note').textContent = 'The old topic or skill restriction has been reset for textbook topics. Your saved paper is kept.';
     chosenTopics = new Set((Array.isArray(saved?.chapters) ? saved.chapters : [])

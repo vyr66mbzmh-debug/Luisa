@@ -1,20 +1,20 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.34 -->
-## Luisa v1.34 handoff
+<!-- LUISA-REPORT-HANDOFF v1.35 -->
+## Luisa v1.35 handoff
 
-Your paper shows the source, question number, marks in square brackets and small chillies together when space allows.
+Choose By difficulty in Your paper to start with the easiest questions. Within each level, questions worth fewer marks come first.
 
-Chillies replace written difficulty ratings. Screen readers still announce each level. Filters and saved papers keep their existing ratings.
+Offline updates retry a refused file write using the verified download and keep saved progress.
 
-See [issue #275](https://github.com/vyr66mbzmh-debug/Luisa/issues/275) for verification and publication evidence. Token counts unavailable.
+The release email includes Further Mechanics 1 and Further Statistics 1.
+
+See [issue #277](https://github.com/vyr66mbzmh-debug/Luisa/issues/277) for verification and publication evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
-## Next release requirements · v1.35
+## Release checks for v1.35 (#277)
 
-P135-01 in [issue #277](https://github.com/vyr66mbzmh-debug/Luisa/issues/277) is planned only. Add By difficulty to the pupil question order menu. Sort by increasing difficulty, then increasing marks within each group. Preserve selection order for ties and put unknown totals last within their group unless directed otherwise.
-
-OPS-002 remains in force. Keep only the latest verified deployment on ADA after release checks. The v1.34 verification found one active release and no staging folders or deployment archives in the release directory.
+Check the pupil difficulty order through preview, print and restore. Compare Further Mechanics 1 and Further Statistics 1 against their per-file review hashes in the owner email. Keep physical board checks (#228 and #91) separate from browser automation. If a quota warning recurs, record the verified count, size and fingerprint locally. Never clear the existing offline pack to test recovery. OPS-002 requires only the latest verified release on ADA. Follow the guarded connection procedure in the release runbook.
 
 ## Release checks for v1.33 (#273)
 

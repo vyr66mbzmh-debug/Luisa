@@ -39,6 +39,18 @@ class ReleaseReportTests(unittest.TestCase):
         (self.root / 'HANDOFF.md').write_text(HANDOFF)
         (self.root / 'development-progress.html').write_text(LEGACY_PAGE)
 
+    def test_further_tables_P135(self):
+        page = (ROOT / 'development-progress.html').read_text()
+        body = report.colour_resource_links(page, ROOT)
+        for title, count in [('Further Mechanics 1',5), ('Further Statistics 1',8)]:
+            table = body.split('<h2>'+title+'</h2><table>')[1].split('</table>')[0]
+            self.assertEqual(re.findall(r'<tr><td>([0-9]+)\.',table), [str(i+1) for i in range(count)])
+            self.assertEqual(table.count('title="Reviewed"') + table.count('title="Awaiting review"'), count*3)
+            self.assertNotRegex(table, r'title="(?:Reviewed|Awaiting review)"[^>]*>Textbook')
+        self.assertEqual(body.count('class="chapter-links"'), page.count('class="chapter-links"')+13)
+        self.assertIn('chapter=1&amp;slide=1" title="Reviewed"', body)
+        self.assertNotIn('<h2>Further Statistics 1</h2>', page)
+
     def test_build_replaces_legacy_handoff_with_exactly_one_correct_block(self):
         text = report.build(self.root)
         self.assertEqual(report.check(self.root), [])
