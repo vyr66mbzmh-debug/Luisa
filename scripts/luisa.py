@@ -536,6 +536,19 @@ def compact_pages_upload(directory, file_limit=20000):
                 aliases[name] = named_booklets[key]
                 if physical_count - len(aliases) + 1 <= file_limit:
                     break
+    # Keep headroom for subsequent releases. The named printout remains
+    # a physical file, so these extra aliases never form a redirect chain.
+    if file_limit == 20000 and physical_count - len(aliases) + 1 > 19900:
+        originals = {info['sha256']: path for path, info in manifest['files'].items()
+                     if re.fullmatch(r'printouts/named/[a-zA-Z0-9_. -]+\.pdf', path)}
+        for name, info in sorted(manifest['files'].items()):
+            if not re.fullmatch(r'resources/skill-solutions/[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+\.pdf', name):
+                continue
+            target = originals.get(info['sha256'])
+            if target and info == manifest['files'][target]:
+                aliases[name] = target
+            if physical_count - len(aliases) + 1 <= 19900:
+                break
     pdf_count = len(aliases) - image_count
     if physical_count - len(aliases) + bool(aliases) > file_limit:
         # A diagram can contain relative links. Only share identical SVGs in the same directory.

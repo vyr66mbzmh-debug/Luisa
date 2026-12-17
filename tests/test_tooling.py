@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,6 +25,27 @@ class ToolingAcceptance(unittest.TestCase):
             with self.subTest(staff=staff):
                 output = app.student_content('release.json', metadata, set(), set(), ROOT, staff=staff)
                 self.assertNotIn('challengesOrigin', json.loads(output))
+
+    def test_pages_keeps_headroom_with_identical_skill_pdfs(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            target = 'printouts/named/Topic answers.pdf'
+            alias = 'resources/skill-solutions/pure/answers.pdf'
+            distinct = 'resources/skill-solutions/pure/other.pdf'
+            files = {}
+            for path, body in [(target, b'answers'), (alias, b'answers'), (distinct, b'other')]:
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_bytes(body)
+                files[path] = dict(sha256=hashlib.sha256(body).hexdigest(), bytes=len(body))
+            manifest = root / 'build-manifest.json'
+            manifest.write_text(json.dumps(dict(edition='owner', files=files)))
+            with patch.object(Path, 'rglob', return_value=[manifest] * 19901):
+                app.compact_pages_upload(root)
+            self.assertEqual((root / '_redirects').read_text(),
+                             f'/{alias} /printouts/named/Topic%20answers.pdf 200\n')
+            self.assertFalse((root / alias).exists())
+            self.assertEqual((root / target).read_bytes(), b'answers')
+            self.assertEqual((root / distinct).read_bytes(), b'other')
 
     def test_pages_reuses_identical_numbered_booklets_in_the_same_directory(self):
         with tempfile.TemporaryDirectory() as d:

@@ -9344,6 +9344,93 @@
       ],
       "implementation": "implemented",
       "verification": "agent_checked"
+    },
+    {
+      "id": "P135-01",
+      "requirement": "Add By difficulty to Question order in the pupil edition of Your paper.",
+      "scope": "v1.35 pupil paper builder",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #277",
+      "acceptance": [
+        "Keep As selected and Group by topic. Preserve the conditional In paper order option and existing teacher exam controls.",
+        "Sort from one to four chillies, then by ascending marks inside each rating. Keep the original selection order and put unknown totals last within their rating.",
+        "Check numbering, preview, print, answers and restored papers agree. Returning to As selected recovers the selection order. Preserve question identities and existing ratings."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/277",
+        "tests/test_papers_selection.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "OPS-071",
+      "scope": "ADA publishing",
+      "requirement": "Gate ADA operations on fresh authenticated SSH from the publishing environment. Keep connection recovery distinct from publication.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "origin": "Owner, GitHub issue #257",
+      "acceptance": [
+        "Verify the installed private helper and match the configured destination. Stop on any non-ready or malformed result.",
+        "Use the approved stable network. Only a qualifying network failure and no competing transfer permit one documented recovery. Respect the cooldown and existing authentication and host trust.",
+        "Inspect partial deployments, verify the running revision and check actual staff and pupil functionality separately from connectivity."
+      ],
+      "evidence": [
+        "GitHub issue #257",
+        "docs/agentic/RELEASE-RUNBOOK.md",
+        "tests/test_ada_connection_gate.py"
+      ]
+    },
+    {
+      "id": "P135-02",
+      "scope": "Offline updates",
+      "requirement": "Recover from transient browser cache refusals while preserving verified files and the last ready pack.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "origin": "Owner, GitHub #277",
+      "acceptance": [
+        "Verify byte integrity before and after a write. Retry a refused write without another network request.",
+        "Report failed writes with local diagnostic details and saved progress. Preserve account boundaries, pins and real quota handling.",
+        "Measure changed-only transfers and test offline PDF links. Track physical board verification separately under #228 and #91."
+      ],
+      "evidence": [
+        "GitHub issue #277",
+        "tests/automatic_offline_browser.py"
+      ]
+    },
+    {
+      "id": "P135-03",
+      "scope": "Owner release email",
+      "requirement": "Include Further Mechanics 1 and Further Statistics 1 chapter tables in textbook order.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner, GitHub #277",
+      "acceptance": [
+        "Show five and eight rows respectively. Colour slides, booklet and solutions only from matching evidence. Leave other resource links unchanged."
+      ],
+      "evidence": [
+        "GitHub issue #277",
+        "tests/test_release_report.py"
+      ]
+    },
+    {
+      "id": "P135-04",
+      "scope": "Cloudflare Pages",
+      "requirement": "Provide headroom in the Pages package and check deployment failures.",
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "origin": "Owner, GitHub #277",
+      "acceptance": [
+        "Keep all public destinations. Verify redirects, file counts and manifest integrity. Preserve release checks."
+      ],
+      "evidence": [
+        "GitHub issue #277",
+        "tests/test_tooling.py"
+      ]
     }
   ]
 }

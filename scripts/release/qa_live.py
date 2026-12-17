@@ -414,7 +414,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     assert p.locator('[data-remove]').evaluate_all('ns=>ns.map(n=>n.dataset.remove)') == expected
     print_paper('pure2-whole', 'one', True, '[3 Marks]', expected)
     order_opts = lambda: p.locator('#papers-order option').evaluate_all('ns=>ns.map(n=>[n.value,n.textContent])')
-    assert order_opts() == [['topic', 'Group by topic'], ['selection', 'As selected'], ['paper', 'In paper order']], order_opts()
+    assert order_opts() == [['topic', 'Group by topic'], ['selection', 'As selected'], ['difficulty', 'By difficulty'], ['paper', 'In paper order']], order_opts()
     p.locator('#papers-count').fill('15')
     p.locator('#papers-generate').click()
     expect(p.locator('#papers-cancel')).to_be_hidden(timeout=90000)
@@ -487,7 +487,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     print_paper('mixed', 'one', True, '[7 Marks]')
     p.locator('#papers-clear').click()
     p.locator('#papers-past-paper').select_option('')
-    assert len(order_opts()) == 2 and p.locator('#papers-order').input_value() == 'topic'
+    assert len(order_opts()) == 3 and p.locator('#papers-order').input_value() == 'topic'
     p.locator('#papers-source-past-papers').uncheck()
     p.locator('#papers-source-exam-style').check()
     select_levels(p, 'difficult')

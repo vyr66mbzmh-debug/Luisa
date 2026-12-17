@@ -163,11 +163,46 @@ def check(root=ROOT):
     return errors
 
 
+def add_further_tables(page, root, records):
+    """Email-only rows. Each file earns its own colour from the subject audit."""
+    catalogue = json.loads((root / 'teaching-catalogue.js').read_text().split('=', 1)[1].strip().rstrip(';'))
+    tables = []
+    for book, title, count in [('further-mechanics-1', 'Further Mechanics 1', 5),
+                               ('further-statistics-1', 'Further Statistics 1', 8)]:
+        chapters = sorted(catalogue[book]['chapters'], key=lambda ch: ch['number'])
+        if [ch['number'] for ch in chapters] != list(range(1, count+1)):
+            raise ValueError(f'Check the {title} chapter list')
+        evidence = json.loads((root / f'docs/evidence/{book}.json').read_text())['files']
+        base = f'resources/teaching/v003/{book}/'
+        rows = []
+        for chapter in chapters:
+            number = chapter['number']
+            links = []
+            for key, label in [('slides','Slides'), ('booklet','Booklet'), ('solutions','Solutions'),
+                               ('pdf','Textbook'), ('practice','Practice chapter')]:
+                url = chapter.get(key)
+                if not url:
+                    if key in ('slides', 'booklet', 'solutions'):
+                        raise ValueError(f'Missing {title} chapter {number} {key}')
+                    continue
+                if key in ('slides', 'booklet', 'solutions'):
+                    path = f'{base}chapter-{number:02}.json' if key == 'slides' else url
+                    if not path.startswith(base) or not (root / path).is_file():
+                        raise ValueError(f'Invalid {title} chapter {number} {key}')
+                    records.setdefault(url, dict(path=path, sha256=evidence.get(path[len(base):])))
+                links.append(f'<a href="{html.escape(url)}">{label}</a>')
+            rows.append(f'<tr><td>{number}. {html.escape(chapter["title"])}</td>'
+                        f'<td><span class="chapter-links">{" · ".join(links)}</span></td></tr>')
+        tables.append(f'<h2>{title}</h2><table>{"".join(rows)}</table>')
+    return page.replace('<!-- LUISA-FULL-HANDOFF', ''.join(tables) + '<!-- LUISA-FULL-HANDOFF', 1)
+
+
 def colour_resource_links(page, root):
     """Apply the teaching review colours only to chapter links in the HTML email."""
     if '<span class="chapter-links">' not in page:
         return page
     records = json.loads((root / 'docs/evidence/teaching-resource-reviews.json').read_text())
+    page = add_further_tables(page, root, records)
     def colour(link):
         record = records.get(html.unescape(link[1]))
         reviewed = False

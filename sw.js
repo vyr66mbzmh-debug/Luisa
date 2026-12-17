@@ -115,7 +115,12 @@ async function download(ids,send,all=false){
   if(bytes.byteLength!==info.bytes||await hash(bytes)!==info.sha256)throw Error('The release changed or a file was incomplete. Retry when online. Previous downloads are unchanged.');
   const headers=new Headers(r.headers);
   headers.delete('content-encoding');headers.delete('transfer-encoding');headers.set('Content-Length',String(bytes.byteLength));
-  await cache.put(url,new Response(bytes,{headers}));
+  try{await cache.put(url,new Response(bytes,{headers}));}
+  catch(error){
+   if(error.name!=='QuotaExceededError')throw error;
+   headers.delete('Vary');
+   await cache.put(url,new Response(bytes,{headers}));
+  }
   if(!await valid(await cache.match(url),info))throw Error('Download verification failed.');
   sources.set(path,shell);done+=bytes.byteLength;filesDone++;
   await send({type:'progress',done,total,file:path,filesDone,filesTotal});

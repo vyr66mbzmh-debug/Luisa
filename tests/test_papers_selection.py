@@ -595,6 +595,36 @@ class PapersSelection(unittest.TestCase):
         self.assertTrue(lists.evaluate("c => [...c.querySelectorAll('.katex-html')].every(n => n.getBoundingClientRect().right <= c.getBoundingClientRect().right + 1)"))
         self.assertTrue(card.evaluate("c => [...c.querySelectorAll('table')].every(t => t.closest('.math-table').getBoundingClientRect().right <= c.getBoundingClientRect().right + 1)"))
 
+    def test_pupil_difficulty_order_P135(self):
+        self.generate(9)
+        original = self.selection_ids()
+        # Exercise equal and unknown marks independently of changes in the bank.
+        self.page.evaluate("""() => {
+          const b=LUISA_PAPERS_BUILDER, marks=[7,5,null,6,1,3,5,8,1], levels=[3,1,0,2,0,1,1,3,1];
+          b.arrange(b.snapshot().map((q,i)=>({...q,marks:marks[i],difficulty:LuisaDifficulty.levels[levels[i]]})));
+        }""")
+        order = self.page.locator('#papers-order')
+        order.select_option('topic')
+        order.select_option(label='By difficulty')
+        expected = [original[i] for i in [4,2,8,5,1,6,3,0,7]]
+        self.assertEqual(self.selection_ids(), expected)
+        self.page.locator('#papers-print').click()
+        self.page.wait_for_function("window.testPaperSnapshot?.length === 9")
+        self.assertEqual(self.page.evaluate('testPaperSnapshot.map(q=>q.id)'), expected)
+        order.select_option('selection')
+        self.assertEqual(self.selection_ids(), original)
+        # Persist real data across reload, preserving the underlying manual order.
+        self.page.reload()
+        self.page.wait_for_function("document.querySelectorAll('[data-remove]').length===9")
+        order.select_option('difficulty')
+        real_order = self.selection_ids()
+        self.page.reload()
+        self.page.wait_for_function("document.querySelectorAll('[data-remove]').length===9")
+        self.assertEqual(order.input_value(), 'difficulty')
+        self.assertEqual(self.selection_ids(), real_order)
+        order.select_option('selection')
+        self.assertEqual(self.selection_ids(), original)
+
     def test_inline_rating_P134(self):
         self.page.unroute('**/madas-catalogue.json')
         self.page.evaluate("""() => sessionStorage.setItem('luisa-papers-v1',
@@ -1412,12 +1442,12 @@ class PapersSelection(unittest.TestCase):
         self.page.reload()
         self.page.wait_for_function(f"document.querySelectorAll('#papers-past-paper option').length === {PAPER_OPTIONS}")
         order_options = lambda: self.page.locator('#papers-order option').evaluate_all('nodes=>nodes.map(n=>[n.value,n.textContent])')
-        self.assertEqual(order_options(), [['topic', 'Group by topic'], ['selection', 'As selected']])
+        self.assertEqual(order_options(), [['topic', 'Group by topic'], ['selection', 'As selected'], ['difficulty', 'By difficulty']])
         self.page.locator('#papers-source-practice').uncheck()
         self.page.locator('#papers-source-exam-style').uncheck()
         p1, p2 = 'exam/edexcel-9ma0-01-2025-june/', 'exam/edexcel-9ma0-02-2025-june/'
         self.page.locator('#papers-past-paper').select_option('edexcel-9ma0-02-2025-june')
-        self.assertEqual(order_options(), [['topic', 'Group by topic'], ['selection', 'As selected'], ['paper', 'In paper order']])
+        self.assertEqual(order_options(), [['topic', 'Group by topic'], ['selection', 'As selected'], ['difficulty', 'By difficulty'], ['paper', 'In paper order']])
         self.page.locator('#papers-order').select_option('selection')
         self.generate(15)
         shuffled = self.selection_ids()
@@ -1450,12 +1480,12 @@ class PapersSelection(unittest.TestCase):
         self.page.locator('#papers-order').select_option('paper')
         # All past papers removes the option and returns to the default order.
         self.page.locator('#papers-past-paper').select_option('')
-        self.assertEqual(order_options(), [['topic', 'Group by topic'], ['selection', 'As selected']])
+        self.assertEqual(order_options(), [['topic', 'Group by topic'], ['selection', 'As selected'], ['difficulty', 'By difficulty']])
         self.assertEqual(self.page.locator('#papers-order').input_value(), 'topic')
         self.page.reload()
         self.page.wait_for_function("document.querySelector('#papers-status').textContent.includes('restored')")
         self.assertEqual(self.page.locator('#papers-order').input_value(), 'topic')
-        self.assertEqual(len(order_options()), 2)
+        self.assertEqual(len(order_options()), 3)
 
     def paper_options(self):
         return self.page.locator('#papers-past-paper option').evaluate_all('nodes=>nodes.map(n=>n.value)')
