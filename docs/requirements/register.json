@@ -8179,6 +8179,8 @@
         "Plan verified artifact reuse and risk-based tests with full checks on uncertainty. Validate equivalence before replacing any current release check."
       ],
       "evidence": [
+        "GitHub issue #280",
+        "scripts/release/footprint.py",
         "GitHub issue #255",
         "docs/requirements/EFFICIENCY.md",
         "docs/releases/v1.25.json",
@@ -8198,6 +8200,8 @@
         "Benchmark actual available models on accepted examples. Track tokens where measured and record unknowns. Keep full logs outside model context by default."
       ],
       "evidence": [
+        "GitHub issue #280",
+        "scripts/release/brief.py",
         "GitHub issue #255",
         "docs/requirements/EFFICIENCY.md",
         "docs/releases/v1.25.json",
@@ -9430,6 +9434,23 @@
       "evidence": [
         "GitHub issue #277",
         "tests/test_tooling.py"
+      ]
+    },
+    {
+      "id": "P136-01",
+      "scope": "ADA offline storage",
+      "requirement": "Prevent delayed offline operations from recreating a cache after sign-out.",
+      "priority": "P1",
+      "implementation": "in_progress",
+      "verification": "partially_checked",
+      "origin": "Post-merge browser check for #277, GitHub issue #280",
+      "acceptance": [
+        "Private cache reads must not create a store. Revoke an in-flight update on explicit sign-out. Keep expiry, re-admission and changed-file recovery intact."
+      ],
+      "evidence": [
+        "GitHub issue #280",
+        "tests/test_offline_resume.py",
+        "tests/automatic_offline_browser.py"
       ]
     }
   ]

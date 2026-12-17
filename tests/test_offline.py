@@ -31,6 +31,37 @@ class OfflineInventory(unittest.TestCase):
             self.assertIn('Teaching slides',result['packs'][0]['unavailable'])
             self.assertIn('offline-catalogue.json',entries)
 
+    def test_shared_assets_are_scanned_once_and_only_within_a_build(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            entries = self.fixture(root)
+            catalogue = root / 'textbook-catalogue.json'
+            data = json.loads(catalogue.read_text())
+            data['books'][0]['chapters'].append({'id':'2','title':'Two','resources':[]})
+            data['questions'][0]['targets'].append({'book':'test','chapter':'2'})
+            catalogue.write_text(json.dumps(data))
+            detail = root / 'assets/detail.svg'
+            detail.write_text('<svg><image href="diagram.svg"/></svg>')
+            for path in (detail, catalogue):
+                entries[str(path.relative_to(root))] = dict(bytes=path.stat().st_size, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+            reads = []
+            read = Path.read_text
+
+            def traced(path, *args, **kwargs):
+                reads.append(path)
+                return read(path, *args, **kwargs)
+
+            with patch.object(Path, 'read_text', traced):
+                packs = offline.generate(root, entries, 'test')['packs']
+            self.assertEqual(len(packs), 2)
+            for pack in packs:
+                self.assertIn('assets/detail.svg', pack['files'])
+            self.assertEqual(reads.count(detail), 1)
+            detail.write_text('<svg><image href="changed.svg"/></svg>')
+            with self.assertRaisesRegex(ValueError, 'changed.svg'):
+                offline.generate(root, entries, 'test')
+
     def test_im_catalogue_and_figures_are_available_offline(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d); entries = self.fixture(root)
