@@ -9247,6 +9247,23 @@
       ],
       "implementation": "planned",
       "verification": "not_checked"
+    },
+    {
+      "id": "P133-06",
+      "requirement": "Investigate and resolve the recurring Brave offline storage warning on ADA.",
+      "scope": "v1.33 Offline downloads",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Reproduce the reported “Storage is full. Free space to retry the download.” warning in Brave on macOS. Identify the operation that failed and distinguish a browser quota error from lack of disk space or another write failure. A storage estimate alone must never trigger the warning.",
+        "Check for obsolete cache entries before retrying. Never delete the working offline copy, files used by open pages or verified download progress. Provide a clear explanation and a retry action if storage is genuinely unavailable.",
+        "Verify automatic and manual updates in Brave, including interrupted downloads and recovery after a quota failure. Check zero unchanged resource transfers and reuse of verified files across releases on both ADA and Cloudflare under P131-03 and P131-04."
+      ],
+      "evidence": [
+        "GitHub issue #273"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
     }
   ]
 }

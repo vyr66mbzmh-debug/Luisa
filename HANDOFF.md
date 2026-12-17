@@ -14,6 +14,10 @@ Teachers can open Analytics for a class summary and expand a pupil to see questi
 See [issue #271](https://github.com/vyr66mbzmh-debug/Luisa/issues/271) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## Brave offline warning for v1.33 (#273)
+
+P133-06 is open. The exact reported message comes from the ADA offline worker catch block in student_server/room-sw.js. It groups quota and disk errors together. The failing operation is unknown. Reproduce in Brave and verify recovery without losing verified downloads.
+
 ## Difficulty draft for v1.33 (#273)
 
 Owner clarification. Visible difficulty words belong only in Build a paper. Elsewhere show chillies alone with accessible labels. Retire Unclassified after complete coverage and legacy filter checks. The draft flags 406 questions for targeted review. No runtime changes.
