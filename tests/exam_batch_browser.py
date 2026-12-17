@@ -116,7 +116,14 @@ class TeacherBatch(unittest.TestCase):
             self.assertEqual(field.input_value(),'Maths Assessment')
             field.fill('My exam')
             topics.nth(1).evaluate("e=>e.click()")
-            self.assertEqual(field.input_value(),'My exam')
+            titles=p.evaluate("LUISA_PAPERS_BUILDER.topicTitles()")
+            self.assertEqual(field.input_value(),' and '.join(titles)+' test')
+            field.fill('Override')
+            p.fill('#papers-exam-year','Custom')
+            self.assertEqual(field.input_value(),'Override')
+            topics.first.evaluate("e=>e.click()")
+            self.assertTrue(field.input_value().endswith(' topic test'))
+            self.assertEqual(p.input_value('#papers-exam-year'),'Custom')
 
     def test_history_mix_reuse(self):
         with self.context.new_page() as p:
@@ -264,6 +271,33 @@ class TeacherBatch(unittest.TestCase):
         p.route('**/preferences',lambda r:r.fulfill(status=204))
         p.route('**/question-history',lambda r:r.fulfill(json=dict(personal={},coverage={},positions={},**history)))
 
+    def test_independent_views_and_analytics(self):
+        with self.browser.new_context(service_workers='block') as context, context.new_page() as p:
+            p.set_default_timeout(10000)
+            group=dict(code='L6-Ma-1e',label='L6e')
+            self.route_teacher(p,classes=[group],lesson='day:1',suggested=group['code'])
+            stamp='2025-04-01T12:00:00Z'
+            people=[dict(name='LUISA TEST',seen={'original':stamp,'copy':stamp}),dict(name='Other',seen={})]
+            p.route('**/class-activity',lambda r:r.fulfill(json={'classes':[dict(**group,pupils=people)]}))
+            p.add_init_script("""window.addEventListener('DOMContentLoaded',()=>LuisaHistory.registerAliases([['original','copy']]))""")
+            p.goto(f'http://127.0.0.1:{self.server.server_port}/papers.html')
+            p.wait_for_function("typeof LuisaHistory!=='undefined'&&LuisaHistory.independent('copy')===1")
+            p.evaluate("""()=>{
+              const el=document.createElement('div');document.body.append(el);
+              LuisaHistory.badge(el,el,'original',()=>{});
+            }""")
+            expect(p.locator('body > div > .activity-count')).to_have_text('1')
+            p.get_by_role('button',name='Analytics',exact=True).click()
+            expect(p.locator('.activity-metrics strong')).to_have_text(['1 / 2','1','1','0'])
+            p.locator('.activity-sheet summary').first.click()
+            expect(p.locator('.activity-sheet details[open] p')).to_have_count(1)
+            p.locator('.activity-sheet select').select_option('7')
+            expect(p.locator('.activity-metrics strong')).to_have_text(['0 / 2','0','0','0'])
+            self.assertNotIn('LUISA TEST',p.evaluate('JSON.stringify([localStorage,sessionStorage])'))
+            p.locator('.activity-sheet button').first.click()
+            p.locator('#paper-classes').get_by_role('button',name='General').click()
+            expect(p.locator('.activity-count')).to_have_count(0)
+
     def test_active_class_defaults_and_preview(self):
         with self.browser.new_context(service_workers='block') as context, context.new_page() as p:
             p.set_default_timeout(12000)
@@ -299,6 +333,7 @@ class TeacherBatch(unittest.TestCase):
                 expect(win.locator('.exam-title')).to_have_text('U6 Maths Assessment')
                 expect(win.locator('.exam-code')).to_have_count(0)
                 expect(p.locator('#archives article')).to_have_count(1)
+                expect(p.locator('#archives article small')).to_contain_text('U6Y')
             finally:
                 preview.value.close()
             expect(picker.locator('option')).to_have_count(0)
@@ -317,7 +352,13 @@ class TeacherBatch(unittest.TestCase):
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients()[0].name'),'Example Wood')
             p.fill('#papers-exam-year','Custom')
             picker.select_option('U6-Ma-5Y')
+            expect(year).to_have_value('U6')
+            year.fill('Custom')
             choose('L6e')
+            expect(year).to_have_value('L6')
+            picker.select_option('U6-Ma-5Y')
+            expect(year).to_have_value('U6')
+            year.fill('Custom')
             p.click('#class-open')
             p.click('#class-open')
             expect(picker).to_have_value('U6-Ma-5Y')
@@ -326,7 +367,7 @@ class TeacherBatch(unittest.TestCase):
             p.locator('#class-choices input').last.uncheck()
             choose('General')
             expect(p.locator('#class-picked button')).to_have_count(0)
-            expect(year).to_have_value('Custom')
+            expect(year).to_have_value('')
             choose('L6e')
             p.click('#papers-clear')
             expect(year).to_have_value('L6')
@@ -368,7 +409,7 @@ class TeacherBatch(unittest.TestCase):
             p.select_option('#exam-class','U6B')
             p.locator('#class-choices label',has_text='Test').locator('input').uncheck()
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(p=>p.number)'),['00123'])
-            self.assertEqual(p.input_value('#papers-exam-year'),'Custom year')
+            self.assertEqual(p.input_value('#papers-exam-year'),'L6')
             p.click('#class-clear')
             self.assertEqual(p.evaluate('LuisaClassPrint.recipients()'),[])
 
@@ -401,6 +442,7 @@ class TeacherBatch(unittest.TestCase):
             c.execute("""INSERT INTO picker_classes(code,label,teachers) VALUES('L6-Ma-1x','L6X','["tt"]')""")
             c.execute("INSERT INTO picker_pupils(number,preferred,initials) VALUES('00123','Example','AB')")
             c.execute("INSERT INTO picker_members VALUES('L6-Ma-1x','00123')")
+            c.execute("INSERT INTO pupil_question_state VALUES('00123','seen','sample','2026-01-01T10:00:00Z')")
         teacher,result=f.sign_in('tt','Synthetic-teacher-example')
         self.assertEqual(result.location,'/')
         def fixture(route):
@@ -431,6 +473,15 @@ class TeacherBatch(unittest.TestCase):
             expect(p.locator('#papers-exam-year')).to_have_value('U6')
             p.locator('#paper-classes').get_by_role('button',name='L6x').click()
             expect(p.locator('#papers-exam-year')).to_have_value('L6')
+            p.evaluate("window.addEventListener('message',e=>{if(e.data.type==='luisa-counts')window.shared=e.data})")
+            p.fill('#papers-exam-year','Lower Sixth')
+            with p.expect_popup() as bridge:
+                p.get_by_role('button',name='Connect class counts').click()
+            bridge.value.click('#allow',timeout=8000)
+            p.wait_for_function("LuisaHistory.independent('sample')===1")
+            self.assertEqual(p.evaluate('window.shared.classes[0]'),
+                dict(label='L6X',code='L6-Ma-1x',size=1,counts={'sample':1}))
+            expect(p.get_by_role('button',name='Analytics',exact=True)).to_be_visible()
             with p.expect_popup() as opener:
                 p.click('#class-open')
             confirm=opener.value
@@ -438,6 +489,7 @@ class TeacherBatch(unittest.TestCase):
             self.assertTrue(p.is_hidden('#class-controls'))
             confirm.click('#allow')
             expect(p.locator('#exam-class')).to_have_value('L6-Ma-1x')
+            expect(p.locator('#papers-exam-year')).to_have_value('Lower Sixth')
             p.locator('#paper-classes').get_by_role('button',name='u6c').click()
             expect(p.locator('#exam-class')).to_have_value('')
             expect(p.locator('#papers-exam-year')).to_have_value('U6')

@@ -206,7 +206,7 @@ def student_restricted_pdfs(root):
 
 LIBRARY_PAGES = {'index.html', 'textbook-view.html', 'teaching-chapters.html', 'papers.html'}
 # PAP-065C: the exam paper is a teacher-only feature; pupil builds omit its files and controls.
-TEACHER_ONLY_FILES = {'papers-exam.js', 'papers-exam.css', 'papers-exam-class.js', 'papers-exam-export.js'}
+TEACHER_ONLY_FILES = {'class-activity.js', 'papers-exam.js', 'papers-exam.css', 'papers-exam-class.js', 'papers-exam-export.js'}
 PREFERENCES_META = ('<meta name="luisa-preferences" content="ada" data-csrf="__LUISA_SESSION_CSRF__" '
                     'data-scope="__LUISA_TAB_SCOPE__" data-default-course="__LUISA_DEFAULT_COURSE__" '
                     'data-modules="__LUISA_PREFERENCE_MODULES__" data-state="__LUISA_PREFERENCES__">')

@@ -9,7 +9,19 @@
   let classes=[],mode=0,loading=false,edited=false,lastClass;
   const active=()=>window.LuisaHistory.currentClass();
   const activeYear=()=>active().match(/^[LU]6/i)?.[0].toUpperCase()||'';
-  const setYear=year=>document.dispatchEvent(new CustomEvent('luisa-exam-year',{detail:year}));
+  function summaryClasses(){
+    const codes=new Set([...selected.values()].map(p=>p.group));
+    if(mode===1)for(const code of checked)codes.add(code);
+    if(!mode&&cls())codes.add(cls().code);
+    return [...codes].sort();
+  }
+  function setYear(year){
+    // Connecting the owner picker can expand a short label into an ISAMS code.
+    // This is still the same class and must keep any manual year.
+    const group=!mode&&cls()&&!direct&&cls().label.toLowerCase()===active().toLowerCase()
+      ?active():summaryClasses().join(',')||active();
+    document.dispatchEvent(new CustomEvent('luisa-exam-year',{detail:{year,group}}));
+  }
   const notice=t=>{$('class-note').textContent=t};
   const on=(id,event,cb)=>$(id).addEventListener(event,cb);
   const cls=()=>classes.find(g=>g.code===$('exam-class').value);
@@ -29,13 +41,15 @@
     $('exam-class').value=group?.code||'';
     for(const p of group?.members||[])mark(group,p,true);
   }
+  let fromPicker=false;
   function syncClass(force=false){
     const code=active();
     if(!force&&lastClass===code)return;
+    // Explicit changes of the top class control also retarget a single-class paper.
+    if(!force&&lastClass!==undefined&&!mode&&!fromPicker)edited=false;
     lastClass=code;
     if(!classes.length){setYear(activeYear());return}
-    // The timetable and the top buttons supply defaults only. Never replace
-    // a teacher's chosen class, individual pupils or mixed-year selection.
+    // Never silently replace a custom list of individuals or multiple classes.
     if(!mode&&!edited){
       const group=classes.find(g=>g.code===code);
       // The public owner edition has short display labels instead of ISAMS codes.
@@ -179,12 +193,14 @@
     if(!mode){
       const group=cls();
       selectClass(group);
-      document.dispatchEvent(new CustomEvent('luisa-history-class',{detail:group&&{code:group.code,label:group.label}}));
+      fromPicker=true;
+      try{document.dispatchEvent(new CustomEvent('luisa-history-class',{detail:group&&{code:group.code,label:group.label}}))}
+      finally{fromPicker=false}
     }
     $('class-find').value='';draw();
   });
   on('class-find','input',draw);on('class-personal','change',draw);on('class-clear','click',()=>clearSelection());
-  window.LuisaClassPrint={syncClass,reset(){clearSelection(false);syncClass(true)},recipients(){
+  window.LuisaClassPrint={syncClass,summaryClasses,reset(){clearSelection(false);syncClass(true)},recipients(){
     if(!$('class-personal').checked)return [];
     if(!selected.size)throw Error('Choose pupils for individual papers or untick the option.');
     return [...selected.values()].map(p=>{

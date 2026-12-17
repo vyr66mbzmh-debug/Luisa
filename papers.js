@@ -73,6 +73,7 @@
     for(const item of entries.slice(0,archiveLimit)){
       const row=element('article'),s=item.state,info=element('div');
       info.append(element('strong',archive.number(item)+' · '+item.label),element('small',[
+        (item.exam?.classCodes||s.historyClass||'').split(',').filter(Boolean).map(archive.classLabel).join(', '),
         new Date(item.date).toLocaleDateString('en-GB'),s.selected.length+' question'+(s.selected.length===1?'':'s'),
         s.book?.split('/').pop(),s.pastPaper,(s.chapters||[]).map(k=>chapters.get(k)?.title).filter(Boolean).join(', '),
         Object.keys(s.sources||{}).filter(k=>s.sources[k]).join(', '),
@@ -373,6 +374,7 @@
   }
   // Narrow hook for the teacher-only exam paper (papers-exam.js), which uses the same selection.
   window.LUISA_PAPERS_BUILDER = Object.freeze({
+    topicKey: () => started ? JSON.stringify([...chosenTopics].sort()) : null,
     topicTitles: () => [...chosenTopics].map(key=>chapters.get(key)?.title).filter(Boolean),
     sample, mixed:()=>chosenLevels.size>1&&chosenLevels.size<levels.length,
     capturePreview, snapshot: printSnapshot, busy: () => Boolean(operation) || printing, status,
@@ -1101,7 +1103,7 @@
     await archive.ready;
     restorePreviews();
     archive.registerAliases([...migrations,...catalogue.map(row=>[row.id,identity(row)])]);
-    archive.mountClasses($('paper-classes'),()=>{refreshFilters();updateSelection(false)});
+    archive.mountClasses($('paper-classes'),()=>{refreshFilters();updateSelection(false)},catalogue,sourceLabel);
     setupLevels();
     $('skip-used').onchange=refreshFilters;
     let saved = null;

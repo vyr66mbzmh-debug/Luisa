@@ -471,4 +471,8 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-p131-05'></a>P131-05 | Put Log off at the extreme top right of every signed-in page, including the Luisa home page and all Maths Challenges pages. | v1.31 Navigation and account controls | implemented | agent_checked |
 | <a name='req-p131-06'></a>P131-06 | Remove the class name randomiser from the Pirate Game and move the username and Log off to the top right. | v1.31 Navigation and account controls | implemented | agent_checked |
 | <a name='req-p131-07'></a>P131-07 | Add the approved golden back chevron beside the logo on every Luisa banner except the main home page. | v1.31 Navigation and account controls | implemented | agent_checked |
-| <a name='req-p132-01'></a>P132-01 | In Build a paper, reset Year group from the newly selected class every time the teacher changes class. Allow a manual override afterwards. | v1.32 Teacher papers | planned | not_checked |
+| <a name='req-p132-01'></a>P132-01 | In Build a paper, reset Year group from the newly selected class every time the teacher changes class. Allow a manual override afterwards. | v1.32 Teacher papers | implemented | agent_checked |
+| <a name='req-p132-02'></a>P132-02 | Reset the teacher paper title whenever the topic selection changes. | v1.32 Teacher papers and analytics | implemented | agent_checked |
+| <a name='req-p132-03'></a>P132-03 | Show the number of distinct pupils in the active class who have independently viewed each full solution. | v1.32 Teacher papers and analytics | implemented | agent_checked |
+| <a name='req-p132-04'></a>P132-04 | Identify the class in the saved paper summary. | v1.32 Teacher papers and analytics | implemented | agent_checked |
+| <a name='req-p132-05'></a>P132-05 | Add a teacher-only Analytics tab for assigned A level classes. | v1.32 Teacher papers and analytics | implemented | agent_checked |

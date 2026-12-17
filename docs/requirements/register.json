@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-17",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -9107,8 +9107,71 @@
       "evidence": [
         "GitHub issue #271"
       ],
-      "implementation": "planned",
-      "verification": "not_checked"
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P132-02",
+      "requirement": "Reset the teacher paper title whenever the topic selection changes.",
+      "scope": "v1.32 Teacher papers and analytics",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #271",
+      "acceptance": [
+        "One topic gives its name without the chapter number followed by “topic test”. Two give both names joined by “and” followed by “test”. Otherwise use “Maths Assessment”.",
+        "Keep manual edits until the next topic change. Class and topic defaults operate independently, including on restored drafts."
+      ],
+      "evidence": [
+        "GitHub issue #271"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P132-03",
+      "requirement": "Show the number of distinct pupils in the active class who have independently viewed each full solution.",
+      "scope": "v1.32 Teacher papers and analytics",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #271",
+      "acceptance": [
+        "Show a compact square count in Questions and Build a paper. Count current pupils once per question, include equivalent IDs, honour resets and exclude previews and class demonstrations.",
+        "Use recorded personal solution views, not a claim of correctness. Never show zero in place of unavailable data."
+      ],
+      "evidence": [
+        "GitHub issue #271"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P132-04",
+      "requirement": "Identify the class in the saved paper summary.",
+      "scope": "v1.32 Teacher papers and analytics",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #271",
+      "acceptance": [
+        "Retain the intended class or classes at save time and display them on previously created papers. Keep recipient details out of saved papers."
+      ],
+      "evidence": [
+        "GitHub issue #271"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P132-05",
+      "requirement": "Add a teacher-only Analytics tab for assigned A level classes.",
+      "scope": "v1.32 Teacher papers and analytics",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #271",
+      "acceptance": [
+        "Summarise independent activity by class, with optional pupil, topic and question detail. Keep classroom coverage separate. Provide meaningful empty states, totals and a time window.",
+        "Restrict named data to the signed-in assigned teacher on ADA. Cloudflare must use authenticated access for actual class statistics. Keep analytics out of public files and offline caches."
+      ],
+      "evidence": [
+        "GitHub issue #271"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
     }
   ]
 }
