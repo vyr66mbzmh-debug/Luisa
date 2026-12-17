@@ -9172,6 +9172,66 @@
       ],
       "implementation": "implemented",
       "verification": "agent_checked"
+    },
+    {
+      "id": "P133-01",
+      "requirement": "Classify the remaining bank together, with one difficulty per distinct question.",
+      "scope": "v1.33 Difficulty design",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Process all eligible skills and practice questions together. Keep existing ratings including Integral and Bronze, Silver and Gold. Share the rating across mixed exercises and original source routes."
+      ],
+      "evidence": [
+        "GitHub issue #273"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P133-02",
+      "requirement": "Apply the owner’s Practice Booklet rules.",
+      "scope": "v1.33 Difficulty design",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "No E or E/P flag means Easy, including P alone. Dedicated exam banks and E or E/P use whole-question marks. Use Medium for 1–5 and Difficult for 7+. Moderate six-mark cases between Medium and Difficult considering technique choice, algebra, cross-topic reasoning and scaffolding. No Very difficult for this source."
+      ],
+      "evidence": [
+        "GitHub issue #273"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P133-03",
+      "requirement": "Assess skill questions from mathematical reasoning and worked solutions.",
+      "scope": "v1.33 Difficulty design",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Reward genuine one-line direct work with Easy. Distinguish independent reasoning from repeated parts or a compressed solution. Treat genuine mixed-review reasoning as normally Medium or Difficult. Capture evidence, uncertainty and exceptions for moderation."
+      ],
+      "evidence": [
+        "GitHub issue #273"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P133-04",
+      "requirement": "Design an elegant four-chilli indicator in Luisa’s style.",
+      "scope": "v1.33 Difficulty design",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Show one to four active chillies, muted remaining slots and a legible difficulty name. Retain the existing level meanings. Support keyboard, touch and small screens. Preserve banner, question wording, saved history and print layouts."
+      ],
+      "evidence": [
+        "GitHub issue #273"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
     }
   ]
 }

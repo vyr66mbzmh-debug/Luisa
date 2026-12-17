@@ -14,6 +14,14 @@ Teachers can open Analytics for a class summary and expand a pupil to see questi
 See [issue #271](https://github.com/vyr66mbzmh-debug/Luisa/issues/271) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## Difficulty draft for v1.33 (#273)
+
+P133-01 through P133-04 are recorded on codex/difficulty-133. The offline draft covers 8,355 distinct ungraded questions in one pass. It omits the duplicate skill alias and preserves existing grades. No release or runtime change. v1.32 remains live.
+
+Run `python3 scripts/difficulty_draft.py ratings.csv` outside the publication process, with a private output path. The 2,209 Practice items use exam flags and whole-question marks. The six-mark proposals split into 137 Medium and 77 Difficult. Check the unflagged eight-mark question in Pure Year 1 section 10.6 Q8. The 6,146 skill estimates still require moderation, especially diagram-only solutions, compressed answers and the upper threshold. Their reasoning and solution-length indicators are provisional. Totals across the draft are 1,697 Easy, 4,118 Medium, 2,536 Difficult and four Very difficult.
+
+Checks passed for coverage, uniqueness, mark brackets, protected sources and four interactive preview states at 320 and 736 pixels. Keep the preview separate until design and grading are agreed. Next, moderate the draft and integrate a single canonical map into both Papers and Questions together, including mixed routes and the duplicate alias.
+
 ## Tooling, access and where everything lives
 
 Everything needed to import papers, build, test, land, deploy, verify, archive and report a release is in this repository (OPS-064). Only private values stay outside Git (OPS-065).
