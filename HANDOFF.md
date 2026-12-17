@@ -16,7 +16,9 @@ See [issue #271](https://github.com/vyr66mbzmh-debug/Luisa/issues/271) for verif
 
 ## Projectiles corrections for v1.33 (#273)
 
-P133-07 pending. At 1366 × 768 the introductory text starts 44, 28, 23 and 24 pixels to the right of the (b) label on slides 24, 27, 28 and 29 respectively. The source has no paragraph reset after (a), so formatSubparts treats the introductions as continuations. Mark the preambles explicitly. In both PDFs on page 15 the first words of the slide 29 condition run together in maths italics. The local viewer renders the words as prose. Keep AB and its equality inside the maths expression. Inspect the corresponding panels on PDF pages 12, 14 and 15. Preserve issued pupil copies. The v1.16 review evidence covers interactions and geometry but does not demonstrate these contextual checks.
+P133-07 implemented locally. RES-273 now applies to every future slide review. Reviewed all 29 Projectiles slides and worked panels. Align the (b) introductions on 14, 24, 25, 27, 28 and 29 with the label. Nested parts on 20 and 29 now hang correctly. The v026 catalogue viewer reproduced the joined words on 29 even though teaching-lesson-viewer did not. The full equality now sits inside the maths delimiters. Checked diagram units, sentence boundaries, all 71 controls by click and keyboard, three catalogue viewport sizes and the 15-page solutions PDF. See docs/evidence/v133-projectiles.json and tests/projectiles_layout_browser.py.
+
+Both issued pupil files remain unchanged under RES-229. Carry the corrections through to the next authorised reprint, including the wording on page 15. Independent release review and integration pending. No production changes. The Brave and difficulty items remain open.
 
 ## Brave offline warning for v1.33 (#273)
 

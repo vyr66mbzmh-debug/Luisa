@@ -9275,14 +9275,35 @@
         "Start each introductory paragraph at the left edge of the (b) label. Preserve genuine continuations and hanging indents within (a) and (b). Keep all four slide numbers and original question wording.",
         "Slide 24 includes both the 28 m/s launch from O and the position of B. Clearly separate the two sentences after the angle. Slide 27 includes the entire pier scenario and modelling clause. Slide 28 starts with Given that followed by the 30 degree condition.",
         "On slide 29 typeset Given that as two upright words. Typeset AB = R m and H m with italic variables, a thin nonbreaking space before each upright metre symbol and normal prose between the expressions. Keep (i) and (ii) nested under (b).",
-        "Check each preamble against the actual label position in the viewer before and after reveals and in the solutions PDF. Inspect the prose and unit spacing visually. Keep the already issued pupil booklet unchanged and carry the same fixes to its next authorised reprint."
+        "Check each preamble against the actual label position in the viewer before and after reveals and in the solutions PDF. Inspect the prose and unit spacing visually. Keep the already issued pupil booklet unchanged and carry the same fixes to its next authorised reprint.",
+        "Audit all 29 Projectiles slides for the same issues. Include the additional preambles on 14 and 25, the nested Roman labels on 20 and 29 and the typography of prose and mathematical symbols throughout."
       ],
       "evidence": [
-        "GitHub issue #273",
-        "Baseline viewer and PDF inspection recorded in HANDOFF.md. Corrections pending."
+        "docs/evidence/v133-projectiles.json",
+        "tests/projectiles_layout_browser.py",
+        "tests/teaching-layout.test.cjs"
       ],
-      "implementation": "planned",
-      "verification": "not_checked"
+      "implementation": "implemented",
+      "verification": "verified"
+    },
+    {
+      "id": "RES-273",
+      "requirement": "Review every multipart question in context and verify its paragraph hierarchy, prose and mathematical typography in every future slide review.",
+      "scope": "All teaching subjects, slide reviews and companion booklets",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Read the question and identify the part each sentence introduces. Start all paragraphs introducing a new part at the left edge of its label. Keep genuine continuation lines aligned with the previous body text and correctly nest Roman subparts. Inspect repeated prompts too.",
+        "Keep words upright, properly spaced and separate from maths. Delimit complete expressions, italicise scalar symbols and keep upright units with their quantities using thin nonbreaking spaces.",
+        "Check the actual catalogue viewer before and after reveals and the corresponding pupil and solution panels. Preserve the issued pupil PDF when protected, recording reprint corrections separately. Document affected slides, evidence and exceptions. A successful fit or overlap check alone is insufficient."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/273#issuecomment-7808003126",
+        "AGENTS.md, Teaching presentation standard",
+        "docs/evidence/v133-projectiles.json"
+      ],
+      "implementation": "implemented",
+      "verification": "verified"
     }
   ]
 }

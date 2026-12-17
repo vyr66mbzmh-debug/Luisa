@@ -104,3 +104,43 @@ test('mathematical prose boundaries preserve decimal points and coordinate separ
   assert.equal(prepare(slide([shape]),{height:200}).shapes[0].transcription.tex,
     String.raw`Plot \((1.5, 2)\) Given $x$ find \(y\) or draw the pair (\(x\), \(y\)).`);
 });
+
+test('Projectiles introduces (b) at label level and keeps prose out of maths in both viewers', () => {
+  const deck = require('../resources/teaching/v003/applied-year-2/chapter-06.json');
+  const introductions = new Map([
+    [14, ['Given the initial speed']],
+    [24, ['A particle is projected', 'The particle passes through']],
+    [25, ['A particle is projected', 'The particle passes through']],
+    [27, ['A boy throws', 'By modelling']],
+    [28, ['Given that']],
+    [29, ['Given that']],
+  ]);
+  for (const player of ['v026', 'v003']) {
+    const renderer = require('../resources/teaching/' + player + '/player/lesson-renderer.js');
+    for (const source of deck.slides) {
+      const n = source.sourceSlide;
+      const prompt = prepare(source, deck).shapes.find(s => s.id === 'native-1');
+      const html = renderer.imageContent(prompt.transcription.tex, {});
+      const context = player + ' slide ' + n;
+      assert.doesNotMatch(html, /data-math="[^"]*(?:Given that|A boy|The particle)|\\noindent/, context);
+      if (introductions.has(n)) {
+        const a = html.indexOf('class="luisa-part-label">(a)');
+        const b = html.indexOf('class="luisa-part-label">(b)');
+        assert.ok(a >= 0 && b > a, context);
+        const between = html.slice(a, b);
+        const paragraphs = between.split('class="luisa-part-preamble">').slice(1);
+        assert.equal(paragraphs.length, introductions.get(n).length, context);
+        introductions.get(n).forEach((lead, i) => assert.ok(paragraphs[i].trimStart().startsWith(lead), context));
+        assert.doesNotMatch(between, /luisa-part-continuation/, context);
+      }
+      if (n === 20 || n === 29) {
+        assert.equal(html.split('luisa-nested-roman').length - 1, 2, context);
+        assert.match(html, /luisa-roman-label">\(i\).*luisa-roman-label">\(ii\)/, context);
+      }
+      if (n === 29) {
+        assert.match(html, /Given that <span [^>]*data-math="AB=R\\,\\mathrm\{m\}"/, context);
+        assert.match(html, /data-math="H\\,\\mathrm\{m\}"/, context);
+      }
+    }
+  }
+});

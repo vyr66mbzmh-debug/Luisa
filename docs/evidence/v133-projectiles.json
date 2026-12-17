@@ -1,0 +1,125 @@
+{
+  "issue": 273,
+  "requirements": [
+    "RES-273",
+    "P133-07"
+  ],
+  "date": "2026-12-17",
+  "reviewer": "Codex, implementation checks",
+  "scope": "Paragraph hierarchy and typography. Independent release review pending.",
+  "source": "Compared to the v1.32 teaching deck and issued and worked PDFs at 60f91ac5. No slide renumbering or changes to mathematical data.",
+  "slides": {
+    "path": "resources/teaching/v003/applied-year-2/chapter-06.json",
+    "before": "4452d1ba909f5f23780da6ea496d498e213659ba16996beee6ecad0457009895",
+    "after": "cbdbe81823a668e7656ed434cb4f696a606dd8773ffe79bb1639c4adc9f09ec4",
+    "count": 29
+  },
+  "introductions": [
+    14,
+    24,
+    25,
+    27,
+    28,
+    29
+  ],
+  "nested": [
+    20,
+    29
+  ],
+  "findings": [
+    "Slides 14 and 25 also needed preamble resets. Treat the two introductory sentences on 24 and 25 and the pier modelling clause on 27 as preambles.",
+    "On 29 the catalogue renderer interpreted the equals sign after the introductory words as maths. Delimit the entire equality and keep the words outside.",
+    "Separate problem data and consecutive instructions, including a missing link between speed and height on 2. Clarify the launch conditions on 23 and 26. Adjust labels and spacing without moving answers."
+  ],
+  "checks": {
+    "catalogueViewer": [
+      "1024x768",
+      "1366x768",
+      "1920x1080"
+    ],
+    "secondaryViewer": [
+      "1366x768"
+    ],
+    "independentClicks": 71,
+    "keyboardReveals": 71,
+    "commands": [
+      "node --test tests/teaching-layout.test.cjs",
+      "python3 -m unittest tests.projectiles_layout_browser tests.test_chapter_solutions tests.test_teaching_layout"
+    ],
+    "results": "Zero preamble offsets to the nearest pixel, before and after reveal. Checked reset, nesting and maths on all 29 slides. Checked worked panel alignment within half a PDF point and roman text and units on slide 29."
+  },
+  "issuedStudent": {
+    "path": "resources/teaching/v003/applied-year-2/booklets/Mechanics2_Ch06_Projectiles.pdf",
+    "sha256": "2b4b1b1d33d4e00c964130d7b387cfe7b55a9aabe8bea859076a007ce93bb6b1",
+    "pages": 15,
+    "exception": "Both issued paths preserved. Carry corrected prompts to the next authorised reprint."
+  },
+  "panelPlan": {
+    "mapping": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "changed": [
+      2,
+      3,
+      6,
+      7,
+      8,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  },
+  "pdfs": [
+    {
+      "path": "resources/solutions/maths-applied-year-2/Mechanics2_Ch06_Projectiles SOLUTIONS.pdf",
+      "before": "b069af7002611c2b9ea881aebc8ee3de20ce51ccd77191fdf5000b2e65cfbc57",
+      "after": "24fe3e6ecdea3a6d9f4f87f6f9a8c7174e8c1b4c22557cfa8468070a3df2775b",
+      "pages": 15,
+      "updatedPages": 15
+    }
+  ]
+}
