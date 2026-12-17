@@ -385,11 +385,8 @@
     if (browseOpen) renderBrowse();
   }
   function printSnapshot() {
-    const ordered = [...selected];
-    if (questionOrder() === 'topic') ordered.sort((a,b) => orderedChapter(a).rank - orderedChapter(b).rank);
-    if (questionOrder() === 'paper') ordered.sort(paperOrder);
-    if (questionOrder() === 'difficulty') ordered.sort(difficultyOrder);
-    return Object.freeze(ordered.map(row => Object.freeze({...row, printChapter: orderedChapter(row)})));
+    // The visible, numbered list is authoritative for both preview paths.
+    return Object.freeze(selected.map(row => Object.freeze({...row, printChapter: orderedChapter(row)})));
   }
   // Narrow hook for the teacher-only exam paper (papers-exam.js), which uses the same selection.
   window.LUISA_PAPERS_BUILDER = Object.freeze({
@@ -906,7 +903,7 @@
     refreshPapers('');
     const order = questionOrder();
     refreshOrder(); refreshFilters();
-    if (order === 'paper') updateSelection();
+    if (order === 'paper' || order === 'topic') updateSelection(false);
     clearOffer(); timeReport('');
     status('Question filters reset. Your paper, generator settings and print options are unchanged.');
   }
@@ -1208,15 +1205,19 @@
     const hierarchyChanged = () => {
       const order = questionOrder();
       chosenTopics.clear(); refreshPapers(); refreshOrder(); refreshFilters();
-      if (order === 'paper') updateSelection();
+      if (order === 'paper' || order === 'topic') updateSelection(false);
     };
     $('papers-course').addEventListener('change', () => { refreshBooks(); hierarchyChanged(); });
     $('papers-book').addEventListener('change', hierarchyChanged);
     $('papers-topics').addEventListener('change', event => {
       if (event.target.checked) chosenTopics.add(event.target.value); else chosenTopics.delete(event.target.value);
       refreshImSections(); updatePool();
+      if (questionOrder() === 'topic') updateSelection(false);
     });
-    $('papers-all-topics').addEventListener('click', () => { chosenTopics.clear(); refreshFilters(); });
+    $('papers-all-topics').addEventListener('click', () => {
+      chosenTopics.clear(); refreshFilters();
+      if (questionOrder() === 'topic') updateSelection(false);
+    });
     $('papers-count').addEventListener('change', persist);
     document.querySelectorAll('input[name="papers-generate-mode"]').forEach(input => input.addEventListener('change', () => { if (input.checked) { setMode(input.value); persist(); } }));
     document.querySelectorAll('[data-minutes]').forEach(button => button.addEventListener('click', () => {

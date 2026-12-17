@@ -627,6 +627,26 @@ class PapersSelection(unittest.TestCase):
         order.locator('input[value=selection]').click()
         self.assertEqual(self.selection_ids(), original)
 
+    def test_topic_order_follows_book_in_both_previews_P135(self):
+        for url in ('**/exam-catalogue.json', '**/papers-print.js'):
+            self.page.unroute(url)
+        self.page.reload()
+        self.page.wait_for_selector('#papers-source-madas:enabled')
+        ids = ['exam/edexcel-9ma0-01-2025-june/q' + n for n in ('1', '5')]
+        for mode in ('practice', 'exam'):
+            if mode == 'exam':
+                self.page.locator('#papers-exam > summary').click()
+                self.page.wait_for_function("LUISA_PAPERS_BUILDER.mode()==='exam' && !LUISA_PAPERS_BUILDER.busy()")
+            self.page.evaluate('''async ids => {
+                const b = LUISA_PAPERS_BUILDER;
+                b.arrange(await b.load(ids.map(id => b.pool().find(q => q.id === id))));
+            }''', ids)
+            self.page.locator('#papers-order input[value=topic]').click()
+            for book, expected in [('', ids), ('maths-a-level/maths-pure-year-2', ids[::-1]), ('', ids)]:
+                self.page.locator('#papers-book').select_option(book)
+                self.assertEqual(self.selection_ids(), expected)
+                self.assertEqual(self.page.evaluate('LUISA_PAPERS_BUILDER.snapshot().map(q => q.id)'), expected)
+
     def test_inline_rating_P134(self):
         self.page.unroute('**/madas-catalogue.json')
         self.page.evaluate("""() => sessionStorage.setItem('luisa-papers-v1',
