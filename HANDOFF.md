@@ -10,6 +10,12 @@ Chillies replace written difficulty ratings. Screen readers still announce each 
 See [issue #275](https://github.com/vyr66mbzmh-debug/Luisa/issues/275) for verification and publication evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## Next release requirements · v1.35
+
+P135-01 in [issue #277](https://github.com/vyr66mbzmh-debug/Luisa/issues/277) is planned only. Add By difficulty to the pupil question order menu. Sort by increasing difficulty, then increasing marks within each group. Preserve selection order for ties and put unknown totals last within their group unless directed otherwise.
+
+OPS-002 remains in force. Keep only the latest verified deployment on ADA after release checks. The v1.34 verification found one active release and no staging folders or deployment archives in the release directory.
+
 ## Release checks for v1.33 (#273)
 
 See docs/evidence/v133-difficulty.md for coverage and moderation. Use python3 -m scripts.ratings when an exercise changes and verify the resulting data before committing. The issue contains deployment and usage evidence.

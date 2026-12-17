@@ -9344,6 +9344,23 @@
       ],
       "implementation": "implemented",
       "verification": "agent_checked"
+    },
+    {
+      "id": "P135-01",
+      "requirement": "Add By difficulty to Question order in the pupil edition of Your paper.",
+      "scope": "v1.35 pupil paper builder",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #277",
+      "acceptance": [
+        "Keep As selected and Group by topic. Preserve the conditional In paper order option and existing teacher exam controls.",
+        "Sort from one to four chillies, then by ascending marks inside each rating. Proposed tie rule keeps the original selection order and puts unknown totals last within their rating.",
+        "Check numbering, preview, print, answers and restored papers agree. Returning to As selected recovers the selection order. Preserve question identities and existing ratings."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/277"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
     }
   ]
 }
