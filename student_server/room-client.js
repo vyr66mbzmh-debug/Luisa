@@ -1,4 +1,4 @@
-/* Automatic classroom downloads; the worker owns resumable verified packs. */
+/* luisa-recovery-v1. Automatic classroom downloads; the worker owns resumable verified packs. */
 (() => {
   if (!('serviceWorker' in navigator) || window !== window.top) return;
   const root = new URL('.', document.currentScript.src);

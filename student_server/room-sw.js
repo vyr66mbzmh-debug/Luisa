@@ -361,10 +361,17 @@ self.addEventListener('fetch', event => {
     if (event.request.mode !== 'navigate') {
       const pinnedName = await readPin(event.clientId);
       const cached = pinnedName && await saved(await generation(selected,pinnedName),url);
-      if (cached) return cached;
+      // An old pack can be unable to finish its own upgrade. Fetch just
+      // the recovery client online if the pinned one predates manual retry.
+      // Network failure falls through to the pinned copy below.
+      if (cached) {
+        if (url.pathname !== new URL('room-client.js',scope).pathname ||
+            (await cached.clone().text()).startsWith('/* luisa-recovery-v1.')) return cached;
+      }
     }
     try {
-      const response = await fetch(event.request);
+      const response = url.pathname === new URL('room-client.js',scope).pathname ?
+        await fetch(event.request,{cache:'no-store'}) : await fetch(event.request);
       if (response.redirected && new URL(response.url).pathname.endsWith('/login')) { if(personal)await lockPersonal();else await clear();return response; }
       if (response.status >= 500) throw Error('temporary service failure');
       if(personal&&event.request.mode==='navigate'&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){

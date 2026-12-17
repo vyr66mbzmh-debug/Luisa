@@ -465,6 +465,8 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                       window.refreshPack=()=>window.dispatchEvent(new Event('online'));
                     }""")
                     bodies['lesson.pdf'] = b'second'
+                    # The previous active pack includes a client without a retry button.
+                    bodies['room-client.js'] = b'window.oldDownloadClient = true;'
                     publish('two')
                     page.evaluate('refreshPack()')
                     page.wait_for_function("async()=>await activeFile()==='second'")
@@ -481,17 +483,36 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                     usage = cdp.send('Storage.getUsageAndQuota', dict(origin=origin))['usage']
                     cdp.send('Storage.overrideQuotaForOrigin', dict(origin=origin, quotaSize=usage+8192))
                     requests.clear()
+                    bodies['room-client.js'] = (ROOT / 'student_server/room-client.js').read_bytes()
                     bodies.update({'resumed.pdf': b'verified', 'fresh.pdf': b'x'*64000, 'large.pdf': b'y'*800000})
                     publish('three')
                     page.evaluate('refreshPack()')
-                    expect(status).to_contain_text('Browser storage limit reached while saving file 2 of 2')
-                    self.assertEqual(requests, ['/fresh.pdf', '/large.pdf'])
+                    expect(status).to_contain_text('Browser storage limit reached while saving file 3 of 3')
+                    self.assertEqual(requests, ['/room-client.js', '/fresh.pdf', '/large.pdf'])
                     self.assertFalse(page.evaluate("async()=>!!await caches.match('/obsolete.pdf')"))
                     self.assertEqual(page.evaluate('activeFile()'), 'second')
                     self.assertEqual(page.evaluate("fetch('/lesson.pdf').then(r=>r.text())"), 'first')
+                    # A new page is pinned to 'second'. It must still be able to
+                    # recover even though activation of 'three' is blocked.
+                    upgrade = context.new_page()
+                    requests.clear()
+                    upgrade.add_init_script("""
+                    {
+                      navigator.serviceWorker.addEventListener('message', ({data}) => {
+                        if (data.text === 'Checking saved files…') window.checkedAgain = true;
+                        if (window.checkedAgain && data.retryable) window.blockedAgain = true;
+                      });
+                    }""")
+                    upgrade.goto(origin)
+                    upgrade_retry = upgrade.get_by_role('button', name='Retry download')
+                    expect(upgrade_retry).to_be_visible()
+                    self.assertIsNone(upgrade.evaluate('window.oldDownloadClient'))
+                    upgrade.wait_for_function("window.blockedAgain === true", timeout=10000)
+                    self.assertEqual(requests, ['/large.pdf'])
+                    expect(upgrade.get_by_role('status')).to_contain_text('Browser storage limit reached')
                     cdp.send('Storage.overrideQuotaForOrigin', dict(origin=origin))
                     requests.clear()
-                    retry.click()
+                    upgrade_retry.click()
                     expect(status).to_contain_text('latest version downloaded')
                     self.assertEqual(requests, ['/large.pdf'])
                     expect(retry).to_have_count(0)
@@ -515,6 +536,8 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                     context.set_offline(True)
                     self.assertEqual(page.evaluate("fetch('/lesson.pdf').then(r=>r.text())"), 'first')
                     self.assertEqual(page.evaluate('activeFile()'), 'five')
+                    self.assertIn('oldDownloadClient', upgrade.evaluate(
+                        "fetch('/room-client.js?mode=teacher').then(r=>r.text())"))
                     context.close()
             finally:
                 server.shutdown()
