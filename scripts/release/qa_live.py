@@ -162,7 +162,8 @@ def old_spec(p, role, out):
     expect(opt).to_be_enabled()
     expect(opt).to_be_checked()
     expect(p.locator('#papers-selected-count')).to_have_text('1')
-    expect(p.locator('#levels input:checked')).to_have_count(5)
+    expect(p.locator('#levels input:checked')).to_have_count(4)
+    assert p.locator('#levels input').evaluate_all('xs => xs.map(x => x.value)') == ['easy', 'medium', 'difficult', 'very-difficult']
     if role != 'student':
         expect(p.locator('#papers-course')).to_have_value('further-maths-a-level')  # teachers and the owner keep their course
     # Return to the unfiltered start for the checks that follow.
@@ -277,7 +278,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     assert look('#papers-difficulty')[0]
     shot('active')
     select_levels(p, '')
-    assert not look('#papers-difficulty')[0] and p.locator('#levels input:checked').count() == 5
+    assert not look('#papers-difficulty')[0] and p.locator('#levels input:checked').count() == 4
     p.locator('#papers-book').select_option('maths-a-level/maths-pure-year-2')
     assert p.locator('#papers-past-paper').input_value() == '' and look('#papers-past-paper') == white
     p.locator('#papers-book').select_option('')
@@ -528,6 +529,27 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
             finally:
                 tab.close()
         ok(f'{role} previously created papers and v1.26 access checks passed')
+    if version == '1.33':
+        tab = p.context.new_page()
+        try:
+            tab.goto(url + 'by-skill.html#course=maths-a-level&book=maths-pure-year-1&topic=exponentials-and-logarithms&skill=smq-1.22&question=1',
+                     wait_until='domcontentloaded', timeout=90000)
+            badge = tab.locator('#qtitle .lu-chillies')
+            expect(badge).to_be_visible(timeout=45000)
+            expect(badge).to_have_attribute('aria-label', 'Difficulty: Easy (1 of 4)')
+            expect(badge.locator('svg')).to_have_count(4)
+            expect(badge.locator('use[href="#lu-glazed"]')).to_have_count(1)
+            if role != 'student':
+                tab.goto(url + 'v026-lesson-viewer.html?book=maths-applied-year-2&chapter=6&slide=29',
+                         wait_until='domcontentloaded', timeout=90000)
+                intro = tab.locator('[data-shape="native-1"] .luisa-part-preamble').filter(has_text='Given that')
+                expect(intro).to_contain_text('Given that', timeout=45000)
+                expect(intro.locator('[data-math*="Given"]')).to_have_count(0)
+                expect(tab.locator('[data-shape="native-1"] .luisa-nested-roman')).to_have_count(2)
+        finally:
+            tab.close()
+        ok(f'{role} four difficulty levels and Questions indicators verified' +
+           (' with Projectiles slide 29' if role != 'student' else ''))
     if version == '1.30':
         # Use a fresh page so the paper draft and its print layout remain unchanged.
         q=p.context.new_page()

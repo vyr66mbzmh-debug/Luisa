@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.32 -->
+## Luisa v1.32 handoff
+
+Changing class resets the exam year to L6 or U6. Changing topics suggests a fresh title. You can edit either field afterwards.
+
+Saved paper summaries show the class or classes selected when you opened the print preview.
+
+In Questions and Papers, select a class to see how many pupils have viewed each full solution independently. On Cloudflare, connect class counts through ADA.
+
+Teachers can open Analytics for a class summary and expand a pupil to see questions by topic and date. Pupil details stay on ADA.
+
+See [issue #271](https://github.com/vyr66mbzmh-debug/Luisa/issues/271) for verification and deployment evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.31 -->
 ## Luisa v1.31 handoff
 

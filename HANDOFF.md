@@ -1,38 +1,26 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.32 -->
-## Luisa v1.32 handoff
+<!-- LUISA-REPORT-HANDOFF v1.33 -->
+## Luisa v1.33 handoff
 
-Changing class resets the exam year to L6 or U6. Changing topics suggests a fresh title. You can edit either field afterwards.
+Questions now shows difficulty with one to four chillies. Build a paper offers Easy, Medium, Difficult and Very difficult for teachers and pupils. Saved searches still work.
 
-Saved paper summaries show the class or classes selected when you opened the print preview.
+The remaining 8,355 eligible questions have ratings. A further 820 exercises on older skill links have ratings too. These are guides to the reasoning involved.
 
-In Questions and Papers, select a class to see how many pupils have viewed each full solution independently. On Cloudflare, connect class counts through ADA.
+On ADA, a stalled offline update now explains where it stopped. Retry download reuses verified files and keeps your working offline copy available.
 
-Teachers can open Analytics for a class summary and expand a pupil to see questions by topic and date. Pupil details stay on ADA.
+Year 2 Mechanics Projectiles has clearer question introductions, subparts and diagram labels. The worked solutions have been updated. The issued pupil booklet and slide numbers are unchanged.
 
-See [issue #271](https://github.com/vyr66mbzmh-debug/Luisa/issues/271) for verification and deployment evidence. Token counts unavailable.
+See [issue #273](https://github.com/vyr66mbzmh-debug/Luisa/issues/273) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
-## Projectiles corrections for v1.33 (#273)
+## Release checks for v1.33 (#273)
 
-P133-07 implemented locally. RES-273 now applies to every future slide review. Reviewed all 29 Projectiles slides and worked panels. Align the (b) introductions on 14, 24, 25, 27, 28 and 29 with the label. Nested parts on 20 and 29 now hang correctly. The v026 catalogue viewer reproduced the joined words on 29 even though teaching-lesson-viewer did not. The full equality now sits inside the maths delimiters. Checked diagram units, sentence boundaries, all 71 controls by click and keyboard, three catalogue viewport sizes and the 15-page solutions PDF. See docs/evidence/v133-projectiles.json and tests/projectiles_layout_browser.py.
+See docs/evidence/v133-difficulty.md for coverage and moderation. Use python3 -m scripts.ratings when an exercise changes and verify the resulting data before committing. The issue contains deployment and usage evidence.
 
-Both issued pupil files remain unchanged under RES-229. Carry the corrections through to the next authorised reprint, including the wording on page 15. Independent release review and integration pending. No production changes. The Brave and difficulty items remain open.
+P133-06 was reproduced with a controlled origin quota in a clean Brave profile. A PDF write failed, retry requested only the missing file. The cause on the owner's profile is unconfirmed. Retain the checks in tests/automatic_offline_browser.py for real browser quota and simulated disk and metadata failures.
 
-## Brave offline warning for v1.33 (#273)
-
-P133-06 is open. The exact reported message comes from the ADA offline worker catch block in student_server/room-sw.js. It groups quota and disk errors together. The failing operation is unknown. Reproduce in Brave and verify recovery without losing verified downloads.
-
-## Difficulty draft for v1.33 (#273)
-
-Owner clarification. Visible difficulty words belong only in Build a paper. Elsewhere show chillies alone with accessible labels. Retire Unclassified after complete coverage and legacy filter checks. The draft flags 406 questions for targeted review. No runtime changes.
-
-P133-01 through P133-04 are recorded on codex/difficulty-133. The offline draft covers 8,355 distinct ungraded questions in one pass. It omits the duplicate skill alias and preserves existing grades. No release or runtime change. v1.32 remains live.
-
-Run `python3 scripts/difficulty_draft.py ratings.csv` outside the publication process, with a private output path. The 2,209 Practice items use exam flags and whole-question marks. The six-mark proposals split into 137 Medium and 77 Difficult. Check the unflagged eight-mark question in Pure Year 1 section 10.6 Q8. The 6,146 skill estimates still require moderation, especially diagram-only solutions, compressed answers and the upper threshold. Their reasoning and solution-length indicators are provisional. Totals across the draft are 1,697 Easy, 4,118 Medium, 2,536 Difficult and four Very difficult.
-
-Checks passed for coverage, uniqueness, mark brackets, protected sources and four interactive preview states at 320 and 736 pixels. Keep the preview separate until design and grading are agreed. Next, moderate the draft and integrate a single canonical map into both Papers and Questions together, including mixed routes and the duplicate alias.
+RES-273 applies to every future slide review. All 29 Projectiles slides and worked panels checked, including six introductions, nesting on 20 and 29 and the words before the equation on 29 in the catalogue viewer. Both issued pupil files remain unchanged under RES-229. Carry corrections through to the next authorised reprint. See docs/evidence/v133-projectiles.json and tests/projectiles_layout_browser.py.
 
 ## Tooling, access and where everything lives
 

@@ -122,7 +122,8 @@ def render_requirements(root=ROOT):
 
 
 def check(root=ROOT):
-    errors = []
+    from scripts import ratings
+    errors = ratings.check(root)
     data = json.loads((root / 'docs/requirements/register.json').read_text())
     seen = set()
     for r in data['requirements']:

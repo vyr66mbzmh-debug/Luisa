@@ -169,3 +169,10 @@
 #archives input{font:inherit;min-width:0;flex:1;max-width:100%}
 .selected-item .exam-no-scheme{grid-column:2/-1;color:#526479;white-space:normal}
 #pool-used,#pool-ready,#pool-new{color:#234661}
+#levels label{justify-content:flex-start;gap:7px;padding-inline:8px}
+#levels label::after{margin-left:auto}
+#levels .lu-chillies{margin:0;gap:1px}
+#levels .lu-chillies svg{width:10px;height:20px}
+#levels label:has(:checked) .lu-chillies{background:#fffdf8;border-radius:4px;padding:2px;margin:-2px}
+#legacy-levels:not([hidden]){display:block;margin-top:.5rem}
+@media(max-width:850px){#levels{grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr))}}

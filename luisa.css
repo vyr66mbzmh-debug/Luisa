@@ -280,3 +280,8 @@ body:has(#slide-region),#slide-region,#slide-region.chapter-opening,#slide-regio
 .activity-sheet h3{margin-top:14px}
 #papers-main[hidden],.activity-sheet[hidden]{display:none}
 @media(max-width:660px){.activity-metrics{grid-template-columns:1fr 1fr}.activity-sheet summary{font-size:.84rem;grid-template-columns:.7em 1.4fr 1fr 1fr;gap:6px}}
+
+/* The same four silhouettes teach the scale in Papers and label Questions. */
+.lu-chillies{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;vertical-align:middle;margin-inline-start:.7em;line-height:1;pointer-events:none}
+.lu-chillies svg{width:15px;height:29px;flex:none}
+@media print{.lu-chillies{display:none}}

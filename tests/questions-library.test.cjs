@@ -61,3 +61,25 @@ test('every chapter has mixed practice, every mixed pool is unique and sections 
     }
   }
 });
+
+test('P133-01 every non-reference exercise has a single rating across its routes', () => {
+  require('../difficulty-data.js');
+  require('../difficulty.js');
+  const {levels, rating} = window.LuisaDifficulty;
+  const seen = new Map();
+  function check(row) {
+    if (row.reference) return;
+    const value = row.practice?.difficulty || rating(row.id, row.skill, row.number);
+    assert.ok(levels.includes(value), row.id);
+    if (seen.has(row.id)) assert.equal(seen.get(row.id), value, row.id);
+    seen.set(row.id, value);
+  }
+  for (const row of catalogue.entries.values()) check(row);
+  for (const book of catalogue.books) {
+    for (const mix of book.mixes.values()) mix.rows.forEach(check);
+    for (const chapter of book.chapters) chapter.mixed.forEach(check);
+  }
+  assert.equal(seen.size, 9659);
+  assert.equal(rating('', '2.30', 4), rating('', '2.20', 13));
+  assert.throws(() => rating('absent', 'missing', 55), /Missing difficulty/);
+});

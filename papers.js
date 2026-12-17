@@ -42,8 +42,8 @@
   const printLayout = () => $('papers-condensed').checked ? 'condensed' : 'one';
   const draftOf = () => ({selected: selected.map(row => row.id), selectionOrder: [...selectionOrder], order: $('papers-order').value});
   const archive=window.LuisaHistory;
-  const levels=['easy','medium','difficult','very-difficult','unclassified'];
-  const levelName=value=>value.charAt(0).toUpperCase()+value.slice(1).replace('-',' ');
+  const {levels, name: levelName, rating, chillies} = window.LuisaDifficulty;
+  let legacyMix = null;
   const chosenLevels=new Set();
   const identity=r=>r.canonicalId||r.duplicateOf||r.id;
   const used=r=>archive.used(r.id);
@@ -77,7 +77,8 @@
         new Date(item.date).toLocaleDateString('en-GB'),s.selected.length+' question'+(s.selected.length===1?'':'s'),
         s.book?.split('/').pop(),s.pastPaper,(s.chapters||[]).map(k=>chapters.get(k)?.title).filter(Boolean).join(', '),
         Object.keys(s.sources||{}).filter(k=>s.sources[k]).join(', '),
-        s.levels?.length?s.levels.map(levelName).join(', '):s.difficulty,s.skipUsed?'Unused only':'',
+        s.levels?.includes('unclassified')||s.difficulty==='unclassified'?'Original difficulty selection':
+          s.levels?.length?s.levels.map(levelName).join(', '):s.difficulty,s.skipUsed?'Unused only':'',
         item.exam?(item.exam.generationMode==='count'?'':item.exam.targetMinutes+' min'):s.mode==='time'?s.minutes+' min':''
       ].filter(Boolean).join(' · ')));
       row.append(info);
@@ -157,6 +158,8 @@
     };
   }
   function setMix(values){
+    legacyMix = null;
+    $('legacy-levels').hidden = true;
     chosenLevels.clear();
     for(const input of $('levels').querySelectorAll('input')){
       input.checked=values.includes(input.value);
@@ -169,7 +172,7 @@
     for(const value of levels){
       const label=element('label'),input=document.createElement('input');
       input.type='checkbox';input.value=value;
-      label.append(input,levelName(value));$('levels').append(label);
+      label.append(input,chillies(value,true),levelName(value));$('levels').append(label);
     }
     $('levels').onchange=()=>{
       setMix([...$('levels').querySelectorAll(':checked')].map(i=>i.value));
@@ -187,7 +190,7 @@
   }
   function paperState() {
     const state = {
-      version: 4, levels:chosenLevels.size===levels.length?[]:[...chosenLevels], skipUsed:$('skip-used').checked, sources: Object.fromEntries(sources.map(source => [source, $('papers-source-' + source).checked])),
+      version: 4, levels:legacyMix || (chosenLevels.size===levels.length?[]:[...chosenLevels]), skipUsed:$('skip-used').checked, sources: Object.fromEntries(sources.map(source => [source, $('papers-source-' + source).checked])),
       pastPaper: $('papers-past-paper').value, difficulty: difficultyChoice(), imSection: $('papers-im-section').value,
       layout: printLayout(), includeAnswers: $('papers-answers').checked, order: $('papers-order').value,
       selected: selected.map(row => row.id), selectionOrder, course: $('papers-course').value,
@@ -209,7 +212,7 @@
     if (resume?.touched()) resume.save('papers', state);
   }
   function difficultyBucket(value) {
-    return ({standard: 'medium', hard: 'difficult', 'very-hard': 'very-difficult'})[value] || value || 'unclassified';
+    return ({standard: 'medium', hard: 'difficult', 'very-hard': 'very-difficult'})[value] || value;
   }
   const imSectionTitle = row => row.kind === 'assessment' ? row.topicSummary + ' · Topic assessment' : row.topicSummary;
   const imSection = row => `${row.imBook || row.chapterKeys[0].split('/')[1]}|${row.kind}|${row.topicSummary}`;
@@ -219,7 +222,7 @@
     return (row.bank === 'madas' && includeMadas !== undefined ? includeMadas : $('papers-source-' + row.bank).checked) &&
       (row.bank !== 'im' || !$('papers-im-section').value || imSection(row) === $('papers-im-section').value) &&
       (includeUsed || !$('skip-used').checked || !used(row)) &&
-      (anyLevel||chosenLevels.has(row.difficulty)) &&
+      (anyLevel || (legacyMix ? legacyMix.includes(row.newlyRated ? 'unclassified' : row.difficulty) : chosenLevels.has(row.difficulty))) &&
       (!['past-papers', 'old-spec'].includes(row.bank) || !paper || row.paperId === paper);
   }
   function inHierarchy(chapter) {
@@ -605,7 +608,7 @@
     $('swap-use').disabled=$('swap-next').disabled=true;
     for(const [name,delta] of [['Easier',-1],['Same difficulty',0],['Harder',1]]){
       const choices=candidates.filter(r=>delta===0?r.difficulty===row.difficulty:
-        r.difficulty!=='unclassified'&&row.difficulty!=='unclassified'&&Math.sign(rank(r)-rank(row))===delta);
+        Math.sign(rank(r)-rank(row))===delta);
       const b=element('button',name,'quiet');b.disabled=!choices.length;
       let index=0;
       b.onclick=async()=>{
@@ -988,7 +991,9 @@
     }
     const ids = paperIds;
     function add(row, keys) {
-      row.difficulty = difficultyBucket(row.difficulty);
+      row.newlyRated = row.difficulty == null;
+      row.difficulty = row.newlyRated ? rating(row.id, row.skillId, row.number) : difficultyBucket(row.difficulty);
+      if (!levels.includes(row.difficulty)) throw Error('Invalid difficulty for ' + row.id);
       // PAP-074-1: every question carries its derived mark-scheme flag.
       if (!['official', 'source', 'editorial', 'worked', 'none'].includes(row.markScheme)) throw Error('A question has no mark-scheme classification: ' + row.id + '. Reload the page to retry.');
       if (ids.has(row.id) || !Array.isArray(keys) || !keys.length || keys.some(key => !chapters.has(key))) {
@@ -1131,8 +1136,14 @@
       });
     paperChoices.push(['old-spec-revision', oldSpec.group]);
     const priorLevel=difficultyBucket(saved?.difficulty);
-    setMix(saved?.levels?.length?saved.levels:saved?.difficulty==='none'?[]:
-      saved?.difficulty&&levels.includes(priorLevel)?[priorLevel]:levels);
+    const restoredLevels = saved?.levels?.length ? saved.levels.map(difficultyBucket) :
+      priorLevel === 'none' ? [] : levels.includes(priorLevel) || priorLevel === 'unclassified' ? [priorLevel] : levels;
+    if (restoredLevels.includes('unclassified')) {
+      // Preserve the exact pre-1.33 search pool, even for mixed saved searches.
+      setMix(levels);
+      legacyMix = restoredLevels;
+      $('legacy-levels').hidden = false;
+    } else setMix(restoredLevels);
     $('skip-used').disabled=archive.failed();
     $('skip-used').checked=!archive.failed()&&!!saved?.skipUsed;
     $('papers-condensed').checked = saved?.layout === 'condensed';

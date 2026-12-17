@@ -476,11 +476,11 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-p132-03'></a>P132-03 | Show the number of distinct pupils in the active class who have independently viewed each full solution. | v1.32 Teacher papers and analytics | implemented | agent_checked |
 | <a name='req-p132-04'></a>P132-04 | Identify the class in the saved paper summary. | v1.32 Teacher papers and analytics | implemented | agent_checked |
 | <a name='req-p132-05'></a>P132-05 | Add a teacher-only Analytics tab for assigned A level classes. | v1.32 Teacher papers and analytics | implemented | agent_checked |
-| <a name='req-p133-01'></a>P133-01 | Classify the remaining bank together, with one difficulty per distinct question. | v1.33 Difficulty design | planned | not_checked |
-| <a name='req-p133-02'></a>P133-02 | Apply the owner’s Practice Booklet rules. | v1.33 Difficulty design | planned | not_checked |
-| <a name='req-p133-03'></a>P133-03 | Assess skill questions from mathematical reasoning and worked solutions. | v1.33 Difficulty design | planned | not_checked |
-| <a name='req-p133-04'></a>P133-04 | Design an elegant four-chilli indicator in Luisa’s style. | v1.33 Difficulty design | planned | not_checked |
-| <a name='req-p133-05'></a>P133-05 | Retire the Unclassified option once every paper question has a rating. | v1.33 Difficulty coverage | planned | not_checked |
-| <a name='req-p133-06'></a>P133-06 | Investigate and resolve the recurring Brave offline storage warning on ADA. | v1.33 Offline downloads | planned | not_checked |
+| <a name='req-p133-01'></a>P133-01 | Classify the remaining bank together, with one difficulty per distinct question. | v1.33 Difficulty design | implemented | agent_checked |
+| <a name='req-p133-02'></a>P133-02 | Apply the owner’s Practice Booklet rules. | v1.33 Difficulty design | implemented | agent_checked |
+| <a name='req-p133-03'></a>P133-03 | Assess skill questions from mathematical reasoning and worked solutions. | v1.33 Difficulty design | implemented | agent_checked |
+| <a name='req-p133-04'></a>P133-04 | Design an elegant four-chilli indicator in Luisa’s style. | v1.33 Difficulty design | implemented | agent_checked |
+| <a name='req-p133-05'></a>P133-05 | Retire the Unclassified option once every paper question has a rating. | v1.33 Difficulty coverage | implemented | agent_checked |
+| <a name='req-p133-06'></a>P133-06 | Investigate and resolve the recurring Brave offline storage warning on ADA. | v1.33 Offline downloads | implemented | agent_checked |
 | <a name='req-p133-07'></a>P133-07 | Align the introductions to part (b) on Year 2 Mechanics Projectiles slides 24, 27, 28 and 29. Correct prose and unit typography on slide 29. | v1.33 Year 2 Mechanics Projectiles | implemented | verified |
 | <a name='req-res-273'></a>RES-273 | Review every multipart question in context and verify its paragraph hierarchy, prose and mathematical typography in every future slide review. | All teaching subjects, slide reviews and companion booklets | implemented | verified |

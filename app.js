@@ -234,6 +234,11 @@ function choices() {
   $('qtitle').textContent = $('focus-question-number').textContent = selected ?
     (selected.reference ? 'Reference tables' : 'Question ' + (index + 1) + ' of ' + rows.length) :
     (current.rows.length ? 'No new questions' : 'Chapter practice available');
+  if (selected && !selected.reference) {
+    const {rating, chillies} = window.LuisaDifficulty;
+    const level = selected.practice?.difficulty || rating(selected.id, selected.skill, selected.number);
+    for (const target of ['qtitle', 'focus-question-number']) $(target).append(chillies(level));
+  }
   log.markPicker(selected && !selected.reference ? selected.id : null, choices);
 }
 function savePosition({push, remember}) {
