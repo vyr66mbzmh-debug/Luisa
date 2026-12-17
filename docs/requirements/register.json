@@ -9225,7 +9225,22 @@
       "priority": "P1",
       "origin": "Owner, GitHub issue #273",
       "acceptance": [
-        "Show one to four active chillies, muted remaining slots and a legible difficulty name. Retain the existing level meanings. Support keyboard, touch and small screens. Preserve banner, question wording, saved history and print layouts."
+        "Show one to four active chillies and muted remaining slots. Show Easy, Medium, Difficult and Very difficult as visible words only in Build a paper for both teachers and pupils. Elsewhere show chillies alone and retain an accessible name for screen readers. Preserve the banner, question wording, history and print layouts."
+      ],
+      "evidence": [
+        "GitHub issue #273"
+      ],
+      "implementation": "planned",
+      "verification": "not_checked"
+    },
+    {
+      "id": "P133-05",
+      "requirement": "Retire the Unclassified option once every paper question has a rating.",
+      "scope": "v1.33 Difficulty coverage",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Check every source and shared exercise alias before removing the option in both editions. Preserve the ability to open previous papers and reuse legacy filters. Flag any future missing ratings during catalogue checks."
       ],
       "evidence": [
         "GitHub issue #273"

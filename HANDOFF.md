@@ -16,6 +16,8 @@ See [issue #271](https://github.com/vyr66mbzmh-debug/Luisa/issues/271) for verif
 
 ## Difficulty draft for v1.33 (#273)
 
+Owner clarification. Visible difficulty words belong only in Build a paper. Elsewhere show chillies alone with accessible labels. Retire Unclassified after complete coverage and legacy filter checks. The draft flags 406 questions for targeted review. No runtime changes.
+
 P133-01 through P133-04 are recorded on codex/difficulty-133. The offline draft covers 8,355 distinct ungraded questions in one pass. It omits the duplicate skill alias and preserves existing grades. No release or runtime change. v1.32 remains live.
 
 Run `python3 scripts/difficulty_draft.py ratings.csv` outside the publication process, with a private output path. The 2,209 Practice items use exam flags and whole-question marks. The six-mark proposals split into 137 Medium and 77 Difficult. Check the unflagged eight-mark question in Pure Year 1 section 10.6 Q8. The 6,146 skill estimates still require moderation, especially diagram-only solutions, compressed answers and the upper threshold. Their reasoning and solution-length indicators are provisional. Totals across the draft are 1,697 Easy, 4,118 Medium, 2,536 Difficult and four Very difficult.

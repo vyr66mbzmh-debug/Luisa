@@ -480,3 +480,4 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-p133-02'></a>P133-02 | Apply the owner’s Practice Booklet rules. | v1.33 Difficulty design | planned | not_checked |
 | <a name='req-p133-03'></a>P133-03 | Assess skill questions from mathematical reasoning and worked solutions. | v1.33 Difficulty design | planned | not_checked |
 | <a name='req-p133-04'></a>P133-04 | Design an elegant four-chilli indicator in Luisa’s style. | v1.33 Difficulty design | planned | not_checked |
+| <a name='req-p133-05'></a>P133-05 | Retire the Unclassified option once every paper question has a rating. | v1.33 Difficulty coverage | planned | not_checked |
