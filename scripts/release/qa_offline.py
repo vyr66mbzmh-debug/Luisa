@@ -165,8 +165,8 @@ def run(url, out, channel):
         printed(p, out, 'pure2-q15', q15_images)
         p.locator('[data-add$="9ma0-02-2025-june/q10"]').click()
         expect(p.locator('#papers-selected-count')).to_have_text('2')
-        p.locator('#papers-order').select_option('selection')
-        p.locator('#papers-order').select_option('paper')
+        p.locator('#papers-order input[value=selection]').click()
+        p.locator('#papers-order input[value=paper]').click()
         want = ['exam/edexcel-9ma0-02-2025-june/q10', 'exam/edexcel-9ma0-02-2025-june/q15']
         assert p.locator('[data-remove]').evaluate_all('ns=>ns.map(n=>n.dataset.remove)') == want
         def paper_order(q):

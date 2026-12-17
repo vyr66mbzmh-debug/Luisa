@@ -191,3 +191,21 @@
   .selected-item,.selected-item:has(.exam-move),.selected-item:has(.exam-move select){grid-template-columns:22px minmax(0,1fr)}
   .selected-item .row-actions{grid-column:2/-1;justify-content:flex-start;max-width:none}
 }
+
+/* P135-01. One native radio group for both paper editions. */
+.question-order{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;width:min(100%,610px);min-width:0;margin:0;padding:0;border:0;max-width:100%}
+.question-order legend{float:left;margin:0;padding:0;font-weight:600}
+.question-order:has(label:not([hidden]) input[value=paper]){width:min(100%,770px)}
+.order-segments{display:flex;flex:1 1 456px;background:#edf1f4;gap:3px;border-radius:10px;padding:3px;min-width:0}
+.order-segments label{flex:1 1 0;position:relative;display:flex;min-width:0;cursor:pointer}
+.order-segments input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0;z-index:1}
+.order-segments span{display:flex;flex:1;align-items:center;justify-content:center;gap:8px;text-align:center;min-width:0;min-height:44px;border-radius:7px;padding:6px 7px;color:#36536a;font-size:.94rem;font-weight:500;line-height:1.25}
+.order-segments label:hover span{background:#e1e9ee}
+.order-segments input:checked+span{background:#153b57;color:#fff;font-weight:600;box-shadow:0 1px 3px #142a4130}
+.order-segments input:checked+span:before{content:"";flex:none;width:5px;height:10px;transform:rotate(45deg) translateY(-2px);border:solid #edc97b;border-width:0 2px 2px 0}
+.order-segments input:focus-visible+span{outline:3px solid #b68c46;outline-offset:2px}
+.order-segments input:disabled{cursor:wait}
+.preview-eye{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.7;margin-inline-end:8px}
+@media(max-width:870px){.question-order{width:100%}.order-segments{flex-basis:100%}.order-segments span{padding:6px 4px;white-space:normal;font-size:.875rem;gap:5px;min-width:0}}
+@media(max-width:520px){.order-segments:has(input[value="paper"]:enabled){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.order-segments span{font-size:.82rem;overflow-wrap:anywhere}}
+@media(forced-colors:active){.order-segments input:checked+span{outline:2px solid Highlight;outline-offset:-3px}}

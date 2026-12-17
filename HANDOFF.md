@@ -3,7 +3,7 @@
 <!-- LUISA-REPORT-HANDOFF v1.35 -->
 ## Luisa v1.35 handoff
 
-Choose By difficulty in Your paper to start with the easiest questions. Within each level, questions worth fewer marks come first.
+Pupils and teachers can choose As selected, Group by topic or By difficulty in one click. The preview follows the order shown in Your paper. By difficulty puts easier questions first, with fewer marks first within each level.
 
 Offline updates retry a refused file write using the verified download and keep saved progress.
 
