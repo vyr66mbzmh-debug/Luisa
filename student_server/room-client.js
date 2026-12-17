@@ -5,24 +5,33 @@
   const personal = new URL(document.currentScript.src).searchParams.get('mode') === 'teacher';
   const status = document.createElement('aside');
   status.setAttribute('role', 'status');
-  status.style.cssText = 'position:fixed;bottom:8px;right:12px;z-index:9999;background:#fff;color:#183957;border:1px solid #bd9450;border-radius:5px;padding:4px 9px;font:12px system-ui;pointer-events:none';
+  status.style.cssText = 'position:fixed;bottom:8px;right:12px;z-index:9999;background:#fff;color:#183957;border:1px solid #bd9450;border-radius:5px;padding:4px 9px;font:12px system-ui;pointer-events:none;max-width:calc(100vw - 44px)';
   status.textContent = 'Restoring download progress…';
   document.body.append(status);
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent='Retry download';
+  button.style.cssText='pointer-events:auto;cursor:pointer;margin-left:6px;background:#183957;color:white;border:0;border-radius:4px;padding:6px 9px;font:inherit';
+  button.addEventListener('click',()=>update(false));
   let retry;
   navigator.serviceWorker.addEventListener('message', event => {
     if (event.data?.type !== 'room-status') return;
     status.textContent = event.data.text;
     clearTimeout(retry);
-    if(/retry|incomplete/.test(event.data.text)&&navigator.onLine)retry=setTimeout(update,60000);
+    if(event.data.retryable)status.append(button);
+    else if(/retry|incomplete/.test(event.data.text)&&navigator.onLine)retry=setTimeout(update,60000);
   });
-  async function update() {
+  async function update(automatic=true) {
+    // Event handlers pass the event itself. Only the button queues a manual retry.
+    automatic=automatic!==false;
     try {
       try { navigator.storage?.persist?.().catch(() => {}); } catch { /* Persistence is optional. */ }
       const registration = await navigator.serviceWorker.register(new URL('room-sw.js' + (personal ? '?mode=teacher' : ''), root), {scope: root.pathname});
       const ready = await navigator.serviceWorker.ready;
       const worker=ready.active || registration.active || registration.waiting;
-      worker?.postMessage({type:'room-status'});
-      if(navigator.onLine)worker?.postMessage({type: 'room-update',automatic:true});
+      if(automatic)worker?.postMessage({type:'room-status'});
+      if(navigator.onLine)worker?.postMessage({type:'room-update',automatic});
+      else status.textContent='Offline · reconnect to resume downloads';
     } catch { status.textContent = 'Offline setup needs attention'; }
   }
   navigator.serviceWorker.addEventListener('controllerchange',update);

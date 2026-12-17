@@ -321,7 +321,8 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                             self.assertIn('update will retry', result[-1])
                             return
                         self.assertEqual(writes, expected[:-1] if quota else expected, result)
-                        self.assertEqual('Storage is full' in result[-1], quota, result)
+                        warning = 'Browser storage limit reached while saving file 2 of 2' if private else 'Storage is full'
+                        self.assertEqual(warning in result[-1], quota, result)
                         if not quota:
                             self.assertIn('Ready offline' if private else 'complete', result[-1])
                             if expected:
@@ -383,6 +384,137 @@ class OfflineUpgradeBrowser(unittest.TestCase):
                     for name, body in bodies.items():
                         if name.endswith('.pdf'):
                             self.assertEqual(page.evaluate("name=>fetch(name).then(r=>r.text())", name), body)
+                    context.close()
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join()
+
+    def test_browser_quota_cleanup_and_manual_retry(self):
+        """P133-06. The browser enforces a site quota, only on a disposable origin."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / 'site'
+            root.mkdir()
+            (root / 'index.html').write_text('<!doctype html><h1>Test</h1><script defer src="room-client.js?mode=teacher"></script>')
+            shutil.copy(ROOT / 'student_server/room-client.js', root)
+            # Faults other than quota are simulated on this local origin only.
+            instrumentation = """
+            const put=Cache.prototype.put;
+            let fault;
+            Cache.prototype.put=async function(key,response){
+              if(response.headers.has('X-Test-Error'))fault=response.headers.get('X-Test-Error');
+              if(fault&&String(key).endsWith('/room-cache-state')){
+                const message=fault;
+                fault=null;
+                throw new DOMException(message,'UnknownError');
+              }
+              return put.call(this,key,response);
+            };
+            """
+            (root / 'room-sw.js').write_text(instrumentation + (ROOT / 'student_server/room-sw.js').read_text())
+            bodies = {'lesson.pdf': b'first', 'same.pdf': b'same'}
+            requests = []
+            fault = None
+
+            def publish(version):
+                files = {}
+                for path, data in bodies.items():
+                    (root / path).write_bytes(data)
+                    files[path] = dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+                (root / 'teacher-pack').write_text(json.dumps(dict(revision=version, files=files, device='teacher-AL')))
+
+            class Handler(SimpleHTTPRequestHandler):
+                def log_message(self, *_):
+                    pass
+
+                def do_GET(self):
+                    if self.headers.get('X-Luisa-Offline-Pack'):
+                        requests.append(self.path)
+                    super().do_GET()
+
+                def end_headers(self):
+                    if fault and self.path == '/lesson.pdf':
+                        self.send_header('X-Test-Error', fault)
+                    super().end_headers()
+
+            server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory=str(root)))
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            origin = f'http://127.0.0.1:{server.server_port}'
+            try:
+                with sync_playwright() as playwright:
+                    executable = os.environ.get('LUISA_TEST_BROWSER_PATH')
+                    options = ({'executable_path': executable} if executable else
+                               {'channel': os.environ.get('LUISA_BROWSER_CHANNEL', 'chrome')})
+                    context = playwright.chromium.launch_persistent_context(Path(folder) / 'profile', **options)
+                    page = context.pages[0]
+                    cdp = context.new_cdp_session(page)
+                    publish('one')
+                    page.goto(origin)
+                    status = page.get_by_role('status')
+                    retry = page.get_by_role('button', name='Retry download')
+                    expect(status).to_contain_text('Ready offline')
+                    page.evaluate("""()=>{
+                      const url=path=>location.origin+'/'+path;
+                      window.activeFile=async()=>{
+                        const meta=await caches.open('luisa-teacher-metadata-v1-/');
+                        const gen=await(await meta.match(url('room-cache-state'))).json();
+                        const bucket=gen.buckets[gen.files['lesson.pdf'].bucket];
+                        return (await(await caches.open(bucket)).match(url('lesson.pdf'))).text();
+                      };
+                      window.refreshPack=()=>window.dispatchEvent(new Event('online'));
+                    }""")
+                    bodies['lesson.pdf'] = b'second'
+                    publish('two')
+                    page.evaluate('refreshPack()')
+                    page.wait_for_function("async()=>await activeFile()==='second'")
+                    # Publishing the pointer precedes the final status and worker idle.
+                    # A second automatic event during publication is coalesced.
+                    expect(status).to_contain_text('latest version downloaded')
+                    # Keep this tab pinned to 'first' and the active pointer to 'second'.
+                    # The orphan alone has enough reclaimable space for fresh.pdf.
+                    page.evaluate("""async()=>{
+                      const stage=await caches.open('luisa-teacher-teacher-AL-old-/');
+                      await stage.put('/obsolete.pdf',new Response(new Uint8Array(400000)));
+                      await stage.put('/resumed.pdf',new Response('verified'));
+                    }""")
+                    usage = cdp.send('Storage.getUsageAndQuota', dict(origin=origin))['usage']
+                    cdp.send('Storage.overrideQuotaForOrigin', dict(origin=origin, quotaSize=usage+8192))
+                    requests.clear()
+                    bodies.update({'resumed.pdf': b'verified', 'fresh.pdf': b'x'*64000, 'large.pdf': b'y'*800000})
+                    publish('three')
+                    page.evaluate('refreshPack()')
+                    expect(status).to_contain_text('Browser storage limit reached while saving file 2 of 2')
+                    self.assertEqual(requests, ['/fresh.pdf', '/large.pdf'])
+                    self.assertFalse(page.evaluate("async()=>!!await caches.match('/obsolete.pdf')"))
+                    self.assertEqual(page.evaluate('activeFile()'), 'second')
+                    self.assertEqual(page.evaluate("fetch('/lesson.pdf').then(r=>r.text())"), 'first')
+                    cdp.send('Storage.overrideQuotaForOrigin', dict(origin=origin))
+                    requests.clear()
+                    retry.click()
+                    expect(status).to_contain_text('latest version downloaded')
+                    self.assertEqual(requests, ['/large.pdf'])
+                    expect(retry).to_have_count(0)
+
+                    for version, fault, reason in [
+                        ('four', 'ENOSPC', 'Disk full while activating the update'),
+                        ('five', 'Write rejected', 'Browser could not finish activating the update')
+                    ]:
+                        bodies['lesson.pdf'] = version.encode()
+                        publish(version)
+                        requests.clear()
+                        page.evaluate('refreshPack()')
+                        expect(status).to_contain_text(reason)
+                        self.assertEqual(requests, ['/lesson.pdf'])
+                        self.assertNotEqual(page.evaluate('activeFile()'), version)
+                        requests.clear()
+                        retry.click()
+                        expect(status).to_contain_text('latest version downloaded')
+                        self.assertEqual(requests, [])
+                        self.assertEqual(page.evaluate('activeFile()'), version)
+                    context.set_offline(True)
+                    self.assertEqual(page.evaluate("fetch('/lesson.pdf').then(r=>r.text())"), 'first')
+                    self.assertEqual(page.evaluate('activeFile()'), 'five')
                     context.close()
             finally:
                 server.shutdown()
