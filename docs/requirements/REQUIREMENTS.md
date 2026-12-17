@@ -482,3 +482,4 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-p133-04'></a>P133-04 | Design an elegant four-chilli indicator in Luisa’s style. | v1.33 Difficulty design | planned | not_checked |
 | <a name='req-p133-05'></a>P133-05 | Retire the Unclassified option once every paper question has a rating. | v1.33 Difficulty coverage | planned | not_checked |
 | <a name='req-p133-06'></a>P133-06 | Investigate and resolve the recurring Brave offline storage warning on ADA. | v1.33 Offline downloads | planned | not_checked |
+| <a name='req-p133-07'></a>P133-07 | Align the introductions to part (b) on Year 2 Mechanics Projectiles slides 24, 27, 28 and 29. Correct prose and unit typography on slide 29. | v1.33 Year 2 Mechanics Projectiles | planned | not_checked |

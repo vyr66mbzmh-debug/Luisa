@@ -14,6 +14,10 @@ Teachers can open Analytics for a class summary and expand a pupil to see questi
 See [issue #271](https://github.com/vyr66mbzmh-debug/Luisa/issues/271) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
+## Projectiles corrections for v1.33 (#273)
+
+P133-07 pending. At 1366 × 768 the introductory text starts 44, 28, 23 and 24 pixels to the right of the (b) label on slides 24, 27, 28 and 29 respectively. The source has no paragraph reset after (a), so formatSubparts treats the introductions as continuations. Mark the preambles explicitly. In both PDFs on page 15 the first words of the slide 29 condition run together in maths italics. The local viewer renders the words as prose. Keep AB and its equality inside the maths expression. Inspect the corresponding panels on PDF pages 12, 14 and 15. Preserve issued pupil copies. The v1.16 review evidence covers interactions and geometry but does not demonstrate these contextual checks.
+
 ## Brave offline warning for v1.33 (#273)
 
 P133-06 is open. The exact reported message comes from the ADA offline worker catch block in student_server/room-sw.js. It groups quota and disk errors together. The failing operation is unknown. Reproduce in Brave and verify recovery without losing verified downloads.
