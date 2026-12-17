@@ -71,7 +71,8 @@
       active=validClass(code)?code||'':'';
     }catch{questionFailed=true}
   }
-  function mountClasses(container,refresh){
+  let activity;
+  function mountClasses(container,refresh,catalogue=[],sourceLabel){
     if(!container||!data.classes.length)return;
     container.hidden=false;
     container.classList.add('history-classes');
@@ -81,6 +82,7 @@
     function choose(code){
       if(!validClass(code))return;
       active=code;
+      activity?.update();
       try{sessionStorage.setItem(overrideKey,JSON.stringify({scope,lesson:data.lesson,code}))}catch{}
       for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(k===active));
       refresh();
@@ -92,6 +94,14 @@
       b.onclick=()=>choose(code);
       buttons.set(code,b);container.append(b);
     }
+    const lookup=new Map(catalogue.map(q=>[q.id,q]));
+    function describe(id){
+      const row=[...aliases(id)].map(k=>lookup.get(k)).find(Boolean);
+      if(row)return {topic:row.bookTitle+' · '+row.topicTitle,question:sourceLabel(row).replace(/^Source: /,'')};
+      const parts=id.split('/');
+      return {topic:(parts[2]||'Other questions').replaceAll('-',' '),question:parts.slice(-2).join(' · ')};
+    }
+    activity=window.LuisaActivity.mount(container,{ada,groups,data,current:()=>active,describe});
     document.addEventListener('luisa-history-class',event=>{
       const match=data.classes.find(c=>c.code===event.detail?.code)||
         (!ada&&data.classes.find(c=>c.label.toLowerCase()===event.detail?.label?.toLowerCase()));
@@ -250,7 +260,12 @@
       tag.textContent=text;host.append(tag);return tag;
     }
     if(failed||questionFailed)indicator('paper','History unavailable');
+    if(activity&&id){
+      host.dataset.activityId=id;
+      activity.count(host);
+    }else delete host.dataset.activityId;
     if(!has)return;
+    host.hidden=false;
     if(shown)indicator('class','Covered in class on '+date(shown));
     if(seen)indicator('view',(host.id==='used-state'?'Solution viewed on ':'Seen in Questions on ')+date(seen));
     if(items.length){
@@ -303,5 +318,5 @@
     ready.then(()=>{hide.disabled=failed||questionFailed});
     hide.onchange=refresh;
   }
-  window.LuisaHistory={complete,position,rememberPosition,mountClasses,currentClass:()=>active,ready,newId,used,number,registerAliases,badge,markPicker,list,save,edit,reuse,picker,failed:()=>failed,flush:()=>pending};
+  window.LuisaHistory={complete,position,rememberPosition,mountClasses,independent:id=>activity?.lookup(id)??null,classLabel:code=>data.classes.find(c=>c.code===code)?.label||code,currentClass:()=>active,ready,newId,used,number,registerAliases,badge,markPicker,list,save,edit,reuse,picker,failed:()=>failed,flush:()=>pending};
 })();

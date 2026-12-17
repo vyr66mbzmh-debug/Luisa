@@ -307,7 +307,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
         with p.expect_popup() as event:
             p.locator('#papers-print').click()
         preview = event.value
-        preview.locator('body.not-ready, .print-toolbar button:not(.secondary):enabled').wait_for(state='attached', timeout=140000)
+        preview.locator('body.not-ready, .print-toolbar button:enabled:text-is("Print / Save PDF")').wait_for(state='attached', timeout=140000)
         if preview.locator('body.not-ready').count():
             raise AssertionError(preview.locator('.print-status').inner_text() + ' ' + ' '.join(preview.locator('.print-errors li').all_text_contents()))
         expect(preview.get_by_role('button', name='Print / Save PDF')).to_be_enabled()
@@ -460,10 +460,15 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     if role == 'student':
         assert p.locator('#papers-exam, #papers-exam-print, #papers-exam-minutes, #papers-exam-generate, [data-exam-preset], script[src$="papers-exam.js"]').count() == 0
         assert p.evaluate('typeof window.LUISA_PAPERS_EXAM') == 'undefined'
-        for name in ('papers-exam.js', 'papers-exam.css', 'papers-exam-class.js', 'papers-exam-export.js'):
+        assert live_get(p, url+'class-activity').status == 403
+        for name in ('class-activity.js', 'papers-exam.js', 'papers-exam.css', 'papers-exam-class.js', 'papers-exam-export.js'):
             assert live_get(p, url + name, max_redirects=0).status == 404, name
         ok(f'{role} exam paper absent and directly denied')
     else:
+        if role == 'staff':
+            activity = live_get(p, url+'class-activity')
+            assert activity.ok and activity.json()['classes']==[]  # Unassigned LUISA TEST.
+            assert 'no-store' in activity.headers.get('cache-control','')
         exam_checks(p, role, out, expected24)
     p.locator('#papers-clear').click()
     p.locator('#papers-order').select_option('topic')
@@ -571,7 +576,24 @@ def exam_checks(p, role, out, expected24):
         assert p.locator('#exam-class option').evaluate_all(
             "options=>options.some(o=>o.value)&&options.every(o=>!o.value||/^(L6|U6)/i.test(o.value))")
         expect(p.locator('#class-note')).to_have_text('One unnamed paper.')
+        year = p.locator('#papers-exam-year')
+        for prefix in ('L6', 'U6', 'L6'):
+            year.fill('Manual')
+            option = p.locator('#exam-class option').evaluate_all(
+                "(options,prefix)=>options.find(o=>o.value.toUpperCase().startsWith(prefix))?.value", prefix)
+            assert option
+            p.select_option('#exam-class', option)
+            expect(year).to_have_value(prefix)
+        p.click('#class-clear')
         p.locator('#class-open').click()
+    if role == 'owner':
+        year = p.locator('#papers-exam-year')
+        bar = p.locator('#paper-classes')
+        for prefix,index in [('L6',0),('L6',1),('U6',0),('L6',0)]:
+            year.fill('Manual' if not index else '')
+            bar.get_by_role('button',name=re.compile('^'+prefix,re.I)).nth(index).click()
+            expect(year).to_have_value(prefix)
+        bar.get_by_role('button',name='General',exact=True).click()
     # NAV-091: the exam draft is kept apart from the practice paper (it was first opened for the MADAS note above).
     expect(p.locator('#papers-status')).to_contain_text('Exam draft:')
     # Exam mode intentionally disables the ordinary practice generator. Select the
@@ -619,7 +641,7 @@ def exam_checks(p, role, out, expected24):
         with p.expect_popup() as event:
             p.locator('#papers-exam-print').click()
         ex = event.value
-        ex.locator('body.not-ready, .print-toolbar button:not(.secondary):enabled').wait_for(state='attached', timeout=140000)
+        ex.locator('body.not-ready, .print-toolbar button:enabled:text-is("Print / Save PDF")').wait_for(state='attached', timeout=140000)
         assert not ex.locator('body.not-ready, .print-errors').count(), ex.locator('.print-status').inner_text()
         return ex
     ex = popup()

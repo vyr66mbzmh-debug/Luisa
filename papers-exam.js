@@ -410,16 +410,28 @@
   $('papers-exam-year').value = saved.yearGroup ?? '';
   let titleEdited = saved.titleEdited ?? Boolean(saved.title && saved.title!=='Maths Assessment');
   let yearEdited = saved.yearEdited ?? Boolean(saved.yearGroup);
+  let titleTopics=saved.titleTopics, yearClass=saved.yearClass;
   const overrides = new Map(Object.entries(saved.pageOverrides||{}));
   function updateTitle() {
-    if(titleEdited || builder.mode()!=='exam')return;
+    if(builder.mode()!=='exam')return;
+    const key=builder.topicKey();
+    if(key===null)return;
+    if(titleTopics!==undefined&&key!==titleTopics)titleEdited=false;
+    const changed=key!==titleTopics;
+    titleTopics=key;
+    if(titleEdited)return;
     const topics=builder.topicTitles().map(t=>t.replace(/^\s*(?:chapter\s+)?\d+\s*(?:[.:–—-]\s*|\s+)/i,'').trim());
     $(fields.title).value=topics.length===1 ? topics[0]+' topic test' :
       topics.length===2 ? topics.join(' and ')+' test' : 'Maths Assessment';
+    if(changed)save();
   }
   document.addEventListener('luisa-exam-year',event=>{
-    if(yearEdited||builder.mode()!=='exam'||$(fields.yearGroup).value===event.detail)return;
-    $(fields.yearGroup).value=event.detail;
+    if(builder.mode()!=='exam')return;
+    const {year,group}=event.detail;
+    if(yearClass!==undefined&&group!==yearClass)yearEdited=false;
+    yearClass=group;
+    if(yearEdited)return;
+    $(fields.yearGroup).value=year;
     save();
   });
   function pageOverrides() {
@@ -484,6 +496,9 @@
     state.pageOverrides = pageOverrides();
     state.titleEdited = titleEdited;
     state.yearEdited = yearEdited;
+    state.titleTopics = titleTopics;
+    state.yearClass = yearClass;
+    state.classCodes = window.LuisaClassPrint?.summaryClasses().join(',')||'';
     state.monthEdited = monthEdited;
     state.dateEdited = dateEdited;
     return state;

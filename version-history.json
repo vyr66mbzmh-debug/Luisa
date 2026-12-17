@@ -1,6 +1,31 @@
 {
-  "current": "1.31",
+  "current": "1.32",
   "releases": [
+    {
+      "version": "1.32",
+      "previous": "1.31",
+      "date": "2026-12-17",
+      "issue": 271,
+      "changes": [
+        "Changing class resets the exam year to L6 or U6. Changing topics suggests a fresh title. You can edit either field afterwards.",
+        "Saved paper summaries show the class or classes selected when you opened the print preview.",
+        "In Questions and Papers, select a class to see how many pupils have viewed each full solution independently. On Cloudflare, connect class counts through ADA.",
+        "Teachers can open Analytics for a class summary and expand a pupil to see questions by topic and date. Pupil details stay on ADA."
+      ],
+      "reportIntro": [
+        "Changing class resets the exam year to L6 or U6. Changing topics suggests a fresh title. You can edit either field afterwards.",
+        "Saved paper summaries show the class or classes selected when you opened the print preview.",
+        "In Questions and Papers, select a class to see how many pupils have viewed each full solution independently. On Cloudflare, connect class counts through ADA.",
+        "Teachers can open Analytics for a class summary and expand a pupil to see questions by topic and date. Pupil details stay on ADA."
+      ],
+      "requirements": [
+        "P132-01",
+        "P132-02",
+        "P132-03",
+        "P132-04",
+        "P132-05"
+      ]
+    },
     {
       "version": "1.31",
       "previous": "1.30",

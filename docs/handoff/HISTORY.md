@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.31 -->
+## Luisa v1.31 handoff
+
+Build a paper sets L6 or U6 from your selected class and opens the pupil picker on that class. Your own edits take priority.
+
+Offline updates reuse verified files across releases. A low storage estimate no longer stops the download. If space runs out, free some space and retry to pick up where you left off.
+
+The gold chevron beside the Luisa logo takes you up one level. Signed-in pages have a sign-out button at the top right, including Home and Maths Challenges.
+
+The Pirate Game keeps Random allocation and its keyboard shortcuts. The name wheel is gone from the game and your username sits beside Sign out.
+
+See [issue #269](https://github.com/vyr66mbzmh-debug/Luisa/issues/269) for verification and deployment evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.30 -->
 ## Luisa v1.30 handoff
 

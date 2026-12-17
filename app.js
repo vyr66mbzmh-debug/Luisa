@@ -223,7 +223,8 @@ function choices() {
   const rows = current.rows.filter(r => r === selected || eligible(r));
   const options = rows.map(row => {
     const label = optionLabel(row) + (log.used(row.id) ? ' · Used' : '');
-    return new Option(label, current.legacy ? row.number : row.entry);
+    const count=log.independent(row.id);
+    return new Option(label+(row.reference||count===null?'':' · '+count+' viewed'), current.legacy ? row.number : row.entry);
   });
   picker.replaceChildren(...options);
   picker.selectedIndex = rows.indexOf(selected);
@@ -388,6 +389,7 @@ async function start() {
     $('exclude-previous').checked = false;
     navigate(initial(false), {remember: false});
   });
+  document.addEventListener('luisa-activity',()=>{if(current?.rows)choices()});
   $('browse-library').onclick = () => browse($('browse-library').getAttribute('aria-expanded') !== 'true');
   $('question-search').oninput = search;
   $('question-search').onkeydown = e => { if (e.key === 'Enter') $('matches').querySelector('button')?.click(); };

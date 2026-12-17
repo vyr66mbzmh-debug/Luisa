@@ -258,3 +258,23 @@ body:has(#slide-region),#slide-region,#slide-region.chapter-opening,#slide-regio
 .history-paper button.paper-ref{color:inherit;text-decoration:underline}
 :is(.past-choice,.row-actions,.question-card) button.reset-history{color:#324f66;background:white;border-color:#acbcc9}
 :is(.past-choice,.row-actions,.question-card) button.reset-history:hover{background:#e8eef2}
+
+/* Teacher activity lives below the banner, alongside the class controls. */
+.history-classes .activity-tab{border-color:#bd995d}
+.activity-count{display:inline-grid;place-items:center;vertical-align:middle;margin:3px 7px 3px 0;min-width:2em;height:2em;border-radius:5px;background:#133650;color:#fff;box-shadow:inset 0 -2px #d5b371;font:600 .9rem system-ui}
+.activity-note,.activity-help{color:#53687a;font:400 .9rem/1.5 system-ui}
+.activity-sheet{margin:0 auto;padding:24px clamp(16px,4vw,54px);width:min(100%,1100px);color:#133650;scroll-margin-top:88px}
+.activity-sheet h1{font:normal clamp(28px,3vw,40px) Georgia,serif;margin:22px 0 16px}
+.activity-sheet select{margin-left:auto;width:auto;border:1px solid #c8d2dc;padding:8px;border-radius:7px;background:white;color:inherit}
+.activity-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-block:1px solid #bd995d;padding:20px 0;margin:22px 0 12px}
+.activity-metrics strong{display:block;font:normal 2rem Georgia,serif}
+.activity-sheet details{border-bottom:1px solid #d9e0e6;padding:0 10px}
+.activity-sheet details[open]{background:#fff;padding-bottom:14px}
+.activity-sheet summary{display:grid;grid-template-columns:1em 2fr 1fr 1fr;gap:10px;align-items:center;cursor:pointer;min-height:54px}
+.activity-sheet summary:before{content:'›';color:#9f762f;font:24px Georgia}
+.activity-sheet details[open] summary:before{transform:rotate(90deg)}
+.activity-sheet summary span:last-child{text-align:right}
+.activity-sheet details p,.activity-sheet h3{margin:6px 0 6px 26px;font-size:.94rem;overflow-wrap:anywhere}
+.activity-sheet h3{margin-top:14px}
+#papers-main[hidden],.activity-sheet[hidden]{display:none}
+@media(max-width:660px){.activity-metrics{grid-template-columns:1fr 1fr}.activity-sheet summary{font-size:.84rem;grid-template-columns:.7em 1.4fr 1fr 1fr;gap:6px}}

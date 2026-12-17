@@ -1,4 +1,4 @@
-"""Authorised class lists and atomic, short-lived shared draws. No pupil activity history."""
+"""Authorised class lists and atomic, short-lived shared draws. Assigned teachers can read existing independent solution history."""
 from collections import Counter
 from datetime import date, datetime
 from functools import wraps
@@ -221,6 +221,102 @@ def register(app, *, db, require_csrf, base_context, admin_only):
                         if pupil:
                             conn.execute(put, (owner, 'dismissed', q, seen))
         return {'seen': seen}
+
+    @app.get('/class-activity')
+    @eligible
+    def class_activity():
+        # Read the current register on every request. Exam printing has wider
+        # permissions and must never determine whose activity can be read.
+        conn = db()
+        # Check assignment, register and history in the same read snapshot.
+        if not conn.in_transaction:
+            conn.execute('BEGIN')
+        teacher = actor()
+        if teacher['category'] != 'teachers':
+            abort(403)
+        groups = []
+        now = datetime.now(ZoneInfo('Europe/London'))
+        year = now.year - int(now.month < 9)
+        for group in metadata()['classes']:
+            code = group['code']
+            if not code.upper().startswith(('L6', 'U6')):
+                continue
+            # Teachers can create or edit wheel sets. A manual set alone must
+            # never grant access. Require the admin timetable and verify every
+            # member against the admin's account class, never the editable label.
+            if conn.execute('SELECT manual FROM picker_classes WHERE code=?', (code,)).fetchone()[0]:
+                scheduled = conn.execute('''SELECT 1 FROM picker_lessons WHERE code=?
+                    AND teacher=? COLLATE NOCASE''', (code, teacher['username'])).fetchone()
+                short = re.sub(r'^([LU]6)-MA-1([A-Z])$', r'\1\2', code.upper())
+                unverified = conn.execute('''SELECT 1 FROM picker_members m LEFT JOIN accounts a
+                    ON a.school_number=m.number WHERE m.code=? AND
+                    upper(coalesce(a.class_code,'')) NOT IN (?,?) LIMIT 1''',
+                    (code, code.upper(), short)).fetchone()
+                if not scheduled or unverified:
+                    continue
+            people = {}
+            rows = db().execute('''SELECT p.number,p.preferred,p.initials,s.surname,h.entry,h.value
+                FROM picker_members m JOIN picker_pupils p USING(number)
+                LEFT JOIN exam_surnames s USING(number)
+                LEFT JOIN pupil_question_state h ON h.owner=m.number AND h.kind='seen'
+                WHERE m.code=? ORDER BY s.surname COLLATE NOCASE,p.preferred,p.number''', (group['code'],))
+            for row in rows:
+                owner = row['number']
+                if owner not in people:
+                    name = ' '.join(filter(None, (row['preferred'], row['surname'] or row['initials'])))
+                    people[owner] = dict(name=name, seen={})
+                if row['entry']:
+                    people[owner]['seen'][row['entry']] = row['value']
+            coverage = dict(conn.execute('SELECT question,seen FROM question_coverage WHERE code=? AND year=?', (code, year)))
+            groups.append(dict(**group, pupils=list(people.values()), coverage=coverage))
+        return dict(teacher=teacher['username'], classes=groups), 200, {'Cache-Control':'private, no-store'}
+
+    @app.get('/class-activity.html')
+    @eligible
+    def allow_activity_counts():
+        if actor()['category'] != 'teachers':
+            abort(403)
+        return render_template_string("""<!doctype html><html lang="en">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luisa · Class counts</title>
+<style>body{font:17px/1.55 system-ui;max-width:32em;margin:8vh auto;padding:1em;color:#143450}
+h1{font:2rem Georgia;border-bottom:2px solid #bc985b}
+button{background:#143450;color:white;padding:.8em 1.3em;font:inherit;border:none;border-radius:6px}</style>
+<h1>Luisa · Class counts</h1><p>Signed in as <strong>{{ username }}</strong></p>
+<p>Share question totals for your A level classes with this tab on fmq-6d9.pages.dev?
+Pupil names and individual records stay on ADA.</p>
+<button id="allow" disabled>Share counts</button> <button onclick="window.close()">Cancel</button>
+<p id="status" role="status"></p>
+<script>
+const button=document.getElementById('allow'), note=document.getElementById('status');
+const site='https://fmq-6d9.pages.dev';
+const aliases=new Map();
+window.addEventListener('message',event=>{
+  if(event.origin!==site||event.source!==window.opener||event.data?.type!=='luisa-question-aliases')return;
+  for(const group of event.data.groups)for(const id of group)aliases.set(id,group[0]);
+  button.disabled=false;
+});
+window.opener?.postMessage({type:'luisa-counts-ready'},site);
+button.onclick=async()=>{
+  button.disabled=true;
+  try{
+    const response=await fetch({{ url_for('class_activity')|tojson }},{cache:'no-store',redirect:'error'});
+    if(!response.ok)throw Error();
+    const data=await response.json();
+    if(data.teacher!=={{ username|tojson }}||!window.opener||window.opener.closed)throw Error();
+    const classes=data.classes.map(({code,label,pupils})=>{
+      const counts=Object.create(null);
+      for(const pupil of pupils){
+        const ids=new Set(Object.keys(pupil.seen).map(q=>aliases.get(q)||q));
+        for(const q of ids)counts[q]=(counts[q]||0)+1;
+      }
+      return {code,label,size:pupils.length,counts};
+    });
+    window.opener.postMessage({type:'luisa-counts',classes},site);
+    note.textContent='Return to Luisa.';
+  }catch{note.textContent='Reopen class counts and sign in again.'}
+};
+</script></html>""", username=actor()['username']), 200, {'Cache-Control':'private, no-store'}
 
     @app.get('/exam-classes.html')
     @eligible

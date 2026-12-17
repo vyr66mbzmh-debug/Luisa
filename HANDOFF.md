@@ -1,17 +1,17 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.31 -->
-## Luisa v1.31 handoff
+<!-- LUISA-REPORT-HANDOFF v1.32 -->
+## Luisa v1.32 handoff
 
-Build a paper sets L6 or U6 from your selected class and opens the pupil picker on that class. Your own edits take priority.
+Changing class resets the exam year to L6 or U6. Changing topics suggests a fresh title. You can edit either field afterwards.
 
-Offline updates reuse verified files across releases. A low storage estimate no longer stops the download. If space runs out, free some space and retry to pick up where you left off.
+Saved paper summaries show the class or classes selected when you opened the print preview.
 
-The gold chevron beside the Luisa logo takes you up one level. Signed-in pages have a sign-out button at the top right, including Home and Maths Challenges.
+In Questions and Papers, select a class to see how many pupils have viewed each full solution independently. On Cloudflare, connect class counts through ADA.
 
-The Pirate Game keeps Random allocation and its keyboard shortcuts. The name wheel is gone from the game and your username sits beside Sign out.
+Teachers can open Analytics for a class summary and expand a pupil to see questions by topic and date. Pupil details stay on ADA.
 
-See [issue #269](https://github.com/vyr66mbzmh-debug/Luisa/issues/269) for verification and deployment evidence. Token counts unavailable.
+See [issue #271](https://github.com/vyr66mbzmh-debug/Luisa/issues/271) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Tooling, access and where everything lives

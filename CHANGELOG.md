@@ -1,3 +1,10 @@
+## Luisa v1.32
+
+- Changing class resets the exam year to L6 or U6. Changing topics suggests a fresh title. You can edit either field afterwards.
+- Saved paper summaries show the class or classes selected when you opened the print preview.
+- In Questions and Papers, select a class to see how many pupils have viewed each full solution independently. On Cloudflare, connect class counts through ADA.
+- Teachers can open Analytics for a class summary and expand a pupil to see questions by topic and date. Pupil details stay on ADA.
+
 ## Luisa v1.31
 
 - Build a paper sets L6 or U6 from your selected class and opens the pupil picker on that class. Your own edits take priority.
