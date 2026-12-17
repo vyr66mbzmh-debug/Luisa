@@ -112,10 +112,11 @@
       selected=current();
       builder.hidden=true;
       sheet.hidden=false;
-      render();
+      if(snapshot.length)render();
+      else sheet.replaceChildren(node('h1','Class analytics'),node('p','Loading class activity…'),button('Build a paper',back));
       sheet.scrollIntoView({block:'start'});
       sheet.querySelector('h1').focus({preventScroll:true});
-      load();
+      if(!snapshot.length)load();
     }
     function back(){
       sheet.hidden=true;sheet.replaceChildren();builder.hidden=false;
@@ -131,7 +132,7 @@
       sheet.replaceChildren(nav,heading);
       const group=snapshot.find(c=>c.code===selected)||snapshot[0];
       if(!group){
-        sheet.append(node('p','No class data to display. Check your ADA sign-in and refresh.'));
+        sheet.append(node('p','No verified class data to display. Check your ADA sign-in and class register.'));
         return;
       }
       selected=group.code;
@@ -153,7 +154,7 @@
         for(const [q] of items)ids.add(q);
         return {name,items};
       });
-      const covered=[...collect(data.coverage[group.code]||{}).values()].filter(t=>t>=since).length;
+      const covered=[...collect(group.coverage||{}).values()].filter(t=>t>=since).length;
       const metrics=node('div','','activity-metrics');
       for(const [value,label] of [
         [rows.filter(p=>p.items.length).length+' / '+group.size,'Active pupils'],

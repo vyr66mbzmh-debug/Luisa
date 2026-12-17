@@ -248,5 +248,18 @@ class Archive(unittest.TestCase):
         self.assertEqual(t.get('/class-activity',base_url=HOST).json['classes'][0]['pupils'][0]['seen'],{})
         self.assertEqual(read(a)['coverage'][''],{})
         self.assertIn('example',read(t)['coverage']['L6X'])
+        activity=lambda: t.get('/class-activity',base_url=HOST).json['classes']
+        self.assertIn('example',activity()[0]['coverage'])
+        with closing(sqlite3.connect(f.db_path)) as c,c:
+            c.execute("UPDATE picker_classes SET manual=1 WHERE code='L6X'")
+            c.execute("UPDATE accounts SET class_code='L6X' WHERE school_number='02341'")
+        self.assertEqual(activity(),[])  # Creating a class cannot grant access.
+        with closing(sqlite3.connect(f.db_path)) as c,c:
+            c.execute("INSERT INTO picker_lessons VALUES(0,1,'ZZ','L6X','tt')")
+        self.assertEqual(len(activity()),1)
+        with closing(sqlite3.connect(f.db_path)) as c,c:
+            c.execute("INSERT INTO picker_pupils(number,preferred,initials) VALUES('02342','LUISA TEST','B')")
+            c.execute("INSERT INTO picker_members VALUES('L6X','02342')")
+        self.assertEqual(activity(),[])  # Adding another class's pupil cannot grant access.
         self.assertEqual(change(t,'complete','L6X'),200)
         self.assertIn('example',read(a)['coverage'][''])

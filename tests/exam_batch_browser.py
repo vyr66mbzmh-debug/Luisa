@@ -356,8 +356,10 @@ class TeacherBatch(unittest.TestCase):
             year.fill('Custom')
             choose('L6e')
             expect(year).to_have_value('L6')
+            expect(p.locator('#class-personal')).not_to_be_checked()
             picker.select_option('U6-Ma-5Y')
             expect(year).to_have_value('U6')
+            p.check('#class-personal')
             year.fill('Custom')
             p.click('#class-open')
             p.click('#class-open')
@@ -373,6 +375,29 @@ class TeacherBatch(unittest.TestCase):
             expect(year).to_have_value('L6')
             expect(picker).to_have_value('L6-Ma-1e')
             expect(p.locator('#class-personal')).not_to_be_checked()
+
+    def test_preserve_explicit_recipients(self):
+        with self.browser.new_context(service_workers='block',viewport=dict(width=390,height=830)) as context,context.new_page() as p:
+            classes=[dict(code='L6X',label='L6x'),dict(code='U6Y',label='U6Y')]
+            self.route_teacher(p,classes=classes,lesson='day:1',suggested='L6X')
+            groups=[dict(**group,own=True,members=[dict(preferred='LUISA TEST',surname=str(i),number=str(i)) for i in pair])
+                    for group,pair in zip(classes,[[12345,12346],[12347,12348]])]
+            p.route('**/exam-classes',lambda r:r.fulfill(json={'classes':groups}))
+            p.goto(f'http://127.0.0.1:{self.server.server_port}/papers.html')
+            p.wait_for_selector('#papers-source-past-papers:enabled')
+            p.click('#papers-exam > summary')
+            p.click('#class-open')
+            p.check('#class-personal')
+            p.locator('#class-choices input').last.uncheck()
+            p.click('#class-open')
+            p.locator('#paper-classes').get_by_role('button',name='U6Y').click()
+            expect(p.locator('#papers-exam-year')).to_have_value('U6')
+            expect(p.locator('#class-personal')).not_to_be_checked()
+            self.assertEqual(p.evaluate('LuisaClassPrint.recipients()'),[])
+            p.click('#class-open')
+            expect(p.locator('#class-picked button')).to_have_count(1)
+            p.check('#class-personal')
+            self.assertEqual(p.evaluate('LuisaClassPrint.recipients().map(r=>r.number)'),['12345'])
 
     def test_teacher_class_selection(self):
         with self.browser.new_context(service_workers="block") as context, context.new_page() as p:

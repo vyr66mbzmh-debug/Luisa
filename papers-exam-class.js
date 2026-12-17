@@ -9,7 +9,9 @@
   let classes=[],mode=0,loading=false,edited=false,lastClass;
   const active=()=>window.LuisaHistory.currentClass();
   const activeYear=()=>active().match(/^[LU]6/i)?.[0].toUpperCase()||'';
+  let held=false;
   function summaryClasses(){
+    if(held)return [];
     const codes=new Set([...selected.values()].map(p=>p.group));
     if(mode===1)for(const code of checked)codes.add(code);
     if(!mode&&cls())codes.add(cls().code);
@@ -18,7 +20,7 @@
   function setYear(year){
     // Connecting the owner picker can expand a short label into an ISAMS code.
     // This is still the same class and must keep any manual year.
-    const group=!mode&&cls()&&!direct&&cls().label.toLowerCase()===active().toLowerCase()
+    const group=!held&&!mode&&cls()&&!direct&&cls().label.toLowerCase()===active().toLowerCase()
       ?active():summaryClasses().join(',')||active();
     document.dispatchEvent(new CustomEvent('luisa-exam-year',{detail:{year,group}}));
   }
@@ -29,7 +31,7 @@
   function label(text,active,fn) {
     const row=document.createElement('label'), input=document.createElement('input');
     input.type='checkbox';input.checked=active;
-    input.onchange=()=>{edited=true;fn(input.checked);draw()};
+    input.onchange=()=>{held=false;edited=true;fn(input.checked);draw()};
     row.append(input,text);$('class-choices').append(row);return input;
   }
   const mark=(group,p,yes)=>{
@@ -46,7 +48,16 @@
     const code=active();
     if(!force&&lastClass===code)return;
     // Explicit changes of the top class control also retarget a single-class paper.
-    if(!force&&lastClass!==undefined&&!mode&&!fromPicker)edited=false;
+    if(!force&&lastClass!==undefined&&!mode&&!fromPicker){
+      if(cls()&&edited&&selected.size<cls().members.length){
+        // Preserve a deliberate subset without silently printing a new batch.
+        held=true;
+        $('class-personal').checked=false;
+      }else{
+        edited=false;
+        if($('class-personal').checked)$('class-personal').checked=false;
+      }
+    }
     lastClass=code;
     if(!classes.length){setYear(activeYear());return}
     // Never silently replace a custom list of individuals or multiple classes.
@@ -81,7 +92,7 @@
     for(const p of selected.values()){
       const b=document.createElement('button');b.type='button';b.className='quiet';
       b.textContent=p.name+' · '+p.group+' ×';b.setAttribute('aria-label','Remove '+p.name);
-      b.onclick=()=>{edited=true;selected.delete(p.number);if(mode===1){mode=2;checked.clear()}draw()};
+      b.onclick=()=>{held=false;edited=true;selected.delete(p.number);if(mode===1){mode=2;checked.clear()}draw()};
       $('class-picked').append(b);
     }
     $('class-missing').replaceChildren();
@@ -95,17 +106,18 @@
       row.append('Surname for '+p.preferred+' · '+p.group+' (this paper only)',input);
       $('class-missing').append(row);
     }
+    $('class-open').textContent=held?'Review retained pupils · Individual papers off':'Choose classes and pupils';
     const years=new Set([...selected.values()].map(p=>p.year));
     if(mode===1)for(const g of classes)if(checked.has(g.code))years.add(g.year);
     if(!mode&&cls())years.add(cls().year);
     $('exam-year-warning').hidden=years.size<2;
-    if(notifyYear)setYear(years.size>1?'Sixth Form':[...years][0]||activeYear());
+    if(notifyYear)setYear(held?activeYear():years.size>1?'Sixth Form':[...years][0]||activeYear());
     $('class-choices').scrollTop=scroll;
     $('class-total').textContent='Current selection ('+selected.size+')';
     notice($('class-personal').checked?(selected.size?selected.size+' named papers · Choose a pupil in the preview or download the class set.':'Select pupils or untick individual papers.'):'One unnamed paper.');
   }
   function clearSelection(notifyYear=true){
-    selected.clear();checked.clear();supplied.clear();$('class-find').value='';$('exam-class').value='';
+    held=false;selected.clear();checked.clear();supplied.clear();$('class-find').value='';$('exam-class').value='';
     $('class-personal').checked=false;mode=0;edited=false;
     draw(notifyYear);
   }
@@ -185,10 +197,12 @@
   }
   box.querySelectorAll('[data-class-mode]').forEach((b,i)=>b.onclick=()=>{
     if(mode===i)return;
+    held=false;
     if(i!==2){selected.clear();checked.clear();$('exam-class').value=''}
     $('class-find').value='';mode=i;draw();
   });
   on('exam-class','change',()=>{
+    held=false;
     edited=true;
     if(!mode){
       const group=cls();
@@ -199,7 +213,7 @@
     }
     $('class-find').value='';draw();
   });
-  on('class-find','input',draw);on('class-personal','change',draw);on('class-clear','click',()=>clearSelection());
+  on('class-find','input',draw);on('class-personal','change',()=>{held=false;draw()});on('class-clear','click',()=>clearSelection());
   window.LuisaClassPrint={syncClass,summaryClasses,reset(){clearSelection(false);syncClass(true)},recipients(){
     if(!$('class-personal').checked)return [];
     if(!selected.size)throw Error('Choose pupils for individual papers or untick the option.');

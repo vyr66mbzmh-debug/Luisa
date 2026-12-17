@@ -266,7 +266,7 @@ class StudentAuthAcceptance(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         spec = importlib.util.spec_from_file_location('luisa_build', root / 'scripts/luisa.py')
         luisa = importlib.util.module_from_spec(spec); spec.loader.exec_module(luisa)
-        self.assertEqual(luisa.TEACHER_ONLY_FILES, {'papers-exam.js', 'papers-exam.css', 'papers-exam-class.js', 'papers-exam-export.js'})
+        self.assertEqual(luisa.TEACHER_ONLY_FILES, {'class-activity.js', 'papers-exam.js', 'papers-exam.css', 'papers-exam-class.js', 'papers-exam-export.js'})
         source = (root / 'papers.html').read_bytes()
         staff_dir = self.root / 'staff-library'
         staff_dir.mkdir()
@@ -281,7 +281,7 @@ class StudentAuthAcceptance(unittest.TestCase):
         pupil_page = (self.build / 'papers.html').read_text()
         staff_page = (staff_dir / 'papers.html').read_text()
         # The pupil edition carries no exam controls, script reference or marker.
-        for marker in ('papers-exam', 'luisa-teacher-exam', 'Exam paper', 'Teachers only'):
+        for marker in ('class-activity.js', 'papers-exam', 'luisa-teacher-exam', 'Exam paper', 'Teachers only'):
             self.assertNotIn(marker, pupil_page)
         self.assertEqual(staff_page.count('<script defer src="papers-exam.js"></script>'), 1)
         for control in ('id="papers-exam"', 'id="papers-exam-print"', 'id="papers-exam-instructions"', 'id="papers-exam-minutes"', 'id="papers-exam-generate"', 'data-exam-preset="32"', 'data-exam-preset="60"'):

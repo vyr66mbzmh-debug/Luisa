@@ -227,13 +227,33 @@ def register(app, *, db, require_csrf, base_context, admin_only):
     def class_activity():
         # Read the current register on every request. Exam printing has wider
         # permissions and must never determine whose activity can be read.
+        conn = db()
+        # Check assignment, register and history in the same read snapshot.
+        if not conn.in_transaction:
+            conn.execute('BEGIN')
         teacher = actor()
         if teacher['category'] != 'teachers':
             abort(403)
         groups = []
+        now = datetime.now(ZoneInfo('Europe/London'))
+        year = now.year - int(now.month < 9)
         for group in metadata()['classes']:
-            if not group['code'].upper().startswith(('L6', 'U6')):
+            code = group['code']
+            if not code.upper().startswith(('L6', 'U6')):
                 continue
+            # Teachers can create or edit wheel sets. A manual set alone must
+            # never grant access. Require the admin timetable and verify every
+            # member against the admin's account class, never the editable label.
+            if conn.execute('SELECT manual FROM picker_classes WHERE code=?', (code,)).fetchone()[0]:
+                scheduled = conn.execute('''SELECT 1 FROM picker_lessons WHERE code=?
+                    AND teacher=? COLLATE NOCASE''', (code, teacher['username'])).fetchone()
+                short = re.sub(r'^([LU]6)-MA-1([A-Z])$', r'\1\2', code.upper())
+                unverified = conn.execute('''SELECT 1 FROM picker_members m LEFT JOIN accounts a
+                    ON a.school_number=m.number WHERE m.code=? AND
+                    upper(coalesce(a.class_code,'')) NOT IN (?,?) LIMIT 1''',
+                    (code, code.upper(), short)).fetchone()
+                if not scheduled or unverified:
+                    continue
             people = {}
             rows = db().execute('''SELECT p.number,p.preferred,p.initials,s.surname,h.entry,h.value
                 FROM picker_members m JOIN picker_pupils p USING(number)
@@ -247,7 +267,8 @@ def register(app, *, db, require_csrf, base_context, admin_only):
                     people[owner] = dict(name=name, seen={})
                 if row['entry']:
                     people[owner]['seen'][row['entry']] = row['value']
-            groups.append(dict(**group, pupils=list(people.values())))
+            coverage = dict(conn.execute('SELECT question,seen FROM question_coverage WHERE code=? AND year=?', (code, year)))
+            groups.append(dict(**group, pupils=list(people.values()), coverage=coverage))
         return dict(teacher=teacher['username'], classes=groups), 200, {'Cache-Control':'private, no-store'}
 
     @app.get('/class-activity.html')
