@@ -563,7 +563,7 @@
     const problems = totals.unknown.length ? [] : orderProblems(rows);
     const warning = $('papers-exam-order-warning');
     warning.hidden = !problems.length;
-    warning.textContent = problems.length ? `This order does not follow the exam difficulty order (easy to difficult). ${problems.join(' ')}` : '';
+    warning.textContent = problems.length ? `This order does not follow the exam difficulty order. ${problems.join(' ')}` : '';
     decorate(builder.snapshot());
   }
   // Manual reordering: Move up/down on each selected question (teacher editions only).

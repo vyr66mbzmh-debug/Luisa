@@ -125,7 +125,10 @@ def old_spec(p, role, out):
     image.evaluate('img => img.decode()')
     card.locator('[data-add]').click()
     expect(p.locator('#papers-selected-count')).to_have_text('1')
-    expect(card).to_contain_text('Difficulty: Easy')
+    expect(card.locator('.question-meta .lu-chillies')).to_have_attribute('aria-label','Difficulty: Easy (1 of 4)')
+    selected = p.locator('#papers-selected summary .question-meta')
+    expect(selected.locator('.lu-chillies')).to_have_attribute('aria-label','Difficulty: Easy (1 of 4)')
+    expect(selected).to_have_text(re.compile(r'^\[\d+ marks?\]$'))
     with p.expect_popup() as event:
         p.locator('#papers-print').click()
     preview = event.value
@@ -133,14 +136,14 @@ def old_spec(p, role, out):
         expect(preview.get_by_role('button', name='Print / Save PDF')).to_be_enabled(timeout=120000)
         expect(preview.locator('.solutions-page').first).to_contain_text('Think of')
         scheme = preview.locator('.solutions-page [data-question-id="old-spec/rev01-01"]:has(.print-mark-scheme)')
-        expect(scheme.first).to_contain_text('Difficulty: Easy')
+        expect(scheme.first.locator('.lu-chillies')).to_have_attribute('aria-label','Difficulty: Easy (1 of 4)')
         scheme.locator('.print-mark-scheme img').first.evaluate('img => img.decode()')
         import pymupdf
         pdf_path = out / f'old-spec-{role}-worked-paper.pdf'
         preview.pdf(path=str(pdf_path), prefer_css_page_size=True, print_background=True)
         with pymupdf.open(pdf_path) as pdf:
             texts = [page.get_text() for page in pdf]
-            assert 'Difficulty: Easy' in texts[0]
+            assert 'Difficulty: Easy' not in texts[0] and preview.locator('.print-question .lu-chillies svg').first.evaluate('s=>s.getBBox().width>0')
             assert any('Worked solution' in text for text in texts)
             assert 'Solution/Mark Scheme' in texts[-1] and 'Mark scheme' in texts[-1] and pdf[-1].get_images()
     finally:
@@ -529,7 +532,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
             finally:
                 tab.close()
         ok(f'{role} previously created papers and v1.26 access checks passed')
-    if version == '1.33':
+    if version in ('1.33', '1.34'):
         tab = p.context.new_page()
         try:
             tab.goto(url + 'by-skill.html#course=maths-a-level&book=maths-pure-year-1&topic=exponentials-and-logarithms&skill=smq-1.22&question=1',

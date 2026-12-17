@@ -77,10 +77,16 @@
         new Date(item.date).toLocaleDateString('en-GB'),s.selected.length+' question'+(s.selected.length===1?'':'s'),
         s.book?.split('/').pop(),s.pastPaper,(s.chapters||[]).map(k=>chapters.get(k)?.title).filter(Boolean).join(', '),
         Object.keys(s.sources||{}).filter(k=>s.sources[k]).join(', '),
-        s.levels?.includes('unclassified')||s.difficulty==='unclassified'?'Original difficulty selection':
-          s.levels?.length?s.levels.map(levelName).join(', '):s.difficulty,s.skipUsed?'Unused only':'',
+        s.levels?.includes('unclassified')||s.difficulty==='unclassified'?'Original difficulty selection':'',
+        s.skipUsed?'Unused only':'',
         item.exam?(item.exam.generationMode==='count'?'':item.exam.targetMinutes+' min'):s.mode==='time'?s.minutes+' min':''
       ].filter(Boolean).join(' · ')));
+      const savedLevels = s.levels?.length ? s.levels : [s.difficulty];
+      if (!savedLevels.includes('unclassified')) {
+        for (const value of new Set(savedLevels.map(difficultyBucket))) {
+          if (levels.includes(value)) info.lastChild.append(chillies(value));
+        }
+      }
       row.append(info);
       // Some skill exercises are outside the Edexcel paper pool. Keep their original route.
       if(s.fromSkill&&!paperIds.has(s.selected[0])){
@@ -172,7 +178,8 @@
     for(const value of levels){
       const label=element('label'),input=document.createElement('input');
       input.type='checkbox';input.value=value;
-      label.append(input,chillies(value,true),levelName(value));$('levels').append(label);
+      input.setAttribute('aria-label',levelName(value));
+      label.append(input,chillies(value,true));$('levels').append(label);
     }
     $('levels').onchange=()=>{
       setMix([...$('levels').querySelectorAll(':checked')].map(i=>i.value));
@@ -548,11 +555,12 @@
     rows.set(row.id, row); return row;
   }
   function questionMetadata(row) {
-    if (row.bank === 'old-spec') {
-      const grade = row.difficulty[0].toUpperCase() + row.difficulty.slice(1);
-      return [row.marks + ' marks', 'Difficulty: ' + grade, row.difficultyReason].join(' · ');
+    const meta = element('span', undefined, 'question-meta');
+    if (Number.isInteger(row.marks) && row.marks > 0) {
+      meta.append('[' + row.marks + (row.marks === 1 ? ' mark]' : ' marks]'));
     }
-    return [Number.isInteger(row.marks) && row.marks > 0 ? `${row.marks} marks` : '', row.difficulty ? `${(row.difficulty[0].toUpperCase() + row.difficulty.slice(1).replace('-', ' '))} · difficulty guide` : ''].filter(Boolean).join(' · ');
+    meta.append(chillies(row.difficulty));
+    return meta;
   }
   function wrapTables(root, name) {
     root.querySelectorAll('table').forEach(table => {
@@ -618,7 +626,7 @@
         try{
           const next=await loadRow(choices[index++%choices.length]);
           if(token!==run)return;
-          $('swap-info').textContent=sourceLabel(next)+' · '+questionMetadata(next);
+          $('swap-info').replaceChildren(sourceLabel(next), questionMetadata(next));
           fillPreview($('swap-body'),next);$('swap-use').disabled=false;
           $('swap-use').onclick=()=>{
             const order=selected.map(r=>r===row?next:r);
@@ -646,18 +654,25 @@
     if (known.length) summary += known.length === selected.length ? ` · ${marks} marks` : ` · ${marks} known marks (${known.length} of ${selected.length} questions)`;
     // Owner rule B (v0.65): any paper with a complete mark total states 6 minutes per 5 marks, rounded down.
     if (selected.length && known.length === selected.length && marks > 0) summary += ` · Time: ${Math.floor(marks * 6 / 5)} minutes`;
+    const totals = $('papers-summary');
+    totals.textContent = summary;
     if(chosenLevels.size&&chosenLevels.size<levels.length&&selected.length){
       const counts=levels.map(l=>[l,selected.filter(q=>q.difficulty===l).length]);
-      summary+=' · '+counts.filter(([l,n])=>n||chosenLevels.has(l)).map(([l,n])=>n+' '+l.replace('-',' ')).join(', ');
+      for (const [level, count] of counts) {
+        if (!count && !chosenLevels.has(level)) continue;
+        const group = element('span', String(count), 'question-meta');
+        group.append(chillies(level));
+        totals.append(' · ', group);
+      }
     }
-    $('papers-summary').textContent = summary + duplicateNote();
+    totals.append(duplicateNote());
     $('papers-empty').hidden = Boolean(selected.length);
     $('papers-selected').replaceChildren(...selected.map(row => {
       const li = element('li', undefined, 'selected-item');
       const details = document.createElement('details');
       const summary = element('summary', sourceLabel(row));
+      summary.append(questionMetadata(row));
       if (showTopicContext(row)) summary.append(element('small', [contextLabel(row),row.skillTitle].filter(Boolean).join(' · ')));
-      summary.append(element('small', questionMetadata(row), 'question-meta'));
       const preview = element('div', undefined, 'math-content selected-preview');
       details.append(summary, preview);
       details.addEventListener('toggle', () => { if (details.open && !preview.childNodes.length) fillPreview(preview, row); });
@@ -955,7 +970,7 @@
         card.append(history);
         card.append(element('h3', sourceLabel(row), 'source-label'));
         if (showTopicContext(row)) card.append(element('p', [contextLabel(row),row.skillTitle].filter(Boolean).join(' · '), 'question-context'));
-        card.append(element('p', questionMetadata(row), 'question-meta'));
+        card.querySelector('.source-label').append(questionMetadata(row));
         const preview = element('div', undefined, 'math-content'); fillPreview(preview, row);
         const add = element('button', 'Add to paper'); add.type = 'button'; add.dataset.add = row.id;
         add.setAttribute('aria-label', `Add or remove ${sourceLabel(row)} from ${row.bookTitle}`);

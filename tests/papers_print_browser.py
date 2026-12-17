@@ -70,6 +70,7 @@ class PapersPrintTests(unittest.TestCase):
         # Avoid library/service worker side effects while retaining a real HTTP base.
         self.page.goto(f'http://127.0.0.1:{self.server.server_port}/icon.svg')
         self.page.goto(f'http://127.0.0.1:{self.server.server_port}/index.html')
+        self.page.add_script_tag(url='/difficulty.js')
         self.page.add_script_tag(url='/papers-print.js')
         # papers.html loads the shared timed-paper scheduler after the print module (PAP-091).
         self.page.add_script_tag(url='/papers-timing.js')
@@ -113,7 +114,10 @@ class PapersPrintTests(unittest.TestCase):
                             self.assertEqual(schemes.count(), 0)
                         with pymupdf.open(stream=preview.pdf(prefer_css_page_size=True), filetype='pdf') as pdf:
                             pages = [p.get_text() for p in pdf]
-                            self.assertIn('Difficulty: Easy', pages[0])
+                            self.assertNotIn('Difficulty: Easy', pages[0])
+                            badge = preview.locator('.print-question .lu-chillies').first
+                            self.assertEqual(badge.get_attribute('aria-label'), 'Difficulty: Easy (1 of 4)')
+                            self.assertTrue(badge.locator('svg').first.evaluate('svg=>svg.getBBox().width>0'))
                             self.assertEqual(any('Solution/Mark Scheme' in pg for pg in pages), include)
                             if include:
                                 start = next(i for i,t in enumerate(pages) if 'Solution/Mark Scheme' in t)
@@ -285,7 +289,12 @@ class PapersPrintTests(unittest.TestCase):
                 self.assertEqual(preview.locator('.page-footer time').all_text_contents(), ['20/11/26 6:30pm'] * result['pageCount'])
                 self.assertIn('Exam fixture A Q2', preview.locator('.questions-page').first.inner_text())
                 self.assertNotIn('Source: Source:', preview.locator('body').inner_text())
-                self.assertIn('Hard', preview.locator('.questions-page').first.inner_text())
+                first = preview.locator('.questions-page').first
+                self.assertNotIn('Hard', first.inner_text())
+                badge = first.locator('.lu-chillies').first
+                self.assertEqual(badge.get_attribute('aria-label'), 'Difficulty: Difficult (3 of 4)')
+                self.assertEqual(badge.locator('use[href="#lu-glazed"]').count(), 3)
+                self.assertTrue(badge.locator('svg').first.evaluate('svg=>svg.getBBox().width>0'))
                 self.assertEqual(preview.locator('.print-question img').count(), 21)
                 self.assertFalse(preview.locator('.page-content,.print-question').evaluate_all(
                     'nodes=>nodes.some(n=>n.scrollHeight>n.clientHeight+1||n.scrollWidth>n.clientWidth+1)'))
@@ -589,7 +598,8 @@ class PapersPrintTests(unittest.TestCase):
         self.assertTrue(result['ready'], result)
         heading = preview.locator('.print-question header')
         self.assertEqual(heading.inner_text().splitlines(), [
-            'Q1', '(A Level Y2 Mech Ch7 Forces - Practice B Gold - Difficult)', '[15 Marks]'])
+            'Q1', '(A Level Y2 Mech Ch7 Forces - Practice B Gold)', '[15 Marks]'])
+        self.assertEqual(heading.locator('.lu-chillies').get_attribute('aria-label'), 'Difficulty: Difficult (3 of 4)')
         self.assertTrue(heading.evaluate('''head => {
             const [number, source, marks] = head.children;
             return number.getBoundingClientRect().top === marks.getBoundingClientRect().top &&

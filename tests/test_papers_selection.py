@@ -253,7 +253,10 @@ class PapersSelection(unittest.TestCase):
             self.page.wait_for_function("document.querySelector('#papers-questions').getAttribute('aria-busy') === 'false'")
             self.assertGreater(self.page.locator('.question-card').count(), 0)
             self.assertTrue(all('topic assessment' in text for text in self.page.locator('.question-card .source-label').all_text_contents()))
-            self.assertTrue(all(difficulty in text.lower() for text in self.page.locator('.question-card .question-meta').all_text_contents()))
+            cards = self.page.locator('.question-card')
+            self.assertGreater(cards.count(), 0)
+            self.assertEqual(cards.locator(f'.question-meta [aria-label^="Difficulty: {difficulty.title()} ("]').count(), cards.count())
+            self.assertNotIn(difficulty.title(), self.page.locator('#papers-questions .question-meta').first.inner_text())
         summaries = self.page.locator('.question-card').first.locator('details summary').all_text_contents()
         self.assertEqual(summaries, ['Worked solution / Mark scheme'])
         self.page.locator('#papers-exam > summary').click()
@@ -591,6 +594,31 @@ class PapersSelection(unittest.TestCase):
         lists = self.page.locator('.question-card').filter(has=self.page.locator('button[data-add="im/year1-stats-single-variable-data/level-1/q1"]'))
         self.assertTrue(lists.evaluate("c => [...c.querySelectorAll('.katex-html')].every(n => n.getBoundingClientRect().right <= c.getBoundingClientRect().right + 1)"))
         self.assertTrue(card.evaluate("c => [...c.querySelectorAll('table')].every(t => t.closest('.math-table').getBoundingClientRect().right <= c.getBoundingClientRect().right + 1)"))
+
+    def test_inline_rating_P134(self):
+        self.page.unroute('**/madas-catalogue.json')
+        self.page.evaluate("""() => sessionStorage.setItem('luisa-papers-v1',
+            JSON.stringify({version:3,selected:['madas/alevel-pure-z/q3'],order:'selection'}))""")
+        self.page.reload()
+        line = self.page.locator('#papers-selected summary').first
+        line.wait_for()
+        self.assertIn('MADAS A-level Pure Paper Z Q3', line.inner_text())
+        self.assertEqual(line.locator('.question-meta').inner_text().strip(), '[7 marks]')
+        self.assertEqual(line.locator('.lu-chillies').get_attribute('aria-label'), 'Difficulty: Very difficult (4 of 4)')
+        self.assertNotIn('Very difficult', line.inner_text())
+        self.assertNotIn('difficulty guide', line.inner_text())
+        self.assertEqual(self.page.locator('#levels input[aria-label]').count(), 4)
+        self.assertEqual(self.page.locator('#levels').inner_text().strip(), '')
+        for width in (1512, 1440, 1280, 1024, 390):
+            self.page.set_viewport_size({'width':width, 'height':900})
+            self.assertTrue(line.evaluate("""(s, width) => {
+                const r=document.createRange();
+                r.selectNodeContents(s.firstChild);
+                const first=r.getBoundingClientRect(), meta=s.querySelector('.question-meta').getBoundingClientRect();
+                const badge=s.querySelector('.lu-chillies').getBoundingClientRect();
+                return s.scrollWidth<=s.clientWidth+1 && badge.right<=s.getBoundingClientRect().right+1 &&
+                    badge.left>meta.left+20 && (width<1280 || (first.right<=meta.left+1 && first.bottom>meta.top && first.top<meta.bottom));
+            }""",width), width)
 
     def test_old_madas_copies_and_difficulty_restore_to_their_survivors(self):
         self.page.unroute('**/madas-catalogue.json')

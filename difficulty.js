@@ -11,9 +11,9 @@ window.LuisaDifficulty = (() => {
     if (!level) throw Error('Missing difficulty for ' + id);
     return level;
   }
-  function chillies(level, decorative = false) {
-    if (!document.getElementById('lu-glazed')) {
-      document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  function chillies(level, decorative = false, doc = document) {
+    if (!doc.getElementById('lu-glazed')) {
+      doc.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="lu-finish" x1="0" y1=".3" x2=".98" y2=".54">
     <stop stop-color="#371209" stop-opacity=".23"/><stop offset=".16" stop-color="white" stop-opacity=".06"/>
     <stop offset=".32" stop-color="#fff7cf" stop-opacity=".27"/><stop offset=".52" stop-color="white" stop-opacity="0"/>
@@ -35,7 +35,7 @@ window.LuisaDifficulty = (() => {
 </defs></svg>`);
     }
     const count = levels.indexOf(level) + 1;
-    const badge = document.createElement('span');
+    const badge = doc.createElement('span');
     badge.className = 'lu-chillies';
     if (decorative) badge.setAttribute('aria-hidden', 'true');
     else {

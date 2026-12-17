@@ -111,9 +111,13 @@
     const topic = title === 'Applications of forces' ? 'Forces' : title;
     const showChapter = row.sourceKind !== 'madas' && !(row.sourceKind === 'past-exam' && row.paperCode?.startsWith('8'));
     const place = !showChapter ? '' : [course, shortBooks[book] || book, chapterNumber && 'Ch' + chapterNumber, topic].filter(Boolean).join(' ');
-    const difficulty = !row.newlyRated && row.difficulty && (row.difficulty[0].toUpperCase() + row.difficulty.slice(1).replace('-', ' '));
-    const grade = row.sourceKind === 'old-spec' && difficulty ? 'Difficulty: ' + difficulty : difficulty;
-    const detail = element(doc, 'span', 'compact-provenance', '(' + [place, compactSource(row), grade].filter(Boolean).join(' - ') + ')');
+    const detail = element(doc, 'span', 'compact-provenance', '(' + [place, compactSource(row)].filter(Boolean).join(' - ') + ')');
+    // Preserve the existing practice-paper rating policy. The popup owns its SVG definitions.
+    if (!row.newlyRated && row.difficulty) {
+      const key = row.difficulty.toLowerCase().replace(' ', '-');
+      const level = ({standard:'medium', hard:'difficult', 'very-hard':'very-difficult'})[key] || key;
+      if (window.LuisaDifficulty.levels.includes(level)) detail.append(window.LuisaDifficulty.chillies(level, false, doc));
+    }
     detail.title = [source(row), showChapter ? context(row) : ''].filter(Boolean).join(' · ');
     head.append(element(doc, 'h2', '', 'Q' + number + (continuation ? ' · continued' : '')), detail);
     if (validMarks(row) && !continuation) head.append(element(doc, 'strong', 'question-marks', '[' + row.marks + ' Marks]'));
