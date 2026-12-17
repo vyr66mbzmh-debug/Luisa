@@ -111,7 +111,7 @@
     const topic = title === 'Applications of forces' ? 'Forces' : title;
     const showChapter = row.sourceKind !== 'madas' && !(row.sourceKind === 'past-exam' && row.paperCode?.startsWith('8'));
     const place = !showChapter ? '' : [course, shortBooks[book] || book, chapterNumber && 'Ch' + chapterNumber, topic].filter(Boolean).join(' ');
-    const difficulty = row.difficulty && (row.difficulty[0].toUpperCase() + row.difficulty.slice(1).replace('-', ' '));
+    const difficulty = !row.newlyRated && row.difficulty && (row.difficulty[0].toUpperCase() + row.difficulty.slice(1).replace('-', ' '));
     const grade = row.sourceKind === 'old-spec' && difficulty ? 'Difficulty: ' + difficulty : difficulty;
     const detail = element(doc, 'span', 'compact-provenance', '(' + [place, compactSource(row), grade].filter(Boolean).join(' - ') + ')');
     detail.title = [source(row), showChapter ? context(row) : ''].filter(Boolean).join(' · ');

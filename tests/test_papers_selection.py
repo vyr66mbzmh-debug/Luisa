@@ -70,6 +70,31 @@ class PapersSelection(unittest.TestCase):
     def tearDown(self):
         self.context.close()
 
+    def test_ratings_and_legacy_search_P133(self):
+        for source in ('practice', 'im', 'old-spec', 'pmt', 'exam', 'madas'):
+            self.page.unroute('**/' + source + '-catalogue.json')
+        self.page.evaluate("""() => {
+          const saved=JSON.parse(sessionStorage['luisa-papers-v1']);
+          saved.levels=['unclassified'];
+          saved.difficulty='unclassified';
+          sessionStorage['luisa-papers-v1']=JSON.stringify(saved);
+        }""")
+        self.page.reload()
+        self.page.wait_for_function("!document.querySelector('#papers-course').disabled")
+        self.assertEqual(self.page.locator('#levels input').count(), 4)
+        self.assertTrue(self.page.locator('#legacy-levels').is_visible())
+        self.assertEqual(self.page.evaluate("LUISA_PAPERS_BUILDER.pool().length"), 8355)
+        self.assertTrue(self.page.evaluate("LUISA_PAPERS_BUILDER.pool().every(q=>q.newlyRated && LuisaDifficulty.levels.includes(q.difficulty))"))
+        select_levels(self.page, 'medium')
+        self.assertFalse(self.page.locator('#legacy-levels').is_visible())
+        self.assertTrue(self.page.evaluate("LUISA_PAPERS_BUILDER.pool().every(q=>q.difficulty==='medium')"))
+        self.page.goto(self.url.replace('papers.html','index.html#skill=smq-1.22&question=1'))
+        badge = self.page.locator('#qtitle .lu-chillies')
+        badge.wait_for()
+        self.assertEqual(badge.get_attribute('aria-label'), 'Difficulty: Easy (1 of 4)')
+        self.assertEqual(badge.locator('svg').count(), 4)
+        self.assertNotIn('Easy', self.page.locator('#qtitle').inner_text())
+
     def test_teacher_timed_exam_accepts_each_single_difficulty(self):
         self.page.unroute('**/papers-print.js')
         self.page.unroute('**/exam-catalogue.json')

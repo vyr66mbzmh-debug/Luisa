@@ -11,6 +11,6 @@ def select_levels(page, *values):
         for level in chosen:
             page.locator(f'#levels input[value="{level}"]').check()
     checked = page.locator('#levels input:checked')
-    assert checked.count() == (len(chosen) or 5)
+    assert checked.count() == (len(chosen) or 4)
     assert page.locator('#papers-difficulty').evaluate(
-        'el => el.classList.contains("filter-active")') == (0 < len(chosen) < 5)
+        'el => el.classList.contains("filter-active")') == (0 < len(chosen) < 4)

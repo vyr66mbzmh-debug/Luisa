@@ -8,27 +8,44 @@ const marker = new URL('room-cache-state', self.registration.scope).href;
 let working = false, revoked = false;
 let updateRequested = false;
 let admissionEpoch = 0, requestedEpoch = 0;
+// Quota can also block tiny pin and progress writes. Keep them available
+// to open pages while this worker is alive, even when persistence fails.
+const livePins = new Map();
+let liveProgress;
 const pinUrl = id => new URL('room-pin/' + id, self.registration.scope).href;
 async function readPin(id) {
   if (!id) return null;
+  if (livePins.has(id)) return livePins.get(id);
   if (!(await caches.keys()).includes(metadata)) return null;
   const response = await (await caches.open(metadata)).match(pinUrl(id));
   return response ? response.text() : null;
 }
 async function pin(id, name) {
-  if (id) await (await caches.open(metadata)).put(pinUrl(id), new Response(name)).catch(()=>{});
+  if (!id) return;
+  livePins.set(id,name);
+  try {
+    await (await caches.open(metadata)).put(pinUrl(id),new Response(name));
+    if(livePins.get(id)===name)livePins.delete(id);
+  }
+  catch { /* Keep the in-memory pin. */ }
 }
 const forbidden = url => !url.href.startsWith(self.registration.scope) ||
   (url.pathname !== new URL('room-client.js',self.registration.scope).pathname &&
   /^(?:maths-challenges(?:[/?]|$)|randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:[/?]|$)|logout(?:[/?]|$)|change-password|preferences|paper-history|class-activity(?:\.html|[/?]|$)|exam-classes|recent-chapters|session-status|teacher-(?:pack|status)|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length)));
 const progressKey = new URL('room-progress', self.registration.scope).href;
 async function savedProgress() {
+  if(liveProgress)return liveProgress;
   if(!(await caches.keys()).includes(metadata))return null;
   const r=await(await caches.open(metadata)).match(progressKey);return r?await r.json():null;
 }
-async function inform(text) {
-  if(!revoked)await(await caches.open(metadata)).put(progressKey,Response.json({text})).catch(()=>{});
-  for (const client of await self.clients.matchAll()) client.postMessage({type: 'room-status', text});
+async function inform(text,retryable=false) {
+  const progress={text,retryable};
+  if(!revoked){
+    liveProgress=progress;
+    try { await(await caches.open(metadata)).put(progressKey,Response.json(progress)); }
+    catch { /* Report the original failure even when metadata cannot be opened. */ }
+  }
+  for (const client of await self.clients.matchAll()) client.postMessage({type:'room-status',...progress});
 }
 async function state() {
   if (!(await caches.keys()).includes(metadata)) return null;
@@ -36,7 +53,7 @@ async function state() {
   return response ? response.json() : null;
 }
 async function clear() {
-  admissionEpoch++;revoked=true;
+  admissionEpoch++;revoked=true;livePins.clear();liveProgress=null;
   for (const name of await caches.keys()) if ((name.startsWith('luisa-room-')||name.startsWith('luisa-teacher-')) && name.endsWith('-' + prefix)) await caches.delete(name);
 }
 async function lockPersonal() {
@@ -58,13 +75,13 @@ self.addEventListener('activate', event => event.waitUntil((async()=>{
 })()));
 self.addEventListener('message', event => {
   if (event.data?.type === 'room-status') event.waitUntil((async()=>{
-    const progress=await savedProgress(),current=await state();
-    event.source?.postMessage({type:'room-status',text:current?.locked?'Sign in to unlock saved resources':progress?.text||(current?'Ready offline · saved resources':'Preparing offline resources…')});
+    const progress=await savedProgress().catch(()=>null),current=await state().catch(()=>null);
+    event.source?.postMessage({type:'room-status',retryable:!current?.locked&&progress?.retryable,text:current?.locked?'Sign in to unlock saved resources':progress?.text||(current?'Ready offline · saved resources':'Preparing offline resources…')});
   })());
   if (event.data?.type === 'room-revoke') event.waitUntil(clear());
   if (event.data?.type === 'room-update') event.waitUntil((async () => {
-    const current = await state();
-    if (event.source?.id && current && !await readPin(event.source.id)) await pin(event.source.id, current.name);
+    const current = await state().catch(()=>null);
+    if (event.source?.id && current && !await readPin(event.source.id).catch(()=>null)) await pin(event.source.id, current.name);
     await update(event.data.automatic!==true);
   })());
 });
@@ -72,7 +89,14 @@ const scope=self.registration.scope;
 const manifestKey=name=>new URL('room-generation/'+encodeURIComponent(name),scope).href;
 const digest=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const locationFor=(gen,path)=>gen.buckets?.[gen.files[path]?.bucket]||gen.name;
-const full=error=>error.name==='QuotaExceededError'||/disk full|no space left|out of (?:disk )?space|quota exceeded/i.test(error.message);
+function storageFailure(error,operation){
+ const message=error.message||'';
+ if(/disk (?:is )?full|no space left on device|out of disk space|ENOSPC/i.test(message))
+  return 'Disk full while '+operation+'. Free disk space and retry.';
+ if(error.name==='QuotaExceededError'||/quota exceeded/i.test(message))
+  return 'Browser storage limit reached while '+operation+'. Close other Luisa tabs, free space and retry.';
+ return 'Browser could not finish '+operation+'. Check site storage permissions and retry.';
+}
 async function generation(current,name){
  if(!current||current.locked)return null;
  if(!name||name===current.name)return current;
@@ -90,6 +114,10 @@ async function saved(gen,url){
 }
 async function pins(meta){
  const live=new Set((await self.clients.matchAll()).map(client=>client.id)),names=new Set();
+ for(const [id,name] of livePins){
+  if(live.has(id)){names.add(name);await pin(id,name);}
+  else livePins.delete(id);
+ }
  for(const key of await meta.keys())if(key.url.startsWith(pinUrl(''))){
   const id=key.url.split('/').pop();
   if(live.has(id))names.add(await(await meta.match(key)).text());
@@ -97,9 +125,16 @@ async function pins(meta){
  }
  return names;
 }
-async function cleanup(meta,active){
- const pinned=await pins(meta),keep=new Map(),unknown=new Set();
- pinned.add(active.name);
+async function cleanup(meta,active,sources,stage){
+ const pinned=await pins(meta),keep=new Map([[stage,new Set()]]),unknown=new Set();
+ // A lock or missing pointer can hide the mapping of a still-open page.
+ if(active?.locked||(!active&&pinned.size))return;
+ if(active)pinned.add(active.name);
+ // Never collect a verified, reusable file from an interrupted release.
+ for(const [path,bucket] of sources){
+  if(!keep.has(bucket))keep.set(bucket,new Set());
+  keep.get(bucket).add(new URL(path,scope).href);
+ }
  for(const name of pinned){
   const gen=await generation(active,name);
   if(!Object.keys(gen.files).length){unknown.add(name);continue;}
@@ -124,25 +159,24 @@ async function cleanup(meta,active){
 // digest to both the static source and the transform, even in a partial pack.
 async function verified(response,path,info,transform,legacy){
  if(!response?.ok)return false;
- try{
-  const bytes=await response.arrayBuffer();
-  if(!path.endsWith('.html'))return bytes.byteLength===info.bytes&&await digest(bytes)===info.sha256;
-  if(!new TextDecoder().decode(bytes).includes('<meta name="room-session"'))return false;
-  const hash=await digest(bytes);
-  const savedHash=response.headers.get('X-Luisa-Offline-Digest');
-  if(savedHash)return hash===savedHash&&response.headers.get('X-Luisa-Offline-Source')===info.sha256&&response.headers.get('X-Luisa-Offline-Transform')===transform;
-  // v1.30 stored decorated HTML with no digest. Only adopt a recognised
-  // response from the same admitted device/source/transform.
-  if(!legacy)return false;
-  if(legacy.digest)return legacy.digest===hash;
-  info.digest=hash;
-  return true;
- }catch{return false;}
+ const bytes=await response.arrayBuffer();
+ if(!path.endsWith('.html'))return bytes.byteLength===info.bytes&&await digest(bytes)===info.sha256;
+ if(!new TextDecoder().decode(bytes).includes('<meta name="room-session"'))return false;
+ const hash=await digest(bytes);
+ const savedHash=response.headers.get('X-Luisa-Offline-Digest');
+ if(savedHash)return hash===savedHash&&response.headers.get('X-Luisa-Offline-Source')===info.sha256&&response.headers.get('X-Luisa-Offline-Transform')===transform;
+ // v1.30 stored decorated HTML with no digest. Only adopt a recognised
+ // response from the same admitted device/source/transform.
+ if(!legacy)return false;
+ if(legacy.digest)return legacy.digest===hash;
+ info.digest=hash;
+ return true;
 }
 async function update(queue=true) {
   if (working) { if(queue){updateRequested=true;requestedEpoch=admissionEpoch;}return; }
   working = true;
   const epoch = admissionEpoch;
+  let operation;
   const admitted=()=>{if(epoch!==admissionEpoch)throw Error('admission changed');};
   try {
     const response = await fetch(new URL(personal?'teacher-pack':'room-pack',scope),{cache:'no-store',redirect:'error'});
@@ -155,6 +189,7 @@ async function update(queue=true) {
     const pack=await response.json();
     admitted();revoked=false;
     const device=family+pack.device+'-',transform=pack.htmlTransform||'legacy';
+    operation='checking saved files';
     const current=await state();
     if(current&&!current.name.startsWith(device)){
       // Do not let a new room/device inherit any earlier admission.
@@ -194,7 +229,7 @@ async function update(queue=true) {
       for(const candidate of candidates){
         const old=active===candidate&&current.htmlTransform===pack.htmlTransform&&previous.sha256===info.sha256?previous:null;
         if(path.endsWith('.html')&&candidate===active&&!old)continue;
-        const asset=await stores.get(candidate).match(url).catch(()=>null);
+        const asset=await stores.get(candidate).match(url);
         if(await verified(asset,path,info,transform,old)){
           sources.set(path,candidate);
           if(candidate===name&&candidate!==active)transferred++;
@@ -207,43 +242,58 @@ async function update(queue=true) {
       if(++examined%100===0)await inform('Checking saved files…');
     }
     admitted();
+    // Reclaim obsolete entries before a write can fail. Only do this
+    // after inventory and verification have identified all partial progress.
+    operation='clearing obsolete files';
+    await cleanup(meta,current,sources,name);
+    admitted();
+    operation='opening the download cache';
     const staged=await caches.open(name);
     const total=transferred+missing.length;
     if(missing.length)await inform('Downloading updates · '+transferred+'/'+total+' files');
     for(const [path,info] of missing){
       admitted();
       const url=new URL(path,scope);
+      operation=null;
       let asset=await fetch(url,{cache:'no-store',redirect:'error',headers:{'X-Luisa-Offline-Pack':'1'}});
       if(!asset.ok)throw Error('download');
       // Require the gateway's source, transformer and delivered-byte digest.
       // A proxy can return a successful HTTP status with an error page.
       if(!await verified(asset.clone(),path,info,transform))throw Error('integrity');
       admitted();
+      operation='saving file '+(transferred+1)+' of '+total;
       await staged.put(url,asset);
-      if(!await verified(await staged.match(url),path,info,transform))throw Error('integrity');
+      operation='checking the downloaded file';
+      const valid=await verified(await staged.match(url),path,info,transform);
+      operation=null;
+      if(!valid)throw Error('integrity');
       sources.set(path,name);
       admitted();
       await inform('Downloading updates · '+(++transferred)+'/'+total+' files');
     }
     // Retain the installed app's start alias for older clients.
+    operation='saving the start page';
     const index=sources.get('index.html');
     if(index&&(!unchanged||!await staged.match(scope))){
       const page=await(await caches.open(index)).match(new URL('index.html',scope));
       await staged.put(scope,page);
     }
     admitted();
+    operation='unlocking saved files';
     if(unchanged){
       if(current.locked)await meta.put(marker,Response.json({...current,locked:false}));
       await inform('Ready offline · up to date');
-      await cleanup(meta,{...current,locked:false});return;
+      return;
     }
     // Publish one pointer only after all writes succeed. A pinned page retains
     // its previous file mapping without duplicating the body of each resource.
     const buckets=[...new Set(sources.values())],indexes=new Map(buckets.map((bucket,i)=>[bucket,i]));
     for(const [path,info] of entries)info.bucket=indexes.get(sources.get(path));
     const next={name,revision:pack.revision,buckets,files:Object.fromEntries(entries),htmlTransform:pack.htmlTransform};
+    operation='preserving the previous version';
     if(current&&current.name!==name)await meta.put(manifestKey(current.name),Response.json(current));
     admitted();
+    operation='checking the saved update';
     const present=new Map();
     for(const bucket of buckets){
       const keys=await(await caches.open(bucket)).keys();
@@ -251,15 +301,16 @@ async function update(queue=true) {
     }
     for(const [path,bucket] of sources)if(!present.get(bucket).has(new URL(path,scope).href))throw Error('incomplete');
     admitted();
+    operation='activating the update';
     await meta.put(marker,Response.json(next));
     admitted();
+    operation='tracking open pages';
     for(const client of await self.clients.matchAll())if(!await readPin(client.id))await pin(client.id,name);
     await inform('Ready offline · latest version downloaded');
-    await cleanup(meta,next);
   } catch(error) {
     if(epoch!==admissionEpoch)return;
-    const current=await state();
-    if(full(error))await inform((current&&!current.locked?'Ready offline · ':'')+'Storage is full. Free space to retry the download.');
+    const current=await state().catch(()=>null);
+    if(operation)await inform((current&&!current.locked?'Ready offline · ':'')+storageFailure(error,operation),true);
     else await inform(current&&!current.locked?'Ready offline · update will retry':'Download incomplete · reconnect to finish');
   } finally {
     working = false;
@@ -310,10 +361,17 @@ self.addEventListener('fetch', event => {
     if (event.request.mode !== 'navigate') {
       const pinnedName = await readPin(event.clientId);
       const cached = pinnedName && await saved(await generation(selected,pinnedName),url);
-      if (cached) return cached;
+      // An old pack can be unable to finish its own upgrade. Fetch just
+      // the recovery client online if the pinned one predates manual retry.
+      // Network failure falls through to the pinned copy below.
+      if (cached) {
+        if (url.pathname !== new URL('room-client.js',scope).pathname ||
+            (await cached.clone().text()).startsWith('/* luisa-recovery-v1.')) return cached;
+      }
     }
     try {
-      const response = await fetch(event.request);
+      const response = url.pathname === new URL('room-client.js',scope).pathname ?
+        await fetch(event.request,{cache:'no-store'}) : await fetch(event.request);
       if (response.redirected && new URL(response.url).pathname.endsWith('/login')) { if(personal)await lockPersonal();else await clear();return response; }
       if (response.status >= 500) throw Error('temporary service failure');
       if(personal&&event.request.mode==='navigate'&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){

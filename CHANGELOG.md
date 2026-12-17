@@ -1,3 +1,10 @@
+## Luisa v1.33
+
+- Questions now shows difficulty with one to four chillies. Build a paper offers Easy, Medium, Difficult and Very difficult for teachers and pupils. Saved searches still work.
+- The remaining 8,355 eligible questions have ratings. A further 820 exercises on older skill links have ratings too. These are guides to the reasoning involved.
+- On ADA, a stalled offline update now explains where it stopped. Retry download reuses verified files and keeps your working offline copy available.
+- Year 2 Mechanics Projectiles has clearer question introductions, subparts and diagram labels. The worked solutions have been updated. The issued pupil booklet and slide numbers are unchanged.
+
 ## Luisa v1.32
 
 - Changing class resets the exam year to L6 or U6. Changing topics suggests a fresh title. You can edit either field afterwards.

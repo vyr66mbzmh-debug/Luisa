@@ -9172,6 +9172,160 @@
       ],
       "implementation": "implemented",
       "verification": "agent_checked"
+    },
+    {
+      "id": "P133-01",
+      "requirement": "Classify the remaining bank together, with one difficulty per distinct question.",
+      "scope": "v1.33 Difficulty design",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Process all eligible skills and practice questions together. Keep existing ratings including Integral and Bronze, Silver and Gold. Share the rating across mixed exercises and original source routes."
+      ],
+      "evidence": [
+        "GitHub issue #273",
+        "docs/evidence/v133-difficulty.md",
+        "tests/test_difficulty.py",
+        "tests/questions-library.test.cjs",
+        "tests/test_papers_selection.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P133-02",
+      "requirement": "Apply the owner’s Practice Booklet rules.",
+      "scope": "v1.33 Difficulty design",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "No E or E/P flag means Easy, including P alone. Dedicated exam banks and E or E/P use whole-question marks. Use Medium for 1–5 and Difficult for 7+. Moderate six-mark cases between Medium and Difficult considering technique choice, algebra, cross-topic reasoning and scaffolding. No Very difficult for this source."
+      ],
+      "evidence": [
+        "GitHub issue #273",
+        "docs/evidence/v133-difficulty.md",
+        "tests/test_difficulty.py",
+        "tests/questions-library.test.cjs",
+        "tests/test_papers_selection.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P133-03",
+      "requirement": "Assess skill questions from mathematical reasoning and worked solutions.",
+      "scope": "v1.33 Difficulty design",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Reward genuine one-line direct work with Easy. Distinguish independent reasoning from repeated parts or a compressed solution. Treat genuine mixed-review reasoning as normally Medium or Difficult. Capture evidence, uncertainty and exceptions for moderation."
+      ],
+      "evidence": [
+        "GitHub issue #273",
+        "docs/evidence/v133-difficulty.md",
+        "tests/test_difficulty.py",
+        "tests/questions-library.test.cjs",
+        "tests/test_papers_selection.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P133-04",
+      "requirement": "Design an elegant four-chilli indicator in Luisa’s style.",
+      "scope": "v1.33 Difficulty design",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Show one to four active chillies and muted remaining slots. Show Easy, Medium, Difficult and Very difficult as visible words only in Build a paper for both teachers and pupils. Elsewhere show chillies alone and retain an accessible name for screen readers. Preserve the banner, question wording, history and print layouts."
+      ],
+      "evidence": [
+        "GitHub issue #273",
+        "docs/evidence/v133-difficulty.md",
+        "tests/test_difficulty.py",
+        "tests/questions-library.test.cjs",
+        "tests/test_papers_selection.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P133-05",
+      "requirement": "Retire the Unclassified option once every paper question has a rating.",
+      "scope": "v1.33 Difficulty coverage",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Check every source and shared exercise alias before removing the option in both editions. Preserve the ability to open previous papers and reuse legacy filters. Flag any future missing ratings during catalogue checks."
+      ],
+      "evidence": [
+        "GitHub issue #273",
+        "docs/evidence/v133-difficulty.md",
+        "tests/test_difficulty.py",
+        "tests/questions-library.test.cjs",
+        "tests/test_papers_selection.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P133-06",
+      "requirement": "Investigate and resolve the recurring Brave offline storage warning on ADA.",
+      "scope": "v1.33 Offline downloads",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Reproduce the reported “Storage is full. Free space to retry the download.” warning in Brave on macOS. Identify the operation that failed and distinguish a browser quota error from lack of disk space or another write failure. A storage estimate alone must never trigger the warning.",
+        "Check for obsolete cache entries before retrying. Never delete the working offline copy, files used by open pages or verified download progress. Provide a clear explanation and a retry action if storage is genuinely unavailable.",
+        "Verify automatic and manual updates in Brave, including interrupted downloads and recovery after a quota failure. Check zero unchanged resource transfers and reuse of verified files across releases on both ADA and Cloudflare under P131-03 and P131-04."
+      ],
+      "evidence": [
+        "GitHub issue #273",
+        "tests/automatic_offline_browser.py",
+        "student_server/room-sw.js"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
+    },
+    {
+      "id": "P133-07",
+      "requirement": "Align the introductions to part (b) on Year 2 Mechanics Projectiles slides 24, 27, 28 and 29. Correct prose and unit typography on slide 29.",
+      "scope": "v1.33 Year 2 Mechanics Projectiles",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Start each introductory paragraph at the left edge of the (b) label. Preserve genuine continuations and hanging indents within (a) and (b). Keep all four slide numbers and original question wording.",
+        "Slide 24 includes both the 28 m/s launch from O and the position of B. Clearly separate the two sentences after the angle. Slide 27 includes the entire pier scenario and modelling clause. Slide 28 starts with Given that followed by the 30 degree condition.",
+        "On slide 29 typeset Given that as two upright words. Typeset AB = R m and H m with italic variables, a thin nonbreaking space before each upright metre symbol and normal prose between the expressions. Keep (i) and (ii) nested under (b).",
+        "Check each preamble against the actual label position in the viewer before and after reveals and in the solutions PDF. Inspect the prose and unit spacing visually. Keep the already issued pupil booklet unchanged and carry the same fixes to its next authorised reprint.",
+        "Audit all 29 Projectiles slides for the same issues. Include the additional preambles on 14 and 25, the nested Roman labels on 20 and 29 and the typography of prose and mathematical symbols throughout."
+      ],
+      "evidence": [
+        "docs/evidence/v133-projectiles.json",
+        "tests/projectiles_layout_browser.py",
+        "tests/teaching-layout.test.cjs"
+      ],
+      "implementation": "implemented",
+      "verification": "verified"
+    },
+    {
+      "id": "RES-273",
+      "requirement": "Review every multipart question in context and verify its paragraph hierarchy, prose and mathematical typography in every future slide review.",
+      "scope": "All teaching subjects, slide reviews and companion booklets",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #273",
+      "acceptance": [
+        "Read the question and identify the part each sentence introduces. Start all paragraphs introducing a new part at the left edge of its label. Keep genuine continuation lines aligned with the previous body text and correctly nest Roman subparts. Inspect repeated prompts too.",
+        "Keep words upright, properly spaced and separate from maths. Delimit complete expressions, italicise scalar symbols and keep upright units with their quantities using thin nonbreaking spaces.",
+        "Check the actual catalogue viewer before and after reveals and the corresponding pupil and solution panels. Preserve the issued pupil PDF when protected, recording reprint corrections separately. Document affected slides, evidence and exceptions. A successful fit or overlap check alone is insufficient."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/273#issuecomment-7808003126",
+        "AGENTS.md, Teaching presentation standard",
+        "docs/evidence/v133-projectiles.json"
+      ],
+      "implementation": "implemented",
+      "verification": "verified"
     }
   ]
 }

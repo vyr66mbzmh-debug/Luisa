@@ -1,18 +1,26 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.32 -->
-## Luisa v1.32 handoff
+<!-- LUISA-REPORT-HANDOFF v1.33 -->
+## Luisa v1.33 handoff
 
-Changing class resets the exam year to L6 or U6. Changing topics suggests a fresh title. You can edit either field afterwards.
+Questions now shows difficulty with one to four chillies. Build a paper offers Easy, Medium, Difficult and Very difficult for teachers and pupils. Saved searches still work.
 
-Saved paper summaries show the class or classes selected when you opened the print preview.
+The remaining 8,355 eligible questions have ratings. A further 820 exercises on older skill links have ratings too. These are guides to the reasoning involved.
 
-In Questions and Papers, select a class to see how many pupils have viewed each full solution independently. On Cloudflare, connect class counts through ADA.
+On ADA, a stalled offline update now explains where it stopped. Retry download reuses verified files and keeps your working offline copy available.
 
-Teachers can open Analytics for a class summary and expand a pupil to see questions by topic and date. Pupil details stay on ADA.
+Year 2 Mechanics Projectiles has clearer question introductions, subparts and diagram labels. The worked solutions have been updated. The issued pupil booklet and slide numbers are unchanged.
 
-See [issue #271](https://github.com/vyr66mbzmh-debug/Luisa/issues/271) for verification and deployment evidence. Token counts unavailable.
+See [issue #273](https://github.com/vyr66mbzmh-debug/Luisa/issues/273) for verification and deployment evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
+
+## Release checks for v1.33 (#273)
+
+See docs/evidence/v133-difficulty.md for coverage and moderation. Use python3 -m scripts.ratings when an exercise changes and verify the resulting data before committing. The issue contains deployment and usage evidence.
+
+P133-06 was reproduced with a controlled origin quota in a clean Brave profile. A PDF write failed, retry requested only the missing file. The cause on the owner's profile is unconfirmed. Retain the checks in tests/automatic_offline_browser.py for real browser quota and simulated disk and metadata failures.
+
+RES-273 applies to every future slide review. All 29 Projectiles slides and worked panels checked, including six introductions, nesting on 20 and 29 and the words before the equation on 29 in the catalogue viewer. Both issued pupil files remain unchanged under RES-229. Carry corrections through to the next authorised reprint. See docs/evidence/v133-projectiles.json and tests/projectiles_layout_browser.py.
 
 ## Tooling, access and where everything lives
 
