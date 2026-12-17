@@ -552,7 +552,7 @@ class PapersPrintTests(unittest.TestCase):
             page.locator('#papers-count').fill('16')
             page.locator('#papers-generate').click()
             page.wait_for_function("document.querySelector('#papers-selected-count').textContent === '16' && document.querySelector('#papers-cancel').hidden")
-            page.locator('#papers-order').select_option('paper')
+            page.locator('#papers-order input[value=paper]').click()
             paper = self.exam_rows('edexcel-9ma0-01-2025-june', range(1, 17))
             for layout, answers in (('one', True), ('condensed', False)):
                 with self.subTest(layout=layout, answers=answers):

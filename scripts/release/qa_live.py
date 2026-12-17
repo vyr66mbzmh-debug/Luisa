@@ -354,7 +354,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
         expect(p.locator('#papers-cancel')).to_be_hidden(timeout=90000)
         expect(p.locator('#papers-selected-count')).to_have_text(str(n))
         expect(p.locator('#papers-summary')).to_contain_text(f'{marks} marks')
-        p.locator('#papers-order').select_option('paper')
+        p.locator('#papers-order input[value=paper]').click()
         exp = [f'exam/{pid}/q{i}' for i in range(1, n + 1)]
         assert p.locator('[data-remove]').evaluate_all('ns=>ns.map(n=>n.dataset.remove)') == exp
         return exp
@@ -407,24 +407,27 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
             p.locator(f'[data-add="{ident}"]').click()
         if count == 8:
             p.locator('#papers-next').click()
-    p.locator('#papers-order').select_option('selection')
+    p.locator('#papers-order input[value=selection]').click()
     expect(p.locator('#papers-selected-count')).to_have_text('15')
     expect(p.locator('#papers-summary')).to_contain_text('100 marks')
     expected = [f'exam/edexcel-9ma0-02-2025-june/q{n}' for n in range(1, 16)]
     assert p.locator('[data-remove]').evaluate_all('ns=>ns.map(n=>n.dataset.remove)') == expected
     print_paper('pure2-whole', 'one', True, '[3 Marks]', expected)
-    order_opts = lambda: p.locator('#papers-order option').evaluate_all('ns=>ns.map(n=>[n.value,n.textContent])')
-    assert order_opts() == [['topic', 'Group by topic'], ['selection', 'As selected'], ['difficulty', 'By difficulty'], ['paper', 'In paper order']], order_opts()
+    order_opts = lambda: p.locator('#papers-order label:not([hidden]) input').evaluate_all('ns=>ns.map(n=>[n.value,n.parentElement.textContent])')
+    assert order_opts() == [['selection', 'As selected'], ['topic', 'Group by topic'], ['difficulty', 'By difficulty'], ['paper', 'In paper order']], order_opts()
+    assert not p.locator('select#papers-order, #papers-exam-order').count()
     p.locator('#papers-count').fill('15')
     p.locator('#papers-generate').click()
     expect(p.locator('#papers-cancel')).to_be_hidden(timeout=90000)
     expect(p.locator('#papers-selected-count')).to_have_text('15')
-    p.locator('#papers-order').select_option('paper')
+    p.locator('#papers-order input[value=difficulty]').click()
+    assert p.locator('#papers-order input:checked').input_value() == 'difficulty'
+    p.locator('#papers-order input[value=paper]').click()
     assert p.locator('[data-remove]').evaluate_all('ns=>ns.map(n=>n.dataset.remove)') == expected
     print_paper('pure2-paper-order', 'condensed', False, '[3 Marks]', expected)
     p.reload(wait_until='commit', timeout=90000)
     expect(p.locator('#papers-status')).to_contain_text('restored', timeout=90000)
-    assert p.locator('#papers-order').input_value() == 'paper'
+    assert p.locator('#papers-order input:checked').input_value() == 'paper'
     assert p.locator('[data-remove]').evaluate_all('ns=>ns.map(n=>n.dataset.remove)') == expected
     ok(f'{role} In paper order option, order and reload passed')
     # The release's papers: selectable by name, own questions only, paper order, prints with own schemes, reload.
@@ -437,7 +440,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     p.reload(wait_until='commit', timeout=90000)
     expect(p.locator('#papers-status')).to_contain_text('restored', timeout=90000)
     last = qa_papers[-1]
-    assert p.locator('#papers-past-paper').input_value() == last and p.locator('#papers-order').input_value() == 'paper'
+    assert p.locator('#papers-past-paper').input_value() == last and p.locator('#papers-order input:checked').input_value() == 'paper'
     assert p.locator('[data-remove]').evaluate_all('ns=>ns.map(n=>n.dataset.remove)') == [q['id'] for q in cat if q['paperId'] == last]
     # Mixed selection: add another paper's last question; both keep their own schemes.
     other = next(x['id'] for x in order if x['id'] != last)
@@ -452,7 +455,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
         p.locator('#papers-next').click()
         expect(first_add).not_to_have_attribute('data-add', shown)
     p.locator(f'[data-add="{other_last}"]').click()
-    p.locator('#papers-order').select_option('selection')
+    p.locator('#papers-order input[value=selection]').click()
     mixed = p.locator('[data-remove]').evaluate_all('ns=>ns.map(n=>n.dataset.remove)')
     assert sorted(mixed) == sorted([q['id'] for q in cat if q['paperId'] == last] + [other_last]), mixed
     print_paper('release-mixed', 'one', True, f'[{marks_of[mixed[0]]} Marks]', mixed)
@@ -475,7 +478,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
             assert 'no-store' in activity.headers.get('cache-control','')
         exam_checks(p, role, out, expected24)
     p.locator('#papers-clear').click()
-    p.locator('#papers-order').select_option('topic')
+    p.locator('#papers-order input[value=topic]').click()
     p.locator('#papers-past-paper').select_option('edexcel-9ma0-01-2025-june')
     expect(p.locator('#filter-title')).to_have_text('16 questions in the selection')
     p.locator('#papers-browse').click()
@@ -487,7 +490,7 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
     print_paper('mixed', 'one', True, '[7 Marks]')
     p.locator('#papers-clear').click()
     p.locator('#papers-past-paper').select_option('')
-    assert len(order_opts()) == 3 and p.locator('#papers-order').input_value() == 'topic'
+    assert len(order_opts()) == 3 and p.locator('#papers-order input:checked').input_value() == 'topic'
     p.locator('#papers-source-past-papers').uncheck()
     p.locator('#papers-source-exam-style').check()
     select_levels(p, 'difficult')
@@ -639,7 +642,7 @@ def exam_checks(p, role, out, expected24):
             expect(first).not_to_have_attribute('data-add', shown, timeout=90000)
         p.locator(f'[data-add="{ident}"]').click(timeout=90000)
     expect(p.locator('#papers-selected-count')).to_have_text(str(len(expected24)))
-    p.locator('#papers-order').select_option('paper')
+    p.locator('#papers-order input[value=paper]').click()
     assert p.locator('[data-remove]').evaluate_all('ns=>ns.map(n=>n.dataset.remove)') == expected24
     assert p.locator('input[name="papers-exam-content"]').evaluate_all('ns=>ns.map(n=>[n.value,n.checked])') == [['questions', True], ['scheme', False], ['both', False]]
     panel = p.locator('#papers-exam').inner_text()

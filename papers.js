@@ -40,7 +40,7 @@
   const showTopicContext = row => row.sourceKind !== 'madas' && !(row.sourceKind === 'past-exam' && row.paperCode?.startsWith('8'));
   const contextLabel = row => `${row.courseTitle} · ${row.bookTitle} · ${row.topicTitle}`;
   const printLayout = () => $('papers-condensed').checked ? 'condensed' : 'one';
-  const draftOf = () => ({selected: selected.map(row => row.id), selectionOrder: [...selectionOrder], order: $('papers-order').value});
+  const draftOf = () => ({selected: selected.map(row => row.id), selectionOrder: [...selectionOrder], order: questionOrder()});
   const archive=window.LuisaHistory;
   const {levels, name: levelName, rating, chillies} = window.LuisaDifficulty;
   let legacyMix = null;
@@ -199,7 +199,7 @@
     const state = {
       version: 4, levels:legacyMix || (chosenLevels.size===levels.length?[]:[...chosenLevels]), skipUsed:$('skip-used').checked, sources: Object.fromEntries(sources.map(source => [source, $('papers-source-' + source).checked])),
       pastPaper: $('papers-past-paper').value, difficulty: difficultyChoice(), imSection: $('papers-im-section').value,
-      layout: printLayout(), includeAnswers: $('papers-answers').checked, order: $('papers-order').value,
+      layout: printLayout(), includeAnswers: $('papers-answers').checked, order: questionOrder(),
       selected: selected.map(row => row.id), selectionOrder, course: $('papers-course').value,
       book: $('papers-book').value, chapters: [...chosenTopics], count: $('papers-count').value,
       mode: generateMode, minutes: $('papers-minutes').value, draft: activeDraft
@@ -312,20 +312,18 @@
   }
   // "In paper order" exists only while one individual past paper is chosen (PAP-063).
   const singlePaper = () => (!$('papers-past-paper').disabled && $('papers-past-paper').value) || '';
+  const questionOrder = () => $('papers-order').querySelector('input:checked').value;
+  function setOrder(value) {
+    const inputs = [...$('papers-order').querySelectorAll('input')];
+    const choice = inputs.find(input => input.value === value && !input.disabled);
+    (choice || inputs[0]).checked = true;
+  }
   function refreshOrder() {
-    const select = $('papers-order'), paper = singlePaper();
-    const difficulty = select.querySelector('option[value="difficulty"]');
-    if (activeDraft === 'exam') {
-      if (select.value === 'difficulty') select.value = 'selection';
-      difficulty?.remove();
-    } else if (!difficulty) select.add(new Option('By difficulty', 'difficulty'), select.options[2] || null);
-    let option = select.querySelector('option[value="paper"]');
-    if (paper && !option) {
-      option = document.createElement('option'); option.value = 'paper'; option.textContent = 'In paper order'; select.append(option);
-    } else if (!paper && option) {
-      if (select.value === 'paper') select.value = 'topic';
-      option.remove();
-    }
+    const original = $('papers-order').querySelector('input[value="paper"]');
+    const available = Boolean(singlePaper());
+    if (!available && original.checked) setOrder('topic');
+    original.disabled = !available;
+    original.parentElement.hidden = !available;
   }
   function difficultyOrder(a, b) {
     const marks = row => Number.isInteger(row.marks) && row.marks > 0 ? row.marks : Infinity;
@@ -388,9 +386,9 @@
   }
   function printSnapshot() {
     const ordered = [...selected];
-    if ($('papers-order').value === 'topic') ordered.sort((a,b) => orderedChapter(a).rank - orderedChapter(b).rank);
-    if ($('papers-order').value === 'paper') ordered.sort(paperOrder);
-    if ($('papers-order').value === 'difficulty') ordered.sort(difficultyOrder);
+    if (questionOrder() === 'topic') ordered.sort((a,b) => orderedChapter(a).rank - orderedChapter(b).rank);
+    if (questionOrder() === 'paper') ordered.sort(paperOrder);
+    if (questionOrder() === 'difficulty') ordered.sort(difficultyOrder);
     return Object.freeze(ordered.map(row => Object.freeze({...row, printChapter: orderedChapter(row)})));
   }
   // Narrow hook for the teacher-only exam paper (papers-exam.js), which uses the same selection.
@@ -450,7 +448,7 @@
     arrange(rows, message) {
       if (operation || printing) return false;
       selected = withoutDuplicateCopies(preferOldSpec(rows)); selectionOrder = selected.map(row => row.id);
-      $('papers-order').value = 'selection';
+      setOrder('selection');
       updateSelection();
       if (message) status(message);
       return true;
@@ -458,6 +456,7 @@
   });
   function updateControls() {
     const busy = Boolean(operation) || printing;
+    $('papers-order').disabled = busy;
     const examMode = Boolean(examFilter);
     const generator = document.querySelector('.generate-panel');
     generator.inert = examMode;
@@ -655,10 +654,11 @@
     selectionOrder = selectionOrder.filter(id => currentIds.has(id));
     const ordered = new Set(selectionOrder);
     selectionOrder.push(...selected.filter(r => !ordered.has(r.id)).map(r => r.id));
-    if ($('papers-order').value === 'selection') selected.sort((a,b) => selectionOrder.indexOf(a.id)-selectionOrder.indexOf(b.id));
-    if ($('papers-order').value === 'topic') selected.sort((a, b) => orderedChapter(a).rank - orderedChapter(b).rank);
-    if ($('papers-order').value === 'paper') selected.sort(paperOrder);
-    if ($('papers-order').value === 'difficulty') selected.sort(difficultyOrder);
+    const order = questionOrder();
+    if (order === 'selection') selected.sort((a,b) => selectionOrder.indexOf(a.id)-selectionOrder.indexOf(b.id));
+    if (order === 'topic') selected.sort((a, b) => orderedChapter(a).rank - orderedChapter(b).rank || selectionOrder.indexOf(a.id) - selectionOrder.indexOf(b.id));
+    if (order === 'paper') selected.sort(paperOrder);
+    if (order === 'difficulty') selected.sort(difficultyOrder);
     $('papers-selected-count').textContent = selected.length.toLocaleString();
     const known = selected.filter(r => Number.isInteger(r.marks) && r.marks > 0);
     const marks = known.reduce((n, r) => n + r.marks, 0);
@@ -820,7 +820,7 @@
   function applyTimed(rowsInOrder, message) {
     selected = withoutDuplicateCopies(preferOldSpec(rowsInOrder)); selectionOrder = selected.map(row => row.id);
     // The generated order is kept through preview and print until the student changes it.
-    $('papers-order').value = 'selection';
+    setOrder('selection');
     updateSelection(); status(message);
   }
   async function generateTimed() {
@@ -904,7 +904,7 @@
     refreshBooks('');
     chosenTopics.clear();
     refreshPapers('');
-    const order = $('papers-order').value;
+    const order = questionOrder();
     refreshOrder(); refreshFilters();
     if (order === 'paper') updateSelection();
     clearOffer(); timeReport('');
@@ -944,8 +944,7 @@
       operation = null;
       selected = result.rows; selectionOrder = result.rows.map(row => row.id);
       refreshOrder();
-      $('papers-order').value = [...$('papers-order').options].some(option => option.value === result.order)
-        ? result.order : 'selection';
+      setOrder(result.order);
       updateSelection(false);
       status((name === 'exam' ? `Exam draft: ${plural(selected.length, 'question')}.` : `Practice paper: ${plural(selected.length, 'question')}.`) + omittedNote(result.omitted, name === 'exam' ? 'the exam draft' : 'the practice paper'));
       return true;
@@ -1183,7 +1182,7 @@
     refreshBooks(saved?.book);
     refreshPapers(saved?.pastPaper);
     refreshOrder();
-    if ((saved?.order === 'difficulty' && activeDraft === 'practice') || saved?.order === 'selection' || (saved?.order === 'paper' && singlePaper())) $('papers-order').value = saved.order;
+    if (saved?.order === 'difficulty' || saved?.order === 'selection' || (saved?.order === 'paper' && singlePaper())) setOrder(saved.order);
     const migrated = saved && saved.version < 3 && (saved.topic || saved.topics?.length || saved.skills?.length);
     if (migrated) $('papers-selection-note').textContent = 'The old topic or skill restriction has been reset for textbook topics. Your saved paper is kept.';
     chosenTopics = new Set((Array.isArray(saved?.chapters) ? saved.chapters : [])
@@ -1198,7 +1197,7 @@
     for (const id of [...sources.map(source => 'papers-source-' + source), 'papers-past-paper']) {
       $(id).addEventListener('change', () => {
         refreshPapers();
-        const order = $('papers-order').value;
+        const order = questionOrder();
         refreshOrder(); refreshFilters();
         if (order === 'paper') updateSelection();
       });
@@ -1207,7 +1206,7 @@
     for (const id of ['papers-condensed','papers-answers']) $(id).addEventListener('change', persist);
     $('papers-order').addEventListener('change',()=>updateSelection());
     const hierarchyChanged = () => {
-      const order = $('papers-order').value;
+      const order = questionOrder();
       chosenTopics.clear(); refreshPapers(); refreshOrder(); refreshFilters();
       if (order === 'paper') updateSelection();
     };

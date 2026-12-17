@@ -98,7 +98,7 @@
 <label><input type="radio" name="papers-exam-content" value="scheme"> Mark scheme only</label>
 <label><input type="radio" name="papers-exam-content" value="both"> Questions and mark scheme</label>
 </fieldset>
-<div class="button-row"><button id="papers-exam-order" type="button" class="quiet" disabled>Order by difficulty</button><button id="papers-exam-print" class="primary" type="button" disabled>Preview exam paper</button></div>
+<button id="papers-exam-print" class="primary" type="button" disabled><svg class="preview-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>Preview exam paper</button>
 <p class="help">Previewing the exam saves it for reuse. A mark scheme on its own does not save a paper.</p>
 <p id="papers-exam-summary" class="help" aria-live="polite"></p>
 </details></div>
@@ -134,9 +134,17 @@
 <p id="papers-time-report" class="help" aria-live="polite" hidden></p>
 <button id="papers-time-accept" type="button" hidden></button>
 </section>
-<section class="panel" aria-labelledby="selection-title"><div class="section-heading"><h2 id="selection-title">Your paper <span id="papers-selected-count" class="count-badge">0</span></h2><div class="button-row"><button id="papers-clear" type="button" disabled>Clear paper</button><button id="papers-print" class="primary" type="button" disabled>Preview &amp; print</button></div></div>
+<section class="panel" aria-labelledby="selection-title"><div class="section-heading"><h2 id="selection-title">Your paper <span id="papers-selected-count" class="count-badge">0</span></h2><div class="button-row"><button id="papers-clear" type="button" disabled>Clear paper</button><button id="papers-print" class="primary" type="button" disabled><svg class="preview-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>Preview &amp; print</button></div></div>
 <div class="print-options">
-<label class="field" for="papers-order">Question order<select id="papers-order"><option value="topic">Group by topic</option><option value="selection">As selected</option><option value="difficulty">By difficulty</option></select></label>
+<fieldset class="question-order" id="papers-order">
+<legend>Question order</legend>
+<div class="order-segments">
+<label><input type="radio" name="papers-order" value="selection"><span>As selected</span></label>
+<label><input type="radio" name="papers-order" value="topic" checked><span>Group by topic</span></label>
+<label><input type="radio" name="papers-order" value="difficulty"><span>By difficulty</span></label>
+<label hidden><input type="radio" name="papers-order" value="paper" disabled><span>In paper order</span></label>
+</div>
+</fieldset>
 <div class="print-choices">
 <label class="source-choice"><input id="papers-answers" type="checkbox" checked> Include solutions/mark scheme at the back</label>
 <label class="source-choice"><input id="papers-condensed" type="checkbox"> Condensed</label>

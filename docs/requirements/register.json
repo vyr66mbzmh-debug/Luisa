@@ -9347,12 +9347,12 @@
     },
     {
       "id": "P135-01",
-      "requirement": "Add By difficulty to Question order in the pupil edition of Your paper.",
-      "scope": "v1.35 pupil paper builder",
+      "requirement": "Use the same one-click Question order choices in Your paper for pupils and teachers.",
+      "scope": "v1.35 pupil and teacher paper builder",
       "priority": "P1",
       "origin": "Owner, GitHub issue #277",
       "acceptance": [
-        "Keep As selected and Group by topic. Preserve the conditional In paper order option and existing teacher exam controls.",
+        "Use design A with As selected, Group by topic and By difficulty as mutually exclusive radio segments. Remove the dropdown and separate exam difficulty button. Keep In paper order only for a single past paper. Show the appropriate preview action next to Your paper.",
         "Sort from one to four chillies, then by ascending marks inside each rating. Keep the original selection order and put unknown totals last within their rating.",
         "Check numbering, preview, print, answers and restored papers agree. Returning to As selected recovers the selection order. Preserve question identities and existing ratings."
       ],

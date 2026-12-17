@@ -130,7 +130,7 @@ class TimedPapers(unittest.TestCase):
             marks = sum(m for _, m in self.paper())
             self.assertLessEqual(abs(int(marks * 6 / 5) - int(minutes)), 2, report)
             self.assertIn(f'{marks} marks · estimated time {int(marks * 6 / 5)} minutes', report)
-            self.assertEqual(self.page.locator('#papers-order').input_value(), 'selection')
+            self.assertEqual(self.page.locator('#papers-order input:checked').input_value(), 'selection')
             self.assertIn(f'Time: {int(marks * 6 / 5)} minutes', self.page.locator('#papers-summary').inner_text())
         # Count mode still works after switching back.
         self.page.locator('.generate-panel label.mode-choice:has-text("Number of questions")').click()

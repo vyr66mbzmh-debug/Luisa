@@ -401,6 +401,9 @@
   const $ = id => document.getElementById(id);
   const builder = window.LUISA_PAPERS_BUILDER;
   if (!$('papers-exam') || !builder) return;
+  // Keep the teacher-only action beside the shared order choices in Your paper.
+  const examPreview = $('papers-exam-print');
+  $('papers-print').after(examPreview);
   const fields = {yearGroup: 'papers-exam-year', title: 'papers-exam-title', monthYear: 'papers-exam-month', date: 'papers-exam-date', instructions: 'papers-exam-instructions', targetMinutes: 'papers-exam-minutes'};
   let saved = {};
   const resume = window.LUISA_RESUME;
@@ -548,7 +551,7 @@
     const total = candidates.length;
     const schemeDescription = 'an eligible mark scheme';
     $('papers-exam-eligible').textContent = `${eligible.toLocaleString()} of ${total.toLocaleString()} question${total === 1 ? '' : 's'} in the chosen sources and topics ${eligible === 1 ? 'has' : 'have'} ${schemeDescription} and can go in an exam paper.`;
-    $('papers-exam-order').disabled = busy || rows.length < 2 || Boolean(totals.unknown.length);
+    examPreview.hidden = builder.mode() !== 'exam';
     $('papers-exam-summary').textContent = !rows.length ? 'Select questions to build an exam paper.'
       : totals.unknown.length ? `${plural(totals.unknown.length, 'selected question')} without known marks cannot go in an exam paper.`
       : `${plural(rows.length, 'question')} · ${totals.marks} marks · Time: ${totals.minutes} minutes (+${totals.extra} minutes extra time)`;
@@ -630,11 +633,6 @@
   document.querySelectorAll('[data-exam-preset]').forEach(button => button.addEventListener('click', () => {
     $('papers-exam-minutes').value = button.dataset.examPreset; save(); targetPreview();
   }));
-  $('papers-exam-order').addEventListener('click', () => {
-    const orderedExam = orderByBands(examSelection())[Symbol.iterator]();
-    const rows = builder.snapshot().map(row => includeInExam(row) ? orderedExam.next().value : row);
-    builder.arrange(rows, 'Questions ordered for the exam: easy questions first and difficult questions last.');
-  });
   $('papers-exam-generate').addEventListener('click', async () => {
     const minutes = Number($('papers-exam-minutes').value);
     const count=Number($('exam-count').value), counted=byCount();
