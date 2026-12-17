@@ -1,17 +1,13 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.33 -->
-## Luisa v1.33 handoff
+<!-- LUISA-REPORT-HANDOFF v1.34 -->
+## Luisa v1.34 handoff
 
-Questions now shows difficulty with one to four chillies. Build a paper offers Easy, Medium, Difficult and Very difficult for teachers and pupils. Saved searches still work.
+Your paper shows the source, question number, marks in square brackets and small chillies together when space allows.
 
-The remaining 8,355 eligible questions have ratings. A further 820 exercises on older skill links have ratings too. These are guides to the reasoning involved.
+Chillies replace written difficulty ratings. Screen readers still announce each level. Filters and saved papers keep their existing ratings.
 
-On ADA, a stalled offline update now explains where it stopped. Retry download reuses verified files and keeps your working offline copy available.
-
-Year 2 Mechanics Projectiles has clearer question introductions, subparts and diagram labels. The worked solutions have been updated. The issued pupil booklet and slide numbers are unchanged.
-
-See [issue #273](https://github.com/vyr66mbzmh-debug/Luisa/issues/273) for verification and deployment evidence. Token counts unavailable.
+See [issue #275](https://github.com/vyr66mbzmh-debug/Luisa/issues/275) for verification and publication evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Release checks for v1.33 (#273)

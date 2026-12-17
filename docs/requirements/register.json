@@ -9326,6 +9326,24 @@
       ],
       "implementation": "implemented",
       "verification": "verified"
+    },
+    {
+      "id": "P134-01",
+      "requirement": "Show marks before small chilli icons on the question line. Use icons alone for difficulty, superseding the visible label exception in P133-04.",
+      "scope": "Questions and Build a paper, including existing practice print ratings",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #275",
+      "acceptance": [
+        "Option A puts the source and question reference first, then [7 marks] and the chilli scale. Keep them on one line when space permits. Wrap without overlap on small screens and omit missing marks.",
+        "Replace visible rating words and difficulty guide text with accessible small chillies in both modes, including filters, summaries, previews, saved searches and swaps. Preserve ratings, question text, history, order, controls and exam content."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/275",
+        "tests/test_papers_selection.py",
+        "tests/papers_print_browser.py"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
     }
   ]
 }

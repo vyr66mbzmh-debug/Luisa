@@ -176,3 +176,18 @@
 #levels label:has(:checked) .lu-chillies{background:#fffdf8;border-radius:4px;padding:2px;margin:-2px}
 #legacy-levels:not([hidden]){display:block;margin-top:.5rem}
 @media(max-width:850px){#levels{grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr))}}
+
+/* P134-01. Keep the allocation and rating together across line breaks. */
+.question-meta{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;margin-inline-start:.55em;font-weight:400}
+.question-meta .lu-chillies{margin-inline-start:.45em;gap:1px}
+.question-meta .lu-chillies:first-child{margin-inline-start:0}
+#papers-summary .question-meta{margin:0}
+.selected-list{container-type:inline-size;grid-template-columns:minmax(0,1fr)}
+@container (max-width: 54rem){
+  .selected-item:has(.exam-move){grid-template-columns:22px minmax(0,1fr) auto}
+  .selected-item .exam-move{grid-column:2/-1;margin-left:0}
+}
+@container (max-width: 42rem){
+  .selected-item,.selected-item:has(.exam-move),.selected-item:has(.exam-move select){grid-template-columns:22px minmax(0,1fr)}
+  .selected-item .row-actions{grid-column:2/-1;justify-content:flex-start;max-width:none}
+}

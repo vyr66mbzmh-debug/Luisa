@@ -2,6 +2,19 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.33 -->
+## Luisa v1.33 handoff
+
+Questions now shows difficulty with one to four chillies. Build a paper offers Easy, Medium, Difficult and Very difficult for teachers and pupils. Saved searches still work.
+
+The remaining 8,355 eligible questions have ratings. A further 820 exercises on older skill links have ratings too. These are guides to the reasoning involved.
+
+On ADA, a stalled offline update now explains where it stopped. Retry download reuses verified files and keeps your working offline copy available.
+
+Year 2 Mechanics Projectiles has clearer question introductions, subparts and diagram labels. The worked solutions have been updated. The issued pupil booklet and slide numbers are unchanged.
+
+See [issue #273](https://github.com/vyr66mbzmh-debug/Luisa/issues/273) for verification and deployment evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.32 -->
 ## Luisa v1.32 handoff
 

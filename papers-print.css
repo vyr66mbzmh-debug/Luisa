@@ -113,3 +113,6 @@ body:has(.print-pages) {margin:0; background:#e9edf0; color:#102b43}
 
 /* Leave space on A4 for the heading and footer above and below tall official scheme diagrams. */
 .exam-solution-source img { max-height: 220mm; object-fit: contain; }
+
+.compact-provenance .lu-chillies {display:inline-flex;vertical-align:middle;gap:.25mm;margin-left:1.5mm;print-color-adjust:exact}
+.compact-provenance .lu-chillies svg {height:3.5mm;width:1.8mm}

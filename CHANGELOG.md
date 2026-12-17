@@ -1,3 +1,8 @@
+## Luisa v1.34
+
+- Your paper shows the source, question number, marks in square brackets and small chillies together when space allows.
+- Chillies replace written difficulty ratings. Screen readers still announce each level. Filters and saved papers keep their existing ratings.
+
 ## Luisa v1.33
 
 - Questions now shows difficulty with one to four chillies. Build a paper offers Easy, Medium, Difficult and Very difficult for teachers and pupils. Saved searches still work.

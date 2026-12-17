@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Inline marks and chilli ratings v1.34
+
+See [issue #275](https://github.com/vyr66mbzmh-debug/Luisa/issues/275) for the approved layout and checks.
+
 ## Question difficulty and offline recovery v1.33
 
 See [issue #273](https://github.com/vyr66mbzmh-debug/Luisa/issues/273) for difficulty ratings, the Brave download investigation and Projectiles review.
