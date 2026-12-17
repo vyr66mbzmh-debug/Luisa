@@ -114,7 +114,8 @@
     const detail = element(doc, 'span', 'compact-provenance', '(' + [place, compactSource(row)].filter(Boolean).join(' - ') + ')');
     // Preserve the existing practice-paper rating policy. The popup owns its SVG definitions.
     if (!row.newlyRated && row.difficulty) {
-      const level = row.difficulty.toLowerCase().replace(' ', '-');
+      const key = row.difficulty.toLowerCase().replace(' ', '-');
+      const level = ({standard:'medium', hard:'difficult', 'very-hard':'very-difficult'})[key] || key;
       if (window.LuisaDifficulty.levels.includes(level)) detail.append(window.LuisaDifficulty.chillies(level, false, doc));
     }
     detail.title = [source(row), showChapter ? context(row) : ''].filter(Boolean).join(' · ');

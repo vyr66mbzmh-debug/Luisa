@@ -289,7 +289,12 @@ class PapersPrintTests(unittest.TestCase):
                 self.assertEqual(preview.locator('.page-footer time').all_text_contents(), ['20/11/26 6:30pm'] * result['pageCount'])
                 self.assertIn('Exam fixture A Q2', preview.locator('.questions-page').first.inner_text())
                 self.assertNotIn('Source: Source:', preview.locator('body').inner_text())
-                self.assertIn('Hard', preview.locator('.questions-page').first.inner_text())
+                first = preview.locator('.questions-page').first
+                self.assertNotIn('Hard', first.inner_text())
+                badge = first.locator('.lu-chillies').first
+                self.assertEqual(badge.get_attribute('aria-label'), 'Difficulty: Difficult (3 of 4)')
+                self.assertEqual(badge.locator('use[href="#lu-glazed"]').count(), 3)
+                self.assertTrue(badge.locator('svg').first.evaluate('svg=>svg.getBBox().width>0'))
                 self.assertEqual(preview.locator('.print-question img').count(), 21)
                 self.assertFalse(preview.locator('.page-content,.print-question').evaluate_all(
                     'nodes=>nodes.some(n=>n.scrollHeight>n.clientHeight+1||n.scrollWidth>n.clientWidth+1)'))
