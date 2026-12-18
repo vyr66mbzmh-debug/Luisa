@@ -1,0 +1,1314 @@
+{
+  "release": "1.37",
+  "counts": {
+    "sourceSlides": 1186,
+    "textbookPages": 581,
+    "panels": 1149,
+    "individualReveals": 3010,
+    "spaceAdvances": 3127,
+    "pupilPages": 579,
+    "workedPages": 586,
+    "workedPanels": 226,
+    "geogebraPositions": 78,
+    "reviewed": 59,
+    "pending": 7
+  },
+  "issues": [
+    160,
+    282
+  ],
+  "scope": "Local teaching checks for the 22 Pure chapters in the outstanding review queue. The release lead handles the combined build and published-site checks.",
+  "checks": [
+    "Mapped each numbered panel to its presentation source, including any grouped source slides. Compared tasks and references with the authored records and textbook material. Checked the mathematical deductions and figures described for each chapter. The mathematical checks sampled calculations in each chapter.",
+    "Rendered initial and revealed states in Chrome at 1920 × 1080 and 1024 × 768. Checked visible text against the panel boundary, other text and concealed areas. Activated each answer independently after reset and used Space through complete sequences. Checked both states for exposed answers, failed images and maths errors. The chapter entries identify examples inspected visually in both editions.",
+    "Opened every listed GeoGebra position in a live frame with mouse and emulated touch. Checked the graphics views after input, available numeric sliders, navigation and remounting. Separately checked the partner panel layout, reset, offline and print behaviour with a local frame fixture.",
+    "Checked both PDFs for sheet count, visible corner numbers and active content. Compared the issued pupil file and alias byte for byte with the baseline. Kept the two-panel layout and original numbering. Measured edited panels in print fonts and inspected rendered output. Compared unaffected worked areas with the baseline and retained the seven appendix pages in Pure 1 Differentiation.",
+    "The pupil copies retain their original writing space, source allocations and historical header offsets. The worked editions use the revised solutions and current print conventions. The pending list identifies pupil corrections that require a future printing decision."
+  ],
+  "checksums": "SHA-256 of the catalogue targets. The numbered alias of each pupil file was also checked against its baseline.",
+  "companionBooks": [
+    "https://www.geogebra.org/m/x4KyVk8S",
+    "https://www.geogebra.org/m/Mp6xcagf"
+  ],
+  "chapters": [
+    {
+      "year": 1,
+      "number": 1,
+      "title": "Algebraic expressions",
+      "sourceSlides": 31,
+      "presentationSha256": "383a1b69a6c7ec6aff065d4b501b57a549aeffa6e9ca556869d3152f277105f9",
+      "textbookPages": 17,
+      "textbookSha256": "de74cdad65bc247ca1a8eda1e6e8ffbdeddfa1659426266ab6ab6716e69320a5",
+      "panels": 31,
+      "individualReveals": 106,
+      "spaceAdvances": 106,
+      "pupilPages": 16,
+      "workedPages": 16,
+      "updatedWorkedPanels": [
+        11,
+        19,
+        20,
+        25
+      ],
+      "visualExample": 11,
+      "geogebraPositions": {},
+      "review": "11. Grouping powers of x proves only identity (ii). The other two fail at (1, 2, 3). For x > 5 the exponent 15n gives the sign. Corrected the indexed expression on 20 and the rationalisation steps on 25.",
+      "companionNote": "No matching activity in the supplied Pearson book."
+    },
+    {
+      "year": 1,
+      "number": 2,
+      "title": "Quadratics",
+      "sourceSlides": 50,
+      "presentationSha256": "56574d3f70fd1d6490eed6538e4bca79251b706191ea0137d01cc0029f8ccc64",
+      "textbookPages": 20,
+      "textbookSha256": "882df44d287de5f4a0d4279c99349b980ddf3c8368dc5b1cbfe879d151065166",
+      "panels": 50,
+      "individualReveals": 133,
+      "spaceAdvances": 133,
+      "pupilPages": 25,
+      "workedPages": 25,
+      "updatedWorkedPanels": [
+        17,
+        25,
+        26,
+        40,
+        43,
+        48,
+        49,
+        50
+      ],
+      "visualExample": 43,
+      "geogebraPositions": {
+        "26": "tyZtVVCy",
+        "40": "WZ5eVKqc",
+        "46": "PDnv57Jd"
+      },
+      "review": "25. Completing the square gives (x − 1)² + 1. The substitution u = 3ˣ gives x = 0 or 3. Clarified symmetry on 26. Equal roots require p = 4 on 40. On 43 the integer restriction selects p = 6 and the repeated root is −9."
+    },
+    {
+      "year": 1,
+      "number": 3,
+      "title": "Equations and inequalities",
+      "sourceSlides": 32,
+      "presentationSha256": "61e6fea6f94cf0f517fb1e7d7aea440358215ad519d895fbf24fe0df186a1928",
+      "textbookPages": 21,
+      "textbookSha256": "479cb3d4e97947a3ed66f879a97c8717e980155e93b3bd584752eb33e0f15878",
+      "panels": 32,
+      "individualReveals": 69,
+      "spaceAdvances": 69,
+      "pupilPages": 16,
+      "workedPages": 16,
+      "updatedWorkedPanels": [
+        16,
+        24
+      ],
+      "visualExample": 14,
+      "geogebraPositions": {
+        "11": "MHPFkSfJ",
+        "13": "f8ckUc2c",
+        "14": "w8r2Qe4T",
+        "30": "KEaaGdtF"
+      },
+      "review": "14. The positive tangency value k = 2 gives contact at (−1, −1). On 24 the common interval is −1 < x < 14/5. The second equation requires q ≠ 0 to be quadratic, then −8 < q < 0. The worked panel distinguishes the degenerate case.",
+      "pupilCorrectionPanels": [
+        24
+      ]
+    },
+    {
+      "year": 1,
+      "number": 4,
+      "title": "Graphs and transformations",
+      "sourceSlides": 48,
+      "presentationSha256": "f976b55bdb98f196d54c54ce8add5d70a4813a52c68fe2793c2ea6e746d531ca",
+      "textbookPages": 26,
+      "textbookSha256": "7ff05652866d1035abfdf8dc68a86447e6421d27b4af7176dbaccd597504dc71",
+      "panels": 48,
+      "individualReveals": 164,
+      "spaceAdvances": 164,
+      "pupilPages": 24,
+      "workedPages": 24,
+      "updatedWorkedPanels": [
+        12,
+        19,
+        29,
+        30,
+        46
+      ],
+      "visualExample": 36,
+      "geogebraPositions": {
+        "7": "sTqbVCFQ",
+        "16": "WdfenhHF",
+        "21": "SgXGqMYV",
+        "34": "bMHZ9vzz",
+        "36": "gHwzWpBg"
+      },
+      "review": "30. Restored the count of three real intersections, then factorisation and the coordinates for each. The translation on 36 moves the reciprocal graph left and gives (0, 2). On 46 added Figure 1 and two independently revealed transformed sketches before their explanations.",
+      "pupilCorrectionPanels": [
+        46
+      ]
+    },
+    {
+      "year": 1,
+      "number": 5,
+      "title": "Straight line graphs",
+      "sourceSlides": 49,
+      "presentationSha256": "0aac48dc742d7d7d5185f603485aaa6f96bb60a79536f112d43111bdc26a075d",
+      "textbookPages": 24,
+      "textbookSha256": "138d7f952d49523c8bb83292be602c7784d86daffb4218729ae89f7e59ffcbaf",
+      "panels": 49,
+      "individualReveals": 114,
+      "spaceAdvances": 114,
+      "pupilPages": 25,
+      "workedPages": 25,
+      "updatedWorkedPanels": [
+        17,
+        25,
+        41,
+        48,
+        49
+      ],
+      "visualExample": 19,
+      "geogebraPositions": {
+        "8": "Xd4NmNAG",
+        "19": "pwCWSdXP",
+        "22": "JemDHymW",
+        "28": "mfDCd2MV",
+        "37": "gABnQbJa"
+      },
+      "review": "19. The gradient and point give y = 2x − 1. Corrected the part labels on 41, with OA = 13 and perpendicular height 4 giving area 26. On 48 interpreted the gradient and intercept of F = 1.8C + 32 and checked the common reading −40."
+    },
+    {
+      "year": 1,
+      "number": 6,
+      "title": "Circles",
+      "sourceSlides": 40,
+      "presentationSha256": "791493cbb6e9b22bdf58b8f7f839da17ed6942b90074b347d88a21c4d5dab496",
+      "textbookPages": 24,
+      "textbookSha256": "597b5bc5a52473b0b6af34dad36d729eb7fedaf45af7e2f736011380ee7e4e86",
+      "panels": 40,
+      "individualReveals": 102,
+      "spaceAdvances": 102,
+      "pupilPages": 20,
+      "workedPages": 20,
+      "updatedWorkedPanels": [
+        7,
+        13,
+        15,
+        18,
+        25,
+        29,
+        30,
+        31,
+        38
+      ],
+      "visualExample": 25,
+      "geogebraPositions": {
+        "14": "KHhzgG8s",
+        "21": "E3jYJKFh",
+        "25": "pQuk3G3d",
+        "34": "XKwy6Dcj"
+      },
+      "review": "25. Included horizontal and vertical radii and specified non-parallel chords. On 31, AP = 2BP with A = (5, 16) forces B = (−4, 4) for the given circle (x + 7)² + y² = 100. The printed B = (4, −4) contradicts the locus. Expanded both distances, cross-checked 33 and included an explicit correction beside the question.",
+      "pupilCorrectionPanels": [
+        31
+      ]
+    },
+    {
+      "year": 1,
+      "number": 8,
+      "title": "The binomial expansion",
+      "sourceSlides": 39,
+      "textbookPages": 15,
+      "textbookSha256": "9da6de1f6f2cff7f6fc527025e63d535289d456c00f26f0457134574e30c86ee",
+      "panels": 39,
+      "individualReveals": 98,
+      "spaceAdvances": 98,
+      "pupilPages": 20,
+      "workedPages": 20,
+      "updatedWorkedPanels": [
+        9,
+        35,
+        36
+      ],
+      "visualExample": 35,
+      "geogebraPositions": {
+        "35": "ahZTrsYM"
+      },
+      "review": "35. Removed the duplicate instruction. For x/4 = 0.025 the first omitted term 70(0.025)⁴ is about 0.00002734 and the four-place approximation is 1.2184. Compared the extension, exercise sequence and approximation with both authored records.",
+      "retainedPresentationSha256": "55920b9de22863cec10e9a26990b5d74201c18e8908993c5f0cddd8ca4dfccb6",
+      "comparedPresentationSha256": "45d26febb3151a6be9174085eb65d7e6fcef3e9a06b913fa4f3e931f12ca16ff",
+      "sourceDifference": "The available 39-slide PPTX has a different package hash from the historical presentation. All 46 media hashes in the original native chapter occur in the available file. The teaching sequence and assignments agree with the v11 and v12 chapter records. Cross-checked the source hash retained by v034 and v036 against the earlier acceptance records. The available file corroborates the content. The exact historical PPTX was unavailable."
+    },
+    {
+      "year": 1,
+      "number": 9,
+      "title": "Trigonometric ratios",
+      "sourceSlides": 58,
+      "presentationSha256": "ad5f459a2aff7ac076625f689d311999ae74a81e7f24785ab163cc319e63577c",
+      "textbookPages": 29,
+      "textbookSha256": "27cf86dba64dac1421bda7f2f7fbee7599a1245313179569934b9239da4de5f7",
+      "panels": 58,
+      "individualReveals": 131,
+      "spaceAdvances": 131,
+      "pupilPages": 29,
+      "workedPages": 29,
+      "updatedWorkedPanels": [
+        14,
+        21,
+        27,
+        37,
+        41,
+        53,
+        54
+      ],
+      "visualExample": 37,
+      "geogebraPositions": {
+        "5": "PKUb2yJB",
+        "16": "KFPh5S5y",
+        "28": "Qqp6B7TF",
+        "37": "xjJ4PSSD",
+        "50": "Mpb3WwtQ"
+      },
+      "review": "14. A 20° angle at A gives BC ≈ 28.7 km and a bearing of about 056.6°. On 37, AD = 70 m gives AB ≈ 92.1 m, angle BAD ≈ 50.3° and area about 4940 m². Restored the north line, bearings, diagonal and angles in two TikZ figures.",
+      "pupilCorrectionPanels": [
+        14,
+        37
+      ]
+    },
+    {
+      "year": 1,
+      "number": 10,
+      "title": "Trigonometric identities and equations",
+      "sourceSlides": 35,
+      "presentationSha256": "ce73ac14f63ee4b8351ad3ad7e4c817d72100bc210144464b5270899ad193463",
+      "textbookPages": 24,
+      "textbookSha256": "08f9375d5b8842ce8e9b2f2be75a03516a2416fdf0ed413076261f9f40031002",
+      "panels": 35,
+      "individualReveals": 122,
+      "spaceAdvances": 126,
+      "pupilPages": 18,
+      "workedPages": 18,
+      "updatedWorkedPanels": [
+        9,
+        17,
+        22,
+        26,
+        31,
+        32,
+        33
+      ],
+      "visualExample": 4,
+      "geogebraPositions": {
+        "4": "nQB9HsJq"
+      },
+      "review": "4. The unit circle gives cos θ as the denominator in tan θ. Made the degree reductions and the period of tangent explicit on 9 and removed a repeated part (b) on 31."
+    },
+    {
+      "year": 1,
+      "number": 11,
+      "title": "Vectors",
+      "sourceSlides": 40,
+      "presentationSha256": "095ccb29a782d826ad7bf1345c653423700620c113dbc77ab51fc3a45cdca999",
+      "textbookPages": 25,
+      "textbookSha256": "764182ef4b5e0f03dc8f772c6c55876cfde9feb1d98a3de166634a5b24454dd6",
+      "panels": 40,
+      "individualReveals": 106,
+      "spaceAdvances": 106,
+      "pupilPages": 20,
+      "workedPages": 20,
+      "updatedWorkedPanels": [
+        7,
+        14,
+        18,
+        23,
+        24,
+        38,
+        39,
+        40
+      ],
+      "visualExample": 24,
+      "geogebraPositions": {
+        "3": "Z9PJssjT",
+        "10": "CN7T49nK",
+        "15": "t4xECa2u",
+        "24": "dEGr3Uqy"
+      },
+      "review": "24. Removed a duplicate prompt and checked that vector XM is one quarter of vector OC. On 40 the position difference is (4, −5) km and the given velocity is twice that vector per hour, so the travel time is 30 minutes. Restored the textbook hint and added a position sketch.",
+      "pupilCorrectionPanels": [
+        40
+      ]
+    },
+    {
+      "year": 1,
+      "number": 12,
+      "title": "Differentiation",
+      "sourceSlides": 78,
+      "presentationSha256": "37c5f9b28f07aad12ede2438a3aae98fabe6680412d70b9a43444209a47e07d9",
+      "textbookPages": 31,
+      "textbookSha256": "4ebae1802b958902feac932b0fb5f7d4fdffac5dc1cb56b103970fd780bc32aa",
+      "panels": 78,
+      "individualReveals": 224,
+      "spaceAdvances": 232,
+      "pupilPages": 39,
+      "workedPages": 46,
+      "updatedWorkedPanels": [
+        16,
+        25,
+        34,
+        35,
+        55,
+        58,
+        60,
+        67,
+        68,
+        73,
+        76,
+        77
+      ],
+      "visualExample": 73,
+      "geogebraPositions": {
+        "3": "GxBZVE4j",
+        "28": "JeHZMJdS",
+        "37": "z8sfBNW5",
+        "48": "y5BT9wFb",
+        "64": "EMa8BAz9"
+      },
+      "review": "35. The chord condition gives pq = −1 for the rectangle. For the hyperbola the distance product is 2. On 60 the cubic difference has a double root at 2. On 67 checked all six gradient diagrams against the original signs, extrema and asymptotes. Repaired the prompt on 68. The cuboid minimum on 73 occurs at 3 cm, giving length 54 cm and second derivative 12. Worked pages 30 and 32 now link to 40, and 34 links to 43."
+    },
+    {
+      "year": 1,
+      "number": 13,
+      "title": "Integration",
+      "sourceSlides": 46,
+      "presentationSha256": "766aedb32f9294d68679e2e5127297f0faa2fdecbccd6dc2d0df21b5f9da8956",
+      "textbookPages": 24,
+      "textbookSha256": "e9a38e67aed4b39bfeec906aef780dcff72a438cafae8e981a64f67a03e351ca",
+      "panels": 46,
+      "individualReveals": 110,
+      "spaceAdvances": 110,
+      "pupilPages": 23,
+      "workedPages": 23,
+      "updatedWorkedPanels": [
+        11,
+        16,
+        29,
+        31,
+        35,
+        36,
+        37,
+        38,
+        42
+      ],
+      "visualExample": 15,
+      "geogebraPositions": {
+        "15": "HcvsUy2c"
+      },
+      "review": "15. The boundary condition gives c = 2. On 37 separated the negative and positive integrals, −1375/12 and 117/4, to give total area 863/6. On 38 the two negative turning values and the signs at 2 and 3 verify a unique root. Using p ≥ q gives 1 < b − a ≤ 4/3."
+    },
+    {
+      "year": 2,
+      "number": 2,
+      "title": "Functions and graphs",
+      "sourceSlides": 63,
+      "presentationSha256": "638dc1820a4a4faaa0a1a2ed092ae8c664abbc81282e79eaa1b07c7f89682477",
+      "textbookPages": 38,
+      "textbookSha256": "e425119505d1f5f68fc6b136a202bc30e048c59e6fba2f4d0c7628c83e3e281b",
+      "panels": 63,
+      "individualReveals": 192,
+      "spaceAdvances": 192,
+      "pupilPages": 32,
+      "workedPages": 32,
+      "updatedWorkedPanels": [
+        4,
+        8,
+        15,
+        19,
+        23,
+        25,
+        27,
+        28,
+        30,
+        35,
+        42,
+        44,
+        45,
+        50,
+        57,
+        60,
+        61,
+        62
+      ],
+      "visualExample": 41,
+      "geogebraPositions": {
+        "5": "Y2sJXUdp",
+        "6": "xuX4NnE6",
+        "14": "JdeUugvh",
+        "32": "MESY79kc",
+        "41": "DuumKs4y",
+        "48": "fMaaN5qA",
+        "54": "u7EZctma"
+      },
+      "review": "8. The prompt and its reveal now fit separately. On 41 the roots of f(x) = (x − 3)(x + 1) and the two modulus operations agree with the sketches. On 46 checked the included and excluded endpoints and range (−4, 9]."
+    },
+    {
+      "year": 2,
+      "number": 3,
+      "title": "Sequences and series",
+      "sourceSlides": 69,
+      "presentationSha256": "300853ad30855275faeb3181b48e13cc3887faba5540e02e8e5bb0880cd17c21",
+      "textbookPages": 32,
+      "textbookSha256": "44d509ba9e2ab83873c67f9ebd9634b5cada0b3203958f2dc42c3d3ca6b7946a",
+      "panels": 69,
+      "individualReveals": 189,
+      "spaceAdvances": 189,
+      "pupilPages": 35,
+      "workedPages": 35,
+      "updatedWorkedPanels": [
+        7,
+        10,
+        16,
+        23,
+        34,
+        35,
+        39,
+        47,
+        54,
+        59,
+        60,
+        61,
+        68
+      ],
+      "visualExample": 61,
+      "geogebraPositions": {},
+      "review": "23. Subtracting the two sum equations gives d = −2(p + q)/(pq) and S(p + q) = −(p + q). Split distinct parts on 35 and 59–61. The conditional values k = 0 and k = 3/2 and the extension totals 70, 11000 and 3 were checked.",
+      "companionNote": "No matching activity in the supplied Pearson book."
+    },
+    {
+      "year": 2,
+      "number": 5,
+      "title": "Radians",
+      "sourceSlides": 40,
+      "presentationSha256": "ea413112a934b81780cab16e2e3220c71b13bdc26ddbb08ebe7431c74148349d",
+      "textbookPages": 27,
+      "textbookSha256": "ffb086e635a79aee72abe4ed05909554f4a915d578a52d1d98fa67eabf0f3b9f",
+      "panels": 40,
+      "individualReveals": 78,
+      "spaceAdvances": 80,
+      "pupilPages": 20,
+      "workedPages": 20,
+      "updatedWorkedPanels": [
+        10,
+        15,
+        18,
+        19,
+        24,
+        26,
+        28,
+        32,
+        39,
+        40
+      ],
+      "visualExample": 20,
+      "geogebraPositions": {
+        "12": "yk3WEHZ9",
+        "14": "hn8cNBVv",
+        "20": "TKpQVA7f",
+        "34": "GtkJKa2h"
+      },
+      "review": "20. Substituting α = 180θ/π into the fraction of a full circle gives ½r²θ with θ in radians. Checked the sector model, units and degree conversion in the covered and worked views."
+    },
+    {
+      "year": 2,
+      "number": 6,
+      "title": "Trigonometric functions",
+      "sourceSlides": 46,
+      "presentationSha256": "df2ba8afeec28a32b512324293466e103eee8c3a2deea78e244fa3d51766ca6d",
+      "textbookPages": 24,
+      "textbookSha256": "67961fa642af63ac2b11d2f5f199a8253a821f6234dbab67571ce59a4f1d9d35",
+      "panels": 46,
+      "individualReveals": 130,
+      "spaceAdvances": 130,
+      "pupilPages": 23,
+      "workedPages": 23,
+      "updatedWorkedPanels": [
+        2,
+        13,
+        27,
+        28,
+        34,
+        40,
+        41
+      ],
+      "visualExample": 10,
+      "geogebraPositions": {
+        "10": "fcxb5Yne"
+      },
+      "review": "2. Separated eight roots and the corresponding working. On 10 checked the cosecant domain. On 13 the cosecant curve appears before the line and the conclusion follows from |4 cosec x| ≥ 4 > π. Corrected the quadrant label on 27 and kept prompts clear of the covers on 41."
+    },
+    {
+      "year": 2,
+      "number": 7,
+      "title": "Trigonometry and modelling",
+      "sourceSlides": 53,
+      "presentationSha256": "89e22d67d55338466107e9f903a5577d2cec9776cc315890eb98cff0da942769",
+      "textbookPages": 31,
+      "textbookSha256": "70ff54ceb6133a7bd5c2c99a61b70b51ea830ebce8c5fcd5d78ee85c8d9c3e75",
+      "panels": 53,
+      "individualReveals": 139,
+      "spaceAdvances": 139,
+      "pupilPages": 27,
+      "workedPages": 27,
+      "updatedWorkedPanels": [
+        8,
+        13,
+        16,
+        17,
+        26,
+        29,
+        30,
+        31,
+        34,
+        41,
+        47,
+        50,
+        51,
+        52,
+        53
+      ],
+      "visualExample": 52,
+      "geogebraPositions": {
+        "6": "tv8BNv6S",
+        "36": "yg3U5cDh",
+        "40": "TUXGCSsu",
+        "51": "XWW4JtZH"
+      },
+      "review": "13. The quadrant signs give cos(A − B) = 33/65 and tan(A + B) = 16/63. On 34 checked each sine branch and the root (3 − √6)/6 in the stated interval. Restored space on 31, 47 and 52. The tidal model gives a maximum of 8.5 m and the two times 14:06 and 18:43."
+    },
+    {
+      "year": 2,
+      "number": 8,
+      "title": "Parametric equations",
+      "sourceSlides": 41,
+      "presentationSha256": "eb93ba0c7477865f9e758bf43fdb79af6473cb1a8b0a11d9fcf63b1bfaa9cb22",
+      "textbookPages": 28,
+      "textbookSha256": "f590ade4a56f074cbd85e55c42ea9fa3d62e2d831c66151d1fda44a670221d86",
+      "panels": 41,
+      "individualReveals": 95,
+      "spaceAdvances": 95,
+      "pupilPages": 21,
+      "workedPages": 21,
+      "updatedWorkedPanels": [
+        2,
+        7,
+        8,
+        26,
+        30,
+        36,
+        40
+      ],
+      "visualExample": 17,
+      "geogebraPositions": {
+        "5": "haB4G2nc",
+        "10": "Zs2bTFk2",
+        "11": "WF7yPthN",
+        "17": "Z3yBu2TB",
+        "18": "fHEPKJQa",
+        "33": "azzxSuYb"
+      },
+      "review": "2. Added individually revealed domain restrictions and the two intersections (4, 7) and (−24/5, 13/5). Checked the spiral on 17. On 36, y(0) = 3000 and y(329) = 6.1, so the original wording and whole-minute domain need an explicit modelling assumption. The worked calculation continues to 30000/91 minutes and about 26400 m.",
+      "pupilCorrectionPanels": [
+        36
+      ]
+    },
+    {
+      "year": 2,
+      "number": 9,
+      "title": "Differentiation",
+      "sourceSlides": 96,
+      "presentationSha256": "c9f2d47f4d7b0dfa5c9d53760b009bf68f483a04146ccbbfc2564aee7f3e0e20",
+      "textbookPages": 42,
+      "textbookSha256": "790b014a832ae79b23c5d96b7d3cda075782b5cb41dd68412b83a353481732d1",
+      "panels": 102,
+      "individualReveals": 226,
+      "spaceAdvances": 226,
+      "pupilPages": 51,
+      "workedPages": 51,
+      "updatedWorkedPanels": [
+        11,
+        12,
+        19,
+        21,
+        23,
+        31,
+        35,
+        40,
+        41,
+        48,
+        49,
+        51,
+        54,
+        55,
+        59,
+        62,
+        65,
+        70,
+        84,
+        85,
+        87,
+        97,
+        98
+      ],
+      "visualExample": 69,
+      "geogebraPositions": {
+        "3": "VKXP98mU",
+        "14": "vP6Z2jWE",
+        "46": "z335jHR2",
+        "69": "gvQ4j7uE",
+        "92": "f9svFrmA"
+      },
+      "review": "65. Derived the triple-angle products, differentiated with the correct minus sign and proved the final cosecant sum 2√3 from the half-angle formula. Kept the longer source walkthroughs on 66–68. Checked dy/dx = 4/13 at t = 2 on 69."
+    },
+    {
+      "year": 2,
+      "number": 10,
+      "title": "Numerical methods",
+      "sourceSlides": 100,
+      "presentationSha256": "77807c40f5f41458f479d6b4944e2c746debed124ddb9fa4d4ae691614940437",
+      "textbookPages": 20,
+      "textbookSha256": "edf3bf2091e2c9830732602df32f4710a1c2d7969703f91cd097b6dd1f40af68",
+      "panels": 51,
+      "individualReveals": 93,
+      "spaceAdvances": 196,
+      "pupilPages": 26,
+      "workedPages": 26,
+      "updatedWorkedPanels": [
+        5,
+        7,
+        12,
+        13,
+        15,
+        25,
+        27,
+        32,
+        41,
+        42,
+        44,
+        45,
+        46,
+        47,
+        49
+      ],
+      "visualExample": 32,
+      "geogebraPositions": {
+        "7": "zxp35gD6",
+        "16": "NzdDgHQX",
+        "27": "dke4pvg4",
+        "32": "aHvTnVsK",
+        "34": "dke4pvg4"
+      },
+      "review": "12–13. Verified the three iterates and the sign change at the rounding boundaries for 2.307. On 27, Newton steps from −3, 0 and 2 give −2.9354, 0.4626 and 1.4728. The model no longer overlaps its static graph. On 32 the derivative must exist and be non-zero. The stored original-slide lists account for the merged presentations and animation steps.",
+      "pupilCorrectionPanels": [
+        32
+      ]
+    },
+    {
+      "year": 2,
+      "number": 11,
+      "title": "Integration",
+      "sourceSlides": 110,
+      "presentationSha256": "3feaa02e4f6f2d58a052341c754a768ed3ca351470617f755dc2d3d57a5e19c4",
+      "textbookPages": 43,
+      "textbookSha256": "829865a7eea2e585ef8b3fb27621a72da9712f55d87fdfb4252bbaea673b7056",
+      "panels": 116,
+      "individualReveals": 331,
+      "spaceAdvances": 331,
+      "pupilPages": 58,
+      "workedPages": 58,
+      "updatedWorkedPanels": [
+        15,
+        32,
+        34,
+        52,
+        58,
+        63,
+        64,
+        65,
+        71,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        81,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        92,
+        94,
+        95,
+        96,
+        98,
+        104,
+        105,
+        106,
+        107,
+        108,
+        110,
+        111,
+        112,
+        113
+      ],
+      "visualExample": 77,
+      "geogebraPositions": {
+        "61": "R3NkWqfS",
+        "62": "BUxmYRUa",
+        "69": "qwjv3WvX",
+        "91": "ZFKgg7AX",
+        "102": "XgZV5KYW"
+      },
+      "review": "74, 77 and 96. Reflowed the prompts for print. On 77 the table gives 1.0607 at x = 1.5, the four-strip trapezium rule gives 1.33655 and the substitution u = 2 − x gives 16√2/15, hence about 11.4% error."
+    },
+    {
+      "year": 2,
+      "number": 12,
+      "title": "Vectors",
+      "sourceSlides": 22,
+      "presentationSha256": "2c49e02c5900d6cb2f9f133f2f6401162c8a0818e004491572628fcfc659ce31",
+      "textbookPages": 16,
+      "textbookSha256": "49b527fe72092236990205efebb4817efc196b96874e3504e04f26401ff70eed",
+      "panels": 22,
+      "individualReveals": 58,
+      "spaceAdvances": 58,
+      "pupilPages": 11,
+      "workedPages": 11,
+      "updatedWorkedPanels": [
+        16,
+        21,
+        22
+      ],
+      "visualExample": 14,
+      "geogebraPositions": {
+        "4": "yNZUWxda",
+        "9": "xzMzEAWr",
+        "14": "BYu4u2d2"
+      },
+      "review": "14. The directed vectors give DC = 2AB. On 16 the triangle area is √1395/2, with scale factor 9 for the larger area. On 21 verified the force components (5, −3, −7) N and corrected the overlapping prompt."
+    }
+  ],
+  "reviews": {
+    "resources/pure-year-1/v11/booklets/Pure1_Ch01_Algebraic_Expressions.pdf": {
+      "path": "resources/pure-year-1/v11/booklets/Pure1_Ch01_Algebraic_Expressions.pdf",
+      "sha256": "64b8f7d002cd2e8f6d9daf5916f2fd6cfe831488c45c90ebcb42a000f6dde587",
+      "issue": 282
+    },
+    "lesson-viewer.html?chapter=1&slide=1": {
+      "path": "resources/pure-year-1/v11/chapter-01.json",
+      "sha256": "9963fc2f4e8ae78b7b162154792995a605aab0c493dd1433ef879efa25c72cbe",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-1/Pure1_Ch01_Algebraic_Expressions SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch01_Algebraic_Expressions SOLUTIONS.pdf",
+      "sha256": "e4e16d0cbb1dffde3bf1a3634a025eebffb7ffb3c4c0d11bc45ceb6bd8ce81f9",
+      "issue": 282
+    },
+    "resources/pure-year-1/v11/booklets/Pure1_Ch02_Quadratics.pdf": {
+      "path": "resources/pure-year-1/v11/booklets/Pure1_Ch02_Quadratics.pdf",
+      "sha256": "645b89612dee243f96679817f899261bdc34cbc991226965dcbe36454f55a2f5",
+      "issue": 282
+    },
+    "lesson-viewer.html?chapter=2&slide=1": {
+      "path": "resources/pure-year-1/v11/chapter-02.json",
+      "sha256": "83b425be812e846a387b30c399b01a31a6d48624f02fc2d45cf4a3bfe7a6674a",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-1/Pure1_Ch02_Quadratics SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch02_Quadratics SOLUTIONS.pdf",
+      "sha256": "6fa527cdce9d770ca6e0873f7a012e414963b67b833ed8b8720aeb0eac6d4d38",
+      "issue": 282
+    },
+    "lesson-viewer.html?chapter=3&slide=1": {
+      "path": "resources/pure-year-1/v11/chapter-03.json",
+      "sha256": "0e56490d14672f73e98dcd2b1edfb3016f68ff0ce2ba94d5b4abd395e09566c4",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-1/Pure1_Ch03_Equations_And_Inequalities SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch03_Equations_And_Inequalities SOLUTIONS.pdf",
+      "sha256": "7392575632bffd5d3e04770bf481da904adecd7ff315fcf84de4946cbb2a6ee0",
+      "issue": 282
+    },
+    "lesson-viewer.html?chapter=4&slide=1": {
+      "path": "resources/pure-year-1/v11/chapter-04.json",
+      "sha256": "85ec5af80057d0b6ab15bb06ad61b18bb027a976147310e6fad3d06feefe70f9",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-1/Pure1_Ch04_Graphs_And_Transformations SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch04_Graphs_And_Transformations SOLUTIONS.pdf",
+      "sha256": "68bc870c77eeb96332f740f3a1f01de9398ce5164c0e5c876240c24122883795",
+      "issue": 282
+    },
+    "resources/pure-year-1/v11/booklets/Pure1_Ch05_Straight_Line_Graphs.pdf": {
+      "path": "resources/pure-year-1/v11/booklets/Pure1_Ch05_Straight_Line_Graphs.pdf",
+      "sha256": "64746f38d7b589c29f7e4dd51d61bef14acd0bb602a8a4ec4cf51b380a97b420",
+      "issue": 282
+    },
+    "lesson-viewer.html?chapter=5&slide=1": {
+      "path": "resources/pure-year-1/v11/chapter-05.json",
+      "sha256": "5c459ade73f697922676e904d7e6ce780d2ce920bad99c422e8037228f9d5ddf",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-1/Pure1_Ch05_Straight_Line_Graphs SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch05_Straight_Line_Graphs SOLUTIONS.pdf",
+      "sha256": "01bcde73a4e92a2c801b875f2fea3e008b2d0d91a12367daace032dfd7005710",
+      "issue": 282
+    },
+    "lesson-viewer.html?chapter=6&slide=1": {
+      "path": "resources/pure-year-1/v11/chapter-06.json",
+      "sha256": "ea93a0788e8f0295d654ecd60f04b6b93afbb0fdce7906dc738745b2a70dcd08",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-1/Pure1_Ch06_Circles SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch06_Circles SOLUTIONS.pdf",
+      "sha256": "a7182c438524d9d9135274f99d7ad0eb8639532dc86850584e2cc7bc787657ff",
+      "issue": 282
+    },
+    "resources/pure-year-1/v11/booklets/Pure1_Ch08_The_Binomial_Expansion.pdf": {
+      "path": "resources/pure-year-1/v11/booklets/Pure1_Ch08_The_Binomial_Expansion.pdf",
+      "sha256": "c52b8905012f10ec2a2b0fa82fdddc35f21a0267c3f01770ee66442e2215d6ae",
+      "issue": 282
+    },
+    "lesson-viewer.html?chapter=8&slide=1": {
+      "path": "resources/pure-year-1/v11/chapter-08.json",
+      "sha256": "b7a52778f43f3b48964237f4f48f1564714c1f0274b54512a0958bde56165037",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-1/Pure1_Ch08_The_Binomial_Expansion SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch08_The_Binomial_Expansion SOLUTIONS.pdf",
+      "sha256": "1c9e8ea1816df61c858b7c76b4e4eb149418684d3b676123665f6e9aefca86f7",
+      "issue": 282
+    },
+    "lesson-viewer.html?chapter=9&slide=1": {
+      "path": "resources/pure-year-1/v11/chapter-09.json",
+      "sha256": "28834b1387a9e8da99cf4cc62495482775e0c71da902cd21fe3bf4d450590d18",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-1/Pure1_Ch09_Trigonometric_Ratios SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch09_Trigonometric_Ratios SOLUTIONS.pdf",
+      "sha256": "434647ee7a08a485d9862f4ae2432b954eace3295c0908a8e8b8e35e7d175d64",
+      "issue": 282
+    },
+    "resources/pure-year-1/v11/booklets/Pure1_Ch10_Trigonometric_Identities_And_Equations.pdf": {
+      "path": "resources/pure-year-1/v11/booklets/Pure1_Ch10_Trigonometric_Identities_And_Equations.pdf",
+      "sha256": "bc1c16f9b007e5c58a875c447f03c9248bf940ce80eef0822e188f65bc2e44ae",
+      "issue": 282
+    },
+    "lesson-viewer.html?chapter=10&slide=1": {
+      "path": "resources/pure-year-1/v11/chapter-10.json",
+      "sha256": "af09785b30e7025209a3dce3fe6224eb0fced087091130a9462f234fa9bb0a8e",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-1/Pure1_Ch10_Trigonometric_Identities_And_Equations SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch10_Trigonometric_Identities_And_Equations SOLUTIONS.pdf",
+      "sha256": "4eefab488775bb78c35fde9d2e7abc1a9c064e1aae210b66b298948d93ca5f81",
+      "issue": 282
+    },
+    "lesson-viewer.html?chapter=11&slide=1": {
+      "path": "resources/pure-year-1/v11/chapter-11.json",
+      "sha256": "9bc99f2b9bf719fc07d4f887d59cddd56ef508ab1193f1f6ec68276006827d68",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-1/Pure1_Ch11_Vectors SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch11_Vectors SOLUTIONS.pdf",
+      "sha256": "b420d0987b114166d7fa7d252a4270cbc0dd7c9f2ffca1743377f2c3e3178ae2",
+      "issue": 282
+    },
+    "resources/pure-year-1/v11/booklets/Pure1_Ch12_Differentiation.pdf": {
+      "path": "resources/pure-year-1/v11/booklets/Pure1_Ch12_Differentiation.pdf",
+      "sha256": "1078d2d4ffdb4ff1cad022c996bbd4dbc5cf87ac2a491f86071a992fa2ca5a70",
+      "issue": 282
+    },
+    "lesson-viewer.html?chapter=12&slide=1": {
+      "path": "resources/pure-year-1/v11/chapter-12.json",
+      "sha256": "aaa0e42c0581fba97f5586543e3fcffd9a21a0cca7df80f0d65964f87eace127",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-1/Pure1_Ch12_Differentiation SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch12_Differentiation SOLUTIONS.pdf",
+      "sha256": "59f70175d6fa9dcdca01c87fedf35e5a516737cc03d78b4a7048343ba40a35d7",
+      "issue": 282
+    },
+    "resources/pure-year-1/v11/booklets/Pure1_Ch13_Integration.pdf": {
+      "path": "resources/pure-year-1/v11/booklets/Pure1_Ch13_Integration.pdf",
+      "sha256": "33039c307de72615ab3faa08153f7ddb49a6712e91c0ce812b3eaea935d59fb1",
+      "issue": 282
+    },
+    "lesson-viewer.html?chapter=13&slide=1": {
+      "path": "resources/pure-year-1/v11/chapter-13.json",
+      "sha256": "222d62f09fca8f535ae375cddac0332edeb7f65fa2f604375129bc79e83b2c0d",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-1/Pure1_Ch13_Integration SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch13_Integration SOLUTIONS.pdf",
+      "sha256": "4f4b413c3f28b62657f7f84c2a349407aac36125c83fa726088a7fc586c981f3",
+      "issue": 282
+    },
+    "resources/pure-year-2/v12/booklets/Pure2_Ch02_Functions_And_Graphs.pdf": {
+      "path": "resources/pure-year-2/v12/booklets/Pure2_Ch02_Functions_And_Graphs.pdf",
+      "sha256": "faef76d06a504439608f7d087cdd7afecebe6f19473f458e8d7d5280e99b5b64",
+      "issue": 282
+    },
+    "pure2-lesson-viewer.html?chapter=2&slide=1": {
+      "path": "resources/pure-year-2/v12/chapter-02.json",
+      "sha256": "254391a69bc2cd1375f62a1450f8cee6540df4758cf5f1dbd8a4581deaef073c",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-2/Pure2_Ch02_Functions_And_Graphs SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch02_Functions_And_Graphs SOLUTIONS.pdf",
+      "sha256": "8a739c3cea75c4973436b6a6673cd59db868e25ce7b487f37621617b02bc5522",
+      "issue": 282
+    },
+    "resources/pure-year-2/v12/booklets/Pure2_Ch03_Sequences_And_Series.pdf": {
+      "path": "resources/pure-year-2/v12/booklets/Pure2_Ch03_Sequences_And_Series.pdf",
+      "sha256": "972cc2b37ee9e2d7424e9b4860611ee72c7461da3315c5df16deb71a7930d64b",
+      "issue": 282
+    },
+    "pure2-lesson-viewer.html?chapter=3&slide=1": {
+      "path": "resources/pure-year-2/v12/chapter-03.json",
+      "sha256": "721fb71eea2b3a6c48049254ec0c6d5bacfbb6035aac4bb326e6d05eb4a96223",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-2/Pure2_Ch03_Sequences_And_Series SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch03_Sequences_And_Series SOLUTIONS.pdf",
+      "sha256": "d131b0f402e7662487523eac3953584c10dac8d86ad2c4aac9adcce7a359955d",
+      "issue": 282
+    },
+    "resources/pure-year-2/v12/booklets/Pure2_Ch05_Radians.pdf": {
+      "path": "resources/pure-year-2/v12/booklets/Pure2_Ch05_Radians.pdf",
+      "sha256": "de07cdca5a952ba05fad3f4c09885ff03da65ebfae917facc56ad310dabbdeb9",
+      "issue": 282
+    },
+    "pure2-lesson-viewer.html?chapter=5&slide=1": {
+      "path": "resources/pure-year-2/v12/chapter-05.json",
+      "sha256": "78678e5c950c460d65df6ba1aba13e43a15ad1ab3043b9aa42eed34337d8b3bb",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-2/Pure2_Ch05_Radians SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch05_Radians SOLUTIONS.pdf",
+      "sha256": "44761c6ad0dd33eb3e51db10e0837e0fbe39c3b1c911e9d1f193c39b54b20c02",
+      "issue": 282
+    },
+    "resources/pure-year-2/v12/booklets/Pure2_Ch06_Trigonometric_Functions.pdf": {
+      "path": "resources/pure-year-2/v12/booklets/Pure2_Ch06_Trigonometric_Functions.pdf",
+      "sha256": "5a96a50ce6679ece638e94ab6a725530b55e1ee3360b740cf63ed7fde292ed15",
+      "issue": 282
+    },
+    "v025-lesson-viewer.html?book=pure-year-2&chapter=6&slide=1": {
+      "path": "resources/pure-year-2/v12/chapter-06.json",
+      "sha256": "1cb15c63fde10f2249d6bded846e3824a1363e73faaa77962d34471c44dc8014",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-2/Pure2_Ch06_Trigonometric_Functions SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch06_Trigonometric_Functions SOLUTIONS.pdf",
+      "sha256": "3ad114972cb2c4b89af5d5ce7a13470027e808078045563b627822eac358f7a3",
+      "issue": 282
+    },
+    "resources/pure-year-2/v12/booklets/Pure2_Ch07_Trigonometry_And_Modelling.pdf": {
+      "path": "resources/pure-year-2/v12/booklets/Pure2_Ch07_Trigonometry_And_Modelling.pdf",
+      "sha256": "b691667097ac8997522f618dd558e8bdd4163789511a304ee40276278cfc4dd1",
+      "issue": 282
+    },
+    "v025-lesson-viewer.html?book=pure-year-2&chapter=7&slide=1": {
+      "path": "resources/pure-year-2/v12/chapter-07.json",
+      "sha256": "a379e36e9de6003bdafce7921cb1c4096608e84bbec4910795083b284c06b929",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-2/Pure2_Ch07_Trigonometry_And_Modelling SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch07_Trigonometry_And_Modelling SOLUTIONS.pdf",
+      "sha256": "e255193c7f2a9d7fbbdd7c95421673da2b6355114afff7270875a902eb377041",
+      "issue": 282
+    },
+    "teaching-lesson-viewer.html?book=maths-pure-year-2&chapter=8&slide=1": {
+      "path": "resources/teaching/v003/pure-year-2/chapter-08.json",
+      "sha256": "7377a4f81d9d09cbcfdc47ed2b439108dcd7a5fbff751cc631ba92c6c550a814",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-2/Pure2_Ch08_Parametric_Equations SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch08_Parametric_Equations SOLUTIONS.pdf",
+      "sha256": "08c4075025be3af06d0f8c20fdac3b04d028d592e4c0ff033d8dd39c17e4f15b",
+      "issue": 282
+    },
+    "resources/pure-year-2/v12/booklets/Pure2_Ch09_Differentiation.pdf": {
+      "path": "resources/pure-year-2/v12/booklets/Pure2_Ch09_Differentiation.pdf",
+      "sha256": "104bd5533bc3eb8ea579224d116a610059a431f2f4f985c9895ca486e3c56d4f",
+      "issue": 282
+    },
+    "v027-lesson-viewer.html?book=pure-year-2&chapter=9&slide=1": {
+      "path": "resources/pure-year-2/v12/chapter-09.json",
+      "sha256": "acb904ecfcf634de4981badf303f267c501bfcf867c5978abcecbb9ede469fe0",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-2/Pure2_Ch09_Differentiation SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch09_Differentiation SOLUTIONS.pdf",
+      "sha256": "84480ad3e90247c44c887698c7e1b25821daf4bfdab13b6d7959a4834fb09ad4",
+      "issue": 282
+    },
+    "v026-lesson-viewer.html?book=pure-year-2&chapter=10&slide=1": {
+      "path": "resources/pure-year-2/v12/chapter-10.json",
+      "sha256": "1206cabdc31f20d517a467f0395dea2cd2ec01d8ad17210bf3399165cce0db78",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-2/Pure2_Ch10_Numerical_Methods SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch10_Numerical_Methods SOLUTIONS.pdf",
+      "sha256": "10094a538fbb44a31fb28a14c8159c355decef233130345555ef88f802b546c5",
+      "issue": 282
+    },
+    "resources/pure-year-2/v12/booklets/Pure2_Ch11_Integration.pdf": {
+      "path": "resources/pure-year-2/v12/booklets/Pure2_Ch11_Integration.pdf",
+      "sha256": "488a3d05aae8ef9e067245ef7bcc89ae0641afb451ee4d6422eb27c2e4213383",
+      "issue": 282
+    },
+    "v026-lesson-viewer.html?book=pure-year-2&chapter=11&slide=1": {
+      "path": "resources/pure-year-2/v12/chapter-11.json",
+      "sha256": "bdfd9ec6463dc5cf14c5fade010f71572ff9f1c1461611c95dc1cfa2ea9f9378",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-2/Pure2_Ch11_Integration SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch11_Integration SOLUTIONS.pdf",
+      "sha256": "a4cfcb9a6c7b3f8c91884de17cd0d773c49172897008b4e72ec68fccf1ecdecf",
+      "issue": 282
+    },
+    "resources/teaching/v003/pure-year-2/booklets/Pure2_Ch12_Vectors.pdf": {
+      "path": "resources/teaching/v003/pure-year-2/booklets/Pure2_Ch12_Vectors.pdf",
+      "sha256": "124ebf8e85bd0df78f126e4eed165af1fede332f4b13a25560257eabe56cd48d",
+      "issue": 282
+    },
+    "teaching-lesson-viewer.html?book=maths-pure-year-2&chapter=12&slide=1": {
+      "path": "resources/teaching/v003/pure-year-2/chapter-12.json",
+      "sha256": "e164cd673c87c3b53989daa288b10bb06f4cfcb8e878333f4ab87aedde06f4ef",
+      "issue": 282
+    },
+    "resources/solutions/maths-pure-year-2/Pure2_Ch12_Vectors SOLUTIONS.pdf": {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch12_Vectors SOLUTIONS.pdf",
+      "sha256": "229e3344420b1b740b8b578161c8cbf0c2f1ccd47dfd372f0e87776888a7c514",
+      "issue": 282
+    }
+  },
+  "pending": {
+    "resources/pure-year-1/v11/booklets/Pure1_Ch03_Equations_And_Inequalities.pdf": {
+      "path": "resources/pure-year-1/v11/booklets/Pure1_Ch03_Equations_And_Inequalities.pdf",
+      "sha256": "164dc7cdd675a3a546ec75842f15b021a9596e4f912e7f3e2633fd5bd981b8a0",
+      "issue": 282,
+      "panels": [
+        24
+      ],
+      "defect": "The question omits the condition for the second equation to be quadratic.",
+      "pupilNote": "In the second question take q ≠ 0 so that the equation is quadratic.",
+      "remaining": "Keep the issued copy. Confirm a new printing before changing the pupil PDF and its alias, then check the revised panels against the lesson and worked edition."
+    },
+    "resources/pure-year-1/v11/booklets/Pure1_Ch04_Graphs_And_Transformations.pdf": {
+      "path": "resources/pure-year-1/v11/booklets/Pure1_Ch04_Graphs_And_Transformations.pdf",
+      "sha256": "ef9672baa06e218bf467b16b7263a7642d63e3648c455b4957c6502e3ef50e2b",
+      "issue": 282,
+      "panels": [
+        46
+      ],
+      "defect": "The pupil panel refers to Figure 1 without displaying it.",
+      "pupilNote": "Use the original sketch on slide 46 for Figure 1. Mark the second intercept A before drawing either transformation.",
+      "remaining": "Keep the issued copy. Confirm a new printing before changing the pupil PDF and its alias, then check the revised panels against the lesson and worked edition."
+    },
+    "resources/pure-year-1/v11/booklets/Pure1_Ch06_Circles.pdf": {
+      "path": "resources/pure-year-1/v11/booklets/Pure1_Ch06_Circles.pdf",
+      "sha256": "1a87a0b7a93f9a073d64f78b03bbd4f3128533311704ea643b9183174ed0ef8f",
+      "issue": 282,
+      "panels": [
+        31
+      ],
+      "defect": "The signs of both coordinates of B are reversed in the printed STEP question.",
+      "pupilNote": "Change B = (4, −4) to B = (−4, 4). Keep A = (5, 16) and AP = 2BP.",
+      "remaining": "Keep the issued copy. Confirm a new printing before changing the pupil PDF and its alias, then check the revised panels against the lesson and worked edition."
+    },
+    "resources/pure-year-1/v11/booklets/Pure1_Ch09_Trigonometric_Ratios.pdf": {
+      "path": "resources/pure-year-1/v11/booklets/Pure1_Ch09_Trigonometric_Ratios.pdf",
+      "sha256": "44cd1ecef7654d83fdb24a1fd99a035673a1df4f041dcc216ffcb0eafce88d45",
+      "issue": 282,
+      "panels": [
+        14,
+        37
+      ],
+      "defect": "Both questions refer to diagrams absent from the printed panels.",
+      "pupilNote": "On 14 copy the cargo-ship sketch and draw north at B. On 37 copy the mast diagram with AD = 70 m and join B to D.",
+      "remaining": "Keep the issued copy. Confirm a new printing before changing the pupil PDF and its alias, then check the revised panels against the lesson and worked edition."
+    },
+    "resources/pure-year-1/v11/booklets/Pure1_Ch11_Vectors.pdf": {
+      "path": "resources/pure-year-1/v11/booklets/Pure1_Ch11_Vectors.pdf",
+      "sha256": "418de593c021675bda83274b25654998b0a9a8b961292c64ca83bfcd077595e8",
+      "issue": 282,
+      "panels": [
+        40
+      ],
+      "defect": "The printed problem-solving hint ends two lines mid-word.",
+      "pupilNote": "For question 8 draw a sketch showing the initial positions of the boat, the buoy and the origin.",
+      "remaining": "Keep the issued copy. Confirm a new printing before changing the pupil PDF and its alias, then check the revised panels against the lesson and worked edition."
+    },
+    "resources/teaching/v003/pure-year-2/booklets/Pure2_Ch08_Parametric_Equations.pdf": {
+      "path": "resources/teaching/v003/pure-year-2/booklets/Pure2_Ch08_Parametric_Equations.pdf",
+      "sha256": "ce5374677564666e369974f029388314961cfd93ccfb187070c8c65575764d88",
+      "issue": 282,
+      "panels": [
+        36
+      ],
+      "defect": "The stated vertical distance starts at 3000 m, and landing lies beyond the last whole minute in the stated interval.",
+      "pupilNote": "Use y for height above ground. In part (c) continue the model past the last whole minute until y = 0.",
+      "remaining": "Keep the issued copy. Confirm a new printing before changing the pupil PDF and its alias, then check the revised panels against the lesson and worked edition."
+    },
+    "resources/pure-year-2/v12/booklets/Pure2_Ch10_Numerical_Methods.pdf": {
+      "path": "resources/pure-year-2/v12/booklets/Pure2_Ch10_Numerical_Methods.pdf",
+      "sha256": "05b642ba36ce5c869d9e67a77ed4a074ba0b8ba27bfefd6257a7ce9cde88c178",
+      "issue": 282,
+      "panels": [
+        32
+      ],
+      "defect": "The printed Newton–Raphson condition has a broken not-equal sign.",
+      "pupilNote": "Replace the missing symbol with ≠. At each step check that the derivative exists and f′(xₙ) ≠ 0.",
+      "remaining": "Keep the issued copy. Confirm a new printing before changing the pupil PDF and its alias, then check the revised panels against the lesson and worked edition."
+    }
+  },
+  "pdfs": [
+    {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch01_Algebraic_Expressions SOLUTIONS.pdf",
+      "before": "a444c413bd1d168515bed75fa65e9242bbba01b360d9262acc469971bac103e0",
+      "after": "e4e16d0cbb1dffde3bf1a3634a025eebffb7ffb3c4c0d11bc45ceb6bd8ce81f9",
+      "pages": 16
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch02_Quadratics SOLUTIONS.pdf",
+      "before": "873de18f195858936c6a0ae4d742858525413ffb5c82b1f24bc62995b41320e9",
+      "after": "6fa527cdce9d770ca6e0873f7a012e414963b67b833ed8b8720aeb0eac6d4d38",
+      "pages": 25
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch03_Equations_And_Inequalities SOLUTIONS.pdf",
+      "before": "48761aabbddf5531fa190c2004787a24043b6848fe3a842dc249ce1fec369804",
+      "after": "7392575632bffd5d3e04770bf481da904adecd7ff315fcf84de4946cbb2a6ee0",
+      "pages": 16
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch04_Graphs_And_Transformations SOLUTIONS.pdf",
+      "before": "4d22a1b2946d6bc556692ec872755790cf59eb384fb7b1037470ea3be8595d5e",
+      "after": "68bc870c77eeb96332f740f3a1f01de9398ce5164c0e5c876240c24122883795",
+      "pages": 24
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch05_Straight_Line_Graphs SOLUTIONS.pdf",
+      "before": "f73addfb4c8798971b5bbbd98e3a6b0a05a340fec1d7bd5b49aa87b9b6ee15e7",
+      "after": "01bcde73a4e92a2c801b875f2fea3e008b2d0d91a12367daace032dfd7005710",
+      "pages": 25
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch06_Circles SOLUTIONS.pdf",
+      "before": "e79092556036f30090f22db55dbe93e0ddf4846e55fb7a778b893953a543a75a",
+      "after": "a7182c438524d9d9135274f99d7ad0eb8639532dc86850584e2cc7bc787657ff",
+      "pages": 20
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch08_The_Binomial_Expansion SOLUTIONS.pdf",
+      "before": "488e9daee071b0984e36629ed2d293242cf4e13a57a113664e8479c1b525c47d",
+      "after": "1c9e8ea1816df61c858b7c76b4e4eb149418684d3b676123665f6e9aefca86f7",
+      "pages": 20
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch09_Trigonometric_Ratios SOLUTIONS.pdf",
+      "before": "77f63bbeb85fb07c67f0caa419c034035b89de611b4d5ccdc389236fcf50388b",
+      "after": "434647ee7a08a485d9862f4ae2432b954eace3295c0908a8e8b8e35e7d175d64",
+      "pages": 29
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch10_Trigonometric_Identities_And_Equations SOLUTIONS.pdf",
+      "before": "835732f0307d1bf3e8bff1063300577771ddb0c37e6c0eb4546fcf78d442100b",
+      "after": "4eefab488775bb78c35fde9d2e7abc1a9c064e1aae210b66b298948d93ca5f81",
+      "pages": 18
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch11_Vectors SOLUTIONS.pdf",
+      "before": "fcf3bd75d1d67633cdea4fd4945872dbc45c76c609acdab7df552ec5ef7aafd4",
+      "after": "b420d0987b114166d7fa7d252a4270cbc0dd7c9f2ffca1743377f2c3e3178ae2",
+      "pages": 20
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch12_Differentiation SOLUTIONS.pdf",
+      "before": "667921890cb6ef3cb9d53759c8514af98c9e22fcc37957c4ca87bd1f862c693a",
+      "after": "59f70175d6fa9dcdca01c87fedf35e5a516737cc03d78b4a7048343ba40a35d7",
+      "pages": 46
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-1/Pure1_Ch13_Integration SOLUTIONS.pdf",
+      "before": "b375c2140534617f2673b7fcc3622dfe7dd31019e819a0a4d13f55dba664948b",
+      "after": "4f4b413c3f28b62657f7f84c2a349407aac36125c83fa726088a7fc586c981f3",
+      "pages": 23
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch02_Functions_And_Graphs SOLUTIONS.pdf",
+      "before": "b0a593d70b0a37bd51a7ae462e8af7b9a1dbd86ef1df7d7f2f0d946fe0e2a59f",
+      "after": "8a739c3cea75c4973436b6a6673cd59db868e25ce7b487f37621617b02bc5522",
+      "pages": 32
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch03_Sequences_And_Series SOLUTIONS.pdf",
+      "before": "42d1503113dffb720a5f936ec32eb332afe8c72c92cb7cfc481c1c8f1b45bd73",
+      "after": "d131b0f402e7662487523eac3953584c10dac8d86ad2c4aac9adcce7a359955d",
+      "pages": 35
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch05_Radians SOLUTIONS.pdf",
+      "before": "48ec958ba6b3ee522b90c291c347c49e6c944c785cfcc2e8e102f333c79d9f88",
+      "after": "44761c6ad0dd33eb3e51db10e0837e0fbe39c3b1c911e9d1f193c39b54b20c02",
+      "pages": 20
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch06_Trigonometric_Functions SOLUTIONS.pdf",
+      "before": "82d7beff10a2522c29e392a0a47e4766d2792fb6c55c4217cf9964fcaf240e52",
+      "after": "3ad114972cb2c4b89af5d5ce7a13470027e808078045563b627822eac358f7a3",
+      "pages": 23
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch07_Trigonometry_And_Modelling SOLUTIONS.pdf",
+      "before": "b8bed8767bfe3f2f83db8149f5c7979c0d54adbc3877930f6247f0acbbc4816d",
+      "after": "e255193c7f2a9d7fbbdd7c95421673da2b6355114afff7270875a902eb377041",
+      "pages": 27
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch08_Parametric_Equations SOLUTIONS.pdf",
+      "before": "c5caccd33e390e678f7353839e2a3b6ca0bae570cf3d5421e74014416c74c8cb",
+      "after": "08c4075025be3af06d0f8c20fdac3b04d028d592e4c0ff033d8dd39c17e4f15b",
+      "pages": 21
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch09_Differentiation SOLUTIONS.pdf",
+      "before": "4a9cd1a0d758022a116b0c2ed00c0954e19eb102c7560ad688678da9406039aa",
+      "after": "84480ad3e90247c44c887698c7e1b25821daf4bfdab13b6d7959a4834fb09ad4",
+      "pages": 51
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch10_Numerical_Methods SOLUTIONS.pdf",
+      "before": "961a8f36e5a71c770cb72c89ae1f41b98f13abe1fc22b54c8c6ee7890795e881",
+      "after": "10094a538fbb44a31fb28a14c8159c355decef233130345555ef88f802b546c5",
+      "pages": 26
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch11_Integration SOLUTIONS.pdf",
+      "before": "d1c6f73400765a84525b697d19027e363f8f2dd6a659dcbc2c39785974187c31",
+      "after": "a4cfcb9a6c7b3f8c91884de17cd0d773c49172897008b4e72ec68fccf1ecdecf",
+      "pages": 58
+    },
+    {
+      "path": "resources/solutions/maths-pure-year-2/Pure2_Ch12_Vectors SOLUTIONS.pdf",
+      "before": "8674ebe8b331b4bcdddfd4231bbbb968d5e5248623da6bbe168952946ca37680",
+      "after": "229e3344420b1b740b8b578161c8cbf0c2f1ccd47dfd372f0e87776888a7c514",
+      "pages": 11
+    }
+  ]
+}
