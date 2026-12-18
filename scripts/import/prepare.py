@@ -62,11 +62,13 @@ def ingest(source, job, kind, rotate):
                 page.insert_image(page.rect, stream=image_bytes(image))
     if not len(doc):
         raise ValueError("No pages")
+    originals = []
     for page in doc:
         path = job / f"p{page.number+1:04d}"
         path.mkdir(exist_ok=True)
         draft = path / "draft.json"
         if draft.exists():
+            originals.append(json.loads((path / "source-digest.json").read_text()))
             continue
         page.set_rotation((page.rotation + rotate) % 360)
         image = path / "source.png"
@@ -117,11 +119,13 @@ def ingest(source, job, kind, rotate):
                     marks=int(marks[1]) if marks else None,
                 )
             )
+        originals.append(digest(image.read_bytes()))
+        save(path / "source-digest.json", originals[-1])
         save(
             draft,
             dict(lines=lines, figures=figures, warnings=warnings, expectedMarks=None),
         )
-    save(job / "manifest.json", dict(**identity, pages=len(doc)))
+    save(job / "manifest.json", dict(**identity, pages=len(doc), originals=originals))
 
 
 def image_bytes(image):
@@ -185,10 +189,17 @@ def preview(job, approve):
             key = f"p{number:04d}"
             path = job / key
             draft = json.loads((path / "draft.json").read_text())
+            if (
+                digest((path / "source.png").read_bytes())
+                != manifest["originals"][number - 1]
+            ):
+                raise ValueError("Original comparison image has changed")
             issues.extend([f"{key} {w}" for w in draft["warnings"]])
-            if not draft["lines"]:
+            if not any(x["text"].strip() for x in draft["lines"]):
                 issues.append(f"{key} missing transcription")
             marks = [x["marks"] for x in draft["lines"] if x.get("marks") is not None]
+            if any(type(mark) is not int or mark < 0 for mark in marks):
+                raise ValueError("Invalid allocation")
             if (marks or draft["expectedMarks"] is not None) and sum(marks) != draft[
                 "expectedMarks"
             ]:
@@ -248,6 +259,8 @@ document.body.dataset.rendered='yes'</script>"""
                     lines=draft["lines"],
                     figures=figures,
                     prompt=body,
+                    latex=(path / "content.tex").read_text(),
+                    expectedMarks=draft["expectedMarks"],
                 )
             )
         browser.close()

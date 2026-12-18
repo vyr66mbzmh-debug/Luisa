@@ -221,6 +221,8 @@ def pack(
             manifest["scheme"] = sha((folder / "Scheme.pdf").read_bytes())
             if manifest["scheme"] != sha(raw):
                 raise ValueError("Scheme copy differs")
+        manifest["classPack"] = sha((folder / "Class_Pack.pdf").read_bytes())
+        manifest["indexDigest"] = sha(json.dumps(manifest, sort_keys=True).encode())
         (folder / "manifest.json").write_text(
             json.dumps(manifest, indent=2, ensure_ascii=False)
         )
@@ -230,6 +232,12 @@ def pack(
 def intake(batch, scan, output):
     batch = outside(batch)
     record = json.loads((batch / "manifest.json").read_text(), object_pairs_hook=unique)
+    fingerprint = record.pop("indexDigest", None)
+    if (
+        sha(json.dumps(record, sort_keys=True).encode()) != fingerprint
+        or sha((batch / "Class_Pack.pdf").read_bytes()) != record["classPack"]
+    ):
+        raise ValueError("Batch or roster changed since issue")
     pages = record["pages"]
     expected = {
         (row["id"], n + 1): i * pages + n
@@ -244,9 +252,11 @@ def intake(batch, scan, output):
         outside(scan)
     ) as source:
         for idx, page in enumerate(source):
-            codes = decode(raster(page, dpi=200))
-            if not codes:
-                codes = decode(raster(page, dpi=300))
+            reads = [decode(raster(page, dpi=dpi)) for dpi in (200, 300)]
+            codes = set(code for attempt in reads for code in attempt)
+            if any(len(attempt) > 1 for attempt in reads):
+                codes.clear()
+            codes = list(codes)
             if len(codes) != 1 or (codes[0], 1) not in expected:
                 exceptions.append([idx + 1, "unknown or ambiguous identifier"])
                 continue
