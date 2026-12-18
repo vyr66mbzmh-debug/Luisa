@@ -1,0 +1,22 @@
+% Regenerate using latex then dvisvgm --no-fonts --exact.
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{183957}
+\definecolor{blue}{HTML}{126496}
+\begin{document}
+\begin{tikzpicture}[navy,thick,>=Stealth,x=1.15cm,y=1.8cm]
+  % The horizontal coordinate is z. The tick labels use the original day scale.
+  \fill[blue!40] (-3.5,0) -- plot[domain=-3.5:-1.95996,samples=34]
+    (\x,{exp(-\x*\x/2)}) -- (-1.95996,0) -- cycle;
+  \fill[blue!40] (1.03643,0) -- plot[domain=1.03643:3.5,samples=46]
+    (\x,{exp(-\x*\x/2)}) -- (3.5,0) -- cycle;
+  \draw[blue,very thick] plot[domain=-3.5:3.5,samples=101] (\x,{exp(-\x*\x/2)});
+  \draw[->] (-3.7,0) -- (3.7,0);
+  \draw (-1.95996,0.1465) -- (-1.95996,0) node[below] {$235$};
+  \draw[dashed] (0,1) -- (0,0) node[below] {$\mu$};
+  \draw (1.03643,0.5844) -- (1.03643,0) node[below] {$286$};
+  \draw[->] (-2.85,.56) node[above] {$2.5\%$} -- (-2.25,.055);
+  \draw[->] (2.42,.65) node[above] {$15\%$} -- (1.38,.21);
+\end{tikzpicture}
+\end{document}
