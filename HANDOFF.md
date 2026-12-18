@@ -1,13 +1,13 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.37 -->
-## Luisa v1.37 handoff
+<!-- LUISA-REPORT-HANDOFF v1.38 -->
+## Luisa v1.38 handoff
 
-The 48 outstanding A Level chapters now have revised teaching slides and worked booklets. New diagrams, worked steps and separate answer reveals clarify the examples.
+A local preparation tool compares a scan, image or digital document with editable mathematics, diagrams and an A4 proof. Only explicitly reviewed pages enter an approved bundle.
 
-There are 98 new Pearson activity placements in the lesson body. Printed pupil files and page references are unchanged. Eighteen pupil editions remain amber for corrections at reprint.
+Teachers can produce named paper copies and individual reprints offline. School-number barcodes identify the pupil. The scan check flags missing, duplicated or ambiguous pages for review. Private files stay off the website.
 
-See [issue #282](https://github.com/vyr66mbzmh-debug/Luisa/issues/282) for verification and publication evidence. Token counts unavailable.
+See [issue #283](https://github.com/vyr66mbzmh-debug/Luisa/issues/283) for verification and publication evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Release checks for v1.35 (#277)
