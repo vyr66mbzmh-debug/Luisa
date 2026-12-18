@@ -33,9 +33,11 @@ def insert_head(page, tags):
     head = re.search(r'<head\b[^>]*>', page, re.I)
     if head:
         return page[:head.end()] + tags + page[head.end():]
-    start = re.search(r'<html\b[^>]*>|<!doctype[^>]*>', page, re.I)
-    pos = start.end() if start else 0
-    return page[:pos] + tags + page[pos:]
+    start = re.search(r'<html\b[^>]*>', page, re.I) or re.search(r'<!doctype[^>]*>', page, re.I)
+    # Leave fragments and bare response bodies untouched.
+    if not start:
+        return page
+    return page[:start.end()] + tags + page[start.end():]
 
 
 def add_assets(page, prefix=""):
