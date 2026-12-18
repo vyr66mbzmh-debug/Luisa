@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-import pymupdf as pdf
+from unittest.mock import Mock
 from scripts.booklets.portable_links import check_document, portable
 
 
@@ -13,18 +13,13 @@ class PortableLinks(unittest.TestCase):
             base = "https://example.org"
             (root / "resources").mkdir()
             (root / "resources/a b.xlsx").write_bytes(b"fixture")
-            doc = pdf.open()
-            page = doc.new_page()
             url = "http://127.0.0.1:8001/resources/a%20b.xlsx#test"
-            page.insert_link(
-                {"kind": pdf.LINK_URI, "uri": url, "from": pdf.Rect(1, 2, 31, 20)}
+            page = Mock()
+            page.get_links.return_value = [{"uri": url, "xref": 4}, {"page": 2}]
+            check_document([page], root, base)
+            page.update_link.assert_called_once_with(
+                {"uri": base + "/resources/a%20b.xlsx#test", "xref": 4}
             )
-            doc = pdf.open(stream=doc.tobytes(), filetype="pdf")
-            check_document(doc, root, base)
-            with pdf.open(stream=doc.tobytes(), filetype="pdf") as final:
-                self.assertEqual(
-                    final[0].get_links()[0]["uri"], base + "/resources/a%20b.xlsx#test"
-                )
             for bad in [
                 "file:///test",
                 "http://localhost/resources/absent",
