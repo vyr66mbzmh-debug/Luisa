@@ -176,6 +176,10 @@ with sync_playwright() as pw:
             # Measure the issued paper layout after its own fonts and formulae
             # have loaded. A classroom fit can still clip a final printed line.
             if not activity:
+                if edition == "worked":
+                    missing = paper.evaluate((here / "worked-cues.js").read_text())
+                    if missing:
+                        raise ValueError(f"No free space for worked labels on {slide['id']}: {missing}")
                 clipped = paper.locator(".lesson-image-tex").evaluate_all(
                     """nodes => nodes.filter(e => e.offsetWidth && e.offsetHeight &&
                         (e.scrollHeight > e.clientHeight + 4 || e.scrollWidth > e.clientWidth + 4))
