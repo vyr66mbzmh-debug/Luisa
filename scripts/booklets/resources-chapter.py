@@ -6,6 +6,7 @@ from argparse import ArgumentParser
 import os
 from html import escape
 from urllib.parse import urljoin
+from portable_links import check_document
 
 parser = ArgumentParser(
     description="Export a Resources chapter as paired two-up A4 handouts."
@@ -304,6 +305,11 @@ for edition in ["student", "worked"]:
             copy_panel_area(page, original, old_index, crop, Y - old_y)
         toc.append([1, f"{n}. " + (s.get("navigationTitle") or title), j // 2 + 1])
     doc.set_toc(toc)
+    # Reload annotations before validating links from newly placed panels.
+    pending = doc
+    doc = pdf.open(stream=pending.tobytes(), filetype="pdf")
+    pending.close()
+    check_document(doc, repo, json.loads((repo / "release.json").read_text())["publicBaseUrl"])
     doc.subset_fonts()
     doc.set_metadata({"title": f"{subject} · {deck[0]['title']} · " + edition})
     doc.save(dest / (edition + ".pdf"), garbage=2 if intact_sheets else 4, deflate=True, use_objstms=1)
