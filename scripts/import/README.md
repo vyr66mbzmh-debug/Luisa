@@ -50,3 +50,39 @@ and the original scheme second under the same generated question number. With no
 working, it prints only the mark scheme. Teacher exam mark-scheme exports still use the
 original marking material. Old Spec payloads retain `steps` for working and
 `markSchemeSteps` for the separate scheme.
+
+## Local page preparation before integration (EFF-05)
+
+Use the bootstrapped interpreter and browser. Use an approved private folder
+outside any checkout. Keep the original immutable. Each job belongs to one
+source hash, document type and rotation. A scan uses local Tesseract when
+available. Handwriting, formulae and line breaks always require comparison.
+
+```sh
+python3 -I scripts/import/check_prepare.py
+python3 -I scripts/import/prepare.py "$JOB" --source "$INPUT" --kind question
+python3 -I scripts/import/prepare.py "$JOB"
+python3 -I scripts/import/prepare.py "$JOB" --approve "$REVIEW_DIGEST"
+```
+
+Other kinds are booklet, official-scheme, source-scheme and worked-solution.
+Use a separate job for each. Use --rotate 90, 180 or 270 with an incorrectly
+oriented input. Open compare.html locally. Check every page against its source
+including figures, part labels, alternatives, order, allocations and writing
+space. Review each draft.json. Retain every question and step verbatim. Delimit
+verified mathematics with dollar signs and set question, part and marks on
+the relevant lines. Set expectedMarks to the page's allocation. Count each
+mark once. Use a null marks value on a repeated total. Use the original SVG
+to trace figures and add reviewed figure-N.png files to the figures list.
+Resolve each warning against the source before removing it. Record discrepancies
+separately. Do not run extracted TeX as executable input.
+
+Rebuild the comparison and inspect preview.pdf and HTML. Unchanged page
+renders are reused. Only approve the exact digest displayed after review.
+Approval produces a versioned private JSON record. Use its prompt field
+and associated page assets with the importer above, grouping by verified
+question and adapting the appropriate Luisa template. Keep official and
+source schemes distinct from workedSolutionSteps. The A4 comparison proof
+is a transcription aid. The final booklet still requires the established
+cover, writing areas, and both print and browser acceptance. This tool
+neither publishes nor automatically accepts OCR.
