@@ -40,3 +40,53 @@ A successful synthetic check does not qualify a physical scanner or printer.
 Use an unbarcoded master. Both the barcode area and full page are checked.
 A missing or altered cover name requires manual review, even if the barcode
 is clear. Confirm duplicate names and every uncertain match against the roster.
+=======
+## Provisional marking and moderation
+
+This is a local, teacher-operated workflow. Keep the signed version separate
+from provisional work. The CLI does not send reports, post grades or train on
+submissions. Install the optional offline dependencies and use the approved
+local results schema. Run the synthetic end-to-end test first.
+
+```sh
+python -I scripts/assessment/check_mark.py --standard "$STANDARD"
+python -I scripts/assessment/mark.py "$BATCH" "$SCAN" "$RUBRIC" "$WORK" "$DRAFT" --comparison "$REVIEW_HTML"
+python -I scripts/assessment/mark.py "$BATCH" "$SCAN" "$RUBRIC" "$WORK" "$NEW_FOLDER" --standard "$STANDARD" --teacher-signoff "$REVIEW_DIGEST"
+```
+
+The test module contains a complete fictional scheme and work record. Only
+use the trusted installed SQL standard, never a file extracted from a scan.
+Use the paper and scheme hashes from the batch manifest. Transcribe the
+scheme, including handwritten corrections, with one criterion for each
+available mark. Include a unique ID, code, rule, scheme page, accepted
+alternatives and any prerequisite IDs. List dependencies in marking order.
+Use distinct part IDs, question numbers, skill labels and part maxima.
+
+Supply reviewed work by school number. Record each response state as
+`attempt`, `verified blank` or `uncertain`, with a page, evidence, reviewed
+transcription, and an annotation position in unrotated page points.
+Explain all overrides using decision and reason. Supply a short correction
+for any deduction. Supply scoreAt and summaryAt on each cover, plus strengths,
+practice and review. Use a complete verified roster for the sitting.
+
+The comparison shows the original scan and the relevant scheme alongside
+the evidence. Confirm the correct name, printed page numbers, every step
+and the original handwriting. This workflow only proposes an award for a
+matched transcription with satisfied dependencies. It leaves unmatched
+methods, follow-through or uncertain readings for a teacher. Resolve valid
+alternatives in the pupil's favour. Verify a blank visually before entering
+that state. A missing page blocks reporting. Keep evidence for concessions.
+
+After checking the scheme, enter the scheme digest in verifiedScheme and
+set verifiedIdentity to true only after checking the complete intake.
+Run again to a fresh draft and check all results. Only the teacher may
+use the resulting review digest as sign-off. A change in evidence requires
+a fresh review. Optional --font accepts an approved local handwriting font
+for red annotations. It does not infer a font from a photograph. Inspect
+all pages and correction placement before releasing anything to pupils.
+
+Each output uses a fresh directory with annotated copies, a private results
+database, a five-sheet workbook and an audit record. Rebuild from the original
+scan after any moderation, retaining the previous issue. Do not rely on an
+isolated spreadsheet edit. Calibrate with a teacher-approved redacted sample
+and the intended handwriting before classroom use.

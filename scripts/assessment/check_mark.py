@@ -1,0 +1,151 @@
+"""Exercise synthetic marking and moderation against a private schema if supplied."""
+
+import argparse
+import json
+from pathlib import Path
+import sqlite3
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_pack import Pack
+import mark
+import pack
+
+
+class Marker(unittest.TestCase):
+    def setUp(self):
+        Pack.setUp(self)
+        pack.pack(self.blank, self.rows, self.dest, scheme=self.blank)
+        batch = pack.unique(
+            json.loads((self.dest / "manifest.json").read_text()).items()
+        )
+        self.scheme = dict(
+            paper=batch["blank"],
+            source=batch["scheme"],
+            maximum=2,
+            parts=[
+                dict(
+                    id="1a",
+                    question=1,
+                    skill="Solving equations",
+                    maximum=2,
+                    steps=[
+                        dict(
+                            id="method",
+                            sourcePage=1,
+                            code="M1",
+                            rule="Subtract 2 on each side",
+                            accept=["x = 5 - 2", "5 - 2 = x"],
+                        ),
+                        dict(
+                            id="answer",
+                            sourcePage=1,
+                            code="A1",
+                            rule="State the result",
+                            requires=["method"],
+                            accept=["3", "x = 3"],
+                        ),
+                    ],
+                )
+            ],
+        )
+        self.work = dict(
+            sitting="Synthetic",
+            date="2026-12-18",
+            subject="Algebra",
+            revision="A",
+            verifiedIdentity=True,
+            verifiedScheme=mark.fingerprint(self.scheme),
+        )
+        self.work["class"] = "Test"
+        self.work["scripts"] = {
+            i: dict(
+                strengths="Clear method",
+                practice="Check arithmetic",
+                review="Reviewed",
+                scoreAt=[315, 43],
+                summaryAt=[315, 60],
+                responses={
+                    "method": dict(
+                        page=2,
+                        at=[310, 260],
+                        evidence="Shown on second line",
+                        transcription="5 - 2 = x",
+                        state="attempt",
+                    ),
+                    "answer": dict(
+                        page=2,
+                        at=[310, 290],
+                        evidence="Last line",
+                        transcription="x = 3",
+                        state="attempt",
+                    ),
+                },
+            )
+            for i in ["00001", "00002"]
+        }
+        self.scan = self.dest / "Class_Pack.pdf"
+
+    def test_moderation(self):
+        answers = self.work["scripts"]["00001"]["responses"]
+
+        def score():
+            return [
+                e["credit"]
+                for e in mark.assess(
+                    self.scheme, self.work["scripts"]["00001"], set(answers), 3
+                )
+            ]
+
+        self.assertEqual(score(), [1, 1])
+        answers["method"]["state"] = "uncertain"
+        self.assertEqual(score(), [None, None])
+        answers["method"].update(decision=1, reason="Verified against original scan")
+        self.assertEqual(score(), [1, 1])
+        answers["method"]["decision"] = 0
+        self.assertEqual(score(), [0, None])
+        answers["answer"].update(decision=1, reason="Unmet dependency")
+        with self.assertRaises(ValueError):
+            score()
+        self.assertEqual(mark.percentage(1, 8), "13%")
+
+    def test_signed(self):
+        self.work["scripts"]["00002"]["responses"]["answer"].update(
+            transcription="x = 4",
+            decision=0,
+            reason="Arithmetic slip",
+            correction="Check 5 - 2",
+        )
+        record = mark.review(self.dest, self.scan, self.scheme, self.work)
+        preview = self.root / "review.html"
+        mark.comparison(record, self.scan, self.dest, preview)
+        self.assertIn("data:image/png;base64", preview.read_text())
+        out = self.root / "signed"
+        with self.assertRaises(ValueError):
+            mark.publish(record, self.scan, out, "", "stale")
+        self.assertFalse(out.exists())
+        if not standard:
+            return
+        mark.publish(
+            record, self.scan, out, standard.read_text(), mark.fingerprint(record)
+        )
+        db = sqlite3.connect(out / "03 Results/Results.sqlite")
+        self.assertEqual(
+            db.execute(
+                "SELECT school_number,score FROM scripts ORDER BY school_number"
+            ).fetchall(),
+            [("00001", 2), ("00002", 1)],
+        )
+        db.close()
+        self.assertEqual(len(list((out / "02 Marked").glob("*.pdf"))), 2)
+        self.assertTrue((out / "03 Results/Results.xlsx").exists())
+        self.assertTrue((out / "04 Handoff/audit.json").exists())
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--standard", type=Path)
+    standard = ap.parse_args().standard
+    unittest.main(argv=[sys.argv[0]], defaultTest="Marker")
