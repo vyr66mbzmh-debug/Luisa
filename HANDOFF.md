@@ -1,15 +1,13 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.36 -->
-## Luisa v1.36 handoff
+<!-- LUISA-REPORT-HANDOFF v1.37 -->
+## Luisa v1.37 handoff
 
-Luisa checks shared diagrams once per build when preparing the offline catalogue. Each new build checks the diagrams again.
+The 48 outstanding A Level chapters now have revised teaching slides and worked booklets. New diagrams, worked steps and separate answer reveals clarify the examples.
 
-Identical PDFs share storage within each edition. Their download names and links stay the same.
+There are 98 new Pearson activity placements in the lesson body. Printed pupil files and page references are unchanged. Eighteen pupil editions remain amber for corrections at reprint.
 
-On ADA, signing out stops delayed offline work from recreating a cache. The release tools also provide shorter task summaries and measure storage across editions.
-
-See [issue #280](https://github.com/vyr66mbzmh-debug/Luisa/issues/280) for verification and publication evidence. Token counts unavailable.
+See [issue #282](https://github.com/vyr66mbzmh-debug/Luisa/issues/282) for verification and publication evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Release checks for v1.35 (#277)

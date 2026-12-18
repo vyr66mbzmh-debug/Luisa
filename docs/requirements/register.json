@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-18",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -9452,6 +9452,24 @@
         "tests/test_offline_resume.py",
         "tests/automatic_offline_browser.py"
       ]
+    },
+    {
+      "id": "P137-01",
+      "requirement": "Review outstanding teaching resources and integrate relevant Pearson activities in the body of the lesson.",
+      "scope": "Outstanding teaching chapters and their two booklet editions",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #282",
+      "acceptance": [
+        "Compare the 48 outstanding presentations and 45 pairs of booklets with their sources, mathematical methods, visual, interaction and print requirements. Keep unverified resources amber.",
+        "Preserve issued booklets and original slide references. Keep the banner unchanged. Verify the relevant models on board and tablet, with static print and offline fallbacks."
+      ],
+      "evidence": [
+        "GitHub issue #160",
+        "docs/evidence/teaching-resource-reviews.json",
+        "GitHub issue #282"
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked"
     }
   ]
 }
