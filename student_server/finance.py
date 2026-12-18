@@ -10,7 +10,7 @@ TOPIC = r'(?:0[1-9]|1[0-9]|20)'
 LESSON = rf'(?:t00-l1|t{TOPIC}-l[123])'
 
 
-def permitted(book, name, extracts, pupil=False):
+def permitted(book, name, extracts):
     if book not in (INTRO, BOOK):
         return False
     chapter, topic = ('01', '00') if book == INTRO else (TOPIC, TOPIC)
@@ -25,7 +25,7 @@ def permitted(book, name, extracts, pupil=False):
     if re.fullmatch(rf'lesson-pdf/{LESSON}-(?:student|solutions|summary|practice)\.pdf', name):
         return True
     if re.fullmatch(rf'teacher/{LESSON}-practice-teacher\.pdf', name):
-        return extracts or pupil
+        return extracts
     return extracts and bool(re.fullmatch(
         rf'resources-teacher\.json|textbook/chapter-{TOPIC}\.pdf|'
         rf'teacher/{LESSON}-chapter\.pdf', name))
@@ -51,14 +51,12 @@ def course_header(page):
     page = page.replace('</head>', '<style>.extension-header nav a{background:none;border:none;padding:0}</style></head>', 1)
     return banner.add_assets(page.replace('<body>', '<body>' + header, 1), prefix)
 
-def course_script(source, extracts, pupil):
-    # Preserve the private pack on disk. Serve both practice versions where allowed.
+
+def course_script(source, extracts):
+    # The pack already renders exactly one Practice chapter link per lesson.
+    # Fetch only the authorised edition so a failed request cannot switch it.
     script = source.replace("document.body.insertAdjacentHTML('afterbegin', HEADER);", '')
-    if not extracts:
-        script = script.replace("get('resources-teacher.json')", "get('resources.json')")
-    if extracts or pupil:
-        script = script.replace(
-            "btn('Practice chapter', teacher ? l.practiceTeacher : l.practice, 'practice')",
-            "btn('Practice chapter', l.practice, 'practice') + "
-            "btn('Worked practice', 'teacher/' + l.id.toLowerCase() + '-practice-teacher.pdf', 'worked-practice')")
-    return script
+    catalogue = 'resources-teacher.json' if extracts else 'resources.json'
+    return script.replace(
+        "get('resources-teacher.json').then(d => d || get('resources.json'))",
+        f"get('{catalogue}')")

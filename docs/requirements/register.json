@@ -9522,7 +9522,7 @@
       "implementation": "implemented",
       "verification": "agent_checked",
       "acceptance": [
-        "Use the private release inventory and verify every file. Verify signed-out redirects. Share all practice sheets and worked practice with pupils. Restrict original book extracts and their catalogue to teachers and authenticated rooms, including on direct requests.",
+        "Authenticate requests and verify the private inventory. Restrict original book extracts and their catalogue to teachers and bound rooms. P141-01 supersedes the earlier practice selection.",
         "Keep the school course out of offline storage, static site builds and shared catalogues. The two hosts operate independently."
       ],
       "evidence": [
@@ -9542,6 +9542,21 @@
       ],
       "evidence": [
         "GitHub issue #291"
+      ]
+    },
+    {
+      "id": "P141-01",
+      "scope": "Quantitative Finance practice on ADA and Cloudflare",
+      "requirement": "Show one Practice chapter button per lesson. Give teachers and signed-in rooms the version with answers, pupils the questions alone and Cloudflare the teacher version.",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #293",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "acceptance": [
+        "Check all 61 lessons for each edition. Reject direct requests for worked practice from pupils and unbound devices on ADA. Keep textbook permissions and other resource links unchanged. Verify password-free teacher practice on the Cloudflare companion."
+      ],
+      "evidence": [
+        "GitHub issue #293"
       ]
     }
   ]

@@ -72,7 +72,7 @@ def course_files(source):
                                         'href="https://fmq-6d9.pages.dev/' + link + '"')
                 data = page.encode()
             if name == 'course.js':
-                data = finance.course_script(data.decode(), True, False).encode()
+                data = finance.course_script(data.decode(), True).encode()
             if name == 'index.json' and book == finance.BOOK:
                 index = json.loads(data)
                 for chapter in index['chapters']:

@@ -54,13 +54,13 @@ class FinanceAccess(unittest.TestCase):
         signed_out = self.site.app.test_client()
         external = self.login('external')
         for name in ('resources-teacher.json', 'teacher/t01-l1-chapter.pdf',
-                     'teacher/t00-l1-practice-teacher.pdf', 'textbook/chapter-20.pdf',
+                     'lesson-pdf/t00-l1-practice.pdf', 'teacher/t00-l1-practice-teacher.pdf', 'textbook/chapter-20.pdf',
                      'booklets/chapter-01.pdf', 'lesson-pdf/t01-l1-solutions.pdf',
                      't01/lesson.html', 'qf/boot.js'):
             self.resource(name)
             private = name.startswith(('teacher/', 'textbook/', 'resources-teacher'))
             for client, status in [(signed_out,302),(self.teacher,200),(self.board,200),
-                                   (self.pupil,404 if private and not name.endswith('-practice-teacher.pdf') else 200),(external,404 if private else 200)]:
+                                   (self.pupil,404 if private else 200),(external,404 if private else 200)]:
                 with client.get(self.base + name + '?download=1', base_url=self.host) as response:
                     self.assertEqual(response.status_code, status, name)
                     if status == 200:
@@ -100,12 +100,30 @@ class FinanceAccess(unittest.TestCase):
         self.resource(extract)
         with self.board.get(self.base + extract, base_url=self.host) as response:
             self.assertEqual(response.status_code, 200)
+        worked = 'teacher/t01-l2-practice-teacher.pdf'
+        self.resource(worked)
         self.board.delete_cookie('luisa_room_device',domain='ada.test')
-        self.assertNotEqual(self.board.get(self.base + extract,base_url=self.host).status_code, 200)
-        self.assertTrue(finance.permitted(finance.BOOK, 'teacher/t20-l3-practice-teacher.pdf', False, True))
+        for path in (extract, worked):
+            self.assertNotEqual(self.board.get(self.base + path,base_url=self.host).status_code, 200)
+        self.assertFalse(finance.permitted(finance.BOOK, 'teacher/t20-l3-practice-teacher.pdf', False))
         for name in ('teacher/t20-l3-chapter.pdf','textbook/chapter-20.pdf',
                      'resources-teacher.json','teacher/t20-l3-practice-teacher.pdf/../t20-l3-chapter.pdf'):
-            self.assertFalse(finance.permitted(finance.BOOK, name, False, True))
+            self.assertFalse(finance.permitted(finance.BOOK, name, False))
+
+    def test_one_practice_button_and_correct_catalogue(self):
+        snippet = ("get('resources-teacher.json').then(d => d || get('resources.json'));"
+                   "btn('Practice chapter', teacher ? l.practiceTeacher : l.practice, 'practice')")
+        self.resource('course.js', snippet)
+        for client, staff in ((self.teacher, True), (self.board, True),
+                              (self.pupil, False), (self.login('external'), False)):
+            with client.get(self.base+'course.js', base_url=self.host) as response:
+                self.assertEqual(response.status_code, 200)
+                self.assertIn('no-store', response.headers['Cache-Control'])
+                code = response.data.decode()
+                self.assertEqual(code.count("btn("), 1)
+                self.assertIn("btn('Practice chapter', teacher ? l.practiceTeacher : l.practice, 'practice')", code)
+                self.assertEqual('resources-teacher.json' in code, staff)
+                self.assertEqual('resources.json' in code, not staff)
 
     def test_static_pack_exclusion(self):
         from scripts.luisa import reject_private_course
