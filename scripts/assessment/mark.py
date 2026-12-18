@@ -91,7 +91,9 @@ def assess(scheme, work, criteria, pages):
             identity = step["id"]
             r = work["responses"][identity]
             require(
-                1 <= r["page"] <= pages and r["evidence"].strip(),
+                type(r["page"]) is int
+                and 1 <= r["page"] <= pages
+                and r["evidence"].strip(),
                 "Missing page reference or evidence",
             )
             require(
@@ -100,6 +102,14 @@ def assess(scheme, work, criteria, pages):
             )
             allowed = all(earned[d] == 1 for d in step.get("requires", []))
             answer = r.get("transcription", "").strip()
+            require(
+                r["state"] != "verified blank" or not answer,
+                "Reconcile transcription before marking a blank",
+            )
+            require(
+                r["state"] != "uncertain" or r.get("decision") != 0,
+                "Check the original and resolve uncertainty before withholding credit",
+            )
             # Never infer a deduction from an unmatched expression, handwriting or a faint scan.
             proposed = None
             if r["state"] == "verified blank":
@@ -177,12 +187,15 @@ def review(batch, scan, scheme, work):
 def ink(page, position, label, font=None):
     x, y = position
     face = "Teacher" if font else "helv"
-    width = (
-        pdf.Font(fontfile=str(font)).text_length(label, fontsize=10)
-        if font
-        else pdf.get_text_length(label, fontsize=10)
+    metrics = pdf.Font(fontfile=str(font)) if font else pdf.Font("helv")
+    require(
+        all(metrics.has_glyph(ord(c)) and (font or ord(c) < 256) for c in label),
+        "Use a font covering the correction characters",
     )
-    box = pdf.Rect(x, y - 11, x + width + 1, y + 3)
+    width = metrics.text_length(label, fontsize=10)
+    box = pdf.Rect(
+        x - 1, y - 10 * metrics.ascender, x + width + 1, y - 10 * metrics.descender
+    )
     require(page.rect.contains(box), "Annotation outside the paper")
     require(
         min(c[0] for c in raster(page, box).getextrema()) > 220,
@@ -196,6 +209,80 @@ def ink(page, position, label, font=None):
         fontname=face,
         fontfile=str(font) if font else None,
     )
+
+
+def allocations(doc, rows, layout, font):
+    # Coordinates refer to the original printed allocation. Only the
+    # specified brackets and printed maximum may receive overlaid ink.
+    red = (0.8, 0, 0)
+    covered = set()
+    totals = set()
+    for spot in layout:
+        n = spot["page"]
+        require(type(n) is int and 1 <= n <= len(doc), "Unknown allocation page")
+        page = doc[n - 1]
+        x, y = spot["centre"]
+        require(
+            page.rect.contains(pdf.Rect(x - 10, y - 10, x + 10, y + 10)),
+            "Allocation outside page",
+        )
+        if "parts" in spot:
+            parts = spot["parts"]
+            require(
+                parts
+                and len(set(parts)) == len(parts)
+                and not covered.intersection(parts),
+                "Overlapping allocations",
+            )
+            group = [r for r in rows if r["part"] in parts]
+            require(
+                set(parts) == {r["part"] for r in group}
+                and len({r["question"] for r in group}) == 1,
+                "Wrong printed part group",
+            )
+            covered.update(parts)
+        else:
+            question = spot["question"]
+            require(question not in totals, "Duplicate question total")
+            totals.add(question)
+            group = [r for r in rows if r["question"] == question]
+        require(
+            group and len(group) == spot["maximum"],
+            "Check printed maximum against scheme",
+        )
+        score = sum(r["credit"] for r in group)
+        if score == len(group):
+            if "parts" in spot:
+                page.draw_polyline(
+                    [(x - 6, y), (x - 2, y + 4), (x + 7, y - 6)], color=red, width=1.25
+                )
+            else:
+                page.draw_circle((x, y), 9, color=red, width=1.25)
+        else:
+            for direction in (-1, 1):
+                page.draw_line(
+                    (x - 5, y - 5 * direction),
+                    (x + 5, y + 5 * direction),
+                    color=red,
+                    width=1.1,
+                )
+            if "parts" in spot:
+                ink(page, (x + 11, y + 3), str(score), font)
+            else:
+                area = pdf.Rect(x - 11, y + 9, x + 11, y + 31)
+                require(
+                    page.rect.contains(area)
+                    and min(v[0] for v in raster(page, area).getextrema()) > 220,
+                    "Leave clear space for the question score",
+                )
+                ink(page, (x - 3 * len(str(score)), y + 23), str(score), font)
+                page.draw_circle((x, y + 20), 10, color=red, width=1.25)
+    if layout:
+        require(
+            totals == {r["question"] for r in rows}
+            and covered == {r["part"] for r in rows},
+            "Incomplete printed part or question map",
+        )
 
 
 def marked(scan, report, identity, folder, font):
@@ -234,6 +321,12 @@ def marked(scan, report, identity, folder, font):
         out[0],
         script["summaryAt"],
         "   ".join(f"Q{q}  {breakdown[q]}/{maxima[q]}" for q in maxima),
+        font,
+    )
+    allocations(
+        out,
+        rows,
+        script.get("allocations", report["scheme"].get("allocations", [])),
         font,
     )
     out.save(folder / (identity + ".pdf"))
@@ -439,6 +532,14 @@ def comparison(evidence, scan, batch, output):
                         + escape(r["rule"])
                         + "<br>"
                         + escape(r["work"]["evidence"])
+                        + "<br>"
+                        + escape(r["work"]["state"])
+                        + " · "
+                        + escape(r["work"].get("transcription", ""))
+                        + "<br>"
+                        + escape(r["work"].get("reason", ""))
+                        + " "
+                        + escape(r["work"].get("correction", ""))
                         + "</p>"
                     )
                 submitted = source[loc["source"] - 1]

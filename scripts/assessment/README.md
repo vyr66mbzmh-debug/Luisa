@@ -90,3 +90,18 @@ database, a five-sheet workbook and an audit record. Rebuild from the original
 scan after any moderation, retaining the previous issue. Do not rely on an
 isolated spreadsheet edit. Calibrate with a teacher-approved redacted sample
 and the intended handwriting before classroom use.
+
+### Printed mark locations
+
+Where a paper has brackets and printed question totals, supply allocations
+in the scheme, with a per-script replacement if a scan is offset. Use a list
+of entries. For a bracket give parts, page, centre and maximum. For a question
+total give question, page, centre and maximum. Each centre is an x and y pair
+in upright page points. Group parts only when they share a printed allocation.
+Once mapped, the list must cover every part exactly once and every question.
+Check the positioning of all bracket ticks, crosses, circles and earned marks
+on the rendered copy. Leave the map empty only for unlabelled papers.
+
+The class percentage uses the combined raw score and available marks. Decisions
+with uncertain evidence stay open unless a teacher awards credit. Refer to
+the original script and resolve the uncertainty before withholding a mark.

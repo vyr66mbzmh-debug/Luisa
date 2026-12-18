@@ -51,6 +51,10 @@ class Marker(unittest.TestCase):
                 )
             ],
         )
+        self.scheme["allocations"] = [
+            dict(parts=["1a"], page=2, centre=[500, 400], maximum=2),
+            dict(question=1, page=2, centre=[500, 450], maximum=2),
+        ]
         self.work = dict(
             sitting="Synthetic",
             date="2026-12-18",
@@ -105,6 +109,9 @@ class Marker(unittest.TestCase):
         answers["method"].update(decision=1, reason="Verified against original scan")
         self.assertEqual(score(), [1, 1])
         answers["method"]["decision"] = 0
+        with self.assertRaises(ValueError):
+            score()
+        answers["method"]["state"] = "attempt"
         self.assertEqual(score(), [0, None])
         answers["answer"].update(decision=1, reason="Unmet dependency")
         with self.assertRaises(ValueError):
@@ -140,7 +147,21 @@ class Marker(unittest.TestCase):
         )
         db.close()
         self.assertEqual(len(list((out / "02 Marked").glob("*.pdf"))), 2)
-        self.assertTrue((out / "03 Results/Results.xlsx").exists())
+        from openpyxl import load_workbook
+
+        book = load_workbook(out / "03 Results/Results.xlsx")
+        self.assertEqual(book["Results"]["E9"].number_format, "0%")
+        self.assertIn("SUM(D7:D8)", book["Results"]["E9"].value)
+        self.assertEqual(book["Evidence"]["G4"].value, "attempt")
+        book.close()
+        with pack.pdf.open(out / "02 Marked/00002.pdf") as marked:
+            self.assertIn("Check 5 - 2", marked[1].get_text())
+            self.assertTrue(
+                any(
+                    d["type"] == "s" and d["rect"].y0 >= 450
+                    for d in marked[1].get_drawings()
+                )
+            )
         self.assertTrue((out / "04 Handoff/audit.json").exists())
 
 

@@ -77,7 +77,16 @@ def workbook(path, evidence):
     )
     proof = tab(
         "Evidence",
-        ["School number", "Part", "Criterion", "Page", "Evidence", "Awarded"],
+        [
+            "School number",
+            "Part",
+            "Criterion",
+            "Page",
+            "Evidence",
+            "Awarded",
+            "Response",
+            "Scheme page",
+        ],
         3,
     )
     review = tab(
@@ -109,6 +118,8 @@ def workbook(path, evidence):
                     line["page"],
                     line["evidence"],
                     r["credit"],
+                    line["state"],
+                    r["sourcePage"],
                 ],
             )
             append(
@@ -167,6 +178,22 @@ def workbook(path, evidence):
             ],
             [4, 5, 6],
         )
+    end = 6 + len(pupils)
+    col = 3 + len(questions)
+    total_col = get_column_letter(col)
+    append(
+        results,
+        [
+            "",
+            "Class average",
+            *[
+                f"=AVERAGE({get_column_letter(c)}7:{get_column_letter(c)}{end})"
+                for c in range(3, col + 1)
+            ],
+            f'=IF({possible}>0,SUM({total_col}7:{total_col}{end})/({possible}*{len(pupils)}),"")',
+        ],
+        range(3, col + 2),
+    )
     book.save(path)
     saved = load_workbook(path)
     try:
