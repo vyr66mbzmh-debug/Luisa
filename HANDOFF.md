@@ -1,15 +1,15 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.35 -->
-## Luisa v1.35 handoff
+<!-- LUISA-REPORT-HANDOFF v1.36 -->
+## Luisa v1.36 handoff
 
-Pupils and teachers can choose As selected, Group by topic or By difficulty in one click. The preview follows the order shown in Your paper. By difficulty puts easier questions first, with fewer marks first within each level.
+Luisa checks shared diagrams once per build when preparing the offline catalogue. Each new build checks the diagrams again.
 
-Offline updates retry a refused file write using the verified download and keep saved progress.
+Identical PDFs share storage within each edition. Their download names and links stay the same.
 
-The release email includes Further Mechanics 1 and Further Statistics 1.
+On ADA, signing out stops delayed offline work from recreating a cache. The release tools also provide shorter task summaries and measure storage across editions.
 
-See [issue #277](https://github.com/vyr66mbzmh-debug/Luisa/issues/277) for verification and publication evidence. Token counts unavailable.
+See [issue #280](https://github.com/vyr66mbzmh-debug/Luisa/issues/280) for verification and publication evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Release checks for v1.35 (#277)

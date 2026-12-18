@@ -1,0 +1,31 @@
+{
+  "version": "1.36",
+  "previous": "1.35",
+  "date": "2026-12-18",
+  "issue": 280,
+  "note": "Faster offline preparation and smaller builds",
+  "changes": [
+    "Luisa checks shared diagrams once per build when preparing the offline catalogue. Each new build checks the diagrams again.",
+    "Identical PDFs share storage within each edition. Their download names and links stay the same.",
+    "On ADA, signing out stops delayed offline work from recreating a cache. The release tools also provide shorter task summaries and measure storage across editions."
+  ],
+  "reportIntro": [
+    "Luisa checks shared diagrams once per build when preparing the offline catalogue. Each new build checks the diagrams again.",
+    "Identical PDFs share storage within each edition. Their download names and links stay the same.",
+    "On ADA, signing out stops delayed offline work from recreating a cache. The release tools also provide shorter task summaries and measure storage across editions."
+  ],
+  "requirements": [
+    "EFF-03",
+    "EFF-04",
+    "P136-01"
+  ],
+  "changelog": [
+    "Luisa checks shared diagrams once per build when preparing the offline catalogue. Each new build checks the diagrams again.",
+    "Identical PDFs share storage within each edition. Their download names and links stay the same.",
+    "On ADA, signing out stops delayed offline work from recreating a cache. The release tools also provide shorter task summaries and measure storage across editions."
+  ],
+  "roadmapHeading": "Faster offline preparation and smaller builds v1.36",
+  "roadmap": "See [issue #280](https://github.com/vyr66mbzmh-debug/Luisa/issues/280) for scope, checks and follow-up work.",
+  "handoff": "docs/releases/v1.36-handoff.md",
+  "challengesOrigin": "https://luisa-maths-challenges.pages.dev"
+}

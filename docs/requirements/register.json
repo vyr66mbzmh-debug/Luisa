@@ -9441,8 +9441,8 @@
       "scope": "ADA offline storage",
       "requirement": "Prevent delayed offline operations from recreating a cache after sign-out.",
       "priority": "P1",
-      "implementation": "in_progress",
-      "verification": "partially_checked",
+      "implementation": "implemented",
+      "verification": "agent_checked",
       "origin": "Post-merge browser check for #277, GitHub issue #280",
       "acceptance": [
         "Private cache reads must not create a store. Revoke an in-flight update on explicit sign-out. Keep expiry, re-admission and changed-file recovery intact."

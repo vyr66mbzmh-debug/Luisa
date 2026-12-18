@@ -1,3 +1,9 @@
+## Luisa v1.36
+
+- Luisa checks shared diagrams once per build when preparing the offline catalogue. Each new build checks the diagrams again.
+- Identical PDFs share storage within each edition. Their download names and links stay the same.
+- On ADA, signing out stops delayed offline work from recreating a cache. The release tools also provide shorter task summaries and measure storage across editions.
+
 ## Luisa v1.35
 
 - Pupils and teachers can choose As selected, Group by topic or By difficulty in one click. The preview follows the order shown in Your paper. By difficulty puts easier questions first, with fewer marks first within each level.

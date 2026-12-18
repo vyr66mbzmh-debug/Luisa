@@ -490,4 +490,4 @@ Historical assertions are not current verification. See README.md in this folder
 | <a name='req-p135-02'></a>P135-02 | Recover from transient browser cache refusals while preserving verified files and the last ready pack. | Offline updates | implemented | partially_checked |
 | <a name='req-p135-03'></a>P135-03 | Include Further Mechanics 1 and Further Statistics 1 chapter tables in textbook order. | Owner release email | implemented | agent_checked |
 | <a name='req-p135-04'></a>P135-04 | Provide headroom in the Pages package and check deployment failures. | Cloudflare Pages | implemented | partially_checked |
-| <a name='req-p136-01'></a>P136-01 | Prevent delayed offline operations from recreating a cache after sign-out. | ADA offline storage | in_progress | partially_checked |
+| <a name='req-p136-01'></a>P136-01 | Prevent delayed offline operations from recreating a cache after sign-out. | ADA offline storage | implemented | agent_checked |
