@@ -45,6 +45,31 @@ class PearsonCompanions(unittest.TestCase):
         cls.server.server_close()
         cls.thread.join()
 
+    def test_newton_graph_has_one_set_of_axes(self):
+        chapter = next(c for c in CATALOGUE['maths-pure-year-2']['chapters'] if c['number'] == 10)
+        context = self.browser.new_context(service_workers='block')
+        context.route('https://www.geogebra.org/**', lambda r: r.fulfill(content_type='text/html', body=''))
+        page = context.new_page()
+        page.goto(self.base + chapter['slides'], wait_until='domcontentloaded')
+        page.wait_for_function('window.FMQ_TEST?.getState().slide')
+        for index in (26, 33):
+            page.evaluate('n => FMQ_TEST.show(n)', index)
+            frame = page.locator('iframe[src*="/id/dke4pvg4/"]')
+            frame.wait_for()
+            graph = page.locator('.lesson-picture-crop img[src*="newton-geogebra"]')
+            self.assertEqual(graph.count(), 1)
+            self.assertFalse(graph.is_visible())
+            page.emulate_media(media='print')
+            self.assertTrue(graph.is_visible())
+            self.assertFalse(frame.is_visible())
+            page.emulate_media(media='screen')
+            context.set_offline(True)
+            page.evaluate('n => FMQ_TEST.show(n)', index)
+            self.assertEqual(frame.count(), 0)
+            self.assertTrue(graph.is_visible())
+            context.set_offline(False)
+        context.close()
+
     def test_pure_companions(self):
         # Test the actual catalogue routes, including the Pure 1 redirect.
         context = self.browser.new_context(service_workers='block', has_touch=True)

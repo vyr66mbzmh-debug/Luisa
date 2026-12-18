@@ -19,6 +19,11 @@
 /* Give a full teaching panel and a separate Pearson example their own space. */
 .lesson-worksheet-dock { display:none; }
 @media screen {
+  /* The live graph and its reserved link strip sit over the print image.
+     Showing the image as well leaves a second set of axes around the frame. */
+  .lesson-shape:has(> iframe.lesson-media-frame[src^="https://www.geogebra.org/"]) > .lesson-picture-crop {
+    visibility:hidden;
+  }
   #slide-region:has(> .lesson-worksheet-dock:not([hidden])) {
     align-items:center;
     padding-right:40vw;
