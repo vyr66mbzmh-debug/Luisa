@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.38 -->
+## Luisa v1.38 handoff
+
+A local preparation tool compares a scan, image or digital document with editable mathematics, diagrams and an A4 proof. Only explicitly reviewed pages enter an approved bundle.
+
+Teachers can produce named paper copies and individual reprints offline. School-number barcodes identify the pupil. The scan check flags missing, duplicated or ambiguous pages for review. Private files stay off the website.
+
+See [issue #283](https://github.com/vyr66mbzmh-debug/Luisa/issues/283) for verification and publication evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.37 -->
 ## Luisa v1.37 handoff
 

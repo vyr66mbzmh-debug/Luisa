@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Private marking and assessment reports v1.39
+
+See [issue #284](https://github.com/vyr66mbzmh-debug/Luisa/issues/284) for scope, checks and follow-up work.
+
 ## Offline document preparation and personalised papers v1.38
 
 See [issue #283](https://github.com/vyr66mbzmh-debug/Luisa/issues/283) for scope, checks and follow-up work.
