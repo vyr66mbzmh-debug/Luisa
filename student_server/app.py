@@ -37,7 +37,7 @@ _DUMMY_PASSWORD_HASH = _PH.hash(secrets.token_urlsafe(32))
 _SCHOOL_NUMBER = re.compile(r"[0-9]{5}\Z", re.ASCII)
 _SIGN_IN = re.compile(r"[0-9]{5}@marlboroughcollege\.org\Z", re.ASCII | re.IGNORECASE)
 _UTC = timezone.utc
-from . import further_mechanics, maths_challenges, signin_summary
+from . import finance, further_mechanics, maths_challenges, signin_summary
 
 # Shared by the PDF, password and administration screens.
 SIGN_OUT_FORM = """<form method="post" target="_top" action="{{ (url_for('admin_home') + '/logout') if request.path.startswith('/admin') else url_for('logout') }}" style="display:inline;margin:0">
@@ -1458,7 +1458,8 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         member = db().execute('SELECT content_access FROM staff_accounts WHERE username=?', (session['staff_username'],)).fetchone()
         return bool(member and member['content_access'] == 'teacher')
 
-    challenges_root = build_dir.parent / 'school-resources' / 'maths-challenges'
+    school_root = build_dir.parent / 'school-resources'
+    challenges_root = school_root / 'maths-challenges'
 
     def challenges_audience():
         session = g.luisa_session
@@ -1486,6 +1487,12 @@ else document.getElementById('status').textContent='Open Offline downloads from 
     def course_page(target):
         source = target.read_bytes()
         page = source.decode('utf-8')
+        if target.name == 'quantitative-finance.html' and not request.headers.get('X-Luisa-Offline-Pack') and finance.available(school_root):
+            # Keep the private entry outside the list replaced by extension-library.js.
+            page = page.replace('</head>', finance.CSS + '</head>', 1).replace(
+                '<div class="episodes">', finance.CARD + '<div class="episodes">', 1)
+        if target == school_root / finance.BOOK / 'index.html':
+            page = finance.course_header(page)
         if target.parent == challenges_root.resolve() and target.name in maths_challenges.PAGES:
             page = banner.challenge_page(page, target.name, signed_in=True)
         if (target.name == 'extensions.html' and not request.headers.get('X-Luisa-Offline-Pack')
@@ -1545,7 +1552,34 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         request_asset = asset
         if asset.startswith('papers-exam') and challenges_audience() != 'teacher':
             abort(404)
-        if asset.startswith(maths_challenges.PREFIX):
+        if asset.startswith(finance.PREFIXES):
+            book, _, name = asset[len(finance.BASE):].partition('/')
+            teacher = challenges_audience() == 'teacher'
+            directory = school_root / book
+            target = directory / name
+            if (not finance.permitted(book, name, teacher) or target.resolve() != target
+                    or not target.is_file()):
+                abort(404)
+            # This catalogue is fetched online for the current session. Never add
+            # teacher references to the offline catalogue shared with room accounts.
+            if book == finance.BOOK and name == 'index.json' and teacher:
+                catalogue = json.loads(target.read_bytes())
+                for chapter in catalogue['chapters']:
+                    pdf = f"textbook/chapter-{chapter['number']:02}.pdf"
+                    if (directory / pdf).is_file():
+                        chapter['pdf'] = finance.BASE + book + '/' + pdf
+                return catalogue
+            if name == 'course.js':
+                # The gateway supplies the shared header. Select the edition on
+                # the server so a pupil never needs to request a staff catalogue.
+                script = target.read_text().replace("document.body.insertAdjacentHTML('afterbegin', HEADER);", '')
+                if not teacher:
+                    script = script.replace("get('resources-teacher.json')", "get('resources.json')")
+                return app.response_class(script, mimetype='application/javascript')
+            if name.endswith('/lesson.html'):
+                return send_from_directory(directory, name, conditional=False, etag=False)
+            asset = name
+        elif asset.startswith(maths_challenges.PREFIX):
             asset = asset[len(maths_challenges.PREFIX):]
             if not maths_challenges.permitted(asset, challenges_audience()):
                 abort(404)

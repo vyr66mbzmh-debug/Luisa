@@ -7789,17 +7789,18 @@
     {
       "id": "RES-229",
       "scope": "All teaching revisions",
-      "requirement": "Show teachers the current step and total for multi-stage answers, inside the relevant answer or embedded activity. Keep the standard teaching banner free of step counts and extra controls. Omit the Next cue at the final step and omit step indicators on single-step answers. Explain each mathematical choice, substitution, integration and limit. Label worked subparts (a), (b), (c) on screen and on paper. Use diagrams and curves wherever they clarify the reasoning. Preserve issued student PDFs, pagination and teaching correspondence. If issue status is uncertain, ask the owner. Revise the worked edition to match.",
+      "requirement": "Show teachers the current step and total for multi-stage answers, inside the relevant answer or embedded activity. Keep the standard teaching banner free of step counts and extra controls. Omit the Next cue at the final step and omit step indicators on single-step answers. Explain each mathematical choice, substitution, integration and limit. Label worked subparts (a), (b), (c) on screen and on paper. Use diagrams and curves wherever they clarify the reasoning. Keep downloadable pupil booklets, worked solutions and teaching slides current together. Previous printing alone does not freeze a live document. Preserve pagination, numbering, slide correspondence and working space wherever possible. Protect an edition only when the owner explicitly requests a hold.",
       "priority": "P1",
       "implementation": "implemented",
-      "verification": "agent_checked",
-      "origin": "Owner instruction on 10 December 2026.",
+      "verification": "needs_revalidation",
+      "origin": "Owner instruction on 10 December 2026. Live document policy revised on 18 December 2026, issue #288.",
       "acceptance": [
-        "Check covered, intermediate, final and reset states. Compare each worked subpart and its printed label. For issued student booklets compare the PDF bytes against the published copy."
+        "Check covered, intermediate, final and reset states. Compare each worked subpart and its printed label. Check corrections in all corresponding editions and download routes. Compare PDF bytes with the protected copy only during an explicit hold."
       ],
       "evidence": [
         "GitHub issue #229",
-        "docs/evidence/v116-chapter-reviews.json"
+        "docs/evidence/v116-chapter-reviews.json",
+        "GitHub issue #288"
       ]
     },
     {
@@ -9324,12 +9325,13 @@
       "acceptance": [
         "Read the question and identify the part each sentence introduces. Start all paragraphs introducing a new part at the left edge of its label. Keep genuine continuation lines aligned with the previous body text and correctly nest Roman subparts. Inspect repeated prompts too.",
         "Keep words upright, properly spaced and separate from maths. Delimit complete expressions, italicise scalar symbols and keep upright units with their quantities using thin nonbreaking spaces.",
-        "Check the actual catalogue viewer before and after reveals and the corresponding pupil and solution panels. Preserve the issued pupil PDF when protected, recording reprint corrections separately. Document affected slides, evidence and exceptions. A successful fit or overlap check alone is insufficient."
+        "Check the actual catalogue viewer before and after reveals and the corresponding pupil and solution panels. Apply the live document rule in RES-229. Only defer corrections for an edition the owner explicitly protects. Document affected slides, evidence and exceptions. A successful fit or overlap check alone is insufficient."
       ],
       "evidence": [
         "https://github.com/vyr66mbzmh-debug/Luisa/issues/273#issuecomment-7808003126",
         "AGENTS.md, Teaching presentation standard",
-        "docs/evidence/v133-projectiles.json"
+        "docs/evidence/v133-projectiles.json",
+        "GitHub issue #288"
       ],
       "implementation": "implemented",
       "verification": "verified"
@@ -9473,6 +9475,58 @@
       ],
       "implementation": "implemented",
       "verification": "agent_checked"
+    },
+    {
+      "id": "P140-01",
+      "scope": "v1.40 teaching resources and all download routes",
+      "requirement": "Lift the prior print hold on all 18 pupil booklets listed in the v1.37 correction sheet. Incorporate every correction in the pupil PDFs and reconcile the slides and solutions for new-term printing. Apply RES-229 to future revisions.",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #288",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "acceptance": [
+        "Check all 7 Pure and 11 applied and Core Pure pending editions in the v1.37 evidence lists against the correction sheet. Compare each affected panel with the slides and worked solutions, retaining appropriate pupil working space.",
+        "Verify print layout, diagrams, numbering and links, including the normal distribution spreadsheet. Check all PDF aliases, both hosts and fresh and incremental offline downloads at the next authorised release.",
+        "Update the review evidence for each corrected file only after verification. Leave outstanding items amber."
+      ],
+      "evidence": [
+        "GitHub issue #288",
+        "GitHub issue #160",
+        "docs/evidence/v137-pure.json",
+        "docs/evidence/v137-applied.json"
+      ]
+    },
+    {
+      "id": "P140-02",
+      "scope": "Quantitative Finance on ADA",
+      "requirement": "Place Course first on the school Quantitative Finance page when installed. Retain the video and interactive lesson.",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #289",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "acceptance": [
+        "Show the owner a local preview before publication. Keep the shared banner, chevron and original lesson wording. Use British English for additions.",
+        "Check the opening lesson followed by topics 1 to 20, document links, reveals and navigation. Record physical pen and board touch separately."
+      ],
+      "evidence": [
+        "GitHub issue #289"
+      ]
+    },
+    {
+      "id": "P140-03",
+      "scope": "Quantitative Finance on ADA",
+      "requirement": "Serve the private course exclusively from the authenticated school gateway. Keep all pack contents out of Git and public builds.",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #289",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "acceptance": [
+        "Use the private release inventory and verify every file. Verify signed-out redirects and direct teacher-only URL refusals for pupils, rooms and non-teachers. Check teacher access separately.",
+        "Exclude teaching files and teacher metadata from offline storage, public artefacts and shared catalogues. Check Cloudflare has no Course entry. Run the gate and independent review before deployment."
+      ],
+      "evidence": [
+        "GitHub issue #289"
+      ]
     }
   ]
 }

@@ -33,7 +33,7 @@ async function pin(id, name) {
 }
 const forbidden = url => !url.href.startsWith(self.registration.scope) ||
   (url.pathname !== new URL('room-client.js',self.registration.scope).pathname &&
-  /^(?:maths-challenges(?:[/?]|$)|randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:[/?]|$)|logout(?:[/?]|$)|change-password|preferences|paper-history|class-activity(?:\.html|[/?]|$)|exam-classes|recent-chapters|session-status|teacher-(?:pack|status)|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length)));
+  /^(?:resources\/teaching\/v003\/quant-finance(?:-intro)?\/|maths-challenges(?:[/?]|$)|randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:[/?]|$)|logout(?:[/?]|$)|change-password|preferences|paper-history|class-activity(?:\.html|[/?]|$)|exam-classes|recent-chapters|session-status|teacher-(?:pack|status)|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length)));
 const progressKey = new URL('room-progress', self.registration.scope).href;
 async function savedProgress() {
   if(liveProgress)return liveProgress;
@@ -431,7 +431,7 @@ self.addEventListener('fetch', event => {
           if(admission.status===401){await lockPersonal();return response;}
         }
       }
-      if (url.pathname === new URL('extensions.html', self.registration.scope).pathname) return response;
+      if (['extensions.html', 'quantitative-finance.html'].some(path => url.pathname === new URL(path, scope).pathname)) return response;
       if (event.request.mode === 'navigate' && response.ok && selected) {
         const complete = await saved(selected,url);
         if (complete) {

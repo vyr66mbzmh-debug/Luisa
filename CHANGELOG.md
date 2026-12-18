@@ -1,3 +1,8 @@
+## Luisa v1.40
+
+- The school edition offers a Course entry above the existing Quantitative Finance video and interactive lesson. The public edition retains its existing resources.
+- The school gateway checks sign-in and teacher permissions for each private file. Course materials stay on the school server and require an online connection.
+
 ## Luisa v1.39
 
 - The local marking pilot pairs each scanned response with its mark scheme and a teacher-reviewed transcription. Teachers can check proposed credit, record moderation and compare awards against an independent reference.

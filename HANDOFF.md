@@ -1,14 +1,18 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.39 -->
-## Luisa v1.39 handoff
+<!-- LUISA-REPORT-HANDOFF v1.40 -->
+## Luisa v1.40 handoff
 
-The local marking pilot pairs each scanned response with its mark scheme and a teacher-reviewed transcription. Teachers can check proposed credit, record moderation and compare awards against an independent reference.
+The school edition offers a Course entry above the existing Quantitative Finance video and interactive lesson. The public edition retains its existing resources.
 
-Teacher approval is required to produce annotated copies, a results workbook, a database and an audit record. Synthetic checks cover scoring and report consistency. A redacted teacher-marked sample and a physical scan are still needed for classroom calibration.
+The school gateway checks sign-in and teacher permissions for each private file. Course materials stay on the school server and require an online connection.
 
-See [issue #284](https://github.com/vyr66mbzmh-debug/Luisa/issues/284) for verification and publication evidence. Token counts unavailable.
+See [issue #289](https://github.com/vyr66mbzmh-debug/Luisa/issues/289) for deployment and checks. Stage both private folders using the pinned private inventory. Verify direct links for each role, check the public build remains free of the pack and repeat classroom pen and touch checks on hardware. Keep the lesson content outside Git. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
+
+## Pending booklet work (separate from #289)
+
+[P140-01 · issue #288](https://github.com/vyr66mbzmh-debug/Luisa/issues/288) lifts the hold on all 18 pupil editions tracked in #160. Apply the v1.37 correction sheet to each, reconcile the slides and solutions, then verify print and download copies before changing any amber status. RES-229 and RES-273 now keep live editions current unless the owner explicitly protects one. Requirements only. No PDF changes or publication in this intake. Token counts unavailable.
 
 ## Release checks for v1.35 (#277)
 
