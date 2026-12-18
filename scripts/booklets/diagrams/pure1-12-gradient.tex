@@ -1,0 +1,115 @@
+% latex, then dvisvgm --no-fonts --exact --page=1-12.
+% Adjacent pages pair the supplied sketch with the sign and limiting
+% behaviour of its gradient. The shapes are qualitative, not to scale.
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[tikz,border=2pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{183957}
+\definecolor{work}{HTML}{1760A6}
+\newenvironment{graph}[1]{%
+  \begin{tikzpicture}[x=1mm,y=1mm,thick,>=Stealth,navy,font=\Large]
+  \path[use as bounding box] (-38,-24) rectangle (38,27);
+  \draw[->] (-35,0)--(34,0) node[below] {$x$};
+  \draw[->] (0,-21)--(0,23) node[left,inner sep=1pt] {$y$};
+  \tikzset{curve/.style={very thick,#1}}
+}{\end{tikzpicture}}
+\newcommand{\markpoint}[4]{\fill (#1,#2) circle (1.2pt) node[#3,inner sep=1.5pt] {#4};}
+\newcommand{\leftbound}{\draw[dashed](-15,22)--(-15,-16) node[below] {$x=-7$};}
+\newcommand{\rightbound}{\draw[dashed](17,23)--(17,-16) node[below left] {$x=6$};}
+\begin{document}
+% a
+\begin{graph}{navy}
+  \draw[curve] (-29,-18) .. controls (-27,1) and (-26,13) .. (-21,13)
+    .. controls (-13,13) and (-7,0) .. (0,0)
+    .. controls (7,0) and (10,16) .. (16,16)
+    .. controls (20,16) and (23,4) .. (25,-18);
+  \markpoint{-21}{13}{above}{$(-9,12)$}
+  \markpoint{16}{16}{above}{$(6,15)$}
+  \node[below right,inner sep=1pt] at (-26.5,0) {$-11$};
+  \node[below left] at (23,0) {$8$};
+  \node[below left] at (0,0) {$O$};
+\end{graph}
+\begin{graph}{work}
+  \draw[curve] (-27,20) .. controls (-25,12) and (-23,5) .. (-21,0)
+    .. controls (-19,-5) and (-17,-12) .. (-12,-12)
+    .. controls (-7,-12) and (-3,-5) .. (0,0)
+    .. controls (3,5) and (5,11) .. (9,11)
+    .. controls (12,11) and (14,6) .. (16,0)
+    .. controls (18,-6) and (20,-12) .. (22,-21);
+  \node[below left] at (-21,0) {$-9$};
+  \node[above right] at (16,0) {$6$};
+  \node[below right] at (0,0) {$O$};
+\end{graph}
+% b
+\begin{graph}{navy}
+  \draw[dashed] (-34,14)--(34,14) node[above left] {$y=10$};
+  \draw[curve] (-28,-18) .. controls (-13,8) and (1,12) .. (33,13.3);
+  \node[below left] at (0,0) {$O$};
+\end{graph}
+\begin{graph}{work}
+  \draw[curve] (-29,21) .. controls (-17,6) and (-7,1.5) .. (33,.85);
+  \node[below left] at (0,0) {$O$};
+\end{graph}
+% c
+\begin{graph}{navy}
+  \leftbound
+  \draw[curve] (-32,20) .. controls (-21,12) and (-18,2) .. (-17,-19);
+  \draw[curve] (-13,21) .. controls (-12,11) and (-6,8) .. (9,8)
+    .. controls (19,8) and (26,-3) .. (31,-19);
+  \markpoint{9}{8}{above right}{$(4,3)$}
+  \node[below left] at (0,0) {$O$};
+\end{graph}
+\begin{graph}{work}
+  \leftbound
+  \draw[curve] (-33,-3) .. controls (-23,-6) and (-19,-10) .. (-17,-18);
+  \draw[curve] (-13,-18) .. controls (-10,-5) and (3,0) .. (10,0)
+    .. controls (18,0) and (25,-8) .. (32,-20);
+  \markpoint{10}{0}{above}{$4$}
+  \node[above left] at (0,0) {$O$};
+\end{graph}
+% d
+\begin{graph}{navy}
+  \draw[dashed] (-34,8)--(34,8) node[below left] {$y=3$};
+  \draw[curve] (-30,22) .. controls (-27,9) and (-23,0) .. (-16,0)
+   .. controls (-9,0) and (-7,16) .. (0,16)
+   .. controls (9,16) and (16,9) .. (33,9);
+  \markpoint{-16}{0}{below}{$-2$}
+  \markpoint{0}{16}{left}{$6$}
+  \node[below left] at (0,0) {$O$};
+\end{graph}
+\begin{graph}{work}
+  \draw[curve] (-31,-20) .. controls (-24,-13) and (-19,-6) .. (-16,0)
+   .. controls (-13,6) and (-11,11) .. (-8,11)
+   .. controls (-5,11) and (-2,5) .. (0,0)
+   .. controls (2,-5) and (5,-10) .. (10,-10)
+   .. controls (17,-10) and (22,-1.5) .. (33,-.8);
+  \node[above left] at (-16,0) {$-2$};
+  \node[below left] at (0,0) {$O$};
+\end{graph}
+% e
+\begin{graph}{navy}
+  \rightbound
+  \draw[curve] (-34,1.1) .. controls (3,2) and (12,9) .. (15,22);
+  \draw[curve] (19,-19) .. controls (20,-7) and (24,-3) .. (33,-1.6);
+  \node[below left] at (0,0) {$O$};
+\end{graph}
+\begin{graph}{work}
+  \rightbound
+  \draw[curve] (-34,1) .. controls (2,1.7) and (12,6) .. (15,22);
+  \draw[curve] (19,22) .. controls (21,9) and (24,3) .. (33,1.9);
+  \node[below left] at (0,0) {$O$};
+\end{graph}
+% f
+\begin{graph}{navy}
+  \draw[dashed] (-34,14)--(34,14) node[above left] {$y=4$};
+  \draw[dashed] (34,-14)--(-34,-14) node[below right] {$y=-4$};
+  \draw[curve] (-33,13) .. controls (-9,12) and (-5,5) .. (0,0)
+   .. controls (5,-5) and (9,-12) .. (33,-13);
+  \node[below left] at (0,0) {$O$};
+\end{graph}
+\begin{graph}{work}
+  \draw[curve] (-33,-1) .. controls (-12,-2) and (-10,-15) .. (0,-15)
+   .. controls (10,-15) and (12,-2) .. (33,-1);
+  \node[above left] at (0,0) {$O$};
+\end{graph}
+\end{document}

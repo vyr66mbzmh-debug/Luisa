@@ -2,6 +2,17 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.36 -->
+## Luisa v1.36 handoff
+
+Luisa checks shared diagrams once per build when preparing the offline catalogue. Each new build checks the diagrams again.
+
+Identical PDFs share storage within each edition. Their download names and links stay the same.
+
+On ADA, signing out stops delayed offline work from recreating a cache. The release tools also provide shorter task summaries and measure storage across editions.
+
+See [issue #280](https://github.com/vyr66mbzmh-debug/Luisa/issues/280) for verification and publication evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.35 -->
 ## Luisa v1.35 handoff
 

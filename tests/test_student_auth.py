@@ -28,10 +28,12 @@ class StudentAuthAcceptance(unittest.TestCase):
         (self.build / 'build-manifest.json').write_text(json.dumps({'edition': 'student', 'files': {
             'index.html': {}, 'content/questions.json': {}, 'assets/question.png': {},
             'question-bundle.js': {}, 'resources/printouts/sample.pdf': {}, 'sw.js': {},
-            'teaching-lesson-viewer.html': {}
+            'teaching-lesson-viewer.html': {}, 'v025-lesson-viewer.html': {}, 'v027-lesson-viewer.html': {}
         }}))
         (self.build / 'index.html').write_text('<h1>Student content</h1>')
         (self.build / 'teaching-lesson-viewer.html').write_text('<main>Teaching slides</main>')
+        for viewer in ('v025-lesson-viewer.html','v027-lesson-viewer.html'):
+            (self.build / viewer).write_text('<main>Teaching slides</main>')
         (self.build / 'content').mkdir()
         (self.build / 'content/questions.json').write_text('{"question":"private question"}')
         (self.build / 'assets').mkdir()
@@ -494,8 +496,28 @@ class StudentAuthAcceptance(unittest.TestCase):
                 'pjhujytg', 'sh6ctqrv', 'suytyfqa', 'urwjjsas', 'vpnwpepr', 'wfeqnxph',
                 'xaqzuhfn', 'xhqernjx', 'xphszuzu', 'yjytgwka', 'zvaywx4c',
             }
+            root = Path(__file__).resolve().parents[1]
+            records = json.loads((root/'docs/evidence/teaching-resource-reviews.json').read_text())
+            def reviewed_models(viewer):
+                return {
+                    shape['media']['id']
+                    for href, checked in records.items() if href.startswith(viewer + '?')
+                    for slide in json.loads((root/checked['path']).read_text())['slides']
+                    for shape in slide['shapes'] if (shape.get('media') or {}).get('type') == 'geogebra'
+                }
+            materials.update(reviewed_models('teaching-lesson-viewer.html'))
             expected.update('https://www.geogebra.org/material/iframe/id/' + key + '/' for key in materials)
             self.assertEqual(frames, expected)
+        for route in ('v025-lesson-viewer.html', 'v027-lesson-viewer.html'):
+            with self.client.get('/' + route, base_url=host) as lesson:
+                self.assertEqual(lesson.status_code, 200)
+                ids = reviewed_models(route)
+                if route.startswith('v027'):
+                    ids.add('njaxwn74')
+                allowed = {'frame-src', "'self'"} | {
+                    'https://www.geogebra.org/material/iframe/id/' + key + '/' for key in ids
+                }
+                self.assertEqual(set(lesson.headers['Content-Security-Policy'].split(';')[0].split()), allowed)
         with self.client.get('/' + base + student_pdf, base_url=host) as handout:
             self.assertNotIn('youtube-nocookie.com', handout.headers['Content-Security-Policy'])
             self.assertNotIn('geogebra.org', handout.headers['Content-Security-Policy'])

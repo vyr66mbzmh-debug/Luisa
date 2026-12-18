@@ -814,6 +814,17 @@ def check_classroom_updates(page, url, role):
     if role in ('staff', 'student'):
         assert frame_url in response.headers['content-security-policy'], 'ADA must permit the slide 60 applet'
     ok(role + ' Complex Numbers slide 60 embeds the requested GeoGebra construction')
+    for route, model in (
+        ('v025-lesson-viewer.html?book=pure-year-2&chapter=6&slide=10', 'fcxb5Yne'),
+        ('v027-lesson-viewer.html?book=pure-year-2&chapter=9&slide=3', 'VKXP98mU'),
+        ('teaching-lesson-viewer.html?book=maths-pure-year-2&chapter=8&slide=5', 'haB4G2nc'),
+    ):
+        response = page.goto(url + route, wait_until='domcontentloaded')
+        frame = 'https://www.geogebra.org/material/iframe/id/' + model + '/'
+        expect(page.locator('.lesson-worksheet-dock iframe')).to_have_attribute('src', re.compile('^' + re.escape(frame)))
+        if role in ('staff', 'student'):
+            assert frame in response.headers['content-security-policy'].split(';')[0].split(), route
+    ok(role + ' reviewed Pearson frames on all three restricted teaching routes')
     page.goto(url + 'pirate-game.html')
     check_banner(page, role, 'extensions.html')
     expect(page.locator('#luisa-picker-toggle')).to_have_count(0)

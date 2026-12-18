@@ -1,0 +1,2027 @@
+{
+  "issue": 160,
+  "scope": "Applied Mathematics and Core Pure teaching chapters in the v1.37 queue. All original pupil editions and slide titles remain unchanged.",
+  "method": [
+    "Checked source presentation hashes against the original files. Extracted source-slide, local textbook and both booklet texts where available. The checks field identifies the calculations and corrections examined. Pending resources do not count as reviewed.",
+    "Used local Chrome at 1366 by 768 to exercise each available cover with a mouse, reset, then progress by Space through intermediate states to the revealed slide. For gated controls, advanced through the prerequisite and clicked each control separately. Checked text ranges and control positions at 1920 by 1080 and 1024 by 768.",
+    "The frame edge list records the broad viewport detector, including cropped image frames and inactive title text. It does not alone establish a visible defect. On Statistics 1 chapter 2 slides 19 and 67 the covers intentionally mask the calculation and formula cells.",
+    "Tested the listed Pearson construction frames from normal entry with live GeoGebra in Chrome, using mouse input and emulated touch. Reopened each slide and compared the visible canvas count and independent numeric controls with entry. No physical tablet test.",
+    "Rendered A4 sheets in both editions and checked numbering and panel references. Previewed revised pupil and solution panels in print mode and applied only worked-edition changes. Compared original solution headers, unchanged areas and compacted PDF renders against the input. Preserved issued pupil PDF bytes.",
+    "Compared 983 revised worked panels with the prior PDFs for lost answer labels. Of these, 647 panels previously had printed labels. Restored 1,439 labels across 25 solutions PDFs and checked the text and position of each added label. Kept 134 labels already printed inline. Used explicit subpart labels in place of earlier grouped labels where applicable."
+  ],
+  "chapters": {
+    "teaching-lesson-viewer.html?book=maths-applied-year-1&chapter=1&slide=1": {
+      "title": "Data collection",
+      "sourceSha256": "5dbca293930ae151d205f965b59c567ed8a0e0674bbb0f6f69da2ea5361a54b4",
+      "textbookSha256": "4a6792f0c89fd6ae84f2fe4fccd8c200068df93ccc8c57cec954c4520bcaed73",
+      "screenSlides": "1–39",
+      "a4SheetsPerEdition": "1–20",
+      "interaction": {
+        "gatedClicks": 5,
+        "clicks": 115,
+        "steps": 132
+      },
+      "prerequisiteSlides": [
+        25
+      ],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {},
+      "reprintedSolutionPanels": [
+        12,
+        14,
+        16,
+        17,
+        18,
+        22,
+        32,
+        34,
+        39
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-1/chapter-01.json",
+          "sha256": "1dc31f4f290a071514b26fa757ac274add7d1079a479de9f87bfe6c8e2aa8db0",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-1/booklets/Statistics1_Ch01_Data_Collection.pdf",
+          "sha256": "f349b1c5d887a99d0ba9bef37a960e37b846a4ed058705441c53fdaf022694f4",
+          "status": "pending"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-1/Statistics1_Ch01_Data_Collection SOLUTIONS.pdf",
+          "sha256": "10a33e34f2163c4f5a2f07801f1984e7d3d98c2db3056c68564635e42dd5cbea",
+          "status": "approved"
+        }
+      },
+      "checks": "Reviewed sample selection, bias, data types and the large data set. Checked the revised prompts on 18 and 34, means 5.4, 82.4 and 1.96 on 22–24 and the ranges 9.5 and 12.8 on 37. On 22 corrected the part labels in the prompt to match the working.",
+      "classroomNote": "On 22 read “on a Friday evening”. Part (a) begins with “What type of sampling method”."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-1&chapter=2&slide=1": {
+      "title": "Measures of location and spread",
+      "sourceSha256": "ae3095941dd1177a8a5c5208c971409321979b9927001bb140f61ad0e3eddeb2",
+      "textbookSha256": "b1343ac1f66d5920891a383ada56440ac19353b95256f903481f91035abd5892",
+      "screenSlides": "1–90",
+      "a4SheetsPerEdition": "1–45",
+      "interaction": {
+        "gatedClicks": 2,
+        "clicks": 214,
+        "steps": 305
+      },
+      "prerequisiteSlides": [
+        41,
+        80
+      ],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {},
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        19,
+        24,
+        27,
+        37,
+        41,
+        43,
+        50,
+        54,
+        56,
+        58,
+        59,
+        61,
+        62,
+        63,
+        65,
+        67,
+        68,
+        69,
+        72,
+        73,
+        74,
+        82,
+        83,
+        85,
+        86,
+        90
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-1/chapter-02.json",
+          "sha256": "49d7bca2becdc57a3c33c425115c83dead41fa12e5425b7d8ea8a5f2ef8fa4d9",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-1/booklets/Statistics1_Ch02_Measures_Of_Location_And_Spread.pdf",
+          "sha256": "cb14886c88d2580df5df7ed011f33686b3a7d6a08c4b4f87a5292e97e0c1c034",
+          "status": "approved"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-1/Statistics1_Ch02_Measures_Of_Location_And_Spread SOLUTIONS.pdf",
+          "sha256": "72b129f8ea19a43d3a9608235d5586807388fb2e803ea907eddef236f3e621cf",
+          "status": "approved"
+        }
+      },
+      "checks": "Compared grouped and ungrouped calculations including 42 on 19 and the interdecile range 2.04 g on 37. Checked formula masking on 19 and 67. Checked grouped interpolation, dispersion and coding including the variance 86.37 on 68, mean 1020.3 hPa with standard deviation 6.29 hPa on 87 and variance 4/9 on 90."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-1&chapter=3&slide=1": {
+      "title": "Representations of data",
+      "sourceSha256": "58600fc02bfc109cfa300a0eea50f92587638dc389eb1d60f7eeba1ed28b6116",
+      "textbookSha256": "ad6d475655bb40f5b00ef7ef3235625ae372886602927f993df83cb6721d26d1",
+      "screenSlides": "1–43",
+      "a4SheetsPerEdition": "1–22",
+      "interaction": {
+        "gatedClicks": 1,
+        "clicks": 116,
+        "steps": 133
+      },
+      "prerequisiteSlides": [
+        21
+      ],
+      "frameEdgeFlags": [
+        12,
+        14,
+        15,
+        33,
+        40
+      ],
+      "pearsonSlides": {
+        "10": "xXXCQ54n"
+      },
+      "reprintedSolutionPanels": [
+        6,
+        9,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        27,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-1/chapter-03.json",
+          "sha256": "ee983ba8b2a4fcde856885d609cef5335d7cfa12bbe55b04afee0e7526811fd4",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-1/booklets/Statistics1_Ch03_Representations_Of_Data.pdf",
+          "sha256": "1d8ac9df79dc2759c31789a79e5764f70c79b3a4db435d18b045fa401f827bda",
+          "status": "approved"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-1/Statistics1_Ch03_Representations_Of_Data SOLUTIONS.pdf",
+          "sha256": "f6fe7bd2ec8af30b410a90002f795ad59bd640f54a09e8320f86a84ee18363a3",
+          "status": "approved"
+        }
+      },
+      "checks": "Checked quartiles, cumulative frequencies, histogram densities and summary statistics. On 38 the densities are 0.8, 3.8, 5.3, 3.7, 0.75 and 0.1. On 40 the mean is 18.91 and standard deviation 7.26.",
+      "classroomNote": "Read parts (d) and (e) of slide 14 with slide 15."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-1&chapter=4&slide=1": {
+      "title": "Correlation",
+      "sourceSha256": "75dacb6bc1e3f86a2e5a5d5b422271ac1aa6ad702372a6953e2cffa242de71d5",
+      "textbookSha256": "9bc433e4db016c385fe588fe72e8bd68588fa0d3848d3ebe2c82150b261b0d71",
+      "screenSlides": "1–15",
+      "a4SheetsPerEdition": "1–8",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 41,
+        "steps": 45
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [
+        6,
+        7
+      ],
+      "pearsonSlides": {
+        "9": "gWcSsJNY"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-1/chapter-04.json",
+          "sha256": "3e9c83c4f94cb40b2b7332dac3feebe06384223e62f5e9f1c950a2f96857e2fa",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-1/booklets/Statistics1_Ch04_Correlation.pdf",
+          "sha256": "d941be2e3f0092cc25dd73da4458578e76210b5f5709128fda72e8438edd9be1",
+          "status": "approved"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-1/Statistics1_Ch04_Correlation SOLUTIONS.pdf",
+          "sha256": "32748bacb3407ec38ae64360f074c31427014971c443beaa9af5eaa83e6dda99",
+          "status": "approved"
+        }
+      },
+      "checks": "Reviewed correlation, extrapolation and regression direction. On 8 the upper fence 11.975 excludes 21.7. On 14 interpret 106 decametres per percentage point. On 15 checked 2.64 minutes, 44 cm and 0.2 cm per gram and the two independent reveals."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-1&chapter=5&slide=1": {
+      "title": "Probability",
+      "sourceSha256": "3ea3a3b5db7ea95bb61c5b67ec9ec6186e965757eedd47a9fca43f9bda526e81",
+      "textbookSha256": "17fb74fbaa6a5a6aa1ffd69a13570af4e1fe970ce4a0477a820b0008901653d2",
+      "screenSlides": "1–28",
+      "a4SheetsPerEdition": "1–14",
+      "interaction": {
+        "gatedClicks": 2,
+        "clicks": 77,
+        "steps": 86
+      },
+      "prerequisiteSlides": [
+        4
+      ],
+      "frameEdgeFlags": [
+        8,
+        11,
+        13,
+        14,
+        15,
+        17,
+        21,
+        22,
+        23,
+        27
+      ],
+      "pearsonSlides": {},
+      "reprintedSolutionPanels": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-1/chapter-05.json",
+          "sha256": "68b733cadf703c8655ae5b26bb4aeb360ee18bf3fcc27074514f9ac7d7e33030",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-1/booklets/Statistics1_Ch05_Probability.pdf",
+          "sha256": "00f8ab30bf32a4cbd3b2a01dfa8c19fdd782a6dd5290ffd5c0e0122a5a27f085",
+          "status": "pending"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-1/Statistics1_Ch05_Probability SOLUTIONS.pdf",
+          "sha256": "f52bdcd53f94e22c685c2c0bb4dd25b5c84a3b85564059df9e9d10a3d2f27dfb",
+          "status": "approved"
+        }
+      },
+      "checks": "Compared Venn regions and probability calculations. At least two on 13 gives 55/100. On 14 checked 0.3 and 0.15. On 15 checked q = 0.25 and p = 0.13. On 6 corrected the part labels in the prompt to match the working.",
+      "classroomNote": "On 6 read “a Rottweiler” and “a Bullmastiff”. The extra brackets do not introduce new parts."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-1&chapter=6&slide=1": {
+      "title": "Statistical distributions",
+      "sourceSha256": "9919365bf5d1ee55f9062932c30d86b5e314968a44b829f0e184f8b81397b129",
+      "textbookSha256": "f3ab386991784cfef51feb801c7e75d8e251e4364faca4264dde78f517fde9c2",
+      "screenSlides": "1–29",
+      "a4SheetsPerEdition": "1–15",
+      "interaction": {
+        "gatedClicks": 5,
+        "clicks": 81,
+        "steps": 96
+      },
+      "prerequisiteSlides": [
+        4,
+        15
+      ],
+      "frameEdgeFlags": [
+        7,
+        25
+      ],
+      "pearsonSlides": {
+        "21": "bD9E5TEp"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        24,
+        26,
+        27,
+        28,
+        29
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-1/chapter-06.json",
+          "sha256": "281ff1d17355890f0fd67875caf1a24c216a7fa98d3f9ac8e25c4da92eb68460",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-1/booklets/Statistics1_Ch06_Statistical_Distributions.pdf",
+          "sha256": "fc3fa8f9f06afec8d47abe3224b4269b29a3c7f842e7f18ebb0f08b3462f38be",
+          "status": "pending"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-1/Statistics1_Ch06_Statistical_Distributions SOLUTIONS.pdf",
+          "sha256": "3ffbba5bc29798ef9ca9616658b71312772f4f19804bae9182bf7c944447e698",
+          "status": "approved"
+        }
+      },
+      "checks": "Recomputed binomial probabilities and inverse cutoffs. On 22 checked 0.4159, 0.1256 and 0.0016. On 26–27 the cutoff pairs are 13, 28 and 1, 9. On 28–29 checked 0.1503 with s = 8 and 0.0378 with d = 5.",
+      "classroomNote": "On slide 5 read the table as X = 0, 1, 2, 3 with probabilities 1/8, 3/8, 3/8, 1/8."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-1&chapter=7&slide=1": {
+      "title": "Hypothesis testing",
+      "sourceSha256": "43f6ed699a402661b004fbe6b17b39bb83cfd1ad084e73385291a6308ef11308",
+      "textbookSha256": "5ed6a6c1a628e8a058c072db59d2a40ee9ae07c26daa4093a70e7951a1e5db5f",
+      "screenSlides": "1–50",
+      "a4SheetsPerEdition": "1–25",
+      "interaction": {
+        "gatedClicks": 3,
+        "clicks": 115,
+        "steps": 119
+      },
+      "prerequisiteSlides": [
+        15,
+        20
+      ],
+      "frameEdgeFlags": [
+        30
+      ],
+      "pearsonSlides": {
+        "17": "KAT9FdpA"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        4,
+        6,
+        8,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-1/chapter-07.json",
+          "sha256": "31beb99795ea220d3f731cd6dfcc72deb2306682fc572f3fa391c1f46ebb6146",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-1/booklets/Statistics1_Ch07_Hypothesis_Testing.pdf",
+          "sha256": "5c79767fc1abae82c05a9e9bd4013e952eb0c4b28810210a34305a2c2fe228b4",
+          "status": "approved"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-1/Statistics1_Ch07_Hypothesis_Testing SOLUTIONS.pdf",
+          "sha256": "37e35517fa02bef3f3b11a814468278a78ea19971080e9a4ff9c24dc6e75ecb0",
+          "status": "approved"
+        }
+      },
+      "checks": "Independently checked binomial tails and critical regions, distinguishing nearest from not exceeding. For 21, 23, 27 and 47 the inclusive outer cutoffs are (3,17), (3,13), (1,10) and (0,8). Checked 0.0216 and 0.00004174 on 49–50."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-1&chapter=8&slide=1": {
+      "title": "Modelling in mechanics",
+      "sourceSha256": "e6dd24bab4237d297197316074988992df352b2abe13e9d9f3babed3dade0c1d",
+      "textbookSha256": "c40b4b114e5d7d5563a6ad56c30b604f1cb4e7029f088c0619bddfeacdeee73f",
+      "screenSlides": "1–9",
+      "a4SheetsPerEdition": "1–5",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 16,
+        "steps": 16
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {},
+      "reprintedSolutionPanels": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-1/chapter-08.json",
+          "sha256": "21680238849769af427515f89ef0e2ab1242b40f29b6406eeebf8493342449bf",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-1/booklets/Mechanics1_Ch08_Modelling_In_Mechanics.pdf",
+          "sha256": "c4ce0c7b8be11393840b493813ecc17a7647251fcaabc11dbef625c4f1a76cde",
+          "status": "pending"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-1/Mechanics1_Ch08_Modelling_In_Mechanics SOLUTIONS.pdf",
+          "sha256": "d435d0585e3e86c01cdba80a920f96ccf153882d09520c1a4c1d00961a10e16c",
+          "status": "approved"
+        }
+      },
+      "checks": "Reconstructed nine scalable vector and force diagrams. Checked components, directions and signs on 2, 3 and 7, including 39.8°, 143° and 108°. Checked displacement 11i − 8j, separation √185 and path length √52 + 13.",
+      "classroomNote": "Use the projected forces and vector diagrams on slides 2–9 for directions and labels."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-1&chapter=9&slide=1": {
+      "title": "Constant acceleration",
+      "sourceSha256": "1a18db895cfcc4198037552550dce044206c2d29231744b49f0ce362c7406ea6",
+      "textbookSha256": "6dc1cde33f69c8e37f9411d2886a13693a6f100c11831a5d87d3ed571c390573",
+      "screenSlides": "1–42",
+      "a4SheetsPerEdition": "1–21",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 106,
+        "steps": 106
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {
+        "10": "pAkz57Tp"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-1/chapter-09.json",
+          "sha256": "7b0d8fe1ac7bb7c29ecdd592d6d21fcacf86acd006502d47efefdab40e45612b",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-1/booklets/Mechanics1_Ch09_Constant_Acceleration.pdf",
+          "sha256": "dfde767cb4828adbe2aa5a6761b90a32fce063269fa7ac054fc4b60392c4f87a",
+          "status": "pending"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-1/Mechanics1_Ch09_Constant_Acceleration SOLUTIONS.pdf",
+          "sha256": "8d041fce467ae445598b382f408d438fd777f285e8aa1038f8b9d3eb92388966",
+          "status": "approved"
+        }
+      },
+      "checks": "Checked graph areas, displacement, direction changes and quadratic roots. On 11 the trapezium gives T = 75. The motorcycle acceleration rounds to 0.792. On 40 the times are 1.09847 and 3.90152 seconds.",
+      "classroomNote": "On 21 distinguish AC = 21 m from the distance travelled of 65/3 m. On 22 read 30 seconds. On 24 read “A, B and C lie”. On 30 use AB = 240 m."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-1&chapter=10&slide=1": {
+      "title": "Forces and motion",
+      "sourceSha256": "5dd77c1ef051ccc5dfdd7773c2168f9f80e22d84b16685855f9039ae19c98c3b",
+      "textbookSha256": "98f60d77e7c528206ee1bb2a812629b52cd289ead67fe66c82aa9bd705107117",
+      "screenSlides": "1–41",
+      "a4SheetsPerEdition": "1–21",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 114,
+        "steps": 114
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {},
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-1/chapter-10.json",
+          "sha256": "af6c5b35e1e552a0eb02a3e7e24353e80ea4228026e22ed74edefd077c291489",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-1/booklets/Mechanics1_Ch10_Forces_And_Motion.pdf",
+          "sha256": "d194dc31b296063e2cf58ba1707c2f96cc13e166037fdc60fd8dbc6faee48f78",
+          "status": "approved"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-1/Mechanics1_Ch10_Forces_And_Motion SOLUTIONS.pdf",
+          "sha256": "eae42a317b1104c5a95cefaeb28788ce46f815ba651eaf6a6ba9c0645a3c68c2",
+          "status": "approved"
+        }
+      },
+      "checks": "Reviewed force directions, connections and slack-string cases. On 6 checked 12i − 3j and 104°. On 33 a = g/5, T = 12mg/5 and F = 2T. On 38–39 T = 39, m = 65/11 and slack duration 40/49 s. On 41 k rounds to 3.32.",
+      "classroomNote": "On 39 use the data on 38 to continue with parts (d) and (e)."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-1&chapter=11&slide=1": {
+      "title": "Variable acceleration",
+      "sourceSha256": "1f82160a4aaf69765bc8c72e9805dfcb5a60740820e903bb733a42525acbc3d0",
+      "textbookSha256": "1342396713bca2d81f7ac85088b26e6a769bb745781b5fc762cc7b40c96c4a42",
+      "screenSlides": "1–22",
+      "a4SheetsPerEdition": "1–11",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 54,
+        "steps": 54
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {
+        "6": "q6BtnMYh"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-1/chapter-11.json",
+          "sha256": "681ae875e9b7c11ab57c21566251d0e1233fd5543a37737b70683b8999d60810",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-1/booklets/Mechanics1_Ch11_Variable_Acceleration.pdf",
+          "sha256": "bcaaefa19a217e7021da52ef23e426ddc3b3a1b9fb39b1d3d1cfb56978c2595b",
+          "status": "pending"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-1/Mechanics1_Ch11_Variable_Acceleration SOLUTIONS.pdf",
+          "sha256": "c2188c4a3550ebf698e92d2f36b6910fca23f048b85dd842f5a6a9dfebf3ea54",
+          "status": "approved"
+        }
+      },
+      "checks": "Checked differentiation, integration constants, stationary times and distances between changes of direction. On 10 the maximum occurs at (2 + √13)/3. On 16 the distance is 233/12 m. On 18 the roots round to 0.472 and 3.528. On 22 checked 420 m after 20 s.",
+      "classroomNote": "On 16 read “When t = 0, P is 15 m from the origin O”. Part (b) asks for the acceleration at t = 5. On 18 P starts at O moving in the positive direction."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-2&chapter=1&slide=1": {
+      "title": "Regression, correlation and hypothesis testing",
+      "sourceSha256": "9bd8d3e1973e0550b595d43c80b5567d3b7133452ea6e8fc0e82fb6407c7d8e3",
+      "textbookSha256": "737295656e9d32572cd54850b125130e9fa744b39c0623f7a016cbb01abc3973",
+      "screenSlides": "1–28",
+      "a4SheetsPerEdition": "1–14",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 51,
+        "steps": 62
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [
+        10,
+        11
+      ],
+      "pearsonSlides": {
+        "5": "ga2pemhh"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-2/chapter-01.json",
+          "sha256": "2a796b194ebe0c8e122f93e84530a917bdd5c9b103657b10a53b5a517133e6f9",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-2/booklets/Statistics2_Ch01_Regression_Correlation_And_Hypothesis_Testing.pdf",
+          "sha256": "fcaf5bdafb332ed8d09876fd7243627eb97b62a377b5358738249661ab352879",
+          "status": "approved"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-2/Statistics2_Ch01_Regression_Correlation_And_Hypothesis_Testing SOLUTIONS.pdf",
+          "sha256": "e785cdcf129fb16248284b26eb491a998f92ba450c97ab6210aa1b378d38b508",
+          "status": "approved"
+        }
+      },
+      "checks": "Recalculated Pearson coefficients and regression fits including −0.97951, 0.999572 after the logarithmic transformation, Perth −0.83261, Camborne −0.4731 with trace treated as zero, Biology 0.935426 and Heathrow −0.846305. English and Maths give 0.685565 below 0.7067 for the two-tailed test."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-2&chapter=2&slide=1": {
+      "title": "Conditional probability",
+      "sourceSha256": "0da8a1ee756e9ef1a384ba440577f5d619a6bbbd213e0c25b8dcbf7d7294a1b0",
+      "textbookSha256": "57c35f917b070db54ce44454abf02474fc789649fc5793e19f763ac191994b4f",
+      "screenSlides": "1–54",
+      "a4SheetsPerEdition": "1–27",
+      "interaction": {
+        "gatedClicks": 1,
+        "clicks": 167,
+        "steps": 169
+      },
+      "prerequisiteSlides": [
+        17
+      ],
+      "frameEdgeFlags": [
+        16,
+        25,
+        28,
+        41,
+        43
+      ],
+      "pearsonSlides": {
+        "6": "a6rr5pka"
+      },
+      "reprintedSolutionPanels": [
+        3,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        50,
+        52,
+        54
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-2/chapter-02.json",
+          "sha256": "1cc3b11ad0281369b7a43d6092f965ca6d6365d2ce66e474952e4247b1ec1655",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-2/booklets/Statistics2_Ch02_Conditional_Probability.pdf",
+          "sha256": "195fde9c19503b8dda31a6c5658e9353411672d47c1fab76fa45b839b1f2622b",
+          "status": "pending"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-2/Statistics2_Ch02_Conditional_Probability SOLUTIONS.pdf",
+          "sha256": "8b5c723615f80bb372c084da81942792f154c6fef7ce0438977dd694e7d91d50",
+          "status": "approved"
+        }
+      },
+      "checks": "Checked the independence formula x + y − xy on 15, the intersection 0.18, conditional 0.9 and union 0.62 on 32, and repaired branch concealment on 40. Verified tree probabilities including 0.0485 on 44 and 0.9448 on 45, plus the separate appendix solutions 99/144, 0.31875/0.83625 and 0.0500005. On 42 corrected the part labels in the prompt to match the working.",
+      "classroomNote": "On 42 label the tree (a), the probability of a red second ball (b) and both red given a red second ball (c)."
+    },
+    "teaching-lesson-viewer.html?book=maths-applied-year-2&chapter=3&slide=1": {
+      "title": "The normal distribution",
+      "sourceSha256": "399020a26ba520ec0cad2f266ce7f7603a95eabfcb94692fe6276ec8992d62ad",
+      "textbookSha256": "d4076aa5f4320487964c920d4c3cde450ddc6265b62da88a8bff2983a6c22656",
+      "screenSlides": "1–87",
+      "a4SheetsPerEdition": "1–44",
+      "interaction": {
+        "gatedClicks": 3,
+        "clicks": 220,
+        "steps": 260
+      },
+      "prerequisiteSlides": [
+        46
+      ],
+      "frameEdgeFlags": [
+        6,
+        20,
+        63
+      ],
+      "pearsonSlides": {
+        "5": "bhap6tzn"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        46,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        60,
+        61,
+        64,
+        65,
+        66,
+        67,
+        68,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-2/chapter-03.json",
+          "sha256": "1a1c3837a70e1abfe1be4fd427e710b4806406ed97605c0e187dc7a2839bd36d",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-2/booklets/Statistics2_Ch03_The_Normal_Distribution.pdf",
+          "sha256": "97956f946485c5f23a21280d7ada6eef742ce376743977b7849545e272d6e640",
+          "status": "pending"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-2/Statistics2_Ch03_The_Normal_Distribution SOLUTIONS.pdf",
+          "sha256": "307c17c3cec679a109a072d189c0956b35c42769119a585351beab5da7fcf707",
+          "status": "approved"
+        }
+      },
+      "checks": "On 14 restored the first result 0.7257. Verified the upper tail on 29 and the penguin model on 38 with mean 23.25512, standard deviation 4.10059 and binomial tail 0.4459. Corrected the local spreadsheet link in the worked edition. Recomputed all eleven continuity corrections on 54. Checked one- and two-sided test calculations including 0.0105 on 70, limits 14.6333 and 15.3667 on 78 and the conditional probability 7/13 on 85. Redrew the normal curve on 35 with the 2.5% and 15% tails at the corresponding quantiles. Separated the sampling statement on 38 from the preceding answer.",
+      "classroomNote": "On 14 take part (a) from 13, giving 0.7257. On sheet 22 (slide 44) open the spreadsheet from the live lesson. Both issued PDF filenames link locally."
+    },
+    "v026-lesson-viewer.html?book=maths-applied-year-2&chapter=8&slide=1": {
+      "title": "Further kinematics",
+      "sourceSha256": "04c9a66e0cf8328ef8fa6c8875126569035659e444b18afefa7f7a7837f31947",
+      "textbookSha256": "f68ab5491b29e475ff39087a60903b7faafc18a7b308c8fc01ef8b4c7724342c",
+      "screenSlides": "1–40",
+      "a4SheetsPerEdition": "1–20",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 114,
+        "steps": 114
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {
+        "6": "suytyfqa"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/applied-year-2/chapter-08.json",
+          "sha256": "3883b40d7e45b723ca282d3e81a7afc33de3ce2e7b54daac67d1843550ddf9e5",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/applied-year-2/booklets/Mechanics2_Ch08_Further_Kinematics.pdf",
+          "sha256": "221516fdc572d765c5fb8b34f5532ef0e3fe9e4f31c65fe5ff05821251066f1f",
+          "status": "previously reviewed"
+        },
+        "solutions": {
+          "path": "resources/solutions/maths-applied-year-2/Mechanics2_Ch08_Further_Kinematics SOLUTIONS.pdf",
+          "sha256": "424081fbd2d77165766d62ff8d6a75f1b4753fbef9caf72019bf601af9e892c1",
+          "status": "approved"
+        }
+      },
+      "checks": "Checked revisions against the previous reviewed edition. On 3 the native motion graphic advances through positions 0, 1 and 2 without GeoGebra. On 6 checked the skater at (4,4) after 10 seconds and the meeting at (0,7.2) after 12 seconds, including the second skater’s separate introduction."
+    },
+    "v025-lesson-viewer.html?book=further-core-pure-1&chapter=1&slide=1": {
+      "title": "Complex numbers",
+      "sourceSha256": "9ba860e937a56d2b3f36121bc1c01f9b17ef6afaea61f90dce8456d69f0c6ff1",
+      "textbookSha256": "50712c6a5221e930dc28695403bcca97c861c7ada64bcb64eccfefd371f714f4",
+      "screenSlides": "1–41",
+      "a4SheetsPerEdition": "1–21",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 106,
+        "steps": 106
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {},
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/core-pure-1/chapter-01.json",
+          "sha256": "777c702b238b75fdec5e12b25cae11c34563966bc6b53d7d9a63d076d217bbb5",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/core-pure-1/booklets/CorePure1_Ch01_Complex_Numbers.pdf",
+          "sha256": "d37324c43ed84061253610269ba76575315a61fb4e9a0b0908ae07fe07055347",
+          "status": "approved"
+        },
+        "solutions": {
+          "path": "resources/solutions/further-core-pure-1/CorePure1_Ch01_Complex_Numbers SOLUTIONS.pdf",
+          "sha256": "b65e73cf179290675a0f84c44e5a0cffdbb64cc4c80d53be9a81cfea13883e8d",
+          "status": "approved"
+        }
+      },
+      "checks": "Reviewed powers of i, bounded iteration for c = i, simultaneous components x = 5 and y = 2 on 20, roots 3 ± i, 1/2 and −5 on 29, and cubic and quartic factorisations through 41. On 41 checked −214 and roots 2 ± 3i and 3 ± 5i."
+    },
+    "teaching-lesson-viewer.html?book=further-core-pure-1&chapter=2&slide=1": {
+      "title": "Argand diagrams",
+      "sourceSha256": "2c419439672bc574ee7c13d931841d7999901b353356e3760738951c383e0f42",
+      "textbookSha256": "820d45ab97ef040216275ef21023d98aec1b5c3411f811a2924ac26b5658147b",
+      "screenSlides": "1–41",
+      "a4SheetsPerEdition": "1–21",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 105,
+        "steps": 105
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {
+        "3": "tfw3cxpa",
+        "18": "mgq9zpkh",
+        "24": "nvk5yjuk",
+        "25": "kz6svtxe",
+        "30": "tbbrkvdm",
+        "37": "ebjvnes5"
+      },
+      "reprintedSolutionPanels": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/core-pure-1/chapter-02.json",
+          "sha256": "62a3f9b56a41a51ef23a28ef9db76cf7c3a7e3959f3084e588bdb2ef3eeb2258",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/core-pure-1/booklets/CorePure1_Ch02_Argand_Diagrams.pdf",
+          "sha256": "0c318e96ff24c2a396178b59965702429f5c25be96751ca41c838bf241f9ab0e",
+          "status": "pending"
+        },
+        "solutions": {
+          "path": "resources/solutions/further-core-pure-1/CorePure1_Ch02_Argand_Diagrams SOLUTIONS.pdf",
+          "sha256": "4f2d1d9de911eebcef906175f030e64aa8983af2b8f1ffc570e65999965f31e9",
+          "status": "approved"
+        }
+      },
+      "checks": "Restored the argument calculations on 21 including 7π/12, −7π/12 and π/4. On 40 checked y = −x/2 + 6 and rays from (4,2) with the endpoint excluded. On 11 split 9(a–c) and added the requested 0.46 radians. Checked original presentation 26 and 29 against the expanded distances. Corrected the signs in both solutions and sketches and derived the foot of the perpendicular. Reviewed the circle and ray restrictions on 31–41. Verified separate part controls and sketch order on 8–9, 26, 31–34 and 41. Checked the Cartesian expansion 32x + 32 + 8√2y = 0 on 41.",
+      "classroomNote": "On 26 and 29 draw y = 4 − 3x through 4i. On 29 cross out the printed rising line. The nearest point is (6/5, 2/5)."
+    },
+    "v026-lesson-viewer.html?book=further-core-pure-1&chapter=3&slide=1": {
+      "title": "Series",
+      "sourceSha256": "33b392305d350de90fe788413c580dae961c76f05478987fbc8524d0b50d4439",
+      "textbookSha256": "a475b23175674f41c4e403307ab6a91df9fca8aea81053a643106abdf089726a",
+      "screenSlides": "1–31",
+      "a4SheetsPerEdition": "1–16",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 63,
+        "steps": 63
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {},
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/core-pure-1/chapter-03.json",
+          "sha256": "6f9e2de97671bde9eb4393433af6c30fa4970604caff85fca58653a6eac9677d",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/core-pure-1/booklets/CorePure1_Ch03_Series.pdf",
+          "sha256": "433d4414da735e57f96422f1e7f6ea92340bfff8e45012310e6dca34d5b31378",
+          "status": "approved"
+        },
+        "solutions": {
+          "path": "resources/solutions/further-core-pure-1/CorePure1_Ch03_Series SOLUTIONS.pdf",
+          "sha256": "ff7e8b638d0b68f7023f26c3fc2c550e20b535b797c59cbaa13a954b723b5039",
+          "status": "approved"
+        }
+      },
+      "checks": "Checked sums and changes of index including 199 for the sum of squares from 3 to 8, minimum 51 on 14, 14949 on 16, −1525 and 540 on 17, 210 on 18, and 1837680, 213200, 3159675, 51660 and 22000 on 21–25. On 29–30 checked 59070 and n = 4."
+    },
+    "v025-lesson-viewer.html?book=further-core-pure-1&chapter=4&slide=1": {
+      "title": "Roots of polynomials",
+      "sourceSha256": "b4acaf1129f43f0fba10575ccf4ee0bfb396efcfb7d4187ab1e17388a57c1bca",
+      "textbookSha256": "cfdce7c5f02734d0405bdf7fca2428e71ca53242e0178779bb6af22ffb10d5ad",
+      "screenSlides": "1–48",
+      "a4SheetsPerEdition": "1–24",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 92,
+        "steps": 92
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {},
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/core-pure-1/chapter-04.json",
+          "sha256": "a4562afd14203004d79c78aa48412964362ac9a1cd926cd8b08f724aed733fb4",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/core-pure-1/booklets/CorePure1_Ch04_Roots_Of_Polynomials.pdf",
+          "sha256": "606d852399bb0023364c1cbb035f2f0788b6a0f54936d85bb632852671eabeec",
+          "status": "approved"
+        },
+        "solutions": {
+          "path": "resources/solutions/further-core-pure-1/CorePure1_Ch04_Roots_Of_Polynomials SOLUTIONS.pdf",
+          "sha256": "74b71c1ff79c0ce3d87701eaf75fd2c9b24bcb285445f5810497cb1c4074f891",
+          "status": "approved"
+        }
+      },
+      "checks": "Reviewed Vieta’s formulae, signs of coefficients and transformed polynomials. On 24 the roots are 1, 3, 5 and 7. On 25 they are 1/16, 1/8, 1/4 and 1/2. Checked the reciprocal sum 1/3 and translated product 7 on 34. Expanding the substitutions on 39 and 47 gives constant terms −97 and −34. On 28 reveal the roots before using them to calculate p and q."
+    },
+    "v026-lesson-viewer.html?book=further-core-pure-1&chapter=5&slide=1": {
+      "title": "Volumes of revolution",
+      "sourceSha256": "487f706eb597d4855127d5d0c305dc2636623cd3884dd4acb2ddb1847ba1370e",
+      "textbookSha256": "61a5a7c3cd2f87946e48b780bc74f7ae6fb040bb2978d9f0f1c676abbfbf6e53",
+      "screenSlides": "1–47",
+      "a4SheetsPerEdition": "1–24",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 78,
+        "steps": 78
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {
+        "4": "pjfssvus"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/core-pure-1/chapter-05.json",
+          "sha256": "e88515a9cbb7427a93a9012f78198ceb8e51c0475eaafc798d6ae208ad60e07f",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/core-pure-1/booklets/CorePure1_Ch05_Volumes_Of_Revolution.pdf",
+          "sha256": "75f0efba392c912c7c944dcbddeea4ff43a4ce8018f08db8f2f5dcd05eb66333",
+          "status": "approved"
+        },
+        "solutions": {
+          "path": "resources/solutions/further-core-pure-1/CorePure1_Ch05_Volumes_Of_Revolution SOLUTIONS.pdf",
+          "sha256": "b24f6ca3da8e97084ff63932f769c64edc3c996471aa4431585784b988bcec00",
+          "status": "approved"
+        }
+      },
+      "checks": "Reviewed axes, slices, limits, composite solids and capacity models. Checked a = 1/2 and monotonicity on 12, area 6 and volume 78π/5 on 20, and 19064π/3 on 39. On 45 the mixed proportion is (2/3)^(5/3). On 46 the displaced total 330.2 cm³ exceeds the capacity 325.8 cm³."
+    },
+    "teaching-lesson-viewer.html?book=further-core-pure-1&chapter=9&slide=1": {
+      "title": "Vectors",
+      "sourceSha256": "7c40a48e99255ac746af39d6492005ce823d0829fd60cc91f285fdfa7a2054a1",
+      "textbookSha256": "38f764fdd57b13752803cf6e5d17c2917b2d15ea1e664810f0c2b907d20dbeee",
+      "screenSlides": "1–80",
+      "a4SheetsPerEdition": "1–40",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 133,
+        "steps": 133
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {
+        "3": "xphszuzu",
+        "20": "wfeqnxph",
+        "30": "xhqernjx",
+        "45": "yjytgwka",
+        "47": "urwjjsas",
+        "64": "xaqzuhfn",
+        "75": "ntaberre"
+      },
+      "reprintedSolutionPanels": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/core-pure-1/chapter-09.json",
+          "sha256": "17cd773feaf40e6067a5d36fa1174bfba021a1c6390445440a1f857aa86ce429",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/core-pure-1/booklets/CorePure1_Ch09_Vectors.pdf",
+          "sha256": "f2bfcc15bcb1c28127d8f91efa50693f4bb1794cadd382ad79492c949f4b418a",
+          "status": "previously reviewed"
+        },
+        "solutions": {
+          "path": "resources/solutions/further-core-pure-1/CorePure1_Ch09_Vectors SOLUTIONS.pdf",
+          "sha256": "ff5586ce6a97030be682fccf69bc272f644849660b60a1d3766c7079d3d7bf4a",
+          "status": "approved"
+        }
+      },
+      "checks": "Compared revisions with the reviewed edition and recalculated line and plane examples. On 21 the plane parameters are −1 and 1. On 32 the dot product is −4 and angle 96.2°. On 45 arcsin(10/39) gives 14.9°."
+    },
+    "teaching-lesson-viewer.html?book=further-core-pure-2&chapter=2&slide=1": {
+      "title": "Series",
+      "sourceSha256": "206dc417c9e6da50d8790ae2fc7db39afe59689c31350249fc7593b0c179f32d",
+      "textbookSha256": "2b71348244e2875515bd94acbb0f01a6db28dc900a8a756dc45a16b5546eab3c",
+      "screenSlides": "1–51",
+      "a4SheetsPerEdition": "1–26",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 83,
+        "steps": 83
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {
+        "30": "qmjhcz3w"
+      },
+      "reprintedSolutionPanels": [
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        29,
+        30,
+        31,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/core-pure-2/chapter-02.json",
+          "sha256": "cf9810c343ca51df26be08aff717e26ae4f86abf0dcc23f4c2c83cf625a4fad9",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch02_Series.pdf",
+          "sha256": "3e6650cfec2ad87aba84c365f02601a017d82776db87786f094ddbd197829a61",
+          "status": "approved"
+        },
+        "solutions": {
+          "path": "resources/solutions/further-core-pure-2/CorePure2_Ch02_Series SOLUTIONS.pdf",
+          "sha256": "e980162df04e5236b90e3675d3cb90dbdd50d6d1ef78a0288203de4f9e9538e1",
+          "status": "approved"
+        }
+      },
+      "checks": "Checked revised text placement on 11, 17, 19, 34, 37, 43–45 and 49. On 19 checked partial fractions and cancellation two terms apart. On 43 use x = −1/5 to obtain ln(2/3) ≈ −0.4055. On 9 corrected 11921/77044 to 0.155 to three significant figures. On 37 the limit is 3/2. Checked convergence including −1/3 and excluding 1/3 on 41, and coefficients 2/3 and −1/8 on 46. Separated subparts on 11, 13, 21 and 30. Retested the live logarithm model on 30 in both input modes."
+    },
+    "teaching-lesson-viewer.html?book=further-core-pure-2&chapter=5&slide=1": {
+      "title": "Polar coordinates",
+      "sourceSha256": "e225e501350fceba1772165218445ed17a3c1e213de247bd0d83cd8369d19c40",
+      "textbookSha256": "a90490d1866673aa85829fa6738be32beacba49069328edbb9d9b81f1550813d",
+      "screenSlides": "1–50",
+      "a4SheetsPerEdition": "1–25",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 111,
+        "steps": 111
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {
+        "13": "pjhujytg",
+        "29": "sh6ctqrv"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/core-pure-2/chapter-05.json",
+          "sha256": "b2b7eb2f09c6230a41443234a491b53468cd6a9cad6dcf8bdf55e75a494bb677",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch05_Polar_Coordinates.pdf",
+          "sha256": "e9830fda389e1ff325299c775c1ae8f51e1cf40ffbe1309adc1cd8fcdfc50996",
+          "status": "previously reviewed"
+        },
+        "solutions": {
+          "path": "resources/solutions/further-core-pure-2/CorePure2_Ch05_Polar_Coordinates SOLUTIONS.pdf",
+          "sha256": "45efac5bb7d2544b9c1408fa52c6f59debe2388174bad27812b9d168406cc5cd",
+          "status": "approved"
+        }
+      },
+      "checks": "Compared revisions with the reviewed edition. On 13 checked the radii 2a, a, 0, a and 2a and the rolling coin construction with its linked table. On 29 the polar area is πa²/16."
+    },
+    "v026-lesson-viewer.html?book=further-core-pure-2&chapter=6&slide=1": {
+      "title": "Hyperbolic functions",
+      "sourceSha256": "be78fdae159dcb01d2e3ecc04652f76536d84737fcbf2f3833c6d91218e0e0d4",
+      "textbookSha256": "5ada87b591b3eeaef06ec4e45beedff7382a643a0ff57fdc5d8f3c09afae9778",
+      "screenSlides": "1–80",
+      "a4SheetsPerEdition": "1–40",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 165,
+        "steps": 165
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {
+        "9": "yurchtwh"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        73,
+        74,
+        75,
+        76,
+        78,
+        79,
+        80
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/core-pure-2/chapter-06.json",
+          "sha256": "9619ee4a4021ae5c897692946e59ad5a9087f292e378aa8338f94449124100fa",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch06_Hyperbolic_Functions.pdf",
+          "sha256": "05df7deeb7005cf248b43fcf59d9a458b4e001778785740df4fcedeef5826a28",
+          "status": "pending"
+        },
+        "solutions": {
+          "path": "resources/solutions/further-core-pure-2/CorePure2_Ch06_Hyperbolic_Functions SOLUTIONS.pdf",
+          "sha256": "0a564b17e999d192bd920400348c02def8100f93d69adae2687fb81588a13f41",
+          "status": "approved"
+        }
+      },
+      "checks": "Checked inverse hyperbolic notation on 35 and 62. Restored the derivative in part (a) on 37 and distinguished the summation index from its upper limit. Checked both signs and domains on 16 and 25–32 including −1.534 and 0.148 on 32. On 54 the coefficient of x⁸ is 1/2520. On 65 supplied the substitution, transformed limits and evaluation 18(√5 + 1). Checked definite integrals 0.824 on 71, 0.360 on 75 and the area 7 ln 6 − 10 on 79.",
+      "classroomNote": "On 16 read arcosh x as inverse hyperbolic cosine. On 37 work part (a) separately and use the same index throughout the infinite sum."
+    },
+    "v026-lesson-viewer.html?book=further-core-pure-2&chapter=7&slide=1": {
+      "title": "Methods in differential equations",
+      "sourceSha256": "62fd9860e6d26e405d62a9f2e098df343a501034d832a10f6d8f00f391f0ae2e",
+      "textbookSha256": "fb3484c44e376178c04dcccc687d639edbd422491b09db3fa6646c5522ee06bf",
+      "screenSlides": "1–79",
+      "a4SheetsPerEdition": "1–40",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 145,
+        "steps": 145
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {
+        "7": "xazdk4ye"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        48,
+        49,
+        50,
+        53,
+        54,
+        55,
+        56,
+        58,
+        60,
+        61,
+        63,
+        65,
+        67,
+        68,
+        69,
+        71,
+        72,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/core-pure-2/chapter-07.json",
+          "sha256": "a29065e7d97aecbb5d6124e7ce3714945360b8b3c2e036e1be846a657bc9e161",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch07_Methods_In_Differential_Equations.pdf",
+          "sha256": "c6315b23c542e7705da3fd0f61804070b1a52e385447c781d8bfbf6d850e7cb2",
+          "status": "approved"
+        },
+        "solutions": {
+          "path": "resources/solutions/further-core-pure-2/CorePure2_Ch07_Methods_In_Differential_Equations SOLUTIONS.pdf",
+          "sha256": "c581c4fcb286d537012223d74b77e467cd099498ecc71d5552e920b1df4ec41a",
+          "status": "approved"
+        }
+      },
+      "checks": "Reviewed separable equations, integrating factors, auxiliary roots, resonant forcing and initial conditions. Substituted 38 transcribed solutions into their differential equations by symbolic differentiation, including both examples on 39, polynomial forcing on 48, the double root on 52 and the resonant solution on 77. Checked the maximum 2/(3√3) on 79."
+    },
+    "v026-lesson-viewer.html?book=further-core-pure-2&chapter=8&slide=1": {
+      "title": "Modelling with differential equations",
+      "sourceSha256": "1c8f6e330850c932414f8e168a09f2421f4af2c9c18e29eb92cf33d75d631c6f",
+      "textbookSha256": "4de2559e05053490d5af87a15338a110e34ad9a44ce1f3778ce787af4bc42eea",
+      "screenSlides": "1–55",
+      "a4SheetsPerEdition": "1–28",
+      "interaction": {
+        "gatedClicks": 0,
+        "clicks": 102,
+        "steps": 102
+      },
+      "prerequisiteSlides": [],
+      "frameEdgeFlags": [],
+      "pearsonSlides": {
+        "11": "wmpmdjvb",
+        "30": "bcfrpdhz",
+        "33": "nrx9wy2e"
+      },
+      "reprintedSolutionPanels": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "files": {
+        "slides": {
+          "path": "resources/teaching/v003/core-pure-2/chapter-08.json",
+          "sha256": "cd9ff26078ca4bf6e049bfc6c5c08b33544f2dd191e59a27a13c5c851a4e304d",
+          "status": "approved"
+        },
+        "booklet": {
+          "path": "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch08_Modelling_With_Differential_Equations.pdf",
+          "sha256": "8a54d9c18c15f0ebd2c66f709a6ff6cbaa6d1f45b87ee32e61e3e43ccc030a1f",
+          "status": "pending"
+        },
+        "solutions": {
+          "path": "resources/solutions/further-core-pure-2/CorePure2_Ch08_Modelling_With_Differential_Equations SOLUTIONS.pdf",
+          "sha256": "b4a09a5808b6a2245aeb0419cfdc104dcd8436f62561914edf98b44ed53f387d",
+          "status": "approved"
+        }
+      },
+      "checks": "Checked units on 3 and model origins on 13 and 31. Symbolically substituted ten solutions for forced and unforced motion including both examples on 13. On 31 the initial displacement 1.5 gives 11.5 exp(−4) at t = 1. On 42 the signed displacement is −34.55 m. Checked 1092 bears on 44, extinction in 2018 on 47 and the limiting values 1875 and 625 on 53.",
+      "classroomNote": "On slide 13 question 2 measure x from equilibrium. The release point C has x = 0.4 m."
+    }
+  }
+}

@@ -1,3 +1,8 @@
+## Luisa v1.37
+
+- The 48 outstanding A Level chapters now have revised teaching slides and worked booklets. New diagrams, worked steps and separate answer reveals clarify the examples.
+- There are 98 new Pearson activity placements in the lesson body. Printed pupil files and page references are unchanged. Eighteen pupil editions remain amber for corrections at reprint.
+
 ## Luisa v1.36
 
 - Luisa checks shared diagrams once per build when preparing the offline catalogue. Each new build checks the diagrams again.

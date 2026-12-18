@@ -70,7 +70,11 @@
       width: width + "px",
       height: height + "px",
     });
-    e.textContent = label;
+    if (student) e.textContent = label;
+    else if (label && /^(?:\d+|[a-z](?=$|[.:)]|\()|\([a-z0-9]+\)|[ivx]+[.)]?$)/i.test(label.trim())) {
+      // Place the cue only after the worked panel has its final print fonts.
+      e.dataset.workedCue = label.trim();
+    }
     content.append(e);
   }
   function bounds(e) {
@@ -329,7 +333,7 @@
       const y = Math.min(...cells.map(b => b.y));
       const right = Math.max(...cells.map(b => b.x + b.w));
       const bottom = Math.max(...cells.map(b => b.y + b.h));
-      box(x, y, right - x, bottom - y, student ? area.label : "");
+      box(x, y, right - x, bottom - y, area.label);
     }
     if (student) {
       content.querySelectorAll("[data-answer-for]").forEach(answer => answer.remove());
@@ -359,7 +363,7 @@
       const bottom = Math.max(...rectangles.map(r => r.y + r.h));
       const cover = live.shapes.find(shape => shape.id === control);
       const caption = cover?.coverLabel || "";
-      const label = student ? caption.replace(/^Solution (?=(?:\d+)?\()/, "") : "";
+      const label = caption.replace(/^Solution (?=(?:\d+)?\()/, "");
       return {x, y, w: right - x, h: bottom - y, label};
     });
     for (const r of slots) {

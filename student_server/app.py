@@ -546,15 +546,26 @@ def create_app(overrides: dict | None = None) -> Flask:
             'pjhujytg sh6ctqrv suytyfqa urwjjsas '
             'vpnwpepr wfeqnxph xaqzuhfn xhqernjx '
             'xphszuzu yjytgwka zvaywx4c '
+            'BYu4u2d2 KAT9FdpA WF7yPthN Z3yBu2TB Zs2bTFk2 '
+            'a6rr5pka azzxSuYb bD9E5TEp bhap6tzn ebjvnes5 '
+            'fHEPKJQa gWcSsJNY ga2pemhh haB4G2nc kz6svtxe '
+            'mgq9zpkh nvk5yjuk pAkz57Tp q6BtnMYh qmjhcz3w '
+            'tbbrkvdm tfw3cxpa xXXCQ54n xzMzEAWr yNZUWxda '
         ).split()
-        teaching_frames = ' '.join(f'https://www.geogebra.org/material/iframe/id/{key}/' for key in teaching_materials)
+        def frames(keys):
+            return ' '.join(f'https://www.geogebra.org/material/iframe/id/{key}/' for key in keys)
+
+        teaching_frames = frames(teaching_materials)
+        v025_frames = frames('TUXGCSsu XWW4JtZH fcxb5Yne tv8BNv6S yg3U5cDh'.split())
+        v027_frames = frames('VKXP98mU f9svFrmA gvQ4j7uE vP6Z2jWE z335jHR2'.split())
         frame_policy = {
             **dict.fromkeys(('extensions.html', 'matrices-and-vectors.html', 'number-theory.html',
                              'quantitative-finance.html'),
                             "connect-src 'self' https://luisa-extension-library.pages.dev; "
                             "frame-src https://www.youtube-nocookie.com/embed/; "),
             'teaching-lesson-viewer.html': f"frame-src 'self' https://www.youtube-nocookie.com/embed/6dTyOl1fmDo https://www.youtube-nocookie.com/embed/5XNSXbFH4xY {complex_applet} {teaching_frames}; ",
-            'v027-lesson-viewer.html': f"frame-src 'self' {complex_applet}; ",
+            'v025-lesson-viewer.html': f"frame-src 'self' {v025_frames}; ",
+            'v027-lesson-viewer.html': f"frame-src 'self' {complex_applet} {v027_frames}; ",
             'pure1-native-viewer.html': "frame-src 'self' https://www.geogebra.org; ",
             'v026-lesson-viewer.html': "frame-src 'self' https://www.geogebra.org https://www.youtube-nocookie.com; ",
             'pure2-lesson-viewer.html': "frame-src 'self' https://www.geogebra.org https://www.youtube-nocookie.com; ",
