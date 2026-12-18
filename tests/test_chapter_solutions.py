@@ -101,3 +101,22 @@ class ChapterSolutions(unittest.TestCase):
                     self.assertEqual(progress.count(f'<a href="{url}">Solutions</a>'), 1)
         self.assertEqual(len(seen), 62)
         self.assertEqual(sum(r['solutions']['pages'] for r in evidence.values()), 1520)
+
+    def test_review_status_matches_the_shipped_file(self):
+        import html
+        from scripts.release.report import colour_resource_links
+
+        report = colour_resource_links((ROOT / 'development-progress.html').read_text(), ROOT)
+        approvals = json.loads((ROOT / 'docs/evidence/teaching-resource-reviews.json').read_text())
+        for label in ('pure', 'applied'):
+            evidence = json.loads((ROOT / f'docs/evidence/v137-{label}.json').read_text())
+            self.assertFalse(evidence['reviews'].keys() & evidence['pending'].keys())
+            for group, status in [('reviews', 'Reviewed'), ('pending', 'Awaiting review')]:
+                for href, row in evidence[group].items():
+                    # Later releases may replace the reviewed file or reprint a correction.
+                    live_hash = hashlib.sha256((ROOT / row['path']).read_bytes()).hexdigest()
+                    if row['sha256'] != live_hash:
+                        continue
+                    if group == 'pending':
+                        self.assertNotEqual(approvals.get(href, {}).get('sha256'), live_hash)
+                    self.assertIn(f'href="{html.escape(href)}" title="{status}"', report, href)
