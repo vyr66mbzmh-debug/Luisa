@@ -1,0 +1,21 @@
+% Run latex on this file, then dvisvgm --no-fonts --exact.
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[tikz,border=4pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=7mm,y=7mm,thick,>=Stealth]
+  \definecolor{navy}{HTML}{183957}
+  \definecolor{route}{HTML}{1760A6}
+  \draw[navy,->] (0,-4.5) -- (0,1.95) node[above] {N};
+  \draw[navy,->] (-.6,0) -- (7.4,0) node[right] {E};
+  \draw[navy,dashed,->] (6,-4) -- (6,1.2) node[above] {N};
+  \coordinate (A) at (2,1);
+  \coordinate (B) at (6,-4);
+  \draw[navy,->] (0,0) -- (A);
+  \draw[navy,->] (0,0) -- (B);
+  \draw[route,very thick,->] (A) -- (B);
+  \fill[navy] (0,0) circle (1.5pt) node[below left] {$O$};
+  \fill[navy] (A) circle (1.5pt) node[above right] {Boat};
+  \fill[navy] (B) circle (1.5pt) node[below] {Buoy};
+\end{tikzpicture}
+\end{document}
