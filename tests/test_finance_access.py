@@ -24,6 +24,19 @@ class FinanceAccess(unittest.TestCase):
                              ('luisa.test.' + category, PasswordHasher().hash(self.password), category))
         self.pupil = site.pupil('99991', 'TEST', self.password)
         self.teacher = self.login('teachers')
+        self.board = self.room_login()
+
+    def room_login(self):
+        with closing(sqlite3.connect(self.site.db_path)) as conn, conn:
+            conn.execute("INSERT OR IGNORE INTO staff_accounts(username,password_hash,force_change,category,content_access) "
+                         "VALUES('Room_ZZ',?,0,'rooms','teacher')", (PasswordHasher().hash(self.password),))
+            conn.execute("INSERT OR REPLACE INTO room_passwords(username,password_hash) VALUES('Room_ZZ',?)",
+                         (PasswordHasher().hash(self.password),))
+        client = self.site.app.test_client()
+        result = self.site.post_form(client, '/login?next=/finance-course.html',
+                                     dict(email='ZZ', password=self.password))
+        self.assertEqual(result.location, '/finance-course.html')
+        return client
 
     def login(self, category):
         self.site.client = self.site.app.test_client()
@@ -46,8 +59,8 @@ class FinanceAccess(unittest.TestCase):
                      't01/lesson.html', 'qf/boot.js'):
             self.resource(name)
             private = name.startswith(('teacher/', 'textbook/', 'resources-teacher'))
-            for client, status in [(signed_out,302),(self.teacher,200),
-                                   (self.pupil,404 if private else 200),(external,404 if private else 200)]:
+            for client, status in [(signed_out,302),(self.teacher,200),(self.board,200),
+                                   (self.pupil,404 if private and not name.endswith('-practice-teacher.pdf') else 200),(external,404 if private else 200)]:
                 with client.get(self.base + name + '?download=1', base_url=self.host) as response:
                     self.assertEqual(response.status_code, status, name)
                     if status == 200:
@@ -59,7 +72,7 @@ class FinanceAccess(unittest.TestCase):
         (self.root / finance.BOOK / 'booklets/chapter-02.pdf').symlink_to('../textbook/chapter-20.pdf')
         self.assertEqual(self.pupil.get(self.base+'booklets/chapter-02.pdf', base_url=self.host).status_code,404)
         self.resource('index.json',json.dumps({'chapters':[{'number':20}]}))
-        for client, staff in ((self.teacher,True),(self.pupil,False),(external,False)):
+        for client, staff in ((self.teacher,True),(self.board,True),(self.pupil,False),(external,False)):
             with client.get(self.base+'index.json',base_url=self.host) as response:
                 self.assertEqual('pdf' in response.json['chapters'][0],staff)
 
@@ -71,11 +84,28 @@ class FinanceAccess(unittest.TestCase):
         intro.mkdir()
         (intro/'index.json').write_text('{}')
         self.assertTrue(finance.available(self.root))
+        entry = '/finance-course.html'
+        self.assertEqual(self.site.app.test_client().get(entry, base_url=self.host).location,
+                         '/login?next=/finance-course.html')
+        for client in (self.teacher, self.board, self.pupil):
+            self.assertEqual(client.get(entry, base_url=self.host).location, self.base + 'index.html')
         with self.pupil.get(self.base+'index.html',base_url=self.host) as response:
             self.assertIn(b'Back to Quantitative Finance',response.data)
             self.assertIn(b'luisa-signout',response.data)
         self.assertFalse(finance.permitted(finance.INTRO,'textbook/chapter-01.pdf',True))
         self.assertTrue(finance.permitted(finance.INTRO,'t00/lesson.html',False))
+
+    def test_bound_room_and_worked_practice(self):
+        extract = 'teacher/t01-l2-chapter.pdf'
+        self.resource(extract)
+        with self.board.get(self.base + extract, base_url=self.host) as response:
+            self.assertEqual(response.status_code, 200)
+        self.board.delete_cookie('luisa_room_device',domain='ada.test')
+        self.assertNotEqual(self.board.get(self.base + extract,base_url=self.host).status_code, 200)
+        self.assertTrue(finance.permitted(finance.BOOK, 'teacher/t20-l3-practice-teacher.pdf', False, True))
+        for name in ('teacher/t20-l3-chapter.pdf','textbook/chapter-20.pdf',
+                     'resources-teacher.json','teacher/t20-l3-practice-teacher.pdf/../t20-l3-chapter.pdf'):
+            self.assertFalse(finance.permitted(finance.BOOK, name, False, True))
 
     def test_static_pack_exclusion(self):
         from scripts.luisa import reject_private_course
@@ -83,4 +113,11 @@ class FinanceAccess(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reject_private_course(prefix + 'index.json', b'{}')
         with self.assertRaises(ValueError):
-            reject_private_course('quantitative-finance.html', finance.CARD.encode())
+            reject_private_course('quantitative-finance.html', b'<a href="resources/teaching/v003/quant-finance/index.html">')
+
+
+class FinanceBackup(unittest.TestCase):
+    def test_encrypted_companion(self):
+        from pathlib import Path
+        import subprocess
+        subprocess.run(['node', str(Path(__file__).with_name('finance_backup.mjs'))], check=True)

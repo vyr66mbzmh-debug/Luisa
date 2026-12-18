@@ -303,7 +303,9 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         conn.commit()
         g.luisa_session = {'must_change': False}
         app.extensions['luisa_login_limiter'].succeeded(rate_key)
-        response = establish(token, url_for('index') + '#home' if valid['home_once'] else None)
+        course = url_for('private_asset', asset='finance-course.html')
+        destination = course if request.args.get('next') == course else None
+        response = establish(token, url_for('index') + '#home' if valid['home_once'] else destination)
         if new_cookie:
             response.set_cookie(cookie, new_cookie, secure=True, httponly=True, samesite='Strict',
                 max_age=31536000, path=app.config['SESSION_COOKIE_PATH'])

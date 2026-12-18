@@ -33,7 +33,7 @@ async function pin(id, name) {
 }
 const forbidden = url => !url.href.startsWith(self.registration.scope) ||
   (url.pathname !== new URL('room-client.js',self.registration.scope).pathname &&
-  /^(?:resources\/teaching\/v003\/quant-finance(?:-intro)?\/|maths-challenges(?:[/?]|$)|randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:[/?]|$)|logout(?:[/?]|$)|change-password|preferences|paper-history|class-activity(?:\.html|[/?]|$)|exam-classes|recent-chapters|session-status|teacher-(?:pack|status)|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length)));
+  /^(?:finance-course\.html(?:[?]|$)|resources\/teaching\/v003\/quant-finance(?:-intro)?\/|maths-challenges(?:[/?]|$)|randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:[/?]|$)|logout(?:[/?]|$)|change-password|preferences|paper-history|class-activity(?:\.html|[/?]|$)|exam-classes|recent-chapters|session-status|teacher-(?:pack|status)|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length)));
 const progressKey = new URL('room-progress', self.registration.scope).href;
 async function savedProgress() {
   if(liveProgress)return liveProgress;

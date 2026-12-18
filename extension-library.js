@@ -12,6 +12,9 @@
   const video = /^https:\/\/www\.youtube-nocookie\.com\/embed\/[a-zA-Z0-9_-]{11}(\?start=\d+)?$/;
   const main = document.querySelector('main');
   const cards = [...main.querySelectorAll('article')];
+  const finance = page === 'quantitative-finance' && !!main.querySelector('.finance-course');
+  // The original catalogue numbers its video before its lesson.
+  if (finance) cards.sort((a, b) => Number(!!a.querySelector('.lessonLink')) - Number(!!b.querySelector('.lessonLink')));
   const links = [...main.querySelectorAll('section:first-child .entry')];
   const make = (tag, text) => Object.assign(document.createElement(tag), {textContent: text || ''});
   const source = name => origin + '/files/' + name;
@@ -64,14 +67,15 @@
     const group = doc.groups.find(g => g.id === key);
     const list = main.querySelector('.episodes');
     const head = main.querySelector('.series-head');
+    if (!group && finance) return;
     if (!group) {
       head.querySelector('h1').textContent = 'Series unavailable';
       head.querySelector('p').textContent = 'Return to Extensions to see the current list.';
       list.replaceChildren();
       return;
     }
-    head.querySelector('h1').textContent = group.title;
-    if (key !== pages[1] || group.subtitle !== 'Six chapters from Essence of linear algebra') {
+    if (!finance) head.querySelector('h1').textContent = group.title;
+    if (!finance && (key !== pages[1] || group.subtitle !== 'Six chapters from Essence of linear algebra')) {
       head.querySelector('p').textContent = group.subtitle;
     }
     if (!pages.includes(key)) head.querySelector('img').src = 'assets/luisa/logo.png';
@@ -117,6 +121,7 @@
       }
       return card;
     });
+    if (finance) nodes.sort((a, b) => Number(!!b.querySelector('.lessonLink')) - Number(!!a.querySelector('.lessonLink')));
     // Do not reload an already playing embedded video on an unchanged visit.
     if (nodes.length !== list.children.length || nodes.some((el,i) => el !== list.children[i])) list.replaceChildren(...nodes);
   }

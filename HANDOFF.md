@@ -3,12 +3,16 @@
 <!-- LUISA-REPORT-HANDOFF v1.40 -->
 ## Luisa v1.40 handoff
 
-The school edition offers a Course entry above the existing Quantitative Finance video and interactive lesson. The public edition retains its existing resources.
+Open Quantitative Finance from either Luisa site. The animated market display cycles through six views. Below it, the Diffie–Hellman lesson and Bitcoin video sit under The mathematics of encryption.
 
-The school gateway checks sign-in and teacher permissions for each private file. Course materials stay on the school server and require an online connection.
+Pupils can open practice questions and worked solutions. ADA reserves original book extracts for teachers and rooms. The separate Cloudflare backup requires owner sign-in.
 
-See [issue #289](https://github.com/vyr66mbzmh-debug/Luisa/issues/289) for deployment and checks. Stage both private folders using the pinned private inventory. Verify direct links for each role, check the public build remains free of the pack and repeat classroom pen and touch checks on hardware. Keep the lesson content outside Git. Token counts unavailable.
+The two copies operate independently. Keep the backup encrypted and its credentials outside all deployments and Git. See [issue #289](https://github.com/vyr66mbzmh-debug/Luisa/issues/289) for role and direct-link checks. Physical classroom pen and touch checks remain outstanding. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
+
+## Course integration for #289
+
+The owner selected London to the world. Six local derivatives studies use the chosen compact orange header and three rows with smaller simulated figures. Keep Quantitative Finance as the course name and retain the Open course link. Under The mathematics of encryption place Diffie–Hellman first on the left and the video on the right. The terminal rotates through all six panels every four seconds with a short crossfade. The map and ticker run continuously. End the artwork at the ticker with no controls or captions below. Respect reduced motion. The mathematics of financial markets is the first heading. Keep all lesson material and both private manifests off the public site. Serve both formats of practice to pupils. Check the classroom binding before serving book extracts.
 
 ## Pending booklet work (separate from #289)
 

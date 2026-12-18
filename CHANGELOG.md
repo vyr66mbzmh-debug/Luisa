@@ -1,7 +1,7 @@
 ## Luisa v1.40
 
-- The school edition offers a Course entry above the existing Quantitative Finance video and interactive lesson. The public edition retains its existing resources.
-- The school gateway checks sign-in and teacher permissions for each private file. Course materials stay on the school server and require an online connection.
+- Open Quantitative Finance from either Luisa site. The animated market display cycles through six views. Below it, the Diffie–Hellman lesson and Bitcoin video sit under The mathematics of encryption.
+- Pupils can open practice questions and worked solutions. ADA reserves original book extracts for teachers and rooms. The separate Cloudflare backup requires owner sign-in.
 
 ## Luisa v1.39
 

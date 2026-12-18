@@ -9498,13 +9498,14 @@
     },
     {
       "id": "P140-02",
-      "scope": "Quantitative Finance on ADA",
-      "requirement": "Place Course first on the school Quantitative Finance page when installed. Retain the video and interactive lesson.",
+      "scope": "Quantitative Finance on ADA and Cloudflare",
+      "requirement": "Place the approved Quantitative Finance course entry first on both editions. Retain the video and interactive lesson.",
       "priority": "P1",
       "origin": "Owner, GitHub issue #289",
       "implementation": "implemented",
       "verification": "agent_checked",
       "acceptance": [
+        "Use the selected London to the world artwork, including the Bank of England, animated global trading routes, candlesticks and price ticker. Cycle through all six derivatives panels every four seconds. Transition only the terminal while the London scene and ticker continue. End the course artwork at the ticker. Omit pause, selectors and captions underneath. Respect the system reduced-motion preference. Use the compact width and orange heading of the sterling desk, the three stacked rows of the currency watch, smaller figures, animated curves and linked simulated values. Under The mathematics of encryption, show the existing Diffie–Hellman lesson on the left and the video on the right. Stack the lesson first on small screens. Keep this section clearly separate from the course. Keep the official course title Quantitative Finance on the artwork and Open course as the action. Avoid repeating the course name. Use the existing subtitle The mathematics of financial markets as the heading above it. Preserve the spiral logo, video and encryption lesson. Provide a reduced-motion view.",
         "Show the owner a local preview before publication. Keep the shared banner, chevron and original lesson wording. Use British English for additions.",
         "Check the opening lesson followed by topics 1 to 20, document links, reveals and navigation. Record physical pen and board touch separately."
       ],
@@ -9514,15 +9515,15 @@
     },
     {
       "id": "P140-03",
-      "scope": "Quantitative Finance on ADA",
-      "requirement": "Serve the private course exclusively from the authenticated school gateway. Keep all pack contents out of Git and public builds.",
+      "scope": "Quantitative Finance on ADA and Cloudflare",
+      "requirement": "Serve the school course through ADA with role checks. Provide a separately authenticated, encrypted owner backup on Cloudflare. Do not put course files in Git or the public site.",
       "priority": "P1",
       "origin": "Owner, GitHub issue #289",
       "implementation": "implemented",
       "verification": "agent_checked",
       "acceptance": [
-        "Use the private release inventory and verify every file. Verify signed-out redirects and direct teacher-only URL refusals for pupils, rooms and non-teachers. Check teacher access separately.",
-        "Exclude teaching files and teacher metadata from offline storage, public artefacts and shared catalogues. Check Cloudflare has no Course entry. Run the gate and independent review before deployment."
+        "Use the private release inventory and verify every file. Verify signed-out redirects. Share all practice sheets and worked practice with pupils. Restrict original book extracts and their catalogue to teachers and authenticated rooms, including on direct requests.",
+        "Exclude teaching files and teacher metadata from offline storage, public artefacts and shared catalogues. Neither course entry may depend on the other host. Test the separate Cloudflare backup with ADA blocked and verify that unauthenticated requests cannot read any lesson or textbook files. Run the gate and independent review before deployment."
       ],
       "evidence": [
         "GitHub issue #289"

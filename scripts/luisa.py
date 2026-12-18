@@ -105,7 +105,7 @@ def source_files(root=ROOT, text_only=False):
 
 
 def reject_private_course(name, content):
-    # Static editions must never acquire the online school pack or its entry.
+    # Static editions can link to the sign-in route, never to private files.
     if ({'quant-finance', 'quant-finance-intro', 'quant-finance-fingerprint.json'} & set(Path(name).parts)
             or (name == 'quantitative-finance.html' and
                 (b'qf-entry' in content or b'/quant-finance/index.html' in content))):
@@ -457,6 +457,10 @@ def build(root=ROOT, output=None, profile='owner'):
         if not is_public(name):
             continue
         reject_private_course(name, content)
+        if name == 'quantitative-finance.html' and profile == 'owner':
+            # The public owner edition is not authentication. Use a separate locked site.
+            content = content.replace(b'href="finance-course.html"',
+                                      b'href="https://luisa-finance-ec7431.pages.dev/"')
         if name == 'extensions.html' and profile == 'owner' and release.get('challengesOrigin'):
             content = owner_challenges_entry(content, release['challengesOrigin'])
         if name in LIBRARY_PAGES:
