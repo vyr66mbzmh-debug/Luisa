@@ -81,21 +81,35 @@ def generate(root, entries, version):
                 path=local(url,(str(Path(name).parent),'',))
                 if not path:raise ValueError('Unresolved offline stylesheet dependency: '+name+' -> '+url)
                 shared.add(path)
+    # Only share direct edges within one build. Never retain a previous
+    # release's answers, a failed lookup, or a partially traversed cycle.
+    dependencies = {}
+
+    def asset_links(name, suffix):
+        if name in dependencies:
+            return dependencies[name]
+        links = {}
+        content=(root/name).read_text()
+        urls=re.findall(r'(?:src|href)=["\']([^"\']+)',content) if suffix=='.svg' else re.findall(r'url\(["\']?([^\)"\']+)',content)
+        for url in urls:
+            if url.startswith(('data:','#')):continue
+            dependency=local(url,(str(Path(name).parent),'',))
+            if not dependency:raise ValueError('Unresolved nested offline dependency: '+name+' -> '+url)
+            links[dependency] = None
+        dependencies[name] = tuple(links)
+        return dependencies[name]
+
     def close_assets(names):
-        visited=set();pending=list(names)
+        pending = list(names)
         while pending:
-            name=pending.pop()
-            if name in visited:continue
-            visited.add(name)
-            suffix=Path(name).suffix
-            if suffix not in {'.svg','.css'}:continue
-            content=(root/name).read_text()
-            urls=re.findall(r'(?:src|href)=["\']([^"\']+)',content) if suffix=='.svg' else re.findall(r'url\(["\']?([^\)"\']+)',content)
-            for url in urls:
-                if url.startswith(('data:','#')):continue
-                dependency=local(url,(str(Path(name).parent),'',))
-                if not dependency:raise ValueError('Unresolved nested offline dependency: '+name+' -> '+url)
-                if dependency not in names:names.add(dependency);pending.append(dependency)
+            name = pending.pop()
+            suffix = Path(name).suffix
+            if suffix not in {'.svg', '.css'}:
+                continue
+            for dependency in asset_links(name, suffix):
+                if dependency not in names:
+                    names.add(dependency)
+                    pending.append(dependency)
         return names
     shared=close_assets(shared)
     # Use the same print destinations as the skill library, including Edexcel-only topics.

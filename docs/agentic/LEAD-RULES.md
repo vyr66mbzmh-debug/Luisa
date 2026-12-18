@@ -8,3 +8,9 @@
 7. Verify live release manifest and actual changed destinations; restore prior checked artifact if release fails. A commit/push/deploy-start is not publication.
 8. Update requirements/evidence, roadmap, owner actions, usage and HANDOFF.md at state changes. Final report only claims measured progress.
 9. Stop on explicit pause/completion/genuine blocker/limit with a recoverable checkpoint. No new schedules, extra features or account-credit use without current instruction.
+
+## Efficiency work
+
+For a bounded task, run `python3 scripts/release/brief.py EFF-03 EFF-04` with the applicable IDs. Check the issue for owner changes. See the task table in `docs/requirements/EFFICIENCY.md` for escalation guidance. Use scripts for mechanical checks and polling. Keep full logs outside the checkout and read the summary or failing test first. Use a smaller available model for routine work only after testing it against accepted examples. Escalate shared code, access rules and uncertain maths to a reasoning model. Record model and usage with `scripts/usage.py`. Do not change account defaults.
+
+After checking all three artifacts, run `python3 scripts/release/footprint.py dist dist-staff dist-student`. File counts and logical bytes include aliases. Allocated blocks count hard links once and can overstate exclusive use on copy-on-write volumes. Never infer that a matching hash grants permission to remove another edition or a recovery copy.

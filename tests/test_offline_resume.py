@@ -20,6 +20,7 @@ class Cache {
 async function run(kind){
  const stores=new Map(),requests=[],messages=[];
  const caches={open:async k=>{if(!stores.has(k))stores.set(k,new Cache());return stores.get(k)},keys:async()=>[...stores.keys()],delete:async k=>stores.delete(k)};
+ caches.match=async (key,{cacheName})=>stores.get(cacheName)?.match(key);
  const bodies=kind==='quota'?{'saved.js':'x'.repeat(400),'missing.js':'y'.repeat(200)}:{'bundle.js':'valid'};
  const files={};for(const [path,body]of Object.entries(bodies))files[path]={bytes:Buffer.byteLength(body),sha256:Buffer.from(await webcrypto.subtle.digest('SHA-256',Buffer.from(body))).toString('hex')};
  const pack={device:'teacher-AL',revision:'one',htmlTransform:'a'.repeat(64),files};
@@ -36,6 +37,29 @@ async function run(kind){
  for(const [path,body]of Object.entries(bodies))assert.equal(await(await stage.match('https://test/'+path)).text(),body);
  assert.deepEqual(requests,['https://test/teacher-pack','https://test/'+(kind==='quota'?'missing.js':'bundle.js')]);
  assert(messages.some(x=>x.text.includes('latest version downloaded')));
+ // Model a delayed callback issuing reads and a pin after sign-out.
+ context.oldGeneration={name,files};
+ await vm.runInContext('clear()',context);
+ await vm.runInContext(`(async()=>{
+   await state();await savedProgress();await readPin('c');
+   await saved(oldGeneration,new URL('https://test/bundle.js'));
+   await pin('c',oldGeneration.name);
+ })()`,context);
+ assert.deepEqual(await caches.keys(),[],'late callbacks must not recreate a signed-out cache');
+ // A stale tab can wake a fresh worker after sign-out. Neither a denied
+ // request nor an offline retry may allocate a progress cache.
+ for(const denied of [true,false]){
+   const handlers={};
+   const fresh={...context,self:{...context.self,addEventListener:(key,fn)=>handlers[key]=fn},
+     fetch:async()=>{if(denied)return new Response(null,{status:401});throw Error('offline')}};
+   vm.createContext(fresh);
+   vm.runInContext(fs.readFileSync('student_server/room-sw.js','utf8'),fresh);
+   let task;
+   handlers.message({data:{type:'room-update',automatic:true},source:{id:'c'},waitUntil:p=>task=p});
+   await task;
+   assert.match(messages.at(-1).text,denied?/Sign in/:/reconnect/);
+   assert.deepEqual(await caches.keys(),[],'no persistent status until admitted');
+ }
 }
 (async()=>{await run('staged');await run('active');await run('quota')})().catch(e=>{console.error(e);process.exit(1)});
 """

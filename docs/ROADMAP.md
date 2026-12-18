@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Faster offline preparation and smaller builds v1.36
+
+See [issue #280](https://github.com/vyr66mbzmh-debug/Luisa/issues/280) for scope, checks and follow-up work.
+
 ## Question order and offline updates v1.35
 
 See [issue #277](https://github.com/vyr66mbzmh-debug/Luisa/issues/277) for paper ordering, offline recovery, reporting and deployment checks.

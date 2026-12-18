@@ -2,6 +2,17 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.35 -->
+## Luisa v1.35 handoff
+
+Pupils and teachers can choose As selected, Group by topic or By difficulty in one click. The preview follows the order shown in Your paper. By difficulty puts easier questions first, with fewer marks first within each level.
+
+Offline updates retry a refused file write using the verified download and keep saved progress.
+
+The release email includes Further Mechanics 1 and Further Statistics 1.
+
+See [issue #277](https://github.com/vyr66mbzmh-debug/Luisa/issues/277) for verification and publication evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.34 -->
 ## Luisa v1.34 handoff
 

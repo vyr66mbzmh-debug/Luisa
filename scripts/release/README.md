@@ -4,6 +4,8 @@ These tools take a reviewed change from a PR to a verified, archived and reporte
 
 | Script | Use |
 |---|---|
+| `brief.py` | Pass one to eight requirement IDs to get their current scope, acceptance and verification without loading the whole register |
+| `footprint.py` | Pass verified build directories from one clean revision to compare logical bytes, distinct content and disk blocks counted once per inode |
 | `private.py` | The only reader of `WORKSPACE.json` (`$LUISA_STATE_DIR` or `~/.local/share/luisa-agent-state`). Required key names, leak checks (`assert_no_private_values`), the private work folder, and SSH helpers (BatchMode, strict host keys) |
 | `connection_gate.py` | Read-only check before ADA SSH operations. Configure the approved private helper and follow OPS-071 in the release runbook. Recovery is always explicit. |
 | `doctor.py` | `luisa.py doctor`: read-only cold-start check. Prints PASS, MISSING (with the human action) or OPTIONAL |

@@ -13,15 +13,17 @@ let admissionEpoch = 0, requestedEpoch = 0;
 const livePins = new Map();
 let liveProgress;
 const pinUrl = id => new URL('room-pin/' + id, self.registration.scope).href;
+// A read must never recreate a cache deleted by a concurrent sign-out.
+// CacheStorage.match is read-only even if the named bucket no longer exists.
+const lookup = (cacheName, key) => caches.match(key, {cacheName});
 async function readPin(id) {
   if (!id) return null;
   if (livePins.has(id)) return livePins.get(id);
-  if (!(await caches.keys()).includes(metadata)) return null;
-  const response = await (await caches.open(metadata)).match(pinUrl(id));
+  const response = await lookup(metadata, pinUrl(id));
   return response ? response.text() : null;
 }
 async function pin(id, name) {
-  if (!id) return;
+  if (!id || revoked) return;
   livePins.set(id,name);
   try {
     await (await caches.open(metadata)).put(pinUrl(id),new Response(name));
@@ -35,8 +37,7 @@ const forbidden = url => !url.href.startsWith(self.registration.scope) ||
 const progressKey = new URL('room-progress', self.registration.scope).href;
 async function savedProgress() {
   if(liveProgress)return liveProgress;
-  if(!(await caches.keys()).includes(metadata))return null;
-  const r=await(await caches.open(metadata)).match(progressKey);return r?await r.json():null;
+  const r=await lookup(metadata, progressKey);return r?await r.json():null;
 }
 async function inform(text,retryable=false,persist=true) {
   const progress={text,retryable};
@@ -48,8 +49,7 @@ async function inform(text,retryable=false,persist=true) {
   for (const client of await self.clients.matchAll()) client.postMessage({type:'room-status',...progress});
 }
 async function state() {
-  if (!(await caches.keys()).includes(metadata)) return null;
-  const response = await (await caches.open(metadata)).match(marker);
+  const response = await lookup(metadata, marker);
   return response ? response.json() : null;
 }
 async function clear() {
@@ -59,7 +59,7 @@ async function clear() {
 async function lockPersonal() {
   admissionEpoch++;
   const current=await state();
-  if(current){
+  if(current && !revoked){
     const meta=await caches.open(metadata);
     // A full cache must never prevent locking an expired session. Removing
     // the pointer denies access while preserving bytes for re-admission.
@@ -124,7 +124,7 @@ function storageFailure(error,operation){
 async function generation(current,name){
  if(!current||current.locked)return null;
  if(!name||name===current.name)return current;
- const previous=await(await caches.open(metadata)).match(manifestKey(name));
+ const previous=await lookup(metadata,manifestKey(name));
  // Older clients pinned v1.30 caches directly, without a generation record.
  return previous?previous.json():{name,files:{}};
 }
@@ -133,8 +133,7 @@ async function saved(gen,url){
  const key=new URL(url);key.search='';key.hash='';
  const path=decodeURI(key.pathname.slice(prefix.length))||'index.html';
  if(gen.buckets&&!gen.files[path])return null;
- const cache=await caches.open(locationFor(gen,path));
- return cache.match(new URL(path,scope));
+ return lookup(locationFor(gen,path),new URL(path,scope));
 }
 async function pins(meta){
  const live=new Set((await self.clients.matchAll()).map(client=>client.id)),names=new Set();
@@ -149,7 +148,7 @@ async function pins(meta){
  }
  return names;
 }
-async function cleanup(meta,active,sources,stage){
+async function cleanup(meta,active,sources,stage,admitted){
  const pinned=await pins(meta),keep=new Map([[stage,new Set()]]),unknown=new Set();
  // A lock or missing pointer can hide the mapping of a still-open page.
  if(active?.locked||(!active&&pinned.size))return;
@@ -172,6 +171,7 @@ async function cleanup(meta,active,sources,stage){
  }
  for(const name of await caches.keys()){
   if(!name.startsWith(family)||!name.endsWith('-'+prefix)||name===metadata||unknown.has(name))continue;
+  admitted();
   if(!keep.has(name)){await caches.delete(name);continue;}
   const cache=await caches.open(name);
   for(const key of await cache.keys())if(!keep.get(name).has(key.url))await cache.delete(key);
@@ -207,7 +207,9 @@ async function update(queue=true) {
     admitted();
     if ([401,403].includes(response.status)) {
       if(personal&&response.status===401)await lockPersonal();else await clear();
-      await inform(personal?'Sign in to prepare offline resources':'Classroom approval required');return;
+      // A stale tab can wake a new worker after logout. A rejected
+      // admission must not recreate storage just to report status.
+      await inform(personal?'Sign in to prepare offline resources':'Classroom approval required',false,false);return;
     }
     if (!response.ok) throw Error('manifest');
     const pack=await response.json();
@@ -215,6 +217,7 @@ async function update(queue=true) {
     const device=family+pack.device+'-',transform=pack.htmlTransform||'legacy';
     operation='checking saved files';
     const current=await state();
+    admitted();
     if(current&&!current.name.startsWith(device)){
       // Do not let a new room/device inherit any earlier admission.
       await clear();updateRequested=true;requestedEpoch=admissionEpoch;return;
@@ -237,6 +240,7 @@ async function update(queue=true) {
     const locations=new Map(),stores=new Map();
     for(const candidate of await caches.keys()){
       if(!candidate.startsWith(device)||!candidate.endsWith('-'+prefix))continue;
+      admitted();
       const cache=await caches.open(candidate);stores.set(candidate,cache);
       for(const {url} of await cache.keys()){
         if(!locations.has(url))locations.set(url,[]);
@@ -271,7 +275,7 @@ async function update(queue=true) {
     // Reclaim obsolete entries before a write can fail. Only do this
     // after inventory and verification have identified all partial progress.
     operation='clearing obsolete files';
-    await cleanup(meta,current,sources,name);
+    await cleanup(meta,current,sources,name,admitted);
     admitted();
     operation='opening the download cache';
     const staged=await caches.open(name);
@@ -306,7 +310,8 @@ async function update(queue=true) {
     operation='saving the start page';
     const index=sources.get('index.html');
     if(index&&(!unchanged||!await staged.match(scope))){
-      const page=await(await caches.open(index)).match(new URL('index.html',scope));
+      const page=await lookup(index,new URL('index.html',scope));
+      admitted();
       await staged.put(scope,page);
     }
     admitted();
@@ -327,6 +332,7 @@ async function update(queue=true) {
     operation='checking the saved update';
     const present=new Map();
     for(const bucket of buckets){
+      admitted();
       const keys=await(await caches.open(bucket)).keys();
       present.set(bucket,new Set(keys.map(key=>key.url)));
     }
@@ -336,7 +342,14 @@ async function update(queue=true) {
     await meta.put(marker,Response.json(next));
     admitted();
     operation='tracking open pages';
-    for(const client of await self.clients.matchAll())if(!await readPin(client.id))await pin(client.id,name);
+    for(const client of await self.clients.matchAll()){
+      admitted();
+      if(!await readPin(client.id)){
+        admitted();
+        await pin(client.id,name);
+      }
+    }
+    admitted();
     await inform('Ready offline · latest version downloaded');
   } catch(error) {
     if(epoch!==admissionEpoch)return;
@@ -345,7 +358,7 @@ async function update(queue=true) {
       const detail=quotaRefusal(error)?' '+await storageDetail(error,failedFile,verifiedCount,packCount):'';
       if(epoch===admissionEpoch)await inform((current&&!current.locked?'Ready offline · ':'')+storageFailure(error,operation)+detail,true);
     }
-    else await inform(current&&!current.locked?'Ready offline · update will retry':'Download incomplete · reconnect to finish');
+    else if(epoch===admissionEpoch)await inform(current&&!current.locked?'Ready offline · update will retry':'Download incomplete · reconnect to finish',false,Boolean(current));
   } finally {
     working = false;
     if (updateRequested) { const retry=requestedEpoch===admissionEpoch;updateRequested = false;if(retry)await update(); }

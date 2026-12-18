@@ -401,6 +401,30 @@ def owner_challenges_entry(content, origin):
     return content.replace(start, f'<a class="entry" href="{href}">'.encode()).replace(end, b'</a>')
 
 
+def write_packaged_file(target, content, pdf_index):
+    """Reuse identical, final PDFs within one immutable edition only."""
+    info = {'sha256': hashlib.sha256(content).hexdigest(), 'bytes': len(content)}
+    if target.suffix.lower() == '.pdf':
+        previous = pdf_index.get(info['sha256'])
+        if previous is not None:
+            try:
+                os.link(previous, target)
+            except OSError:
+                # A filesystem or its hard-link count limit can prevent sharing.
+                # Never overwrite an existing link or a colliding destination.
+                if target.exists() or target.is_symlink():
+                    raise
+            else:
+                return info
+        else:
+            pdf_index[info['sha256']] = target
+        with target.open('xb') as stream:
+            stream.write(content)
+    else:
+        target.write_bytes(content)
+    return info
+
+
 def build(root=ROOT, output=None, profile='owner'):
     if profile not in {'owner', 'student', 'staff'}:
         raise ValueError('Unknown Luisa build profile')
@@ -415,6 +439,7 @@ def build(root=ROOT, output=None, profile='owner'):
     output.mkdir(parents=True, exist_ok=True)
     (output / '.luisa-build').write_text('Generated static artifact; safe to rebuild.\n')
     entries = {}
+    pdf_index = {}
     restricted_urls, restricted_hashes = student_restricted_pdfs(root) if profile == 'student' else (set(), set())
     release = json.loads((root / 'release.json').read_text())
     version = release['version']
@@ -463,8 +488,7 @@ def build(root=ROOT, output=None, profile='owner'):
             content = content.replace(b'</head>', tag.encode() + b'</head>', 1)
         target = output / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(content)
-        entries[name] = {'sha256': hashlib.sha256(content).hexdigest(), 'bytes': len(content)}
+        entries[name] = write_packaged_file(target, content, pdf_index)
     from print_downloads import prepare_print_downloads
     prepare_print_downloads(output, entries)
     if profile == 'owner':
