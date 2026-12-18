@@ -20,6 +20,10 @@ def capture(page, role):
         expect(header.locator('#luisa-picker-toggle')).to_be_visible()
     expect(page.locator('link[rel=manifest]')).to_have_count(1)
     expect(page.locator('link[rel=apple-touch-icon]')).to_have_count(1)
+    # DOMContentLoaded can precede the logo, tool PNGs and external SVG
+    # symbols on a cold connection. Wait for assets, not a fixed delay.
+    page.wait_for_load_state('load', timeout=45000)
+    header.evaluate('h=>Promise.all([...h.querySelectorAll("img")].map(i=>i.decode()))')
     assert header.evaluate("""h => {
       const style = getComputedStyle(h);
       return style.backgroundColor === 'rgb(16, 43, 67)' && style.borderBottomColor === 'rgb(189, 148, 80)'
