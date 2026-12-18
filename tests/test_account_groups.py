@@ -236,6 +236,13 @@ class AccountGroups(unittest.TestCase):
             self.assertEqual(image.mimetype, 'image/png')
             self.assertEqual(image.data, path.read_bytes())
             self.assertEqual(icon['sizes'], f'{size}x{size}')
+        for alias in ('/apple-touch-icon.png','/apple-touch-icon-precomposed.png'):
+            with client.get(alias, base_url='https://ada.test') as response:
+                self.assertEqual(response.mimetype, 'image/png')
+                self.assertEqual(response.data, Path('assets/luisa/icon-192.png').read_bytes())
+        login = client.get('/login', base_url='https://ada.test', environ_overrides={'SCRIPT_NAME':'/AL'})
+        self.assertIn(b'href="/AL/room.webmanifest"',login.data)
+        self.assertIn(b'href="/AL/room-app-icon/192.png"',login.data)
         self.assertEqual(client.get('/room-app-icon/193.png', base_url='https://ada.test').status_code, 404)
         for path in ('/content/questions.json','/assets/question.png','/question-bundle.js','/admin'):
             self.assertIn('/login', client.get(path, base_url='https://ada.test').location)

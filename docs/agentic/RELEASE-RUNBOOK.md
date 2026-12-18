@@ -115,3 +115,6 @@ Report connection status separately. After a fresh pass, inspect the active revi
 
 ## Usage limits
 On a usage limit, stop. Write the exact resume point to `<state>/v<vv>/PROGRESS.md` (branch, worktree, last completed step number, next command), and do not schedule wakeups or timers. The owner restarts the work. The next agent resumes from PROGRESS.md and this runbook.
+
+## Required for every release from v1.42
+Follow [the compatibility checklist](COMPATIBILITY.md) during B, E and F. Run the browser comparison against the preview and the published site. Include the results and physical coverage gaps in the GitHub release issue. Never substitute WebKit or viewport emulation for a claim of physical Safari or iiyama testing.

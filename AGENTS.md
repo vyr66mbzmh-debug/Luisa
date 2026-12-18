@@ -71,3 +71,6 @@ Show progress inside the relevant multi-stage answer or embedded activity. Offer
 
 ## Efficiency (EFF-01 to EFF-04)
 For public extension videos, links and files, use the private editor described in scripts/library/README.md. Do not release the application for a library-only change. Use scripts/library/measure.py for read-only aggregate measurements. Keep complete logs private and read concise results first. Prefer deterministic scripts for indexing, comparisons and file operations. Use a small model for routine metadata only when scripts cannot resolve it. Escalate ambiguous maths, permissions, shared code and failed validation to strong reasoning and independent review. See docs/requirements/EFFICIENCY.md for the task table. Do not change account-wide defaults. Keep preparation, printing and marking in private workspaces.
+
+## Global browser and device consistency
+For all releases follow UI-142, PWA-142 and QA-142 in docs/agentic/COMPATIBILITY.md. Share the canonical banner and installation artwork. Verify both deployments and record untested physical devices separately.

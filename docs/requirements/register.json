@@ -9558,6 +9558,57 @@
       "evidence": [
         "GitHub issue #293"
       ]
+    },
+    {
+      "id": "UI-142",
+      "scope": "Global, all future releases on ADA and Cloudflare",
+      "requirement": "Share the Luisa library banner, colours, type, navigation, logo, back behaviour and role-appropriate tools. Match Quantitative Finance to Teaching Resources. Preserve lesson controls and role permissions.",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #294",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "acceptance": [
+        "Share the Luisa library banner, colours, type, navigation, logo, back behaviour and role-appropriate tools. Match Quantitative Finance to Teaching Resources. Preserve lesson controls and role permissions.",
+        "Record real device coverage separately from emulation."
+      ],
+      "evidence": [
+        "GitHub issue #294",
+        "docs/agentic/COMPATIBILITY.md"
+      ]
+    },
+    {
+      "id": "PWA-142",
+      "scope": "Global, all future releases on ADA and Cloudflare",
+      "requirement": "Serve the actual Luisa Home Screen logo consistently, with valid install metadata and image fallbacks. Keep the finance journey inside the installed application on each host, independently, without adding passwords, leaking course files to Git or changing ADA entitlements.",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #294",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "acceptance": [
+        "Serve the actual Luisa Home Screen logo consistently, with valid install metadata and image fallbacks. Keep the finance journey inside the installed application on each host, independently, without adding passwords, leaking course files to Git or changing ADA entitlements.",
+        "Record real device coverage separately from emulation."
+      ],
+      "evidence": [
+        "GitHub issue #294",
+        "docs/agentic/COMPATIBILITY.md"
+      ]
+    },
+    {
+      "id": "QA-142",
+      "scope": "Global, all future releases on ADA and Cloudflare",
+      "requirement": "Compare rendered pages automatically at tablet, laptop, desktop and board sizes. For every release check Brave, Chrome and Safari on iPad, MacBook and Mac, and the established iiyama configuration, in browser and installed mode where supported. Include navigation, full screen, maths, keyboard, pen, touch, mouse and incremental offline updates. Distinguish automation from physical tests and record unavailable combinations.",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #294",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "acceptance": [
+        "Compare rendered pages automatically at tablet, laptop, desktop and board sizes. For every release check Brave, Chrome and Safari on iPad, MacBook and Mac, and the established iiyama configuration, in browser and installed mode where supported. Include navigation, full screen, maths, keyboard, pen, touch, mouse and incremental offline updates. Distinguish automation from physical tests and record unavailable combinations.",
+        "Record real device coverage separately from emulation."
+      ],
+      "evidence": [
+        "GitHub issue #294",
+        "docs/agentic/COMPATIBILITY.md"
+      ]
     }
   ]
 }

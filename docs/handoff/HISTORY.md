@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.41 -->
+## Luisa v1.41 handoff
+
+Each Quantitative Finance lesson has one Practice chapter button. On ADA, pupils receive questions only. Teachers and signed-in rooms receive the version with answers.
+
+The separate Cloudflare course opens without a password and always offers the version with answers.
+
+Keep the two sites independent. Test each practice link and verify that ADA blocks pupil requests for worked practice PDFs. Retain the existing restrictions on original book extracts on ADA. See [issue #293](https://github.com/vyr66mbzmh-debug/Luisa/issues/293) for release evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.40 -->
 ## Luisa v1.40 handoff
 
