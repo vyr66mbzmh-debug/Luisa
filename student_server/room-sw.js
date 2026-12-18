@@ -207,7 +207,9 @@ async function update(queue=true) {
     admitted();
     if ([401,403].includes(response.status)) {
       if(personal&&response.status===401)await lockPersonal();else await clear();
-      await inform(personal?'Sign in to prepare offline resources':'Classroom approval required');return;
+      // A stale tab can wake a new worker after logout. A rejected
+      // admission must not recreate storage just to report status.
+      await inform(personal?'Sign in to prepare offline resources':'Classroom approval required',false,false);return;
     }
     if (!response.ok) throw Error('manifest');
     const pack=await response.json();
@@ -356,7 +358,7 @@ async function update(queue=true) {
       const detail=quotaRefusal(error)?' '+await storageDetail(error,failedFile,verifiedCount,packCount):'';
       if(epoch===admissionEpoch)await inform((current&&!current.locked?'Ready offline · ':'')+storageFailure(error,operation)+detail,true);
     }
-    else await inform(current&&!current.locked?'Ready offline · update will retry':'Download incomplete · reconnect to finish');
+    else if(epoch===admissionEpoch)await inform(current&&!current.locked?'Ready offline · update will retry':'Download incomplete · reconnect to finish',false,Boolean(current));
   } finally {
     working = false;
     if (updateRequested) { const retry=requestedEpoch===admissionEpoch;updateRequested = false;if(retry)await update(); }

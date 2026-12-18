@@ -46,6 +46,20 @@ async function run(kind){
    await pin('c',oldGeneration.name);
  })()`,context);
  assert.deepEqual(await caches.keys(),[],'late callbacks must not recreate a signed-out cache');
+ // A stale tab can wake a fresh worker after sign-out. Neither a denied
+ // request nor an offline retry may allocate a progress cache.
+ for(const denied of [true,false]){
+   const handlers={};
+   const fresh={...context,self:{...context.self,addEventListener:(key,fn)=>handlers[key]=fn},
+     fetch:async()=>{if(denied)return new Response(null,{status:401});throw Error('offline')}};
+   vm.createContext(fresh);
+   vm.runInContext(fs.readFileSync('student_server/room-sw.js','utf8'),fresh);
+   let task;
+   handlers.message({data:{type:'room-update',automatic:true},source:{id:'c'},waitUntil:p=>task=p});
+   await task;
+   assert.match(messages.at(-1).text,denied?/Sign in/:/reconnect/);
+   assert.deepEqual(await caches.keys(),[],'no persistent status until admitted');
+ }
 }
 (async()=>{await run('staged');await run('active');await run('quota')})().catch(e=>{console.error(e);process.exit(1)});
 """
