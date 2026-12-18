@@ -54,6 +54,26 @@ class PureReview(unittest.TestCase):
         for href, rec in records.items():
             self.assertEqual(rec['sha256'], digest(rec['path']), href)
 
+    def test_printed_answer_labels(self):
+        for entry in REVIEW['chapters']:
+            year, number = entry['year'], entry['number']
+            chapters = CATALOGUE[f'maths-pure-year-{year}']['chapters']
+            chapter = next(c for c in chapters if c['number'] == number)
+            deck = json.loads((ROOT / REVIEW['reviews'][chapter['slides']]['path']).read_bytes())
+            with pdf.open(ROOT / chapter['solutions']) as doc:
+                for n in entry['updatedWorkedPanels']:
+                    with self.subTest(year=year, chapter=number, panel=n):
+                        shapes = deck['slides'][n - 1]['shapes']
+                        slots = {s.get('answerFor') for s in shapes if not s.get('theoryReveal')}
+                        expected = [s['coverLabel'].rstrip('?') for s in shapes
+                                    if s['id'] in slots and s.get('coverLabel')]
+                        top = 413.25 * ((n - 1) % 2)
+                        panel = pdf.Rect(14, top + 34, 581, top + 415)
+                        blocks = doc[(n - 1) // 2].get_text('dict', clip=panel, flags=0)['blocks']
+                        actual = [s['text'].strip() for b in blocks for line in b['lines']
+                                  for s in line['spans'] if s['color'] == 0x425B70]
+                        self.assertCountEqual(actual, expected)
+
     def test_worked_pdfs(self):
         for record in REVIEW['pdfs']:
             with self.subTest(file=record['path']):

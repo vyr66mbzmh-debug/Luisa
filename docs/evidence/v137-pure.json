@@ -8,6 +8,7 @@
     "spaceAdvances": 3127,
     "pupilPages": 579,
     "workedPages": 586,
+    "workedLabels": 625,
     "workedPanels": 226,
     "geogebraPositions": 78,
     "reviewed": 59,
@@ -19,6 +20,7 @@
   ],
   "scope": "Local teaching checks for the 22 Pure chapters in the outstanding review queue. The release lead handles the combined build and published-site checks.",
   "checks": [
+    "Compared all 226 refreshed worked panels with the original answer captions. Restored 625 labels to match the numbered or named classroom controls. Checked placement against the existing printed ink and verified the final text extracted from each box.",
     "Mapped each numbered panel to its presentation source, including any grouped source slides. Compared tasks and references with the authored records and textbook material. Checked the mathematical deductions and figures described for each chapter. The mathematical checks sampled calculations in each chapter.",
     "Rendered initial and revealed states in Chrome at 1920 × 1080 and 1024 × 768. Checked visible text against the panel boundary, other text and concealed areas. Activated each answer independently after reset and used Space through complete sequences. Checked both states for exposed answers, failed images and maths errors. The chapter entries identify examples inspected visually in both editions.",
     "Opened every listed GeoGebra position in a live frame with mouse and emulated touch. Checked the graphics views after input, available numeric sliders, navigation and remounting. Separately checked the partner panel layout, reset, offline and print behaviour with a local frame fixture.",
@@ -813,7 +815,7 @@
     },
     "resources/solutions/maths-pure-year-1/Pure1_Ch01_Algebraic_Expressions SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch01_Algebraic_Expressions SOLUTIONS.pdf",
-      "sha256": "e4e16d0cbb1dffde3bf1a3634a025eebffb7ffb3c4c0d11bc45ceb6bd8ce81f9",
+      "sha256": "824b318871b49ab1c438fe9ff9a3d98f888cf76cb33ffb0c3d05bc196d617e94",
       "issue": 282
     },
     "resources/pure-year-1/v11/booklets/Pure1_Ch02_Quadratics.pdf": {
@@ -828,7 +830,7 @@
     },
     "resources/solutions/maths-pure-year-1/Pure1_Ch02_Quadratics SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch02_Quadratics SOLUTIONS.pdf",
-      "sha256": "6fa527cdce9d770ca6e0873f7a012e414963b67b833ed8b8720aeb0eac6d4d38",
+      "sha256": "131529ed77a14772f793c95dcdfc916b32b3d8171301eee1e35c9f14cef0674a",
       "issue": 282
     },
     "lesson-viewer.html?chapter=3&slide=1": {
@@ -838,7 +840,7 @@
     },
     "resources/solutions/maths-pure-year-1/Pure1_Ch03_Equations_And_Inequalities SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch03_Equations_And_Inequalities SOLUTIONS.pdf",
-      "sha256": "7392575632bffd5d3e04770bf481da904adecd7ff315fcf84de4946cbb2a6ee0",
+      "sha256": "658f39fac09bcb45dc62c0b6b38f9d7f6bb3bf9dfa6eafd47921dfa147530b1c",
       "issue": 282
     },
     "lesson-viewer.html?chapter=4&slide=1": {
@@ -848,7 +850,7 @@
     },
     "resources/solutions/maths-pure-year-1/Pure1_Ch04_Graphs_And_Transformations SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch04_Graphs_And_Transformations SOLUTIONS.pdf",
-      "sha256": "68bc870c77eeb96332f740f3a1f01de9398ce5164c0e5c876240c24122883795",
+      "sha256": "4dada3c2baf02e13ea241dbbd4294a9c95fd2be24a66681a3762941249c84659",
       "issue": 282
     },
     "resources/pure-year-1/v11/booklets/Pure1_Ch05_Straight_Line_Graphs.pdf": {
@@ -863,7 +865,7 @@
     },
     "resources/solutions/maths-pure-year-1/Pure1_Ch05_Straight_Line_Graphs SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch05_Straight_Line_Graphs SOLUTIONS.pdf",
-      "sha256": "01bcde73a4e92a2c801b875f2fea3e008b2d0d91a12367daace032dfd7005710",
+      "sha256": "b2fe660476e0ce0f70a6ae70ce3e1e531800021ca42e762f04678f9c999d1648",
       "issue": 282
     },
     "lesson-viewer.html?chapter=6&slide=1": {
@@ -873,7 +875,7 @@
     },
     "resources/solutions/maths-pure-year-1/Pure1_Ch06_Circles SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch06_Circles SOLUTIONS.pdf",
-      "sha256": "a7182c438524d9d9135274f99d7ad0eb8639532dc86850584e2cc7bc787657ff",
+      "sha256": "59595e65ec6d5047f35a32c1a42177f788d633de29dfaa41f4e72e8a212b6bea",
       "issue": 282
     },
     "resources/pure-year-1/v11/booklets/Pure1_Ch08_The_Binomial_Expansion.pdf": {
@@ -888,7 +890,7 @@
     },
     "resources/solutions/maths-pure-year-1/Pure1_Ch08_The_Binomial_Expansion SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch08_The_Binomial_Expansion SOLUTIONS.pdf",
-      "sha256": "1c9e8ea1816df61c858b7c76b4e4eb149418684d3b676123665f6e9aefca86f7",
+      "sha256": "490452c5551c2dea9c077df1c6b9cab66952072f4fb202c466ff01837d9f51d2",
       "issue": 282
     },
     "lesson-viewer.html?chapter=9&slide=1": {
@@ -898,7 +900,7 @@
     },
     "resources/solutions/maths-pure-year-1/Pure1_Ch09_Trigonometric_Ratios SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch09_Trigonometric_Ratios SOLUTIONS.pdf",
-      "sha256": "434647ee7a08a485d9862f4ae2432b954eace3295c0908a8e8b8e35e7d175d64",
+      "sha256": "a1dbe21303c5c67bf1c47a8ee08017b58ad00cd6be1f055aa11f74d6e4d2c526",
       "issue": 282
     },
     "resources/pure-year-1/v11/booklets/Pure1_Ch10_Trigonometric_Identities_And_Equations.pdf": {
@@ -913,7 +915,7 @@
     },
     "resources/solutions/maths-pure-year-1/Pure1_Ch10_Trigonometric_Identities_And_Equations SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch10_Trigonometric_Identities_And_Equations SOLUTIONS.pdf",
-      "sha256": "4eefab488775bb78c35fde9d2e7abc1a9c064e1aae210b66b298948d93ca5f81",
+      "sha256": "59367f245c9bacecb3829b3c819101266bca7f522de44e83af0d24d94348cc01",
       "issue": 282
     },
     "lesson-viewer.html?chapter=11&slide=1": {
@@ -923,7 +925,7 @@
     },
     "resources/solutions/maths-pure-year-1/Pure1_Ch11_Vectors SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch11_Vectors SOLUTIONS.pdf",
-      "sha256": "b420d0987b114166d7fa7d252a4270cbc0dd7c9f2ffca1743377f2c3e3178ae2",
+      "sha256": "68fa3c83510b4bb3ed087881d26cd9c5a0d8e2122d8bf183e4f0836c42e231b6",
       "issue": 282
     },
     "resources/pure-year-1/v11/booklets/Pure1_Ch12_Differentiation.pdf": {
@@ -938,7 +940,7 @@
     },
     "resources/solutions/maths-pure-year-1/Pure1_Ch12_Differentiation SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch12_Differentiation SOLUTIONS.pdf",
-      "sha256": "59f70175d6fa9dcdca01c87fedf35e5a516737cc03d78b4a7048343ba40a35d7",
+      "sha256": "98b73b75c45bb2306517fb95eb28428148676f94cfcb2b5e7984cb3753357c13",
       "issue": 282
     },
     "resources/pure-year-1/v11/booklets/Pure1_Ch13_Integration.pdf": {
@@ -953,7 +955,7 @@
     },
     "resources/solutions/maths-pure-year-1/Pure1_Ch13_Integration SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch13_Integration SOLUTIONS.pdf",
-      "sha256": "4f4b413c3f28b62657f7f84c2a349407aac36125c83fa726088a7fc586c981f3",
+      "sha256": "3023755ff9b856070daaa28225a05feabe6195c5736da4ac74288b87c37d1234",
       "issue": 282
     },
     "resources/pure-year-2/v12/booklets/Pure2_Ch02_Functions_And_Graphs.pdf": {
@@ -968,7 +970,7 @@
     },
     "resources/solutions/maths-pure-year-2/Pure2_Ch02_Functions_And_Graphs SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch02_Functions_And_Graphs SOLUTIONS.pdf",
-      "sha256": "8a739c3cea75c4973436b6a6673cd59db868e25ce7b487f37621617b02bc5522",
+      "sha256": "3257390e02f0b8a295c2c8637e4eb2f6d1965691b1366b5311d7630174191597",
       "issue": 282
     },
     "resources/pure-year-2/v12/booklets/Pure2_Ch03_Sequences_And_Series.pdf": {
@@ -983,7 +985,7 @@
     },
     "resources/solutions/maths-pure-year-2/Pure2_Ch03_Sequences_And_Series SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch03_Sequences_And_Series SOLUTIONS.pdf",
-      "sha256": "d131b0f402e7662487523eac3953584c10dac8d86ad2c4aac9adcce7a359955d",
+      "sha256": "76c4630ae730927e47c0cf0fc246be28b8f9aa7b62ce6368e113417966cfbb77",
       "issue": 282
     },
     "resources/pure-year-2/v12/booklets/Pure2_Ch05_Radians.pdf": {
@@ -998,7 +1000,7 @@
     },
     "resources/solutions/maths-pure-year-2/Pure2_Ch05_Radians SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch05_Radians SOLUTIONS.pdf",
-      "sha256": "44761c6ad0dd33eb3e51db10e0837e0fbe39c3b1c911e9d1f193c39b54b20c02",
+      "sha256": "45af2e3c51b4fb40c421db6e9088fbb21d7bd9b0648ef4984c9c6c53a99be5a8",
       "issue": 282
     },
     "resources/pure-year-2/v12/booklets/Pure2_Ch06_Trigonometric_Functions.pdf": {
@@ -1013,7 +1015,7 @@
     },
     "resources/solutions/maths-pure-year-2/Pure2_Ch06_Trigonometric_Functions SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch06_Trigonometric_Functions SOLUTIONS.pdf",
-      "sha256": "3ad114972cb2c4b89af5d5ce7a13470027e808078045563b627822eac358f7a3",
+      "sha256": "e992416807e628a12a3229220cdb417fb8bb889000b638ceff8f5aebe10c87e8",
       "issue": 282
     },
     "resources/pure-year-2/v12/booklets/Pure2_Ch07_Trigonometry_And_Modelling.pdf": {
@@ -1028,7 +1030,7 @@
     },
     "resources/solutions/maths-pure-year-2/Pure2_Ch07_Trigonometry_And_Modelling SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch07_Trigonometry_And_Modelling SOLUTIONS.pdf",
-      "sha256": "e255193c7f2a9d7fbbdd7c95421673da2b6355114afff7270875a902eb377041",
+      "sha256": "4ac33e7a2bcbbe5b260dafa7f5d2dbdc206b0b2e3f63fd73100ad8148a8a93b8",
       "issue": 282
     },
     "teaching-lesson-viewer.html?book=maths-pure-year-2&chapter=8&slide=1": {
@@ -1038,7 +1040,7 @@
     },
     "resources/solutions/maths-pure-year-2/Pure2_Ch08_Parametric_Equations SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch08_Parametric_Equations SOLUTIONS.pdf",
-      "sha256": "08c4075025be3af06d0f8c20fdac3b04d028d592e4c0ff033d8dd39c17e4f15b",
+      "sha256": "daea5c52cbe6624016b75e3cf5c3ad9cd873af32a2bd236c70959b48849df7c8",
       "issue": 282
     },
     "resources/pure-year-2/v12/booklets/Pure2_Ch09_Differentiation.pdf": {
@@ -1053,7 +1055,7 @@
     },
     "resources/solutions/maths-pure-year-2/Pure2_Ch09_Differentiation SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch09_Differentiation SOLUTIONS.pdf",
-      "sha256": "84480ad3e90247c44c887698c7e1b25821daf4bfdab13b6d7959a4834fb09ad4",
+      "sha256": "d5a8ea640ca739040ca3b4eece90e0249179c004c394b956ab004d13d128b230",
       "issue": 282
     },
     "v026-lesson-viewer.html?book=pure-year-2&chapter=10&slide=1": {
@@ -1063,7 +1065,7 @@
     },
     "resources/solutions/maths-pure-year-2/Pure2_Ch10_Numerical_Methods SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch10_Numerical_Methods SOLUTIONS.pdf",
-      "sha256": "10094a538fbb44a31fb28a14c8159c355decef233130345555ef88f802b546c5",
+      "sha256": "a680306a966bfb97b49deadb3158a84ae313c9e8638b3fbedfaa014861f1dd4a",
       "issue": 282
     },
     "resources/pure-year-2/v12/booklets/Pure2_Ch11_Integration.pdf": {
@@ -1078,7 +1080,7 @@
     },
     "resources/solutions/maths-pure-year-2/Pure2_Ch11_Integration SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch11_Integration SOLUTIONS.pdf",
-      "sha256": "a4cfcb9a6c7b3f8c91884de17cd0d773c49172897008b4e72ec68fccf1ecdecf",
+      "sha256": "1d9bb81e32dfdfae84806743638f77a56df2e40117bc0fc766bcfaf3408073fb",
       "issue": 282
     },
     "resources/teaching/v003/pure-year-2/booklets/Pure2_Ch12_Vectors.pdf": {
@@ -1093,7 +1095,7 @@
     },
     "resources/solutions/maths-pure-year-2/Pure2_Ch12_Vectors SOLUTIONS.pdf": {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch12_Vectors SOLUTIONS.pdf",
-      "sha256": "229e3344420b1b740b8b578161c8cbf0c2f1ccd47dfd372f0e87776888a7c514",
+      "sha256": "2b2d79d7870db4f082f91a95f3f4c4a1361f973faac2b4ff505acf1a49da957b",
       "issue": 282
     }
   },
@@ -1181,133 +1183,133 @@
     {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch01_Algebraic_Expressions SOLUTIONS.pdf",
       "before": "a444c413bd1d168515bed75fa65e9242bbba01b360d9262acc469971bac103e0",
-      "after": "e4e16d0cbb1dffde3bf1a3634a025eebffb7ffb3c4c0d11bc45ceb6bd8ce81f9",
+      "after": "824b318871b49ab1c438fe9ff9a3d98f888cf76cb33ffb0c3d05bc196d617e94",
       "pages": 16
     },
     {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch02_Quadratics SOLUTIONS.pdf",
       "before": "873de18f195858936c6a0ae4d742858525413ffb5c82b1f24bc62995b41320e9",
-      "after": "6fa527cdce9d770ca6e0873f7a012e414963b67b833ed8b8720aeb0eac6d4d38",
+      "after": "131529ed77a14772f793c95dcdfc916b32b3d8171301eee1e35c9f14cef0674a",
       "pages": 25
     },
     {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch03_Equations_And_Inequalities SOLUTIONS.pdf",
       "before": "48761aabbddf5531fa190c2004787a24043b6848fe3a842dc249ce1fec369804",
-      "after": "7392575632bffd5d3e04770bf481da904adecd7ff315fcf84de4946cbb2a6ee0",
+      "after": "658f39fac09bcb45dc62c0b6b38f9d7f6bb3bf9dfa6eafd47921dfa147530b1c",
       "pages": 16
     },
     {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch04_Graphs_And_Transformations SOLUTIONS.pdf",
       "before": "4d22a1b2946d6bc556692ec872755790cf59eb384fb7b1037470ea3be8595d5e",
-      "after": "68bc870c77eeb96332f740f3a1f01de9398ce5164c0e5c876240c24122883795",
+      "after": "4dada3c2baf02e13ea241dbbd4294a9c95fd2be24a66681a3762941249c84659",
       "pages": 24
     },
     {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch05_Straight_Line_Graphs SOLUTIONS.pdf",
       "before": "f73addfb4c8798971b5bbbd98e3a6b0a05a340fec1d7bd5b49aa87b9b6ee15e7",
-      "after": "01bcde73a4e92a2c801b875f2fea3e008b2d0d91a12367daace032dfd7005710",
+      "after": "b2fe660476e0ce0f70a6ae70ce3e1e531800021ca42e762f04678f9c999d1648",
       "pages": 25
     },
     {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch06_Circles SOLUTIONS.pdf",
       "before": "e79092556036f30090f22db55dbe93e0ddf4846e55fb7a778b893953a543a75a",
-      "after": "a7182c438524d9d9135274f99d7ad0eb8639532dc86850584e2cc7bc787657ff",
+      "after": "59595e65ec6d5047f35a32c1a42177f788d633de29dfaa41f4e72e8a212b6bea",
       "pages": 20
     },
     {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch08_The_Binomial_Expansion SOLUTIONS.pdf",
       "before": "488e9daee071b0984e36629ed2d293242cf4e13a57a113664e8479c1b525c47d",
-      "after": "1c9e8ea1816df61c858b7c76b4e4eb149418684d3b676123665f6e9aefca86f7",
+      "after": "490452c5551c2dea9c077df1c6b9cab66952072f4fb202c466ff01837d9f51d2",
       "pages": 20
     },
     {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch09_Trigonometric_Ratios SOLUTIONS.pdf",
       "before": "77f63bbeb85fb07c67f0caa419c034035b89de611b4d5ccdc389236fcf50388b",
-      "after": "434647ee7a08a485d9862f4ae2432b954eace3295c0908a8e8b8e35e7d175d64",
+      "after": "a1dbe21303c5c67bf1c47a8ee08017b58ad00cd6be1f055aa11f74d6e4d2c526",
       "pages": 29
     },
     {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch10_Trigonometric_Identities_And_Equations SOLUTIONS.pdf",
       "before": "835732f0307d1bf3e8bff1063300577771ddb0c37e6c0eb4546fcf78d442100b",
-      "after": "4eefab488775bb78c35fde9d2e7abc1a9c064e1aae210b66b298948d93ca5f81",
+      "after": "59367f245c9bacecb3829b3c819101266bca7f522de44e83af0d24d94348cc01",
       "pages": 18
     },
     {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch11_Vectors SOLUTIONS.pdf",
       "before": "fcf3bd75d1d67633cdea4fd4945872dbc45c76c609acdab7df552ec5ef7aafd4",
-      "after": "b420d0987b114166d7fa7d252a4270cbc0dd7c9f2ffca1743377f2c3e3178ae2",
+      "after": "68fa3c83510b4bb3ed087881d26cd9c5a0d8e2122d8bf183e4f0836c42e231b6",
       "pages": 20
     },
     {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch12_Differentiation SOLUTIONS.pdf",
       "before": "667921890cb6ef3cb9d53759c8514af98c9e22fcc37957c4ca87bd1f862c693a",
-      "after": "59f70175d6fa9dcdca01c87fedf35e5a516737cc03d78b4a7048343ba40a35d7",
+      "after": "98b73b75c45bb2306517fb95eb28428148676f94cfcb2b5e7984cb3753357c13",
       "pages": 46
     },
     {
       "path": "resources/solutions/maths-pure-year-1/Pure1_Ch13_Integration SOLUTIONS.pdf",
       "before": "b375c2140534617f2673b7fcc3622dfe7dd31019e819a0a4d13f55dba664948b",
-      "after": "4f4b413c3f28b62657f7f84c2a349407aac36125c83fa726088a7fc586c981f3",
+      "after": "3023755ff9b856070daaa28225a05feabe6195c5736da4ac74288b87c37d1234",
       "pages": 23
     },
     {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch02_Functions_And_Graphs SOLUTIONS.pdf",
       "before": "b0a593d70b0a37bd51a7ae462e8af7b9a1dbd86ef1df7d7f2f0d946fe0e2a59f",
-      "after": "8a739c3cea75c4973436b6a6673cd59db868e25ce7b487f37621617b02bc5522",
+      "after": "3257390e02f0b8a295c2c8637e4eb2f6d1965691b1366b5311d7630174191597",
       "pages": 32
     },
     {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch03_Sequences_And_Series SOLUTIONS.pdf",
       "before": "42d1503113dffb720a5f936ec32eb332afe8c72c92cb7cfc481c1c8f1b45bd73",
-      "after": "d131b0f402e7662487523eac3953584c10dac8d86ad2c4aac9adcce7a359955d",
+      "after": "76c4630ae730927e47c0cf0fc246be28b8f9aa7b62ce6368e113417966cfbb77",
       "pages": 35
     },
     {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch05_Radians SOLUTIONS.pdf",
       "before": "48ec958ba6b3ee522b90c291c347c49e6c944c785cfcc2e8e102f333c79d9f88",
-      "after": "44761c6ad0dd33eb3e51db10e0837e0fbe39c3b1c911e9d1f193c39b54b20c02",
+      "after": "45af2e3c51b4fb40c421db6e9088fbb21d7bd9b0648ef4984c9c6c53a99be5a8",
       "pages": 20
     },
     {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch06_Trigonometric_Functions SOLUTIONS.pdf",
       "before": "82d7beff10a2522c29e392a0a47e4766d2792fb6c55c4217cf9964fcaf240e52",
-      "after": "3ad114972cb2c4b89af5d5ce7a13470027e808078045563b627822eac358f7a3",
+      "after": "e992416807e628a12a3229220cdb417fb8bb889000b638ceff8f5aebe10c87e8",
       "pages": 23
     },
     {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch07_Trigonometry_And_Modelling SOLUTIONS.pdf",
       "before": "b8bed8767bfe3f2f83db8149f5c7979c0d54adbc3877930f6247f0acbbc4816d",
-      "after": "e255193c7f2a9d7fbbdd7c95421673da2b6355114afff7270875a902eb377041",
+      "after": "4ac33e7a2bcbbe5b260dafa7f5d2dbdc206b0b2e3f63fd73100ad8148a8a93b8",
       "pages": 27
     },
     {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch08_Parametric_Equations SOLUTIONS.pdf",
       "before": "c5caccd33e390e678f7353839e2a3b6ca0bae570cf3d5421e74014416c74c8cb",
-      "after": "08c4075025be3af06d0f8c20fdac3b04d028d592e4c0ff033d8dd39c17e4f15b",
+      "after": "daea5c52cbe6624016b75e3cf5c3ad9cd873af32a2bd236c70959b48849df7c8",
       "pages": 21
     },
     {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch09_Differentiation SOLUTIONS.pdf",
       "before": "4a9cd1a0d758022a116b0c2ed00c0954e19eb102c7560ad688678da9406039aa",
-      "after": "84480ad3e90247c44c887698c7e1b25821daf4bfdab13b6d7959a4834fb09ad4",
+      "after": "d5a8ea640ca739040ca3b4eece90e0249179c004c394b956ab004d13d128b230",
       "pages": 51
     },
     {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch10_Numerical_Methods SOLUTIONS.pdf",
       "before": "961a8f36e5a71c770cb72c89ae1f41b98f13abe1fc22b54c8c6ee7890795e881",
-      "after": "10094a538fbb44a31fb28a14c8159c355decef233130345555ef88f802b546c5",
+      "after": "a680306a966bfb97b49deadb3158a84ae313c9e8638b3fbedfaa014861f1dd4a",
       "pages": 26
     },
     {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch11_Integration SOLUTIONS.pdf",
       "before": "d1c6f73400765a84525b697d19027e363f8f2dd6a659dcbc2c39785974187c31",
-      "after": "a4cfcb9a6c7b3f8c91884de17cd0d773c49172897008b4e72ec68fccf1ecdecf",
+      "after": "1d9bb81e32dfdfae84806743638f77a56df2e40117bc0fc766bcfaf3408073fb",
       "pages": 58
     },
     {
       "path": "resources/solutions/maths-pure-year-2/Pure2_Ch12_Vectors SOLUTIONS.pdf",
       "before": "8674ebe8b331b4bcdddfd4231bbbb968d5e5248623da6bbe168952946ca37680",
-      "after": "229e3344420b1b740b8b578161c8cbf0c2f1ccd47dfd372f0e87776888a7c514",
+      "after": "2b2d79d7870db4f082f91a95f3f4c4a1361f973faac2b4ff505acf1a49da957b",
       "pages": 11
     }
   ]
