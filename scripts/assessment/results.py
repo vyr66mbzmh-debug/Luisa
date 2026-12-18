@@ -38,6 +38,7 @@ def workbook(path, evidence):
             append(ws, ["", metadata["class"], metadata["date"], metadata["subject"]])
         for col, label in enumerate(labels, 1):
             cell = ws.cell(header, col, label)
+            cell.data_type = "s"
             cell.font = Font(name="Calibri", bold=True, color="FFFFFF")
             cell.fill = PatternFill("solid", fgColor=navy)
             cell.alignment = Alignment(vertical="center", wrap_text=True)

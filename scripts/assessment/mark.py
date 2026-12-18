@@ -48,7 +48,10 @@ def validate(scheme, batch, manifest):
     with pdf.open(batch / "Scheme.pdf") as source:
         for part in scheme["parts"]:
             require(
-                part["id"] and part["id"] not in parts and part["skill"].strip(),
+                isinstance(part["id"], str)
+                and part["id"].strip()
+                and part["id"] not in parts
+                and part["skill"].strip(),
                 "Invalid or repeated part",
             )
             parts.add(part["id"])
@@ -56,19 +59,27 @@ def validate(scheme, batch, manifest):
                 type(part["question"]) is int and part["question"] > 0, "Bad question"
             )
             require(
-                0 < len(part["steps"]) == part["maximum"],
+                type(part["maximum"]) is int
+                and 0 < len(part["steps"]) == part["maximum"],
                 "Allocate each step exactly one mark",
             )
             for step in part["steps"]:
-                require(step["id"] and step["id"] not in seen, "Duplicate criterion")
                 require(
-                    1 <= step["sourcePage"] <= len(source)
+                    isinstance(step["id"], str)
+                    and step["id"].strip()
+                    and step["id"] not in seen,
+                    "Duplicate criterion",
+                )
+                require(
+                    type(step["sourcePage"]) is int
+                    and 1 <= step["sourcePage"] <= len(source)
                     and step["rule"].strip()
                     and step["code"].strip(),
                     "Missing scheme reference",
                 )
                 require(
-                    set(step.get("requires", [])) <= seen,
+                    isinstance(step.get("requires", []), list)
+                    and set(step.get("requires", [])) <= seen,
                     "Unknown or forward dependency",
                 )
                 choices = step.get("accept", [])
@@ -78,7 +89,10 @@ def validate(scheme, batch, manifest):
                     "Invalid alternatives",
                 )
                 seen.add(step["id"])
-    require(len(seen) == scheme["maximum"] > 0, "Wrong total")
+    require(
+        type(scheme["maximum"]) is int and len(seen) == scheme["maximum"] > 0,
+        "Wrong total",
+    )
     return seen
 
 
@@ -259,7 +273,8 @@ def allocations(doc, rows, layout, font):
         if "parts" in spot:
             parts = spot["parts"]
             require(
-                parts
+                isinstance(parts, list)
+                and parts
                 and len(set(parts)) == len(parts)
                 and not covered.intersection(parts),
                 "Overlapping allocations",
@@ -273,11 +288,14 @@ def allocations(doc, rows, layout, font):
             covered.update(parts)
         else:
             question = spot["question"]
-            require(question not in totals, "Duplicate question total")
+            require(
+                type(question) is int and question not in totals,
+                "Duplicate question total",
+            )
             totals.add(question)
             group = [r for r in rows if r["question"] == question]
         require(
-            group and len(group) == spot["maximum"],
+            type(spot["maximum"]) is int and group and len(group) == spot["maximum"],
             "Check printed maximum against scheme",
         )
         score = sum(r["credit"] for r in group)
@@ -325,13 +343,23 @@ def marked(scan, report, identity, folder, font):
     out = pdf.open()
     for loc in pages:
         raw = scan[loc["source"] - 1]
-        out.insert_pdf(scan, from_page=raw.number, to_page=raw.number)
-        page = out[-1]
-        page.set_rotation((raw.rotation - loc["rotate"]) % 360)
-        page.remove_rotation()
+        # A cropped source can still contain the other half of a shared scan.
+        # Copy only visible upright pixels into a new document, never PDF objects.
+        rotation = raw.rotation
+        try:
+            raw.set_rotation((rotation - loc["rotate"]) % 360)
+            view = raw.rect
+            visible = raw.get_pixmap(dpi=300, alpha=False, colorspace=pdf.csRGB)
+        finally:
+            raw.set_rotation(rotation)
+        page = out.new_page(width=view.width, height=view.height)
+        page.insert_image(
+            page.rect, stream=visible.tobytes("png"), keep_proportion=False
+        )
+        del visible
+        reads = [decode(raster(page, dpi=d)) for d in (200, 300)]
         require(
-            decode(raster(page, dpi=200)) == [identity]
-            or decode(raster(page, dpi=300)) == [identity],
+            [identity] in reads and all(not r or r == [identity] for r in reads),
             "Barcode mismatch",
         )
     total = sum(row["credit"] for row in rows)
@@ -359,7 +387,7 @@ def marked(scan, report, identity, folder, font):
         script.get("allocations", report["scheme"].get("allocations", [])),
         font,
     )
-    out.save(folder / (identity + ".pdf"))
+    out.save(folder / (identity + ".pdf"), deflate=True, garbage=4)
     out.close()
 
 

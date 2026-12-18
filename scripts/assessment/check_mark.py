@@ -135,6 +135,55 @@ class Marker(unittest.TestCase):
         with self.assertRaises(ValueError):
             mark.calibrate(rows, {"00001": {"M": 1}})
 
+    def test_numeric_marks(self):
+        batch = mark.load(self.dest / "manifest.json")
+        part = self.scheme["parts"][0]
+        part["steps"].pop()
+        self.scheme["maximum"] = part["maximum"] = 1
+        step = part["steps"][0]
+        mark.validate(self.scheme, self.dest, batch)
+        for field, key, value in (
+            (part, "maximum", True),
+            (self.scheme, "maximum", True),
+            (step, "sourcePage", True),
+            (part, "id", "  "),
+            (step, "id", ""),
+        ):
+            original = field[key]
+            field[key] = value
+            with self.assertRaises(ValueError):
+                mark.validate(self.scheme, self.dest, batch)
+            field[key] = original
+
+    def test_visible_content_only(self):
+        import results
+        from openpyxl import load_workbook
+
+        self.scheme["parts"][0]["id"] = "=2+2"
+        self.scheme["allocations"][0]["parts"] = ["=2+2"]
+        with pack.pdf.open(self.scan) as source:
+            altered = self.root / "cropped.pdf"
+            source[0].insert_text((145, 238), "HIDDEN OTHER COVER", render_mode=3)
+            source[1].set_rotation(90)
+            source.save(altered)
+        record = mark.review(self.dest, altered, self.scheme, self.work)
+        with pack.pdf.open(altered) as scan:
+            self.assertIn("HIDDEN OTHER COVER", scan[0].get_text())
+            mark.marked(scan, record, "00001", self.root, None)
+        with pack.pdf.open(self.root / "00001.pdf") as output:
+            self.assertNotIn("HIDDEN OTHER COVER", output[0].get_text())
+            self.assertEqual(len(output), 3)
+            for page in output:
+                self.assertEqual(len(page.get_images()), 1)
+                self.assertEqual(page.rotation, 0)
+                self.assertEqual(pack.decode(pack.raster(page, dpi=200)), ["00001"])
+        file = self.root / "safe.xlsx"
+        results.workbook(file, record)
+        book = load_workbook(file)
+        self.assertEqual(book["Parts"]["C6"].data_type, "s")
+        self.assertEqual(book["Parts"]["C6"].value, "=2+2")
+        book.close()
+
     def test_signed(self):
         self.work["scripts"]["00002"]["responses"]["answer"].update(
             transcription="x = 4",
