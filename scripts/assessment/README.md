@@ -36,3 +36,7 @@ codes or nonunique matches. Check the names on the covers, revision, page
 numbers and all exceptions against the originals. Identical or very similar
 masters can require manual review. Never infer an identity from page order.
 A successful synthetic check does not qualify a physical scanner or printer.
+
+Use an unbarcoded master. Both the barcode area and full page are checked.
+A missing or altered cover name requires manual review, even if the barcode
+is clear. Confirm duplicate names and every uncertain match against the roster.

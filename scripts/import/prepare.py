@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import html
 import json
 import os
@@ -10,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 import pymupdf as pdf
 from PIL import Image, ImageOps
@@ -31,9 +33,9 @@ def save(path, content):
     else:
         data = (json.dumps(content, ensure_ascii=False, indent=2) + "\n").encode()
     if not path.exists() or path.read_bytes() != data:
-        temp = path.with_suffix(path.suffix + ".new")
-        temp.write_bytes(data)
-        temp.replace(path)
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+            f.write(data)
+        Path(f.name).replace(path)
 
 
 def private(path):
@@ -43,18 +45,66 @@ def private(path):
     return p
 
 
+def guard_job(job):
+    private(job)
+    if job.is_symlink():
+        raise ValueError("Use an unlinked private job directory")
+    for item in job.rglob("*"):
+        if (
+            item.is_symlink()
+            or item.name == ".git"
+            or not (item.is_dir() or item.is_file() and item.stat().st_nlink == 1)
+        ):
+            raise ValueError(
+                "Remove linked files, nested checkouts or special files from the job"
+            )
+
+
+def inventory(job):
+    guard_job(job)
+    original = json.loads((job / "source.json").read_text())
+    manifest = json.loads((job / "manifest.json").read_text())
+    count = original["pages"]
+    if not (
+        type(count) is int
+        and count > 0
+        and len(original["originals"]) == count
+        and manifest == original
+    ):
+        raise ValueError("Page inventory or source identity has changed")
+    pages = {f"p{i+1:04d}" for i in range(count)}
+    if {d.name for d in job.glob("p[0-9]*")} != pages:
+        raise ValueError("Missing or extra comparison pages")
+    for n, expected in enumerate(original["originals"], 1):
+        folder = job / f"p{n:04d}"
+        if (
+            expected != json.loads((folder / "source-digest.json").read_text())
+            or digest((folder / "source.png").read_bytes()) != expected
+        ):
+            raise ValueError("Source comparison changed")
+    return manifest
+
+
 def ingest(source, job, kind, rotate):
+    guard_job(job)
     data = private(source).read_bytes()
     identity = dict(source=digest(data), kind=kind, rotation=rotate)
     stamp = job / "source.json"
-    if stamp.exists() and json.loads(stamp.read_text()) != identity:
-        raise ValueError("Use a separate job for a different source or rotation")
+    if stamp.exists():
+        original = json.loads(stamp.read_text())
+        if any(original[k] != v for k, v in identity.items()):
+            raise ValueError("Use a separate job for a different source or rotation")
+        if "originals" in original:
+            inventory(job)
+            return
+    elif any(job.iterdir()):
+        raise ValueError("Start in an empty private directory")
     save(stamp, identity)
     if source.suffix.lower() == ".pdf":
         doc = pdf.open(stream=data, filetype="pdf")
     else:
         doc = pdf.open()
-        with Image.open(source) as im:
+        with Image.open(io.BytesIO(data)) as im:
             for n in range(getattr(im, "n_frames", 1)):
                 im.seek(n)
                 image = ImageOps.exif_transpose(im).convert("RGB")
@@ -67,12 +117,15 @@ def ingest(source, job, kind, rotate):
         path = job / f"p{page.number+1:04d}"
         path.mkdir(exist_ok=True)
         draft = path / "draft.json"
-        if draft.exists():
-            originals.append(json.loads((path / "source-digest.json").read_text()))
-            continue
         page.set_rotation((page.rotation + rotate) % 360)
         image = path / "source.png"
-        page.get_pixmap(matrix=pdf.Matrix(2, 2), alpha=False).save(str(image))
+        picture = page.get_pixmap(matrix=pdf.Matrix(2, 2), alpha=False).tobytes("png")
+        if draft.exists():
+            if image.read_bytes() != picture:
+                raise ValueError("Original changed during interrupted import")
+            originals.append(digest(picture))
+            continue
+        save(image, picture)
         text = page.get_text("text", sort=True)
         warnings = [
             "Compare wording, notation, working, diagrams and marks with the original"
@@ -125,12 +178,12 @@ def ingest(source, job, kind, rotate):
             draft,
             dict(lines=lines, figures=figures, warnings=warnings, expectedMarks=None),
         )
-    save(job / "manifest.json", dict(**identity, pages=len(doc), originals=originals))
+    identity.update(pages=len(doc), originals=originals)
+    save(job / "manifest.json", identity)
+    save(stamp, identity)
 
 
 def image_bytes(image):
-    import io
-
     data = io.BytesIO()
     image.save(data, format="PNG")
     return data.getvalue()
@@ -159,9 +212,7 @@ def render_line(line):
 
 
 def preview(job, approve):
-    manifest = json.loads((job / "manifest.json").read_text())
-    if manifest["source"] != json.loads((job / "source.json").read_text())["source"]:
-        raise ValueError("Wrong source")
+    manifest = inventory(job)
     vendor = job / "vendor"
     vendor.mkdir(exist_ok=True)
     for file in ["katex.min.css", "katex.min.js"]:
@@ -312,6 +363,7 @@ if __name__ == "__main__":
     ap.add_argument("--rotate", type=int, choices=[0, 90, 180, 270], default=0)
     ap.add_argument("--approve")
     args = ap.parse_args()
+    guard_job(args.job)
     job = private(args.job)
     job.mkdir(parents=True, exist_ok=True)
     if args.source:

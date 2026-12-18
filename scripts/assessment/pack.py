@@ -86,6 +86,9 @@ def verify(original, named, combined, boxes, name, number):
         raise ValueError("Name cannot be read on cover")
     if decode(raster(named, boxes[-1], 300)) != [number]:
         raise ValueError("Cannot verify the school number")
+    full_reads = [decode(raster(named, dpi=dpi)) for dpi in (200, 300)]
+    if [number] not in full_reads or any(q and q != [number] for q in full_reads):
+        raise ValueError("Ambiguous barcode on issued page")
     actual = raster(named)
     if ImageChops.difference(actual, raster(combined)).getbbox():
         raise ValueError("Pack differs from individual PDF")
@@ -117,10 +120,20 @@ def pack(
         or master.get_sigflags() > 0
     ):
         raise ValueError("Supply a flat unsigned blank PDF")
+    for page in master:
+        if any(decode(raster(page, dpi=dpi)) for dpi in (200, 300)):
+            raise ValueError("The blank already contains a Code 128 barcode")
     font = pdf.Font(fontfile=str(FONT))
     x, y = baseline
     left, top = footer
     foot = pdf.Rect(left, top, left + 114, top + 24)
+    # Compare the entire name field, including the space after a shorter name.
+    longest = max(
+        font.text_length(value, fontsize=12)
+        for key, value in rows.items()
+        if not select or key in select
+    )
+    field = pdf.Rect(x - 2, y - 13, x + longest + 2, y + 3)
     target = outside(dest)
     if target.exists():
         raise ValueError("Choose a fresh private output folder")
@@ -133,6 +146,7 @@ def pack(
             copies=[],
             footer=list(foot),
             baseline=list(baseline),
+            nameField=list(field),
         )
         combined = pdf.open()
         with zipfile.ZipFile(
@@ -143,9 +157,7 @@ def pack(
                     continue
                 if any(not font.has_glyph(ord(c)) for c in name):
                     raise ValueError("Name requires an alternative font")
-                namebox = pdf.Rect(
-                    x - 2, y - 13, x + font.text_length(name, fontsize=12) + 2, y + 3
-                )
+                namebox = field
                 doc = pdf.open(stream=data, filetype="pdf")
                 code = symbol(number)
                 for page in doc:
@@ -229,6 +241,28 @@ def pack(
         folder.rename(target)
 
 
+def cover_matches(page, master, field, rotation):
+    # A dense page cannot compensate for a missing or changed name. Check
+    # both lost and extra strokes in the issued name field at scan resolution.
+    expected = raster(master, dpi=200).convert("L")
+    actual = (
+        raster(page, dpi=200)
+        .convert("L")
+        .rotate(rotation, expand=True)
+        .resize(expected.size)
+    )
+    bounds = tuple(round(v * 200 / 72) for v in field)
+    a, b = expected.crop(bounds), actual.crop(bounds)
+    for original, sample in ((a, b), (b, a)):
+        dark = original.point(lambda v: 255 if v < 100 else 0)
+        absent = sample.filter(ImageFilter.MinFilter(3)).point(
+            lambda v: 255 if v > 185 else 0
+        )
+        if not dark.getbbox() or ImageChops.multiply(dark, absent).getbbox():
+            return False
+    return True
+
+
 def intake(batch, scan, output):
     batch = outside(batch)
     record = json.loads((batch / "manifest.json").read_text(), object_pairs_hook=unique)
@@ -294,6 +328,11 @@ def intake(batch, scan, output):
                 exceptions.append([idx + 1, "verify master and page manually"])
                 continue
             key, angle = candidates[0]
+            if key[1] == 1 and not cover_matches(
+                page, master[expected[key]], record["nameField"], angle
+            ):
+                exceptions.append([idx + 1, "cover name and barcode require review"])
+                continue
             if key in matched:
                 exceptions.append([idx + 1, "duplicate page"])
             else:

@@ -58,6 +58,38 @@ class Pack(unittest.TestCase):
             with self.assertRaises(ValueError):
                 roster(self.rows)
 
+    def test_cover_identity(self):
+        self.rows.write_text(
+            json.dumps({"00001": "LUISA TEST A", "00002": "LUISA TEST B"})
+        )
+        c = Canvas(str(self.blank), pagesize=A4)
+        for n in range(33):
+            c.drawString(
+                45,
+                720 - 19 * n,
+                "Synthetic exercise for checking the printed name and school number",
+            )
+        c.showPage()
+        c.save()
+        pack(self.blank, self.rows, self.dest)
+        issued = self.dest / "Class_Pack.pdf"
+        with self.assertRaisesRegex(ValueError, "already contains"):
+            pack(issued, self.rows, self.root / "again")
+        swapped = self.root / "swapped.pdf"
+        rect = pdf.Rect(446, 801, 560, 825)
+        with pdf.open(issued) as original, pdf.open(issued) as changed:
+            for i in (0, 1):
+                page = changed[i]
+                page.draw_rect(rect, color=None, fill=(1, 1, 1))
+                page.show_pdf_page(rect, original, 1 - i, clip=rect)
+            changed.save(swapped)
+        report = self.root / "swapped.json"
+        with self.assertRaises(ValueError):
+            intake(self.dest, swapped, report)
+        data = json.loads(report.read_text())
+        self.assertFalse(data["pages"])
+        self.assertEqual(sum("cover name" in str(e) for e in data["exceptions"]), 2)
+
     def test_shuffled(self):
         pack(self.blank, self.rows, self.dest)
         with pdf.open(self.dest / "Class_Pack.pdf") as master:

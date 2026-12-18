@@ -37,7 +37,28 @@ class ImportTest(unittest.TestCase):
                     return json.loads(p.stdout)
                 self.assertNotEqual(p.returncode, 0)
 
+            for target in ("p0001", "source.json.new", "nested"):
+                blocked = root / ("linked-" + target)
+                blocked.mkdir()
+                (blocked / target).symlink_to(root)
+                run(blocked.name, "--source", source, success=False)
+                self.assertFalse((root / "source.png").exists())
             initial = run("book", "--source", source)
+            manifest = root / "book/manifest.json"
+            original = manifest.read_text()
+            for override in (
+                {"pages": 1},
+                {"rotation": 90},
+                {"kind": "booklet"},
+                {"originals": ["a", "b"]},
+            ):
+                manifest.write_text(json.dumps(dict(json.loads(original), **override)))
+                run("book", success=False)
+                manifest.write_text(original)
+            link = root / "book/p0001/reference"
+            link.symlink_to(source)
+            run("book", success=False)
+            link.unlink()
             self.assertEqual(initial["pages"], 2)
             self.assertGreater(initial["warnings"], 0)
             run("book", "--approve", initial["review"], success=False)

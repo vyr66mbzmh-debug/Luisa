@@ -86,3 +86,7 @@ source schemes distinct from workedSolutionSteps. The A4 comparison proof
 is a transcription aid. The final booklet still requires the established
 cover, writing areas, and both print and browser acceptance. This tool
 neither publishes nor automatically accepts OCR.
+
+Start each job in a new empty directory without links. Edit only the drafts
+and diagram assets. Keep the original page inventory and source images intact.
+A partial or altered comparison blocks approval.
