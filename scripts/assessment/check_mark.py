@@ -118,6 +118,23 @@ class Marker(unittest.TestCase):
             score()
         self.assertEqual(mark.percentage(1, 8), "13%")
 
+    def test_calibration(self):
+        rows = {
+            "00001": [
+                dict(criterion="M", proposed=1, credit=1),
+                dict(criterion="A", proposed=0, credit=0),
+            ]
+        }
+        ref = {"00001": {"M": 0, "A": 1}}
+        self.assertEqual(sum(r["unresolved"] for r in mark.calibrate(rows, ref)), 2)
+        rows["00001"][0]["credit"] = 0
+        rows["00001"][1]["credit"] = 1
+        compared = mark.calibrate(rows, ref)
+        self.assertEqual(len(compared), 2)
+        self.assertFalse(any(r["unresolved"] for r in compared))
+        with self.assertRaises(ValueError):
+            mark.calibrate(rows, {"00001": {"M": 1}})
+
     def test_signed(self):
         self.work["scripts"]["00002"]["responses"]["answer"].update(
             transcription="x = 4",

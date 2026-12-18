@@ -151,6 +151,34 @@ def assess(scheme, work, criteria, pages):
     return rows
 
 
+def calibrate(results, reference):
+    require(results.keys() == reference.keys(), "Check calibration roster")
+    mismatches = []
+    for identity, rows in results.items():
+        expected = reference[identity]
+        require(
+            set(expected) == {r["criterion"] for r in rows}, "Incomplete calibration"
+        )
+        for row in rows:
+            criterion = row["criterion"]
+            teacher = expected[criterion]
+            require(
+                type(teacher) is int and teacher in (0, 1), "Invalid reference award"
+            )
+            if row["proposed"] != teacher or row["credit"] != teacher:
+                mismatches.append(
+                    dict(
+                        id=identity,
+                        criterion=criterion,
+                        teacher=teacher,
+                        proposal=row["proposed"],
+                        agreed=row["credit"],
+                        unresolved=row["credit"] != teacher,
+                    )
+                )
+    return mismatches
+
+
 def review(batch, scan, scheme, work):
     batch = outside(batch)
     manifest = load(batch / "manifest.json")
@@ -181,6 +209,8 @@ def review(batch, scan, scheme, work):
     evidence = dict(
         manifest=manifest, index=mapped, scheme=scheme, work=work, awards=results
     )
+    if "teacherReference" in work:
+        evidence["calibration"] = calibrate(results, work["teacherReference"])
     return evidence
 
 
@@ -447,6 +477,10 @@ def database(path, report, schema):
 
 def publish(evidence, scan, dest, schema, signature, font=None):
     require(signature == fingerprint(evidence), "Review digest changed")
+    require(
+        not any(item["unresolved"] for item in evidence.get("calibration", [])),
+        "Reconcile differences with the independent marking first",
+    )
     require(
         evidence["work"].get("verifiedIdentity") is True
         and evidence["work"].get("verifiedScheme") == fingerprint(evidence["scheme"]),

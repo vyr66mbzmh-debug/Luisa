@@ -40,7 +40,7 @@ A successful synthetic check does not qualify a physical scanner or printer.
 Use an unbarcoded master. Both the barcode area and full page are checked.
 A missing or altered cover name requires manual review, even if the barcode
 is clear. Confirm duplicate names and every uncertain match against the roster.
-=======
+
 ## Provisional marking and moderation
 
 This is a local, teacher-operated workflow. Keep the signed version separate
@@ -105,3 +105,13 @@ on the rendered copy. Leave the map empty only for unlabelled papers.
 The class percentage uses the combined raw score and available marks. Decisions
 with uncertain evidence stay open unless a teacher awards credit. Refer to
 the original script and resolve the uncertainty before withholding a mark.
+
+### Private calibration
+
+For a teacher-marked redacted sample, add the optional field teacherReference
+to the work JSON. Map each synthetic school number to every criterion ID and
+the teacher's independent 0 or 1. Inspect calibration in the draft for differences
+including equal totals awarded for different reasons. Resolve discrepancies by
+checking the original, recording justified decisions and repeating draft review.
+A difference in the agreed awards blocks sign-off. Retain the independent
+reference in the private record and never adjust it to match an automatic score.
