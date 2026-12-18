@@ -1,0 +1,22 @@
+% Compile with latex, then dvisvgm --no-fonts --exact.
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[tikz,border=5pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,thick,rotate=14]
+  \definecolor{navy}{HTML}{183957}
+  % One millimetre represents two metres.
+  \coordinate (D) at (0,0);
+  \coordinate (C) at (40,0);
+  \path (C) ++(125:37.5mm) coordinate (B);
+  \coordinate (A) at (140:35mm);
+  \draw[navy] (A) -- (B) -- node[above right] {$75\,\mathrm{m}$} (C)
+    -- node[below] {$80\,\mathrm{m}$} (D) -- node[below left] {$70\,\mathrm{m}$} cycle;
+  \draw[navy,dashed] (B) -- (D);
+  \draw[navy] (8,0) arc (0:140:8mm);
+  \path (70:13mm) node[navy,fill=white,inner sep=1pt] {$140^\circ$};
+  \draw[navy] (32,0) arc (180:125:8mm);
+  \path (C) ++(152.5:13mm) node[navy] {$55^\circ$};
+  \foreach \pt/\pos in {A/above left,B/above,C/right,D/below}
+    \fill[navy] (\pt) circle (2pt) node[\pos] {$\pt$};
+\end{tikzpicture}
+\end{document}

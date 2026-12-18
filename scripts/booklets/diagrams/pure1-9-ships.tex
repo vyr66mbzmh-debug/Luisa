@@ -1,0 +1,19 @@
+% Compile with latex, then dvisvgm --no-fonts --exact.
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\documentclass[tikz,border=5pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,thick,>=Stealth]
+  \definecolor{navy}{HTML}{183957}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (0,50);
+  \coordinate (C) at (70:70mm);
+  \draw[navy] (A) -- node[left] {$50\,\mathrm{km}$} (B) -- (C)
+    -- node[below right] {$70\,\mathrm{km}$} cycle;
+  \draw[navy,->,dashed] (B) -- (0,73) node[above] {N};
+  \draw[navy] (0,15) arc (90:70:15mm);
+  \node[navy,fill=white,inner sep=1pt] at (80:31mm) {$20^\circ$};
+  \foreach \pt/\pos in {A/below,B/left,C/right}
+    \fill[navy] (\pt) circle (2pt) node[\pos] {$\pt$};
+\end{tikzpicture}
+\end{document}
