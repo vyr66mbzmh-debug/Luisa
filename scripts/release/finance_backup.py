@@ -1,4 +1,4 @@
-"""Build the encrypted owner-only Pages companion outside the repository.
+"""Build the encrypted assets for the public Pages companion outside the repository.
 
 Run from the checked owner build, with cryptography installed in the private
 release environment. Deploy only the newly returned site directory. Never
@@ -18,7 +18,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT)]
 import ada
 import private
-from student_server import finance
+from student_server import banner, finance
 
 
 def owner_secret(folder):
@@ -64,7 +64,9 @@ def course_files(source):
             prefix = finance.BASE + book + '/'
             if name == 'index.html':
                 page = finance.course_header(data.decode())
-                page = page.replace('<!--luisa-account-name-->', 'AL').replace('__LUISA_SESSION_CSRF__', '')
+                page = page.replace(banner.account_link('../../../../logout'), '')
+                if 'luisa-signout' in page or '__LUISA_SESSION_CSRF__' in page:
+                    raise SystemExit('Unexpected account controls in public course')
                 for link in ('#year9', '#year10', '#year11', 'teaching-chapters.html'):
                     page = page.replace('href="../../../../' + link + '"',
                                         'href="https://fmq-6d9.pages.dev/' + link + '"')
