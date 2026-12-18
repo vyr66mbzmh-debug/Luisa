@@ -1,3 +1,8 @@
+## Luisa v1.38
+
+- A local preparation tool compares a scan, image or digital document with editable mathematics, diagrams and an A4 proof. Only explicitly reviewed pages enter an approved bundle.
+- Teachers can produce named paper copies and individual reprints offline. School-number barcodes identify the pupil. The scan check flags missing, duplicated or ambiguous pages for review. Private files stay off the website.
+
 ## Luisa v1.37
 
 - The 48 outstanding A Level chapters now have revised teaching slides and worked booklets. New diagrams, worked steps and separate answer reveals clarify the examples.

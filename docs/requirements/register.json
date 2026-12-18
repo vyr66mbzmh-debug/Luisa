@@ -8213,8 +8213,8 @@
       "scope": "Standalone document preparation",
       "requirement": "Prepare Luisa-ready LaTeX, diagrams and import bundles from PDFs or images in resumable independent jobs.",
       "priority": "P2",
-      "implementation": "planned",
-      "verification": "not_checked",
+      "implementation": "implemented",
+      "verification": "agent_checked",
       "origin": "Owner, GitHub issue #255",
       "acceptance": [
         "Extend the existing importer. Support scanned and digital booklets, past papers, schemes and handwritten solutions with source comparison and approval.",
@@ -8222,7 +8222,8 @@
       ],
       "evidence": [
         "GitHub issue #255",
-        "docs/requirements/EFFICIENCY.md"
+        "docs/requirements/EFFICIENCY.md",
+        "GitHub issue #283"
       ]
     },
     {
@@ -8230,8 +8231,8 @@
       "scope": "Offline personalised papers",
       "requirement": "Create named class copies of a supplied PDF offline with a school-number barcode in the footer for the marker.",
       "priority": "P2",
-      "implementation": "planned",
-      "verification": "not_checked",
+      "implementation": "implemented",
+      "verification": "agent_checked",
       "origin": "Owner, GitHub issue #255",
       "acceptance": [
         "Confirm marker compatibility. Preserve identifiers including leading zeros. Detect collisions and prevent obscuring content. Generate a local roster manifest and reprints.",
@@ -8239,7 +8240,8 @@
       ],
       "evidence": [
         "GitHub issue #255",
-        "docs/requirements/EFFICIENCY.md"
+        "docs/requirements/EFFICIENCY.md",
+        "GitHub issue #283"
       ]
     },
     {

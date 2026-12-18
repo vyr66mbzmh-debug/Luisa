@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.37 -->
+## Luisa v1.37 handoff
+
+The 48 outstanding A Level chapters now have revised teaching slides and worked booklets. New diagrams, worked steps and separate answer reveals clarify the examples.
+
+There are 98 new Pearson activity placements in the lesson body. Printed pupil files and page references are unchanged. Eighteen pupil editions remain amber for corrections at reprint.
+
+See [issue #282](https://github.com/vyr66mbzmh-debug/Luisa/issues/282) for verification and publication evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.36 -->
 ## Luisa v1.36 handoff
 
