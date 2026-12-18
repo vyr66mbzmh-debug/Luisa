@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Practice chapter access v1.41
+
+See [issue #293](https://github.com/vyr66mbzmh-debug/Luisa/issues/293) for checks. Booklet corrections remain separate under #288.
+
 ## Private course access v1.40
 
 See [issue #289](https://github.com/vyr66mbzmh-debug/Luisa/issues/289) for the school gateway and verification. Booklet updates remain separate under #288.

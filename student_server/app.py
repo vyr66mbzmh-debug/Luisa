@@ -1559,10 +1559,9 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             board = room_access.binding(db()) if account_groups.is_room(db, g.luisa_session) else None
             extracts = audience == 'teacher' or bool(
                 board and board['username'] == g.luisa_session['staff_username'])
-            pupil = audience == 'pupil'
             directory = school_root / book
             target = directory / name
-            if (not finance.permitted(book, name, extracts, pupil) or target.resolve() != target
+            if (not finance.permitted(book, name, extracts) or target.resolve() != target
                     or not target.is_file()):
                 abort(404)
             # This catalogue is fetched online for the current session. Never add
@@ -1575,7 +1574,7 @@ else document.getElementById('status').textContent='Open Offline downloads from 
                         chapter['pdf'] = finance.BASE + book + '/' + pdf
                 return catalogue
             if name == 'course.js':
-                script = finance.course_script(target.read_text(), extracts, pupil)
+                script = finance.course_script(target.read_text(), extracts)
                 return app.response_class(script, mimetype='application/javascript')
             if name.endswith('/lesson.html'):
                 return send_from_directory(directory, name, conditional=False, etag=False)

@@ -1,3 +1,8 @@
+## Luisa v1.41
+
+- Each Quantitative Finance lesson has one Practice chapter button. On ADA, pupils receive questions only. Teachers and signed-in rooms receive the version with answers.
+- The separate Cloudflare course opens without a password and always offers the version with answers.
+
 ## Luisa v1.40
 
 - Open Quantitative Finance from either Luisa site. The animated market display cycles through six views. Below it, the Diffie–Hellman lesson and Bitcoin video sit under The mathematics of encryption.

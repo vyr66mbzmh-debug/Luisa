@@ -9516,17 +9516,47 @@
     {
       "id": "P140-03",
       "scope": "Quantitative Finance on ADA and Cloudflare",
-      "requirement": "Serve the school course through ADA with role checks. Provide a separately authenticated, encrypted owner backup on Cloudflare. Do not put course files in Git or the public site.",
+      "requirement": "Keep the role checks on ADA and course files out of Git. P140-04 supersedes the original Cloudflare sign-in requirement.",
       "priority": "P1",
       "origin": "Owner, GitHub issue #289",
       "implementation": "implemented",
       "verification": "agent_checked",
       "acceptance": [
-        "Use the private release inventory and verify every file. Verify signed-out redirects. Share all practice sheets and worked practice with pupils. Restrict original book extracts and their catalogue to teachers and authenticated rooms, including on direct requests.",
-        "Exclude teaching files and teacher metadata from offline storage, public artefacts and shared catalogues. Neither course entry may depend on the other host. Test the separate Cloudflare backup with ADA blocked and verify that unauthenticated requests cannot read any lesson or textbook files. Run the gate and independent review before deployment."
+        "Authenticate requests and verify the private inventory. Restrict original book extracts and their catalogue to teachers and bound rooms. P141-01 supersedes the earlier practice selection.",
+        "Keep the school course out of offline storage, static site builds and shared catalogues. The two hosts operate independently."
       ],
       "evidence": [
         "GitHub issue #289"
+      ]
+    },
+    {
+      "id": "P140-04",
+      "scope": "Cloudflare Quantitative Finance companion only",
+      "requirement": "Open the full course and original book extracts without a password. Leave ADA unchanged.",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #291",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "acceptance": [
+        "Open the Cloudflare course in a fresh browser, including lessons and direct book PDF links, without signing in or contacting ADA. Keep the pack and encryption key out of Git."
+      ],
+      "evidence": [
+        "GitHub issue #291"
+      ]
+    },
+    {
+      "id": "P141-01",
+      "scope": "Quantitative Finance practice on ADA and Cloudflare",
+      "requirement": "Show one Practice chapter button per lesson. Give teachers and signed-in rooms the version with answers, pupils the questions alone and Cloudflare the teacher version.",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #293",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "acceptance": [
+        "Check all 61 lessons for each edition. Reject direct requests for worked practice from pupils and unbound devices on ADA. Keep textbook permissions and other resource links unchanged. Verify password-free teacher practice on the Cloudflare companion."
+      ],
+      "evidence": [
+        "GitHub issue #293"
       ]
     }
   ]

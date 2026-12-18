@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.40 -->
+## Luisa v1.40 handoff
+
+Open Quantitative Finance from either Luisa site. The animated market display cycles through six views. Below it, the Diffie–Hellman lesson and Bitcoin video sit under The mathematics of encryption.
+
+Pupils can open practice questions and worked solutions. ADA reserves original book extracts for teachers and rooms. The separate Cloudflare backup requires owner sign-in.
+
+The two copies operate independently. Keep the backup encrypted and its credentials outside all deployments and Git. See [issue #289](https://github.com/vyr66mbzmh-debug/Luisa/issues/289) for role and direct-link checks. Physical classroom pen and touch checks remain outstanding. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.39 -->
 ## Luisa v1.39 handoff
 

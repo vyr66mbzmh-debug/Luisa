@@ -1,18 +1,22 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.40 -->
-## Luisa v1.40 handoff
+<!-- LUISA-REPORT-HANDOFF v1.41 -->
+## Luisa v1.41 handoff
 
-Open Quantitative Finance from either Luisa site. The animated market display cycles through six views. Below it, the Diffie–Hellman lesson and Bitcoin video sit under The mathematics of encryption.
+Each Quantitative Finance lesson has one Practice chapter button. On ADA, pupils receive questions only. Teachers and signed-in rooms receive the version with answers.
 
-Pupils can open practice questions and worked solutions. ADA reserves original book extracts for teachers and rooms. The separate Cloudflare backup requires owner sign-in.
+The separate Cloudflare course opens without a password and always offers the version with answers.
 
-The two copies operate independently. Keep the backup encrypted and its credentials outside all deployments and Git. See [issue #289](https://github.com/vyr66mbzmh-debug/Luisa/issues/289) for role and direct-link checks. Physical classroom pen and touch checks remain outstanding. Token counts unavailable.
+Keep the two sites independent. Test each practice link and verify that ADA blocks pupil requests for worked practice PDFs. Retain the existing restrictions on original book extracts on ADA. See [issue #293](https://github.com/vyr66mbzmh-debug/Luisa/issues/293) for release evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
+
+## Cloudflare companion update · #291
+
+P140-04 supersedes the original sign-in requirement in v1.40. The owner authorised public access to the complete Cloudflare course, including original book extracts, without a password. Maintain that behaviour on the independent companion. The server key only decrypts uploaded objects. Do not reintroduce a sign-in form. ADA remains a separate authenticated school service with its existing permissions. No main site release was required.
 
 ## Course integration for #289
 
-The owner selected London to the world. Six local derivatives studies use the chosen compact orange header and three rows with smaller simulated figures. Keep Quantitative Finance as the course name and retain the Open course link. Under The mathematics of encryption place Diffie–Hellman first on the left and the video on the right. The terminal rotates through all six panels every four seconds with a short crossfade. The map and ticker run continuously. End the artwork at the ticker with no controls or captions below. Respect reduced motion. The mathematics of financial markets is the first heading. Keep all lesson material and both private manifests off the public site. Serve both formats of practice to pupils. Check the classroom binding before serving book extracts.
+The owner selected London to the world. Six local derivatives studies use the chosen compact orange header and three rows with smaller simulated figures. Keep Quantitative Finance as the course name and retain the Open course link. Under The mathematics of encryption place Diffie–Hellman first on the left and the video on the right. The terminal rotates through all six panels every four seconds with a short crossfade. The map and ticker run continuously. End the artwork at the ticker with no controls or captions below. Respect reduced motion. The mathematics of financial markets is the first heading. Keep all lesson material and both private manifests off the public site. Serve only the question version of practice to pupils. Check the classroom binding before serving book extracts.
 
 ## Pending booklet work (separate from #289)
 
