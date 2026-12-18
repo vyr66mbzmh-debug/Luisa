@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.39 -->
+## Luisa v1.39 handoff
+
+The local marking pilot pairs each scanned response with its mark scheme and a teacher-reviewed transcription. Teachers can check proposed credit, record moderation and compare awards against an independent reference.
+
+Teacher approval is required to produce annotated copies, a results workbook, a database and an audit record. Synthetic checks cover scoring and report consistency. A redacted teacher-marked sample and a physical scan are still needed for classroom calibration.
+
+See [issue #284](https://github.com/vyr66mbzmh-debug/Luisa/issues/284) for verification and publication evidence. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.38 -->
 ## Luisa v1.38 handoff
 

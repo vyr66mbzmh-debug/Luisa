@@ -1,3 +1,8 @@
+## Luisa v1.40
+
+- Open Quantitative Finance from either Luisa site. The animated market display cycles through six views. Below it, the Diffie–Hellman lesson and Bitcoin video sit under The mathematics of encryption.
+- Pupils can open practice questions and worked solutions. ADA reserves original book extracts for teachers and rooms. The separate Cloudflare backup requires owner sign-in.
+
 ## Luisa v1.39
 
 - The local marking pilot pairs each scanned response with its mark scheme and a teacher-reviewed transcription. Teachers can check proposed credit, record moderation and compare awards against an independent reference.

@@ -62,7 +62,11 @@ def initial():
         def field(tag):
             return html.unescape(entry.split(f'<{tag}>')[1].split(f'</{tag}>')[0])
         group = dict(id=page, title=field('h2'), subtitle=field('p'), logo='', items=[])
-        for i, card in enumerate((ROOT / (page + '.html')).read_text().split('<article>')[1:]):
+        cards = (ROOT / (page + '.html')).read_text().split('<article>')[1:]
+        if page == 'quantitative-finance':
+            # Keep the existing video at id 0 and lesson at id 1.
+            cards.sort(key=lambda card: 'class="lessonLink"' in card.split('</article>')[0])
+        for i, card in enumerate(cards):
             card = card.split('</article>')[0]
             url = re.search(r'src="(https://www.youtube-nocookie.com/embed/[^"]+)"', card)
             label = re.sub(r'<[^>]*>', '', card.split('<h2>')[1].split('</h2>')[0])

@@ -37,7 +37,7 @@ _DUMMY_PASSWORD_HASH = _PH.hash(secrets.token_urlsafe(32))
 _SCHOOL_NUMBER = re.compile(r"[0-9]{5}\Z", re.ASCII)
 _SIGN_IN = re.compile(r"[0-9]{5}@marlboroughcollege\.org\Z", re.ASCII | re.IGNORECASE)
 _UTC = timezone.utc
-from . import further_mechanics, maths_challenges, signin_summary
+from . import finance, further_mechanics, maths_challenges, signin_summary
 
 # Shared by the PDF, password and administration screens.
 SIGN_OUT_FORM = """<form method="post" target="_top" action="{{ (url_for('admin_home') + '/logout') if request.path.startswith('/admin') else url_for('logout') }}" style="display:inline;margin:0">
@@ -1458,7 +1458,8 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         member = db().execute('SELECT content_access FROM staff_accounts WHERE username=?', (session['staff_username'],)).fetchone()
         return bool(member and member['content_access'] == 'teacher')
 
-    challenges_root = build_dir.parent / 'school-resources' / 'maths-challenges'
+    school_root = build_dir.parent / 'school-resources'
+    challenges_root = school_root / 'maths-challenges'
 
     def challenges_audience():
         session = g.luisa_session
@@ -1486,6 +1487,8 @@ else document.getElementById('status').textContent='Open Offline downloads from 
     def course_page(target):
         source = target.read_bytes()
         page = source.decode('utf-8')
+        if target == school_root / finance.BOOK / 'index.html':
+            page = finance.course_header(page)
         if target.parent == challenges_root.resolve() and target.name in maths_challenges.PAGES:
             page = banner.challenge_page(page, target.name, signed_in=True)
         if (target.name == 'extensions.html' and not request.headers.get('X-Luisa-Offline-Pack')
@@ -1545,7 +1548,39 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         request_asset = asset
         if asset.startswith('papers-exam') and challenges_audience() != 'teacher':
             abort(404)
-        if asset.startswith(maths_challenges.PREFIX):
+        if asset == 'finance-course.html':
+            # This top-level URL survives sign-in through safe_next on ADA.
+            if not finance.available(school_root):
+                abort(404)
+            return redirect(url_for('private_asset', asset=finance.PREFIXES[0] + 'index.html'))
+        if asset.startswith(finance.PREFIXES):
+            book, _, name = asset[len(finance.BASE):].partition('/')
+            audience = challenges_audience()
+            board = room_access.binding(db()) if account_groups.is_room(db, g.luisa_session) else None
+            extracts = audience == 'teacher' or bool(
+                board and board['username'] == g.luisa_session['staff_username'])
+            pupil = audience == 'pupil'
+            directory = school_root / book
+            target = directory / name
+            if (not finance.permitted(book, name, extracts, pupil) or target.resolve() != target
+                    or not target.is_file()):
+                abort(404)
+            # This catalogue is fetched online for the current session. Never add
+            # teacher references to the offline catalogue shared with room accounts.
+            if book == finance.BOOK and name == 'index.json' and extracts:
+                catalogue = json.loads(target.read_bytes())
+                for chapter in catalogue['chapters']:
+                    pdf = f"textbook/chapter-{chapter['number']:02}.pdf"
+                    if (directory / pdf).is_file():
+                        chapter['pdf'] = finance.BASE + book + '/' + pdf
+                return catalogue
+            if name == 'course.js':
+                script = finance.course_script(target.read_text(), extracts, pupil)
+                return app.response_class(script, mimetype='application/javascript')
+            if name.endswith('/lesson.html'):
+                return send_from_directory(directory, name, conditional=False, etag=False)
+            asset = name
+        elif asset.startswith(maths_challenges.PREFIX):
             asset = asset[len(maths_challenges.PREFIX):]
             if not maths_challenges.permitted(asset, challenges_audience()):
                 abort(404)

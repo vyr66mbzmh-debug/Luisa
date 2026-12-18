@@ -1,14 +1,22 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.39 -->
-## Luisa v1.39 handoff
+<!-- LUISA-REPORT-HANDOFF v1.40 -->
+## Luisa v1.40 handoff
 
-The local marking pilot pairs each scanned response with its mark scheme and a teacher-reviewed transcription. Teachers can check proposed credit, record moderation and compare awards against an independent reference.
+Open Quantitative Finance from either Luisa site. The animated market display cycles through six views. Below it, the Diffie–Hellman lesson and Bitcoin video sit under The mathematics of encryption.
 
-Teacher approval is required to produce annotated copies, a results workbook, a database and an audit record. Synthetic checks cover scoring and report consistency. A redacted teacher-marked sample and a physical scan are still needed for classroom calibration.
+Pupils can open practice questions and worked solutions. ADA reserves original book extracts for teachers and rooms. The separate Cloudflare backup requires owner sign-in.
 
-See [issue #284](https://github.com/vyr66mbzmh-debug/Luisa/issues/284) for verification and publication evidence. Token counts unavailable.
+The two copies operate independently. Keep the backup encrypted and its credentials outside all deployments and Git. See [issue #289](https://github.com/vyr66mbzmh-debug/Luisa/issues/289) for role and direct-link checks. Physical classroom pen and touch checks remain outstanding. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
+
+## Course integration for #289
+
+The owner selected London to the world. Six local derivatives studies use the chosen compact orange header and three rows with smaller simulated figures. Keep Quantitative Finance as the course name and retain the Open course link. Under The mathematics of encryption place Diffie–Hellman first on the left and the video on the right. The terminal rotates through all six panels every four seconds with a short crossfade. The map and ticker run continuously. End the artwork at the ticker with no controls or captions below. Respect reduced motion. The mathematics of financial markets is the first heading. Keep all lesson material and both private manifests off the public site. Serve both formats of practice to pupils. Check the classroom binding before serving book extracts.
+
+## Pending booklet work (separate from #289)
+
+[P140-01 · issue #288](https://github.com/vyr66mbzmh-debug/Luisa/issues/288) lifts the hold on all 18 pupil editions tracked in #160. Apply the v1.37 correction sheet to each, reconcile the slides and solutions, then verify print and download copies before changing any amber status. RES-229 and RES-273 now keep live editions current unless the owner explicitly protects one. Requirements only. No PDF changes or publication in this intake. Token counts unavailable.
 
 ## Release checks for v1.35 (#277)
 

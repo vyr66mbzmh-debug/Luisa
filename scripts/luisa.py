@@ -104,6 +104,14 @@ def source_files(root=ROOT, text_only=False):
             yield name, path.read_bytes()
 
 
+def reject_private_course(name, content):
+    # Static editions can link to the sign-in route, never to private files.
+    if ({'quant-finance', 'quant-finance-intro', 'quant-finance-fingerprint.json'} & set(Path(name).parts)
+            or (name == 'quantitative-finance.html' and
+                (b'qf-entry' in content or b'/quant-finance/index.html' in content))):
+        raise ValueError('Private school course in static inputs')
+
+
 def is_public(name):
     if name == 'ukmt-preparation.html':
         return False
@@ -448,6 +456,11 @@ def build(root=ROOT, output=None, profile='owner'):
     for name, content in source_files(root):
         if not is_public(name):
             continue
+        reject_private_course(name, content)
+        if name == 'quantitative-finance.html' and profile == 'owner':
+            # The public owner edition is not authentication. Use a separate locked site.
+            content = content.replace(b'href="finance-course.html"',
+                                      b'href="https://luisa-finance-ec7431.pages.dev/"')
         if name == 'extensions.html' and profile == 'owner' and release.get('challengesOrigin'):
             content = owner_challenges_entry(content, release['challengesOrigin'])
         if name in LIBRARY_PAGES:
@@ -608,6 +621,8 @@ def check_artifact(directory, profile, root=ROOT):
     files = set(manifest.get('files', {}))
     if any(n.startswith(('maths-challenges/', 'ukmt-local/')) or n == 'ukmt-preparation.html' for n in files):
         raise ValueError('Private Maths Challenges content in static edition')
+    for name in files:
+        reject_private_course(name, (directory / name).read_bytes() if name == 'quantitative-finance.html' else b'')
     wheel_files = {'assets/luisa/al-wheel.json', 'assets/luisa/name-wheel.js'}
     expected_wheel_files = wheel_files if profile == 'owner' else set()
     if files.intersection(wheel_files) != expected_wheel_files:

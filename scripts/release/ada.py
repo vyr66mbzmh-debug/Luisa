@@ -91,10 +91,28 @@ def upload(dest, files):
         raise private.RemoteError('Upload to ADA failed: ' + private.redact(error.strip())[-600:])
 
 
+def finance_inventory(root):
+    """Verify the private inventory before using any of its paths on either host."""
+    inventory = (root / 'quant-finance-fingerprint.json').read_bytes()
+    if hashlib.sha256(inventory).hexdigest() != '6eb40aa3810b2b9fb54456434829f331e924c5aba48cd76378bf8e9a26ae8548':
+        raise SystemExit('Private course inventory mismatch')
+    packs = {'quant-finance': {}, 'quant-finance-intro': {}}
+    for path, digest in json.loads(inventory)['files'].items():
+        folder, _, name = path.partition('/')
+        file = root / path
+        if (folder not in packs or not name or file.resolve() != file or not file.is_file()
+                or hashlib.sha256(file.read_bytes()).hexdigest() != digest):
+            raise SystemExit('Invalid local course file')
+        packs[folder][name] = digest
+    return packs
+
+
 def stage_school_resources(previous, release):
     """Stage private packs alongside the editions, independently of public manifests."""
     import challenge_pack
     root = private.state_dir() / 'school-resources'
+    for book, entries in finance_inventory(root).items():
+        stage_pack(book, entries, root / book, previous, release)
     name = 'maths-challenges'
     files = challenge_pack.inventory(root / name)
     if challenge_pack.fingerprint(files) != json.loads(challenge_pack.EVIDENCE.read_text()):
