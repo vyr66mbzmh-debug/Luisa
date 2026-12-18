@@ -1,11 +1,40 @@
 'use strict';
 let worksheetConnection;
+
+// The viewer scales the teaching panel into the region's available padding.
+// Reserve a separate area for a companion model, without changing print bounds.
+function dockWorksheet(media, signal) {
+  const dock = document.createElement('aside');
+  dock.className = 'lesson-worksheet-dock';
+  dock.setAttribute('aria-label', media.title);
+  if (media.reference) {
+    const label = document.createElement('span');
+    label.textContent = media.reference;
+    dock.append(label);
+  }
+  document.getElementById('slide-region').append(dock);
+  const observer = new ResizeObserver(() => {
+    const frame = dock.querySelector('iframe');
+    if (!frame) return;
+    const width = dock.clientWidth, height = dock.clientHeight - 52;
+    const scale = Math.min(width / media.width, height / media.height);
+    frame.style.left = (width - media.width * scale) / 2 + 'px';
+    frame.style.top = (height - media.height * scale) / 2 + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+  });
+  observer.observe(dock);
+  signal.addEventListener('abort', () => {
+    observer.disconnect();
+    dock.remove();
+  });
+  return dock;
+}
 window.mountLessonMedia = function (slide, find) {
   worksheetConnection?.abort();
   worksheetConnection = null;
   for (const shape of slide.shapes) {
     if (!shape.media) continue;
-    const host = find(shape.id);
+    let host = find(shape.id);
     const {type, id} = shape.media;
     if (type === 'cardioid' && host) {
       if (!new URLSearchParams(location.search).has('printPanels')) {
@@ -32,6 +61,12 @@ window.mountLessonMedia = function (slide, find) {
       link.innerHTML = 'Open in <img src="assets/luisa/geogebra-gold.png" alt="">';
     }
     const worksheet = !movie && /^[a-z0-9]{8}$/i.test(shape.media.worksheet || '');
+    if (worksheet && shape.media.docked) {
+      host.hidden = true;
+      if (new URLSearchParams(location.search).has('printPanels')) continue;
+      worksheetConnection ||= new AbortController();
+      host = dockWorksheet(shape.media, worksheetConnection.signal);
+    }
     if (worksheet) {
       host.classList.add('lesson-worksheet-media');
       link.href = 'https://www.geogebra.org/m/' + shape.media.worksheet;
@@ -53,7 +88,7 @@ window.mountLessonMedia = function (slide, find) {
           '/width/' + width + '/height/' + height + '/stb/false/smb/false/asb/false/ai/false/rc/false/ld/false/sdz/false/sfsb/true';
         frame.style.width = width + 'px';
         frame.style.height = height + 'px';
-        const scale = Math.min(shape.box.w / width, (shape.box.h - 48) / height);
+        const scale = shape.media.docked ? 1 : Math.min(shape.box.w / width, (shape.box.h - 48) / height);
         frame.style.left = (shape.box.w - width * scale) / 2 + 'px';
         frame.style.transformOrigin = 'top left';
         frame.style.transform = 'scale(' + scale + ')';
@@ -83,7 +118,12 @@ window.mountLessonMedia = function (slide, find) {
       offline.textContent = 'Connect to the internet to use the GeoGebra animation.';
       host.append(offline);
       let frame;
-      function updateConnection() {
+      function updateConnection(event) {
+        if (shape.media.docked) {
+          host.hidden = !navigator.onLine;
+          // Refit the main teaching panel when the dock becomes available.
+          if (event) window.dispatchEvent(new Event('resize'));
+        }
         offline.hidden = navigator.onLine;
         hint.hidden = !navigator.onLine;
         link.hidden = !navigator.onLine;
