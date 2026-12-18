@@ -275,6 +275,21 @@
       "sha256": "ca757b5f4a7a62ac1b1fac7d2d389555e1fe86fa42f5637982584495e74c955f",
       "issue": 160
     },
+    "teaching-lesson-viewer.html?book=further-core-pure-2&chapter=2&slide=1": {
+      "path": "resources/teaching/v003/core-pure-2/chapter-02.json",
+      "sha256": "8afa7557ca9625ac185d61f2b78f839475d3c8bcb08e7145e2db08590cfa9227",
+      "issue": 160
+    },
+    "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch02_Series.pdf": {
+      "path": "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch02_Series.pdf",
+      "sha256": "3e6650cfec2ad87aba84c365f02601a017d82776db87786f094ddbd197829a61",
+      "issue": 160
+    },
+    "resources/solutions/further-core-pure-2/CorePure2_Ch02_Series SOLUTIONS.pdf": {
+      "path": "resources/solutions/further-core-pure-2/CorePure2_Ch02_Series SOLUTIONS.pdf",
+      "sha256": "0d762e5628a08ceef0d12393ef11afd0286e9bd70d50a884052a6fcfa7ebbe82",
+      "issue": 160
+    },
     "teaching-lesson-viewer.html?book=further-core-pure-2&chapter=5&slide=1": {
       "path": "resources/teaching/v003/core-pure-2/chapter-05.json",
       "sha256": "b2b7eb2f09c6230a41443234a491b53468cd6a9cad6dcf8bdf55e75a494bb677",
@@ -283,6 +298,41 @@
     "resources/solutions/further-core-pure-2/CorePure2_Ch05_Polar_Coordinates SOLUTIONS.pdf": {
       "path": "resources/solutions/further-core-pure-2/CorePure2_Ch05_Polar_Coordinates SOLUTIONS.pdf",
       "sha256": "4d6124860071d01f8774677f412839bb1467bad732a953eb42d2af0053cc9567",
+      "issue": 160
+    },
+    "v026-lesson-viewer.html?book=further-core-pure-2&chapter=6&slide=1": {
+      "path": "resources/teaching/v003/core-pure-2/chapter-06.json",
+      "sha256": "9619ee4a4021ae5c897692946e59ad5a9087f292e378aa8338f94449124100fa",
+      "issue": 160
+    },
+    "resources/solutions/further-core-pure-2/CorePure2_Ch06_Hyperbolic_Functions SOLUTIONS.pdf": {
+      "path": "resources/solutions/further-core-pure-2/CorePure2_Ch06_Hyperbolic_Functions SOLUTIONS.pdf",
+      "sha256": "71f98df6d9581e79c5279fe0eb18fde6d9f050799c05719e57110bd6666775a3",
+      "issue": 160
+    },
+    "v026-lesson-viewer.html?book=further-core-pure-2&chapter=7&slide=1": {
+      "path": "resources/teaching/v003/core-pure-2/chapter-07.json",
+      "sha256": "a29065e7d97aecbb5d6124e7ce3714945360b8b3c2e036e1be846a657bc9e161",
+      "issue": 160
+    },
+    "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch07_Methods_In_Differential_Equations.pdf": {
+      "path": "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch07_Methods_In_Differential_Equations.pdf",
+      "sha256": "c6315b23c542e7705da3fd0f61804070b1a52e385447c781d8bfbf6d850e7cb2",
+      "issue": 160
+    },
+    "resources/solutions/further-core-pure-2/CorePure2_Ch07_Methods_In_Differential_Equations SOLUTIONS.pdf": {
+      "path": "resources/solutions/further-core-pure-2/CorePure2_Ch07_Methods_In_Differential_Equations SOLUTIONS.pdf",
+      "sha256": "f52252f19a1335c61741f4b646d77882f98196a0a52886ee1682cb0bb7ae6e75",
+      "issue": 160
+    },
+    "v026-lesson-viewer.html?book=further-core-pure-2&chapter=8&slide=1": {
+      "path": "resources/teaching/v003/core-pure-2/chapter-08.json",
+      "sha256": "cd9ff26078ca4bf6e049bfc6c5c08b33544f2dd191e59a27a13c5c851a4e304d",
+      "issue": 160
+    },
+    "resources/solutions/further-core-pure-2/CorePure2_Ch08_Modelling_With_Differential_Equations SOLUTIONS.pdf": {
+      "path": "resources/solutions/further-core-pure-2/CorePure2_Ch08_Modelling_With_Differential_Equations SOLUTIONS.pdf",
+      "sha256": "74fdb334e95b0010ca1b8bc0883892ab597ad3f8a6cc21236e172f3e1fc3dba4",
       "issue": 160
     }
   },
@@ -303,13 +353,13 @@
       "path": "resources/teaching/v003/applied-year-1/booklets/Mechanics1_Ch09_Constant_Acceleration.pdf",
       "sha256": "dfde767cb4828adbe2aa5a6761b90a32fce063269fa7ac054fc4b60392c4f87a",
       "issue": 160,
-      "reason": "Align the wording on 21, 22, 24 and 30 and rounding on 37–38 with the worked edition when reprinting."
+      "reason": "Improve spacing on 22, 24 and 30 and distinguish separation and distance travelled on 21 at reprint."
     },
     "resources/teaching/v003/applied-year-1/booklets/Mechanics1_Ch11_Variable_Acceleration.pdf": {
       "path": "resources/teaching/v003/applied-year-1/booklets/Mechanics1_Ch11_Variable_Acceleration.pdf",
       "sha256": "bcaaefa19a217e7021da52ef23e426ddc3b3a1b9fb39b1d3d1cfb56978c2595b",
       "issue": 160,
-      "reason": "Improve spacing on 16 and check rounding on 18 at reprint."
+      "reason": "Restore spacing between words on 16 and 18 at reprint."
     },
     "resources/teaching/v003/applied-year-2/booklets/Statistics2_Ch03_The_Normal_Distribution.pdf": {
       "path": "resources/teaching/v003/applied-year-2/booklets/Statistics2_Ch03_The_Normal_Distribution.pdf",
@@ -323,77 +373,17 @@
       "issue": 160,
       "reason": "Replace the printed sketch on slide 29 with the corrected descending bisector at reprint."
     },
-    "teaching-lesson-viewer.html?book=further-core-pure-2&chapter=2&slide=1": {
-      "path": "resources/teaching/v003/core-pure-2/chapter-02.json",
-      "sha256": "8663545073241c2cdb7957ded73e99a9fe8d615625f947c95fd0f1010d866fae",
-      "issue": 160,
-      "reason": "Finish independent comparisons of series expansions and convergence intervals."
-    },
-    "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch02_Series.pdf": {
-      "path": "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch02_Series.pdf",
-      "sha256": "3e6650cfec2ad87aba84c365f02601a017d82776db87786f094ddbd197829a61",
-      "issue": 160,
-      "reason": "Finish independent comparisons of series expansions and convergence intervals."
-    },
-    "resources/solutions/further-core-pure-2/CorePure2_Ch02_Series SOLUTIONS.pdf": {
-      "path": "resources/solutions/further-core-pure-2/CorePure2_Ch02_Series SOLUTIONS.pdf",
-      "sha256": "5d9891d7422d0b57ac782599de9b44dcf19f839d47c8ef572c69e4566338baf6",
-      "issue": 160,
-      "reason": "Finish independent comparisons of series expansions and convergence intervals."
-    },
-    "v026-lesson-viewer.html?book=further-core-pure-2&chapter=6&slide=1": {
-      "path": "resources/teaching/v003/core-pure-2/chapter-06.json",
-      "sha256": "944412ffa35646c8903d29e1f6cc5f0ce1683a1da79e2597ad11422f328eec4b",
-      "issue": 160,
-      "reason": "Complete independent comparisons of the inverse functions and calculus exercises. Restore part (a) on 37 at reprint."
-    },
     "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch06_Hyperbolic_Functions.pdf": {
       "path": "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch06_Hyperbolic_Functions.pdf",
       "sha256": "05df7deeb7005cf248b43fcf59d9a458b4e001778785740df4fcedeef5826a28",
       "issue": 160,
-      "reason": "Complete independent comparisons of the inverse functions and calculus exercises. Restore part (a) on 37 at reprint."
-    },
-    "resources/solutions/further-core-pure-2/CorePure2_Ch06_Hyperbolic_Functions SOLUTIONS.pdf": {
-      "path": "resources/solutions/further-core-pure-2/CorePure2_Ch06_Hyperbolic_Functions SOLUTIONS.pdf",
-      "sha256": "eccf7dd42b2262866e7404a1c5fee0c03810e9a79ade974c5e7c55ace5ebd159",
-      "issue": 160,
-      "reason": "Complete independent comparisons of the inverse functions and calculus exercises. Restore part (a) on 37 at reprint."
-    },
-    "v026-lesson-viewer.html?book=further-core-pure-2&chapter=7&slide=1": {
-      "path": "resources/teaching/v003/core-pure-2/chapter-07.json",
-      "sha256": "a29065e7d97aecbb5d6124e7ce3714945360b8b3c2e036e1be846a657bc9e161",
-      "issue": 160,
-      "reason": "Complete substitution checks for particular integrals and boundary data."
-    },
-    "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch07_Methods_In_Differential_Equations.pdf": {
-      "path": "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch07_Methods_In_Differential_Equations.pdf",
-      "sha256": "c6315b23c542e7705da3fd0f61804070b1a52e385447c781d8bfbf6d850e7cb2",
-      "issue": 160,
-      "reason": "Complete substitution checks for particular integrals and boundary data."
-    },
-    "resources/solutions/further-core-pure-2/CorePure2_Ch07_Methods_In_Differential_Equations SOLUTIONS.pdf": {
-      "path": "resources/solutions/further-core-pure-2/CorePure2_Ch07_Methods_In_Differential_Equations SOLUTIONS.pdf",
-      "sha256": "f52252f19a1335c61741f4b646d77882f98196a0a52886ee1682cb0bb7ae6e75",
-      "issue": 160,
-      "reason": "Complete substitution checks for particular integrals and boundary data."
-    },
-    "v026-lesson-viewer.html?book=further-core-pure-2&chapter=8&slide=1": {
-      "path": "resources/teaching/v003/core-pure-2/chapter-08.json",
-      "sha256": "cd9ff26078ca4bf6e049bfc6c5c08b33544f2dd191e59a27a13c5c851a4e304d",
-      "issue": 160,
-      "reason": "Complete modelling and initial condition checks. Clarify the origin on 31 at reprint."
+      "reason": "Use arcosh notation on 16. Add space for part (a) and use a consistent summation index on 37 when reprinting."
     },
     "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch08_Modelling_With_Differential_Equations.pdf": {
       "path": "resources/teaching/v003/core-pure-2/booklets/CorePure2_Ch08_Modelling_With_Differential_Equations.pdf",
       "sha256": "8a54d9c18c15f0ebd2c66f709a6ff6cbaa6d1f45b87ee32e61e3e43ccc030a1f",
       "issue": 160,
-      "reason": "Complete modelling and initial condition checks. Clarify the origin on 31 at reprint."
-    },
-    "resources/solutions/further-core-pure-2/CorePure2_Ch08_Modelling_With_Differential_Equations SOLUTIONS.pdf": {
-      "path": "resources/solutions/further-core-pure-2/CorePure2_Ch08_Modelling_With_Differential_Equations SOLUTIONS.pdf",
-      "sha256": "74fdb334e95b0010ca1b8bc0883892ab597ad3f8a6cc21236e172f3e1fc3dba4",
-      "issue": 160,
-      "reason": "Complete modelling and initial condition checks. Clarify the origin on 31 at reprint."
+      "reason": "Clarify the displacement origin on 13 in the next pupil edition."
     }
   }
 }
