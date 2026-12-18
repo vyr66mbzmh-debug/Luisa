@@ -1,13 +1,13 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.38 -->
-## Luisa v1.38 handoff
+<!-- LUISA-REPORT-HANDOFF v1.39 -->
+## Luisa v1.39 handoff
 
-A local preparation tool compares a scan, image or digital document with editable mathematics, diagrams and an A4 proof. Only explicitly reviewed pages enter an approved bundle.
+The local marking pilot pairs each scanned response with its mark scheme and a teacher-reviewed transcription. Teachers can check proposed credit, record moderation and compare awards against an independent reference.
 
-Teachers can produce named paper copies and individual reprints offline. School-number barcodes identify the pupil. The scan check flags missing, duplicated or ambiguous pages for review. Private files stay off the website.
+Teacher approval is required to produce annotated copies, a results workbook, a database and an audit record. Synthetic checks cover scoring and report consistency. A redacted teacher-marked sample and a physical scan are still needed for classroom calibration.
 
-See [issue #283](https://github.com/vyr66mbzmh-debug/Luisa/issues/283) for verification and publication evidence. Token counts unavailable.
+See [issue #284](https://github.com/vyr66mbzmh-debug/Luisa/issues/284) for verification and publication evidence. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Release checks for v1.35 (#277)

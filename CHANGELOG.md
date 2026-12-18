@@ -1,3 +1,8 @@
+## Luisa v1.39
+
+- The local marking pilot pairs each scanned response with its mark scheme and a teacher-reviewed transcription. Teachers can check proposed credit, record moderation and compare awards against an independent reference.
+- Teacher approval is required to produce annotated copies, a results workbook, a database and an audit record. Synthetic checks cover scoring and report consistency. A redacted teacher-marked sample and a physical scan are still needed for classroom calibration.
+
 ## Luisa v1.38
 
 - A local preparation tool compares a scan, image or digital document with editable mathematics, diagrams and an A4 proof. Only explicitly reviewed pages enter an approved bundle.
