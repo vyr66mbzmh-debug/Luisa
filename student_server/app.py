@@ -551,6 +551,7 @@ def create_app(overrides: dict | None = None) -> Flask:
             'fHEPKJQa gWcSsJNY ga2pemhh haB4G2nc kz6svtxe '
             'mgq9zpkh nvk5yjuk pAkz57Tp q6BtnMYh qmjhcz3w '
             'tbbrkvdm tfw3cxpa xXXCQ54n xzMzEAWr yNZUWxda '
+            'cfgvssda gbc5hhqc mubh5ajv qh5vxauj szmgtsbg uu6js7kf ymjcnqpe '
         ).split()
         def frames(keys):
             return ' '.join(f'https://www.geogebra.org/material/iframe/id/{key}/' for key in keys)
