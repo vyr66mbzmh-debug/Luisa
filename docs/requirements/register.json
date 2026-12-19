@@ -9739,7 +9739,8 @@
       "acceptance": [
         "Start with the tracking sheet and the proposed Booklet 1 sample from the 13-booklet set. Verify qualification, edition, topic order and finer skills against each complete question. Estimate extraction, transcription, mapping, independent checks and print review. Keep estimates separate from observed usage.",
         "If authorised, preserve references and all parts, map to skills in the established question bank style, retain editable LaTeX questions and worked solutions, check against the mark scheme and apply IGC-297B. Verify two questions per page in Print Topic. Do not change PAP-061 for ordinary Papers.",
-        "Keep the wider past-paper collection and full booklet programme deferred pending scope, source permissions and approval."
+        "Keep the wider past-paper collection and full booklet programme deferred pending scope, source permissions and approval.",
+        "For a future wider estimate include acquisition, a Hundred course, an owner-confirmed topic and skill list, selection by topic and individual skill, visible paper references and checked model answers in LaTeX. Tag multiple skills where necessary without splitting a question. Confirm the precise paper list, variants and exam series before retrieval."
       ],
       "evidence": []
     },
@@ -9757,6 +9758,22 @@
         "Keep the source inventory and proposal private. Record coverage, review and next decisions. Programme participation, accreditation, distribution rights and website integration require separate decisions."
       ],
       "evidence": []
+    },
+    {
+      "id": "MAP-297",
+      "scope": "Curriculum references, skills and papers",
+      "priority": "P1",
+      "origin": "Owner curriculum and question bank decisions · GitHub #297",
+      "implementation": "not_assessed",
+      "verification": "not_checked",
+      "evidence": [],
+      "requirement": "Preserve authoritative mappings and source links when organising the curriculum or connecting papers to skills.",
+      "acceptance": [
+        "Keep Shell, Remove and Hundred in teaching order. Retain Dr Frost practice links and the original Textbook Reference field. Compare references with the matching contents, section titles and starting pages. Report missing, inconsistent and ambiguous matches separately. Do not fill gaps by guessing.",
+        "Keep the original TLMaths specification map read-only. Preserve each board and AS or A level mapping including blanks. Keep structured CSV and JSON with exact titles, parent sections, starting pages and skill IDs as strings. Check the reference editions against Book 1 skills 1.01–1.63 and Book 2 skills 2.01–2.74. Do not assume that other editions use those identifiers.",
+        "Support navigation through a whole paper in order, with per-question stepped solutions, mark scheme, topic and skill links. Make the same item discoverable from its skills. Preserve all parts, source and edition, including multiple mappings without duplicate questions. Check both directions against FR-001, FR-002, FR-004 and CV06.",
+        "Keep source workbooks, third-party mappings and exact private links out of Git. Preserve the private originals and log reconciliation evidence separately."
+      ]
     }
   ]
 }
