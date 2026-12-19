@@ -1,3 +1,8 @@
+## Luisa v1.43
+
+- Updated 18 A Level pupil booklets and their worked editions for reprinting. Existing page numbers are unchanged. Corrections include diagrams, question introductions, solution steps and writing space.
+- Seven more Pearson GeoGebra activities are available in Moments, Forces and friction, and Volumes of revolution. The printed examples remain available without a connection.
+
 ## Luisa v1.42
 
 - Quantitative Finance and Extensions use the Teaching Resources banner and the tools available to your account. The Cloudflare course opens within Luisa.

@@ -12,6 +12,19 @@ CATALOGUE = json.loads((ROOT / 'teaching-catalogue.js').read_text().split('=', 1
 REVIEW = json.loads((ROOT / 'docs/evidence/v137-pure.json').read_text())
 
 
+REPRINT = json.loads((ROOT / 'docs/evidence/v143-teaching-pdfs.json').read_text())
+REPLACED = {r['path']: r for group in ('decks', 'pdfs') for r in REPRINT[group]}
+
+
+def current(path, original):
+    if path not in REPLACED:
+        return original
+    replacement = REPLACED[path]
+    if replacement['before'] != original:
+        raise AssertionError(f'Unexpected predecessor for {path}')
+    return replacement['after']
+
+
 def digest(path):
     return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
 
@@ -52,7 +65,7 @@ class PureReview(unittest.TestCase):
         self.assertEqual(len(targets), 66)
         self.assertEqual(records.keys(), targets)
         for href, rec in records.items():
-            self.assertEqual(rec['sha256'], digest(rec['path']), href)
+            self.assertEqual(current(rec['path'], rec['sha256']), digest(rec['path']), href)
 
     def test_printed_answer_labels(self):
         for entry in REVIEW['chapters']:
@@ -77,7 +90,7 @@ class PureReview(unittest.TestCase):
     def test_worked_pdfs(self):
         for record in REVIEW['pdfs']:
             with self.subTest(file=record['path']):
-                self.assertEqual(record['after'], digest(record['path']))
+                self.assertEqual(current(record['path'], record['after']), digest(record['path']))
                 self.assertNotEqual(record['before'], record['after'])
                 with pdf.open(ROOT / record['path']) as doc:
                     self.assertEqual(len(doc), record['pages'])

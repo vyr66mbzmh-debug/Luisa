@@ -9487,8 +9487,8 @@
       "requirement": "Lift the prior print hold on all 18 pupil booklets listed in the v1.37 correction sheet. Incorporate every correction in the pupil PDFs and reconcile the slides and solutions for new-term printing. Apply RES-229 to future revisions.",
       "priority": "P1",
       "origin": "Owner, GitHub issue #288",
-      "implementation": "planned",
-      "verification": "not_checked",
+      "implementation": "implemented",
+      "verification": "agent_checked",
       "acceptance": [
         "Check all 7 Pure and 11 applied and Core Pure pending editions in the v1.37 evidence lists against the correction sheet. Compare each affected panel with the slides and worked solutions, retaining appropriate pupil working space.",
         "Verify print layout, diagrams, numbering and links, including the normal distribution spreadsheet. Check all PDF aliases, both hosts and fresh and incremental offline downloads at the next authorised release.",
@@ -9498,7 +9498,8 @@
         "GitHub issue #288",
         "GitHub issue #160",
         "docs/evidence/v137-pure.json",
-        "docs/evidence/v137-applied.json"
+        "docs/evidence/v137-applied.json",
+        "docs/evidence/v143-teaching-pdfs.json"
       ]
     },
     {
@@ -9613,6 +9614,24 @@
       "evidence": [
         "GitHub issue #294",
         "docs/agentic/COMPATIBILITY.md"
+      ]
+    },
+    {
+      "id": "P143-01",
+      "scope": "A Level teaching resources, slides and both print editions",
+      "requirement": "Complete the 18 reprints and check the Pearson activities against all six collections. Retain the established controls and explicit exceptions.",
+      "priority": "P1",
+      "origin": "Owner, GitHub issue #288",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "acceptance": [
+        "Check the source mathematics and render prompts, independent answers and the complete working. Align new premises with the next part and retain nested labels.",
+        "Check the pupil and worked PDFs, all numbered aliases, diagrams and links. Keep the reference copy and every print route in step.",
+        "Check the embedded applets with a pointer and simulated touch, including the left controls. Leave and return without a save prompt. Retain static and printable content."
+      ],
+      "evidence": [
+        "GitHub issue #288",
+        "docs/evidence/v143-teaching-pdfs.json"
       ]
     }
   ]
