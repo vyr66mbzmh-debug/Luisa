@@ -51,3 +51,22 @@ class Reprints(unittest.TestCase):
             self.assertEqual(media['worksheet'], row['worksheet'])
             self.assertEqual(media['id'], row['material'])
             self.assertNotIn(media['worksheet'], proof['exceptions'])
+
+    def test_questions_on_adjoining_panels_survive_export(self):
+        import pymupdf as pdf
+
+        proof = read('v143-teaching-pdfs.json')
+        cases = {
+            'Statistics2_Ch03_': (22, ('binomial probability functions',)),
+            'Pure1_Ch09_': (21, ('10 cm', '8 cm', '40°')),
+        }
+        for prefix, (page_number, terms) in cases.items():
+            paths = [r['path'] for r in proof['pdfs'] if Path(r['path']).name.startswith(prefix)]
+            self.assertEqual(len(paths), 2)
+            for path in paths:
+                with self.subTest(path=path), pdf.open(ROOT / path) as document:
+                    page = document[page_number - 1]
+                    upper = pdf.Rect(0, 0, page.rect.width, page.rect.height / 2)
+                    text = ' '.join(page.get_text(clip=upper).split())
+                    for term in terms:
+                        self.assertIn(term, text)
