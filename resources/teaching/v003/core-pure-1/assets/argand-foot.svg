@@ -1,16 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480">
-  <rect width="600" height="480" fill="white"/>
-  <path d="M116 300H461l-11 -6m11 6 -11 6M220 420V40l-6 11m6 -11 6 11" fill="none" stroke="#333" stroke-width="1.8"/>
-  <path d="M200 40L326.667 420" fill="none" stroke="#1760a6" stroke-width="3"/>
-  <g font-size="24" fill="#163953" font-family="STIX Two Text, Cambria Math, Georgia, serif">
-  <text x="470" y="306" data-axis-label="x">Re</text>
-  <text x="207" y="28" data-axis-label="y">Im</text>
-  <text x="193" y="326">O</text>
-  <circle cx="220" cy="100" r="4"/>
-  <text x="235" y="106">4i</text>
-  <path d="M220 300L280 280" stroke="#904a10" stroke-dasharray="6 4" stroke-width="3"/>
-  <path d="M265 285l5 15 15 -5" fill="none" stroke="#904a10" stroke-width="1.7"/>
-  <circle cx="280" cy="280" r="4"/>
-  <text x="296" y="268">(6/5, 2/5)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 610">
+  <rect width="540" height="610" fill="white"/>
+  <path d="M40 80H460M40 150H460M40 220H460M40 290H460M40 360H460M40 500H460M40 570H460
+           M40 80V570M110 80V570M250 80V570M320 80V570M390 80V570M460 80V570"
+        stroke="#acbfd0" stroke-width="1.2"/>
+  <path d="M20 430H482l-12 -6m12 6 -12 6M180 590V48l-6 12m6 -12 6 12"
+        fill="none" stroke="#183957" stroke-width="2"/>
+  <g font-family="STIX Two Text, Cambria Math, Georgia, serif" font-size="23" fill="#183957">
+    <text x="488" y="438" data-axis-label="x">Re</text>
+    <text x="167" y="36" data-axis-label="y">Im</text>
+    <text x="154" y="456">O</text>
+    <text x="244" y="456">1</text>
+    <text x="156" y="349">1</text>
+    <path d="M145 45L303.333333 520" fill="none" stroke="#1760a6" stroke-width="3"/>
+    <circle cx="180" cy="150" r="4"/>
+    <text x="195" y="139">4i</text>
+    <path d="M180 430L264 402" stroke="#904a10" stroke-dasharray="6 4" stroke-width="3"/>
+    <path d="M249 407l5 15 15 -5" fill="none" stroke="#904a10" stroke-width="2"/>
+    <circle cx="264" cy="402" r="4"/>
+    <text x="282" y="390">(6/5, 2/5)</text>
   </g>
 </svg>

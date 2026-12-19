@@ -1,13 +1,13 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.42 -->
-## Luisa v1.42 handoff
+<!-- LUISA-REPORT-HANDOFF v1.43 -->
+## Luisa v1.43 handoff
 
-Quantitative Finance and Extensions use the Teaching Resources banner and the tools available to your account. The Cloudflare course opens within Luisa.
+Updated 18 A Level pupil booklets and their worked editions for reprinting. Existing page numbers are unchanged. Corrections include diagrams, question introductions, solution steps and writing space.
 
-Install Luisa from the home page with the spiral logo. Existing shortcuts may need adding again. Keep your existing copy until you have checked the new one.
+Seven more Pearson GeoGebra activities are available in Moments, Forces and friction, and Volumes of revolution. The printed examples remain available without a connection.
 
-UI-142, PWA-142 and QA-142 apply to every release. Follow docs/agentic/COMPATIBILITY.md. Keep the school and Cloudflare independent. Check the actual course, pupil access restrictions, a new installation and a saved offline pack. Record unavailable browsers and classroom hardware separately in [issue #294](https://github.com/vyr66mbzmh-debug/Luisa/issues/294). Token counts unavailable.
+The correction sheet for the 18 held editions in #160 applies to the old print run. Use the current catalogue copies for new printing. The release record in docs/evidence/v143-teaching-pdfs.json tracks the new editions. Preserve the Pearson exclusions and keep the diagrams in the lesson body. Check every new premise against its lettered part, including the two printed copies. See [issue #288](https://github.com/vyr66mbzmh-debug/Luisa/issues/288) for checks on both hosts and outstanding physical device checks. Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291
@@ -17,10 +17,6 @@ P140-04 supersedes the original sign-in requirement in v1.40. The owner authoris
 ## Course integration for #289
 
 The owner selected London to the world. Six local derivatives studies use the chosen compact orange header and three rows with smaller simulated figures. Keep Quantitative Finance as the course name and retain the Open course link. Under The mathematics of encryption place Diffie–Hellman first on the left and the video on the right. The terminal rotates through all six panels every four seconds with a short crossfade. The map and ticker run continuously. End the artwork at the ticker with no controls or captions below. Respect reduced motion. The mathematics of financial markets is the first heading. Keep all lesson material and both private manifests off the public site. Serve only the question version of practice to pupils. Check the classroom binding before serving book extracts.
-
-## Pending booklet work (separate from #289)
-
-[P140-01 · issue #288](https://github.com/vyr66mbzmh-debug/Luisa/issues/288) lifts the hold on all 18 pupil editions tracked in #160. Apply the v1.37 correction sheet to each, reconcile the slides and solutions, then verify print and download copies before changing any amber status. RES-229 and RES-273 now keep live editions current unless the owner explicitly protects one. Requirements only. No PDF changes or publication in this intake. Token counts unavailable.
 
 ## Release checks for v1.35 (#277)
 

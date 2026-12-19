@@ -57,6 +57,7 @@ class ChapterSolutions(unittest.TestCase):
         replacements += json.loads((ROOT / 'docs/evidence/v118-teaching-pdfs.json').read_text())['pdfs']
         replacements += json.loads((ROOT / 'docs/evidence/v133-projectiles.json').read_text())['pdfs']
         replacements += json.loads((ROOT / "docs/evidence/v137-worked-pdfs.json").read_text())["pdfs"]
+        replacements += json.loads((ROOT / "docs/evidence/v143-teaching-pdfs.json").read_text())["pdfs"]
         latest = {}
         for replacement in replacements:
             path = replacement['path']
