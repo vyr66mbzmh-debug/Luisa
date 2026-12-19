@@ -591,7 +591,8 @@ def create_app(overrides: dict | None = None) -> Flask:
 
     def render_login(template, error=None, **context):
         token = secrets.token_urlsafe(32)
-        response = make_response(render_template_string(template, csrf=token, error=error, **context))
+        response = make_response(account_groups.install_branding(
+            render_template_string(template, csrf=token, error=error, **context)))
         response.set_cookie(app.config['LOGIN_CSRF_COOKIE'], token, max_age=600, secure=True,
                             httponly=True, samesite='Lax', path=app.config['SESSION_COOKIE_PATH'])
         return response
@@ -1488,7 +1489,8 @@ else document.getElementById('status').textContent='Open Offline downloads from 
         source = target.read_bytes()
         page = source.decode('utf-8')
         if target == school_root / finance.BOOK / 'index.html':
-            page = finance.course_header(page)
+            library = (course_artifact()[0] / 'teaching-chapters.html').read_text()
+            page = finance.course_header(page, library)
         if target.parent == challenges_root.resolve() and target.name in maths_challenges.PAGES:
             page = banner.challenge_page(page, target.name, signed_in=True)
         if (target.name == 'extensions.html' and not request.headers.get('X-Luisa-Offline-Pack')
@@ -1525,6 +1527,8 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             page = account_groups.decorate_room(page, base_context(), tab_scope(), offline_logout_ticket())
         elif account_groups.automatic_teacher(db, g.luisa_session):
             page = account_groups.decorate_room(page, base_context(), tab_scope(), offline_logout_ticket(), personal=True)
+        else:
+            page = account_groups.install_branding(page)
         page = watch_pupil_session(app.extensions['picker_decorate'](page))
         if request.headers.get('X-Luisa-Offline-Pack') == '1' and '<meta name="room-session"' in page:
             response = make_response(page)

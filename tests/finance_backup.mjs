@@ -36,3 +36,37 @@ assert.equal((await run(path,{headers:{cookie:'old=1'}})).status,200);
 assert.equal((await run(path,{method:'HEAD'})).status,200);
 data[12] ^= 1;
 assert.equal((await run(path)).status,503);
+
+// The Pages Function fetches only fixed course objects. Never forward user data.
+const gateway = await readFile(new URL('../functions/resources/teaching/v003/quant-finance/[[path]].js',import.meta.url));
+const {onRequest} = await import('data:text/javascript;base64,'+gateway.toString('base64'));
+const route = (suffix,method='GET')=>onRequest({
+  request:new Request(url+suffix,{method,headers:{cookie:'fixture=only',authorization:'fixture'}}),
+  env:{ASSETS:{fetch:async()=>new Response('<header class="top library-header"><a href="./papers.html">Papers</a></header>')}}
+});
+const folder='/resources/teaching/v003/quant-finance/';
+let count=0;
+globalThis.fetch=async(address,options)=>{
+  ++count;
+  assert.equal(address,'https://luisa-finance-ec7431.pages.dev/'+folder.slice(1)+'index.html');
+  assert.deepEqual(options,{method:'GET',redirect:'manual'});
+  return new Response('<html><head></head><body><header class="extension-header">old</header><main>example</main></body></html>',
+    {headers:{'content-type':'text/html','set-cookie':'fixture=1'}});
+};
+assert.equal((await route('/other/file.html')).status,404);
+assert.equal((await route(folder+'index.html','POST')).status,405);
+assert.equal((await route(folder+'x%2fy.pdf')).status,404);
+assert.equal(count,0);
+const proxy=await route(folder+'?example=1');
+assert.equal(proxy.status,200);
+assert.equal(proxy.headers.has('Set-Cookie'),false);
+assert.match(proxy.headers.get('cache-control'),/no-store/);
+const body=await proxy.text();
+assert.match(body,/library-header/);
+assert.match(body,/href="\/papers.html"/);
+assert.doesNotMatch(body,/extension-header/);
+assert.equal((await route(folder+'index.html','HEAD')).status,502);
+globalThis.fetch=async()=>Response.redirect('https://example.test/');
+assert.equal((await route(folder+'index.html')).status,502);
+globalThis.fetch=async()=>new Response('<html>missing</html>',{headers:{'content-type':'text/html'}});
+assert.equal((await route(folder+'lesson.pdf')).status,502);

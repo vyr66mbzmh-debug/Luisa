@@ -37,19 +37,24 @@ def available(root):
         (BOOK, 'index.html'), (BOOK, 'resources.json'), (INTRO, 'index.json')))
 
 
-def course_header(page):
+def course_header(page, library, owner=False):
+    """Use the packaged header, with this edition's controls and permissions."""
     prefix = '../../../../'
-    header = (
-        '<header class="extension-header">'
-        f'<a href="{prefix}quantitative-finance.html" aria-label="Back to Quantitative Finance">'
-        f'<img src="{prefix}assets/luisa/logo.png" alt="Luisa"></a>'
-        f'<nav aria-label="Courses"><a href="{prefix}#year9">Shell</a>'
-        f'<a href="{prefix}#year10">Remove</a><a href="{prefix}#year11">Hundred</a>'
-        f'<a href="{prefix}teaching-chapters.html">A Level</a></nav>'
-        '<div class="extension-account">' + banner.account_link(prefix + 'logout') + '</div></header>')
-    page = page.replace('<head>', f'<head><link rel="stylesheet" href="{prefix}pirate-game.css">', 1)
-    page = page.replace('</head>', '<style>.extension-header nav a{background:none;border:none;padding:0}</style></head>', 1)
-    return banner.add_assets(page.replace('<body>', '<body>' + header, 1), prefix)
+    match = re.search(r'<header class="top library-header".*?</header>', library, re.S)
+    if not match:
+        raise ValueError('Missing Teaching Resources header')
+    header = match[0].replace('href="./" aria-label="Home"',
+                              'href="quantitative-finance.html" aria-label="Back to Quantitative Finance"', 1)
+    header = re.sub(r'((?:src|href|action)=")(?!https?://)(?:\./)?', r'\1' + prefix, header)
+    assets = f'<link rel="stylesheet" href="{prefix}luisa.css">'
+    if owner:
+        # The standalone course uses native PDF links. Only the main sites
+        # package the reader and class tools, supplied by their own shells.
+        page = banner.install_links(page, prefix)
+    else:
+        assets += f'<script defer src="{prefix}app-navigation.js"></script>'
+    page = page.replace('<body>', '<body class="finance-library">' + header, 1)
+    return banner.add_assets(page.replace('</head>', assets + '</head>', 1), prefix)
 
 
 def course_script(source, extracts):

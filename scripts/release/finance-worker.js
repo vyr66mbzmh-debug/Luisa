@@ -19,6 +19,7 @@ const policy = {
 const reply = (body, status, extra = {}) =>
   new Response(body, { status, headers: { ...policy, ...extra } });
 const types = {
+  webmanifest: "application/manifest+json",
   js: "text/javascript",
   css: "text/css",
   html: "text/html",

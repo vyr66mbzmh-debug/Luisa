@@ -1,3 +1,8 @@
+## Luisa v1.42
+
+- Quantitative Finance and Extensions use the Teaching Resources banner and the tools available to your account. The Cloudflare course opens within Luisa.
+- Install Luisa from the home page with the spiral logo. Existing shortcuts may need adding again. Keep your existing copy until you have checked the new one.
+
 ## Luisa v1.41
 
 - Each Quantitative Finance lesson has one Practice chapter button. On ADA, pupils receive questions only. Teachers and signed-in rooms receive the version with answers.

@@ -78,6 +78,10 @@ class FinanceAccess(unittest.TestCase):
 
     def test_availability(self):
         self.assertFalse(finance.available(self.root))
+        from student_server import banner
+        library = ('<header class="top library-header"><a href="./" aria-label="Home">Luisa</a>'
+                   + banner.account_link('logout') + '</header>')
+        (self.site.build / 'teaching-chapters.html').write_text(library)
         self.resource('index.html','<html><head></head><body></body></html>')
         self.resource('resources.json')
         intro = self.root / finance.INTRO
@@ -92,6 +96,10 @@ class FinanceAccess(unittest.TestCase):
         with self.pupil.get(self.base+'index.html',base_url=self.host) as response:
             self.assertIn(b'Back to Quantitative Finance',response.data)
             self.assertIn(b'luisa-signout',response.data)
+            self.assertIn(b'action="../../../../logout"',response.data)
+            self.assertIn(b'href="../../../../quantitative-finance.html"',response.data)
+            self.assertEqual(response.data.count(b'rel="apple-touch-icon"'),1)
+            self.assertEqual(response.data.count(b'rel="manifest"'),1)
         self.assertFalse(finance.permitted(finance.INTRO,'textbook/chapter-01.pdf',True))
         self.assertTrue(finance.permitted(finance.INTRO,'t00/lesson.html',False))
 
@@ -135,6 +143,15 @@ class FinanceAccess(unittest.TestCase):
 
 
 class FinanceBackup(unittest.TestCase):
+    def test_companion_uses_native_pdf_links(self):
+        library = '<header class="top library-header"></header>'
+        source = '<html><head></head><body><a href="practice.pdf">Practice chapter</a></body></html>'
+        page = finance.course_header(source, library, owner=True)
+        self.assertIn('href="practice.pdf"', page)
+        self.assertNotIn('app-navigation.js', page)
+        self.assertNotIn('name-wheel.js', page)
+        self.assertIn('app-navigation.js', finance.course_header(source, library))
+
     def test_encrypted_companion(self):
         from pathlib import Path
         import subprocess

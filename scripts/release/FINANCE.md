@@ -15,3 +15,6 @@ Verify the clean owner build, revision and file hashes before running `python sc
 FINANCE_SECRET is now only an encryption key for stored objects. Preserve its value and the private local key file when updating the worker. Removing the binding prevents the worker from decrypting the pack. Keep the key out of the deployment directory and logs. Never send it to a browser.
 
 Before and after deployment test the course entry, direct lesson and PDF access and the link from the main Cloudflare site. Verify a fresh browser can use the companion with all other hosts blocked. Do not apply these changes to ADA.
+
+## Shared navigation from v1.42
+The main Cloudflare link now opens a same-origin Pages Function for the two course directories. The separate public companion remains the online source. Keep the functions directory in the Pages build and verify the actual course from the main site as well as the direct companion. Only GET and HEAD are needed. Never forward browser cookies, credentials or redirects. The proxy takes its current header from the packaged finance-course fallback. ADA uses its own edition of Teaching Resources under its own path. Preserve the offline exclusion for all lesson files.

@@ -35,7 +35,16 @@ def offline_transform():
         for name in ('app.py', 'account_groups.py', 'randomiser.py'))).hexdigest()
 
 
+def install_branding(page):
+    from .banner import insert_head, strip_install_links
+    tags = (f'<link rel="manifest" href="{url_for("room_manifest")}">'
+            f'<link rel="apple-touch-icon" href="{url_for("room_app_icon", size=192)}">')
+    return insert_head(strip_install_links(page), tags)
+
+
 def decorate_room(page, csrf, scope, ticket, personal=False):
+    from .banner import strip_install_links
+    page = strip_install_links(page)
     mode = '?mode=teacher' if personal else ''
     marker = '<meta name="personal-offline" content="AL">' if personal else ''
     content = (f'<meta name="room-session" data-csrf="{csrf}" data-scope="{scope}" data-ticket="{ticket}">'
@@ -393,6 +402,8 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
             abort(404)
         return send_file(target, mimetype='image/png', conditional=False, etag=False, max_age=0)
 
+    @app.get('/apple-touch-icon.png')
+    @app.get('/apple-touch-icon-precomposed.png')
     @app.get('/favicon.ico')
     def room_favicon():
         # A browser's implicit favicon request must not redirect to login and

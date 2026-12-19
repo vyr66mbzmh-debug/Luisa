@@ -335,7 +335,7 @@ def student_content(name, content, restricted_urls, restricted_hashes, root, *, 
             # NAV-091: ADA pages carry the account's current preferences and post changes to private storage.
             text = text.replace('<meta name="luisa-preferences" content="local">', PREFERENCES_META)
             text = re.sub(r'<script\b[^>]*offline-register\.js[^>]*>\s*</script\s*>', '<script defer src="app-navigation.js"></script>', text, flags=re.I)
-            text = re.sub(r'<link\b[^>]*rel=["\']manifest["\'][^>]*>', '', text, flags=re.I)
+            text = banner.strip_install_links(text)
             if staff:
                 owner_url = json.loads((root / 'release.json').read_text())['publicBaseUrl'].rstrip('/')
                 text = text.replace('href="offline.html"', f'href="{owner_url}/offline.html#ada-staff=__LUISA_OFFLINE_LOGOUT__" target="_blank" rel="noopener noreferrer"')
@@ -363,9 +363,9 @@ def student_content(name, content, restricted_urls, restricted_hashes, root, *, 
                 text = re.sub(r"""<a\b[^>]*href=["'][^"']*development-progress\.html(?:[?#][^"']*)?["'][^>]*>.*?</a>""", '', text, flags=re.I|re.S)
             if standalone_account_menu(name):
                 logout = 'logout' if name == 'courses/index.html' else '../' * (len(path.parts) - 1) + 'logout'
-                teacher_toolbar = staff and name in LIBRARY_PAGES
+                teacher_toolbar = staff and name in LIBRARY_PAGES | EXTENSIONS
                 account_link = banner.account_link(logout, teacher_toolbar, name not in TEACHING_VIEWERS)
-                if name in LIBRARY_PAGES:
+                if name in LIBRARY_PAGES | EXTENSIONS:
                     # Keep sign-out outside the horizontally scrollable library actions.
                     text = text.replace('</header>', account_link + '</header>', 1)
                 elif '<!--edition-account-->' in text:
@@ -396,6 +396,27 @@ def student_content(name, content, restricted_urls, restricted_hashes, root, *, 
             return b'{}\n'
         return text.encode('utf-8')
     return content
+
+
+EXTENSIONS = {'extensions.html', 'number-theory.html', 'matrices-and-vectors.html',
+              'quantitative-finance.html', 'finance-course.html'}
+
+
+def extension_header(root, name, content):
+    # Copy the canonical source before applying edition restrictions and stamping.
+    library = (root / 'teaching-chapters.html').read_bytes()
+    header = re.search(rb'<header class="top library-header".*?</header>', library, re.S)[0]
+    home = b'<a href="./" aria-label="Home">'
+    if name == 'finance-course.html':
+        home = b'<a href="quantitative-finance.html" aria-label="Back to Quantitative Finance">'
+    elif name != 'extensions.html':
+        home = b'<a href="extensions.html" aria-label="Back to Extensions">'
+    header = re.sub(rb'<img class="luisa-logo"[^>]+>', lambda m: home + m[0] + b'</a>', header, count=1)
+    header = header.replace(b'href="./">Questions', b'href="by-skill.html">Questions')
+    if name == 'finance-course.html':
+        return content.replace(b'<body>', b'<body>' + header, 1)
+    content = content.replace(b'</head>', b'<link rel="stylesheet" href="luisa.css"></head>', 1)
+    return re.sub(rb'<header class="extension-header">.*?</header>', lambda _: header, content, count=1, flags=re.S)
 
 
 def owner_challenges_entry(content, origin):
@@ -457,13 +478,13 @@ def build(root=ROOT, output=None, profile='owner'):
         if not is_public(name):
             continue
         reject_private_course(name, content)
+        if name in EXTENSIONS:
+            content = extension_header(root, name, content)
         if name == 'quantitative-finance.html' and profile == 'owner':
-            # The public owner edition is not authentication. Use a separate locked site.
-            content = content.replace(b'href="finance-course.html"',
-                                      b'href="https://luisa-finance-ec7431.pages.dev/"')
+            content = content.replace(b'href="finance-course.html"', b'href="resources/teaching/v003/quant-finance/"')
         if name == 'extensions.html' and profile == 'owner' and release.get('challengesOrigin'):
             content = owner_challenges_entry(content, release['challengesOrigin'])
-        if name in LIBRARY_PAGES:
+        if name in LIBRARY_PAGES | EXTENSIONS:
             # Keep standalone source pages usable and stamp both labels from release metadata.
             content, count = re.subn(rb'(class="version" href="./development-progress.html" aria-label="Development progress, version )[^"]+(">v)[^<]+',
                                      lambda match: match[1] + version.encode() + match[2] + version.encode(), content)
@@ -484,6 +505,9 @@ def build(root=ROOT, output=None, profile='owner'):
                 content = content.replace(b'<a href="courses/booklets/Teacher-answer-key.pdf" target="_blank" rel="noopener">Answers</a>', b'')
         from course_entrance import owner_page
         name, content = owner_page(name, content)
+        if profile == 'owner' and name.endswith('.html') and standalone_account_menu(name):
+            prefix = '../' * (len(Path(name).parts) - 1)
+            content = banner.install_links(content.decode(), prefix).encode()
         if profile == 'owner' and Path(name).suffix == '.html' and len(Path(name).parts) == 1:
             content = content.replace(b'</head>', b'<script defer src="automatic-downloads.js"></script></head>', 1)
         if name == 'OPEN_FMQ.html':
@@ -511,6 +535,9 @@ def build(root=ROOT, output=None, profile='owner'):
         wheel_path = 'assets/luisa/name-wheel.js'
         (output / wheel_path).write_bytes(wheel)
         entries[wheel_path] = {'sha256': hashlib.sha256(wheel).hexdigest(), 'bytes': len(wheel)}
+        for alias in ('apple-touch-icon.png', 'apple-touch-icon-precomposed.png'):
+            logo = (output / 'assets/luisa/icon-192.png').read_bytes()
+            entries[alias] = write_packaged_file(output / alias, logo, pdf_index)
         from offline_manifest import generate
         generate(output, entries, version)
     revision = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
@@ -632,6 +659,19 @@ def check_artifact(directory, profile, root=ROOT):
     has_entrance = 'courses/logo-formation.js' in files and 'by-skill.html' in files
     if not has_entrance:
         raise ValueError('Course entrance packaged for the wrong edition')
+    for name in EXTENSIONS:
+        page = (directory / name).read_text()
+        if page.count('<header class="top library-header">') != 1:
+            raise ValueError('Shared banner missing on ' + name)
+    if profile == 'owner':
+        for name in files:
+            if name.endswith('.html') and standalone_account_menu(name):
+                page = (directory / name).read_text()
+                if any(page.count(f'rel="{rel}"') != 1 for rel in ('apple-touch-icon', 'manifest')):
+                    raise ValueError('Missing or duplicate installation links on ' + name)
+        for name in ('apple-touch-icon.png', 'apple-touch-icon-precomposed.png'):
+            if (directory / name).read_bytes() != (directory / 'assets/luisa/icon-192.png').read_bytes():
+                raise ValueError('Incorrect installation icon')
     for name in library_pages | TEACHING_VIEWERS:
         page = (directory / name).read_text()
         if page.count('href="https://www.geogebra.org/classic?lang=en"') != 1:

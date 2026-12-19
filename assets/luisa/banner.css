@@ -102,3 +102,13 @@ header.legacy-report .luisa-parent img{width:84px;height:42px;object-fit:contain
 header.legacy-fmq:has(.luisa-session){padding-right:70px}
 header.legacy-fmq .luisa-session{position:absolute;top:10px;right:12px}
 header.legacy-fmq .luisa-account{display:none}
+
+/* UI-142. Keep catalogue styling out of the shared navigation. */
+body > header.library-header.top {
+  position:sticky;top:0;z-index:100;box-sizing:border-box;
+  background:#102b43;border-bottom:3px solid #bd9450;font:18px/1.5 system-ui,sans-serif;
+}
+.library-header .view-tabs a:not([aria-current]) {background:transparent}
+.finance-library > main {max-width:960px;margin:auto;padding:28px}
+.finance-library > main > h1 {font:700 2em/1.5 system-ui;margin:10px 0;color:#102b43}
+@media(max-width:600px){.finance-library > main {padding:14px}}

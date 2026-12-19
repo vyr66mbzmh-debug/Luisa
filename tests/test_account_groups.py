@@ -21,6 +21,17 @@ class AccountGroups(unittest.TestCase):
     def post(self, path, data):
         return self.f.post_form(self.f.admin, path, data)
 
+    def test_one_public_install_icon_for_signed_in_pages(self):
+        from student_server.account_groups import decorate_room, install_branding
+        root = Path(__file__).resolve().parents[1]
+        with self.f.app.test_request_context('/'):
+            for name in ('index.html', 'papers.html', 'textbook-view.html'):  # index becomes by-skill
+                source = (root / name).read_text()
+                for page in (install_branding(source), decorate_room(source, 'csrf', 'scope', 'ticket')):
+                    self.assertEqual(page.count('rel="apple-touch-icon"'), 1, name)
+                    self.assertEqual(page.count('rel="manifest"'), 1, name)
+                    self.assertIn('href="/room-app-icon/192.png"', page)
+
     def test_omitted_head_tags_receive_one_offline_bootstrap(self):
         from student_server.account_groups import decorate_room
         root=Path(__file__).resolve().parents[1]
@@ -236,6 +247,13 @@ class AccountGroups(unittest.TestCase):
             self.assertEqual(image.mimetype, 'image/png')
             self.assertEqual(image.data, path.read_bytes())
             self.assertEqual(icon['sizes'], f'{size}x{size}')
+        for alias in ('/apple-touch-icon.png','/apple-touch-icon-precomposed.png'):
+            with client.get(alias, base_url='https://ada.test') as response:
+                self.assertEqual(response.mimetype, 'image/png')
+                self.assertEqual(response.data, Path('assets/luisa/icon-192.png').read_bytes())
+        login = client.get('/login', base_url='https://ada.test', environ_overrides={'SCRIPT_NAME':'/AL'})
+        self.assertIn(b'href="/AL/room.webmanifest"',login.data)
+        self.assertIn(b'href="/AL/room-app-icon/192.png"',login.data)
         self.assertEqual(client.get('/room-app-icon/193.png', base_url='https://ada.test').status_code, 404)
         for path in ('/content/questions.json','/assets/question.png','/question-bundle.js','/admin'):
             self.assertIn('/login', client.get(path, base_url='https://ada.test').location)

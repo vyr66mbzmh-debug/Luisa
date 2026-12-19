@@ -1,13 +1,13 @@
 # Current Luisa handoff
 
-<!-- LUISA-REPORT-HANDOFF v1.41 -->
-## Luisa v1.41 handoff
+<!-- LUISA-REPORT-HANDOFF v1.42 -->
+## Luisa v1.42 handoff
 
-Each Quantitative Finance lesson has one Practice chapter button. On ADA, pupils receive questions only. Teachers and signed-in rooms receive the version with answers.
+Quantitative Finance and Extensions use the Teaching Resources banner and the tools available to your account. The Cloudflare course opens within Luisa.
 
-The separate Cloudflare course opens without a password and always offers the version with answers.
+Install Luisa from the home page with the spiral logo. Existing shortcuts may need adding again. Keep your existing copy until you have checked the new one.
 
-Keep the two sites independent. Test each practice link and verify that ADA blocks pupil requests for worked practice PDFs. Retain the existing restrictions on original book extracts on ADA. See [issue #293](https://github.com/vyr66mbzmh-debug/Luisa/issues/293) for release evidence. Token counts unavailable.
+UI-142, PWA-142 and QA-142 apply to every release. Follow docs/agentic/COMPATIBILITY.md. Keep the school and Cloudflare independent. Check the actual course, pupil access restrictions, a new installation and a saved offline pack. Record unavailable browsers and classroom hardware separately in [issue #294](https://github.com/vyr66mbzmh-debug/Luisa/issues/294). Token counts unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291

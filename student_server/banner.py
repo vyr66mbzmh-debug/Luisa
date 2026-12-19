@@ -19,6 +19,31 @@ def account_link(logout, teacher_toolbar=False, show_name=True):
     )
 
 
+def strip_install_links(page):
+    import re
+    return re.sub(r"""<link\b[^>]*\brel=["'](?:manifest|apple-touch-icon)["'][^>]*>""", '', page, flags=re.I)
+
+
+def install_links(page, prefix=""):
+    """Supply real icons at the page depth where installation starts."""
+    page = strip_install_links(page)
+    tags = (f'<link rel="manifest" href="{prefix}manifest.webmanifest">'
+            f'<link rel="apple-touch-icon" href="{prefix}assets/luisa/icon-192.png">')
+    return insert_head(page, tags)
+
+
+def insert_head(page, tags):
+    import re
+    head = re.search(r'<head\b[^>]*>', page, re.I)
+    if head:
+        return page[:head.end()] + tags + page[head.end():]
+    start = re.search(r'<html\b[^>]*>', page, re.I) or re.search(r'<!doctype[^>]*>', page, re.I)
+    # Leave fragments and bare response bodies untouched.
+    if not start:
+        return page
+    return page[:start.end()] + tags + page[start.end():]
+
+
 def add_assets(page, prefix=""):
     tag = (f'<link rel="stylesheet" href="{prefix}assets/luisa/banner.css">'
            f'<script defer src="{prefix}assets/luisa/banner.js"></script>')

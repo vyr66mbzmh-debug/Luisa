@@ -584,6 +584,15 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
             q.close()
     manifest_checks(p, url, role, rev, version)
     check_classroom_updates(p, url, role)
+    from compatibility import compare
+    local = urlsplit(url).hostname in ('127.0.0.1', 'localhost', '::1')
+    visual = p.context.new_page()
+    try:
+        visual.set_viewport_size({'width':1280,'height':960})
+        compare(visual, url, role, course=not local)
+        ok(role + ' rendered banner comparisons and installation links passed')
+    finally:
+        visual.close()
     if role == 'owner':
         check_further_mechanics(p, url, role)
         check_maths_challenges(p, url, role)

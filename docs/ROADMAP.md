@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Browser and device consistency v1.42
+
+See [issue #294](https://github.com/vyr66mbzmh-debug/Luisa/issues/294) for device coverage and pending physical checks.
+
 ## Practice chapter access v1.41
 
 See [issue #293](https://github.com/vyr66mbzmh-debug/Luisa/issues/293) for checks. Booklet corrections remain separate under #288.

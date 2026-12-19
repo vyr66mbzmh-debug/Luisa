@@ -18,7 +18,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT)]
 import ada
 import private
-from student_server import banner, finance
+from student_server import finance
 
 
 def owner_secret(folder):
@@ -41,7 +41,10 @@ def viewer_files(dist):
     page = page.replace('href="teaching-chapters.html"', 'href="/"')
     yield viewer, page.encode()
     yield 'teaching-catalogue.js', b'window.LUISA_TEACHING={};'
-    files = {'pirate-game.css', 'assets/luisa/banner.png'}
+    files = {'assets/luisa/banner.png', 'assets/luisa/geogebra-gold.png',
+             'assets/luisa/icon-512.png', 'assets/luisa/icon-192.png', 'manifest.webmanifest',
+             'assets/luisa/slide-controls.svg', 'luisa.css',
+             'assets/luisa/banner.js', 'assets/luisa/banner.css'}
     for name in re.findall(r'(?:src|href)="([^"?#]+)', page):
         if name.startswith('https://') or name in ('/', 'teaching-catalogue.js'):
             continue
@@ -63,11 +66,14 @@ def course_files(source):
                 raise SystemExit('Unexpected private resource')
             prefix = finance.BASE + book + '/'
             if name == 'index.html':
-                page = finance.course_header(data.decode())
-                page = page.replace(banner.account_link('../../../../logout'), '')
+                library = (ROOT / 'dist/teaching-chapters.html').read_text()
+                page = finance.course_header(data.decode(), library, owner=True)
                 if 'luisa-signout' in page or '__LUISA_SESSION_CSRF__' in page:
                     raise SystemExit('Unexpected account controls in public course')
-                for link in ('#year9', '#year10', '#year11', 'teaching-chapters.html'):
+                if 'app-navigation.js' in page or 'name-wheel.js' in page:
+                    raise SystemExit('Main site tools cannot run on the standalone course')
+                for link in ('by-skill.html', 'papers.html', 'teaching-chapters.html',
+                             'offline.html', 'development-progress.html'):
                     page = page.replace('href="../../../../' + link + '"',
                                         'href="https://fmq-6d9.pages.dev/' + link + '"')
                 data = page.encode()
