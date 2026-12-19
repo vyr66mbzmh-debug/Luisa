@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-18",
+  "asOf": "2026-12-19",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -3161,13 +3161,13 @@
     },
     {
       "id": "DEV-004",
-      "requirement": "Use focused reads, small briefs, scripts for repeatable work and representative trials before bulk work. Default sequential work; delegation only when authorised, with fresh concise context and isolated branches.",
+      "requirement": "Use focused reads, small briefs, scripts for repeatable work and representative trials before bulk work. The owner gives standing approval for Luisa agents to use independent reviewers and parallel implementers as needed. Continue authorised releases without waiting for a reply about delegation.",
       "scope": "current",
       "priority": "P1",
       "implementation": "implemented",
       "verification": "partially_checked",
       "acceptance": [
-        "Use focused reads, small briefs, scripts for repeatable work and representative trials before bulk work. Default sequential work; delegation only when authorised, with fresh concise context and isolated branches.",
+        "Use separate worktrees for delegated changes, fresh briefs and independent review. The lead retains publication responsibility and all release checks.",
         "Record affected output and verification evidence; invalidate acceptance when dependent inputs change."
       ],
       "origin": "owner-conversation-through-2026-11-01",
@@ -3176,6 +3176,11 @@
           "date": "2026-11-02",
           "reference": "docs/agentic/foundation-evidence.json",
           "scope": "Foundation tooling and provider controls only; no renewed teaching-content acceptance."
+        },
+        {
+          "date": "2026-12-19",
+          "reference": "GitHub issue #294, comment 7858084165",
+          "scope": "Standing delegation approval. Replaces the earlier need to establish permission for each job."
         }
       ]
     },
