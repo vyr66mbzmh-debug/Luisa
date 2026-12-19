@@ -36,13 +36,15 @@ def offline_transform():
 
 
 def install_branding(page):
-    from .banner import insert_head
+    from .banner import insert_head, strip_install_links
     tags = (f'<link rel="manifest" href="{url_for("room_manifest")}">'
             f'<link rel="apple-touch-icon" href="{url_for("room_app_icon", size=192)}">')
-    return insert_head(page, tags)
+    return insert_head(strip_install_links(page), tags)
 
 
 def decorate_room(page, csrf, scope, ticket, personal=False):
+    from .banner import strip_install_links
+    page = strip_install_links(page)
     mode = '?mode=teacher' if personal else ''
     marker = '<meta name="personal-offline" content="AL">' if personal else ''
     content = (f'<meta name="room-session" data-csrf="{csrf}" data-scope="{scope}" data-ticket="{ticket}">'

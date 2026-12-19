@@ -335,7 +335,7 @@ def student_content(name, content, restricted_urls, restricted_hashes, root, *, 
             # NAV-091: ADA pages carry the account's current preferences and post changes to private storage.
             text = text.replace('<meta name="luisa-preferences" content="local">', PREFERENCES_META)
             text = re.sub(r'<script\b[^>]*offline-register\.js[^>]*>\s*</script\s*>', '<script defer src="app-navigation.js"></script>', text, flags=re.I)
-            text = re.sub(r'<link\b[^>]*rel=["\']manifest["\'][^>]*>', '', text, flags=re.I)
+            text = banner.strip_install_links(text)
             if staff:
                 owner_url = json.loads((root / 'release.json').read_text())['publicBaseUrl'].rstrip('/')
                 text = text.replace('href="offline.html"', f'href="{owner_url}/offline.html#ada-staff=__LUISA_OFFLINE_LOGOUT__" target="_blank" rel="noopener noreferrer"')

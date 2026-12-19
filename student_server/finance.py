@@ -46,12 +46,13 @@ def course_header(page, library, owner=False):
     header = match[0].replace('href="./" aria-label="Home"',
                               'href="quantitative-finance.html" aria-label="Back to Quantitative Finance"', 1)
     header = re.sub(r'((?:src|href|action)=")(?!https?://)(?:\./)?', r'\1' + prefix, header)
-    assets = (f'<link rel="stylesheet" href="{prefix}luisa.css">'
-              f'<script defer src="{prefix}app-navigation.js"></script>')
+    assets = f'<link rel="stylesheet" href="{prefix}luisa.css">'
     if owner:
-        assets += (f'<script defer src="{prefix}assets/luisa/name-wheel.js" '
-                   f'data-roster="{prefix}assets/luisa/al-wheel.json"></script>')
+        # The standalone course uses native PDF links. Only the main sites
+        # package the reader and class tools, supplied by their own shells.
         page = banner.install_links(page, prefix)
+    else:
+        assets += f'<script defer src="{prefix}app-navigation.js"></script>'
     page = page.replace('<body>', '<body class="finance-library">' + header, 1)
     return banner.add_assets(page.replace('</head>', assets + '</head>', 1), prefix)
 

@@ -143,6 +143,15 @@ class FinanceAccess(unittest.TestCase):
 
 
 class FinanceBackup(unittest.TestCase):
+    def test_companion_uses_native_pdf_links(self):
+        library = '<header class="top library-header"></header>'
+        source = '<html><head></head><body><a href="practice.pdf">Practice chapter</a></body></html>'
+        page = finance.course_header(source, library, owner=True)
+        self.assertIn('href="practice.pdf"', page)
+        self.assertNotIn('app-navigation.js', page)
+        self.assertNotIn('name-wheel.js', page)
+        self.assertIn('app-navigation.js', finance.course_header(source, library))
+
     def test_encrypted_companion(self):
         from pathlib import Path
         import subprocess

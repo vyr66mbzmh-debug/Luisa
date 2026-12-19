@@ -43,7 +43,7 @@ def viewer_files(dist):
     yield 'teaching-catalogue.js', b'window.LUISA_TEACHING={};'
     files = {'assets/luisa/banner.png', 'assets/luisa/geogebra-gold.png',
              'assets/luisa/icon-512.png', 'assets/luisa/icon-192.png', 'manifest.webmanifest',
-             'assets/luisa/slide-controls.svg', 'luisa.css', 'app-navigation.js',
+             'assets/luisa/slide-controls.svg', 'luisa.css',
              'assets/luisa/banner.js', 'assets/luisa/banner.css'}
     for name in re.findall(r'(?:src|href)="([^"?#]+)', page):
         if name.startswith('https://') or name in ('/', 'teaching-catalogue.js'):
@@ -70,8 +70,8 @@ def course_files(source):
                 page = finance.course_header(data.decode(), library, owner=True)
                 if 'luisa-signout' in page or '__LUISA_SESSION_CSRF__' in page:
                     raise SystemExit('Unexpected account controls in public course')
-                # The standalone content host has no class data or offline packs.
-                page = re.sub(r'<script [^>]*name-wheel\.js[^>]*></script>', '', page)
+                if 'app-navigation.js' in page or 'name-wheel.js' in page:
+                    raise SystemExit('Main site tools cannot run on the standalone course')
                 for link in ('by-skill.html', 'papers.html', 'teaching-chapters.html',
                              'offline.html', 'development-progress.html'):
                     page = page.replace('href="../../../../' + link + '"',

@@ -19,10 +19,14 @@ def account_link(logout, teacher_toolbar=False, show_name=True):
     )
 
 
+def strip_install_links(page):
+    import re
+    return re.sub(r"""<link\b[^>]*\brel=["'](?:manifest|apple-touch-icon)["'][^>]*>""", '', page, flags=re.I)
+
+
 def install_links(page, prefix=""):
     """Supply real icons at the page depth where installation starts."""
-    import re
-    page = re.sub(r'<link\b[^>]*rel="(?:manifest|apple-touch-icon)"[^>]*>', '', page, flags=re.I)
+    page = strip_install_links(page)
     tags = (f'<link rel="manifest" href="{prefix}manifest.webmanifest">'
             f'<link rel="apple-touch-icon" href="{prefix}assets/luisa/icon-192.png">')
     return insert_head(page, tags)
