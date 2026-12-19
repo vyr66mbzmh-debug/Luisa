@@ -1,5 +1,10 @@
 # Current Luisa handoff
 
+## Authoring continuity · #297 · 19 December 2026
+
+[Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
+
+
 <!-- LUISA-REPORT-HANDOFF v1.43 -->
 ## Luisa v1.43 handoff
 

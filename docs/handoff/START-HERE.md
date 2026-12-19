@@ -1,5 +1,7 @@
 # Start Luisa work in a new chat
 
+For the current task, use the [workstream guide](../requirements/START-HERE.md) to find decisions, acceptance criteria and private source boundaries. Specify whether the task is a review, private prototype or release. Use the release instructions below only for authorised release work.
+
 Give the agent access to this GitHub repository:
 https://github.com/vyr66mbzmh-debug/Luisa
 
