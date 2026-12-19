@@ -9633,6 +9633,130 @@
         "GitHub issue #288",
         "docs/evidence/v143-teaching-pdfs.json"
       ]
+    },
+    {
+      "id": "OPS-297",
+      "scope": "All Luisa work",
+      "requirement": "Make each workstream resumable from the repository and its GitHub issues without access to conversation history.",
+      "priority": "P1",
+      "origin": "Owner continuity and operations instructions · GitHub #297",
+      "implementation": "implemented",
+      "verification": "not_checked",
+      "acceptance": [
+        "Read AGENTS.md, HANDOFF.md, the assigned issue and relevant register entries including acceptance and evidence. Verify current state against the checkout and any applicable private source record. Flag conflicts with newer owner decisions.",
+        "Record the durable rule, scope, status, acceptance and issue when a decision changes. Leave a short handoff with completed work, checks, unresolved decisions and next action. Distinguish a proposed pilot from a release instruction.",
+        "Keep all private assessment work in its own approved workspace. Use synthetic fixtures for public tests. Never paste chats, names, class lists, marks, scripts containing personal data, scans, source extracts, unpublished corrections, local paths, credentials or private handoffs into Git, issues, reviews or logs.",
+        "For an ADA site or SSH timeout promptly remind the owner to check whether their VPN is on. Treat interference as a possibility. Follow the bounded connection recovery runbook without changing network or trust settings."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "PAP-297",
+      "scope": "Luisa Papers and transcribed solutions",
+      "requirement": "Preserve the complete original question. Transcribe handwritten solutions in their original sequence and verify them independently.",
+      "priority": "P1",
+      "origin": "Owner Papers standard and #133 · GitHub #297",
+      "implementation": "not_assessed",
+      "verification": "not_checked",
+      "acceptance": [
+        "Compare each instruction, given, label, diagram, part and printed mark with the original. Only correct an obvious error with an unambiguous intended correction, using the smallest change and a separate private record. Flag ambiguity without editing. Editorial freedom elsewhere requires explicit permission.",
+        "Keep every substitution, mathematical step, simplification, case, diagram, table and check in LaTeX. Supply missing explanations so a pupil can follow the solution. If the working uses different data, show the discrepancy separately and identify the answer to the printed question.",
+        "Attach suggested marks to the steps earning them and check each subpart total. Keep suggestions distinct from official marks. Check prompt, concealed and revealed solutions and print against the same source. Apply IGC-297B to IGCSE material."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "IGC-297A",
+      "scope": "Shell, Remove, Hundred and parallel Further Maths",
+      "requirement": "Author one self-contained topic with three selectable pathways and repeated I DO, WE DO and YOU DO cycles across realistic 40-minute periods.",
+      "priority": "P1",
+      "origin": "Owner IGCSE decisions and local teaching guidelines · GitHub #297",
+      "implementation": "not_assessed",
+      "verification": "not_checked",
+      "acceptance": [
+        "Record year, term, week, scheme row, textbook and specification, outcomes and exclusions privately. Scheme sets scope, plans set chronology, matching neat notes supply the exact models, worksheets and keys supply practice. Check rendered originals for embedded maths. Map each cycle to its sources, additions and deferrals.",
+        "Budget retrieval, transitions, modelling, practice, feedback and closure within each period. Mark safe stops, a short re-entry task, checkpoint, continuation action and later retrieval. Permit different durations per pathway. Avoid separate dated plans.",
+        "Core uses smaller steps, explicit prerequisite repair, completion frames and fading support towards depth. Higher moves from matched work to independent mixed cases. Advanced teaches unfamiliar ideas before requiring explanation, error analysis and method choice. Vary actual tasks and scaffolding. Allow a change of route. Keep class pathway distinct from exam tier.",
+        "State what varies and what stays fixed. Include examples, non-examples, boundaries, misconceptions, an application and an unambiguous diagnostic with plausible tested distractors. Plan when to reteach, practise or extend, then check the same concept again. Give feedback before errors become habitual."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "IGC-297B",
+      "scope": "All sourced IGCSE questions in every pathway, screen, booklet and download",
+      "requirement": "Copy the whole question word for word in original order. Preserve punctuation and mathematical content throughout teaching, whiteboards, practice and homework.",
+      "priority": "P1",
+      "origin": "Owner whole-question clarification, 19 December 2026 · GitHub #297",
+      "implementation": "not_assessed",
+      "verification": "not_checked",
+      "acceptance": [
+        "Include common instructions, conditions, examples, values, labels, expressions, tables, diagrams, blanks and dependent parts. Repeat relevant instructions and givens across page or screen breaks. Adjust layout to fit. Never shorten, paraphrase, insert a hint, silently correct or reconstruct a missing source.",
+        "Retain worksheet identifiers, remove supplier branding and substitute consistent fictional staff names throughout prompts, diagrams, answers, filenames and metadata. Keep attribution private. Separate scaffolding and working from the question. Select complete questions for each pathway.",
+        "Compare screen and print with the original and log discrepancies privately. Flag missing originals before use. For IGCSE preserve the prompt and raise errors separately even where the general Papers rule would allow an obvious correction."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "IGC-297C",
+      "scope": "IGCSE teaching, practice and print",
+      "requirement": "Model on the left, then show a matched individual task on the right. Follow with sustained independent practice and aligned notes, solutions and homework.",
+      "priority": "P1",
+      "origin": "Owner teaching sequence and Shell authoring handoff · GitHub #297",
+      "implementation": "not_assessed",
+      "verification": "not_checked",
+      "acceptance": [
+        "Preserve planned discussions. Model the neat example silently, explain it, then let pupils copy it. Keep the right side blank through the final I DO step. The next action shows only the WE DO question. Pause for individual mini-whiteboards, discuss and reveal one step at a time. Teach each new demand before practice.",
+        "Use short controls, independent answers and the existing Luisa logo, font and navy, gold and white scheme. Click, tap or Space advances a teaching step. Keep white space for working. Provide a plan, board, notes before exercises, grids with usable scales, working space, verified solutions and the specified homework last in original order.",
+        "Retain the four course choices, same-tab logo navigation up one level, schemes in teaching order, unavailable topics greyed out and parallel Further Maths in Remove and Hundred. Separate availability, class coverage and the teacher bookmark.",
+        "Check all pathways against sources and independently solve each task. Compare board, pupil and worked versions. Test keyboard, touch, narrow and wide layouts, reset, concealment, page breaks, diagrams, writing space and print. Record authoring, mathematical review, visual review and publication separately."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "IGC-297D",
+      "scope": "Shell Equation of a line · private trial only",
+      "requirement": "Review the four-period straight-line trial before extending it. Keep it distinct from the existing Shell Graphs release and earlier trial designs.",
+      "priority": "P1",
+      "origin": "Shell trial design record, 19 December 2026 · GitHub #297",
+      "implementation": "in_progress",
+      "verification": "not_checked",
+      "acceptance": [
+        "Use the latest private trial record. Sequence gradient triangles and steepness, intercepts including zero, writing and rearranging equations, then reading graphs with both signs of slope. Preserve original examples in order. End with the specified LIN01 homework. Check the scheme before adding any new content.",
+        "Resources provides the plan, pathway booklet, full further practice and local class bookmarks. Restore the selected location and prompt stage without open answers. Arrows, swipes, horizontal drag and trackpad navigate in order. A step reveal must not skip to another lesson.",
+        "In YOU DO count groups within each sheet. Support sheet selection and jumps to the first group of each colour in red, amber, green, purple order where applicable. Open only the selected working and close by repeating the action or pressing Escape. Advance from the last group to the next lesson if present.",
+        "Keep worksheet maps, answer corrections and source links private. Check proposed matches and duplicate flags before reuse. Other topics are provisional. Obtain feedback on the sequence and assignments before scaling. This trial carries no publication instruction."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "HUN-297",
+      "scope": "Hundred revision · deferred pilot",
+      "requirement": "Estimate one Year 11 revision booklet before any batch conversion. Follow #108 and confirm pilot scope with the owner.",
+      "priority": "P2",
+      "origin": "Owner revision brief and GitHub #108 · GitHub #297",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "acceptance": [
+        "Start with the tracking sheet and the proposed Booklet 1 sample from the 13-booklet set. Verify qualification, edition, topic order and finer skills against each complete question. Estimate extraction, transcription, mapping, independent checks and print review. Keep estimates separate from observed usage.",
+        "If authorised, preserve references and all parts, map to skills in the established question bank style, retain editable LaTeX questions and worked solutions, check against the mark scheme and apply IGC-297B. Verify two questions per page in Print Topic. Do not change PAP-061 for ordinary Papers.",
+        "Keep the wider past-paper collection and full booklet programme deferred pending scope, source permissions and approval."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "FIN-297",
+      "scope": "Separate quantitative finance authoring pilot",
+      "requirement": "Keep the proposed slide-by-slide finance course private pending design, scope and rights review. Preserve the existing published companion.",
+      "priority": "P2",
+      "origin": "Private pilot scope, 17 December 2026 · GitHub #297",
+      "implementation": "planned",
+      "verification": "not_checked",
+      "acceptance": [
+        "Use stable deck and slide IDs. Trial one lesson per slide with H01-S015 and the linked H13-S002 and H13-S003. Confirm granularity, timing and programme scale before expanding.",
+        "Provide an objective, prerequisite, animated model, independently revealed answers, check, pupil print and worked solution per lesson. Check conventions, calculations and payoff versus price. Show a local index, board and tablet previews and print evidence.",
+        "Keep the source inventory and proposal private. Record coverage, review and next decisions. Programme participation, accreditation, distribution rights and website integration require separate decisions."
+      ],
+      "evidence": []
     }
   ]
 }

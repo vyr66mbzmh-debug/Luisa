@@ -1,5 +1,8 @@
 # Luisa agent instructions
 
+For a new task, use the [workstream guide](docs/requirements/START-HERE.md) to find applicable requirement IDs without previous chats. Apply OPS-297 to every handoff. For all IGCSE work read IGC-297A through IGC-297C. For Papers read PAP-297.
+
+
 ## Quick start for any AI agent
 These steps work with any engine or person, and need no earlier conversation:
 1. Read this file, then `HANDOFF.md` (current state, "Tooling, access and where everything lives") and the assigned GitHub issue.
