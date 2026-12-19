@@ -1,2 +1,5 @@
 # Cloudflare Pages installs these packages before running the release gate.
 -r requirements-auth.txt
+
+# Verify the printed questions in both A Level editions during the release gate.
+pymupdf==1.28.2
