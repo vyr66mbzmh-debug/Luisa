@@ -65,7 +65,7 @@ class Catalogue(unittest.TestCase):
         expected = {f"{year}-{row['row']}" for year, info in script('schemes.js').items()
                     for term in info['terms'] for row in term['rows'] if row.get('main')}
         lessons = script('igcse-topics.js')
-        evidence = json.loads((root / 'docs/evidence/igcse-144.json').read_text())
+        evidence = json.loads((root / 'docs/evidence/igcse-145.json').read_text())
         self.assertEqual(len(expected), 61)
         self.assertEqual(set(lessons), expected)
         self.assertEqual(set(evidence['topics']), expected)
@@ -78,8 +78,43 @@ class Catalogue(unittest.TestCase):
             for kind, suffix in [('slides', 'index.html'), ('solutions', 'worked.pdf')]:
                 url = topic[kind]
                 self.assertEqual(url, 'igcse/' + key + '/' + suffix)
-                self.assertFalse((root / url).exists())
+                self.assertTrue((root / url).is_file())
                 self.assertIn(url.removeprefix('igcse/'), evidence['files'])
         for path, digest in evidence['files'].items():
             self.assertTrue(FILE.fullmatch(path), path)
             self.assertRegex(digest, '^[0-9a-f]{64}$')
+            item = root / 'igcse' / path
+            self.assertEqual(sha256(item.read_bytes()).hexdigest(), digest)
+            if path.endswith('/index.html'):
+                page = item.read_text()
+                self.assertEqual(page.count('../../app-navigation.js'), 1)
+                self.assertIn('>Student booklet</a>', page)
+                self.assertIn('>Solutions</a>', page)
+                self.assertNotIn('Pupil booklet',page)
+        self.assertEqual({str(p.relative_to(root/'igcse')) for p in (root/'igcse').rglob('*') if p.is_file()},set(evidence['files']))
+
+    def test_classroom_pack_preserves_question_data_and_diagrams(self):
+        import base64
+        from hashlib import sha256
+        import json
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        original = json.loads((root/'docs/evidence/igcse-144.json').read_text())['files']
+        diagrams = (root/'igcse/9-28/plots.js').read_text().split('const plots = ', 1)[1]
+        plots, _ = json.JSONDecoder().raw_decode(diagrams)
+        self.assertEqual(len(plots), 112)
+        for path, digest in original.items():
+            file = root/'igcse'/path
+            if file.name == 'data.js':
+                page = file.with_name('index.html').read_text()
+                data = page.split('id="topic-data" type="application/json">', 1)[1].split('</script>', 1)[0]
+                self.assertEqual(json.loads(data)['key'], file.parent.name)
+                content = ('window.TOPIC = ' + data.replace(r'\u003c', '<') + ';\n').encode()
+            elif file.name in plots:
+                content = base64.b64decode(plots[file.name].split(',', 1)[1], validate=True)
+            elif file.suffix in ('.png', '.svg', '.pdf') or file.name == 'questions.js':
+                content = file.read_bytes()
+            else:
+                continue
+            self.assertEqual(sha256(content).hexdigest(), digest, path)

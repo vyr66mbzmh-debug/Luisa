@@ -16,7 +16,7 @@ async function publishProgress(message){
  for(const listener of downloadListeners){try{listener(message);}catch{downloadListeners.delete(listener);}}
  if(liveProgress)for(const client of await self.clients.matchAll())client.postMessage({type:'automatic-progress',progress:message});
 }
-const canonical=url=>{const u=new URL(url,SCOPE);u.search='';u.hash='';if(u.pathname===new URL(SCOPE).pathname)u.pathname+='index.html';else if(!u.pathname.split('/').pop().includes('.'))u.pathname+='.html';return u.href;};
+const canonical=url=>{const u=new URL(url,SCOPE);u.search='';u.hash='';if(u.pathname===new URL(SCOPE).pathname||/^igcse\/(?:9|10|11)-\d+\/$/.test(u.pathname.slice(new URL(SCOPE).pathname.length)))u.pathname+='index.html';else if(!u.pathname.split('/').pop().includes('.'))u.pathname+='.html';return u.href;};
 async function read(name){const r=await(await caches.open(META)).match(key(name));return r?r.json():null;}
 async function write(name,value){await(await caches.open(META)).put(key(name),new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json'}}));}
 function owned(url){const u=new URL(url);return u.origin===new URL(SCOPE).origin&&u.pathname.startsWith(new URL(SCOPE).pathname);}

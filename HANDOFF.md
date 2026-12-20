@@ -5,14 +5,12 @@
 [Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
 
 
-<!-- LUISA-REPORT-HANDOFF v1.44 -->
-## Luisa v1.44 handoff
+<!-- LUISA-REPORT-HANDOFF v1.45 -->
+## Luisa v1.45 handoff
 
-Shell, Remove and Hundred now have 61 scheme entries with pupil booklets, including seven mixed revision sets. Open a topic in a personal ADA teacher session for its teaching slides. Use the worked solutions column for the teacher edition. The class appears when there is a single matching teaching group. The AQA Further Maths switch shows the existing scheme references only.
+On Cloudflare and in a personal ADA teacher session, choose Shell, Remove or Hundred and select the topic title under Teaching slides. Student booklet and Solutions open in the same reader as A Level. Use the reader logo to return to the scheme or lesson. The gold wheel uses the existing approved display groups on Cloudflare and authorised groups on ADA.
 
-Ticks, column visibility and the last teaching page are stored separately in this browser for each account, year and class. Returning to a topic restores the page with answers hidden. The name wheel uses the teacher’s authorised classes. Pupil booklets are shared across classes. The final revision assignment starts on a fresh sheet when printed double-sided.
-
-The authenticated classroom pack must be staged alongside the school editions and checked against docs/evidence/igcse-144.json. Keep source material, the private authoring record and all worked files out of the public site. See [issue #299](https://github.com/vyr66mbzmh-debug/Luisa/issues/299) for release checks and physical device follow-up. Token counts unavailable for this release.
+This corrects the v1.44 Cloudflare access decision. The owner edition provides all 61 IGCSE lessons and worked booklets directly without a login. ADA controls its own teacher access and continues to offer only the student booklet to pupils. The released materials under igcse/ are checked against docs/evidence/igcse-145.json. Keep raw sources, author records, rosters and credentials out of Git. See [issue #302](https://github.com/vyr66mbzmh-debug/Luisa/issues/302) for checks and device coverage. Token counts unavailable for this release.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291

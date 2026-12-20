@@ -93,6 +93,8 @@ class CourseEntrance(unittest.TestCase):
                     f'<meta name="luisa-preferences" content="ada" data-modules="courses" data-scope="{scope}">'
                     f'<meta name="igcse-access" content="{role}" data-classes="{classes}" data-scope="{scope}">')
                 html = html.replace('</header>', banner.account_link('logout') + '</header>')
+            else:
+                html = html.replace('</head>', '<meta name="igcse-access" content="owner" data-classes="Sx1,R9" data-scope="public"></head>')
             if role != 'pupil':
                 html = html.replace('</head>', '<script id="luisa-picker-config" type="application/json">'
                     '{"root":"./randomiser/"}</script><script defer src="student_server/randomiser-client.js"></script></head>')
@@ -151,10 +153,11 @@ class CourseEntrance(unittest.TestCase):
         self.assertEqual(page.locator('[data-start]').get_attribute('href'), 'courses/pupils/10-7.pdf')
         self.assertEqual(page.locator('a[href*="worked"], th:has-text("Worked"), .teacher-login').count(), 0)
         visit()
-        self.assertEqual(page.locator('h1').inner_text(), 'Remove')
-        self.assertEqual(page.locator('[data-start]').get_attribute('href'), 'courses/pupils/10-7.pdf')
-        self.assertTrue(page.locator('.teacher-login').get_attribute('href').endswith('/AL/#year10'))
-        self.assertFalse(page.locator('#luisa-picker-toggle').is_visible())
+        self.assertEqual(page.locator('h1').inner_text(), 'Remove R9')
+        self.assertEqual(page.locator('[data-start]').get_attribute('href'), 'igcse/10-7/index.html')
+        self.assertEqual(page.locator('.teacher-login').count(), 0)
+        self.assertTrue(page.locator('#luisa-picker-toggle').is_visible())
+        self.assertEqual(page.locator('td.booklet a').all_text_contents(), ['Student booklet', 'Solutions'])
         page.locator('#up').click()
         page.wait_for_selector('.quadrants')
         self.assertEqual(page.locator('.quadrants a:visible').count(), 4)

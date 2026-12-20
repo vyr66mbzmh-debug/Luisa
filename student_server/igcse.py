@@ -1,4 +1,4 @@
-"""IGCSE classroom material is served online to personal teacher accounts only."""
+"""ADA permissions and common teaching-page controls for the two deployments."""
 from hashlib import sha256
 from html import escape
 import hmac

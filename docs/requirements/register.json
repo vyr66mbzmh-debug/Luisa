@@ -9834,7 +9834,7 @@
     },
     {
       "id": "IGC-144D",
-      "scope": "Shell, Remove and Hundred IGCSE",
+      "scope": "Authenticated ADA delivery. Cloudflare permissions superseded by IGC-145A.",
       "priority": "P1",
       "origin": "Owner directions · GitHub #299",
       "implementation": "implemented",
@@ -9843,13 +9843,87 @@
         "GitHub issue #299",
         "docs/evidence/igcse-144.json",
         "tests/test_igcse.py",
-        "tests/test_course_entrance_resume.py"
+        "tests/test_course_entrance_resume.py",
+        "GitHub issue #302"
       ],
       "requirement": "Restrict worked booklets and teacher tools to authorised teachers including direct requests, bundles and caches.",
       "acceptance": [
         "Check both deployments, signed-in roles and access boundaries.",
         "No private records in Git.",
         "Use the release runbook, independent review, automated checks, browser verification, release evidence and owner report."
+      ]
+    },
+    {
+      "id": "IGC-145A",
+      "scope": "IGCSE entries on Cloudflare and ADA",
+      "priority": "P1",
+      "origin": "Owner clarification · GitHub #302",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #302",
+        "scripts/release/qa_live.py",
+        "tests/test_course_entrance_resume.py",
+        "tests/test_igcse.py"
+      ],
+      "requirement": "Cloudflare has AL teaching access without sign-in. Topic links open teaching slides for Cloudflare and ADA teachers.",
+      "acceptance": [
+        "Provide Teaching slides, Student booklet and Solutions for every main topic. Do not redirect Cloudflare users to ADA.",
+        "Keep ADA pupil links limited to Student booklet. Preserve direct and cached role protections, account isolation and anonymous Cloudflare use without secrets or personal records."
+      ]
+    },
+    {
+      "id": "IGC-145B",
+      "scope": "IGCSE entries on Cloudflare and ADA",
+      "priority": "P1",
+      "origin": "Owner clarification · GitHub #302",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #302",
+        "scripts/release/qa_live.py",
+        "tests/test_course_entrance_resume.py",
+        "tests/test_igcse.py"
+      ],
+      "requirement": "Show the class randomiser in the scheme and slide banner, using NAV-245 on Cloudflare and ADM-202 on ADA.",
+      "acceptance": [
+        "Reuse the approved owner display groups and auto-match the year when unique. Keep class and account details private on ADA. Never put a new roster in Git."
+      ]
+    },
+    {
+      "id": "IGC-145C",
+      "scope": "IGCSE entries on Cloudflare and ADA",
+      "priority": "P1",
+      "origin": "Owner clarification · GitHub #302",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #302",
+        "scripts/release/qa_live.py",
+        "tests/test_course_entrance_resume.py",
+        "tests/test_igcse.py"
+      ],
+      "requirement": "Open Student booklet and Solutions with the A Level document viewer from schemes and lessons.",
+      "acceptance": [
+        "Use PWA-002 and CLASS-056. Check same-tab return to the exact scheme or slide, reveal state, page number, both deployment prefixes and tablet orientations."
+      ]
+    },
+    {
+      "id": "IGC-145D",
+      "scope": "IGCSE entries on Cloudflare and ADA",
+      "priority": "P1",
+      "origin": "Owner clarification · GitHub #302",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #302",
+        "scripts/release/qa_live.py",
+        "tests/test_course_entrance_resume.py",
+        "tests/test_igcse.py"
+      ],
+      "requirement": "Test teacher and student outcomes through the visible controls on both sites.",
+      "acceptance": [
+        "Verify all published lesson and PDF files. Exercise the wheel, slide navigation, return and PDF controls. Distinguish actual browsers, emulation and physical acceptance."
       ]
     }
   ]
