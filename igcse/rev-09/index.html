@@ -124,6 +124,9 @@ dialog[open]{display:flex;flex-direction:column}
  h1{flex-basis:48%}
  #queue button{white-space:normal}
 }
+/* Keep the return links usable while the embedded pages are being decoded. */
+body:not([data-ready="true"]) :is(#book,#pupil,#worked,#fullscreen,.controls,main){display:none}
+body:not([data-ready="true"]) #status{margin:auto;padding:1rem}
 </style>
 </head>
 <body>

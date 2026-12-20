@@ -33,6 +33,35 @@ class CourseEntrance(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.browser.close(); cls.playwright.stop(); cls.server.shutdown(); cls.server.server_close()
+    def test_revision_waits_for_decoded_pages_before_first_tap(self):
+        # Hold the embedded artwork at the actual asynchronous boundary.
+        context = self.browser.new_context(has_touch=True, service_workers='block')
+        self.addCleanup(context.close)
+        page = context.new_page()
+        page.add_init_script("""{
+            const read = Response.prototype.json;
+            const pending = new Promise(resolve => { window.finishLoading = resolve; });
+            Response.prototype.json = async function () {
+                if (!this.url) await pending;
+                return read.call(this);
+            };
+        }""")
+        for number in range(1, 14):
+            with self.subTest(booklet=number):
+                page.goto(self.base + f'igcse/rev-{number:02}/index.html')
+                self.assertTrue(page.locator('#status').is_visible())
+                self.assertTrue(page.locator('#home').is_visible())
+                for selector in ('#toggle', '#book', '#next', '#scheme', '#fullscreen', '#worked', '#pupil'):
+                    self.assertFalse(page.locator(selector).is_visible(), selector)
+                page.evaluate('finishLoading()')
+                page.locator('#toggle').tap()
+                self.assertTrue(page.locator('#credit').is_visible())
+                self.assertEqual(page.locator('#toggle').inner_text(), 'Hide')
+                page.locator('#scheme').tap()
+                self.assertTrue(page.locator('#guide').is_visible())
+                page.locator('#next').tap()
+                self.assertEqual(page.locator('#pane').inner_html(), '')
+
     def test_a_level_fallback_respects_account_access(self):
         html = (ROOT / 'courses/index.html').read_text()
         for modules, expected in [('skill', 'by-skill.html'), ('courses', None)]:
