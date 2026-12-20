@@ -5,14 +5,14 @@
 [Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
 
 
-<!-- LUISA-REPORT-HANDOFF v1.46 -->
-## Luisa v1.46 handoff
+<!-- LUISA-REPORT-HANDOFF v1.47 -->
+## Luisa v1.47 handoff
 
-Open Shell, Remove or Hundred. In Shell, try Indices and standard form on page 3 or Bearings on page 1. Ask for a prediction before revealing the explanation. The next step after I DO opens WE DO. Select a colour and tap a question repeatedly for its working. Use More practice for extra sets. Print measuring sheets at actual size.
+In Shell use the ratio bars to compare a known total with a known difference. In Remove introduce sets before shading. In Hundred test a graph with a movable line, try the name challenge and build an inequality region one boundary at a time. Tap the same question for each step. Reset clears the exercise.
 
-The 60 revised topics use one shared student booklet and a matching worked edition. Equation of a Line remains the reference lesson. Further Maths is unchanged. Cloudflare retains public teaching access. ADA pupils have student booklets and personal ADA teachers have the full teaching view.
+The 13 new Hundred revision booklets follow the existing revision topics. Choose a skill or a sequence, then reveal the method or the marking guidance. Print measuring tasks at actual size. The Further Maths option opens the parallel Level 2 lessons. Each lesson has a shared student booklet and a worked edition for teaching. Cloudflare provides teaching access. ADA pupils receive only the student edition.
 
-Keep the approved assets in sync with docs/evidence/igcse-146.json. Retain source records privately. See [issue #304](https://github.com/vyr66mbzmh-debug/Luisa/issues/304) for release checks, device coverage and usage. Mathematical review included independent samples. Token counts unavailable for this release.
+The resource table tracks the current files and rendering checks for each link. Keep the evidence in docs/evidence/igcse-147.json and docs/evidence/igcse-audits.json current. See [issue #306](https://github.com/vyr66mbzmh-debug/Luisa/issues/306) for decisions, exceptions, verification and device coverage. Token counts unavailable for this release.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291

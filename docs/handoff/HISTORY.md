@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.46 -->
+## Luisa v1.46 handoff
+
+Open Shell, Remove or Hundred. In Shell, try Indices and standard form on page 3 or Bearings on page 1. Ask for a prediction before revealing the explanation. The next step after I DO opens WE DO. Select a colour and tap a question repeatedly for its working. Use More practice for extra sets. Print measuring sheets at actual size.
+
+The 60 revised topics use one shared student booklet and a matching worked edition. Equation of a Line remains the reference lesson. Further Maths is unchanged. Cloudflare retains public teaching access. ADA pupils have student booklets and personal ADA teachers have the full teaching view.
+
+Keep the approved assets in sync with docs/evidence/igcse-146.json. Retain source records privately. See [issue #304](https://github.com/vyr66mbzmh-debug/Luisa/issues/304) for release checks, device coverage and usage. Mathematical review included independent samples. Token counts unavailable for this release.
+
 <!-- LUISA-REPORT-HANDOFF v1.45 -->
 ## Luisa v1.45 handoff
 

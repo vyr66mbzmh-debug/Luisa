@@ -123,6 +123,15 @@ class PrivacyGateTests(unittest.TestCase):
         for public in ('https://public.example.org', 'school.example.org', 'student', 'send_report.py', 'plain words only'):
             self.assertNotIn(public, values)
 
+    def test_media_rule_does_not_bypass_address_checks(self):
+        css = '@media screen {color:red} '
+        self.assertIsNone(luisa.EMAIL_SUFFIX.search(css))
+        for value in ('user+abc@g.example', 'u@a.b.co', SECRET_HOST, '192.0.2.1', 'u@x.io and x.org'):
+            text = css + value
+            pattern = luisa.TOKEN if luisa.EMAIL_SUFFIX.search(text) else luisa.HOST_OR_IP
+            self.assertEqual(pattern.findall(text), luisa.TOKEN.findall(text))
+            self.assertIn(value.split()[0], pattern.findall(text))
+
     def test_repository_passes_the_privacy_gate(self):
         with contextlib.redirect_stdout(io.StringIO()):
             luisa.privacy(ROOT, workspace_values=set())

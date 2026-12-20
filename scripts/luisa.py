@@ -113,6 +113,9 @@ def reject_private_course(name, content):
 
 
 def is_public(name):
+    # Diagram sources belong in Git. The website and its offline packs use SVG.
+    if re.fullmatch(r'resources/im/[^/]+\.tex', name):
+        return False
     if name == 'ukmt-preparation.html':
         return False
     p = Path(name)
@@ -176,6 +179,10 @@ def check(root=ROOT):
     # PAP-077-2 (standing): no question exists twice in the bank; every candidate pair is decided.
     import duplicates
     errors.extend(duplicates.errors(root))
+    for drawing in (root / 'resources/im').glob('*.tex'):
+        rendered = drawing.with_suffix('.svg')
+        if not rendered.is_file() or not rendered.stat().st_size:
+            errors.append('Missing compiled diagram: ' + str(rendered.relative_to(root)))
     for path in public_files(root):
         if path.stat().st_size > 25 * 1024 * 1024:
             errors.append('Cloudflare file exceeds 25MiB: ' + str(path.relative_to(root)))
@@ -472,7 +479,7 @@ def build(root=ROOT, output=None, profile='owner'):
     restricted_urls, restricted_hashes = student_restricted_pdfs(root) if profile == 'student' else (set(), set())
     release = json.loads((root / 'release.json').read_text())
     version = release['version']
-    classroom = json.loads((root / 'docs/evidence/igcse-146.json').read_bytes())['files']
+    classroom = json.loads((root / 'docs/evidence/igcse-147.json').read_bytes())['files']
     if profile == 'owner':
         from wheel_snapshot import install as install_wheel_snapshot, ASSET
         (output / ASSET).parent.mkdir(parents=True, exist_ok=True)
@@ -708,7 +715,7 @@ def check_artifact(directory, profile, root=ROOT):
         if page.count(f'<script src="luisa-resume.js" data-module="{module}"></script>') != 1 or page.count(wanted) != 1:
             raise ValueError('Missing return-to-last-page support: ' + name)
     if has_entrance:
-        classroom = json.loads((root / 'docs/evidence/igcse-146.json').read_bytes())['files']
+        classroom = json.loads((root / 'docs/evidence/igcse-147.json').read_bytes())['files']
         published = {p.removeprefix('igcse/') for p in files if p.startswith('igcse/')}
         if published != (set(classroom) if profile == 'owner' else set()):
             raise ValueError('Incorrect IGCSE delivery for ' + profile)
@@ -864,7 +871,8 @@ EMAIL_SCOPE = re.compile(r'(?:\.md$|^scripts/|^docs/(?!evidence/)|^\.github/|^HA
 ALLOWED_EMAIL = re.compile(r'(?:noreply@[\w.]+|[\w.+-]+@users\.noreply\.github\.com|[\w.+-]+@example\.(?:com|org)|[\w.+-]+@[\w.-]+\.test)$')
 ADDRESS_PATTERN = r'(?<![\w.-])(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}(?![\w-])|\b(?:\d{1,3}\.){3}\d{1,3}\b'
 HOST_OR_IP = re.compile(ADDRESS_PATTERN)
-TOKEN = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|' + ADDRESS_PATTERN)
+EMAIL_SUFFIX = re.compile(r'@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+TOKEN = re.compile(r'[A-Za-z0-9._%+-]+' + EMAIL_SUFFIX.pattern + '|' + ADDRESS_PATTERN)
 PERSONAL_PATH = re.compile(r'(?:/Users|/home)/(?!runner\b|Shared\b|<|\$|\{)[A-Za-z0-9._-]+(?![A-Za-z0-9._-])|[A-Z]:\\{1,2}Users\\{1,2}[A-Za-z0-9._-]+')
 BINARY_SUFFIXES = {'.pdf', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.woff', '.woff2', '.ttf', '.otf', '.zip', '.gz',
                    '.pptx', '.docx', '.xlsx', '.sqlite', '.mp4', '.mp3'}
@@ -921,9 +929,10 @@ def privacy(root=ROOT, workspace_values=None):
         count += 1
         if PERSONAL_PATH.search(text):
             errors.append((name, 'personal absolute path'))
-        # An email requires an at sign. All other address checks still run on
-        # vector data, including long embedded image and font sections.
-        addresses = TOKEN if '@' in text else HOST_OR_IP
+        # @media also occurs alongside long embedded image data. Match the
+        # required suffix first to avoid quadratic searches for a local part.
+        # The token expression is unchanged and host/IP checks always run.
+        addresses = TOKEN if EMAIL_SUFFIX.search(text) else HOST_OR_IP
         for token in set(addresses.findall(text)):
             if any(hashlib.sha256(v.encode()).hexdigest() in hashes for v in token_variants(token)):
                 errors.append((name, 'private host or address'))

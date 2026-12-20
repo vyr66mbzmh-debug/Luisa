@@ -60,6 +60,84 @@ def intro(root, v):
     return out
 
 
+def resource_digest(root, resource, kind):
+    """Bind approval to the asset and the code used to open, view and print it."""
+    paths = [resource[kind], 'app-navigation.js', 'courses/access.js',
+             'courses/app.js', 'courses/style.css', 'courses/igcse-topics.js',
+             'student_server/igcse.py', 'scripts/luisa.py']
+    if kind == 'slides':
+        paths += ['scripts/owner-wheel.js', 'slide-ink.js', 'slide-ink-geometry.js',
+                  'slide-ink.css', 'slide-toolbar.css']
+        if resource[kind].startswith('igcse/9-28/'):
+            paths += [str(x.relative_to(root)) for x in sorted((root/'igcse/9-28').glob('*'))
+                      if x.suffix in ('.js', '.css', '.png', '.svg')]
+        elif not resource[kind].startswith('igcse/rev-'):
+            paths += ['courses/studio.js', 'courses/studio.css', 'vendor/katex.min.js', 'vendor/katex.min.css']
+    else:
+        paths += ['document-viewer.js', 'document-viewer.css', 'document-viewer.html']
+    digest = hashlib.sha256()
+    for name in paths:
+        file = root / name
+        if not file.is_file() or not file.stat().st_size:
+            return None
+        digest.update(name.encode() + b'\x00' + hashlib.sha256(file.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def resource_status(digest, record):
+    if not digest or record.get('defect'):
+        return 'Incomplete', '#f8dddd'
+    if (record.get('sha256') == digest and re.fullmatch(r'\d{4}-\d\d-\d\d', record.get('date', ''))
+            and all(record.get('checks', {}).get(c) is True for c in
+                    ('content', 'maths', 'rendering', 'interaction', 'access', 'print'))
+            and record.get('evidence')):
+        return 'Complete and audited', '#d6efdf'
+    return 'Complete, unchecked', '#ffeab5'
+
+
+def course_tables(root):
+    def data(name):
+        return json.loads((root/'courses'/name).read_text().split('=', 1)[1].strip().removesuffix(';'))
+    courses = data('schemes.js')
+    topics = data('igcse-topics.js')
+    records = json.loads((root/'docs/evidence/igcse-audits.json').read_text())
+    chunks = ['<h2>IGCSE resources</h2>',
+              '<p>Red · Incomplete &nbsp; Amber · Complete, unchecked &nbsp; Green · Complete and audited</p>']
+    for year, title in [('9','Shell'), ('10','Remove'), ('11','Hundred')]:
+        rows = [r for term in courses[year]['terms'] for r in term['rows']]
+        groups = [('IGCSE', [(year+'-'+str(r['row']), r['main']) for r in rows if r.get('main')])]
+        if year != '9':
+            groups.append(('Level 2 Further Mathematics', [('fm-'+year+'-'+str(r['row']),r['fm'])
+                          for r in rows if r.get('fm')]))
+        if year == '11':
+            groups.append(('Revision', [(f'rev-{n:02}',f'Revision booklet {n:02}') for n in range(1,14)]))
+        for group, entries in groups:
+            chunks.append(f'<h2>{title} · {group}</h2><table><thead><tr><th>Resource</th>'
+                          '<th>Slides</th><th>Booklet</th><th>Solutions</th></tr></thead><tbody>')
+            for key, fallback in entries:
+                item = topics.get(key, {})
+                name = html.escape(item.get('title') or fallback.splitlines()[0])
+                chunks.append(f'<tr data-resource="{key}"><th scope="row">{name}</th>')
+                for kind in ('slides', 'pupil', 'solutions'):
+                    record = records.get(key, {}).get(kind, {})
+                    link = item.get(kind)
+                    if not link and record.get('notApplicable'):
+                        chunks.append('<td>Not applicable</td>')
+                        continue
+                    expected = {'slides':f'igcse/{key}/index.html','pupil':f'courses/pupils/{key}.pdf',
+                                'solutions':f'igcse/{key}/worked.pdf'}[kind]
+                    digest = resource_digest(root,item,kind) if link == expected else None
+                    label, colour = resource_status(digest, record)
+                    if key.startswith('rev-') and kind == 'slides':
+                        label = 'Interactive view · '+label
+                    cell = f'<a href="{link}">{label}</a>' if digest else label
+                    chunks.append(f'<td style="background:{colour};color:#142f46;padding:8px">{cell}</td>')
+                chunks.append('</tr>')
+            chunks.append('</tbody></table>')
+    return '\n'.join(chunks)+'\n'
+
+
+
 def build(root=ROOT):
     """Rewrite development-progress.html and release-report-<version>.html from current sources."""
     v = version(root)
@@ -77,6 +155,8 @@ def build(root=ROOT):
     tables = re.sub(r'<!-- LUISA-FULL-HANDOFF[^>]*-->', '', tables).rstrip('\n')
     if 'release-handoff' in tables or re.search(r'<h[1-6][^>]*>[^<]*handoff', tables, re.I):
         raise SystemExit('development-progress.html has an unexpected handoff fragment; fix the page source')
+    if (root/'courses/igcse-topics.js').is_file():
+        tables = course_tables(root)
     text = '\n'.join([head] + intro(root, v) + [tables + handoff_section(v, markdown)]) + '\n'
     errs = page_errors(text, v, markdown)
     if errs:

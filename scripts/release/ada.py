@@ -120,7 +120,7 @@ def stage_school_resources(previous, release):
     stage_pack(name, files, root / name, previous, release)
 
     name = 'igcse'
-    files = json.loads((ROOT / 'docs/evidence/igcse-146.json').read_text())['files']
+    files = json.loads((ROOT / 'docs/evidence/igcse-147.json').read_text())['files']
     # Serve the same approved classroom edition through the authenticated ADA route.
     stage_pack(name, files, ROOT / name, previous, release)
 

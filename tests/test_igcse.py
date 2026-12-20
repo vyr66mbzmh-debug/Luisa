@@ -50,6 +50,32 @@ class Scheme(unittest.TestCase):
         self.assertNotIn(b'private-text',self.teacher.get(base+'worked.pdf',base_url=self.host).data)
 
 
+    def test_all_teaching_destinations(self):
+        """Every report and scheme destination must obey the same role boundary."""
+        import json
+        from pathlib import Path
+        source = Path(__file__).resolve().parents[1] / 'courses/igcse-topics.js'
+        lessons = json.loads(source.read_text().split('=', 1)[1].strip().removesuffix(';'))
+        for item in lessons.values():
+            for kind in ('slides', 'solutions'):
+                name = item[kind]
+                target = self.root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b'<head></head><header></header>private-content')
+                for client in (self.pupil, self.board, self.teacher):
+                    with client.get('/'+name, base_url=self.host) as response:
+                        if client == self.teacher:
+                            self.assertEqual(response.status_code, 200, name)
+                            self.assertIn('no-store', response.headers['Cache-Control'])
+                            self.assertIn(b'private-content', response.data)
+                        else:
+                            self.assertEqual(response.status_code, 404, name)
+                            self.assertNotIn(b'private-content', response.data)
+                with self.teacher.get('/'+name, headers={'X-Luisa-Offline-Pack':'1'},
+                                      base_url=self.host) as response:
+                    self.assertEqual(response.status_code, 404, name)
+
+
 class Catalogue(unittest.TestCase):
     def test_main_rows_and_release_fingerprints(self):
         from pathlib import Path
@@ -65,8 +91,12 @@ class Catalogue(unittest.TestCase):
         expected = {f"{year}-{row['row']}" for year, info in script('schemes.js').items()
                     for term in info['terms'] for row in term['rows'] if row.get('main')}
         lessons = script('igcse-topics.js')
-        evidence = json.loads((root / 'docs/evidence/igcse-146.json').read_text())
+        evidence = json.loads((root / 'docs/evidence/igcse-147.json').read_text())
         self.assertEqual(len(expected), 61)
+        expected.update(f"fm-{year}-{row['row']}" for year, info in script('schemes.js').items() if year in ('10','11')
+                        for term in info['terms'] for row in term['rows'] if row.get('fm'))
+        expected.update(f'rev-{number:02}' for number in range(1,14))
+        self.assertEqual(len(expected),98)
         self.assertEqual(set(lessons), expected)
         self.assertEqual(set(evidence['topics']), expected)
         self.assertEqual({p.name for p in (root / 'courses/pupils').iterdir()}, {k+'.pdf' for k in expected})
@@ -104,13 +134,13 @@ class Catalogue(unittest.TestCase):
         diagrams = (root/'igcse/9-28/plots.js').read_text().split('const plots = ', 1)[1]
         plots, _ = json.JSONDecoder().raw_decode(diagrams)
         self.assertEqual(len(plots), 112)
-        revised = json.loads((root/'docs/evidence/igcse-146.json').read_text())
+        revised = json.loads((root/'docs/evidence/igcse-147.json').read_text())
         # Only Equation of a Line is carried forward from the earlier edition.
         # Compare the revised data and every diagram/handout to their new reviewed bytes.
         found = set()
         pairs = scenes = pages = extras = 0
         for key, spec in revised['topics'].items():
-            if key == '9-28':
+            if key == '9-28' or key.startswith(('fm-', 'rev-')):
                 continue
             page = (root/'igcse'/key/'index.html').read_text()
             self.assertNotIn('igcse-access', page)
@@ -149,7 +179,7 @@ class Catalogue(unittest.TestCase):
             self.assertFalse(required)
         self.assertEqual(found, set(revised['assets']))
         self.assertEqual((len(found), sum(x.endswith('.pdf') for x in found)), (875, 446))
-        self.assertEqual((scenes, pairs, pages, extras), (452, 188, 585, 255))
+        self.assertEqual((scenes, pairs, pages, extras), (459, 191, 593, 255))
         for path, digest in original.items():
             if not path.startswith('9-28/'):
                 continue

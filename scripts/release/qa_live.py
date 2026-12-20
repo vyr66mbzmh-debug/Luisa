@@ -209,12 +209,48 @@ def check_worksheet(page):
     assert page.url == before and page.locator('main').inner_html() == state
 
 
+def check_revision_and_level_two(page, url, teaching):
+    """Exercise both new resource types through the scheme, including reader return."""
+    page.goto(url + '#year11')
+    page.locator('#further').check()
+    for key in ('fm-11-13', 'rev-01'):
+        entry = page.locator(f'[data-start="{key}"]')
+        if not teaching:
+            expect(entry).to_have_attribute('href', f'courses/pupils/{key}.pdf')
+            scheme_reader(page, entry)
+            continue
+        entry.click()
+        if key.startswith('rev-'):
+            expect(page.locator('#toggle')).to_have_text('Show')
+            page.locator('#toggle').click()
+            expect(page.locator('#credit')).to_be_visible()
+            page.locator('#scheme').click()
+            expect(page.locator('#guide')).to_be_visible()
+            page.locator('#next').click()
+            expect(page.locator('#pane')).to_be_empty()
+            expect(page.locator('#toggle')).to_have_text('Show')
+        else:
+            expect(page.locator('#slide-select option').first).to_be_attached()
+            before = page.locator('main').inner_html()
+            page.locator('#next-step').click()
+            assert page.locator('main').inner_html() != before
+        scheme_reader(page, page.locator('#pupil'))
+        scheme_reader(page, page.locator('#worked'))
+        page.locator('#home' if key.startswith('rev-') else '#library').click()
+        expect(entry).to_be_visible()
+    page.locator('#further').uncheck()
+
+
 def check_schemes(page, url, role):
     teaching = role in ('staff','owner')
     catalogue = page.evaluate("Object.keys(window.IGCSE_TOPICS)")
-    assert len(catalogue) == len(set(catalogue)) == 61
-    for year, expected in ((9, 22), (10, 20), (11, 19)):
+    assert len(catalogue) == len(set(catalogue)) == 98
+    for year, expected in ((9, 22), (10, 20), (11, 32)):
         page.goto(url + '#year' + str(year))
+        if year > 9:
+            toggle = page.locator('#further')
+            initial = toggle.is_checked()
+            toggle.uncheck()
         expect(page.locator('.scheme [data-start]')).to_have_count(expected)
         expect(page.locator('td a[href^="courses/pupils/"]')).to_have_count(expected if teaching else 2 * expected)
         expect(page.locator('td a[href$="/worked.pdf"]')).to_have_count(expected if teaching else 0)
@@ -230,9 +266,11 @@ def check_schemes(page, url, role):
             expect(page.locator('.year-head h1')).to_have_text({9:'Shell SX1',10:'Remove R9',11:'Hundred'}[year])
         if year > 9:
             toggle = page.locator('#further')
-            initial = toggle.is_checked()
             toggle.check()
-            expect(page.locator('td.further .off').first).to_be_visible()
+            count = 9 if year == 10 else 15
+            expect(page.locator('td.further [data-start]')).to_have_count(count)
+            expect(page.locator('td.further a[href$="/worked.pdf"]')).to_have_count(count if teaching else 0)
+            expect(page.locator('td.further .fm-links a[href^="courses/pupils/"]')).to_have_count(count)
             toggle.uncheck()
             expect(page.locator('td.further')).to_have_count(0)
             if initial:
@@ -293,6 +331,9 @@ def check_schemes(page, url, role):
         page.locator('#previous').click()
         page.locator('#library').click()
         expect(page.locator('.scheme')).to_be_visible()
+    check_revision_and_level_two(page, url, teaching)
+    if initial:
+        page.locator('#further').check()
     ok(role + ' IGCSE topics, reader return, roles, wheel eligibility, progress and Further Maths visibility passed')
 
 
@@ -1367,7 +1408,7 @@ print('created')""").strip()
                     assert live_get(p, url + 'papers.js', max_redirects=0).status == 302
                     c.close()
                 guest = browser.new_context().new_page()
-                for path in ['igcse/10-7/index.html', 'igcse/9-28/worked.pdf', 'maths-challenges/practice.html', 'maths-challenges/training.js', 'resources/teaching/v003/further-mechanics-1/textbook/chapter-01.pdf', 'resources/teaching/v003/further-mechanics-1/chapter-01.json', 'papers.html', 'papers.js', 'exam-catalogue.json', 'content/exams/edexcel-9ma0-01-2025-june.json',
+                for path in ['igcse/rev-01/index.html', 'igcse/rev-13/worked.pdf', 'igcse/fm-10-7/index.html', 'igcse/fm-11-36/worked.pdf', 'igcse/10-7/index.html', 'igcse/9-28/worked.pdf', 'maths-challenges/practice.html', 'maths-challenges/training.js', 'resources/teaching/v003/further-mechanics-1/textbook/chapter-01.pdf', 'resources/teaching/v003/further-mechanics-1/chapter-01.json', 'papers.html', 'papers.js', 'exam-catalogue.json', 'content/exams/edexcel-9ma0-01-2025-june.json',
                              'resources/exams/edexcel-9ma0-01-2025-june/q07-figure.svg', 'content/exams/edexcel-9fm0-02-2024-june.json']:
                     assert live_get(guest, url + path, max_redirects=0).status == 302, path
                 assert live_get(guest, url + 'admin', max_redirects=0).status in (302, 403)

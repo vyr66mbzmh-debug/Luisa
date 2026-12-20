@@ -191,5 +191,7 @@ class CourseEntrance(unittest.TestCase):
                     if topic == '9-33':
                         choice = page.locator('.pick').nth(4)
                         self.assertIn('148°', choice.inner_text())
+                        self.assertTrue(choice.locator('.drawing-result svg').is_visible())
+                        self.assertTrue(choice.locator('.in-answer').is_visible())
                         choice.tap()
                         self.assertIn('protractor reading', pad.inner_text())

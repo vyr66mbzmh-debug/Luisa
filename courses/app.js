@@ -41,8 +41,11 @@ function detail(fields) {
   return fields.filter(([,value]) => value)
     .map(([key,value]) => `<div class="detail"><b>${key}</b>${esc(value)}</div>`).join('');
 }
-function resource(n, row) {
-  const topic = window.IGCSE_TOPICS?.[`${n}-${row.row}`];
+function route(n, row, col) {
+  return row.revision || (col === 'fm' ? 'fm-' : '') + n + '-' + row.row;
+}
+function resource(n, row, col = 'main') {
+  const topic = window.IGCSE_TOPICS?.[route(n,row,col)];
   return topic || {};
 }
 function destination(topic) {
@@ -56,12 +59,12 @@ function topicCell(n, row, col, topic) {
   const value = row[col];
   if (!value) return esc(row[col === 'main' ? 'event' : 'fmEvent']);
   const label = topic.title && value.startsWith('Revision') ? topic.title : (n === 10 && row.row === 41 ? value.replace(/\s*\n\s*/g, ' ') : value.split('\n')[0]).trim();
-  const id = col + row.row;
+  const id = row.revision || col + row.row;
   const cls = group(n);
   const url = destination(topic);
   const slide = teacher && url ? ' title="Teaching slides" aria-label="Teaching slides · '+esc(label)+'"' : '';
   const action = url
-    ? `<a href="${href(url)}" data-start="${n}-${row.row}"${slide}>${esc(label)}</a>`
+    ? `<a href="${href(url)}" data-start="${route(n,row,col)}"${slide}>${esc(label)}</a>`
     : `<span class="off" aria-disabled="true">${esc(label)}</span>`;
   const notes = showDetail ? detail(col === 'main' ? [
     ['Notes', value.includes('\n') ? value.slice(value.indexOf('\n')).trim() : ''],
@@ -89,7 +92,9 @@ function yearView(n) {
     if (row.break) return `<tr class="event"><td colspan="${count}">${esc(row.break)}</td></tr>`;
     if (!row.main && !row.event && !further) return '';
     const topic = row.main ? resource(n, row) : {};
-    if (row.main) ids.push('main' + row.row);
+    const parallel = further && row.fm ? resource(n,row,'fm') : {};
+    if (destination(parallel)) ready++;
+    if (row.main) ids.push(row.revision || 'main' + row.row);
     if (further && row.fm) ids.push('fm' + row.row);
     if (destination(topic)) ready++;
     return `<tr>
@@ -97,13 +102,21 @@ function yearView(n) {
       <td class="maths">${topicCell(n,row,'main',topic)}</td>
       ${bookletCell(topic,'pupil','Student booklet')}
       ${teacher ? bookletCell(topic,'solutions','Solutions') : ''}
-      ${further ? `<td class="further">${topicCell(n,row,'fm',{})}</td>` : ''}
+      ${further ? `<td class="further">${topicCell(n,row,'fm',parallel)}
+        ${parallel.pupil ? `<div class="fm-links"><a href="${href(parallel.pupil)}">Student booklet</a>${teacher ? `<a href="${href(parallel.solutions)}">Solutions</a>` : ''}</div>` : ''}</td>` : ''}
     </tr>`;
   }
-  const terms = SCHEMES[n].terms.map(term => `
+  const timetable = [...SCHEMES[n].terms];
+  if (n === 11) {
+    const rows = Object.entries(window.IGCSE_TOPICS || {}).filter(([id]) => id.startsWith('rev-'))
+      .sort(([a],[b]) => a.localeCompare(b))
+      .map(([revision,topic]) => ({revision, main: topic.title, weeks: revision.slice(4), details:{}}));
+    if (rows.length) timetable.push({name:'Revision booklets', rows});
+  }
+  const terms = timetable.map(term => `
     <section class="term"><h2 class="term-title">${esc(term.name)}</h2>
       <table aria-label="${esc(term.name)}"><thead><tr>
-        <th scope="col" class="week">Weeks</th>
+        <th scope="col" class="week">${term.rows[0]?.revision ? 'No.' : 'Weeks'}</th>
         <th scope="col">${teacher ? 'Teaching slides' : 'IGCSE Mathematics'}</th>
         <th scope="col" class="booklet">Student booklet</th>
         ${teacher ? '<th scope="col" class="booklet">Solutions</th>' : ''}
