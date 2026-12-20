@@ -77,6 +77,7 @@ class AutomaticOfflineBrowser(unittest.TestCase):
    (f.build/'build-manifest.json').write_text(json.dumps(dict(edition='student',revision='one',files=files)))
    f.app=fixtures.create_app({**f.app.config});conn=sqlite3.connect(f.db_path);password='Test-only-password-123!'
    for name in ['al','other']:conn.execute("INSERT INTO staff_accounts(username,password_hash,force_change)VALUES(?,?,0)",(name,fixtures.PasswordHasher().hash(password)))
+   conn.execute("INSERT INTO picker_classes(code,label,teachers) VALUES (?,?,?)",('R-Ma-7','R7',json.dumps(['al'])))
    conn.commit();conn.close()
    # Production deliberately restricts next= to course HTML. Force a protected
    # PDF redirect in this fixture to exercise the worker's defensive login path
@@ -95,7 +96,23 @@ class AutomaticOfflineBrowser(unittest.TestCase):
    with sync_playwright() as w:
     b=w.chromium.launch(channel=os.environ.get('LUISA_BROWSER_CHANNEL','chrome'),args=['--ignore-certificate-errors']);context=b.new_context(ignore_https_errors=True);context.add_init_script('window.LUISA_TEACHING={};');p=context.new_page();p.goto(base+'login');p.locator('[name=email]').fill('AL');p.locator('[name=password]').fill(password);p.get_by_role('button',name='Sign in',exact=True).click();expect(p.locator('h1')).to_have_text('AL fixture');expect(p.get_by_role('status').last).to_contain_text('Ready offline',timeout=30000)
     self.assertEqual(context.request.get(base+'teacher-pack').status,200);self.assertIn('personal-offline',p.content())
-    context.set_offline(True);p.reload();expect(p.locator('h1')).to_have_text('AL fixture');self.assertEqual(p.evaluate('window.personalLesson'),'saved');context.set_offline(False)
+    access=p.locator('meta[name="igcse-access"]')
+    expect(access).to_have_attribute('content','teacher')
+    expect(access).to_have_attribute('data-classes','R7')
+    scope=access.get_attribute('data-scope')
+    context.set_offline(True);p.reload();expect(p.locator('h1')).to_have_text('AL fixture');self.assertEqual(p.evaluate('window.personalLesson'),'saved')
+    expect(access).to_have_count(0)
+    context.set_offline(False)
+    # An installed pack must receive the current group and account on reconnect.
+    with sqlite3.connect(f.db_path) as roster:
+     roster.execute("UPDATE picker_classes SET label='R8', code='R-Ma-8' WHERE code='R-Ma-7'")
+    roster.close()
+    p.reload()
+    expect(access).to_have_count(1,timeout=3000)
+    expect(access).to_have_attribute('content','teacher')
+    expect(access).to_have_attribute('data-classes','R8')
+    expect(access).to_have_attribute('data-scope',scope)
+    context.set_offline(True);p.reload();expect(access).to_have_count(0);context.set_offline(False)
     cache_state="async()=>{const c=await caches.open('luisa-teacher-metadata-v1-/');const r=await c.match(location.origin+'/room-cache-state');return r?await r.json():null;}"
     saved=p.evaluate(cache_state)['name']
     # Use the actual shipped Resources markup, not only an idealised index fixture.

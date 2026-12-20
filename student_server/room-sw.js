@@ -33,7 +33,7 @@ async function pin(id, name) {
 }
 const forbidden = url => !url.href.startsWith(self.registration.scope) ||
   (url.pathname !== new URL('room-client.js',self.registration.scope).pathname &&
-  /^(?:finance-course\.html(?:[?]|$)|resources\/teaching\/v003\/quant-finance(?:-intro)?\/|maths-challenges(?:[/?]|$)|randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:[/?]|$)|logout(?:[/?]|$)|change-password|preferences|paper-history|class-activity(?:\.html|[/?]|$)|exam-classes|recent-chapters|session-status|teacher-(?:pack|status)|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length)));
+  /^(?:igcse(?:[/?]|$)|finance-course\.html(?:[?]|$)|resources\/teaching\/v003\/quant-finance(?:-intro)?\/|maths-challenges(?:[/?]|$)|randomiser(?:[/.?-]|$)|admin(?:\/|$)|login(?:[/?]|$)|logout(?:[/?]|$)|change-password|preferences|paper-history|class-activity(?:\.html|[/?]|$)|exam-classes|recent-chapters|session-status|teacher-(?:pack|status)|room(?:[/?-]|$))/.test(url.href.slice(self.registration.scope.length)));
 const progressKey = new URL('room-progress', self.registration.scope).href;
 async function savedProgress() {
   if(liveProgress)return liveProgress;
@@ -442,6 +442,14 @@ self.addEventListener('fetch', event => {
           if (!previous || !fresh) return response;
           let rebound = oldText;
           for (let i=1; i<=3; i++) rebound = rebound.split(previous[i]).join(fresh[i]);
+          // Keep the pinned entrance and scripts together. The account and
+          // current class belong only to this online response, never to the pack.
+          if (url.pathname === prefix || url.pathname === prefix + 'index.html') {
+            const access = /<meta name="igcse-access" content="(?:teacher|reader)" data-classes="[A-Z0-9,]*" data-scope="[a-f0-9]{32}">/;
+            const current = freshText.match(access);
+            rebound = rebound.replace(access, '');
+            if (current) rebound = rebound.replace('</head>', current[0] + '</head>');
+          }
           const headers = new Headers(response.headers);
           for (const key of ['Content-Length','Content-Encoding','ETag']) headers.delete(key);
           return new Response(rebound, {status:200, headers});

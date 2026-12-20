@@ -1,3 +1,8 @@
+## Luisa v1.44
+
+- Open the pupil booklet from any of the 61 main entries in Shell, Remove and Hundred. Personal teacher accounts on ADA also have slides, a class randomiser and worked booklets.
+- The scheme highlights completed topics and can hide the Further Maths column. Teaching slides remember the last page for the class in this browser.
+
 ## Luisa v1.43
 
 - Updated 18 A Level pupil booklets and their worked editions for reprinting. Existing page numbers are unchanged. Corrections include diagrams, question introductions, solution steps and writing space.

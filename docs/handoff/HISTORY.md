@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.43 -->
+## Luisa v1.43 handoff
+
+Updated 18 A Level pupil booklets and their worked editions for reprinting. Existing page numbers are unchanged. Corrections include diagrams, question introductions, solution steps and writing space.
+
+Seven more Pearson GeoGebra activities are available in Moments, Forces and friction, and Volumes of revolution. The printed examples remain available without a connection.
+
+The correction sheet for the 18 held editions in #160 applies to the old print run. Use the current catalogue copies for new printing. The release record in docs/evidence/v143-teaching-pdfs.json tracks the new editions. Preserve the Pearson exclusions and keep the diagrams in the lesson body. Check every new premise against its lettered part, including the two printed copies. See [issue #288](https://github.com/vyr66mbzmh-debug/Luisa/issues/288) for checks on both hosts and outstanding physical device checks. Token counts unavailable.
+
 <!-- LUISA-REPORT-HANDOFF v1.42 -->
 ## Luisa v1.42 handoff
 

@@ -177,30 +177,75 @@ def old_spec(p, role, out):
     ok(f'{role} Old Spec chapters, three difficulty bands, distinct worked solution and source mark scheme, selection and restore passed')
 
 
+def check_schemes(page, url, role):
+    private_access = role == 'staff'
+    catalogue = page.evaluate("Object.keys(window.IGCSE_TOPICS)")
+    assert len(catalogue) == len(set(catalogue)) == 61
+    for year, expected in ((9, 22), (10, 20), (11, 19)):
+        page.goto(url + '#year' + str(year))
+        expect(page.locator('.scheme [data-start]')).to_have_count(expected)
+        expect(page.locator('td a[href^="courses/pupils/"]')).to_have_count(expected if private_access else 2 * expected)
+        expect(page.locator('td a[href$="/worked.pdf"]')).to_have_count(expected if private_access else 0)
+        expect(page.locator('td a[href^="igcse/"][href$="/index.html"]')).to_have_count(expected if private_access else 0)
+        expect(page.locator('header .view-tabs a')).to_have_count(3)
+        expect(page.locator('main select')).to_have_count(0)
+        if private_access:
+            expect(page.locator('header #luisa-picker-toggle')).to_be_visible()
+        if year > 9:
+            toggle = page.locator('#further')
+            initial = toggle.is_checked()
+            toggle.check()
+            expect(page.locator('td.further .off').first).to_be_visible()
+            toggle.uncheck()
+            expect(page.locator('th.further')).to_have_count(0)
+            if initial:
+                toggle.check()
+        box = page.locator('input[data-topic]').first
+        row = page.locator('td.maths').filter(has=page.locator('input[data-topic]')).first
+        before = row.evaluate('el=>getComputedStyle(el).backgroundColor')
+        box.click()
+        assert row.evaluate('el=>getComputedStyle(el).backgroundColor') != before
+        box.click()
+        for path in (['courses/pupils/9-28.pdf'] if year == 9 else [page.locator('td.booklet a').first.get_attribute('href')]):
+            response = live_get(page, url + path)
+            assert response.status == 200 and response.body().startswith(b'%PDF-')
+        if role != 'owner':
+            key = {9:'9-28',10:'10-7',11:'11-9'}[year]
+            private_url = url + 'igcse/' + key + '/'
+            response = live_get(page, private_url+'worked.pdf?download=1')
+            if private_access:
+                assert response.status == 200 and response.body().startswith(b'%PDF-')
+                assert 'no-store' in response.headers['cache-control']
+                page.locator(f'[data-start="{key}"]').click()
+                expect(page.locator('#luisa-picker-toggle')).to_be_visible()
+                expect(page.locator('#slide-select option').first).to_be_attached()
+                page.locator('#next').click()
+                page.locator('#library').click()
+                page.locator(f'[data-start="{key}"]').click()
+                expect(page.locator('#slide-select')).to_have_js_property('selectedIndex', 1)
+                page.locator('#previous').click()
+                page.locator('#library').click()
+                expect(page.locator('.scheme')).to_be_visible()
+            else:
+                assert response.status == 404
+                assert live_get(page, private_url+'index.html').status == 404
+    ok(role + ' IGCSE availability, access, completion colours and Further Maths visibility passed')
+
+
+
 def course_entrance(page, url):
     page.goto(url)
     courses = page.get_by_role('navigation', name='Choose a course')
     expect(courses.get_by_role('link')).to_have_count(4)
     expect(page.locator('footer canvas.footer-trace')).to_have_count(1)
     expect(page.locator('footer button, footer select, footer figcaption')).to_have_count(0)
-    for year in (9, 10, 11):
-        courses.locator(f'[href="#year{year}"]').click()
-        expect(page.locator('.off').first).to_be_visible()
-        page.locator('#up').click()
+    check_schemes(page, url, 'owner')
+    page.locator('#up').click()
+    expect(courses).to_be_visible()
     for pathway in ('Core', 'Higher', 'Advanced'):
         page.goto(url + '#teach/' + pathway)
-        expect(page.get_by_role('heading', name='I DO')).to_be_visible()
-        reveal = page.get_by_role('button', name='Reveal WE DO')
-        expect(reveal).to_be_enabled()
-        for _ in range(30):
-            if not reveal.is_enabled():
-                break
-            reveal.click()
-        expect(reveal).to_be_disabled()
-        page.get_by_role('button', name='YOU DO').click()
-        worksheet = page.get_by_role('link', name='Open worksheet')
-        expect(worksheet).to_have_attribute('href', re.compile(r'courses/booklets/Graphs-' + pathway + r'\.pdf#page=\d+'))
-    page.goto(url)
+        expect(page).to_have_url(re.compile(r'/courses/pupils/9-28\.pdf$'))
+        page.goto(url+'#home')
     courses.get_by_role('link', name='A Level').click()
     expect(page.get_by_role('heading', name='Teaching Resources', exact=True)).to_be_visible()
     page.get_by_role('link', name='Home', exact=True).click()
@@ -1249,6 +1294,8 @@ print('created')""").strip()
                     p.locator('button[type=submit],button').first.click()
                     expect(p).not_to_have_url(re.compile(r'/login'))
                     paper(p, url, role, totals, qa_papers, out, rev, version)
+                    p.goto(url + '#year9')
+                    check_schemes(p, url, role)
                     check_maths_challenges(p, url, role)
                     check_further_mechanics(p, url, role)
                     p.locator('.luisa-signout').click()
@@ -1256,7 +1303,7 @@ print('created')""").strip()
                     assert live_get(p, url + 'papers.js', max_redirects=0).status == 302
                     c.close()
                 guest = browser.new_context().new_page()
-                for path in ['maths-challenges/practice.html', 'maths-challenges/training.js', 'resources/teaching/v003/further-mechanics-1/textbook/chapter-01.pdf', 'resources/teaching/v003/further-mechanics-1/chapter-01.json', 'papers.html', 'papers.js', 'exam-catalogue.json', 'content/exams/edexcel-9ma0-01-2025-june.json',
+                for path in ['igcse/10-7/index.html', 'igcse/9-28/worked.pdf', 'maths-challenges/practice.html', 'maths-challenges/training.js', 'resources/teaching/v003/further-mechanics-1/textbook/chapter-01.pdf', 'resources/teaching/v003/further-mechanics-1/chapter-01.json', 'papers.html', 'papers.js', 'exam-catalogue.json', 'content/exams/edexcel-9ma0-01-2025-june.json',
                              'resources/exams/edexcel-9ma0-01-2025-june/q07-figure.svg', 'content/exams/edexcel-9fm0-02-2024-june.json']:
                     assert live_get(guest, url + path, max_redirects=0).status == 302, path
                 assert live_get(guest, url + 'admin', max_redirects=0).status in (302, 403)

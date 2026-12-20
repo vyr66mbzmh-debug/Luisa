@@ -67,3 +67,95 @@ class CourseEntrance(unittest.TestCase):
         page.get_by_role('link', name='A Level').click()
         page.wait_for_url('**/papers.html')
         context.close()
+
+    def test_igcse_scheme_access_coverage_and_layout(self):
+        from student_server import banner
+        context = self.browser.new_context(service_workers='block', reduced_motion='reduce')
+        self.addCleanup(context.close)
+        page = context.new_page()
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.set_default_timeout(3000)
+        page.route('**/courses/igcse-topics.js', lambda route: route.fulfill(
+            content_type='application/javascript', body="""window.IGCSE_TOPICS = Object.fromEntries(
+              ['9-28','10-7','11-9'].map(key => [key, {title:'Synthetic topic',
+                slides:'igcse/'+key+'/index.html', pupil:'courses/pupils/'+key+'.pdf',
+                solutions:'igcse/'+key+'/worked.pdf'}]));"""))
+        page.route('**/preferences', lambda route: route.fulfill(status=204))
+        template = banner.add_assets((ROOT / 'courses/index.html').read_text())
+        page.route('**/course-home', lambda route: route.fulfill(content_type='text/html', body=html))
+
+        def visit(role='', scope='', classes='', year=10):
+            nonlocal html
+            html = template
+            if role:
+                html = html.replace('<meta name="luisa-preferences" content="local">',
+                    f'<meta name="luisa-preferences" content="ada" data-modules="courses" data-scope="{scope}">'
+                    f'<meta name="igcse-access" content="{role}" data-classes="{classes}" data-scope="{scope}">')
+                html = html.replace('</header>', banner.account_link('logout') + '</header>')
+            if role != 'pupil':
+                html = html.replace('</head>', '<script id="luisa-picker-config" type="application/json">'
+                    '{"root":"./randomiser/"}</script><script defer src="student_server/randomiser-client.js"></script></head>')
+            page.goto('about:blank')
+            page.goto(self.base + f'course-home#year{year}')
+            page.wait_for_selector('.scheme')
+
+        html = template
+        visit('teacher', 'alpha', 'S-Ma-4,R-Ma-9,H2')
+        self.assertEqual(page.locator('h1').inner_text(), 'Remove R9')
+        self.assertEqual(page.locator('main select, header select, #class-select').count(), 0)
+        self.assertTrue(page.locator('header #luisa-picker-toggle').is_visible())
+        self.assertEqual(page.locator('th:has-text("AQA")').count(), 0)
+        self.assertEqual(page.locator('[data-start]').get_attribute('href'), 'igcse/10-7/index.html')
+        self.assertEqual(page.locator('.booklet a').evaluate_all('links => links.map(a => a.getAttribute("href"))'),
+                         ['courses/pupils/10-7.pdf', 'igcse/10-7/worked.pdf'])
+        page.locator('#further').check()
+        self.assertGreater(page.locator('th:has-text("AQA")').count(), 0)
+        self.assertEqual(page.locator('.further a').count(), 0)
+        done = page.locator('[data-topic=main7]')
+        colour = 'el => getComputedStyle(el.closest("td")).backgroundColor'
+        baseline = done.evaluate(colour)
+        done.check()
+        self.assertNotEqual(done.evaluate(colour), baseline)
+        self.assertEqual(page.locator('#done').inner_text(), '1')
+        page.reload()
+        self.assertTrue(done.is_checked())
+        self.assertTrue(page.locator('#further').is_checked())
+        for width in [1280, 820, 768, 390, 320]:
+            page.set_viewport_size({'width':width,'height':800})
+            for year, heading in [(9, 'Shell S4'), (11, 'Hundred H2'), (10, 'Remove R9')]:
+                page.locator(f'.view-tabs a[href="#year{year}"]').click()
+                page.wait_for_selector(f'h1:text-is("{heading}")')
+                self.assertEqual(page.locator('#further').count(), int(year != 9))
+                if year == 11:
+                    page.locator('#further').check()
+                self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+                self.assertTrue(page.locator('.booklet a').first.is_visible())
+        page.locator('#further').uncheck()
+        self.assertEqual(page.locator('.further, [data-topic^=fm]').count(), 0)
+        done.uncheck()
+        self.assertEqual(done.evaluate(colour), baseline)
+        page.reload()
+        self.assertFalse(done.is_checked())
+        self.assertFalse(page.locator('#further').is_checked())
+        done.check()
+        visit('teacher', 'beta', 'R9')
+        self.assertFalse(done.is_checked())
+        visit('teacher', 'alpha', 'R8')
+        self.assertFalse(done.is_checked())
+        visit('teacher', 'alpha', 'R9,R8')
+        self.assertEqual(page.locator('h1').inner_text(), 'Remove')
+        self.assertFalse(done.is_checked())
+        visit('pupil', 'gamma', 'r9')
+        self.assertEqual(page.locator('h1').inner_text(), 'Remove R9')
+        self.assertEqual(page.locator('[data-start]').get_attribute('href'), 'courses/pupils/10-7.pdf')
+        self.assertEqual(page.locator('a[href*="worked"], th:has-text("Worked"), .teacher-login').count(), 0)
+        visit()
+        self.assertEqual(page.locator('h1').inner_text(), 'Remove')
+        self.assertEqual(page.locator('[data-start]').get_attribute('href'), 'courses/pupils/10-7.pdf')
+        self.assertTrue(page.locator('.teacher-login').get_attribute('href').endswith('/AL/#year10'))
+        self.assertFalse(page.locator('#luisa-picker-toggle').is_visible())
+        page.locator('#up').click()
+        page.wait_for_selector('.quadrants')
+        self.assertEqual(page.locator('.quadrants a:visible').count(), 4)
+        self.assertEqual(errors, [])

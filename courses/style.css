@@ -43,3 +43,58 @@ body[data-view="entrance"]>header{display:none}
 .quadrants a[hidden]{display:none}
 
 .entrance-more{display:block;width:fit-content;margin:6px auto 0;padding:8px 20px;font:italic 20px Lesson,Georgia,serif;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;min-height:44px}.tracer-footer{height:auto;min-height:120px;padding-bottom:16px}
+
+/* Year schemes use the shared Luisa logo, parent chevron, wheel and session controls. */
+header.library-header.top{height:auto;min-height:64px;gap:12px;padding:4px 16px}
+header .view-tabs:not([hidden]){display:flex;gap:6px}
+header .view-tabs a{padding:10px 14px;border:1px solid #8095a5;border-radius:8px;color:white;text-decoration:none;font:600 14px system-ui}
+header .view-tabs a[aria-current=page]{background:white;color:var(--navy)}
+header .view-tabs a:hover{border-color:#e6bf78}
+header #location:empty{display:none}
+header .tools{align-items:center}
+header .luisa-session{margin-inline-start:0!important;font-size:14px}
+body.igcse-reader[data-view="course"] :is(#luisa-picker-toggle,#luisa-picker){display:none!important}
+
+.scheme .year-head label{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}
+.scheme .overview{gap:8px 20px;margin:14px 0}
+.scheme #details{min-height:34px;padding:5px 10px}
+.scheme #details[aria-pressed=true]{background:var(--blue)}
+.scheme .teacher-login{margin-left:auto;text-underline-offset:3px}
+.scheme .term{margin:26px 0 44px}
+.scheme .term-title{border-bottom:2px solid var(--gold);padding-bottom:4px}
+.scheme .term th{background:#f5f7f9;color:#394f61}
+.scheme .term td{vertical-align:middle;overflow-wrap:anywhere}
+.scheme .booklet{width:clamp(104px,14vw,165px);text-align:center}
+.scheme .booklet a{display:inline-block;color:#17476c;font-size:.875rem;text-decoration:underline;text-underline-offset:3px;padding:9px 5px}
+.scheme .track{align-items:center}
+.scheme .track a{display:block;padding-block:5px}
+.scheme input[type=checkbox]{width:20px;height:20px;min-height:0;cursor:pointer;accent-color:#166348;margin:0 4px}
+.scheme .term tr:has(.maths input:checked)>:not(.further),
+.scheme .term td.further:has(input:checked){background:#e2f4eb}
+.scheme .track:has(input:checked) :is(a,.off){color:#15583f}
+.scheme .detail{line-height:1.45}
+@media(max-width:920px){
+  header.library-header.top{padding:4px 8px;gap:6px}
+  header .view-tabs a{padding:9px}
+  header #up img{width:60px;height:36px}
+  .scheme .teacher-login{margin-left:0}
+}
+@media(max-width:790px){
+  header.library-header.top:has(.view-tabs:not([hidden])){flex-wrap:wrap;padding:5px 10px 9px}
+  header .view-tabs:not([hidden]){order:100;width:100%}
+  header .view-tabs a{flex:1;text-align:center}
+  header .tools{gap:0}
+  .scheme .overview{justify-content:space-between}
+  .scheme .term thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .scheme .term :is(table,tbody){display:block}
+  .scheme .term tr{display:grid;grid-template-columns:48px 1fr 1fr;border-top:1px solid var(--line)}
+  .scheme .term td{display:flex;align-items:center;width:auto;flex-wrap:wrap;border:0;padding:7px 3px}
+  .scheme .term .week{grid-row:1 / span 2;align-items:flex-start;padding-top:13px}
+  .scheme .term :is(.maths,.further){grid-column:2/-1}
+  .scheme .term .booklet{grid-column:2;padding:0 0 5px}
+  .scheme .term .booklet+.booklet{grid-column:3}
+  .scheme .term .event td{grid-column:1/-1}
+  .scheme .term td:empty{display:none}
+  .scheme .term .further::before{content:'AQA Further Maths';font-size:13px;font-weight:600;color:var(--muted);width:100%;margin-bottom:5px}
+  .scheme .term .further{padding-bottom:12px}
+}

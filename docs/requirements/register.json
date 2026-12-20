@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-19",
+  "asOf": "2026-12-20",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -9773,6 +9773,83 @@
         "Keep the original TLMaths specification map read-only. Preserve each board and AS or A level mapping including blanks. Keep structured CSV and JSON with exact titles, parent sections, starting pages and skill IDs as strings. Check the reference editions against Book 1 skills 1.01–1.63 and Book 2 skills 2.01–2.74. Do not assume that other editions use those identifiers.",
         "Support navigation through a whole paper in order, with per-question stepped solutions, mark scheme, topic and skill links. Make the same item discoverable from its skills. Preserve all parts, source and edition, including multiple mappings without duplicate questions. Check both directions against FR-001, FR-002, FR-004 and CV06.",
         "Keep source workbooks, third-party mappings and exact private links out of Git. Preserve the private originals and log reconciliation evidence separately."
+      ]
+    },
+    {
+      "id": "IGC-144A",
+      "scope": "Shell, Remove and Hundred IGCSE",
+      "priority": "P1",
+      "origin": "Owner directions · GitHub #299",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #299",
+        "docs/evidence/igcse-144.json",
+        "tests/test_igcse.py",
+        "tests/test_course_entrance_resume.py"
+      ],
+      "requirement": "Use the signed-in class when unambiguous, otherwise year only.",
+      "acceptance": [
+        "Remove manual class controls.",
+        "Persist class-specific Further Maths visibility where applicable, show completed rows in colour and keep teaching position distinct.",
+        "Provide direct pupil and teacher booklet columns."
+      ]
+    },
+    {
+      "id": "IGC-144B",
+      "scope": "Shell, Remove and Hundred IGCSE",
+      "priority": "P1",
+      "origin": "Owner directions · GitHub #299",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #299",
+        "docs/evidence/igcse-144.json",
+        "tests/test_igcse.py",
+        "tests/test_course_entrance_resume.py"
+      ],
+      "requirement": "Keep teaching navigation, class randomiser and automatic topic resume in one banner.",
+      "acceptance": [
+        "Test return, switching topics and access without a class."
+      ]
+    },
+    {
+      "id": "IGC-144C",
+      "scope": "Shell, Remove and Hundred IGCSE",
+      "priority": "P1",
+      "origin": "Owner directions · GitHub #299",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #299",
+        "docs/evidence/igcse-144.json",
+        "tests/test_igcse.py",
+        "tests/test_course_entrance_resume.py"
+      ],
+      "requirement": "For every main topic prepare aligned teacher-controlled theory, models, guided practice, complete exercises, progressive working, printable pupil and teacher editions, detachable common homework and private source and exception accounting.",
+      "acceptance": [
+        "Retain exact supplied questions and check print, visual and mathematical correspondence.",
+        "Apply IGC-297A–D and the updated shared template decisions."
+      ]
+    },
+    {
+      "id": "IGC-144D",
+      "scope": "Shell, Remove and Hundred IGCSE",
+      "priority": "P1",
+      "origin": "Owner directions · GitHub #299",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #299",
+        "docs/evidence/igcse-144.json",
+        "tests/test_igcse.py",
+        "tests/test_course_entrance_resume.py"
+      ],
+      "requirement": "Restrict worked booklets and teacher tools to authorised teachers including direct requests, bundles and caches.",
+      "acceptance": [
+        "Check both deployments, signed-in roles and access boundaries.",
+        "No private records in Git.",
+        "Use the release runbook, independent review, automated checks, browser verification, release evidence and owner report."
       ]
     }
   ]

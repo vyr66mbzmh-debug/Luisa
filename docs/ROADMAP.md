@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## IGCSE schemes and teaching resources v1.44
+
+[Issue #299](https://github.com/vyr66mbzmh-debug/Luisa/issues/299) covers the three main schemes. Further Maths lessons remain a separate project.
+
 ## A Level resource review v1.43
 
 See [issue #288](https://github.com/vyr66mbzmh-debug/Luisa/issues/288) for reprint and publication checks. Keep all editions aligned at future revisions.

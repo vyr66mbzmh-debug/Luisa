@@ -22,7 +22,7 @@ import pyotp
 
 from .admin_view import ADMIN_PAGE, directory_counts
 from . import account_groups, room_access, banner
-from . import randomiser
+from . import randomiser, igcse
 
 
 _PH = PasswordHasher()
@@ -1489,6 +1489,12 @@ else document.getElementById('status').textContent='Open Offline downloads from 
     def course_page(target):
         source = target.read_bytes()
         page = source.decode('utf-8')
+        if (target == course_artifact()[0] / 'index.html' or target.is_relative_to(school_root / 'igcse')) and not request.headers.get('X-Luisa-Offline-Pack'):
+            meta = igcse.access_meta(db(), g.luisa_session, challenges_audience() == 'teacher',
+                                     app.extensions['picker_metadata'])
+            page = page.replace('</head>', meta + '</head>', 1)
+        if target.is_relative_to(school_root / 'igcse'):
+            page = page.replace('</header>', banner.account_link(url_for('logout'), teacher_toolbar=True) + '</header>', 1)
         if target == school_root / finance.BOOK / 'index.html':
             library = (course_artifact()[0] / 'teaching-chapters.html').read_text()
             page = finance.course_header(page, library)
@@ -1558,7 +1564,14 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             if not finance.available(school_root):
                 abort(404)
             return redirect(url_for('private_asset', asset=finance.PREFIXES[0] + 'index.html'))
-        if asset.startswith(finance.PREFIXES):
+        if asset.startswith('igcse/'):
+            if challenges_audience() != 'teacher' or request.headers.get('X-Luisa-Offline-Pack'):
+                abort(404)
+            directory = school_root / 'igcse'
+            asset = asset.removeprefix('igcse/')
+            if not igcse.FILE.fullmatch(asset) or (directory / asset).resolve() != directory / asset:
+                abort(404)
+        elif asset.startswith(finance.PREFIXES):
             book, _, name = asset[len(finance.BASE):].partition('/')
             audience = challenges_audience()
             board = room_access.binding(db()) if account_groups.is_room(db, g.luisa_session) else None

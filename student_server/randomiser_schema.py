@@ -3,6 +3,8 @@
 
 def migrate(c):
     statements = [
+        "CREATE TABLE IF NOT EXISTS igcse_key(singleton INTEGER PRIMARY KEY CHECK(singleton=1),value BLOB NOT NULL)",
+        "INSERT OR IGNORE INTO igcse_key VALUES(1,randomblob(32))",
         "CREATE TABLE IF NOT EXISTS picker_classes(code TEXT PRIMARY KEY,label TEXT NOT NULL,teachers TEXT NOT NULL DEFAULT '[]',version INTEGER NOT NULL DEFAULT 1,manual INTEGER NOT NULL DEFAULT 0)",
         "CREATE TABLE IF NOT EXISTS question_coverage(code TEXT NOT NULL REFERENCES picker_classes(code) ON DELETE CASCADE,year INTEGER NOT NULL,question TEXT NOT NULL,seen TEXT NOT NULL,PRIMARY KEY(code,year,question))",
         "CREATE TABLE IF NOT EXISTS picker_pupils(number TEXT PRIMARY KEY CHECK(length(number)=5 AND number NOT GLOB '*[^0-9]*'),preferred TEXT NOT NULL,initials TEXT NOT NULL,manual INTEGER NOT NULL DEFAULT 0)",

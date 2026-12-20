@@ -690,3 +690,4 @@ button.onclick=async()=>{
         return html.replace('</head>', snippet+'</head>', 1) if '</head>' in html else html+snippet
 
     app.extensions['picker_decorate'] = decorate
+    app.extensions['picker_metadata'] = metadata

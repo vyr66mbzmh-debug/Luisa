@@ -1,0 +1,85 @@
+from contextlib import closing
+import re
+import sqlite3
+import unittest
+
+from tests import test_finance_access as fixtures
+
+
+class Scheme(unittest.TestCase):
+    setUp = fixtures.FinanceAccess.setUp
+    login = fixtures.FinanceAccess.login
+    room_login = fixtures.FinanceAccess.room_login
+
+    def test_personal_teacher_only(self):
+        root = self.root / 'igcse' / '10-7'
+        root.mkdir(parents=True)
+        (root / 'worked.pdf').write_bytes(b'private-text')
+        (root / 'index.html').write_text('<head></head><header></header>')
+        (root / 'data.js').symlink_to(root / 'worked.pdf')
+        (root / 'other.pdf').write_bytes(b'private-text')
+        base = '/igcse/10-7/'
+        external = self.login('external')
+        with closing(sqlite3.connect(self.site.db_path)) as conn, conn:
+            conn.execute("""INSERT INTO picker_classes(code,label,teachers)
+                         VALUES('R-Ma-9','R9','["luisa.test.teachers"]')""")
+            conn.execute("UPDATE accounts SET class_code='SX1' WHERE school_number='99991'")
+        (self.site.build/'index.html').write_text('<head></head><header></header>')
+        for client, expected in [(self.teacher, b'content="teacher" data-classes="R9"'),
+                                 (self.pupil,b'content="reader" data-classes="SX1"')]:
+            data = client.get('/', base_url=self.host).data
+            self.assertIn(expected,data)
+            if client == self.teacher:
+                slides = client.get(base+'index.html',base_url=self.host).data
+                self.assertIn(expected, slides)
+                self.assertIn(b'luisa-picker-config', slides)
+                self.assertEqual(re.search(rb'data-scope="(\w+)"',data)[1],
+                                 re.search(rb'data-scope="(\w+)"',slides)[1])
+        for client in [self.pupil,external,self.board,self.site.app.test_client(),self.teacher]:
+            for path in ['worked.pdf','worked.pdf?download=1','index.html','other.pdf','data.js','../10-7/worked.pdf']:
+                for method, headers in [('GET',{}),('HEAD',{}),('GET',{'Range':'bytes=0-2'}),('GET',{'X-Luisa-Offline-Pack':'1'})]:
+                    with client.open(base+path,method=method,headers=headers,base_url=self.host) as response:
+                        if client == self.teacher and path in ('worked.pdf','worked.pdf?download=1','index.html') and 'X-Luisa-Offline-Pack' not in headers:
+                            self.assertEqual(response.status_code,200,path)
+                            self.assertIn('no-store',response.headers['Cache-Control'])
+                        else:
+                            self.assertIn(response.status_code,(302,404),path)
+                            self.assertNotIn(b'private-text',response.data)
+        with closing(sqlite3.connect(self.site.db_path)) as conn, conn:
+            conn.execute("UPDATE staff_accounts SET force_change=1 WHERE username='luisa.test.teachers'")
+        self.assertNotIn(b'private-text',self.teacher.get(base+'worked.pdf',base_url=self.host).data)
+
+
+class Catalogue(unittest.TestCase):
+    def test_main_rows_and_release_fingerprints(self):
+        from pathlib import Path
+        from hashlib import sha256
+        import json
+        from student_server.igcse import FILE
+        root = Path(__file__).resolve().parents[1]
+
+        def script(name):
+            source = (root / 'courses' / name).read_text()
+            return json.loads(source.split('=', 1)[1].strip().removesuffix(';'))
+
+        expected = {f"{year}-{row['row']}" for year, info in script('schemes.js').items()
+                    for term in info['terms'] for row in term['rows'] if row.get('main')}
+        lessons = script('igcse-topics.js')
+        evidence = json.loads((root / 'docs/evidence/igcse-144.json').read_text())
+        self.assertEqual(len(expected), 61)
+        self.assertEqual(set(lessons), expected)
+        self.assertEqual(set(evidence['topics']), expected)
+        self.assertEqual({p.name for p in (root / 'courses/pupils').iterdir()}, {k+'.pdf' for k in expected})
+        for key, topic in lessons.items():
+            self.assertEqual(topic['pupil'], f'courses/pupils/{key}.pdf')
+            pdf = (root / topic['pupil']).read_bytes()
+            self.assertTrue(pdf.startswith(b'%PDF-'))
+            self.assertEqual(sha256(pdf).hexdigest(), evidence['topics'][key]['pupil'])
+            for kind, suffix in [('slides', 'index.html'), ('solutions', 'worked.pdf')]:
+                url = topic[kind]
+                self.assertEqual(url, 'igcse/' + key + '/' + suffix)
+                self.assertFalse((root / url).exists())
+                self.assertIn(url.removeprefix('igcse/'), evidence['files'])
+        for path, digest in evidence['files'].items():
+            self.assertTrue(FILE.fullmatch(path), path)
+            self.assertRegex(digest, '^[0-9a-f]{64}$')
