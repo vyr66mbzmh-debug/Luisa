@@ -1587,15 +1587,6 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             if (not finance.permitted(book, name, extracts) or target.resolve() != target
                     or not target.is_file()):
                 abort(404)
-            # This catalogue is fetched online for the current session. Never add
-            # teacher references to the offline catalogue shared with room accounts.
-            if book == finance.BOOK and name == 'index.json' and extracts:
-                catalogue = json.loads(target.read_bytes())
-                for chapter in catalogue['chapters']:
-                    pdf = f"textbook/chapter-{chapter['number']:02}.pdf"
-                    if (directory / pdf).is_file():
-                        chapter['pdf'] = finance.BASE + book + '/' + pdf
-                return catalogue
             if name == 'course.js':
                 script = finance.course_script(target.read_text(), extracts)
                 return app.response_class(script, mimetype='application/javascript')

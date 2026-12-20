@@ -10090,6 +10090,24 @@
         "docs/evidence/igcse-147.json",
         "docs/evidence/igcse-audits.json"
       ]
+    },
+    {
+      "id": "FIN-148",
+      "scope": "Quantitative Finance on ADA and Cloudflare",
+      "priority": "P1",
+      "origin": "Owner instruction and access clarification · GitHub #309",
+      "requirement": "Replace Book chapter and Chapter summary with one Lesson reading per lesson for everyone who can open the course. This supersedes the original extract provisions of P140-03, P140-04 and P141-01. Keep practice access and sign-in rules unchanged.",
+      "acceptance": [
+        "Cover the opening lesson and all 60 lessons in topics 1–20. Match sections to slide content. Keep complete original pages and verify the wording, figures and layout against approved copies.",
+        "Check both catalogues, links inside slides and direct PDF access across roles. Reject retired files, including summaries and previous chapter extracts. Keep the course out of Git, static builds and offline storage.",
+        "Verify the independent Cloudflare companion, the main site and ADA, retaining one Practice chapter link with the correct answers policy."
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #309",
+        "docs/evidence/finance-148.json"
+      ]
     }
   ]
 }

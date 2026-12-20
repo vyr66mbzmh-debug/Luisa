@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.47 -->
+## Luisa v1.47 handoff
+
+In Shell use the ratio bars to compare a known total with a known difference. In Remove introduce sets before shading. In Hundred test a graph with a movable line, try the name challenge and build an inequality region one boundary at a time. Tap the same question for each step. Reset clears the exercise.
+
+The 13 new Hundred revision booklets follow the existing revision topics. Choose a skill or a sequence, then reveal the method or the marking guidance. Print measuring tasks at actual size. The Further Maths option opens the parallel Level 2 lessons. Each lesson has a shared student booklet and a worked edition for teaching. Cloudflare provides teaching access. ADA pupils receive only the student edition.
+
+The resource table tracks the current files and rendering checks for each link. Keep the evidence in docs/evidence/igcse-147.json and docs/evidence/igcse-audits.json current. See [issue #306](https://github.com/vyr66mbzmh-debug/Luisa/issues/306) for decisions, exceptions, verification and device coverage. Token counts unavailable for this release.
+
 <!-- LUISA-REPORT-HANDOFF v1.46 -->
 ## Luisa v1.46 handoff
 

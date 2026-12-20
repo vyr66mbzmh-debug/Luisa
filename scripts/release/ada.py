@@ -94,7 +94,7 @@ def upload(dest, files):
 def finance_inventory(root):
     """Verify the private inventory before using any of its paths on either host."""
     inventory = (root / 'quant-finance-fingerprint.json').read_bytes()
-    if hashlib.sha256(inventory).hexdigest() != '6eb40aa3810b2b9fb54456434829f331e924c5aba48cd76378bf8e9a26ae8548':
+    if hashlib.sha256(inventory).hexdigest() != 'facdfc746fa4b1125476028230222acda609c8665db23ae615e64b8ac9c1c7a9':
         raise SystemExit('Private course inventory mismatch')
     packs = {'quant-finance': {}, 'quant-finance-intro': {}}
     for path, digest in json.loads(inventory)['files'].items():

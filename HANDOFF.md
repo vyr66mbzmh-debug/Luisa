@@ -5,14 +5,12 @@
 [Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
 
 
-<!-- LUISA-REPORT-HANDOFF v1.47 -->
-## Luisa v1.47 handoff
+<!-- LUISA-REPORT-HANDOFF v1.48 -->
+## Luisa v1.48 handoff
 
-In Shell use the ratio bars to compare a known total with a known difference. In Remove introduce sets before shading. In Hundred test a graph with a movable line, try the name challenge and build an inequality region one boundary at a time. Tap the same question for each step. Reset clears the exercise.
+Choose Lesson reading on any Quantitative Finance lesson or open Resources on a slide. The same reading is available to everyone with course access. Each PDF uses complete pages selected from the sections covered by that lesson. A page may also show the start or end of a neighbouring section.
 
-The 13 new Hundred revision booklets follow the existing revision topics. Choose a skill or a sequence, then reveal the method or the marking guidance. Print measuring tasks at actual size. The Further Maths option opens the parallel Level 2 lessons. Each lesson has a shared student booklet and a worked edition for teaching. Cloudflare provides teaching access. ADA pupils receive only the student edition.
-
-The resource table tracks the current files and rendering checks for each link. Keep the evidence in docs/evidence/igcse-147.json and docs/evidence/igcse-audits.json current. See [issue #306](https://github.com/vyr66mbzmh-debug/Luisa/issues/306) for decisions, exceptions, verification and device coverage. Token counts unavailable for this release.
+Keep practice answers restricted on ADA. Keep course files out of Git, the static editions and offline packs. Use the current private inventory for both deployments. The course remains online and independent on each host. See [issue #309](https://github.com/vyr66mbzmh-debug/Luisa/issues/309) for verification and decisions. Token counts unavailable for this release.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291

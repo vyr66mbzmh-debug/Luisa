@@ -1,0 +1,32 @@
+{
+  "issue": 309,
+  "requirement": "FIN-148",
+  "lessons": 61,
+  "topics": 20,
+  "includesOpeningLesson": true,
+  "slidePositions": 551,
+  "originalPagesCompared": 870,
+  "readingPageAppearances": 605,
+  "retiredResources": {
+    "summary": 61,
+    "teacherExtract": 58,
+    "wholeChapter": 20
+  },
+  "checks": [
+    "Compared every source page between the joined and individual editions.",
+    "Matched each reading page to its source using text extraction and a rendered page comparison.",
+    "Preserved the lesson sequence, exercises, solutions and role-specific practice files."
+  ],
+  "scope": "Private lesson cross-reference retained outside the repository. See issue #309 for the live release results.",
+  "igcseRegression": {
+    "reason": "The school access gateway is part of the approval for every IGCSE link. Only its Finance index handling changed.",
+    "priorVersion": "1.47",
+    "identicalTeachingFiles": 207,
+    "identicalStudentFiles": 98,
+    "teachingLaunches": 98,
+    "readerRoundTrips": 196,
+    "tabletChecks": 16,
+    "classroomFlows": 6,
+    "contentReview": "Original content and mathematical review retained for byte-identical materials. The record includes the new access code after role and viewer checks."
+  }
+}

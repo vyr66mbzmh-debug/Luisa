@@ -5,7 +5,6 @@ release environment. Deploy only the newly returned site directory. Never
 deploy the parent directory or include this pack in any site manifest.
 """
 import hashlib
-import json
 import os
 from pathlib import Path
 import re
@@ -79,13 +78,6 @@ def course_files(source):
                 data = page.encode()
             if name == 'course.js':
                 data = finance.course_script(data.decode(), True).encode()
-            if name == 'index.json' and book == finance.BOOK:
-                index = json.loads(data)
-                for chapter in index['chapters']:
-                    pdf = f"textbook/chapter-{chapter['number']:02}.pdf"
-                    if pdf in entries:
-                        chapter['pdf'] = prefix + pdf
-                data = json.dumps(index).encode()
             yield prefix + name, data
 
 
