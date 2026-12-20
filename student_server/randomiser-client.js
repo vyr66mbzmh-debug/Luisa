@@ -146,7 +146,12 @@
       if(!meta.classes.length){result.textContent='No classes assigned';edit.href=meta.editor;return;}
       let saved='',savedLesson='';try{const raw=sessionStorage.getItem('luisa-picker-class')||'';try{const record=JSON.parse(raw);saved=record.code||'';savedLesson=record.lesson||'';}catch{saved=raw;}}catch{}
       const validSaved=meta.classes.some(c=>c.code===saved);
-      if(validSaved&&savedLesson===meta.lesson)select.value=saved;
+      const year = document.documentElement.dataset.year || location.hash.match(/^#year(9|10|11)$/)?.[1];
+      const group = year && window.IGCSE_ACCESS?.classCode(year);
+      const matched = group && meta.classes.filter(c => [c.code,c.label].some(v =>
+        v?.trim().toUpperCase().replace('-MA-', '') === group));
+      if(matched?.length===1)select.value=matched[0].code;
+      else if(validSaved&&savedLesson===meta.lesson)select.value=saved;
       else if(meta.suggested)select.value=meta.suggested;
       else if(validSaved&&(!savedLesson||savedLesson===meta.lesson))select.value=saved;
       else {const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose class';select.prepend(placeholder);select.value='';pupils=[];wheel.replaceChildren();result.textContent='Choose a class';edit.href=meta.editor;return;}

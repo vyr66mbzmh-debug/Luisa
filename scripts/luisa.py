@@ -477,6 +477,9 @@ def build(root=ROOT, output=None, profile='owner'):
     for name, content in source_files(root):
         if not is_public(name):
             continue
+        # Superseded classroom demonstration. Never ship its answer key or worked steps.
+        if name in {'courses/board-data.js', 'courses/booklets.js', 'courses/booklets/Teacher-answer-key.pdf'}:
+            continue
         reject_private_course(name, content)
         if name in EXTENSIONS:
             content = extension_header(root, name, content)
@@ -498,11 +501,9 @@ def build(root=ROOT, output=None, profile='owner'):
                 continue
             if path.name == 'offline.html' or path.name.startswith('offline') or path.name == 'manifest.webmanifest':
                 continue
-            if profile == 'student' and (name in TEACHER_ONLY_FILES or name == 'courses/booklets/Teacher-answer-key.pdf'):
+            if profile == 'student' and name in TEACHER_ONLY_FILES:
                 continue
             content = student_content(name, content, restricted_urls, restricted_hashes, root, staff=profile == 'staff')
-            if profile == 'student' and name == 'courses/app.js':
-                content = content.replace(b'<a href="courses/booklets/Teacher-answer-key.pdf" target="_blank" rel="noopener">Answers</a>', b'')
         from course_entrance import owner_page
         name, content = owner_page(name, content)
         if profile == 'owner' and name.endswith('.html') and standalone_account_menu(name):

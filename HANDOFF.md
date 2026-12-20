@@ -5,14 +5,14 @@
 [Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
 
 
-<!-- LUISA-REPORT-HANDOFF v1.43 -->
-## Luisa v1.43 handoff
+<!-- LUISA-REPORT-HANDOFF v1.44 -->
+## Luisa v1.44 handoff
 
-Updated 18 A Level pupil booklets and their worked editions for reprinting. Existing page numbers are unchanged. Corrections include diagrams, question introductions, solution steps and writing space.
+Shell, Remove and Hundred now have 61 scheme entries with pupil booklets, including seven mixed revision sets. Open a topic in a personal ADA teacher session for its teaching slides. Use the worked solutions column for the teacher edition. The class appears when there is a single matching teaching group. The AQA Further Maths switch shows the existing scheme references only.
 
-Seven more Pearson GeoGebra activities are available in Moments, Forces and friction, and Volumes of revolution. The printed examples remain available without a connection.
+Ticks, column visibility and the last teaching page are stored separately in this browser for each account, year and class. Returning to a topic restores the page with answers hidden. The name wheel uses the teacher’s authorised classes. Pupil booklets are shared across classes. The final revision assignment starts on a fresh sheet when printed double-sided.
 
-The correction sheet for the 18 held editions in #160 applies to the old print run. Use the current catalogue copies for new printing. The release record in docs/evidence/v143-teaching-pdfs.json tracks the new editions. Preserve the Pearson exclusions and keep the diagrams in the lesson body. Check every new premise against its lettered part, including the two printed copies. See [issue #288](https://github.com/vyr66mbzmh-debug/Luisa/issues/288) for checks on both hosts and outstanding physical device checks. Token counts unavailable.
+The authenticated classroom pack must be staged alongside the school editions and checked against docs/evidence/igcse-144.json. Keep source material, the private authoring record and all worked files out of the public site. See [issue #299](https://github.com/vyr66mbzmh-debug/Luisa/issues/299) for release checks and physical device follow-up. Token counts unavailable for this release.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291

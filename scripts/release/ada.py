@@ -119,6 +119,10 @@ def stage_school_resources(previous, release):
         raise SystemExit('Local Maths Challenges pack differs from its release fingerprint.')
     stage_pack(name, files, root / name, previous, release)
 
+    name = 'igcse'
+    files = json.loads((ROOT / 'docs/evidence/igcse-144.json').read_text())['files']
+    stage_pack(name, files, root / name, previous, release)
+
     name = 'further-mechanics-1'
     files = json.loads((ROOT / 'docs/evidence/further-mechanics-1.json').read_text())['files']
     stage_pack(name, files, root / name, previous, release)
