@@ -336,6 +336,8 @@ def student_content(name, content, restricted_urls, restricted_hashes, root, *, 
         except UnicodeError:
             return content
         if path.suffix == '.html':
+            if not staff and 'data-resource="' in text:
+                text = igcse.reader_report(text)
             text = re.sub(r'<!--school-resources-->.*?<!--/school-resources-->', '', text, flags=re.S)
             text = text.replace('<meta name="recent-chapters" content="owner">',
                                 '<meta name="recent-chapters" content="teacher" data-csrf="__LUISA_SESSION_CSRF__">' if staff else '')

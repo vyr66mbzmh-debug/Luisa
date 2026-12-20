@@ -163,6 +163,32 @@ class CourseEntrance(unittest.TestCase):
         self.assertEqual(page.locator('.quadrants a:visible').count(), 4)
         self.assertEqual(errors, [])
 
+    def test_resumed_level_two_models_include_their_data_and_typeset_radicals(self):
+        page = self.browser.new_page(viewport={'width':1280,'height':720},service_workers='block')
+        self.addCleanup(page.close)
+        for topic, title, first, second in [
+            ('fm-11-9','Across a solid','3 by 4 base','6 by 8 base'),
+            ('fm-11-23','Choose the best dimensions','rectangle','rectangular pen'),
+        ]:
+            base = f'{self.base}igcse/{topic}/'
+            page.goto(base)
+            opts = page.locator('#slide-select option').all_text_contents()
+            slide = next(n for n,s in enumerate(opts) if title in s and 'I do · We do' in s)
+            page.goto(base+'?slide='+str(slide))
+            self.assertEqual(page.locator('main .task').count(),1)
+            self.assertIn(first,page.locator('main .task').inner_text())
+            page.locator('#all').click()
+            page.keyboard.press('Space')
+            self.assertIn(second,page.locator('main .task').nth(1).inner_text())
+            if topic == 'fm-11-9':
+                radical = page.locator('main .katex .sqrt svg').first
+                self.assertTrue(radical.is_visible())
+                self.assertTrue(radical.evaluate("""e=>{
+                    const style=getComputedStyle(e);
+                    return style.marginTop==='0px' && style.maxHeight==='none' &&
+                      Math.abs(e.getBoundingClientRect().width-e.parentElement.getBoundingClientRect().width)<1;
+                }"""))
+
     def test_igcse_working_and_strip_answers_fit(self):
         context = self.browser.new_context(service_workers='block', has_touch=True)
         self.addCleanup(context.close)

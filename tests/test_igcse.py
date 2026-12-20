@@ -50,6 +50,27 @@ class Scheme(unittest.TestCase):
         self.assertNotIn(b'private-text',self.teacher.get(base+'worked.pdf',base_url=self.host).data)
 
 
+    def test_reporting_links_match_the_current_audience(self):
+        from pathlib import Path
+        from scripts.luisa import student_content
+        root = Path(__file__).resolve().parents[1]
+        for name in ('development-progress.html','release-report-1.47.html'):
+            source = (root / name).read_bytes()
+            for staff in (False, True):
+                packed = student_content(name, source, set(), set(), root, staff=staff)
+                self.assertEqual(packed.count(b'href="courses/pupils/'), 98)
+                self.assertEqual(packed.count(b'href="igcse/'), 196 if staff else 0)
+        # Exercise the same report HTML via the authenticated course-page handler.
+        (self.site.build / 'index.html').write_bytes(source)
+        for client in (self.pupil, self.teacher, self.board, self.login('external')):
+            for offline in (False, True):
+                headers = {'X-Luisa-Offline-Pack': '1'} if offline else {}
+                with client.get('/', base_url=self.host, headers=headers) as response:
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(response.data.count(b'href="courses/pupils/'), 98)
+                    permitted = client == self.teacher and not offline
+                    self.assertEqual(response.data.count(b'href="igcse/'), 196 if permitted else 0)
+
     def test_all_teaching_destinations(self):
         """Every report and scheme destination must obey the same role boundary."""
         import json

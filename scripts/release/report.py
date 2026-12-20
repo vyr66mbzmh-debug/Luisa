@@ -60,28 +60,57 @@ def intro(root, v):
     return out
 
 
-def resource_digest(root, resource, kind):
-    """Bind approval to the asset and the code used to open, view and print it."""
-    paths = [resource[kind], 'app-navigation.js', 'courses/access.js',
-             'courses/app.js', 'courses/style.css', 'courses/igcse-topics.js',
-             'student_server/igcse.py', 'scripts/luisa.py']
-    if kind == 'slides':
-        paths += ['scripts/owner-wheel.js', 'slide-ink.js', 'slide-ink-geometry.js',
-                  'slide-ink.css', 'slide-toolbar.css']
-        if resource[kind].startswith('igcse/9-28/'):
+def viewer_dependencies(root, viewer):
+    """Include locally served fonts, character maps and worker code with the renderer."""
+    paths = ['app-navigation.js', 'courses/access.js', 'courses/index.html',
+             'courses/app.js', 'courses/style.css', 'courses/schemes.js', 'courses/igcse-topics.js',
+             'student_server/igcse.py', 'student_server/app.py', 'scripts/luisa.py']
+    if viewer == 'pdf':
+        paths += ['document-viewer.js', 'document-viewer.css', 'document-viewer.html',
+                  'offline-register.js', 'vendor/pdfjs/pdf.min.js', 'vendor/pdfjs/pdf.worker.min.js']
+        folders = ['vendor/pdfjs/cmaps', 'vendor/pdfjs/standard_fonts', 'vendor/pdfjs/wasm']
+    else:
+        paths += ['scripts/owner-wheel.js', 'student_server/randomiser-client.js',
+                  'slide-ink.js', 'slide-ink-geometry.js', 'slide-ink.css', 'slide-toolbar.css']
+        folders = ['vendor/fonts']
+        if viewer != 'revision':
+            paths += ['vendor/katex.min.js', 'vendor/katex.min.css']
+        if viewer == 'line':
             paths += [str(x.relative_to(root)) for x in sorted((root/'igcse/9-28').glob('*'))
                       if x.suffix in ('.js', '.css', '.png', '.svg')]
-        elif not resource[kind].startswith('igcse/rev-'):
-            paths += ['courses/studio.js', 'courses/studio.css', 'vendor/katex.min.js', 'vendor/katex.min.css']
-    else:
-        paths += ['document-viewer.js', 'document-viewer.css', 'document-viewer.html']
+        if viewer == 'studio':
+            paths += ['courses/studio.js', 'courses/studio.css']
+    for folder in folders:
+        assets = [str(x.relative_to(root)) for x in sorted((root/folder).rglob('*'))
+                  if x.is_file() and not x.name.startswith('.') and not x.name.startswith('LICENSE')]
+        if not assets:
+            return None
+        paths += assets
     digest = hashlib.sha256()
     for name in paths:
         file = root / name
         if not file.is_file() or not file.stat().st_size:
             return None
         digest.update(name.encode() + b'\x00' + hashlib.sha256(file.read_bytes()).digest())
-    return digest.hexdigest()
+    return digest.digest()
+
+
+def resource_digest(root, resource, kind, dependencies=None):
+    """Share dependency hashes within one report build only."""
+    name = resource[kind]
+    viewer = 'pdf'
+    if kind == 'slides':
+        viewer = ('line' if name.startswith('igcse/9-28/') else
+                  'revision' if name.startswith('igcse/rev-') else 'studio')
+    if dependencies is None:
+        dependencies = {}
+    if viewer not in dependencies:
+        dependencies[viewer] = viewer_dependencies(root, viewer)
+    file = root / name
+    if not dependencies[viewer] or not file.is_file() or not file.stat().st_size:
+        return None
+    return hashlib.sha256(dependencies[viewer] + name.encode() + b'\x00' +
+                          hashlib.sha256(file.read_bytes()).digest()).hexdigest()
 
 
 def resource_status(digest, record):
@@ -101,6 +130,7 @@ def course_tables(root):
     courses = data('schemes.js')
     topics = data('igcse-topics.js')
     records = json.loads((root/'docs/evidence/igcse-audits.json').read_text())
+    dependencies = {}
     chunks = ['<h2>IGCSE resources</h2>',
               '<p>Red · Incomplete &nbsp; Amber · Complete, unchecked &nbsp; Green · Complete and audited</p>']
     for year, title in [('9','Shell'), ('10','Remove'), ('11','Hundred')]:
@@ -126,7 +156,7 @@ def course_tables(root):
                         continue
                     expected = {'slides':f'igcse/{key}/index.html','pupil':f'courses/pupils/{key}.pdf',
                                 'solutions':f'igcse/{key}/worked.pdf'}[kind]
-                    digest = resource_digest(root,item,kind) if link == expected else None
+                    digest = resource_digest(root,item,kind,dependencies) if link == expected else None
                     label, colour = resource_status(digest, record)
                     if key.startswith('rev-') and kind == 'slides':
                         label = 'Interactive view · '+label
@@ -234,12 +264,16 @@ def check(root=ROOT):
     v = version(root)
     markdown = handoff_markdown(root)
     errors = handoff_errors(markdown, v)
+    table = course_tables(root) if (root/'courses/igcse-topics.js').is_file() else None
     for name in ('development-progress.html', f'release-report-{v}.html'):
         path = root / name
         if not path.is_file():
             errors.append(f'{name} is missing')
             continue
-        errors += [f'{name}: {e}' for e in page_errors(path.read_text(), v, markdown)]
+        page = path.read_text()
+        errors += [f'{name}: {e}' for e in page_errors(page, v, markdown)]
+        if table and table not in page:
+            errors.append(f'{name} has stale IGCSE statuses. Regenerate the report.')
     return errors
 
 

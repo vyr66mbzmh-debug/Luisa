@@ -8,6 +8,11 @@ import re
 FILE = re.compile(r'(?:(?:(?:9|10|11)-\d{1,2}|fm-(?:10|11)-\d{1,2}|rev-(?:0[1-9]|1[0-3]))/(?:index\.html|worked\.pdf|[a-z][a-z0-9-]*\.(?:js|css|svg|png))|studio\.(?:js|css))')
 
 
+def reader_report(page):
+    """Keep the recorded audit status without offering a denied teaching link."""
+    return re.sub(r'<a href="igcse/[^"]+">([^<]+)</a>', r'\1', page)
+
+
 def class_code(value):
     code = value.strip().upper().replace('-MA-', '')
     return code if re.fullmatch(r'[SRH][A-Z0-9]{1,6}', code) and any(c.isdigit() for c in code) else ''
