@@ -8,13 +8,20 @@
  function close(){if(!overlay||closing)return;closing=true;if(window.history.state?.luisaDocument){window.history.back();}else{remove();closing=false;}}
  function openDocument(value,title='Document'){
   const url=local(value);if(!url||!url.pathname.toLowerCase().endsWith('.pdf'))return false;
+  return showReader('file',url.href,title);
+ }
+ function openHandout(id,page,title){
+  if(!/^\d+\.\d+\.\d+$/.test(id)||!document.getElementById('sheet-'+id+'.pdf'))return false;
+  return showReader('handout',id+'#page='+Number(page),title);
+ }
+ function showReader(kind,value,title){
   if(overlay)return true;previousFocus=document.activeElement;oldOverflow=document.body.style.overflow;
-  const reader=new URL('document-viewer.html',base);reader.searchParams.set('file',url.href);reader.searchParams.set('return',location.href);reader.searchParams.set('title',title);
+  const reader=new URL('document-viewer.html',base);reader.searchParams.set(kind,value);reader.searchParams.set('return',location.href);reader.searchParams.set('title',title);
   overlay=document.createElement('iframe');overlay.src=reader.href;overlay.title=title;overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label',title);overlay.style.cssText='position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;background:white;z-index:2147483647';
   const host=document.querySelector('dialog:modal')||document.fullscreenElement||document.body;
   inerted=[...host.children].map(node=>[node,node.inert]);for(const [node] of inerted)node.inert=true;host.append(overlay);document.body.style.overflow='hidden';window.history.pushState({...window.history.state,luisaDocument:true},'',location.href);overlay.focus();return true;
  }
- window.LUISA_NAVIGATION={openDocument};
+ window.LUISA_NAVIGATION={openDocument,openHandout};
  addEventListener('popstate',()=>{remove();closing=false;});
  addEventListener('message',e=>{if(e.origin===base.origin&&overlay&&e.source===overlay.contentWindow&&e.data?.type==='luisa-close-document')close();});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay)close();});

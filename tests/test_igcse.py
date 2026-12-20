@@ -65,7 +65,7 @@ class Catalogue(unittest.TestCase):
         expected = {f"{year}-{row['row']}" for year, info in script('schemes.js').items()
                     for term in info['terms'] for row in term['rows'] if row.get('main')}
         lessons = script('igcse-topics.js')
-        evidence = json.loads((root / 'docs/evidence/igcse-145.json').read_text())
+        evidence = json.loads((root / 'docs/evidence/igcse-146.json').read_text())
         self.assertEqual(len(expected), 61)
         self.assertEqual(set(lessons), expected)
         self.assertEqual(set(evidence['topics']), expected)
@@ -104,14 +104,57 @@ class Catalogue(unittest.TestCase):
         diagrams = (root/'igcse/9-28/plots.js').read_text().split('const plots = ', 1)[1]
         plots, _ = json.JSONDecoder().raw_decode(diagrams)
         self.assertEqual(len(plots), 112)
+        revised = json.loads((root/'docs/evidence/igcse-146.json').read_text())
+        # Only Equation of a Line is carried forward from the earlier edition.
+        # Compare the revised data and every diagram/handout to their new reviewed bytes.
+        found = set()
+        pairs = scenes = pages = extras = 0
+        for key, spec in revised['topics'].items():
+            if key == '9-28':
+                continue
+            page = (root/'igcse'/key/'index.html').read_text()
+            self.assertNotIn('igcse-access', page)
+            data = page.split('id="topic-data" type="application/json">', 1)[1].split('</script>', 1)[0]
+            self.assertEqual(sha256(data.encode()).hexdigest(), spec['data'], key)
+            topic = json.loads(data)
+            self.assertEqual(key, topic['key'])
+            self.assertEqual(len(topic['pages']), spec['pages'])
+            pages += len(topic['pages'])
+            extras += len(topic['more'])
+            required = set()
+            for item in topic['pages'] + [q for x in topic['more'] for q in x['pages']]:
+                if 'theory' in item:
+                    self.assertTrue(item['discover'])
+                    scenes += len(item['discover'])
+                    if not item.get('noPair'):
+                        pairs += 1
+                        self.assertGreaterEqual(min(len(item['i']), len(item['we'])), 3)
+                if item.get('sheet'):
+                    required.add(item['sheet'])
+                    self.assertNotIn('keyImage', item)
+                    self.assertTrue(item['layout']['targets'])
+                    for target in item['layout']['targets']:
+                        self.assertGreaterEqual(len(target['work']), 2)
+                if item.get('id') and item['kind'] == 'You do' and item['id'] != 'rough':
+                    required.add(item['id']+'.pdf')
+            parts = page.split('<script type="application/octet-stream" id="sheet-')[1:]
+            self.assertEqual(len(parts), len(required))
+            for part in parts:
+                name, raw = part.split('">', 1)
+                required.remove(name)
+                binary = base64.b64decode(''.join(raw.split('</script>', 1)[0].split()), validate=True)
+                self.assertEqual(sha256(binary).hexdigest(), revised['assets'][name], name)
+                self.assertTrue(binary.startswith(b'%PDF-' if name.endswith('.pdf') else b'<svg'))
+                found.add(name)
+            self.assertFalse(required)
+        self.assertEqual(found, set(revised['assets']))
+        self.assertEqual((len(found), sum(x.endswith('.pdf') for x in found)), (875, 446))
+        self.assertEqual((scenes, pairs, pages, extras), (452, 188, 585, 255))
         for path, digest in original.items():
+            if not path.startswith('9-28/'):
+                continue
             file = root/'igcse'/path
-            if file.name == 'data.js':
-                page = file.with_name('index.html').read_text()
-                data = page.split('id="topic-data" type="application/json">', 1)[1].split('</script>', 1)[0]
-                self.assertEqual(json.loads(data)['key'], file.parent.name)
-                content = ('window.TOPIC = ' + data.replace(r'\u003c', '<') + ';\n').encode()
-            elif file.name in plots:
+            if file.name in plots:
                 content = base64.b64decode(plots[file.name].split(',', 1)[1], validate=True)
             elif file.suffix in ('.png', '.svg', '.pdf') or file.name == 'questions.js':
                 content = file.read_bytes()

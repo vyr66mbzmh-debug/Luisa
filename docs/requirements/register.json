@@ -9925,6 +9925,63 @@
       "acceptance": [
         "Verify all published lesson and PDF files. Exercise the wheel, slide navigation, return and PDF controls. Distinguish actual browsers, emulation and physical acceptance."
       ]
+    },
+    {
+      "id": "IGC-146A",
+      "scope": "Shell, Remove and Hundred IGCSE classroom lessons",
+      "priority": "P1",
+      "origin": "Owner instruction · GitHub #304",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #304",
+        "docs/evidence/igcse-146.json",
+        "tests/test_igcse.py",
+        "scripts/release/qa_live.py"
+      ],
+      "requirement": "Teach the reasoning behind the rule in every revised topic, with concrete examples and a prediction or misconception check.",
+      "acceptance": [
+        "Apply IGC-297A–C with the current single shared class sequence. Keep the paired model on the left and the pupil side blank until the next reveal after the model.",
+        "Build from examples to explanations and rules. State conventions explicitly. In bearings start at north at the named point, measure clockwise and use three digits."
+      ]
+    },
+    {
+      "id": "IGC-146B",
+      "scope": "Shell, Remove and Hundred IGCSE classroom lessons",
+      "priority": "P1",
+      "origin": "Owner instruction · GitHub #304",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #304",
+        "docs/evidence/igcse-146.json",
+        "tests/test_igcse.py",
+        "scripts/release/qa_live.py"
+      ],
+      "requirement": "Retain original question wording, shared details and colour bands. Give practice items selectable, progressive working in the core sequence and extra sets.",
+      "acceptance": [
+        "Use individual typeset explanations and drawings. Keep working in place and fill the table or plot at the relevant step. Check click, touch, Space, page changes, reset and reveal controls.",
+        "Retain full question sets and printable measuring sheets at their original scale. Verify the released assets against the reviewed editions and retain private source and exception records."
+      ]
+    },
+    {
+      "id": "IGC-146C",
+      "scope": "Shell, Remove and Hundred IGCSE classroom lessons",
+      "priority": "P1",
+      "origin": "Owner instruction · GitHub #304",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #304",
+        "docs/evidence/igcse-146.json",
+        "tests/test_igcse.py",
+        "scripts/release/qa_live.py"
+      ],
+      "requirement": "Keep one shared student booklet and one teacher edition per topic with the same page numbering and final revision. Park the separate route selector.",
+      "acceptance": [
+        "Keep Equation of a Line unchanged and omit Further Maths from this revision. Use teacher-directed practice and preserve the banner, reader, wheel and role rules in IGC-145A–D.",
+        "Check the live deployments, booklet links, aligned pagination, return to the teaching step, and access restrictions for ADA pupils."
+      ]
     }
   ]
 }

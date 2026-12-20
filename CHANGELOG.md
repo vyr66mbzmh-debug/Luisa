@@ -1,3 +1,8 @@
+## Luisa v1.46
+
+- Explore how each rule works before using it. Shell, Remove and Hundred now have 60 revised topics alongside Equation of a Line.
+- Select a colour and a question to work through it. Extra practice, scale handouts and both booklet editions follow the lesson.
+
 ## Luisa v1.45
 
 - Open all 61 IGCSE teaching topics on Cloudflare without signing in. Personal ADA teachers have the same teaching choices.

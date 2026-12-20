@@ -194,6 +194,21 @@ def scheme_reader(page, link):
     assert page.url == before
 
 
+def check_worksheet(page):
+    """Read and close the embedded original-scale sheet without losing a teaching reveal."""
+    before = page.url
+    state = page.locator('main').inner_html()
+    page.locator('#more').click()
+    page.locator('[data-bank="0"]').click()
+    page.locator('.printlink').first.click()
+    reader = page.frame_locator('iframe[role=dialog]')
+    expect(reader.locator('#paper canvas').first).to_be_visible(timeout=25000)
+    assert reader.locator('#save').evaluate("a=>a.href.startsWith('blob:')&&a.download==='Worksheet.pdf'")
+    reader.locator('#return').click()
+    expect(page.locator('iframe[role=dialog]')).to_have_count(0)
+    assert page.url == before and page.locator('main').inner_html() == state
+
+
 def check_schemes(page, url, role):
     teaching = role in ('staff','owner')
     catalogue = page.evaluate("Object.keys(window.IGCSE_TOPICS)")
@@ -270,6 +285,8 @@ def check_schemes(page, url, role):
             page.locator('details.resources summary').click()
         scheme_reader(page,page.locator('#worked'))
         assert page.locator('main').inner_html() == revealed
+        if year == 10:
+            check_worksheet(page)
         page.locator('#library').click()
         topic.click()
         expect(page.locator('#slide-select')).to_have_js_property('selectedIndex', 1)
