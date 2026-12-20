@@ -1,3 +1,8 @@
+## Luisa v1.45
+
+- Open all 61 IGCSE teaching topics on Cloudflare without signing in. Personal ADA teachers have the same teaching choices.
+- Select a topic to teach. Student booklet and Solutions use the A Level viewer with a return to the same page. The class wheel is available in the scheme and lesson banners.
+
 ## Luisa v1.44
 
 - Open the pupil booklet from any of the 61 main entries in Shell, Remove and Hundred. Personal teacher accounts on ADA also have slides, a class randomiser and worked booklets.

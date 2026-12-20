@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.44 -->
+## Luisa v1.44 handoff
+
+Shell, Remove and Hundred now have 61 scheme entries with pupil booklets, including seven mixed revision sets. Open a topic in a personal ADA teacher session for its teaching slides. Use the worked solutions column for the teacher edition. The class appears when there is a single matching teaching group. The AQA Further Maths switch shows the existing scheme references only.
+
+Ticks, column visibility and the last teaching page are stored separately in this browser for each account, year and class. Returning to a topic restores the page with answers hidden. The name wheel uses the teacher’s authorised classes. Pupil booklets are shared across classes. The final revision assignment starts on a fresh sheet when printed double-sided.
+
+The authenticated classroom pack must be staged alongside the school editions and checked against docs/evidence/igcse-144.json. Keep source material, the private authoring record and all worked files out of the public site. See [issue #299](https://github.com/vyr66mbzmh-debug/Luisa/issues/299) for release checks and physical device follow-up. Token counts unavailable for this release.
+
 <!-- LUISA-REPORT-HANDOFF v1.43 -->
 ## Luisa v1.43 handoff
 

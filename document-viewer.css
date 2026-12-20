@@ -12,3 +12,8 @@ main{flex:1;min-height:0;position:relative;overscroll-behavior:contain;overflow-
 .sheet details{position:absolute;right:4px;bottom:4px;margin:0;padding:2px 6px;font-size:14px;color:#29475c;background:#fff}
 .sheet details[open]{z-index:1;max-height:65%;overflow:auto;left:4px;text-align:left}
 .sheet details p{white-space:pre-wrap}
+/* Keep Back in sight and give the reader controls a full row on tablets. */
+@media(max-width:1050px) {
+  body header:has(#return){flex-wrap:wrap;gap:6px 12px}
+  body header:has(#return) nav[aria-label="Document pages"]{order:3;flex:1 1 100%;justify-content:safe center}
+}

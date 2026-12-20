@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## IGCSE classroom access v1.45
+
+[Issue #302](https://github.com/vyr66mbzmh-debug/Luisa/issues/302) restores Cloudflare teaching access and the A Level document reader for all three schemes.
+
 ## IGCSE schemes and teaching resources v1.44
 
 [Issue #299](https://github.com/vyr66mbzmh-debug/Luisa/issues/299) covers the three main schemes. Further Maths lessons remain a separate project.

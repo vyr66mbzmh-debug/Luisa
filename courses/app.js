@@ -11,6 +11,10 @@ function group(n) {
     let saved;
     try {
       saved = JSON.parse(localStorage.getItem('luisa-scheme:' + groupKey(n)));
+      if (!saved && window.IGCSE_ACCESS.owner && classCode(n)) {
+        // Retain the Cloudflare teacher's ticks from before group matching.
+        saved = JSON.parse(localStorage.getItem('luisa-scheme:public:2026-27:' + n + ':'));
+      }
     } catch { /* Use memory when browser storage is unavailable. */ }
     records.set(n, {
       name: [names[n], classCode(n)].filter(Boolean).join(' '),
@@ -55,8 +59,9 @@ function topicCell(n, row, col, topic) {
   const id = col + row.row;
   const cls = group(n);
   const url = destination(topic);
+  const slide = teacher && url ? ' title="Teaching slides" aria-label="Teaching slides · '+esc(label)+'"' : '';
   const action = url
-    ? `<a href="${href(url)}" data-start="${n}-${row.row}">${esc(label)}</a>`
+    ? `<a href="${href(url)}" data-start="${n}-${row.row}"${slide}>${esc(label)}</a>`
     : `<span class="off" aria-disabled="true">${esc(label)}</span>`;
   const notes = showDetail ? detail(col === 'main' ? [
     ['Notes', value.includes('\n') ? value.slice(value.indexOf('\n')).trim() : ''],
@@ -90,8 +95,8 @@ function yearView(n) {
     return `<tr>
       <td class="week">${esc(row.weeks)}</td>
       <td class="maths">${topicCell(n,row,'main',topic)}</td>
-      ${bookletCell(topic,'pupil','Pupil booklet')}
-      ${teacher ? bookletCell(topic,'solutions','Worked solutions') : ''}
+      ${bookletCell(topic,'pupil','Student booklet')}
+      ${teacher ? bookletCell(topic,'solutions','Solutions') : ''}
       ${further ? `<td class="further">${topicCell(n,row,'fm',{})}</td>` : ''}
     </tr>`;
   }
@@ -99,9 +104,9 @@ function yearView(n) {
     <section class="term"><h2 class="term-title">${esc(term.name)}</h2>
       <table aria-label="${esc(term.name)}"><thead><tr>
         <th scope="col" class="week">Weeks</th>
-        <th scope="col">IGCSE Mathematics</th>
-        <th scope="col" class="booklet">Pupil booklet</th>
-        ${teacher ? '<th scope="col" class="booklet">Worked solutions</th>' : ''}
+        <th scope="col">${teacher ? 'Teaching slides' : 'IGCSE Mathematics'}</th>
+        <th scope="col" class="booklet">Student booklet</th>
+        ${teacher ? '<th scope="col" class="booklet">Solutions</th>' : ''}
         ${further ? `<th scope="col">AQA Further Maths <span class="meta">· ${n === 10 ? 'Sets 1–2' : 'Set 1'}</span></th>` : ''}
       </tr></thead><tbody>${term.rows.map(schemeRow).join('')}</tbody></table>
     </section>`).join('');
@@ -118,12 +123,6 @@ function yearView(n) {
   </section>`;
 }
 function bindYear(n) {
-  const login = $('#teacher-login')?.content.querySelector('a');
-  if (login && window.LUISA_RESUME?.edition === 'owner' && !teacher) {
-    const link = login.cloneNode(true);
-    link.hash = location.hash;
-    $('.overview').append(link);
-  }
   const tabs = $('.view-tabs');
   tabs.hidden = false;
   for (const link of tabs.children) {
@@ -160,7 +159,11 @@ function render(){
  if(match){const n=+match[1];main.innerHTML=yearView(n);bindYear(n);return}
  if ((hash === 'graphs' || hash.startsWith('teach/')) && window.IGCSE_TOPICS?.['9-28']) {
    const url = destination(window.IGCSE_TOPICS['9-28']);
-   location.replace(url ? url.replace(/^\/+/, '') : '#year9');
+   if (!teacher && url && window.LUISA_NAVIGATION) {
+     history.replaceState(history.state, '', '#year9');
+     render();
+     window.LUISA_NAVIGATION.openDocument(url, 'Student booklet');
+   } else location.replace(url ? url.replace(/^\/+/, '') : '#year9');
    return;
  }
  if(hash==='alevel/graphs'){location.replace('#alevel');return}

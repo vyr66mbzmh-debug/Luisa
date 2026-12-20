@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const $ = s => document.querySelector(s), main = $('main');
-  const topic = window.TOPIC, year = document.documentElement.dataset.year;
+  const topic = window.TOPIC || JSON.parse($('#topic-data').textContent), year = document.documentElement.dataset.year;
   const {groupKey, classCode} = window.IGCSE_ACCESS;
   const key = 'luisa-position:' + groupKey(year) + ':' + topic.key;
   const slides = [], cache = new Map();
@@ -80,8 +80,8 @@
     select.selectedIndex=index;
     $('#previous').disabled=!index;
     $('#next').disabled=index===slides.length-1;
-    $('#pupil').href='../../courses/pupils/'+topic.key+'.pdf?page='+s.page+'#page='+s.page;
-    $('#worked').href='worked.pdf?page='+s.page+'#page='+s.page;
+    $('#pupil').href='../../courses/pupils/'+topic.key+'.pdf#page='+s.page;
+    $('#worked').href='worked.pdf#page='+s.page;
     if(s.ids){
       const i=s.active, q=p.qs[i];
       main.innerHTML='<section class="sheet" style="--rows:'+s.ids.length+'">'+s.ids.map(j=>box(p,j,p.counts[j],i===j)).join('')+
@@ -179,7 +179,7 @@
       else body='<div class="grid" style="--rows:'+Math.ceil(p.qs.length/2)+'">'+p.qs.map((q,j)=>box(p,j,worked?q.length-1:0,false,true)).join('')+'</div>';
       const nameline=(i===0||p.kind==='Topic revision'&&!p.start)?'<div class="name">Name <span></span> Class <span></span></div>':'';
       const layout = topic.key==='11-9' && p.kind==='Topic revision' && !p.start ? 'bearings' : '';
-      return '<article class="'+layout+'"><div class="folio"><b>'+escape(topic.year)+' &nbsp; / &nbsp; '+escape(topic.title)+'</b><span>'+(worked?'Worked solutions &nbsp; · &nbsp; ':'')+'p. '+(i+1)+'</span></div>'+
+      return '<article class="'+layout+'"><div class="folio"><b>'+escape(topic.year)+' &nbsp; / &nbsp; '+escape(topic.title)+'</b><span>'+(worked?'Solutions &nbsp; · &nbsp; ':'')+'p. '+(i+1)+'</span></div>'+
         nameline+'<div class="headline"><h2>'+escape(p.kind)+'</h2><h1>'+escape(p.title)+'</h1></div>'+body+'</article>';
     }).join('');
     document.querySelectorAll('.question').forEach(n=>n.classList.add('fit'));

@@ -177,27 +177,49 @@ def old_spec(p, role, out):
     ok(f'{role} Old Spec chapters, three difficulty bands, distinct worked solution and source mark scheme, selection and restore passed')
 
 
+def scheme_reader(page, link):
+    """Exercise the real A Level reader and return through its visible logo."""
+    before = page.url
+    target = link.evaluate('a=>a.href')
+    link.click()
+    frame = page.frame_locator('iframe[role=dialog]')
+    expect(frame.locator('#return')).to_be_visible()
+    expect(frame.locator('#page')).to_be_enabled(timeout=25000)
+    number = int(urlsplit(target).fragment.removeprefix('page=') or 1)
+    expect(frame.locator('#page')).to_have_value(str(number))
+    expect(frame.locator(f'#paper [data-page="{number}"] canvas').first).to_be_visible()
+    assert frame.locator('#original').evaluate('a=>a.href') == target
+    frame.locator('#return').click()
+    expect(page.locator('iframe[role=dialog]')).to_have_count(0)
+    assert page.url == before
+
+
 def check_schemes(page, url, role):
-    private_access = role == 'staff'
+    teaching = role in ('staff','owner')
     catalogue = page.evaluate("Object.keys(window.IGCSE_TOPICS)")
     assert len(catalogue) == len(set(catalogue)) == 61
     for year, expected in ((9, 22), (10, 20), (11, 19)):
         page.goto(url + '#year' + str(year))
         expect(page.locator('.scheme [data-start]')).to_have_count(expected)
-        expect(page.locator('td a[href^="courses/pupils/"]')).to_have_count(expected if private_access else 2 * expected)
-        expect(page.locator('td a[href$="/worked.pdf"]')).to_have_count(expected if private_access else 0)
-        expect(page.locator('td a[href^="igcse/"][href$="/index.html"]')).to_have_count(expected if private_access else 0)
+        expect(page.locator('td a[href^="courses/pupils/"]')).to_have_count(expected if teaching else 2 * expected)
+        expect(page.locator('td a[href$="/worked.pdf"]')).to_have_count(expected if teaching else 0)
+        expect(page.locator('td a[href^="igcse/"][href$="/index.html"]')).to_have_count(expected if teaching else 0)
         expect(page.locator('header .view-tabs a')).to_have_count(3)
-        expect(page.locator('main select')).to_have_count(0)
-        if private_access:
+        expect(page.locator('main select,.teacher-login')).to_have_count(0)
+        if teaching:
             expect(page.locator('header #luisa-picker-toggle')).to_be_visible()
+            expect(page.locator('th').filter(has_text='Teaching slides').first).to_be_visible()
+        else:
+            expect(page.locator('#luisa-picker-toggle')).to_have_count(0)
+        if role == 'owner':
+            expect(page.locator('.year-head h1')).to_have_text({9:'Shell SX1',10:'Remove R9',11:'Hundred'}[year])
         if year > 9:
             toggle = page.locator('#further')
             initial = toggle.is_checked()
             toggle.check()
             expect(page.locator('td.further .off').first).to_be_visible()
             toggle.uncheck()
-            expect(page.locator('th.further')).to_have_count(0)
+            expect(page.locator('td.further')).to_have_count(0)
             if initial:
                 toggle.check()
         box = page.locator('input[data-topic]').first
@@ -206,31 +228,55 @@ def check_schemes(page, url, role):
         box.click()
         assert row.evaluate('el=>getComputedStyle(el).backgroundColor') != before
         box.click()
-        for path in (['courses/pupils/9-28.pdf'] if year == 9 else [page.locator('td.booklet a').first.get_attribute('href')]):
-            response = live_get(page, url + path)
-            assert response.status == 200 and response.body().startswith(b'%PDF-')
-        if role != 'owner':
-            key = {9:'9-28',10:'10-7',11:'11-9'}[year]
-            private_url = url + 'igcse/' + key + '/'
-            response = live_get(page, private_url+'worked.pdf?download=1')
-            if private_access:
-                assert response.status == 200 and response.body().startswith(b'%PDF-')
-                assert 'no-store' in response.headers['cache-control']
-                page.locator(f'[data-start="{key}"]').click()
-                expect(page.locator('#luisa-picker-toggle')).to_be_visible()
-                expect(page.locator('#slide-select option').first).to_be_attached()
-                page.locator('#next').click()
-                page.locator('#library').click()
-                page.locator(f'[data-start="{key}"]').click()
-                expect(page.locator('#slide-select')).to_have_js_property('selectedIndex', 1)
-                page.locator('#previous').click()
-                page.locator('#library').click()
-                expect(page.locator('.scheme')).to_be_visible()
-            else:
-                assert response.status == 404
-                assert live_get(page, private_url+'index.html').status == 404
-    ok(role + ' IGCSE availability, access, completion colours and Further Maths visibility passed')
-
+        key = {9:'9-28',10:'10-7',11:'11-9'}[year]
+        topic = page.locator(f'[data-start="{key}"]')
+        books = topic.locator('xpath=ancestor::tr').locator('td.booklet a')
+        expect(books).to_have_text(['Student booklet','Solutions'] if teaching else ['Student booklet'])
+        scheme_reader(page, books.first)
+        response = live_get(page, url + f'courses/pupils/{key}.pdf')
+        assert response.status == 200 and response.body().startswith(b'%PDF-')
+        lesson = url + 'igcse/' + key + '/'
+        response = live_get(page, lesson+'worked.pdf?download=1')
+        if not teaching:
+            assert response.status == 404
+            assert live_get(page, lesson+'index.html').status == 404
+            continue
+        assert response.status == 200 and response.body().startswith(b'%PDF-')
+        if role == 'staff':
+            assert 'no-store' in response.headers['cache-control']
+        scheme_reader(page, books.last)
+        topic.click()
+        expect(page.locator('#slide-select option').first).to_be_attached()
+        expect(page.locator('header #luisa-picker-toggle')).to_be_visible()
+        expect(page.locator('header')).to_have_count(1)
+        if year == 10:
+            wheel = page.locator('#luisa-picker-toggle')
+            wheel.click()
+            expect(page.locator('#luisa-picker')).to_be_visible()
+            if role == 'owner':
+                expect(page.locator('#luisa-picker select')).to_have_value('R9')
+                expect(page.locator('#luisa-picker .picker-wheel')).to_have_attribute(
+                    'style', re.compile(r'transform:\s*rotate'), timeout=15000)
+                expect(page.locator('#luisa-picker .picker-spin')).to_be_enabled(timeout=15000)
+            wheel.click()
+            expect(page.locator('#luisa-picker')).not_to_be_visible()
+        page.locator('#next').click()
+        expect(page.locator('#slide-select')).to_have_js_property('selectedIndex', 1)
+        old = page.locator('main').inner_html()
+        page.locator('#next-step').click()
+        revealed = page.locator('main').inner_html()
+        assert revealed != old
+        if year == 9:
+            page.locator('details.resources summary').click()
+        scheme_reader(page,page.locator('#worked'))
+        assert page.locator('main').inner_html() == revealed
+        page.locator('#library').click()
+        topic.click()
+        expect(page.locator('#slide-select')).to_have_js_property('selectedIndex', 1)
+        page.locator('#previous').click()
+        page.locator('#library').click()
+        expect(page.locator('.scheme')).to_be_visible()
+    ok(role + ' IGCSE topics, reader return, roles, wheel eligibility, progress and Further Maths visibility passed')
 
 
 def course_entrance(page, url):
@@ -244,7 +290,8 @@ def course_entrance(page, url):
     expect(courses).to_be_visible()
     for pathway in ('Core', 'Higher', 'Advanced'):
         page.goto(url + '#teach/' + pathway)
-        expect(page).to_have_url(re.compile(r'/courses/pupils/9-28\.pdf$'))
+        expect(page).to_have_url(re.compile(r'/igcse/9-28/(?:index\.html)?$'))
+        expect(page.locator('#slide-select option').first).to_be_attached()
         page.goto(url+'#home')
     courses.get_by_role('link', name='A Level').click()
     expect(page.get_by_role('heading', name='Teaching Resources', exact=True)).to_be_visible()

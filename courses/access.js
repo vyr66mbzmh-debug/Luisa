@@ -3,7 +3,8 @@
 (() => {
   'use strict';
   const meta = document.querySelector('meta[name="igcse-access"]');
-  const teacher = meta?.content === 'teacher' && document.documentElement.dataset.luisaEdition !== 'student';
+  const owner = meta?.content === 'owner';
+  const teacher = (owner || meta?.content === 'teacher') && document.documentElement.dataset.luisaEdition !== 'student';
   const classes = new Set((meta?.dataset.classes || '').split(',')
     .map(code => code.trim().toUpperCase().replace('-MA-', ''))
     .filter(code => /^[SRH][A-Z0-9]+$/.test(code)));
@@ -17,5 +18,5 @@
   function groupKey(year) {
     return `${scope}:2026-27:${year}:${classCode(year)}`;
   }
-  window.IGCSE_ACCESS = Object.freeze({teacher, classCode, groupKey});
+  window.IGCSE_ACCESS = Object.freeze({owner, teacher, classCode, groupKey});
 })();

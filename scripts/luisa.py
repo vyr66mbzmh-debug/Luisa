@@ -17,7 +17,7 @@ import urllib.parse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from student_server import banner
+from student_server import banner, igcse
 PUBLIC_DIRS = {'courses', 'assets', 'content', 'printouts', 'resources', 'vendor'}
 PUBLIC_SUFFIXES = {'.html', '.js', '.css', '.svg', '.webmanifest'}
 PUBLIC_JSON = {'im-catalogue.json', 'exam-catalogue.json', 'pmt-catalogue.json', 'madas-catalogue.json', 'old-spec-catalogue.json', 'practice-catalogue.json', 'textbook-catalogue.json', 'version-history.json', 'release.json'}
@@ -472,11 +472,29 @@ def build(root=ROOT, output=None, profile='owner'):
     restricted_urls, restricted_hashes = student_restricted_pdfs(root) if profile == 'student' else (set(), set())
     release = json.loads((root / 'release.json').read_text())
     version = release['version']
+    classroom = json.loads((root / 'docs/evidence/igcse-145.json').read_bytes())['files']
+    if profile == 'owner':
+        from wheel_snapshot import install as install_wheel_snapshot, ASSET
+        (output / ASSET).parent.mkdir(parents=True, exist_ok=True)
+        install_wheel_snapshot(output, entries)
+        # Reuse only the year labels from the approved display snapshot.
+        groups = sorted({igcse.class_code(label) for label in json.loads((output / ASSET).read_bytes())} - {''})
+        owner_meta = f'<meta name="igcse-access" content="owner" data-classes="{",".join(groups)}" data-scope="public">'
     # Validate filesystem symlinks, but retrieve unchanged bytes from the Git object store.
     list(public_files(root))
     for name, content in source_files(root):
-        if not is_public(name):
+        if name.startswith('igcse/'):
+            # Only reviewed, finished web assets. The ADA server controls its own pack.
+            if profile != 'owner':
+                continue
+            path = name.removeprefix('igcse/')
+            if not igcse.FILE.fullmatch(path) or classroom.get(path) != hashlib.sha256(content).hexdigest():
+                raise ValueError('Unapproved IGCSE web asset: ' + name)
+        elif not is_public(name):
             continue
+        if profile == 'owner' and (name == 'courses/index.html' or
+                                   (name.startswith('igcse/') and name.endswith('/index.html'))):
+            content = content.replace(b'</head>', owner_meta.encode() + b'</head>', 1)
         # Superseded classroom demonstration. Never ship its answer key or worked steps.
         if name in {'courses/board-data.js', 'courses/booklets.js', 'courses/booklets/Teacher-answer-key.pdf'}:
             continue
@@ -530,8 +548,8 @@ def build(root=ROOT, output=None, profile='owner'):
     from print_downloads import prepare_print_downloads
     prepare_print_downloads(output, entries)
     if profile == 'owner':
-        from wheel_snapshot import install as install_wheel_snapshot
-        install_wheel_snapshot(output, entries)
+        if {p.removeprefix('igcse/') for p in entries if p.startswith('igcse/')} != set(classroom):
+            raise ValueError('Incomplete IGCSE teaching edition')
         wheel = (root / 'scripts/owner-wheel.js').read_bytes() + b'\n' + (root / 'student_server/randomiser-client.js').read_bytes()
         wheel_path = 'assets/luisa/name-wheel.js'
         (output / wheel_path).write_bytes(wheel)
@@ -690,6 +708,20 @@ def check_artifact(directory, profile, root=ROOT):
         if page.count(f'<script src="luisa-resume.js" data-module="{module}"></script>') != 1 or page.count(wanted) != 1:
             raise ValueError('Missing return-to-last-page support: ' + name)
     if has_entrance:
+        classroom = json.loads((root / 'docs/evidence/igcse-145.json').read_bytes())['files']
+        published = {p.removeprefix('igcse/') for p in files if p.startswith('igcse/')}
+        if published != (set(classroom) if profile == 'owner' else set()):
+            raise ValueError('Incorrect IGCSE delivery for ' + profile)
+        for path in published:
+            lesson = directory / 'igcse' / path
+            if path.endswith('/index.html'):
+                text = lesson.read_text()
+                for marker in ('../../app-navigation.js', 'content="owner" data-classes=', '../../assets/luisa/name-wheel.js',
+                               'Student booklet</a>', 'Solutions</a>'):
+                    if text.count(marker) != 1:
+                        raise ValueError('IGCSE classroom control missing or repeated: ' + path + ' ' + marker)
+            elif digest(lesson) != classroom[path]:
+                raise ValueError('IGCSE asset changed: ' + path)
         page = (directory / 'index.html').read_text()
         wanted = '<meta name="luisa-preferences" content="local">' if profile == 'owner' else PREFERENCES_META
         if page.count('<script src="luisa-resume.js" data-module="courses"></script>') != 1 or page.count(wanted) != 1:
