@@ -22,9 +22,9 @@
   const working = line => Array.isArray(line) ? line[0] : line;
   function problem(q,n) {
     const entries=q.slice(1,n+1).filter(Array.isArray);
-    return fmt(q[0]).replace(/<g data-phase="([0-9]+)">(.*?)<\/g>/g,(_,i,s)=>n>=Number(i)?s:'').replace(/\[\[(\d+)\]\](\s*<svg\b[\s\S]*?<\/svg>)?/g,(_,i,diagram) =>
+    return fmt(q[0]).replace(/\[\[(\d+)\]\](\s*<svg\b[\s\S]*?<\/svg>)?/g,(_,i,diagram) =>
       entries[i] ? '<span class="answer">'+fmt(final(entries[i]))+'</span>' :
-        diagram || '<span class="slot"></span>');
+        diagram || '<span class="slot"></span>').replace(/<g data-phase="([0-9]+)">(.*?)<\/g>/g,(_,i,s)=>n>=Number(i)?s:'');
   }
   function answer(q,n) {
     return n === q.length-1 && (!q[0].includes('[[') || !Array.isArray(q.at(-1))) ? '<div class="answer">'+fmt(final(q.at(-1)))+'</div>' : '';
@@ -117,7 +117,139 @@
 
 
 
-  function sizeOf(d){if(d.mode==="test"||d.mode==="bearing")return d.notes.length+3;return (d.frames ? d.frames.length : 2*d.rows.length-1)+d.why.length+2}
+  // Graphs are drawn as separate branches. Never connect a jump or a hole.
+  function functionLab(s){
+    const pick=(name,domain,range,paths,reason,at=0,open=[])=>({name,domain,range,paths,reason,at,open});
+    function trace(a,b,f,count=400) {
+      return Array.from({length:count+1},(_,i)=>f(a+(b-a)*i/count));
+    }
+    const half=sign=>trace(-3,3,x=>[x,sign*Math.sqrt(Math.max(0,9-x*x))]);
+    const circle=[half(1),half(-1)], tick=Math.PI*2;
+    const ecg=[[0,0],[.6,0],[.9,.5],[1.2,0],[1.55,0],[1.7,-.55],[1.85,3.5],[2.05,-1.1],[2.22,0],[2.5,0],[2.9,.8],[3.3,0],[4,0]];
+    const graphs=[
+      pick('Circle','−3 ≤ x ≤ 3','−3 ≤ y ≤ 3',circle,'At x = 0 both −3 and 3 occur. Neither direction gives a function.'),
+      pick('Upper semicircle','−3 ≤ x ≤ 3','0 ≤ y ≤ 3',[half(1)],'One y per x. Two inputs can still share a height.'),
+      pick('ECG','0 ≤ t ≤ 4','−1.1 ≤ V ≤ 3.5',[ecg],'Each instant gives one voltage, even on the steep rise. The same voltage can occur again.',1.85),
+      pick('Sideways parabola','x ≥ 0','all real y',[trace(-3,3,y=>[y*y,y],600)],'At x = 4, y = −2 or 2. Using y as input gives one square. Restricting y to non-negative values also works for x ≥ 0.',4),
+      pick('Right semicircle','0 ≤ x ≤ 3','−3 ≤ y ≤ 3',[trace(-3,3,y=>[Math.sqrt(Math.max(0,9-y*y)),y])],'At x = 1 the two outputs are ±√8. Taking y as input gives only the right-hand point.',1),
+      pick('Sideways cubic','all real x','all real y',[trace(-2,2,y=>[y*y*y,y])],'At x = −8, 0 and 8, the cube roots are −2, 0 and 2. A vertical tangent is still one point. Both directions work.'),
+      pick('Wheel · height over time','0 ≤ t ≤ 8','0 ≤ h ≤ 6',[trace(0,8,x=>[x,3-3*Math.cos(tick*x/8)])],'A seat has one height per instant. The same height occurs on the way up and down.',2),
+      pick('Wheel · height over position','−3 ≤ x ≤ 3','0 ≤ h ≤ 6',circle.map(p=>p.map(([x,y])=>[x,3+y])),'A seat can be directly above or below the centre at the same horizontal position.'),
+      pick('Bouncing ball','0 ≤ t ≤ 7','0 ≤ h ≤ 4',[[0,4],[4,2],[6,1]].map(([a,w])=>trace(a,a+w,x=>[x,(x-a)*(a+w-x)])),'Height is unique at each instant. The same height can occur at several different times.',1),
+      pick('Tent roof','−4 ≤ x ≤ 4','0 ≤ y ≤ 4',[[[-4,0],[0,4],[4,0]]],'The sides share the single point (0, 4). A corner does not break the rule.'),
+      pick('Reciprocal','x ≠ 0','y ≠ 0',[-1,1].map(q=>trace(.2,5,t=>[q*t,q/t],480)),'Zero is excluded. Every permitted input has one output. Including zero would fail the test.'),
+      pick('Car park · £2 per hour started','0 < t ≤ 4','£2, £4, £6 or £8',[1,2,3,4].map(i=>[[i-1,2*i],[i,2*i]]),'At one hour the fee is £2. Just beyond it the fee is £4. An open endpoint is excluded.',1,[0,1,2,3]),
+      pick('Sideways figure of eight','−3 ≤ x ≤ 3','−1.5 ≤ y ≤ 1.5',[trace(0,tick,t=>[3*Math.sin(t),1.5*Math.sin(2*t)],800)],'The crossing counts once. Move either way to find two heights. One counterexample is enough.'),
+      pick('Washing line','−3 ≤ x ≤ 3','y = 2',[[[-3,2],[3,2]]],'Every x gives the same height. A horizontal test at 2 meets a whole segment.'),
+      pick('Plumb line','x = 0','−3 ≤ y ≤ 3',[[[0,-3],[0,3]]],'One x gives every height on this segment. Taking y as input gives the constant 0.')
+    ];
+    const state=s.lab??={id:0,y:false,v:0};
+    const g=graphs[state.id],axis=Number(state.y),points=g.paths.flat();
+    const max=i=>Math.max(4,...points.map(p=>Math.ceil(Math.abs(p[i]))));
+    const sx=205/max(0),sy=155/max(1),scale=Math.min(sx,sy);
+    const X=x=>240+x*scale,Y=y=>180-y*scale;
+    const pt=p=>X(p[0])+','+Y(p[1]);
+    const axisLabel=g.name==='ECG'?['t','V']:g.name.includes('time')||g.name==='Bouncing ball'?['t','h']:g.name.includes('over position')?['x','h']:g.name.startsWith('Car park')?['t','£']:['x','y'];
+    const coord=axisLabel[axis], bound=max(axis);
+    function picture(){
+      const v=state.v, hits=[],eps=1e-7;
+      const segments=[];
+      let svg='<path d="M16 180H464M240 10V350" stroke="#788a9c"/><text x="462" y="202">'+axisLabel[0]+'</text><text x="250" y="19">'+axisLabel[1]+'</text>';
+      for(let a=-max(0);a<=max(0);a++)if(a)svg+='<text x="'+X(a)+'" y="198" text-anchor="middle">'+a+'</text>';
+      g.paths.forEach((path,j)=>{
+        svg+='<polyline points="'+path.map(pt).join(' ')+'" stroke="#163b5c" stroke-width="3.3" fill="none"/>';
+        if(g.open.includes(j))for(const [x,y] of path)svg+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="4.5" stroke="#163b5c" stroke-width="2" fill="'+(x===path[0][0]?'white':'#163b5c')+'"/>';
+        for(let i=1;i<path.length;i++){
+          const a=path[i-1],b=path[i],delta=b[axis]-a[axis];
+          if(Math.abs(delta)<eps){if(Math.abs(v-a[axis])<eps)segments.push([a,b]);continue}
+          const f=(v-a[axis])/delta;
+          if(f< -eps||f>1+eps||g.open.includes(j)&&i===1&&f<=eps)continue;
+          const hit=a.map((n,l)=>n+f*(b[l]-n));
+          if(!hits.some(h=>Math.abs(h[1-axis]-hit[1-axis])<eps))hits.push(hit);
+        }
+      });
+      svg+='<path d="'+(axis?'M8 '+Y(v)+'H472':'M'+X(v)+' 6V354')+'" stroke="#b77c23" stroke-width="2.4" stroke-dasharray="7 4"/>';
+      for(const segment of segments)svg+='<polyline points="'+segment.map(pt).join(' ')+'" stroke="#b52638" stroke-width="5"/>';
+      for(const [x,y] of hits)svg+='<circle r="5.5" cx="'+X(x)+'" cy="'+Y(y)+'" fill="#ad2638" stroke="white"/>';
+      const outsideView=!hits.length && (g.name==='Reciprocal' && v!==0 ||
+          axis && g.name==='Sideways cubic' && Math.abs(v)>2 ||
+          axis && g.name==='Sideways parabola' && Math.abs(v)>3);
+      const noInput=!outsideView&&!segments.length&&!hits.length;
+      const box=main.querySelector('.lab-graph');
+      box.innerHTML=svg;
+      main.querySelector('output').textContent=coord+' = '+v+' · '+(outsideView?'1 intersection outside this view':segments.length?'Whole segment':hits.length+' intersection'+(hits.length===1?'':'s'))+(noInput?' · excluded input':'');
+    }
+    main.innerHTML='<section class="discovery lab"><div class="experiment fit"><select aria-label="Example">'+graphs.map((a,i)=>'<option '+(i===state.id?'selected':'')+'>'+a.name+'</option>').join('')+'</select><svg class="lab-graph" viewBox="0 0 480 360" aria-label="Drag the test line"></svg><input aria-label="Test line" type="range" min="'+(-bound)+'" max="'+bound+'" step=".05" value="'+state.v+'"><output aria-live="polite"></output></div><div class="reasoning fit"><div class="stage-label">Input · '+(axis?g.range:g.domain)+'</div><button type="button">Swap input</button><div class="challenge">Is this a function of '+coord+'?</div><div class="predict">Vote. Where could you place a line to disprove your answer?</div>'+(s.n?'<div class="reason">'+g.reason+(axis?' A horizontal line tests whether an output came from more than one input.':'')+'</div>':'')+(s.n>1?'<div class="takeaway">Every permitted input needs exactly one output. Different inputs may share an output.</div>':'')+'</div></section>';
+    const range=main.querySelector('input'), graph=main.querySelector('.lab-graph');
+    main.querySelector('select').onchange=e=>{state.id=e.target.selectedIndex;state.y=false;state.v=graphs[state.id].at;s.n=0;render()};
+    main.querySelector('button').onclick=()=>{state.y=!state.y;state.v=state.id===13&&state.y?2:0;s.n=0;render()};
+    range.oninput=()=>{state.v=+range.value;picture()};
+    const drag=e=>{
+      const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(graph.getScreenCTM().inverse());
+      range.value=(axis?180-p.y:p.x-240)/scale;range.oninput();
+    };
+    graph.onpointerdown=e=>{graph.setPointerCapture(e.pointerId);drag(e)};
+    graph.onpointermove=e=>{if(graph.hasPointerCapture(e.pointerId))drag(e)};
+    picture();
+  }
+
+  function penLab(s) {
+    const state=s.lab??={will:false, dot:false, line:true, progress:1};
+    const points=state.will?[[0,28],[24,116],[48,44],[72,116],[96,28],[109,112],[120,73],[126,111],[146,101],[165,18],[172,110],[190,99],[207,18],[213,107],[233,96]]:
+      [[0,112],[26,100],[48,72],[55,47],[45,31],[26,42],[20,65],[31,93],[56,111],[85,104]];
+    // A monotone change in paper x keeps each non-looping stroke single-valued.
+    const test=state.will?120:35, end=points.at(-1)[0];
+    main.innerHTML='<section class="discovery lab pen"><div class="experiment fit"><div><button data-switch>Try '+(state.will?'a loop':'Will')+'</button> <label><input type="checkbox" data-line '+(state.line?'checked':'')+'> Test line</label> '+(state.will?'<label><input type="checkbox" data-dot '+(state.dot?'checked':'')+'> Dot</label>':'')+'</div><svg class="ink-trace" viewBox="0 0 360 160"></svg><input type="range" aria-label="Trace progress" min="0" max="1000" value="'+Math.round(state.progress*1000)+'"><div><button data-play>Replay</button> <output></output></div></div><div class="reasoning fit"><div class="challenge">Whose name can you write as a function?</div><div class="predict">The paper moves left. Can one horizontal position have two heights?</div>'+(s.n?'<div class="reason">'+(state.will?'The leaning strokes keep moving right on the paper. A dot directly above the i gives two heights.':'The loop doubles back. The test line crosses the same stroke more than once.')+'</div>':'')+(s.n>1?'<div class="takeaway">Check every stroke, join and pen lift. Try another name.</div>':'')+'</div></section>';
+    const box=main.querySelector('.ink-trace'),slider=main.querySelector('input[type=range]'),play=main.querySelector('[data-play]');
+    function draw(){
+      const u=state.progress*(points.length-1);
+      // A constant paper speed puts a stationary pen above the current
+      // paper coordinate on the single-valued trace, including the joins.
+      const i=state.will?points.findIndex((a,j)=>points[j+1]?.[0]>=state.progress*end):Math.min(points.length-2,Math.floor(u));
+      const a=points[i],b=points[i+1];
+      const fraction=state.will?(state.progress*end-a[0])/(b[0]-a[0]):u-i;
+      const last=a.map((v,j)=>v+(b[j]-v)*fraction);
+      const part=points.slice(0,i+1).concat([last]), hits=new Set();
+      for(let j=1;j<part.length;j++){
+        const [x,y]=part[j-1],[xx,yy]=part[j];
+        if(xx!==x&&(x-test)*(xx-test)<=0)hits.add(+(y+(yy-y)*(test-x)/(xx-x)).toFixed(3));
+      }
+      const dotted=state.will&&state.dot&&state.progress===1;
+      if(dotted)hits.add(47);
+      const offset=290-end*state.progress;
+      let marks='';
+      for(const y of hits)marks+='<circle cx="'+test+'" cy="'+y+'" r="3.5" fill="#b82233"/>';
+      box.innerHTML='<g transform="translate('+offset+' 0)"><rect x="-300" y="4" width="680" height="140" fill="#fffdf6"/>'+Array.from({length:25},(_,n)=>'<path stroke="#d5e0e9" stroke-width=".6" d="M'+(n*24-300)+' 5v138"/>').join('')+'<path stroke="#cfaf72" d="M-300 117H380"/><polyline fill="none" points="'+part.join(' ')+'" stroke="#133452" stroke-width="2.6" stroke-linejoin="round"/>'+(dotted?'<circle cx="120" cy="47" r="3" fill="#133452"/>':'')+(state.line?'<path stroke="#b67a31" stroke-dasharray="4 3" d="M'+test+' 6V143"/>'+marks:'')+'<path fill="#b67a31" d="M'+last.join(' ')+'l3 -15 7 4Z"/></g>';
+      main.querySelector('output').textContent=state.line?hits.size+' height'+(hits.size===1?'':'s'):'';
+      slider.value=state.progress*1000;
+    }
+    let frame;
+    const pause=()=>{cancelAnimationFrame(frame);frame=0;play.textContent=state.progress===1?'Replay':'Play'};
+    function run(){
+      if(frame){pause();return}
+      if(state.progress>=1)state.progress=0;
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+        state.progress=Math.min(1,state.progress+.25);draw();play.textContent=state.progress===1?'Replay':'Next frame';return;
+      }
+      const begin=performance.now()-state.progress*6000;
+      play.textContent='Pause';
+      function animate(now){
+        if(!box.isConnected)return;
+        state.progress=Math.max(0,Math.min(1,(now-begin)/6000));draw();
+        if(state.progress<1)frame=requestAnimationFrame(animate);else pause();
+      }
+      frame=requestAnimationFrame(animate);
+    }
+    play.onclick=run;
+    slider.oninput=()=>{state.progress=slider.value/1000;pause();draw()};
+    main.querySelector('[data-switch]').onclick=()=>{pause();state.will=!state.will;state.progress=1;state.dot=false;s.n=0;render()};
+    main.querySelector('[data-line]').onchange=e=>{state.line=e.target.checked;draw()};
+    const dot=main.querySelector('[data-dot]');
+    if(dot)dot.onchange=e=>{state.dot=e.target.checked;draw()};
+    draw();
+  }
+
+  function sizeOf(d){if(['cursor','pen'].includes(d.mode))return 2;if(d.mode==='venn')return d.rows.length+3;if(d.mode==="test"||d.mode==="bearing")return d.notes.length+3;return (d.frames ? d.frames.length : 2*d.rows.length-1)+d.why.length+2}
   function table(d,rows,count,partial=0,print=false){
     const cells=(r,i)=>r.map((t,j)=>'<td'+(i===rows.length-1&&d.mode==='polygon'?' class="symbol"':'')+'>'+
       (i<count || i===count&&j<partial || print&&j===0 ? fmt(t):'<span class="unknown">'+(!(d.mode!=="polygon"&&partial===0)&&i===count&&j===partial?'?':'&nbsp;')+'</span>')+'</td>').join('');
@@ -126,6 +258,7 @@
   function discovery(d,n){
     if(d.mode==="test"||d.mode==="bearing")return teachTest(d,n);
     const fan=d.mode==='polygon', k=fan?d.frames.length:2*d.rows.length-1, row=Math.floor((n+1)/2);
+    if(d.mode==='venn')return '<section class="discovery"><div class="experiment fit"><div class="challenge">'+fmt(d.lead)+'</div><div class="picture">'+d.art[Math.min(d.rows.length,n)]+'</div><div class="predict">'+fmt(d.ask)+'</div></div><div class="reasoning fit">'+table(d,d.rows,n,n<d.rows.length?1:0)+d.why.map((v,i)=>n>d.rows.length+i?'<div class="reason">'+fmt(v)+'</div>':'').join('')+(n===sizeOf(d)?'<div class="takeaway">'+fmt(d.rule)+'</div>':'')+'</div></section>';
     const f=fan?d.frames[Math.min(n,k-1)]:null;
     const show=n>=(fan?k:k+1), end=n===sizeOf(d);
     let visual=fan?f.art:d.art?.[Math.min(row,d.art.length-1)]||'';
@@ -244,7 +377,7 @@
     main.innerHTML='<section class="projection"><div class="paper-frame"><div class="source-page '+(s.full?'entire':'portion')+'" data-id="'+p.id+'">'+
        setMarkup(p,(_,i)=>s.full||(s.only!=null?i===s.only:Number(i>=p.cut)===s.half),'live')+'</div></div></section>'+
        '<section class="work"><h2>Working'+(q?' · '+escape(b.label||b.colour)+' '+escape(q.label)+' <small>'+q.n+' / '+q.steps.length+'</small>':'')+'</h2>'+
-       '<div class="body fit">'+(q?'<div class="task">'+fmt(q.prompt)+'</div>'+steps([q.prompt,...q.steps],q.n):'')+'</div></section>';
+       '<div class="body fit">'+(q?'<div class="task">'+fmt(q.prompt)+'</div>'+fixedSteps([q.prompt,...q.steps],q.n):'')+'</div></section>';
     if(q)main.querySelector('[data-q="'+q.idx+'"]')?.classList.add('selected');
   }
   function fitCells(node){
@@ -308,6 +441,36 @@
     s.active=t.idx;t.n=Math.min(limitTarget(t),(t.n||0)+1);
   }
 
+  // Clip each half-plane against the result so far, in the printed grid's units.
+  function shadeGrid(t) {
+    let region=[[-4.27,-4.27],[4.27,-4.27],[4.27,4.27],[-4.27,4.27]];
+    let lines='', test='', shaded=false;
+    t.gridTest.tests.forEach(([axis,m,c,sign],i)=>{
+      if(t.n<2*i+1)return;
+      const x=axis==='x', strict=sign==='<'||sign==='>';
+      const path=x?'M'+c+' -5V5':'M-5 '+(c-5*m)+'L5 '+(c+5*m);
+      lines+='<path d="'+path+'" stroke="#92213b" stroke-width=".087"'+(strict?' stroke-dasharray=".23 .18"':'')+'/>';
+      if(t.n<2*i+2)return;
+      const f=([a,b])=>(x?a-c:b-m*a-c)*(sign==='>'||sign==='≥'?1:-1);
+      const next=[];
+      region.forEach((a,j)=>{
+        const b=region[(j+1)%region.length], u=f(a),v=f(b);
+        if(u>=0)next.push(a);
+        if((u<0)!==(v<0))next.push(a.map((z,l)=>z+(b[l]-z)*u/(u-v)));
+      });
+      region=next;shaded=true;
+      const one=Number(c===0);
+      if(t.n===2*i+2)test='<circle cx="'+(x?one:0)+'" cy="'+(x?0:one)+'" r=".145" fill="#102e48"/>';
+    });
+    return '<svg viewBox="-4.27 -4.27 8.54 8.54" aria-label="Boundary and common region" preserveAspectRatio="none"><g transform="scale(1,-1)">'+
+        (shaded?'<polygon fill="#ad2345" fill-opacity=".31" points="'+region.join(' ')+'"/>':'')+lines+test+'</g></svg>';
+  }
+  // Keep the complete layout for measurement. Unrevealed lines are inaccessible.
+  function fixedSteps(q,n){
+    return q.slice(1).map((line,i)=>'<div class="step'+(i===q.length-2?' answer':'')+'"'+
+        (i>=n?' aria-hidden="true" style="visibility:hidden"':'')+'>'+fmt(working(line))+'</div>').join('');
+  }
+
   function drawTargets(s,box,list){
     const host=main.querySelector('.data-crop');
     function mount(t,r,word,field=false){
@@ -320,6 +483,13 @@
       host.append(button);
     }
     for(const t of list){
+      if(t.gridTest && t.n){
+        const r=t.gridTest,layer=document.createElement('div');
+        layer.className='drawn plot-graph grid-solution';
+        layer.style.cssText='left:'+(r.x-box.x)*100/box.w+'%;top:'+(r.y-box.y)*100/box.h+'%;width:'+r.w*100/box.w+'%;height:'+r.h*100/box.h+'%';
+        layer.innerHTML=shadeGrid(t);
+        host.append(layer);
+      }
       for(const r of t.plot||[]){
         if((t.n||0)<r.step)continue;
         const fill=document.createElement('div');
@@ -332,7 +502,7 @@
       if(t.fills?.length){
         t.fills.forEach(r=>mount(t,r,(t.n||0)>=r.step?r.answer:null,true));
       }else{
-        mount(t,t,!t.plot?.length&&!t.strip&&!t.table&&done(t)&&!result.includes('<svg')&&result.length<95?result:null);
+        mount(t,t,!t.gridTest&&!t.plot?.length&&!t.strip&&!t.table&&done(t)&&!result.includes('<svg')&&result.length<95?result:null);
       }
     }
   }
@@ -344,18 +514,39 @@
     const cuts=clipSheet(p,box,'data-crop');
     const list=visibleTargets(s);
     const current=list.find(t=>t.idx===s.active);
-    const detail=current?steps(['',...current.work],current.n):'';
+    const detail=current?fixedSteps(['',...current.work],current.n):'';
     const label=current?' · '+escape(current.label)+' &nbsp; '+(current.n||0)+' / '+current.work.length:'';
     const table=list.some(t=>t.fills?.length);
     main.classList.toggle('wide-table',table);
     const cells=list.map(t=>{
-      // A strip displays only a short result. The full explanation stays in Working.
-      const value=t.work.at(-1).replace(/^About (\d{3}°)\. A protractor reading .*$/, '≈ $1');
-      const result=done(t)&&t.strip&&!s.full&&value.length<72&&!value.includes('<svg')?fmt(value):'';
-      return '<button type="button" data-q="'+t.idx+'" class="pick '+t.colour+(done(t)?' finished':'')+'" aria-pressed="'+(current===t)+'">'+escape(t.label)+(result?'<span class="in-answer">'+result+'</span>':'')+'</button>'
+      // Keep the source visible. Use a fixed answer space for constructions
+      // and diagrams which cannot be superimposed on a source grid.
+      const diagram=!t.gridTest&&!t.plot?.length && t.work.findIndex(v=>v.includes('<svg'));
+      const illustrated=diagram!==false && diagram>=0;
+      const ready=illustrated && t.n>diagram;
+      const value=t.work.at(-1);
+      const caption=!value.includes('<svg')&&(t.strip||value.length>=95);
+      const art=ready?t.work[diagram]:'';
+      const drawing=ready?'<span class="drawing-result">'+fmt(art.slice(art.indexOf('<svg'),art.lastIndexOf('</svg>')+6))+'</span>':'';
+      const answer=done(t)&&caption?'<span class="in-answer">'+fmt(value)+'</span>':'';
+      // Reserve both spaces before the first click, including on a completed bearing.
+      const show=drawing+(illustrated&&caption?'<span class="diagram-caption">'+answer+'</span>':answer);
+      const style=illustrated?(caption?' visual captioned':' visual'):value.length>=85?' long':'';
+      return '<button type="button" data-q="'+t.idx+'" class="pick '+t.colour+style+(done(t)?' finished':'')+'" aria-pressed="'+(current===t)+'">'+escape(t.label)+show+'</button>'
     }).join('');
-    const rail='<div class="answers'+(list.some(t=>t.strip)&&!s.full?' strips':'')+'">'+cells+'</div>';
+    const rail='<div class="answers'+(list.some(t=>t.strip||t.work.at(-1).length>=95&&!t.work.at(-1).includes('<svg'))?' strips':'')+'">'+cells+'</div>';
+    const previous=main.querySelector('.answers')?.scrollTop||0;
     main.innerHTML='<section class="original"><div class="cropArea">'+top+cuts+'</div>'+(table?'':rail)+'</section><section class="scratch"><h2>Working'+label+'</h2><div class="scratchpad fit'+(current?' used':'')+'">'+detail+'</div></section>';
+    const answers=main.querySelector('.answers');
+    if(answers){
+      answers.scrollTop=previous;
+      const active=answers.querySelector('[aria-pressed=true]');
+      if(active){
+        const r=active.getBoundingClientRect(), frame=answers.getBoundingClientRect();
+        if(r.top<frame.top)answers.scrollTop+=r.top-frame.top;
+        else if(r.bottom>frame.bottom)answers.scrollTop+=r.bottom-frame.bottom;
+      }
+    }
     drawTargets(s,box,list);
     $('#all').hidden=!list.length;
     fitSource();
@@ -368,9 +559,17 @@
     for(const el of main.querySelectorAll('.in-answer')){
       const parent=el.parentElement;
       el.hidden=false;
-      const scale=Math.min(1,(parent.clientWidth-(parent.matches('.pick')?34:4))/el.scrollWidth,parent.clientHeight*(parent.matches('.field,.drawn,.pick')?.9:.43)/el.scrollHeight);
-      if(parent.matches('.pick') && (scale<.65 || scale*el.scrollHeight<14)){
-        el.hidden=true;
+      if(parent.matches('.diagram-caption')){
+        const factor=Math.min(1,(parent.clientWidth-2)/el.scrollWidth,(parent.clientHeight-2)/el.scrollHeight);
+        el.style.transform='translate(-50%,-50%) scale('+Math.max(.01,factor)+')';
+        continue;
+      }
+      const scale=Math.min(1,(parent.clientWidth-(parent.matches('.pick')?34:4))/el.scrollWidth,parent.clientHeight*(parent.matches('.field,.drawn,.pick')?.94:.47)/el.scrollHeight);
+      if(parent.matches('.pick') && scale<.65){
+        el.classList.add('wrap-result');
+        const w=parent.clientWidth-28,h=parent.clientHeight-2;
+        const ratio=Math.min(1,w/el.scrollWidth,h/el.scrollHeight);
+        el.style.transform='translateX(-50%) scale('+ratio+')';
         continue;
       }
       el.style.transform='translateX(-50%) scale('+Math.max(.01,scale)+')';
@@ -502,13 +701,15 @@
       $('#pupil').textContent='Back to lesson';
       $('#pupil').href='?slide='+Number(jump.get('back')||0);
     }
-    if(s.d)main.innerHTML=discovery(s.d,s.n);
+    if(s.d?.mode==='cursor')functionLab(s);
+    else if(s.d?.mode==='pen')penLab(s);
+    else if(s.d)main.innerHTML=discovery(s.d,s.n);
     else if(s.original)renderOriginal(s);
     else if(s.set)renderSet(s);
     else if(s.ids){
       const i=s.active, q=p.qs[i];
       main.innerHTML='<section class="sheet" style="--rows:'+s.ids.length+'">'+s.ids.map(j=>box(p,j,p.counts[j],i===j)).join('')+
-        '</section><section class="work"><h2>Working'+(q?' · '+(p.start+i+1):'')+'</h2><div class="body fit">'+(q?steps(q,p.counts[i]):'')+'</div></section>';
+        '</section><section class="work"><h2>Working'+(q?' · '+(p.start+i+1):'')+'</h2><div class="body fit">'+(q?fixedSteps(q,p.counts[i]):'')+'</div></section>';
       main.querySelectorAll('.question').forEach(n=>{
         n.classList.add('fit');
         if(n.querySelectorAll('svg').length>1)n.classList.add('multiple');
@@ -516,7 +717,7 @@
     } else if(s.label==='Theory'){
       main.innerHTML='<section class="theory"><h2>Theory</h2><div class="body fit">'+p.theory.map((x,i)=>i<=s.n?noteLine(x,i<s.n,false):'').join('')+'</div></section>';
     } else {
-      const panel=(title,q,n)=>'<section><h2>'+title+'</h2><div class="body fit"><div class="task">'+problem(q,n)+'</div>'+steps(q,n)+'</div></section>';
+      const panel=(title,q,n)=>'<section><h2>'+title+'</h2><div class="body fit"><div class="task">'+problem(q,n)+'</div>'+(q.length>5&&q[0].includes('[[1]]')&&q[0].includes('<svg')?'<div class="short-stages">'+fixedSteps(q,n)+'</div>':fixedSteps(q,n))+'</div></section>';
       main.innerHTML=panel('I do',p.i,Math.min(s.n,p.i.length-1))+(s.n>=p.i.length?panel('We do',p.we,s.n-p.i.length):'<section></section>');
     }
     fitStable();if(s.set)resizeSet();window.dispatchEvent(new Event('luisa-changed'));
@@ -561,7 +762,7 @@
         t.p.counts.fill(0);
         delete t.active;
       }
-    } else s.n=0;
+    } else {s.n=0;delete s.lab;}
     render();
   }
   $('#reset').remove();
@@ -581,11 +782,11 @@
   select.onchange=()=>{go(select.selectedIndex);select.blur();};
   let lastSwipe=-Infinity;
   main.onclick=e=>{
-    if(performance.now()-lastSwipe<420)return;
+    if(e.target.closest('.lab button,.lab select,.lab label,.lab input,.lab-graph')||performance.now()-lastSwipe<420)return;
     const cell=e.target.closest('[data-q]');
     reveal(cell?Number(cell.dataset.q):undefined);
   };
-  main.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;},{passive:true});
+  main.addEventListener('touchstart',e=>{start=!e.target.closest('.lab input,.lab-graph,.lab select')&&e.touches.length===1?e.touches[0]:null;},{passive:true});
   main.addEventListener('touchend',e=>{
     if(!start)return;
     const x=e.changedTouches[0].clientX-start.clientX,y=e.changedTouches[0].clientY-start.clientY;
@@ -596,7 +797,7 @@
   },{passive:true});
   document.addEventListener('keydown',e=>{
     if(dialog.open||e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey ||
-      e.target.closest('input,select,textarea,#luisa-picker,[contenteditable]') || $('#luisa-picker:not([hidden])'))return;
+      e.target.closest('.lab button,input,select,textarea,#luisa-picker,[contenteditable]') || $('#luisa-picker:not([hidden])'))return;
     if(e.key===' ' || e.key==='ArrowRight' || e.key==='ArrowLeft') {
       e.preventDefault();
       // On touch laptops the last tapped button may otherwise click again on Space-up.
@@ -611,7 +812,11 @@
   window.printBook=async worked=>{
     document.body.className='printing'+(['11-32','11-9'].includes(topic.key) || (worked && ['11-28','11-38'].includes(topic.key))?' construction':'');
     document.body.innerHTML=topic.pages.map((p,i)=>{
-      const model=(q,label,on)=>'<div class="model"><h3>'+label+'</h3><div class="fit">'+problem(q,on?q.length-1:0)+(on?steps(q,q.length-1):'')+'</div></div>';
+      // A completed printed table is one continuous calculation. Keep the
+      // interactive cells separate while letting short calculations share a line on paper.
+      const modelSteps=q=>q.length>5 && q[0].includes('[[1]]') && q[0].includes('<svg') ?
+        '<div class="table-working">'+steps(q,q.length-1)+'</div>':steps(q,q.length-1);
+      const model=(q,label,on)=>'<div class="model"><h3>'+label+'</h3><div class="fit">'+problem(q,on?q.length-1:0)+(on?modelSteps(q):'')+'</div></div>';
       let body='';
       if(p.kind==='Working')body='<div class="ruled"></div>';
       else if(p.sheet)body=printOriginal(p,worked);

@@ -88,6 +88,12 @@ if __name__ == '__main__':
     for filename in sys.argv[1:]:
         path = Path(filename)
         content = path.read_text()
+        if '<h2>IGCSE resources</h2>' in content:
+            # Historical reports are snapshots. Use the release builder for current links.
+            if path.resolve() == (ROOT / 'development-progress.html').resolve():
+                from release.report import build
+                build(ROOT)
+            continue
         acceptance = None
         if '<title>Luisa v0.33 chapter progress</title>' in content:
             acceptance = json.loads((ROOT/'docs/evidence/v033-statistics.json').read_text())['chapters']

@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## IGCSE teaching and revision v1.47
+
+[Issue #306](https://github.com/vyr66mbzmh-debug/Luisa/issues/306) covers the existing practice audit, 13 Hundred revision booklets, parallel Level 2 lessons and per-resource evidence.
+
 ## IGCSE classroom lessons v1.46
 
 [Issue #304](https://github.com/vyr66mbzmh-debug/Luisa/issues/304) adds guided investigations, individual worked practice and aligned booklets across Shell, Remove and Hundred.

@@ -39,8 +39,70 @@ class ReleaseReportTests(unittest.TestCase):
         (self.root / 'HANDOFF.md').write_text(HANDOFF)
         (self.root / 'development-progress.html').write_text(LEGACY_PAGE)
 
-    def test_further_tables_P135(self):
+    def test_course_coverage_and_invalidation(self):
+        table = report.course_tables(ROOT)
+        self.assertEqual(table.count('data-resource='),98)
+        self.assertEqual(table.count('Interactive view'),13)
+        self.assertIn('igcse/fm-10-7/index.html',table)
+        self.assertIn('courses/pupils/rev-13.pdf',table)
+        record = dict(date='2026-12-20', evidence='fixture', sha256='old',
+                      checks=dict.fromkeys(('content','maths','rendering','interaction','access','print'),True))
+        self.assertEqual(report.resource_status('old',record)[0],'Complete and audited')
+        self.assertEqual(report.resource_status('changed',record)[0],'Complete, unchecked')
+        self.assertEqual(report.resource_status(None,record)[0],'Incomplete')
+        record['defect'] = True
+        self.assertEqual(report.resource_status('old',record)[0],'Incomplete')
+
+    def test_current_report_rebuild_and_live_dependencies(self):
+        table = report.course_tables(ROOT)
         page = (ROOT / 'development-progress.html').read_text()
+        self.assertIn(table, page)
+        self.assertNotIn('class="chapter-links"', page)
+        self.assertEqual(len(re.findall(r'<a href="(?:courses/pupils|igcse)/', table)), 294)
+        # Verify invalidation with real files in a temporary tree, without editing
+        # a classroom resource or the private approval ledger.
+        item = dict(slides='igcse/9-9/index.html')
+        for name in ('app-navigation.js','courses/style.css','courses/app.js',
+                     'courses/access.js','courses/igcse-topics.js','student_server/igcse.py', 'student_server/app.py',
+                     'courses/index.html','courses/schemes.js','student_server/randomiser-client.js',
+                     'vendor/fonts/test.woff2',
+                     'scripts/luisa.py','scripts/owner-wheel.js','slide-ink.js','slide-ink.css',
+                     'slide-ink-geometry.js','slide-toolbar.css','courses/studio.js','courses/studio.css',
+                     'vendor/katex.min.js','vendor/katex.min.css',item['slides']):
+            path=self.root/name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text('fixture')
+        digest=report.resource_digest(self.root,item,'slides')
+        self.assertTrue(digest)
+        for name in (item['slides'],'courses/studio.js','vendor/fonts/test.woff2','student_server/randomiser-client.js'):
+            path=self.root/name
+            path.write_text('changed')
+            self.assertNotEqual(digest,report.resource_digest(self.root,item,'slides'))
+            path.unlink()
+            self.assertIsNone(report.resource_digest(self.root,item,'slides'))
+            path.write_text('fixture')
+            self.assertEqual(digest,report.resource_digest(self.root,item,'slides'))
+
+        item.update(pupil='courses/pupils/9-9.pdf', solutions='igcse/9-9/worked.pdf')
+        for name in ('document-viewer.js','document-viewer.css','document-viewer.html',
+                     'offline-register.js','vendor/pdfjs/pdf.min.js','vendor/pdfjs/pdf.worker.min.js',
+                     'vendor/pdfjs/cmaps/test.bcmap','vendor/pdfjs/wasm/test.wasm',
+                     'vendor/pdfjs/standard_fonts/test.ttf',item['pupil'],item['solutions']):
+            path=self.root/name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text('fixture')
+        for kind in ('pupil','solutions'):
+            original = report.resource_digest(self.root,item,kind)
+            self.assertTrue(original)
+            for dep in ('pdf.min.js','pdf.worker.min.js','standard_fonts/test.ttf','cmaps/test.bcmap','wasm/test.wasm'):
+                path=self.root/'vendor/pdfjs'/dep
+                path.write_text('changed')
+                self.assertNotEqual(original,report.resource_digest(self.root,item,kind))
+                path.write_text('fixture')
+                self.assertEqual(original,report.resource_digest(self.root,item,kind))
+
+    def test_further_tables_P135(self):
+        page = (ROOT / 'release-report-1.46.html').read_text()
         body = report.colour_resource_links(page, ROOT)
         for title, count in [('Further Mechanics 1',5), ('Further Statistics 1',8)]:
             table = body.split('<h2>'+title+'</h2><table>')[1].split('</table>')[0]

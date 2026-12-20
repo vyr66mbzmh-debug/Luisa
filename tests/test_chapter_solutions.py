@@ -74,7 +74,12 @@ class ChapterSolutions(unittest.TestCase):
         for path, digest in latest.items():
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
         textbook = json.loads((ROOT / 'textbook-catalogue.json').read_text())
-        progress = (ROOT / 'development-progress.html').read_text()
+        # REP-147 moved the chapter table to the historical release only.
+        # Keep every fingerprint and catalogue check against the live files.
+        progress = (ROOT / 'release-report-1.46.html').read_text()
+        current = (ROOT / 'development-progress.html').read_text()
+        self.assertNotIn('class="chapter-links"', current)
+        self.assertIn('<h2>IGCSE resources</h2>', current)
         seen = set()
         for book in textbook['books']:
             key = BOOK_ALIASES.get(book['id'], book['id'])
@@ -107,7 +112,7 @@ class ChapterSolutions(unittest.TestCase):
         import html
         from scripts.release.report import colour_resource_links
 
-        report = colour_resource_links((ROOT / 'development-progress.html').read_text(), ROOT)
+        report = colour_resource_links((ROOT / 'release-report-1.46.html').read_text(), ROOT)
         approvals = json.loads((ROOT / 'docs/evidence/teaching-resource-reviews.json').read_text())
         for label in ('pure', 'applied'):
             evidence = json.loads((ROOT / f'docs/evidence/v137-{label}.json').read_text())

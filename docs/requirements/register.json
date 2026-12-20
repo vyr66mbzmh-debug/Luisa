@@ -9730,8 +9730,8 @@
     },
     {
       "id": "HUN-297",
-      "scope": "Hundred revision · deferred pilot",
-      "requirement": "Estimate one Year 11 revision booklet before any batch conversion. Follow #108 and confirm pilot scope with the owner.",
+      "scope": "Hundred revision · original estimate superseded by HUN-147",
+      "requirement": "The one-booklet estimate is historical. The prepared 13 booklets now fall under HUN-147. Wider acquisition remains deferred.",
       "priority": "P2",
       "origin": "Owner revision brief and GitHub #108 · GitHub #297",
       "implementation": "planned",
@@ -9981,6 +9981,113 @@
       "acceptance": [
         "Keep Equation of a Line unchanged and omit Further Maths from this revision. Use teacher-directed practice and preserve the banner, reader, wheel and role rules in IGC-145A–D.",
         "Check the live deployments, booklet links, aligned pagination, return to the teaching step, and access restrictions for ADA pupils."
+      ]
+    },
+    {
+      "id": "IGC-147A",
+      "scope": "IGCSE · IGC-147A",
+      "priority": "P1",
+      "origin": "Owner instruction · GitHub #306",
+      "requirement": "Check every existing question and solution against the original, including every additional practice set, homework, diagrams and intermediate steps. Correct errors, preserve exact questions and provide an item-level ledger with exceptions. No sample-based sign-off.",
+      "acceptance": [
+        "Compare every printed instruction, condition, prompt, image, diagram, colour and part with the source. Recompute and check each step, answer and diagram including extra work. Record IDs, fixes and unresolved differences privately."
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #306",
+        "docs/evidence/igcse-147.json",
+        "docs/evidence/igcse-audits.json"
+      ]
+    },
+    {
+      "id": "IGC-147B",
+      "scope": "IGCSE · IGC-147B",
+      "priority": "P1",
+      "origin": "Owner instruction · GitHub #306",
+      "requirement": "Fixed working space, readable left answers and progressive sheet completion across all lesson templates. Preserve aligned booklets and check input, reset, ink, navigation and access.",
+      "acceptance": [
+        "Measure full work before revealing. Keep boxes fixed and fill the left sheet as results occur. Verify individual taps, repeated selection, keyboard, swipe, reset, reveal all, ink and navigation in both sizes.",
+        "Retain common pupil and worked editions, aligned page numbers, conventions before practice, prediction, paired models, independent tasks and detachable homework."
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #306",
+        "docs/evidence/igcse-147.json",
+        "docs/evidence/igcse-audits.json"
+      ]
+    },
+    {
+      "id": "IGC-147C",
+      "scope": "IGCSE · IGC-147C",
+      "priority": "P1",
+      "origin": "Owner instruction · GitHub #306",
+      "requirement": "Functions investigations including the moving name trace, sets and Venn introduction, ratio bar models and progressive boundary and region shading.",
+      "acceptance": [
+        "Check 11-36 with draggable axis, domains, count, full example bank and controllable name trace. Check 10-28 language, membership, complements, symbols and shaded regions before sheet 1.",
+        "Check 9-31 equal bars, known difference, common unit, whiteboards and independent work. In 11-11 show progressive boundaries, test points and shading on the original plots."
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #306",
+        "docs/evidence/igcse-147.json",
+        "docs/evidence/igcse-audits.json"
+      ]
+    },
+    {
+      "id": "HUN-147",
+      "scope": "IGCSE · HUN-147",
+      "priority": "P1",
+      "origin": "Owner instruction · GitHub #306",
+      "requirement": "Supersede the estimate in #108 for the 13 prepared booklets only. Preserve prior revision routes. Add 1,035 selectable occurrences with subject and skill filters, hidden worked methods and separate marking guidance, accurate print editions and role checks.",
+      "acceptance": [
+        "Check 13 launches after existing revisions, 36 tracker topics, 1,033 marked occurrences and two 14-part grids, printed numbering, extracts and repeats.",
+        "Keep booklet, topic, skill and question selection stable. Check hidden answers and exactly two teacher views, red step credits and distinct criteria including guidance labels. Exclude answers from pupil delivery. Check print scale, references and question links."
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #306",
+        "docs/evidence/igcse-147.json",
+        "docs/evidence/igcse-audits.json"
+      ]
+    },
+    {
+      "id": "FM-147",
+      "scope": "IGCSE · FM-147",
+      "priority": "P1",
+      "origin": "Owner instruction · GitHub #306",
+      "requirement": "Map and teach the parallel Level 2 course in Remove and Hundred. Reconcile records both ways, align notes, worked examples, practice, homework and booklets. Verify calculations and interactive demonstrations.",
+      "acceptance": [
+        "Keep 9 Remove and 15 Hundred anchors distinct from ordinary lessons. Map all source sections, questions and parts both ways and document gaps.",
+        "Check notes, worked methods, paired whiteboard tasks, main and extra exercise keys, aligned editions, homework and controllable demonstrations."
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #306",
+        "docs/evidence/igcse-147.json",
+        "docs/evidence/igcse-audits.json"
+      ]
+    },
+    {
+      "id": "REP-147",
+      "scope": "IGCSE · REP-147",
+      "priority": "P1",
+      "origin": "Owner instruction · GitHub #306",
+      "requirement": "Replace the current resource table in generated progress and owner reports with teaching-order IGCSE coverage and evidence-bound statuses for slides, booklets and solutions. Preserve historical reports. Report decisions and exceptions in the release email.",
+      "acceptance": [
+        "Use teaching order grouped by year and course across both reports and email. Check destinations against permissions. Preserve past releases.",
+        "Use labelled incomplete, complete unchecked, and complete audited states. Invalidate approvals when the relevant asset or renderer changes. Distinguish non-applicable cells."
+      ],
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "evidence": [
+        "GitHub issue #306",
+        "docs/evidence/igcse-147.json",
+        "docs/evidence/igcse-audits.json"
       ]
     }
   ]

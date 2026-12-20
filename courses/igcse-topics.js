@@ -364,5 +364,227 @@ window.IGCSE_TOPICS = {
     "slides": "igcse/11-59/index.html",
     "pupil": "courses/pupils/11-59.pdf",
     "solutions": "igcse/11-59/worked.pdf"
+  },
+  "fm-10-7": {
+    "title": "Solving linear inequalities",
+    "slides": "igcse/fm-10-7/index.html",
+    "pupil": "courses/pupils/fm-10-7.pdf",
+    "solutions": "igcse/fm-10-7/worked.pdf"
+  },
+  "fm-10-9": {
+    "title": "Right-angled trigonometry",
+    "slides": "igcse/fm-10-9/index.html",
+    "pupil": "courses/pupils/fm-10-9.pdf",
+    "solutions": "igcse/fm-10-9/worked.pdf"
+  },
+  "fm-10-21": {
+    "title": "Expanding and Factorising",
+    "slides": "igcse/fm-10-21/index.html",
+    "pupil": "courses/pupils/fm-10-21.pdf",
+    "solutions": "igcse/fm-10-21/worked.pdf"
+  },
+  "fm-10-28": {
+    "title": "Product rule for counting",
+    "slides": "igcse/fm-10-28/index.html",
+    "pupil": "courses/pupils/fm-10-28.pdf",
+    "solutions": "igcse/fm-10-28/worked.pdf"
+  },
+  "fm-10-33": {
+    "title": "Manipulation of surds, including rationalising the denominator",
+    "slides": "igcse/fm-10-33/index.html",
+    "pupil": "courses/pupils/fm-10-33.pdf",
+    "solutions": "igcse/fm-10-33/worked.pdf"
+  },
+  "fm-10-41": {
+    "title": "Drawing and sketching of functions. Interpretation of graphs.",
+    "slides": "igcse/fm-10-41/index.html",
+    "pupil": "courses/pupils/fm-10-41.pdf",
+    "solutions": "igcse/fm-10-41/worked.pdf"
+  },
+  "fm-10-48": {
+    "title": "The straight line",
+    "slides": "igcse/fm-10-48/index.html",
+    "pupil": "courses/pupils/fm-10-48.pdf",
+    "solutions": "igcse/fm-10-48/worked.pdf"
+  },
+  "fm-10-55": {
+    "title": "nth terms",
+    "slides": "igcse/fm-10-55/index.html",
+    "pupil": "courses/pupils/fm-10-55.pdf",
+    "solutions": "igcse/fm-10-55/worked.pdf"
+  },
+  "fm-10-62": {
+    "title": "Circles",
+    "slides": "igcse/fm-10-62/index.html",
+    "pupil": "courses/pupils/fm-10-62.pdf",
+    "solutions": "igcse/fm-10-62/worked.pdf"
+  },
+  "fm-11-9": {
+    "title": "Sine, Cosine, Area of a Triangle & 3D Trigonometry",
+    "slides": "igcse/fm-11-9/index.html",
+    "pupil": "courses/pupils/fm-11-9.pdf",
+    "solutions": "igcse/fm-11-9/worked.pdf"
+  },
+  "fm-11-13": {
+    "title": "Quadratic Inequalities",
+    "slides": "igcse/fm-11-13/index.html",
+    "pupil": "courses/pupils/fm-11-13.pdf",
+    "solutions": "igcse/fm-11-13/worked.pdf"
+  },
+  "fm-11-14": {
+    "title": "Algebraic Fractions & Simultaneous Equations",
+    "slides": "igcse/fm-11-14/index.html",
+    "pupil": "courses/pupils/fm-11-14.pdf",
+    "solutions": "igcse/fm-11-14/worked.pdf"
+  },
+  "fm-11-15": {
+    "title": "Changing the Subject where the subject appears twice",
+    "slides": "igcse/fm-11-15/index.html",
+    "pupil": "courses/pupils/fm-11-15.pdf",
+    "solutions": "igcse/fm-11-15/worked.pdf"
+  },
+  "fm-11-16": {
+    "title": "Manipulation of Rational Expressions",
+    "slides": "igcse/fm-11-16/index.html",
+    "pupil": "courses/pupils/fm-11-16.pdf",
+    "solutions": "igcse/fm-11-16/worked.pdf"
+  },
+  "fm-11-17": {
+    "title": "Algebraic Solutions of Linear Equations in Three Unknowns",
+    "slides": "igcse/fm-11-17/index.html",
+    "pupil": "courses/pupils/fm-11-17.pdf",
+    "solutions": "igcse/fm-11-17/worked.pdf"
+  },
+  "fm-11-18": {
+    "title": "Matrices",
+    "slides": "igcse/fm-11-18/index.html",
+    "pupil": "courses/pupils/fm-11-18.pdf",
+    "solutions": "igcse/fm-11-18/worked.pdf"
+  },
+  "fm-11-23": {
+    "title": "Differentiation and Calculus",
+    "slides": "igcse/fm-11-23/index.html",
+    "pupil": "courses/pupils/fm-11-23.pdf",
+    "solutions": "igcse/fm-11-23/worked.pdf"
+  },
+  "fm-11-28": {
+    "title": "Circle Theorems",
+    "slides": "igcse/fm-11-28/index.html",
+    "pupil": "courses/pupils/fm-11-28.pdf",
+    "solutions": "igcse/fm-11-28/worked.pdf"
+  },
+  "fm-11-29": {
+    "title": "Circle Theorem Proofs",
+    "slides": "igcse/fm-11-29/index.html",
+    "pupil": "courses/pupils/fm-11-29.pdf",
+    "solutions": "igcse/fm-11-29/worked.pdf"
+  },
+  "fm-11-36": {
+    "title": "Functions",
+    "slides": "igcse/fm-11-36/index.html",
+    "pupil": "courses/pupils/fm-11-36.pdf",
+    "solutions": "igcse/fm-11-36/worked.pdf"
+  },
+  "fm-11-37": {
+    "title": "Factor Theorem",
+    "slides": "igcse/fm-11-37/index.html",
+    "pupil": "courses/pupils/fm-11-37.pdf",
+    "solutions": "igcse/fm-11-37/worked.pdf"
+  },
+  "fm-11-38": {
+    "title": "Sketch and use graphs y=sinx, y=cosx and y=tanx for angles of any size",
+    "slides": "igcse/fm-11-38/index.html",
+    "pupil": "courses/pupils/fm-11-38.pdf",
+    "solutions": "igcse/fm-11-38/worked.pdf"
+  },
+  "fm-11-43": {
+    "title": "Algebraic Proof",
+    "slides": "igcse/fm-11-43/index.html",
+    "pupil": "courses/pupils/fm-11-43.pdf",
+    "solutions": "igcse/fm-11-43/worked.pdf"
+  },
+  "fm-11-44": {
+    "title": "Further Trigonometry",
+    "slides": "igcse/fm-11-44/index.html",
+    "pupil": "courses/pupils/fm-11-44.pdf",
+    "solutions": "igcse/fm-11-44/worked.pdf"
+  },
+  "rev-01": {
+    "title": "Revision booklet 01",
+    "slides": "igcse/rev-01/index.html",
+    "pupil": "courses/pupils/rev-01.pdf",
+    "solutions": "igcse/rev-01/worked.pdf"
+  },
+  "rev-02": {
+    "title": "Revision booklet 02",
+    "slides": "igcse/rev-02/index.html",
+    "pupil": "courses/pupils/rev-02.pdf",
+    "solutions": "igcse/rev-02/worked.pdf"
+  },
+  "rev-03": {
+    "title": "Revision booklet 03",
+    "slides": "igcse/rev-03/index.html",
+    "pupil": "courses/pupils/rev-03.pdf",
+    "solutions": "igcse/rev-03/worked.pdf"
+  },
+  "rev-04": {
+    "title": "Revision booklet 04",
+    "slides": "igcse/rev-04/index.html",
+    "pupil": "courses/pupils/rev-04.pdf",
+    "solutions": "igcse/rev-04/worked.pdf"
+  },
+  "rev-05": {
+    "title": "Revision booklet 05",
+    "slides": "igcse/rev-05/index.html",
+    "pupil": "courses/pupils/rev-05.pdf",
+    "solutions": "igcse/rev-05/worked.pdf"
+  },
+  "rev-06": {
+    "title": "Revision booklet 06",
+    "slides": "igcse/rev-06/index.html",
+    "pupil": "courses/pupils/rev-06.pdf",
+    "solutions": "igcse/rev-06/worked.pdf"
+  },
+  "rev-07": {
+    "title": "Revision booklet 07",
+    "slides": "igcse/rev-07/index.html",
+    "pupil": "courses/pupils/rev-07.pdf",
+    "solutions": "igcse/rev-07/worked.pdf"
+  },
+  "rev-08": {
+    "title": "Revision booklet 08",
+    "slides": "igcse/rev-08/index.html",
+    "pupil": "courses/pupils/rev-08.pdf",
+    "solutions": "igcse/rev-08/worked.pdf"
+  },
+  "rev-09": {
+    "title": "Revision booklet 09",
+    "slides": "igcse/rev-09/index.html",
+    "pupil": "courses/pupils/rev-09.pdf",
+    "solutions": "igcse/rev-09/worked.pdf"
+  },
+  "rev-10": {
+    "title": "Revision booklet 10",
+    "slides": "igcse/rev-10/index.html",
+    "pupil": "courses/pupils/rev-10.pdf",
+    "solutions": "igcse/rev-10/worked.pdf"
+  },
+  "rev-11": {
+    "title": "Revision booklet 11",
+    "slides": "igcse/rev-11/index.html",
+    "pupil": "courses/pupils/rev-11.pdf",
+    "solutions": "igcse/rev-11/worked.pdf"
+  },
+  "rev-12": {
+    "title": "Revision booklet 12",
+    "slides": "igcse/rev-12/index.html",
+    "pupil": "courses/pupils/rev-12.pdf",
+    "solutions": "igcse/rev-12/worked.pdf"
+  },
+  "rev-13": {
+    "title": "Revision booklet 13",
+    "slides": "igcse/rev-13/index.html",
+    "pupil": "courses/pupils/rev-13.pdf",
+    "solutions": "igcse/rev-13/worked.pdf"
   }
 };

@@ -1489,6 +1489,11 @@ else document.getElementById('status').textContent='Open Offline downloads from 
     def course_page(target):
         source = target.read_bytes()
         page = source.decode('utf-8')
+        # Room and external users can share a staff build, but the teaching
+        # links require the same personal, online role as the destination.
+        if 'data-resource="' in page and (challenges_audience() != 'teacher'
+                                         or request.headers.get('X-Luisa-Offline-Pack')):
+            page = igcse.reader_report(page)
         if (target == course_artifact()[0] / 'index.html' or target.is_relative_to(school_root / 'igcse')) and not request.headers.get('X-Luisa-Offline-Pack'):
             meta = igcse.access_meta(db(), g.luisa_session, challenges_audience() == 'teacher',
                                      app.extensions['picker_metadata'])

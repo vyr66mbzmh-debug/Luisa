@@ -1,3 +1,9 @@
+## Luisa v1.47
+
+- Choose an IGCSE lesson and reveal results on the sheet alongside the working. Explore functions, ratios, sets and inequalities with new demonstrations.
+- Open the 13 Hundred revision booklets by topic or skill. Switch between worked solutions and marking guidance. Use the Further Maths option in Remove or Hundred to see the separate Level 2 course.
+- The resource report lists slides, booklets and solutions in teaching order. Each status applies to the current material and viewer.
+
 ## Luisa v1.46
 
 - Explore how each rule works before using it. Shell, Remove and Hundred now have 60 revised topics alongside Equation of a Line.

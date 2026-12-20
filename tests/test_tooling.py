@@ -19,6 +19,15 @@ app = load('luisa')
 usage = load('usage')
 
 class ToolingAcceptance(unittest.TestCase):
+    def test_publish_compiled_diagrams_and_retain_the_sources_in_git(self):
+        drawings = list((ROOT / 'resources/im').glob('*.tex'))
+        self.assertGreaterEqual(len(drawings), 1043)
+        for source in drawings:
+            svg = source.with_suffix('.svg')
+            self.assertFalse(app.is_public(source.relative_to(ROOT).as_posix()))
+            self.assertTrue(app.is_public(svg.relative_to(ROOT).as_posix()))
+            self.assertIn(b'<svg', svg.read_bytes()[:2048])
+
     def test_ada_editions_remove_public_challenges_destination(self):
         metadata = b'{"challengesOrigin":"https://teacher.example.org"}'
         for staff in (False, True):
