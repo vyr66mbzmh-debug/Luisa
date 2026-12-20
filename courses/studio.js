@@ -152,9 +152,35 @@
   function fitStable(){
     main.querySelectorAll('.fit').forEach(node=>{
       node.style.fontSize='';
-      let px=parseFloat(getComputedStyle(node).fontSize);
-      while(px>13&&(node.scrollWidth>node.clientWidth+2||node.scrollHeight>node.clientHeight+2)){
-        node.style.fontSize=(px=Math.max(13,px-1))+'px';
+      node.classList.remove('split-work');
+      // Fit diagrams to the height remaining after their own working.
+      // Reset on every reveal/resize so a larger screen can use the full area.
+      const figures=[...node.querySelectorAll(':scope.scratchpad .step svg:not(.katex svg)')];
+      for(const figure of figures)figure.style.maxHeight='';
+      if(figures.length && node.scrollHeight>node.clientHeight){
+        const heights=figures.map(f=>f.getBoundingClientRect().height);
+        const total=heights.reduce((sum,h)=>sum+h,0);
+        const free=total-(node.scrollHeight-node.clientHeight)-4;
+        if(total>0)figures.forEach((f,i)=>{
+          f.style.maxHeight=Math.min(heights[i],Math.max(94,free*heights[i]/total))+'px';
+        });
+      }
+      const px=parseFloat(getComputedStyle(node).fontSize);
+      function fitSteps(){
+        node.style.fontSize='';
+        let size=px;
+        while(size>13&&(node.scrollWidth>node.clientWidth+2||node.scrollHeight>node.clientHeight+2)){
+          node.style.fontSize=(size=Math.max(13,size-1))+'px';
+        }
+      }
+      fitSteps();
+      if(node.matches('.scratchpad') && node.clientWidth>=520 && node.scrollHeight>node.clientHeight+2){
+        node.classList.add('split-work');
+        fitSteps();
+        if(node.scrollWidth>node.clientWidth+2){
+          node.classList.remove('split-work');
+          fitSteps();
+        }
       }
     });
   }
@@ -323,7 +349,8 @@
     const table=list.some(t=>t.fills?.length);
     main.classList.toggle('wide-table',table);
     const cells=list.map(t=>{
-      const value=t.work.at(-1);
+      // A strip displays only a short result. The full explanation stays in Working.
+      const value=t.work.at(-1).replace(/^About (\d{3}°)\. A protractor reading .*$/, '≈ $1');
       const result=done(t)&&t.strip&&!s.full&&value.length<72&&!value.includes('<svg')?fmt(value):'';
       return '<button type="button" data-q="'+t.idx+'" class="pick '+t.colour+(done(t)?' finished':'')+'" aria-pressed="'+(current===t)+'">'+escape(t.label)+(result?'<span class="in-answer">'+result+'</span>':'')+'</button>'
     }).join('');
@@ -340,7 +367,12 @@
     figures.forEach((el,i)=>{el.style.width=width+'px';el.style.height=width/aspects[i]+'px'});
     for(const el of main.querySelectorAll('.in-answer')){
       const parent=el.parentElement;
+      el.hidden=false;
       const scale=Math.min(1,(parent.clientWidth-(parent.matches('.pick')?34:4))/el.scrollWidth,parent.clientHeight*(parent.matches('.field,.drawn,.pick')?.9:.43)/el.scrollHeight);
+      if(parent.matches('.pick') && (scale<.65 || scale*el.scrollHeight<14)){
+        el.hidden=true;
+        continue;
+      }
       el.style.transform='translateX(-50%) scale('+Math.max(.01,scale)+')';
     }
   }

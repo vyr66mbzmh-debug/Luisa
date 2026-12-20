@@ -162,3 +162,34 @@ class CourseEntrance(unittest.TestCase):
         page.wait_for_selector('.quadrants')
         self.assertEqual(page.locator('.quadrants a:visible').count(), 4)
         self.assertEqual(errors, [])
+
+    def test_igcse_working_and_strip_answers_fit(self):
+        context = self.browser.new_context(service_workers='block', has_touch=True)
+        self.addCleanup(context.close)
+        page = context.new_page()
+        for width, height in [(768, 1024), (820, 1180), (1366, 768)]:
+            page.set_viewport_size({'width': width, 'height': height})
+            for topic, slide in [('9-33', 7), ('11-38', 4), ('9-23', 5), ('10-7', 19)]:
+                with self.subTest(width=width, topic=topic):
+                    page.goto(f'{self.base}igcse/{topic}/?slide={slide}')
+                    page.evaluate('document.fonts.ready')
+                    page.locator('#all').tap()
+                    if topic == '10-7':
+                        page.locator('.pick[data-q="7"]').tap()
+                        self.assertEqual(page.locator('.scratchpad .step').count(), 17)
+                    pad = page.locator('.scratchpad')
+                    self.assertTrue(pad.locator('.step').first.is_visible())
+                    self.assertTrue(pad.evaluate("""el => {
+                      const box = el.getBoundingClientRect();
+                      return [...el.children].every(step => {
+                        const r = step.getBoundingClientRect();
+                        return r.top >= box.top-1 && r.bottom <= box.bottom+1;
+                      });
+                    }"""))
+                    self.assertTrue(page.locator('.pick .in-answer:visible').evaluate_all(
+                        'xs => xs.every(x => x.getBoundingClientRect().height >= 14)'))
+                    if topic == '9-33':
+                        choice = page.locator('.pick').nth(4)
+                        self.assertIn('148°', choice.inner_text())
+                        choice.tap()
+                        self.assertIn('protractor reading', pad.inner_text())
