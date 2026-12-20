@@ -5,12 +5,14 @@
 [Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
 
 
-<!-- LUISA-REPORT-HANDOFF v1.45 -->
-## Luisa v1.45 handoff
+<!-- LUISA-REPORT-HANDOFF v1.46 -->
+## Luisa v1.46 handoff
 
-On Cloudflare and in a personal ADA teacher session, choose Shell, Remove or Hundred and select the topic title under Teaching slides. Student booklet and Solutions open in the same reader as A Level. Use the reader logo to return to the scheme or lesson. The gold wheel uses the existing approved display groups on Cloudflare and authorised groups on ADA.
+Open Shell, Remove or Hundred. In Shell, try Indices and standard form on page 3 or Bearings on page 1. Ask for a prediction before revealing the explanation. The next step after I DO opens WE DO. Select a colour and tap a question repeatedly for its working. Use More practice for extra sets. Print measuring sheets at actual size.
 
-This corrects the v1.44 Cloudflare access decision. The owner edition provides all 61 IGCSE lessons and worked booklets directly without a login. ADA controls its own teacher access and continues to offer only the student booklet to pupils. The released materials under igcse/ are checked against docs/evidence/igcse-145.json. Keep raw sources, author records, rosters and credentials out of Git. See [issue #302](https://github.com/vyr66mbzmh-debug/Luisa/issues/302) for checks and device coverage. Token counts unavailable for this release.
+The 60 revised topics use one shared student booklet and a matching worked edition. Equation of a Line remains the reference lesson. Further Maths is unchanged. Cloudflare retains public teaching access. ADA pupils have student booklets and personal ADA teachers have the full teaching view.
+
+Keep the approved assets in sync with docs/evidence/igcse-146.json. Retain source records privately. See [issue #304](https://github.com/vyr66mbzmh-debug/Luisa/issues/304) for release checks, device coverage and usage. Mathematical review included independent samples. Token counts unavailable for this release.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291

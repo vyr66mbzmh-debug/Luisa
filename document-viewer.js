@@ -1,7 +1,25 @@
 const $=id=>document.getElementById(id),base=new URL('./',location.href),params=new URLSearchParams(location.search);
 function local(value,pdf=false){try{const u=new URL(value,base);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||u.username||u.password||!['http:','https:'].includes(u.protocol)||(pdf&&!u.pathname.toLowerCase().endsWith('.pdf')))return null;return u;}catch{return null;}}
-const target=local(params.get('file')||'',true),back=local(params.get('return')||'./');
-if(target){$('original').href=target.href;$('original').hidden=false;$('save').href=target.href;$('save').download=decodeURIComponent(target.pathname.split('/').pop());$('save').hidden=false;}
+// An embedded print edition is available only from its own same-origin teaching page.
+let embeddedBytes;
+function handout(){
+  const match=/^(\d+\.\d+\.\d+)#page=([12])$/.exec(params.get('handout'));
+  if(!match || window.parent===window)return null;
+  try{
+    const host=local(window.parent.location.href);
+    if(!host || !/^igcse\/(?:9|10|11)-\d+\/(?:index\.html)?$/.test(host.pathname.slice(base.pathname.length)))return null;
+    const node=parent.document.getElementById('sheet-'+match[1]+'.pdf');
+    if(node?.type!=='application/octet-stream')return null;
+    const data=Uint8Array.from(atob(node.textContent),c=>c.charCodeAt(0));
+    if(String.fromCharCode(...data.subarray(0,5))!=='%PDF-')return null;
+    const url=new URL(URL.createObjectURL(new Blob([data],{type:'application/pdf'})));
+    embeddedBytes=data;
+    url.hash='page='+match[2];
+    return url;
+  }catch{return null;}
+}
+const target=params.has('handout')?handout():local(params.get('file')||'',true),back=local(params.get('return')||'./');
+if(target){$('original').href=target.href;$('original').hidden=false;$('save').href=target.href;$('save').download=target.protocol==='blob:'?'Worksheet.pdf':decodeURIComponent(target.pathname.split('/').pop());$('save').hidden=false;}
 $('return').href=back?.href||base.href;
 $('return').onclick=e=>{if(window.parent!==window){e.preventDefault();window.parent.postMessage({type:'luisa-close-document'},base.origin);}};
 $('title').textContent=params.get('title')||'Document';document.title=$('title').textContent+' · Luisa';
@@ -138,7 +156,7 @@ try{
   if(!target)throw Error('Invalid document address');
   const pdfjs=await import('./vendor/pdfjs/pdf.min.js');
   pdfjs.GlobalWorkerOptions.workerSrc=new URL('vendor/pdfjs/pdf.worker.min.js',base).href;
-  pdf=await pdfjs.getDocument({url:target.href,docBaseUrl:target.href,cMapUrl:new URL('vendor/pdfjs/cmaps/',base).href,cMapPacked:true,standardFontDataUrl:new URL('vendor/pdfjs/standard_fonts/',base).href,wasmUrl:new URL('vendor/pdfjs/wasm/',base).href,isEvalSupported:false}).promise;
+  pdf=await pdfjs.getDocument({...(embeddedBytes?{data:embeddedBytes}:{url:target.href}),docBaseUrl:embeddedBytes?base.href:target.href,cMapUrl:new URL('vendor/pdfjs/cmaps/',base).href,cMapPacked:true,standardFontDataUrl:new URL('vendor/pdfjs/standard_fonts/',base).href,wasmUrl:new URL('vendor/pdfjs/wasm/',base).href,isEvalSupported:false}).promise;
   observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
       const s=sheets[Number(entry.target.dataset.page)-1];

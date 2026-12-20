@@ -2,6 +2,13 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.45 -->
+## Luisa v1.45 handoff
+
+On Cloudflare and in a personal ADA teacher session, choose Shell, Remove or Hundred and select the topic title under Teaching slides. Student booklet and Solutions open in the same reader as A Level. Use the reader logo to return to the scheme or lesson. The gold wheel uses the existing approved display groups on Cloudflare and authorised groups on ADA.
+
+This corrects the v1.44 Cloudflare access decision. The owner edition provides all 61 IGCSE lessons and worked booklets directly without a login. ADA controls its own teacher access and continues to offer only the student booklet to pupils. The released materials under igcse/ are checked against docs/evidence/igcse-145.json. Keep raw sources, author records, rosters and credentials out of Git. See [issue #302](https://github.com/vyr66mbzmh-debug/Luisa/issues/302) for checks and device coverage. Token counts unavailable for this release.
+
 <!-- LUISA-REPORT-HANDOFF v1.44 -->
 ## Luisa v1.44 handoff
 

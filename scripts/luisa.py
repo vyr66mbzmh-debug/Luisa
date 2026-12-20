@@ -472,7 +472,7 @@ def build(root=ROOT, output=None, profile='owner'):
     restricted_urls, restricted_hashes = student_restricted_pdfs(root) if profile == 'student' else (set(), set())
     release = json.loads((root / 'release.json').read_text())
     version = release['version']
-    classroom = json.loads((root / 'docs/evidence/igcse-145.json').read_bytes())['files']
+    classroom = json.loads((root / 'docs/evidence/igcse-146.json').read_bytes())['files']
     if profile == 'owner':
         from wheel_snapshot import install as install_wheel_snapshot, ASSET
         (output / ASSET).parent.mkdir(parents=True, exist_ok=True)
@@ -708,7 +708,7 @@ def check_artifact(directory, profile, root=ROOT):
         if page.count(f'<script src="luisa-resume.js" data-module="{module}"></script>') != 1 or page.count(wanted) != 1:
             raise ValueError('Missing return-to-last-page support: ' + name)
     if has_entrance:
-        classroom = json.loads((root / 'docs/evidence/igcse-145.json').read_bytes())['files']
+        classroom = json.loads((root / 'docs/evidence/igcse-146.json').read_bytes())['files']
         published = {p.removeprefix('igcse/') for p in files if p.startswith('igcse/')}
         if published != (set(classroom) if profile == 'owner' else set()):
             raise ValueError('Incorrect IGCSE delivery for ' + profile)

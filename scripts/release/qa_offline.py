@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import private  # noqa: E402
-from qa_live import local_totals, dropdown_order, metadata, scheme_reader  # noqa: E402
+from qa_live import local_totals, dropdown_order, metadata, scheme_reader, check_worksheet  # noqa: E402
 from playwright.sync_api import sync_playwright, expect  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -78,6 +78,7 @@ def run(url, out, channel):
         expect(p.locator('#slide-select option').first).to_be_attached()
         scheme_reader(p, p.locator('#pupil'))
         scheme_reader(p, p.locator('#worked'))
+        check_worksheet(p)
         p.locator('#library').click()
         expect(p.locator('[data-start="10-7"]')).to_be_visible()
         ok('Offline IGCSE teaching, student booklet, solutions and return to the scheme passed')
