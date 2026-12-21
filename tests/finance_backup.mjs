@@ -27,6 +27,24 @@ assert.equal(home.headers.get('Location'),'/resources/teaching/v003/quant-financ
 assert.equal(home.headers.has('Set-Cookie'),false);
 assert.equal((await run('/login',{method:'POST'})).status,405);
 assert.equal((await run('/sealed/anything.bin')).status,404);
+// The binding returns bytes even for stale names. It must never be queried
+// for the old summaries, extracts or whole chapters, with or without a query.
+const retiredBase = '/resources/teaching/v003/quant-finance/';
+const retired = ['lesson-pdf/t00-l1-summary.pdf'];
+for (let n=1;n<=20;n++) {
+  const number = String(n).padStart(2,'0');
+  retired.push('textbook/chapter-'+number+'.pdf');
+  for (let l=1;l<=3;l++) {
+    const id = 't'+number+'-l'+l;
+    retired.push('lesson-pdf/'+id+'-summary.pdf');
+    if (n!==20 || l===1) retired.push('teacher/'+id+'-chapter.pdf');
+  }
+}
+assert.equal(retired.length,139);
+for (const name of retired) {
+  assert.equal((await run(retiredBase+name)).status,404);
+  assert.equal((await run(retiredBase+name+'?old',{method:'HEAD'})).status,404);
+}
 assert.equal(reads,0);
 const pdf = await run(path);
 assert.equal(await pdf.text(),'synthetic');
