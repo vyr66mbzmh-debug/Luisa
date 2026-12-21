@@ -47,6 +47,14 @@ async function handle(req, env) {
       Location: "https://fmq-6d9.pages.dev/quantitative-finance",
     });
   if (!/^\/[a-z0-9_.\/-]+$/i.test(path)) return reply(null, 404);
+  // Previously requested objects can survive removal from the uploaded pack.
+  // Reject old reading paths before asking the asset binding for ciphertext.
+  if (
+    /^\/resources\/teaching\/v003\/quant-finance\/(?:lesson-pdf\/t\d+-l\d+-summary|teacher\/t\d+-l\d+-chapter|textbook\/chapter-\d+)\.pdf$/i.test(
+      path,
+    )
+  )
+    return reply(null, 404);
   const type = types[path.split(".").pop()];
   if (typeof type !== "string") return reply(null, 404);
   const token = hex(await hash(path));
