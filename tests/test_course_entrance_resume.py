@@ -33,6 +33,42 @@ class CourseEntrance(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.browser.close(); cls.playwright.stop(); cls.server.shutdown(); cls.server.server_close()
+    def test_student_finance_reading_survives_chapter_restriction(self):
+        context = self.browser.new_context(service_workers='block')
+        self.addCleanup(context.close)
+        page = context.new_page()
+        page.add_init_script("""document.addEventListener('DOMContentLoaded', () => {
+            document.documentElement.dataset.luisaEdition = 'student';
+        });""")
+        for book, lessons in [('quant-finance-intro', ['T00-L1']), ('quant-finance', ['T01-L1', 'T01-L2', 'T02-L1'])]:
+            base = self.base + 'resources/teaching/v003/' + book + '/'
+            index = {'topics': {}, 'skills': {}, 'chapters': [{'number': 1, 'title': 'Example'}]}
+            slides = [{'sourceSlide': n, 'lesson': lesson, 'title': 'Example', 'shapes': [],
+                       'headerShapes': [], 'animation': [], 'covers': []}
+                      for n, lesson in enumerate(lessons, 1)]
+            page.route(base + 'index.json*', lambda route: route.fulfill(json=index))
+            page.route(base + 'chapter-01.json*', lambda route: route.fulfill(
+                json={'width': 960, 'height': 540, 'slides': slides}))
+            page.goto(self.base + 'teaching-lesson-viewer.html?book=' + book + '&chapter=1')
+            page.locator('#slide-select option').first.wait_for(state='attached', timeout=10000)
+            page.locator('details.resources summary').click()
+            link = page.locator('#book-pdf')
+            for n, lesson in enumerate(lessons):
+                if n:
+                    page.locator('#slide-select').select_option(str(n))
+                if lesson == 'T02-L1':  # Wrong chapter must clear the previous entry.
+                    self.assertIsNone(link.get_attribute('href'))
+                    self.assertFalse(link.is_visible())
+                    continue
+                self.assertEqual(link.get_attribute('href'), 'resources/teaching/v003/quant-finance/lesson-pdf/'
+                                 + lesson.lower() + '-reading.pdf')
+                self.assertTrue(link.is_visible(), lesson)
+        page.goto(self.base + 'teaching-lesson-viewer.html?book=further-core-pure-2&chapter=1')
+        page.locator('#slide-select option').first.wait_for(state='attached', timeout=10000)
+        page.locator('details.resources summary').click()
+        self.assertFalse(page.locator('#book-pdf').is_visible())
+        self.assertIsNone(page.locator('#book-pdf').get_attribute('href'))
+
     def test_revision_waits_for_decoded_pages_before_first_tap(self):
         # Hold the embedded artwork at the actual asynchronous boundary.
         context = self.browser.new_context(has_touch=True, service_workers='block')
