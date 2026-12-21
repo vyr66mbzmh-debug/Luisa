@@ -1499,9 +1499,10 @@ else document.getElementById('status').textContent='Open Offline downloads from 
                                      app.extensions['picker_metadata'])
             page = page.replace('</head>', meta + '</head>', 1)
         if target.is_relative_to(school_root / 'igcse'):
+            page = banner.add_assets(page, '../../')
             page = page.replace('</header>', banner.account_link(url_for('logout'), teacher_toolbar=True) + '</header>', 1)
         if target == school_root / finance.BOOK / 'index.html':
-            library = (course_artifact()[0] / 'teaching-chapters.html').read_text()
+            library = (course_artifact()[0] / 'finance-course.html').read_text()
             page = finance.course_header(page, library)
         if target.parent == challenges_root.resolve() and target.name in maths_challenges.PAGES:
             page = banner.challenge_page(page, target.name, signed_in=True)

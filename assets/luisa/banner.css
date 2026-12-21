@@ -112,3 +112,18 @@ body > header.library-header.top {
 .finance-library > main {max-width:960px;margin:auto;padding:28px}
 .finance-library > main > h1 {font:700 2em/1.5 system-ui;margin:10px 0;color:#102b43}
 @media(max-width:600px){.finance-library > main {padding:14px}}
+
+/* Keep the four course links visible together on narrow extension pages. */
+@media(max-width:760px){
+  body > header.library-header:has(.library-toolbar nav[aria-label="Courses"]) {flex-wrap:wrap;padding:3px 8px 6px}
+  .library-toolbar:has(nav[aria-label="Courses"]) {display:contents}
+  .library-toolbar nav[aria-label="Courses"] {order:100;flex:1 0 100%;gap:4px}
+  .library-toolbar nav[aria-label="Courses"] a {flex:1;padding:7px 3px;text-align:center;white-space:nowrap}
+  .library-toolbar:has(nav[aria-label="Courses"]) .library-actions {flex:1;min-width:0;overflow-x:auto;gap:0;justify-content:safe end}
+}
+@media(max-width:365px){
+  .library-toolbar nav[aria-label="Courses"] a {font-size:13px}
+}
+@media(max-width:500px){
+  .library-toolbar:has(nav[aria-label="Courses"]) .library-actions .library-tool {width:32px;padding:3px}
+}

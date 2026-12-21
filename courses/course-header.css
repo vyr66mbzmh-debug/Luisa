@@ -1,0 +1,101 @@
+/* Classroom counterparts of the Resources banner. Keep the controls specific
+   to each viewer. The shared parent chevron and account tools come from banner.js. */
+@media screen {
+  body > header.course-header, body > header.course-header.top {
+    display:flex; flex:none; align-items:center; justify-content:flex-start;
+    flex-flow:row nowrap; gap:12px; min-width:0; height:auto; min-height:67px;
+    padding:4px 16px; box-sizing:border-box;
+    color:white; background:#102b43; border-bottom:3px solid #bd9450; box-shadow:none;
+    font:18px/1.5 system-ui,sans-serif;
+  }
+  body[data-view="entrance"] > header.course-header {display:none}
+  body[data-view="entrance"] > header.course-header:has(.luisa-session) {display:contents}
+  body > header.course-header :is(#up,#library,#home,#return) {
+    display:inline-flex; flex:none; align-items:center; padding:0; border:0;
+  }
+  body > header.course-header :is(#up,#library,#home,#return) img {
+    display:block; width:88px; height:44px; object-fit:contain; border-radius:4px; background:#fff;
+  }
+  body > header.course-header :is(.view-tabs,#years,.year-links):not([hidden]) {
+    display:flex; align-items:center; flex:none; gap:6px; order:0; width:auto; margin:0;
+  }
+  body > header.course-header :is(.view-tabs,#years,.year-links) a,
+  body > header.revision-header :is(#pupil,#worked,#fullscreen),
+  body > header.course-reader nav a {
+    display:inline-flex; align-items:center; justify-content:center; flex:none;
+    color:#fff; background:transparent; box-shadow:none;
+    font:600 14px system-ui; white-space:nowrap; text-decoration:none;
+    padding:10px 14px; border:1px solid #8095a5; border-radius:8px;
+  }
+  body > header.course-header :is(.view-tabs,#years,.year-links) a[aria-current="page"] {
+    color:#102b43; background:#fff;
+  }
+  body > header.course-header :is(a,button):hover {border-color:#e6bf78}
+  body > header.course-header .luisa-session {margin-inline-start:0!important}
+  body > header.course-header .tools a {width:44px; height:44px}
+  body > header.course-header #slide-select {border-radius:8px; border:1px solid #8095a5; height:40px}
+  body > header.course-header .slide-actions {flex:0 0 auto; width:auto; order:0; margin-left:auto}
+  body > header.course-header .slide-nav {order:0}
+  body > header.course-header #lesson-title {order:0; flex:1 1 0; font-size:clamp(18px,1.55vw,28px)}
+  body > header.revision-header h1 {flex:1 1 0; font:normal clamp(18px,1.55vw,28px)/1.2 Georgia,serif; white-space:nowrap}
+  body > header.revision-header #book {font:600 16px system-ui; border-radius:8px}
+  body > header.course-reader {padding-top:calc(4px + env(safe-area-inset-top))}
+  body > header.course-reader nav {font:600 14px system-ui}
+  body > header.course-reader nav a[hidden] {display:none}
+  html:has(header.course-header) {overscroll-behavior-x:none}
+}
+@media screen and (max-width:1190px) {
+  body > header.course-header:is(.slide-toolbar,.revision-header) {gap:6px; padding-inline:8px}
+  body > header.course-header .slide-icon {width:34px}
+  body > header.course-header :is(#years,.year-links) a,
+  body > header.revision-header :is(.view-tabs a,#pupil,#worked,#fullscreen) {padding:8px}
+}
+@media screen and (max-width:1050px) {
+  body > header.course-reader {flex-wrap:wrap; gap:6px}
+  body > header.course-reader:has(#return) nav[aria-label] {flex-basis:100%; order:100; flex-wrap:wrap; gap:5px}
+  body > header.course-reader nav button {min-width:35px; min-height:36px}
+  body > header.course-reader nav input {width:48px; min-height:36px}
+  body > header.course-reader nav a {padding:8px}
+  body > header.course-reader .luisa-session {margin-left:auto!important}
+  body > header.course-header h1#lesson-title {white-space:normal!important; overflow-wrap:anywhere; line-height:1.1; font-size:16px; text-wrap:balance}
+  body > header.course-header .slide-actions {flex-shrink:1; min-width:0; overflow-x:auto; scrollbar-width:none}
+  body > header.course-header .slide-actions > * {flex:none}
+  body > header.course-header.revision-header {flex-wrap:wrap; justify-content:space-between}
+  body > header.revision-header :is(#pupil,#worked,#fullscreen) {order:100; flex:1}
+  body > header.revision-header .luisa-session {order:0}
+  body > header.revision-header h1 {flex:1 1 calc(100% - 570px); text-align:center}
+  body > header.revision-header :is(#pupil,#worked,#fullscreen) {font-size:13px; padding:7px}
+}
+@media screen and (max-width:960px) {
+  body > header.course-header.slide-toolbar {flex-wrap:wrap; row-gap:3px}
+  body > header.course-header .slide-actions {order:100; flex:1 0 100%; justify-content:space-evenly; padding:0; border:0}
+  body > header.course-header .slide-icon {height:34px}
+}
+@media screen and (max-width:760px) {
+  body > header.course-header, body > header.course-header.top {gap:6px; padding:3px 8px; min-height:65px; flex-wrap:wrap}
+  body > header.course-header :is(#up,#library,#home,#return) img {width:60px; height:36px}
+  body > header.course-header :is(.view-tabs,#years,.year-links):not([hidden]) {order:101; width:100%}
+  body > header.course-header :is(.view-tabs,#years,.year-links) a {flex:1; padding:7px 3px}
+  body > header.course-header .slide-actions {flex:1 1 auto; order:0; justify-content:space-between}
+  body > header.course-header .slide-nav {margin-right:auto}
+  body > header.course-header #lesson-title {display:none}
+  body > header.course-header #slide-select {height:35px; min-height:35px}
+  body > header.revision-header h1 {order:0; flex:1 0 calc(100% - 195px); font-size:17px}
+  body > header.revision-header #luisa-picker-toggle,body > header.revision-header .luisa-session {order:0}
+}
+@media screen and (max-width:585px) {
+  body > header.course-header :is(.view-tabs,#years,.year-links):not([hidden]) {gap:4px}
+  body > header.course-header:not(.ink-active) .slide-actions {flex:1 0 100%; justify-content:space-evenly; order:100}
+  body > header.course-header .slide-nav {margin-inline:auto}
+  body > header.revision-header :is(#pupil,#worked,#fullscreen) {font-size:12px; padding:7px 3px}
+  body > header.course-reader:has(#return) nav[aria-label] {font-size:13px}
+  body > header.course-reader nav button {min-width:31px}
+  body > header.course-reader:has(#return) #title {display:block; min-width:0; font-size:15px}
+  body > header.course-reader nav a {font-size:13px}
+}
+@media screen and (max-width:365px) {
+  body > header.course-header.revision-header {padding-inline:4px; gap:3px}
+  body > header.revision-header h1 {font-size:15px; white-space:normal}
+  body > header.revision-header #book {font-size:14px; padding-inline:4px}
+  body > header.course-header :is(.view-tabs,#years,.year-links) a {font-size:13px}
+}

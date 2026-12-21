@@ -221,14 +221,14 @@ def check_revision_and_level_two(page, url, teaching):
             continue
         entry.click()
         if key.startswith('rev-'):
-            expect(page.locator('#toggle')).to_have_text('Show')
+            expect(page.locator('#toggle')).to_have_text('Reveal all')
             page.locator('#toggle').click()
             expect(page.locator('#credit')).to_be_visible()
             page.locator('#scheme').click()
             expect(page.locator('#guide')).to_be_visible()
             page.locator('#next').click()
             expect(page.locator('#pane')).to_be_empty()
-            expect(page.locator('#toggle')).to_have_text('Show')
+            expect(page.locator('#toggle')).to_have_text('Reveal all')
         else:
             expect(page.locator('#slide-select option').first).to_be_attached()
             before = page.locator('main').inner_html()
@@ -255,7 +255,8 @@ def check_schemes(page, url, role):
         expect(page.locator('td a[href^="courses/pupils/"]')).to_have_count(expected if teaching else 2 * expected)
         expect(page.locator('td a[href$="/worked.pdf"]')).to_have_count(expected if teaching else 0)
         expect(page.locator('td a[href^="igcse/"][href$="/index.html"]')).to_have_count(expected if teaching else 0)
-        expect(page.locator('header .view-tabs a')).to_have_count(3)
+        expect(page.locator('header .view-tabs a')).to_have_text(['Shell', 'Remove', 'Hundred', 'A Level'])
+        expect(page.locator('header .view-tabs [aria-current=page]')).to_have_attribute('href', '#year' + str(year))
         expect(page.locator('main select,.teacher-login')).to_have_count(0)
         if teaching:
             expect(page.locator('header #luisa-picker-toggle')).to_be_visible()

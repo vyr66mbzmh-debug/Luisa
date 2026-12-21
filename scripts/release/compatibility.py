@@ -7,11 +7,27 @@ from PIL import Image, ImageChops, ImageFilter
 from playwright.sync_api import expect, sync_playwright
 
 
-def capture(page, role):
+COURSE_LINKS = [('Shell', '#year9'), ('Remove', '#year10'), ('Hundred', '#year11'),
+                ('A Level', 'teaching-chapters.html')]
+
+
+def capture(page, role, base, *, reference=False):
     header = page.locator('body > header.library-header')
     expect(header).to_have_count(1)
     expect(header.locator('.luisa-chevron')).to_be_visible()
-    expect(header.locator('.view-tabs a')).to_have_text(['Questions', 'Resources', 'Papers'])
+    tabs = header.locator('.view-tabs')
+    if reference:
+        # Check the original A Level tabs, then render the four course labels
+        # in this reference toolbar to compare the entire banner pixel for pixel.
+        expect(tabs.locator('a')).to_have_text(['Questions', 'Resources', 'Papers'])
+        tabs.evaluate("nav => nav.setAttribute('aria-label', 'Courses')")
+        tabs.evaluate('''(nav, links) => nav.replaceChildren(...links.map(([label, href]) =>
+            Object.assign(document.createElement('a'), {textContent:label, href})))''',
+            [(label, urljoin(base, path)) for label, path in COURSE_LINKS])
+    else:
+        expect(tabs).to_have_attribute('aria-label', 'Courses')
+    expect(tabs.locator('a')).to_have_text([label for label, path in COURSE_LINKS])
+    assert tabs.locator('a').evaluate_all('a=>a.map(x=>x.href)') == [urljoin(base, path) for _, path in COURSE_LINKS]
     expect(header.locator('.luisa-signout')).to_have_count(int(role != 'owner'))
     expect(header.locator('.version')).to_have_count(int(role != 'student'))
     expect(header.locator('a[href*="classpad.net"]')).to_have_count(int(role != 'student'))
@@ -44,7 +60,7 @@ def capture(page, role):
 
 def compare(page, base, role='owner', course=True):
     page.goto(base+'teaching-chapters.html', wait_until='domcontentloaded')
-    expected, logo = capture(page, role)
+    expected, logo = capture(page, role, base, reference=True)
     heading = page.locator('main > h1').evaluate('e=>getComputedStyle(e).font')
     for name in ['extensions', 'number-theory', 'matrices-and-vectors', 'quantitative-finance', 'course']:
         if name == 'course':
@@ -60,7 +76,7 @@ def compare(page, base, role='owner', course=True):
             assert page.locator('.luisa-parent').evaluate('a=>a.href') == base+'quantitative-finance.html'
         else:
             page.goto(base+name+'.html',wait_until='domcontentloaded')
-        actual, actual_logo = capture(page,role)
+        actual, actual_logo = capture(page, role, base)
         assert actual_logo == logo, (name,actual_logo,logo)
         assert expected.size == actual.size, (role,name,expected.size,actual.size)
         # Permit minor font rasterisation and anti-aliasing noise.

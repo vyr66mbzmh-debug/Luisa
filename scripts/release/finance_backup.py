@@ -65,13 +65,13 @@ def course_files(source):
                 raise SystemExit('Unexpected private resource')
             prefix = finance.BASE + book + '/'
             if name == 'index.html':
-                library = (ROOT / 'dist/teaching-chapters.html').read_text()
+                library = (ROOT / 'dist/finance-course.html').read_text()
                 page = finance.course_header(data.decode(), library, owner=True)
                 if 'luisa-signout' in page or '__LUISA_SESSION_CSRF__' in page:
                     raise SystemExit('Unexpected account controls in public course')
                 if 'app-navigation.js' in page or 'name-wheel.js' in page:
                     raise SystemExit('Main site tools cannot run on the standalone course')
-                for link in ('by-skill.html', 'papers.html', 'teaching-chapters.html',
+                for link in ('#year9', '#year10', '#year11', 'teaching-chapters.html',
                              'offline.html', 'development-progress.html'):
                     page = page.replace('href="../../../../' + link + '"',
                                         'href="https://fmq-6d9.pages.dev/' + link + '"')

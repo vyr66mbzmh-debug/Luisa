@@ -5,12 +5,12 @@
 [Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
 
 
-<!-- LUISA-REPORT-HANDOFF v1.48 -->
-## Luisa v1.48 handoff
+<!-- LUISA-REPORT-HANDOFF v1.49 -->
+## Luisa v1.49 handoff
 
-Choose Lesson reading on any Quantitative Finance lesson or open Resources on a slide. The same reading is available to everyone with course access. Each PDF uses complete pages selected from the sections covered by that lesson. A page may also show the start or end of a neighbouring section.
+Open Hundred Further Maths 11-38 on page 1 for the unit circle. Use Remove 10-26 for the party and page 3 Green for the histogram on the original axes. Use Remove 10-62 page 2 to compare replacement rules. In Hundred revision, the number in the heading opens topic search.
 
-Keep practice answers restricted on ADA. Keep course files out of Git, the static editions and offline packs. Use the current private inventory for both deployments. The course remains online and independent on each host. See [issue #309](https://github.com/vyr66mbzmh-debug/Luisa/issues/309) for verification and decisions. Token counts unavailable for this release.
+The standalone Key ideas panel remains available after the example. Multipart questions reveal the matching sections of the original grid. Check the manual row boundaries against the source before sign-off. See [issue #313](https://github.com/vyr66mbzmh-debug/Luisa/issues/313) for the release checks, outstanding calibration and physical device checks. Token counts unavailable for this release.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291

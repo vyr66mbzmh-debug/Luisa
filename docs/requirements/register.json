@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-21",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -10107,6 +10107,246 @@
       "evidence": [
         "GitHub issue #309",
         "docs/evidence/finance-148.json"
+      ]
+    },
+    {
+      "id": "IGC-313-01",
+      "scope": "Luisa v1.49 · Bug in the Extensions banner and other course banners",
+      "requirement": "Keep the four year and course shortcuts in the banner. Preserve the question, resource and paper libraries.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Keep the four year and course shortcuts in the banner. Preserve the question, resource and paper libraries."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-02",
+      "scope": "Luisa v1.49 · Show the topics beside each Hundred revision booklet number",
+      "requirement": "Display all 13 cover topic lists in order, including 04 and 05, without clipping.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Display all 13 cover topic lists in order, including 04 and 05, without clipping."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-03",
+      "scope": "Luisa v1.49 · Change booklets from the number in the viewer heading",
+      "requirement": "Search by number or topic directly from the heading. Keep every link in sync.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Search by number or topic directly from the heading. Keep every link in sync."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-04",
+      "scope": "Luisa v1.49 · Approved standard for all 13 Hundred revision booklets",
+      "requirement": "Select printed parts independently. Show original artwork, gold marks, red codes, matching criteria and only revealed original rows. Reset on question change.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "in_progress",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Select printed parts independently. Show original artwork, gold marks, red codes, matching criteria and only revealed original rows. Reset on question change."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-05",
+      "scope": "Luisa v1.49 · Match the A Level Resources banner format on every IGCSE page",
+      "requirement": "Match the Resources framing, spacing, gold rule and logo with relevant controls on each page.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Match the Resources framing, spacing, gold rule and logo with relevant controls on each page."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-06",
+      "scope": "Luisa v1.49 · Intermittent Magic Mouse page navigation on IGCSE pages",
+      "requirement": "One horizontal gesture moves one page. Preserve vertical scroll, touch and keys. Record hardware evidence separately.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "One horizontal gesture moves one page. Preserve vertical scroll, touch and keys. Record hardware evidence separately."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-07",
+      "scope": "Luisa v1.49 · Keep selection outlines clear of all other content across IGCSE",
+      "requirement": "Check Bounds and Cosine Rule during focus, hover and selection. No lines over artwork.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Check Bounds and Cosine Rule during focus, hover and selection. No lines over artwork."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-08",
+      "scope": "Luisa v1.49 · Make type sizes more consistent across IGCSE",
+      "requirement": "Compare readable instructions, maths, answers and working at normal and full sizes.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Compare readable instructions, maths, answers and working at normal and full sizes."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-09",
+      "scope": "Luisa v1.49 · Shell Pythagoras · Follow John’s theory and move the proof to optional enrichment",
+      "requirement": "Start with squares, roots and the side roles. Use short, medium and long. Put the algebraic proof last.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Start with squares, roots and the side roles. Use short, medium and long. Put the algebraic proof last."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-10",
+      "scope": "Luisa v1.49 · Shell linear equations · Explain each step beside a developing example",
+      "requirement": "Use 9w − 4 = 20 with adjacent explanations, a check and the matching attempt.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Use 9w − 4 = 20 with adjacent explanations, a check and the matching attempt."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-11",
+      "scope": "Luisa v1.49 · All GCSE and IGCSE theory · Teach Key Ideas through worked examples",
+      "requirement": "Teach examples before general rules. Keep definitions, predictions and aligned notes. Review the 40 degree triangle.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "in_progress",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Teach examples before general rules. Keep definitions, predictions and aligned notes. Review the 40 degree triangle."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-12",
+      "scope": "Luisa v1.49 · All IGCSE pages · Write each result directly on the original question as the working develops",
+      "requirement": "Fill the supplied diagrams, cells and working boxes at the step establishing each result. Keep earlier work until reset.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "in_progress",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Fill the supplied diagrams, cells and working boxes at the step establishing each result. Keep earlier work until reset."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-13",
+      "scope": "Luisa v1.49 · All IGCSE exercises · Combine short colour groups where space allows",
+      "requirement": "Group compatible colours without cropping. Audit excessive gaps across all templates including Further Maths E15.7.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "in_progress",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Group compatible colours without cropping. Audit excessive gaps across all templates including Further Maths E15.7."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-14",
+      "scope": "Luisa v1.49 · Remove 10-26 · Introduce histograms through Pablo’s party",
+      "requirement": "Use the approved party example with two colours, legends, one-year strips and areas.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Use the approved party example with two colours, legends, one-year strips and areas."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-15",
+      "scope": "Luisa v1.49 · Probability trees · Teach replacement first and place each probability midway along its branch",
+      "requirement": "Teach both replacement modes. Centre fractions on stems and label endpoints with outcomes.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Teach both replacement modes. Centre fractions on stems and label endpoints with outcomes."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+      ]
+    },
+    {
+      "id": "IGC-313-16",
+      "scope": "Luisa v1.49 · Hundred Further Maths 11-38 · Trace the trigonometric graphs from the unit circle",
+      "requirement": "Use the approved rotating unit circle and three graphs. Test negative angles, asymptotes, reset and playback.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #313",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Use the approved rotating unit circle and three graphs. Test negative angles, asymptotes, reset and playback."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
       ]
     }
   ]

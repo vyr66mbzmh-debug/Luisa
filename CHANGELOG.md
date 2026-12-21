@@ -1,3 +1,11 @@
+## Luisa v1.49
+
+- In Hundred Further Maths, turn the radius of a unit circle to trace sine, cosine and tangent. Compare two curves or pause at an angle where tangent is undefined.
+- Remove introduces histograms through Pablo’s party and compares two draws with and without replacement. Shell starts linear equations with a worked example and moves the Pythagoras proof to optional enrichment.
+- The worksheet keeps its printed axes as the class plots points and builds the histogram. Short exercises share the screen where space allows.
+- Search the 13 Hundred revision booklets by topic or number from the heading. Select a question part to see its working below the original question.
+- The Extensions banner links to Shell, Remove, Hundred and A Level. Lesson pages share the same navigation and handle horizontal swipes.
+
 ## Luisa v1.48
 
 - Every Quantitative Finance lesson now has one Lesson reading PDF. It replaces Chapter summary and Book chapter for all course users.

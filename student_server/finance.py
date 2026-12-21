@@ -40,7 +40,7 @@ def course_header(page, library, owner=False):
     prefix = '../../../../'
     match = re.search(r'<header class="top library-header".*?</header>', library, re.S)
     if not match:
-        raise ValueError('Missing Teaching Resources header')
+        raise ValueError('Missing Finance course header')
     header = match[0].replace('href="./" aria-label="Home"',
                               'href="quantitative-finance.html" aria-label="Back to Quantitative Finance"', 1)
     header = re.sub(r'((?:src|href|action)=")(?!https?://)(?:\./)?', r'\1' + prefix, header)

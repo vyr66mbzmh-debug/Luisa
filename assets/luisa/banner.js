@@ -24,7 +24,10 @@
     if (link.id === 'up') return link.getAttribute('aria-label') || 'Home';
     if (link.id === 'return') return 'previous page';
     if (link.classList.contains('home-logo')) return link.getAttribute('aria-label');
-    const slug = new URL(link.href).pathname.split('/').pop().replace(/\.html$/,'');
+    const url = new URL(link.href);
+    const year = {'#year9':'Shell', '#year10':'Remove', '#year11':'Hundred'}[url.hash];
+    if (year) return year;
+    const slug = url.pathname.split('/').pop().replace(/\.html$/,'');
     return labels[slug] || 'Home';
   }
   function update() {
@@ -46,7 +49,7 @@
     const bounds=link.getBoundingClientRect();
     hint.textContent=link.dataset.parentLabel;
     hint.style.left=Math.max(4,bounds.left)+'px';
-    hint.style.top=bounds.bottom+6+'px';
+    hint.style.top=Math.max(bounds.bottom,header.getBoundingClientRect().bottom)+6+'px';
     hint.hidden=false;
   }
   function hide(){hint.hidden=true;}

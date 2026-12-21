@@ -513,78 +513,91 @@ window.IGCSE_TOPICS = {
     "title": "Revision booklet 01",
     "slides": "igcse/rev-01/index.html",
     "pupil": "courses/pupils/rev-01.pdf",
-    "solutions": "igcse/rev-01/worked.pdf"
+    "solutions": "igcse/rev-01/worked.pdf",
+    "topics": "Similar shapes · Proportion · Expressions and formulae · Circle properties"
   },
   "rev-02": {
     "title": "Revision booklet 02",
     "slides": "igcse/rev-02/index.html",
     "pupil": "courses/pupils/rev-02.pdf",
-    "solutions": "igcse/rev-02/worked.pdf"
+    "solutions": "igcse/rev-02/worked.pdf",
+    "topics": "Decimals · Algebraic manipulation · Compound measures"
   },
   "rev-03": {
     "title": "Revision booklet 03",
     "slides": "igcse/rev-03/index.html",
     "pupil": "courses/pupils/rev-03.pdf",
-    "solutions": "igcse/rev-03/worked.pdf"
+    "solutions": "igcse/rev-03/worked.pdf",
+    "topics": "Graphical representation of data"
   },
   "rev-04": {
     "title": "Revision booklet 04",
     "slides": "igcse/rev-04/index.html",
     "pupil": "courses/pupils/rev-04.pdf",
-    "solutions": "igcse/rev-04/worked.pdf"
+    "solutions": "igcse/rev-04/worked.pdf",
+    "topics": "Fractions · Quadratic equations · Statistical measures"
   },
   "rev-05": {
     "title": "Revision booklet 05",
     "slides": "igcse/rev-05/index.html",
     "pupil": "courses/pupils/rev-05.pdf",
-    "solutions": "igcse/rev-05/worked.pdf"
+    "solutions": "igcse/rev-05/worked.pdf",
+    "topics": "Powers and roots · Construction"
   },
   "rev-06": {
     "title": "Revision booklet 06",
     "slides": "igcse/rev-06/index.html",
     "pupil": "courses/pupils/rev-06.pdf",
-    "solutions": "igcse/rev-06/worked.pdf"
+    "solutions": "igcse/rev-06/worked.pdf",
+    "topics": "Percentages · Linear graphs · Geometry · Supplementary practice"
   },
   "rev-07": {
     "title": "Revision booklet 07",
     "slides": "igcse/rev-07/index.html",
     "pupil": "courses/pupils/rev-07.pdf",
-    "solutions": "igcse/rev-07/worked.pdf"
+    "solutions": "igcse/rev-07/worked.pdf",
+    "topics": "Probability"
   },
   "rev-08": {
     "title": "Revision booklet 08",
     "slides": "igcse/rev-08/index.html",
     "pupil": "courses/pupils/rev-08.pdf",
-    "solutions": "igcse/rev-08/worked.pdf"
+    "solutions": "igcse/rev-08/worked.pdf",
+    "topics": "Linear equations and simultaneous equations · Coordinates and graphs · Standard form · Trigonometry"
   },
   "rev-09": {
     "title": "Revision booklet 09",
     "slides": "igcse/rev-09/index.html",
     "pupil": "courses/pupils/rev-09.pdf",
-    "solutions": "igcse/rev-09/worked.pdf"
+    "solutions": "igcse/rev-09/worked.pdf",
+    "topics": "Ratio and proportion · Transformations · Sequences"
   },
   "rev-10": {
     "title": "Revision booklet 10",
     "slides": "igcse/rev-10/index.html",
     "pupil": "courses/pupils/rev-10.pdf",
-    "solutions": "igcse/rev-10/worked.pdf"
+    "solutions": "igcse/rev-10/worked.pdf",
+    "topics": "Degree of accuracy · Area and perimeter · Calculus"
   },
   "rev-11": {
     "title": "Revision booklet 11",
     "slides": "igcse/rev-11/index.html",
     "pupil": "courses/pupils/rev-11.pdf",
-    "solutions": "igcse/rev-11/worked.pdf"
+    "solutions": "igcse/rev-11/worked.pdf",
+    "topics": "3D shapes – volume and surface areas · Set language and notation · Vectors"
   },
   "rev-12": {
     "title": "Revision booklet 12",
     "slides": "igcse/rev-12/index.html",
     "pupil": "courses/pupils/rev-12.pdf",
-    "solutions": "igcse/rev-12/worked.pdf"
+    "solutions": "igcse/rev-12/worked.pdf",
+    "topics": "Inequalities · Pythagoras · Indices"
   },
   "rev-13": {
     "title": "Revision booklet 13",
     "slides": "igcse/rev-13/index.html",
     "pupil": "courses/pupils/rev-13.pdf",
-    "solutions": "igcse/rev-13/worked.pdf"
+    "solutions": "igcse/rev-13/worked.pdf",
+    "topics": "Function notation and transformations · Advanced trigonometry · Harder graphs"
   }
 };
