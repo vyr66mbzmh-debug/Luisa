@@ -1,3 +1,9 @@
+## Luisa v1.48
+
+- Every Quantitative Finance lesson now has one Lesson reading PDF. It replaces Chapter summary and Book chapter for all course users.
+- Open the reading from the lesson list or the Resources menu on a slide. The link follows the current lesson.
+- The readings keep the original pages, diagrams and wording. Practice chapter still gives pupils questions and gives teachers and signed-in classroom devices the worked edition.
+
 ## Luisa v1.47
 
 - Choose an IGCSE lesson and reveal results on the sheet alongside the working. Explore functions, ratios, sets and inequalities with new demonstrations.

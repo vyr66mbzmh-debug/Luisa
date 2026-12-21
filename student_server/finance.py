@@ -22,13 +22,11 @@ def permitted(book, name, extracts):
         return False
     if name in ('index.html', 'course.js', 'luisa.css', 'landing-shared.css', 'resources.json'):
         return True
-    if re.fullmatch(rf'lesson-pdf/{LESSON}-(?:student|solutions|summary|practice)\.pdf', name):
+    if re.fullmatch(rf'lesson-pdf/{LESSON}-(?:student|solutions|reading|practice)\.pdf', name):
         return True
     if re.fullmatch(rf'teacher/{LESSON}-practice-teacher\.pdf', name):
         return extracts
-    return extracts and bool(re.fullmatch(
-        rf'resources-teacher\.json|textbook/chapter-{TOPIC}\.pdf|'
-        rf'teacher/{LESSON}-chapter\.pdf', name))
+    return extracts and name == 'resources-teacher.json'
 
 
 def available(root):

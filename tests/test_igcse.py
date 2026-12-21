@@ -54,7 +54,9 @@ class Scheme(unittest.TestCase):
         from pathlib import Path
         from scripts.luisa import student_content
         root = Path(__file__).resolve().parents[1]
-        for name in ('development-progress.html','release-report-1.47.html'):
+        import json
+        version = json.loads((root / 'release.json').read_bytes())['version']
+        for name in ('development-progress.html', 'release-report-1.47.html', f'release-report-{version}.html'):
             source = (root / name).read_bytes()
             for staff in (False, True):
                 packed = student_content(name, source, set(), set(), root, staff=staff)

@@ -743,6 +743,8 @@ def paper(p, url, role, totals, qa_papers, out, rev, version):
         ok(role + ' rendered banner comparisons and installation links passed')
     finally:
         visual.close()
+    if not local:
+        check_finance_readings(p, url, role)
     if role == 'owner':
         check_further_mechanics(p, url, role)
         check_maths_challenges(p, url, role)
@@ -1130,6 +1132,64 @@ def check_maths_challenges(page, url, role):
     expect(page).to_have_url(re.compile(re.escape(main_url) + r'extensions(?:\.html)?/?$'))
     expect(page.locator('a[href$="maths-challenges/index.html"]')).to_be_visible()
     ok(f'{role} Maths Challenges access passed')
+
+
+def check_finance_readings(page, base, role):
+    """Verify the online pack independently of the main manifest."""
+    from urllib.parse import urljoin
+    from ada import finance_inventory
+    prefix = 'resources/teaching/v003/quant-finance/'
+    files = finance_inventory(private.state_dir() / 'school-resources')['quant-finance']
+    ids = ['t00-l1'] + [f't{i:02}-l{j}' for i in range(1, 21) for j in (1, 2, 3)]
+    teacher = role in ('staff', 'owner')
+    course = page.context.new_page()
+    try:
+        course.goto(base + 'quantitative-finance.html')
+        course.locator('a.finance-course').click()
+        expect(course.locator('.lesson')).to_have_count(len(ids))
+        rows = course.locator('.lesson')
+        expect(rows.locator('[data-resource=summary],[data-resource=chapter]')).to_have_count(0)
+        expect(rows.locator('[data-resource=reading]')).to_have_text(['Lesson reading'] * len(ids))
+        for i, lesson in enumerate(ids):
+            row = rows.nth(i)
+            path = f'lesson-pdf/{lesson}-reading.pdf'
+            practice = f'teacher/{lesson}-practice-teacher.pdf' if teacher else f'lesson-pdf/{lesson}-practice.pdf'
+            expect(row.locator('[data-resource=practice]')).to_have_attribute('href', practice)
+            expect(row.locator('[data-resource=reading]')).to_have_attribute('href', path)
+            resource = base + prefix + path
+            response = live_get(course, resource, max_redirects=0)
+            assert response.status == 200 and 'no-store' in response.headers['cache-control']
+            assert response.headers['content-type'].startswith('application/pdf')
+            assert hashlib.sha256(response.body()).hexdigest() == files[path]
+            response.dispose()
+            if i in (0, 1, 2, 59, 60):
+                target = urljoin(course.url, row.locator('[data-resource=slides]').get_attribute('href'))
+                assert target.startswith(base)
+                slides = page.context.new_page()
+                try:
+                    slides.goto(target)
+                    expect(slides.locator('.embedded-teaching-activity')).to_be_visible()
+                    slides.locator('details.resources summary').click()
+                    link = slides.locator('#book-pdf')
+                    expect(link).to_be_visible()
+                    expect(link).to_have_text('Lesson reading')
+                    assert link.evaluate('a => a.href') == resource
+                finally:
+                    slides.close()
+        for path in ('lesson-pdf/t00-l1-summary.pdf', 'teacher/t01-l1-chapter.pdf', 'textbook/chapter-01.pdf'):
+            assert live_get(course, base + prefix + path, max_redirects=0).status == 404
+        for path in ('teacher/t00-l1-practice-teacher.pdf', 'teacher/t20-l3-practice-teacher.pdf', 'resources-teacher.json'):
+            assert live_get(course, base + prefix + path, max_redirects=0).status == (200 if teacher else 404)
+        if role != 'owner':
+            guest = page.context.browser.new_context(service_workers='block')
+            try:
+                assert guest.request.get(base + prefix + 'lesson-pdf/t00-l1-reading.pdf', max_redirects=0).status == 302
+            finally:
+                guest.close()
+    finally:
+        course.close()
+    ok(role + ' Finance 61 reading files, slide links, retired links and practice permissions passed')
+
 
 
 def check_further_mechanics(page, url, role):

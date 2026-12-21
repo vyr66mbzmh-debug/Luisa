@@ -53,8 +53,8 @@ class FinanceAccess(unittest.TestCase):
     def test_permissions(self):
         signed_out = self.site.app.test_client()
         external = self.login('external')
-        for name in ('resources-teacher.json', 'teacher/t01-l1-chapter.pdf',
-                     'lesson-pdf/t00-l1-practice.pdf', 'teacher/t00-l1-practice-teacher.pdf', 'textbook/chapter-20.pdf',
+        for name in ('resources-teacher.json', 'lesson-pdf/t01-l1-reading.pdf',
+                     'lesson-pdf/t00-l1-practice.pdf', 'teacher/t00-l1-practice-teacher.pdf', 'lesson-pdf/t00-l1-reading.pdf',
                      'booklets/chapter-01.pdf', 'lesson-pdf/t01-l1-solutions.pdf',
                      't01/lesson.html', 'qf/boot.js'):
             self.resource(name)
@@ -68,13 +68,14 @@ class FinanceAccess(unittest.TestCase):
                         self.assertEqual(response.data, b'fixture')
         for name in ('teacher/t21-l1-chapter.pdf','booklets/../textbook/chapter-20.pdf','random.pdf'):
             self.assertFalse(finance.permitted(finance.BOOK, name, True))
+        self.resource('textbook/chapter-20.pdf')
         self.resource('booklets/chapter-02.pdf').unlink()
         (self.root / finance.BOOK / 'booklets/chapter-02.pdf').symlink_to('../textbook/chapter-20.pdf')
         self.assertEqual(self.pupil.get(self.base+'booklets/chapter-02.pdf', base_url=self.host).status_code,404)
         self.resource('index.json',json.dumps({'chapters':[{'number':20}]}))
         for client, staff in ((self.teacher,True),(self.board,True),(self.pupil,False),(external,False)):
             with client.get(self.base+'index.json',base_url=self.host) as response:
-                self.assertEqual('pdf' in response.json['chapters'][0],staff)
+                self.assertNotIn('pdf', response.json['chapters'][0])
 
     def test_availability(self):
         self.assertFalse(finance.available(self.root))
@@ -104,19 +105,29 @@ class FinanceAccess(unittest.TestCase):
         self.assertTrue(finance.permitted(finance.INTRO,'t00/lesson.html',False))
 
     def test_bound_room_and_worked_practice(self):
-        extract = 'teacher/t01-l2-chapter.pdf'
-        self.resource(extract)
-        with self.board.get(self.base + extract, base_url=self.host) as response:
-            self.assertEqual(response.status_code, 200)
         worked = 'teacher/t01-l2-practice-teacher.pdf'
         self.resource(worked)
+        with self.board.get(self.base + worked, base_url=self.host) as response:
+            self.assertEqual(response.status_code, 200)
         self.board.delete_cookie('luisa_room_device',domain='ada.test')
-        for path in (extract, worked):
+        for path in (worked, 'resources-teacher.json'):
             self.assertNotEqual(self.board.get(self.base + path,base_url=self.host).status_code, 200)
         self.assertFalse(finance.permitted(finance.BOOK, 'teacher/t20-l3-practice-teacher.pdf', False))
         for name in ('teacher/t20-l3-chapter.pdf','textbook/chapter-20.pdf',
                      'resources-teacher.json','teacher/t20-l3-practice-teacher.pdf/../t20-l3-chapter.pdf'):
             self.assertFalse(finance.permitted(finance.BOOK, name, False))
+
+    def test_readings_and_retired_files(self):
+        for lesson in ['t00-l1'] + [f't{n:02}-l{i}' for n in range(1,21) for i in range(1,4)]:
+            for allowed in (False, True):
+                self.assertTrue(finance.permitted(finance.BOOK, f'lesson-pdf/{lesson}-reading.pdf', allowed))
+                self.assertEqual(finance.permitted(finance.BOOK, f'teacher/{lesson}-practice-teacher.pdf', allowed), allowed)
+        for old in ('lesson-pdf/t00-l1-summary.pdf','teacher/t01-l1-chapter.pdf','textbook/chapter-01.pdf',
+                    'lesson-pdf/t00-l2-reading.pdf','lesson-pdf/t21-l1-reading.pdf'):
+            self.resource(old)
+            for client in (self.teacher, self.board, self.pupil):
+                with client.get(self.base + old, base_url=self.host) as response:
+                    self.assertEqual(response.status_code, 404, old)
 
     def test_one_practice_button_and_correct_catalogue(self):
         snippet = ("get('resources-teacher.json').then(d => d || get('resources.json'));"

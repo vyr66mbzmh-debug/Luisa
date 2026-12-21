@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Quantitative Finance lesson readings v1.48
+
+[Issue #309](https://github.com/vyr66mbzmh-debug/Luisa/issues/309) replaces two reading links with a single set of complete source pages matched to each lesson. All course users can open these readings. Practice permissions stay in place.
+
 ## IGCSE teaching and revision v1.47
 
 [Issue #306](https://github.com/vyr66mbzmh-debug/Luisa/issues/306) covers the existing practice audit, 13 Hundred revision booklets, parallel Level 2 lessons and per-resource evidence.

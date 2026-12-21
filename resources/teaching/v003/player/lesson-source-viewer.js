@@ -176,7 +176,28 @@ function reset(){for(const id of timers)clearTimeout(id);timers=[];for(const ani
  renderSolutionPage(0);mountLessonMedia(slide, find);LUISA_CALCULUS.mount(slide);setupChoices();mountTeachingActivity();updateStatus();resize();
  if(slide.singlePageExercise) LUISA_EXERCISE.fitWhenReady(document.querySelector('.exercise-sheet'));
 }
-async function show(n){position=n;const [c,s]=refs[n];if(!decks.has(c)){const response=await fetch(base+`chapter-${String(c).padStart(2,'0')}.json?build=${buildRevision}`,{cache:'no-store'});if(!response.ok)throw Error('Unable to open lesson');decks.set(c,await response.json());}deck=decks.get(c);slide=deck.slides[s-1];$('slide-select').value=String(n);const url=new URL(location.href);url.searchParams.set('chapter',c);url.searchParams.set('slide',s);history.replaceState(null,'',url);LUISA_CONTROLS.updateToolbar(slide,deck.slides.length,s);document.title=slide.title+' · Luisa';const assignment=$('exercise-assignment');if(assignment){assignment.hidden=!slide.sourceAssignment;assignment.textContent=(slide.sourceAssignment||'').split('\\par ').join(' · ');}const markingNote=$('marking-note');if(markingNote)markingNote.hidden=!(slide.singlePageExercise||slide.solutionPanels);const chapterPdf=$('book-pdf');const chapterEntry=window.LUISA_TEACHING[bookKey]?.chapters.find(entry=>entry.number===c);const chapterHidden=document.documentElement.dataset.luisaEdition==='student'||((privateFinance||['further-mechanics-1','further-statistics-1'].includes(bookKey))&&!chapterEntry?.pdf);if(chapterHidden){chapterPdf.style.display='none';chapterPdf.removeAttribute('href');}else{chapterPdf.style.display='';chapterPdf.href=base+`textbook/chapter-${String(c).padStart(2,'0')}.pdf`;}const workedChapter=LUISA_CONTROLS.setChapterDocuments(base+`booklets/chapter-${String(c).padStart(2,'0')}.pdf`);$('worked-solutions').href=bookKey==='further-statistics-1'?LUISA_CONTROLS.workedPanelUrl(slide.solutionsResource,workedChapter,s,document.baseURI):(slide.solutionsResource||'');$('worked-solutions').style.display=slide.solutionsResource?'block':'none';$('chapter-select').value=String(c);reset();}
+// Each finance deck spans several lessons. Resolve the reading for the
+// current slide, including after crossing a lesson boundary or resuming.
+function updateChapterLink(c, lesson) {
+ const link = $('book-pdf');
+ link.style.display = 'none';
+ link.removeAttribute('href');
+ if (privateFinance) {
+  link.textContent = 'Lesson reading';
+  const valid = bookKey === 'quant-finance-intro'
+   ? lesson === 'T00-L1'
+   : /^T(?:0[1-9]|1[0-9]|20)-L[123]$/.test(lesson) && Number(lesson.slice(1,3)) === c;
+  if (!valid) return;
+  link.href = 'resources/teaching/v003/quant-finance/lesson-pdf/' + lesson.toLowerCase() + '-reading.pdf';
+ } else {
+  const entry = window.LUISA_TEACHING[bookKey]?.chapters.find(item=>item.number===c);
+  if (document.documentElement.dataset.luisaEdition === 'student' ||
+      (['further-mechanics-1','further-statistics-1'].includes(bookKey) && !entry?.pdf)) return;
+  link.href = base + `textbook/chapter-${String(c).padStart(2,'0')}.pdf`;
+ }
+ link.style.display = '';
+}
+async function show(n){position=n;const [c,s]=refs[n];if(!decks.has(c)){const response=await fetch(base+`chapter-${String(c).padStart(2,'0')}.json?build=${buildRevision}`,{cache:'no-store'});if(!response.ok)throw Error('Unable to open lesson');decks.set(c,await response.json());}deck=decks.get(c);slide=deck.slides[s-1];$('slide-select').value=String(n);const url=new URL(location.href);url.searchParams.set('chapter',c);url.searchParams.set('slide',s);history.replaceState(null,'',url);LUISA_CONTROLS.updateToolbar(slide,deck.slides.length,s);document.title=slide.title+' · Luisa';const assignment=$('exercise-assignment');if(assignment){assignment.hidden=!slide.sourceAssignment;assignment.textContent=(slide.sourceAssignment||'').split('\\par ').join(' · ');}const markingNote=$('marking-note');if(markingNote)markingNote.hidden=!(slide.singlePageExercise||slide.solutionPanels);updateChapterLink(c,slide.lesson);const workedChapter=LUISA_CONTROLS.setChapterDocuments(base+`booklets/chapter-${String(c).padStart(2,'0')}.pdf`);$('worked-solutions').href=bookKey==='further-statistics-1'?LUISA_CONTROLS.workedPanelUrl(slide.solutionsResource,workedChapter,s,document.baseURI):(slide.solutionsResource||'');$('worked-solutions').style.display=slide.solutionsResource?'block':'none';$('chapter-select').value=String(c);reset();}
 function resize(){if(!deck)return;if(slide.flowLayout){$('slide-frame').style.width='100%';$('slide-frame').style.height='auto';$('slide-content').style.transform='none';return;}const r=$('slide-region').getBoundingClientRect();const b=FMQ_FAITHFUL.bounds(slide,deck);const padding=getComputedStyle($('slide-region'));const availableWidth=r.width-parseFloat(padding.paddingLeft)-parseFloat(padding.paddingRight),availableHeight=r.height-parseFloat(padding.paddingTop)-parseFloat(padding.paddingBottom);const scale=Math.min(availableWidth/b.w,availableHeight/b.h);$('slide-frame').style.width=b.w*scale+'px';$('slide-frame').style.height=b.h*scale+'px';$('slide-content').style.width=b.w+'px';$('slide-content').style.height=b.h+'px';$('slide-content').style.transform=`scale(${scale})`;}
 $('previous').onclick=()=>show(Math.max(0,position-1));$('next').onclick=()=>show(Math.min(refs.length-1,position+1));$('slide-select').onchange=e=>show(Number(e.target.value));$('next-step').onclick=()=>{const activity=embeddedFrame?.contentWindow?.luisaActivity;
  if(activity && (slide.matrixActivity.wholeSlide || !nextInteraction()) && activity.advance())return;
