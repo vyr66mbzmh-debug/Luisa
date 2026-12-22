@@ -33,7 +33,7 @@ const rows={
  ]
 };
 function size(label,n){
- const step=n===10/3?1/3:n>=100?1:n>=1&&Number.isInteger(n*10)?.1:.01;
+ const step=n===10/3?1/3:n>=100&&Number.isInteger(n)?1:n>=1&&Number.isInteger(n*10)?.1:.01;
  return [label,n,step,2*n,step];
 }
 const scale=v=>10**Math.floor(Math.log10(v));
@@ -93,10 +93,88 @@ function revision(idx){
  }
 }
 export function worksheetRates(id,idx){
+ const measure=measures[id]?.[idx];if(measure)return measurePlot(id,idx,measure);
+ if(id==="3.10.24"&&idx===9)return {kind:"construction",desc:"Pressure and area",axes:true,params:[["Trial force (N)",10,1,20,1],["Trial area (m²)",1,.1,4,.1]],
+  commands:["f(x)=If(x>0,@0/x)","P=(@1,f(@1))"],bounds:[-.2,5,-1,20],independentAxes:true,readouts:[["Pressure (Pa)","f(@1)"]],
+  note:"Keep the force fixed. Compare pressure on the vertical axis for small and large contact areas."};
  if(id==='2.9.14'&&idx===4)return {kind:'construction',desc:'Inverse proportion',params:[['Trial k',1,.1,20,.1]],
   commands:['f(x)=@0/x'],axes:true,bounds:[-8,8,-6,6],note:'Move the constant of proportionality and check the behaviour close to the axes.'};
  const row=rows[id]?.[idx];if(row)return power(id,idx,row);
  if(id==='3.10.11'&&idx>=19)return speed(idx);
  if(id==='3.10.20')return convertSpeed(idx);
  if(id==='3.10.32')return revision(idx);
+}
+
+// Each row gives quantities from the prompt, an expression for the input
+// quantity, its output, and useful initial axis limits. The gradient is
+// density (mass/volume), pressure (force/area), or speed (distance/time).
+const measures={
+ '3.10.24':[
+  ['kg',[['Volume (m³)',3],['Mass (kg)',21420]],'@0','@1',4,25000],
+  ['g',[['Mass (g)',135],['Volume (cm³)',150]],'@1','@0',180,180],
+  ['g',[['Density (g/cm³)',19.5],['Volume (cm³)',18]],'@1','@0*@1',25,450],
+  ['g',[['Mass (g)',3000],['Density (g/cm³)',7.5]],'@0/@1','@0',500,3500],
+  ['N',[['Force (N)',80],['Area (m²)',10]],'@1','@0',15,100],
+  ['N',[['Pressure (Pa)',8],['Area (m²)',.25]],'@1','@0*@1',.5,3],
+  ['N',[['Force (N)',200],['Pressure (Pa)',40]],'@0/@1','@0',7,250],
+  ['kg',[['Length (m)',7],['Width (m)',5],['Height (m)',3],['Density (kg/m³)',1.3]],'@0*@1*@2','@0*@1*@2*@3',130,170],
+  ['cm',[['Force (N)',70],['Area (cm²)',20],['Extra force (N)',10],['Extra area (cm²)',10]],'@1','@0',35,100],
+  null,
+  ['kg',[['Mass 1 (kg)',1500],['Density 1 (kg/m³)',7000],['Mass 2 (kg)',1000],['Density 2 (kg/m³)',8000]],'@0/@1+@2/@3','@0+@2',.45,3000],
+  ['g',[['Density A (g/cm³)',.7],['Density B (g/cm³)',1.6],['Mass A (g)',140],['Mass B (g)',128]],'@2/@0+@3/@1','@2+@3',320,320]
+ ],
+ '3.10.26':[
+  ['g',[['Cube edge (cm)',3],['Mass (g)',62.1]],'@0^3','@1',35,80],
+  ['g',[['Radius (cm)',5],['Height (cm)',8],['Density (g/cm³)',1.25]],'pi*@0^2*@1','pi*@0^2*@1*@2',750,900],
+  ['kg',[['Radius (m)',1.2],['Mass (kg)',15000]],'4*pi*@0^3/3','@1',10,18000],
+  ['kg',[['Mass (kg)',2.6],['Density (kg/m³)',1.3],['Cross-section (m²)',.8]],'@0/@1','@0',3,4,['Length (m)','x(P)/@2']],
+  ['g',[['Length (cm)',8],['Width (cm)',4],['Density (g/cm³)',1.1],['Mass (g)',228.8]],'@3/@2','@3',250,270,['Height (cm)','x(P)/(@0*@1)']],
+  ['g',[['Cube edge (cm)',6],['Cube mass (g)',561.6],['Cylinder mass (g)',1176],['Radius (cm)',3]],'@2*@0^3/@1','@2',550,1400,['Cylinder height (cm)','x(P)/(pi*@3^2)']],
+  ['g',[['Aluminium (g)',120],['Copper (g)',380],['Aluminium (g/cm³)',2.7],['Copper (g/cm³)',8.9]],'@0/@2+@1/@3','@0+@1',110,600],
+  ['g',[['Chocolate (g/cm³)',.71],['Milk (g/cm³)',1.03],['Chocolate (ml)',50],['Milk (ml)',200]],'@2+@3','@0*@2+@1*@3',300,300],
+  ['g',[['Radius (cm)',4],['Cone height (cm)',10],['Wood (g/cm³)',1.5],['Toy (g/cm³)',6.1]],'pi*@0^2*(@1+2*@0)/3','pi*@0^2*(@1+2*@0)*@3/3',350,2100,
+   ['Metal (g/cm³)','(y(P)-pi*@0^2*@1*@2/3)/(2*pi*@0^3/3)']]
+ ],
+ '3.10.32':{
+  4:['N',[['Pressure (Pa)',60],['Area (m²)',1.5]],'@1','@0*@1',2,110],
+  5:['g',[['Mass (g)',56.84],['Density (g/cm³)',2.8]],'@0/@1','@0',25,70],
+  6:['km',[['Start (hours)',9.5],['End (hours)',11],['Distance (km)',114]],'@1-@0','@2',2,135],
+  7:['km',[['Hours',5],['Minutes',45],['Speed (km/h)',625]],'@0+@1/60','(@0+@1/60)*@2',7,4200],
+  8:['km',[['Distance (km)',492],['Speed (km/h)',220]],'@0/@1','@0',3,600,['Time (min)','60*x(P)']],
+  11:['km',[['Start (hours)',10.5],['End (hours)',12.5],['AB (km)',38],['First speed (km/h)',57],['BC (km)',108]],
+   '@1-@0-@2/@3','@4',2,140],
+  12:['g',[['Height (cm)',15],['Mass (g)',768],['Density (g/cm³)',3.2]],'@1/@2','@1',300,900,['Radius (cm)','sqrt(x(P)/(pi*@0))']]
+ }
+};
+function measurePlot(id,idx,[key,items,x,y,xMax,yMax,extra]){
+ const [a,b,k]={
+  kg:['Volume (m³)','Mass (kg)','Density (kg/m³)'],g:['Volume (cm³)','Mass (g)','Density (g/cm³)'],
+  N:['Area (m²)','Force (N)','Pressure (Pa)'],cm:['Area (cm²)','Force (N)','Pressure (N/cm²)'],
+  km:['Elapsed time (h)','Distance (km)','Speed (km/h)']
+ }[key];
+ const params=items.map(pair=>size(...pair));
+ if(key==='km'&&(idx===6||idx===11)){
+  params[0][2]=params[0][1]-.25;params[0][3]=params[0][1]+.25;params[0][4]=.05;
+  params[1][2]=params[1][1]-.25;params[1][3]=params[1][1]+.25;params[1][4]=.05;
+  if(idx===11){params[2][3]=45;params[3][2]=45}
+ }
+ if(key==='km'&&idx===7){params[0][4]=1;params[0][2]=1;params[1][4]=1;params[1][2]=0;params[1][3]=59}
+ const commands=['O=(0,0)','P=('+x+','+y+')','u=Line(O,P)'];
+ const features=['A=(x(P),0)','s=Segment(O,A)','t=Segment(A,P)'];
+ const readouts=[[a,'x(P)'],[b,'y(P)'],[k,'y(P)/x(P)']];
+ if(extra)readouts.push(extra);
+ if(key==='cm'){
+  commands.push('Q=(@1+@3,@0+@2)','v=Line(O,Q)');readouts.push(['New pressure (N/cm²)','y(Q)/x(Q)']);
+ }
+ if(id==='3.10.24'&&idx===10)commands.push('Q=(@0/@1,@0)','R=(@2/@3,@2)');
+ if(id==='3.10.24'&&idx===11)commands.push('Q=(@2/@0,@2)','R=(@3/@1,@3)');
+ if(id==='3.10.26'&&idx===5)commands.push('Q=(@0^3,@1)');
+ if(id==='3.10.26'&&idx===6)commands.push('Q=(@0/@2,@0)','R=(@1/@3,@1)');
+ if(id==='3.10.26'&&idx===7)commands.push('Q=(@2,@0*@2)','R=(@3,@1*@3)');
+ if(id==='3.10.26'&&idx===8){
+  params[2][3]=2;params[3][2]=3;
+  commands.push('Q=(pi*@0^2*@1/3,pi*@0^2*@1*@2/3)','R=P-Q');
+ }
+ return {kind:'construction',params,desc:k,axes:true,independentAxes:true,commands,features,readouts,
+  bounds:[-.08*xMax,xMax,-.08*yMax,yMax],note:'Read '+a+' horizontally and '+b+' vertically. Which quantity is represented by the gradient?'};
 }

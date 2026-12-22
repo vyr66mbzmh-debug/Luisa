@@ -100,7 +100,7 @@ export function graph(src,given={},options={}){
  const bottom=Math.min(...y),top=Math.max(...y),pad=Math.max(2,(top-bottom)*.15);
  const desc=parts.length===1?'Trace the expression':/≤|≥|<|>/.test(src)?'Compare the inequalities':'Compare the two sides';
  const note='The horizontal axis represents '+v+'. Move the vertical line to compare values.'+(ordered.some(k=>!(k in given)&&k!==v)?' The other sliders are trial values for the remaining letters.':'');
- return {kind:'construction',axes:true,desc,note,params,commands,readouts,bounds:[-range,range,bottom-pad,top+pad]};
+ return {kind:'construction',axes:true,independentAxes:true,desc,note,params,commands,readouts,bounds:[-range,range,bottom-pad,top+pad]};
 }
 
 function system(src){

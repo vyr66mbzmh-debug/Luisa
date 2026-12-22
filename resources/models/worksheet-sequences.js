@@ -19,13 +19,13 @@ function progression(a,d,n,terms,goal){
  const readouts=[['Last term',last],['Sum','@0*('+first+'+'+last+')/2']];
  if(terms)readouts.unshift(['Common difference',difference]);
  const y=goal||a+(n-1)*d,r=Math.max(2,Math.abs(y-a)*.15);
- return {kind:'construction',desc:'Arithmetic progression',params,commands,features,axes:true,readouts,
+ return {kind:'construction',desc:'Arithmetic progression',params,commands,features,axes:true,independentAxes:true,readouts,
   bounds:[-1,goal?60:n+3,Math.min(0,a,y)-r,Math.max(0,a,y)+r],
   note:'The horizontal coordinate counts terms from 1. Compare the vertical line with the position of the last term.'};
 }
 function twoTerms(i,a,j,b,n=1){
  const d=(b-a)/(j-i),last=a+(n-i)*d,r=Math.max(2,Math.abs(last-a)*.1);
- return {kind:'construction',desc:'Two known terms',axes:true,
+ return {kind:'construction',desc:'Two known terms',axes:true,independentAxes:true,
   params:[s('Term '+i,a),s('Term '+j,b),['Term number',n,1,100,1]],
   commands:['A=('+i+',@0)','B=('+j+',@1)','u: x=@2'],features:['v=Line(A,B)'],
   readouts:[['First term','@0+(1-'+i+')*(@1-@0)/'+(j-i)],['Difference','(@1-@0)/'+(j-i)],['Chosen term','@0+(@2-'+i+')*(@1-@0)/'+(j-i)]],
@@ -44,14 +44,14 @@ function constraints(idx){
   readouts.push(['First term','f(@0)'],['Required first term','g(@0)']);
   if(idx===14)readouts.push(['Trial term 50','f(@0)+49*@0']);
  }
- return {kind:'construction',desc:'Constraints on a and d',axes:true,bounds:[-10,12,-10,15],params,commands,readouts,
+ return {kind:'construction',desc:'Constraints on a and d',axes:true,independentAxes:true,bounds:[-10,12,-10,15],params,commands,readouts,
   note:'Plot d horizontally and a vertically. Look for the point at which both conditions hold.'};
 }
 function findMissing(idx){
  const d=idx===16,n=d?50:20;
  const params=[s(d?'Difference':'First term',[5,25,.6][idx-14]),size(n),s('Required sum',[860,310,1335][idx-14]),s(d?'Trial first term':'Trial difference',0)];
  const expr=d?'@1*(2*x+(@1-1)*@0)/2':'@1*(2*@0+(@1-1)*x)/2';
- return {kind:'construction',desc:'Known sum',axes:true,params,bounds:[-1,n+3,-35,100],
+ return {kind:'construction',desc:'Known sum',axes:true,independentAxes:true,params,bounds:[-1,n+3,-35,100],
   commands:['f(x)='+(d?'@3+(x-1)*@0':'@0+(x-1)*@3'),'g(x)=@2/@1','u: x=@1'],
   readouts:[['Trial sum',expr.replace('x','@3')],['Required sum','@2']],
   note:'Compare the trial progression with the horizontal line at the required mean. Where should they meet?'};
@@ -69,7 +69,7 @@ export function worksheetSequence(id,idx,src){
   return findMissing(idx);
  }
  if(id==='2.7.30'){
-  if(idx===4)return {kind:'construction',axes:true,desc:'Consecutive terms',params:[['n',1,1,10,1]],bounds:[-2,12,0,30],
+  if(idx===4)return {kind:'construction',axes:true,independentAxes:true,desc:'Consecutive terms',params:[['n',1,1,10,1]],bounds:[-2,12,0,30],
    commands:['f(x)=5*x+3','A=(@0,f(@0))'],features:['B=(@0+1,f(@0+1))'],readouts:[['Following term','f(@0+1)']],
    note:'Mark the term after the current one. How does its value change with n?'};
   if(idx===6)return twoTerms(3,11,10,32);

@@ -105,7 +105,7 @@ function series(id,src){
  const commands=data.map((x,i)=>'P_'+(i+1)+'=('+(i+1)+',@'+i+')');
  const readouts=sequence?data.slice(1,5).map((x,i)=>['Gap '+(i+1),'@'+(i+1)+'-@'+i]):
   [['Mean','('+data.map((x,i)=>'@'+i).join('+')+')/'+data.length]];
- return {kind:'construction',desc:sequence?'Plot the terms':'Explore the data',axes:true,
+ return {kind:'construction',desc:sequence?'Plot the terms':'Explore the data',axes:true,independentAxes:true,
   params:data.map((x,i)=>span((sequence?'Term ':'Value ')+(i+1),x)),commands,readouts,
   bounds:[-1,data.length+1,lo-pad,hi+pad],note:sequence?'The horizontal coordinate is the term number. Change one term and compare successive gaps.':'Each point represents a printed observation. What happens to the mean if you move one point?'};
 }
