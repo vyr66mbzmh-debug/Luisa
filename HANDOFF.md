@@ -5,12 +5,12 @@
 [Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
 
 
-<!-- LUISA-REPORT-HANDOFF v1.49 -->
-## Luisa v1.49 handoff
+<!-- LUISA-REPORT-HANDOFF v1.50 -->
+## Luisa v1.50 handoff
 
-Open Hundred Further Maths 11-38 on page 1 for the unit circle. Use Remove 10-26 for the party and page 3 Green for the histogram on the original axes. Use Remove 10-62 page 2 to compare replacement rules. In Hundred revision, the number in the heading opens topic search.
+Open the Hundred booklet number to search by skill. Try “parabola” and choose Booklet 08, Coordinates and graphs, question 15. GeoGebra lists available constructions and a blank Classic tab. The live applet needs a connection. In Pure Mathematics Year 1, Chapter 2, select the prize on slide 50.
 
-The standalone Key ideas panel remains available after the example. Multipart questions reveal the matching sections of the original grid. Check the manual row boundaries against the source before sign-off. See [issue #313](https://github.com/vyr66mbzmh-debug/Luisa/issues/313) for the release checks, outstanding calibration and physical device checks. Token counts unavailable for this release.
+[Issue #315](https://github.com/vyr66mbzmh-debug/Luisa/issues/315) records the review of the earlier classroom requirements, outstanding model coverage, worksheet readability and device checks. Cloudflare is the only requested target for this version. Account changes are outside its scope. OpenAI GPT-6 token counts were unavailable.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291
