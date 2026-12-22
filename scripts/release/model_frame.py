@@ -6,6 +6,9 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from student_server.banner import strip_install_links  # noqa: E402
+
 LESSONS = 'https://adazmq.marlboroughcollege.org'
 FILES = ('index.html', 'app.css', 'app.js', 'progressions.js', 'source-panel.js',
          'construction.js', 'studies.js', 'functions.js', 'parser.js', 'plot.js')
@@ -30,6 +33,7 @@ def stage(dist, destination):
         if name.endswith('/index.html'):
             if data.count(b'<html ') != 1 or b'luisa-session' in data:
                 raise ValueError('Expected the isolated viewer')
+            data = strip_install_links(data.decode('utf-8')).encode('utf-8')
             data = data.replace(b'<html ', f'<html data-lesson-origin="{LESSONS}" '.encode())
         path = destination / name
         path.parent.mkdir(exist_ok=True, parents=True)
