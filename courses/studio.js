@@ -3022,6 +3022,7 @@
   window.addEventListener('resize',()=>{fitStable();resizeSet()});
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
   render();
+  window.LUISA_NAVIGATION.focusLesson(main);
   document.fonts.ready.then(()=>{fitStable();resizeSet()});
   window.printBook=async worked=>{
     document.body.className='printing'+(['11-32','11-9'].includes(topic.key) || (worked && ['11-28','11-38'].includes(topic.key))?' construction':'');

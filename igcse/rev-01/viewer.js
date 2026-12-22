@@ -604,6 +604,7 @@ for(const example of examples)for(const part of example.parts){
   selectSet(target());
   status.hidden = true;
   document.body.dataset.ready = 'true';
+  window.LUISA_NAVIGATION.focusLesson(main);
 })().catch(error => {
   document.getElementById('status').textContent = 'The teaching view could not open. Reload this page or use the print editions.';
   console.error(error);

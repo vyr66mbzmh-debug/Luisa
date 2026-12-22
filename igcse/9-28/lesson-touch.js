@@ -11,6 +11,7 @@
   });
   region.style.touchAction = 'pan-y pinch-zoom';
   region.tabIndex = -1;
+  window.LUISA_NAVIGATION.focusLesson(region);
   // Once a slide control fires, Space should continue the teaching sequence.
   // Capture before its listener stops propagation; move focus after that listener.
   const returnFocus = event => {

@@ -446,6 +446,40 @@ class CourseEntrance(unittest.TestCase):
                 swipe(1, 1)
                 swipe(-1, 0)
 
+    def test_swipe_before_first_click(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        for topic in ('9-13', '11-9/?anchor=3:band0', '9-28', 'rev-08'):
+            with self.subTest(topic=topic):
+                page.goto(self.base+'igcse/'+topic+('' if '?' in topic else '/index.html'))
+                region = {'9-28':'#slide-region','rev-08':'#revision-board'}.get(topic,'#slide-content')
+                selector = '#question' if topic=='rev-08' else '#slide-select'
+                page.wait_for_function('s=>document.activeElement.matches(s)', arg=region, timeout=5000)
+                page.mouse.move(430, 360)
+                for dx, wanted in [(100,1),(-100,0),(-100,-1)]:
+                    if dx==100:
+                        start = page.locator(selector).evaluate('e=>e.selectedIndex')
+                    page.mouse.wheel(dx,0)
+                    page.wait_for_timeout(340)
+                    self.assertEqual(page.locator(selector).evaluate('e=>e.selectedIndex'),max(0,start+wanted))
+
+    def test_new_mouse_contact_during_momentum(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/9-13/')
+        turns = page.evaluate("""()=>{
+          const turns=[],handle=LUISA_NAVIGATION.pageSwipe(d=>turns.push(d));
+          const run=(t,values)=>values.forEach((deltaX,i)=>handle({
+            deltaX,deltaY:0,deltaMode:0,timeStamp:t+i*16,cancelable:false
+          }));
+          run(10,[1,33,74,145,144,190,21,29,58,64,66,66,64,61,69,65,60,54,49,45,41,38,35,32]);
+          run(405,[2,34,98,179,234,160,113,204,210,206,198,189,180,173,164,156,147,139]);
+          run(712,[3,38,113,219,170,129,200,204,200,193,183,175,166,159,150,143,135]);
+          run(1000,[-1,-11,-45,-80,-60,-30,-19,-10,-4,-2,-1]);
+          return turns;
+        }""")
+        self.assertEqual(turns,[1,1,1,-1])
+
     def test_swipe_over_controls_and_non_cancelable_momentum(self):
         page = self.browser.new_page(service_workers='block')
         self.addCleanup(page.close)
