@@ -64,10 +64,13 @@ function multiples(idx){
 function truncate(idx){
  if(idx>=15){
   const [x,y,u]=idx===15?[2.57,2.58,.01]:[.4,.4,.1];
-  return {kind:'construction',desc:'Intersect the error intervals',params:[['Truncated',x,x-u,x+u,u],['Rounded',y,y-u,y+u,u]],
-   commands:['s=Segment((@0,0),(@0+'+u+',0))','t=Segment((@1-'+u+'/2,'+u/4+'),(@1+'+u+'/2,'+u/4+'))'],
-   readouts:[['Lower bound','max(@0,@1-'+u+'/2)'],['Upper bound','min(@0+'+u+',@1+'+u+'/2)']],
-   bounds:[x-u,y+2*u,-u,u],axes:true,note:'Compare the lower segment for truncation and the upper one for rounding. Where do their horizontal ranges overlap?'};
+  // The rounded value is either this multiple or the next. Constraining
+  // this choice keeps the half-open intersection non-empty for every trial.
+  const a='@0',b='(@0+@1*'+u+'-'+u+'/2)',c='(@0+'+u+')',d='(@0+@1*'+u+'+'+u+'/2)';
+  return {kind:'construction',desc:'Intersect the error intervals',params:[['Truncated',x,x-u,x+u,u],['Rounded · 0 same, 1 next',x===y?0:1,0,1,1]],
+   commands:['s=Segment(('+a+',0),('+c+',0))','t=Segment(('+b+','+u/4+'),('+d+','+u/4+'))'],
+   readouts:[['Lower bound','('+a+'+'+b+'+abs('+a+'-'+b+'))/2'],['Upper bound','('+c+'+'+d+'-abs('+c+'-'+d+'))/2']],
+   bounds:[x-2*u,y+3*u,-u,u],axes:true,note:'Compare the lower segment for truncation with the upper one for rounding. For the printed pair '+x+' and '+y+', where do their horizontal ranges overlap?'};
  }
  const [x,u]=[[56.236,.1],[4.8793,.01],[11.0813,.1],[.38942,.001],[.288,.1],[3.671,.1],[.0975,.001],[2.58132,.01],
   [21.5,.1],[.6,.1],[31.68,.01],[.463,.001],[8.7,.1],[.03,.01],[3.04,.01]][idx];
