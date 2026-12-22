@@ -41,6 +41,9 @@ function pageSwipe(move) {
  }
  if(document.documentElement.dataset.year){
    courseStyle();
+   const menu=document.createElement('script');
+   menu.src=new URL('resources/models/menu.js',base);
+   document.head.append(menu);
    document.addEventListener('DOMContentLoaded',()=>{
      const tabs=document.querySelector('.slide-toolbar :is(#years,.year-links)');
      if(!tabs)return;

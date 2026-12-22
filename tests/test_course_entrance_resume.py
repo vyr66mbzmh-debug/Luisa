@@ -287,6 +287,69 @@ class CourseEntrance(unittest.TestCase):
                 page.click('#clear')
                 self.assertEqual(page.locator('.counter').inner_text(), f'0 / {steps}')
 
+    def test_question_models_and_blank_option(self):
+        page = self.browser.new_page(service_workers='block', has_touch=True)
+        self.addCleanup(page.close)
+        page.route('https://www.geogebra.org/**', lambda route: route.abort())
+        page.goto(self.base + 'igcse/11-9/?anchor=3:band0')
+        page.wait_for_selector('.pick[data-q="1"]')
+        page.locator('.pick[data-q="1"]').click()
+        before = page.locator('main').inner_text()
+        trigger = page.locator('a[href*="geogebra.org/classic"]').first
+        trigger.press('ArrowDown')
+        panel = page.locator('.luisa-model-menu')
+        panel.locator('button').first.wait_for()
+        self.assertIn('(b)', panel.locator('button.selected').inner_text())
+        self.assertIn('Open blank GeoGebra', panel.get_by_role('menuitem').last.inner_text())
+        self.assertEqual(panel.locator('a').get_attribute('target'), '_blank')
+        page.keyboard.press('Enter')
+        frame = page.frame_locator('dialog.luisa-construction iframe')
+        frame.locator('#controls input').first.wait_for()
+        self.assertEqual(frame.locator('#controls input').evaluate_all('a=>a.map(e=>e.valueAsNumber)'), [15,11,32])
+        frame.locator('#close').tap()
+        self.assertEqual(page.locator('main').inner_text(), before)
+        trigger.tap()
+        panel.locator('button').first.wait_for()
+        page.keyboard.press('Escape')
+        self.assertEqual(panel.count(), 0)
+        page.goto(self.base + 'igcse/9-13/')
+        out = page.evaluate(r"""async () => {
+            const {models}=await import('/resources/models/catalogue.js');
+            const {curve}=await import('/resources/models/functions.js');
+            const revision={number:'15',maths:['y=-\\frac2x','y=5-x^2','y=-2x^3']};
+            const items=models({revision});
+            const source={slide:{title:'Graphs',shapes:[
+                {transcription:{tex:'\\textbf{2(a)}\\quad \\[y=x^3+1\\]'}},
+                {answerFor:'a',transcription:{tex:'y=x+2'}}
+            ]}};
+            return [items.map(m=>m.label),curve(items[0].source).at(2),items[1].abc,
+                curve(items[2].source).at(-2),models(source).map(q=>q.label),
+                curve('x+Delete(A)'),curve('x+y'),curve('\\frac{x^2}{x+1}').at(2)];
+        }""")
+        self.assertEqual(out, [['Question 15'] * 3, -1, [-1,0,5], 16, ['Question 2(a)'], None, None, 4/3])
+
+    def test_worked_prediction_steps_before_summary(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/9-9/?slide=0')
+        page.wait_for_selector('#slide-select option', state='attached')
+        position = page.locator('#slide-select option').evaluate_all(
+            "a=>a.findIndex(e=>e.text.includes('Division and brackets')&&e.text.includes('Theory'))")
+        self.assertGreaterEqual(position, 0)
+        page.select_option('#slide-select', index=position)
+        page.click('#clear')
+        rows = page.locator('.paired-step:visible')
+        self.assertEqual(rows.count(), 0)
+        for i in range(1, 4):
+            page.click('#next-step')
+            self.assertEqual(rows.count(), i)
+            self.assertEqual(rows.nth(i-1).locator('div').first.locator('.katex').count(), 1)
+            self.assertEqual(page.locator('.teach-list li:not(.pending)').count(), 0)
+        page.click('#all')
+        self.assertGreater(page.locator('.teach-list li:not(.pending)').count(), 0)
+        page.click('#clear')
+        self.assertEqual(rows.count(), 0)
+
     def test_course_tabs_and_wheel_momentum(self):
         page = self.browser.new_page(service_workers='block')
         self.addCleanup(page.close)

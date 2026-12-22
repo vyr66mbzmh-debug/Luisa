@@ -72,10 +72,10 @@ def viewer_dependencies(root, viewer):
     else:
         paths += ['scripts/owner-wheel.js', 'student_server/randomiser-client.js',
                   'slide-ink.js', 'slide-ink-geometry.js', 'slide-ink.css', 'slide-toolbar.css']
-        folders = ['vendor/fonts']
+        folders = ['vendor/fonts', 'resources/models']
         paths += ['vendor/katex.min.js', 'vendor/katex.min.css']
         if viewer == 'revision':
-            paths += ['igcse/rev-01/viewer.js', 'igcse/rev-01/viewer.css']
+            paths += ['igcse/rev-01/viewer.js', 'igcse/rev-01/viewer.css', 'igcse/rev-01/search.js']
         if viewer == 'line':
             paths += [str(x.relative_to(root)) for x in sorted((root/'igcse/9-28').glob('*'))
                       if x.suffix in ('.js', '.css', '.png', '.svg')]

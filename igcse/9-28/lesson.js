@@ -512,6 +512,13 @@ $('#views').onclick=e=>{
  else return jump(current().num,+b.dataset.view);
  render();focusSlide();
 };
+window.LuisaLineModels=()=>{
+ const {tab,p,k,extra}=current();
+ const line=(a,label)=>({label,abc:[0,frac(a[0]),frac(a[1])],linear:true,v:'x',route:'Slide text'});
+ if(tab===1)return pairData(p).slice(0,pupilVisible?2:1).map(({a},i)=>line(a,i?'We do':'I do'));
+ if(tab===0&&!extra&&notes[p]?.[k])return [line(notes[p][k],'Explore the line')];
+ return tab===2?visibleQuestions().map(task=>({task,label:((task.level&&sheet!==47?task.colour+' ':'')+task.label).trim()})):[];
+};
 function render(){
  const {tab,set}=current();
  sheet=set;
