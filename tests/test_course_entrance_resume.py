@@ -168,6 +168,34 @@ class CourseEntrance(unittest.TestCase):
                 page.click('#clear')
                 self.assertEqual(answer.count(), 0)
 
+    def test_compact_original_answers_stay_beside_each_question(self):
+        page = self.browser.new_page()
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/9-9/index.html?practice=1.6.01')
+        page.evaluate('document.fonts.ready')
+        source = page.locator('.data-crop img').get_attribute('src')
+        answers = page.locator('.data-crop .box-working .answer:visible')
+        first = page.locator('.pick[data-q="0"]')
+        first.click()
+        self.assertEqual(answers.count(), 0)
+        first.click()
+        self.assertEqual(answers.count(), 1)
+        self.assertIn('25', answers.first.inner_text())
+        self.assertEqual(first.locator('.in-answer').count(), 0)
+        page.click('#all')
+        self.assertEqual(answers.count(), 10)
+        page.set_viewport_size({'width': 1024, 'height': 768})
+        first.click()
+        self.assertEqual(answers.count(), 10)
+        self.assertTrue(answers.evaluate_all("""xs => xs.every(el => {
+            const r=el.getBoundingClientRect(), box=el.closest('.box-working').getBoundingClientRect();
+            return r.left>=box.left-1 && r.right<=box.right+1 &&
+                r.top>=box.top-1 && r.bottom<=box.bottom+1;
+        })"""))
+        page.click('#clear')
+        self.assertEqual(answers.count(), 0)
+        self.assertEqual(page.locator('.data-crop img').get_attribute('src'), source)
+
     def test_part_reveals_keep_their_original_diagrams(self):
         page = self.browser.new_page()
         self.addCleanup(page.close)
