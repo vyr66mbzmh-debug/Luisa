@@ -67,7 +67,7 @@ function axis(label,n){
  return [label,n,Math.min(-10,2*n),Math.max(10,2*n),step];
 }
 
-function graph(src,given={},options={}){
+export function graph(src,given={},options={}){
  if(src.split('=').length>2)return;
  const parts=src.split(/[=<>≤≥≡]/),trees=parts.map(parse);
  if(!trees.every(Boolean)||trees.length>3)return;
@@ -119,7 +119,7 @@ function system(src){
   note:'Move the vertical line. Where do both equations hold for the same pair of coordinates?',bounds:[-15,15,-10,10]};
 }
 
-function arithmetic(src){
+export function arithmetic(src){
  // A mixed number is the sum of its whole and fractional parts.
  const clean=src.replace(/(\d+) +\((\d+\/\d+)\)/g,'($1+$2)').replace(/ of /g,'*').split(' = ')[0];
  const tree=parse(clean);
