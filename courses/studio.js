@@ -156,7 +156,9 @@
   }
   if(topic.key==='9-13'){
     p0.i=p0.i.map((v,i)=>i?v.replace(/\by\b/g,'x'):v.replace('>?</text>','>x</text>'));
-    const triangle=p0.i[0].slice(p0.i[0].indexOf('<svg'));
+    const triangle=p0.i[0].slice(p0.i[0].indexOf('<svg'))
+      .replace('x="111" y="116"','x="97" y="118" font-size="13"')
+      .replace('x="142" y="146"','x="142.5" y="146"');
     const tri=sample('Opposite and adjacent','Which sides change names if we move the marked angle?',[
       ['','','','Find the right angle. The hypotenuse is opposite it.'],
       ['','','','From 40°, the height $x$ is opposite and the 11 cm side is adjacent.'],
@@ -172,8 +174,14 @@
     if(d.triangle){
       const swap=n===d.lines.length;
       if(swap)art=art.replace(/<text[^>]*>40°<\/text>/,'').replace(/<path d="M83 [^>]+\/>/,'') .replace('</svg>','<path d="M235 48 A28 28 0 0 1 211 34" fill="none" stroke="#af7e33"/></svg>');
-      const tag=(x,y,label)=>'<text x="'+x+'" y="'+y+'" fill="#086665" stroke="none" font-size="12" text-anchor="middle">'+label+'</text>';
-      art=art.replace('</svg>',(n?tag(134,57,'hypotenuse'):'')+(n>1?tag(190,110,swap?'opposite':'adjacent')+tag(203,81,swap?'adjacent':'opposite'):'')+'</svg>');
+      // Project each name from its side's midpoint, even when the angle changes.
+      const [,left,base,right,top]=art.match(/M(\d+) (\d+)H(\d+)V(\d+)Z/).map(Number);
+      const midX=(left+right)/2,midY=(base+top)/2;
+      const slope=Math.atan2(top-base,right-left);
+      const tag=(x,y,label,angle=0)=>'<text transform="translate('+x+' '+y+') rotate('+angle*180/Math.PI+')" x="0" y="0" fill="#086665" stroke="none" font-size="12" text-anchor="middle" dominant-baseline="central">'+label+'</text>';
+      const hyp=n?tag(midX+12*Math.sin(slope),midY-12*Math.cos(slope),'hypotenuse',slope):'';
+      const legs=n>1?tag(midX,base-16,swap?'opposite':'adjacent')+tag(right-32,midY,swap?'adjacent':'opposite'):'';
+      art=art.replace('</svg>',hyp+legs+'</svg>');
     }
     const line=(a,on)=>'<div class="ex-line"'+(on?'':' style="visibility:hidden" aria-hidden="true"')+'>'+a.concat(a.length===3?['']:[]).map(v=>'<span>'+fmt(v)+'</span>').join('')+'</div>';
     const html='<div class="ex-lead">'+(art||'')+fmt(d.lead)+'</div><div class="ex-lines">'+(d.given?line(d.given,true):'')+d.lines.map((a,i)=>line(a,i<n)).join('')+'</div>';
@@ -1439,13 +1447,34 @@
   }
   function drawTargets(s,box,list){
     const host=main.querySelector('.data-crop');
+    // Hit boxes may overlap. Keep all focus feedback outside the artwork.
+    const heading=main.querySelector('.scratch h2');
+    const cue=document.createElement('span');
+    cue.className='target-cue';
+    heading.append(cue);
+    function indicate(){
+      const target=host.querySelector('.hit-area:focus-visible')||host.querySelector('.hit-area:hover');
+      const pick=target&&main.querySelector('.pick[data-q="'+target.dataset.q+'"]');
+      main.querySelector('.pick.indicated')?.classList.remove('indicated');
+      pick?.classList.add('indicated');
+      cue.textContent=target&&!pick&&!target.classList.contains('current')?' → '+target.getAttribute('aria-label').split(' · ')[0]:'';
+    }
     function mount(t,r,word,field=false){
+      // The five red diagrams interlock. Their selectable regions follow
+      // the original band, so the same boundaries work in Full view too.
+      if(s.p.id==='3.9.06'&&t.colour==='red'){
+        const band=s.p.layout.bands[t.band];
+        const [x,y,w,h]=[[1,8,51,31],[47,8,52,34],[22,39,50,27],[1,66,53,33],[54,65,45,34]][t.idx];
+        r={x:band.x+x*band.w/100,y:band.y+y*band.h/100,w:w*band.w/100,h:h*band.h/100};
+      }
       if(r.x==null)return;
       const button=document.createElement('button');
       button.setAttribute('aria-label',t.label+' · '+(t.colour||'Answer'));
       button.dataset.q=t.idx;button.className='hit-area'+(t.idx===s.active?' current':'')+(field?' field':'');
       button.style.cssText='left:'+(r.x-box.x)*100/box.w+'%;top:'+(r.y-box.y)*100/box.h+'%;width:'+r.w*100/box.w+'%;height:'+r.h*100/box.h+'%';
+      if(s.p.id==='3.9.06'&&t.idx===1)button.style.clipPath='polygon(0 0,100% 0,100% 100%,52% 100%,52% 91%,0 91%,0 49%,10% 49%,10% 26%,0 26%)';
       if(word)button.innerHTML='<span class="in-answer">'+fmt(word)+'</span>';
+      for(const event of ['pointerenter','pointerleave','focus','blur'])button.addEventListener(event,indicate);
       host.append(button);
     }
     for(const t of list){

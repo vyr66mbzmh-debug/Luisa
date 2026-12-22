@@ -33,6 +33,52 @@ class CourseEntrance(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.browser.close(); cls.playwright.stop(); cls.server.shutdown(); cls.server.server_close()
+    def test_triangle_names_follow_midpoints(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/9-13/index.html?slide=1')
+        page.click('#clear')
+        for step in range(1, 7):
+            page.click('#next-step')
+            if step not in (2, 6):
+                continue
+            names = page.locator('.example svg text[transform]').evaluate_all(
+                """tags=>Object.fromEntries(tags.map(t=>{
+                    const m=t.transform.baseVal.consolidate().matrix;
+                    return [t.textContent,[m.e,m.f]];
+                }))""")
+            base, upright = ('adjacent', 'opposite') if step == 2 else ('opposite', 'adjacent')
+            self.assertEqual(names[base][0], (50+235)/2)
+            self.assertEqual(names[upright][1], (20+125)/2)
+            x, y = names['hypotenuse']
+            self.assertAlmostEqual((x-142.5)*185-(y-72.5)*105, 0, delta=.01)
+
+    def test_original_selection_leaves_artwork_unchanged(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/11-9/index.html?page=3')
+        page.click('#colours .red')
+        page.click('#clear')
+        page.evaluate('document.fonts.ready')
+        for mode in ('band', 'full'):
+            if mode == 'full':
+                page.click('#view')
+            crop = page.locator('.data-crop')
+            before = crop.screenshot()
+            target = crop.locator('.hit-area[data-q="1"]')
+            target.hover()
+            self.assertEqual(page.locator('.pick.indicated').get_attribute('data-q'), '1')
+            target.click()
+            target.click()
+            crop.locator('.hit-area[data-q="0"]').focus()
+            self.assertEqual(page.locator('.pick[aria-pressed=true]').get_attribute('data-q'), '1')
+            self.assertTrue(before == crop.screenshot(), mode)
+            # Tap inside (c) where the previous (b) rectangle extended over it.
+            box = crop.locator('.hit-area[data-q="2"]').bounding_box()
+            page.mouse.click(box['x']+.6*box['width'], box['y']+.6*box['height'])
+            self.assertEqual(page.locator('.pick[aria-pressed=true]').get_attribute('data-q'), '2')
+            page.click('#clear')
+
     def test_student_finance_reading_survives_chapter_restriction(self):
         context = self.browser.new_context(service_workers='block')
         self.addCleanup(context.close)
