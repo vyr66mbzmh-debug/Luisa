@@ -60,3 +60,35 @@ export function percentages(raw,label){
   ['f(x)=If(x>=0,@0*(1+@1/100)^x)','P=(@2,f(@2))'],[['After selected period','f(@2)'],...years.slice(1).map(k=>['Year '+k,'f('+k+')'])],
   max+1,1.3*amount*Math.max(1,(1+r/100)**max),'Move along the horizontal axis one period at a time. Compare each change with the previous one.');
 }
+
+// Parse the horizontal two-row class tables before general algebra extraction.
+export function groupedTable(text,label){
+ const table=text.replaceAll('\\!','').match(/\\begin\{array\}\{[^}]+\}([^]*?)\\\\\\hline\\text\{Frequency\}([^]*?)\\end\{array\}/);
+ if(!table)return [];
+ const pairs=table[1].split('&').slice(1).map(x=>x.trim().match(/^(\d+)-(\d+)$/));
+ const counts=table[2].split('&').slice(1).map(Number);
+ if(!pairs.length||pairs.some(x=>!x)||counts.length!==pairs.length||!counts.every(Number.isFinite))return [];
+ const bins=pairs.map((x,i)=>[+x[1],+x[2],counts[i]]);
+ if(/histogram/i.test(text))return [{label,kind:'histogram',desc:'Class widths and frequencies',bins}];
+ const cumulative=/cumulative frequency/i.test(text);
+ if(!cumulative&&!/mean/i.test(text))return [];
+ const params=[],commands=[],readouts=[],features=[];
+ const total=counts.reduce((a,b)=>a+b,0);
+ const sum=[],products=[];
+ if(cumulative)commands.push('A=('+bins[0][0]+',0)');
+ for(const [i,[a,b,v]] of bins.entries()){
+  params.push([a+' to '+b,v,0,2*v,1]);
+  sum.push('@'+i);
+  products.push((a+b)/2+'*@'+i);
+  const y=cumulative?sum.join('+'):'@'+i;
+  commands.push('BCDEFGHI'[i]+'=('+(cumulative?b:(a+b)/2)+','+y+')');
+  readouts.push([cumulative?'Up to '+b:'Midpoint × frequency at '+(a+b)/2,cumulative?y:products[i]]);
+ }
+ if(cumulative)commands.push('s=Polyline('+'ABCDEFGHI'.slice(0,bins.length+1).split('').join(',')+')');
+ else{
+  readouts.push(['Mean estimate','('+products.join('+')+')/('+sum.join('+')+')']);
+  features.push('l: x=('+products.join('+')+')/('+sum.join('+')+')');
+ }
+ return [{label,kind:'construction',desc:cumulative?'Cumulative frequency':'Grouped mean',params,commands,features,readouts,
+  axes:true,independentAxes:true,bounds:[bins[0][0]-2,bins.at(-1)[1]+2,-1,cumulative?total*1.25:Math.max(...counts)*1.6]}];
+}

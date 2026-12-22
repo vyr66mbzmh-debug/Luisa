@@ -23,7 +23,7 @@ import {dynamics} from './dynamics.js';
 import {fromDiagram} from './diagrams.js';
 import {loci} from './loci.js';
 import {sequences} from './progressions.js';
-import {percentages,tableModel} from './comparisons.js';
+import {percentages,groupedTable,tableModel} from './comparisons.js';
 import {vectors,polar} from './vectors.js';
 import {shapes} from './shape-text.js';
 import {statModels} from './stat-source.js';
@@ -102,7 +102,8 @@ function classroom(ig,previous){
   if(equations?.length)return assigned(equations,label,source,{...extra,diagram:picture});
   const special=coordinateTask(code,source)||linkedContext(code,source);
   if(special)return assigned([special],label,source,{...extra,...picture?{diagram:picture}:{}});
-  const table=tableModel(extra.table,source,label);
+  const grouped=groupedTable(source,label);
+  const table=grouped.length?grouped:tableModel(extra.table,source,label);
   const change=code==='10-16'?percentages(source,label):[];
   const sequence=sequences(source,label,code);
   const compass=code==='11-32'?loci(source,label):[];

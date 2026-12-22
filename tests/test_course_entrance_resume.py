@@ -436,7 +436,7 @@ class CourseEntrance(unittest.TestCase):
         self.addCleanup(page.close)
         page.route('https://www.geogebra.org/**', lambda r: r.abort())
         page.goto(self.base + 'resources/models/index.html')
-        data = page.evaluate("""async () => {
+        data = page.evaluate(r"""async () => {
             const {models}=await import('./catalogue.js');
             const {discovery}=await import('./discovery.js');
             const {prompts}=await import('./discovery-data.js');
@@ -447,6 +447,9 @@ class CourseEntrance(unittest.TestCase):
                 const slide=(await (await fetch(url)).json()).slides[n-1];
                 return models({slide,pure:true,title:slide.title});
             };
+            const {groupedTable}=await import('./comparisons.js');
+            const source=String.raw`\begin{array}{l|ccc}\text{Height (cm)}&0\!-\!5&5\!-\!8&8\!-\!10\\\hline\text{Frequency}&15&24&18\end{array}`;
+            const study=t=>groupedTable(t+' '+source,'We do')[0];
             const bars=Object.entries(prompts).filter(([,a])=>a[0]==='bins').map(([key])=>{
                 const j=key.indexOf('/');
                 return discovery(key.slice(0,j),key.slice(j+1))[0].bins;
@@ -455,13 +458,18 @@ class CourseEntrance(unittest.TestCase):
             const choices=sketches.map(m=>m.figures.join());
             const pic=question(sketches[1],{byId:{'given-a':'data:image/png;base64,AA==',
                 'given-b':'data:image/png;base64,AQ=='}});
-            return {bars,choices,second:pic?.src,pairs:pairs.map(m=>m.commands.slice(0,3)),
+            return {classes:study('Draw a histogram').bins,
+                totals:study('Cumulative frequency').commands,
+                products:study('Estimate the mean').readouts,bars,choices,second:pic?.src,pairs:pairs.map(m=>m.commands.slice(0,3)),
                 scatter:starter.find(m=>m.desc==='Line of best fit')?.commands,
                 paths:sketches.every(m=>m.commands.some(x=>x.includes('Curve('))),
                 safe:sketches.concat(starter,pairs).every(m=>m.commands.every(validCommand)),
                 unknown:models({slide:{id:'test-only',title:'Trigonometry',
                     shapes:[{transcription:{tex:'Explore the topic.'}}]}}).length};
         }""")
+        self.assertEqual(data['classes'], [[0, 5, 15], [5, 8, 24], [8, 10, 18]])
+        self.assertIn('D=(10,@0+@1+@2)', data['totals'])
+        self.assertEqual(data['products'][1][1], '6.5*@1')
         self.assertIn([[0, 2, 8], [2, 6, 8], [6, 10, 12]], data['bars'])
         for bars in data['bars']:
             self.assertTrue(all(a < b and f >= 0 for a, b, f in bars))

@@ -37,8 +37,12 @@ export function patterns(raw,label,code){
   if(t.includes('sqrt[4]{{y}^{3}}'))return compare('Compare indices','3*(3/2)-x','-2*(2+3/4)');
   if(t.includes('sqrt[3]{64{x}'))return compare('Cube roots','(64*x^2)^(1/3)','4*abs(x)^(2/3)');
   if(t.includes('sqrt[3]{64x}'))return compare('Powers of products','(64*x)^(-2/3)/(27*x^2/8)^(2/3)','1/(36*x^2)');
-  if(t.includes('2.35\\times')||t.includes('billion')||t.includes('Put these lengths')||t.includes('Put these masses')){
-   const [name,values]=t.includes('2.35\\times')?['Millions',[2.35,7.1]]:t.includes('billion')?['Billions',[100,400,13.51]]:t.includes('lengths')?['Metres',[.5,60,.65,.56]]:['Grams',[3.3,.32,23,.233]];
+  if(t.includes('population of Wales'))return build('Annual cost per person',
+   [['People (millions)',3.14,.01,10,.01],['Budget (£ billions)',8,0,20,.01]],
+   ['f(x)=1000*@1/x','l: x=@0'],[['Pounds per person','f(@0)'],['Nearest pound','round(f(@0))']],
+   [0,10,0,6000],['P=(@0,f(@0))']);
+  if(t.includes('2.35\\times')||t.includes('100 billion')||t.includes('Put these lengths')||t.includes('Put these masses')){
+   const [name,values]=t.includes('2.35\\times')?['Millions',[2.35,7.1]]:t.includes('100 billion')?['Billions',[100,400,13.51]]:t.includes('lengths')?['Metres',[.5,60,.65,.56]]:['Grams',[3.3,.32,23,.233]];
    const unit=t.includes('lengths')?['m','mm','km','cm']:t.includes('masses')?['g','kg','kg','g']:null;
    const factors=t.includes('lengths')?[1,.001,1000,.01]:t.includes('masses')?[1,1000,1000,1]:values.map(()=>1);
    return build(name,values.map((v,i)=>[(i+1)+' · '+(unit?.[i]||name),v/factors[i],0,2*v/factors[i],v/factors[i]/100]),values.map((v,i)=>'s'+i+'=Segment((0,'+i+'),(@'+i+'*'+factors[i]+','+i+'))'),values.map((v,i)=>[name+' '+(i+1),'@'+i+'*'+factors[i]]),[-.1*Math.max(...values),1.2*Math.max(...values),-1,values.length]);
