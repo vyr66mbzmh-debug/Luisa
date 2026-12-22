@@ -1,52 +1,50 @@
-'use strict';
-const frame=$('#lesson'), slider=$('input'), play=$('#play'), stage=$('main');
+import {canvas,c,begin,end,box,label,safe,crew,approach,concrete,spotlight,tag,signature,
+        agent,burst,oval,line,path,glove,star,texture,randomPaint,fleck,progress,ease,mix,
+        ink,gold,paper,mint,black,crimson,outline} from './art.js';
+const {sin,PI,max,min}=Math;
 const lengthSec=23;
 const sceneTime=seconds=>Math.min(seconds,20);
-let time=0, last, playing=false, sound=true, ac, raf, prize, W,H,scale,left,offsetY,base,px,py,pw,ph,signY;
-function findPrize(){
- const doc=frame.contentDocument;
- const it=doc.createTreeWalker(doc.body,4);
- let node;
- while(node=it.nextNode()){
-  let index=node.data.indexOf('US$1 million');
-  if(index<0||!node.parentElement.closest('.lesson-image-prose'))continue;
-  const mid=node.splitText(index);mid.splitText(12);
-  prize=doc.createElement('span');prize.style.cssText='display:inline-block;white-space:nowrap';
-  mid.replaceWith(prize);prize.append(mid);
-  let style=doc.createElement('style');style.textContent='#automatic-offline-status{display:none!important}';
-  doc.head.append(style);return true
- }
-}
+const signatureImage=new Image();
+signatureImage.src=new URL('stencil.png',import.meta.url);
+const stencil=signatureImage.decode().then(preparePrint).catch(error=>console.warn('Stencil unavailable',error));
+const ready=Promise.all([loadMusic(),stencil,document.fonts.ready]);
+
+// Keep the real slide in place under the transparent top layer. The audio clock
+// gives the music, action and final peel a shared pause and resume point.
+export async function start({stage,prize,ac,signal}){
+ const [buffer]=await ready;
+ if(signal.aborted)return;
+ const frame=document.body;
+ const {transform,opacity}=frame.style;
+ let time=0,finishSeconds=0,raf,W,H,scale,left,offsetY,px,py,pw,ph,signY;
 function size(){
- W=stage.clientWidth;H=stage.clientHeight;base=min(W/1080,H/656,1);
- frame.style.width=W/base+'px';frame.style.height=H/base+'px';
+ if(signal.aborted)return;
+ W=stage.clientWidth;H=stage.clientHeight;
+ frame.style.transform='none';
  scale=min(W/1440,H/810);left=(W-scale*1440)/2;offsetY=(H-scale*810)/2;
  let dpr=min(window.devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
  c.setTransform(dpr,0,0,dpr,0,0);c.lineJoin='round';c.lineCap='round';
- if(prize){measure();draw();requestAnimationFrame(()=>{measure();draw()})}
-}
-function measure(){
- let r=prize.getBoundingClientRect();px=(r.left+r.width/2)*base;py=(r.top+r.height/2)*base;pw=r.width*base;ph=r.height*base;
- let bottom=Math.max(...Array.from(frame.contentDocument.querySelectorAll('.lesson-image-prose'),a=>a.getBoundingClientRect().bottom*base));
- signY=Math.min(H-W*.048,Math.max(bottom+W*.067,H*.78))
+ const r=prize.getBoundingClientRect();
+ px=r.left+r.width/2;py=r.top+r.height/2;pw=r.width;ph=r.height;
+ const bottom=Math.max(...Array.from(document.querySelectorAll('.lesson-image-prose'),a=>a.getBoundingClientRect().bottom));
+ signY=Math.min(H-W*.048,Math.max(bottom+W*.067,H*.78));
+ draw();
 }
 function draw(){
- if(!prize)return;
  let t=sceneTime(time),zoom=ease(t,.42,1.91)*(1-ease(t,17.75,19.48)),fog=ease(t,.94,1.85)*(1-ease(t,17.8,19.39));
  let cx=mix(px,W/2,zoom),cy=mix(py,offsetY+300*scale,zoom),w=mix(pw,458*scale,zoom),z=w/pw;
- frame.style.transform='translate('+(cx-z*px)+'px,'+(cy-z*py)+'px) scale('+z*base+')';
- prize.style.opacity=t>1.84?'0':'1';
+ frame.style.transform='translate('+(cx-z*px)+'px,'+(cy-z*py)+'px) scale('+z+')';
+ const focus=ease(t,.58,1.10)*(1-ease(t,1.86,1.97));
+ frame.style.opacity=1-focus;
+ prize.style.opacity=t>1.30?'0':'1';
  c.clearRect(0,0,W,H);
+ if(focus>0){
+  c.save();c.globalAlpha=focus*(1-ease(t,1.18,1.45));
+  box(cx-w*.56,cy-ph*z*.57,w*1.12,ph*z*1.14,7,'#ffdb80');
+  label('US$1 million',cx,cy+1,w*.177,'#142238','normal','Lesson');c.restore();
+ }
  if(t<.95){begin(cx,cy);box(-w*.52,-ph*z*.56,w*1.04,ph*z*1.12,7,'rgba(255,190,40,'+(.3*ease(t,0,.32))+')');end()}
  begin(left,offsetY,0,scale);
- if(t<.46){
- c.globalAlpha=1-ease(t,0,.46);
- let room=(H-Math.max(0, ...Array.from(frame.contentDocument.querySelectorAll('.lesson-image-prose'),a=>a.getBoundingClientRect().bottom*base)))/scale;
- let f=min(.98,room/349);
- if(f>.26){begin(720,(H-offsetY)/scale+ease(t,0,.46)*295,0,f);
- for(let i=0;i<3;i++)agent(i,(i-1)*426,i===1?-153:-131,i===1?1.06:.89,(i-1)*-.16,2.1,i,0,0,i===2?-1:1);
- end()}
- }
  if(fog>0){
  c.globalAlpha=fog;spotlight(t);
  if(t>=1&&t<12.8){
@@ -55,6 +53,10 @@ function draw(){
  crew(t)
  }
  concrete(t)
+ }
+ if(t<2.27){
+  c.globalAlpha=1;
+  approach(t,(cx-left)/scale,(cy-offsetY)/scale,w/scale,(H-offsetY)/scale);
  }
  end();
  if(t>=12){
@@ -86,10 +88,10 @@ function draw(){
  if(t>17.5&&t<18.06)burst(1150,205,'TA-DA!',.12,mint,.66)
  }end()
  }
- if(!stampBox.hidden)finishArt(finishSeconds);
+ if(time>=lengthSec)finishArt(finishSeconds,W,H);
 }
 function tone(freq,until,duration=.11,type='sine',vol=.05){
- if(!ac||!sound||ac.state!=='running')return;
+ if(ac.state!=='running')return;
  let now=ac.currentTime,osc=ac.createOscillator(),g=ac.createGain();
  osc.frequency.setValueAtTime(freq,now);osc.frequency.exponentialRampToValueAtTime(until,now+duration);
  osc.type=type;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(vol,now+.007);g.gain.exponentialRampToValueAtTime(.0001,now+duration);
@@ -108,56 +110,61 @@ function fx(old,t){
  cue(16.61,453,245,.24);cue(17.37,880,880,.29);cue(17.51,1320,1320,.45);cue(17.76,550,116,.44);
  
 }
-function stamp(n){return '0:'+String(Math.floor(n)).padStart(2,'0')}
-function seek(seconds){
- time=max(0,min(seconds,lengthSec));if(time<lengthSec&&!stampBox.hidden)clearStamp();slider.value=time;$('#elapsed').textContent=stamp(time);
- play.textContent=playing?'Ⅱ Pause':time>=lengthSec?'↻ Replay':time>0?'▶ Resume':'▶ Play';draw()
+function tick(){
+ if(signal.aborted || stage.dataset.state!=='playing')return;
+ const now=max(0,ac.currentTime-clockStart), next=min(lengthSec,now);
+ fx(sceneTime(time),sceneTime(next));
+ if(time<lengthSec && next===lengthSec)finishSound(ac);
+ time=next;
+ finishSeconds=max(0,now-lengthSec);
+ draw();
+ if(finishSeconds>=2.7){
+  stage.dataset.state='finished';
+  ac.suspend();
+  return;
+ }
+ raf=requestAnimationFrame(tick);
 }
-// Transport shared by the animation, sound effects and lesson cue.
-// The packaged cue is the 23-second passage starting at 20.5s in the supplied track.
-let buffer=null,source=null,mixBus=null,clockStart=0;
-function stopMusic(){
- if(source){source.stop();source.disconnect();source=null}
- if(mixBus){mixBus.disconnect();mixBus=null}
+stage.append(canvas);
+document.documentElement.classList.add('quiet-job-active');
+signal.addEventListener('abort',()=>{
+ cancelAnimationFrame(raf);
+ canvas.remove();canvas.width=0;
+ document.documentElement.classList.remove('quiet-job-active');
+ frame.style.transform=transform;frame.style.opacity=opacity;prize.style.opacity='';
+},{once:true});
+window.addEventListener('resize',size,{signal});
+const observer=new ResizeObserver(size);
+observer.observe(prize);
+signal.addEventListener('abort',()=>observer.disconnect(),{once:true});
+stage.addEventListener('playbackchange',()=>{
+ cancelAnimationFrame(raf);
+ tick();
+},{signal});
+size();
+const clockStart=ac.currentTime;
+if(buffer)startMusic(ac,buffer,clockStart);
+tick();
 }
 async function loadMusic(){
  try{
-  const response=await fetch('cue.mp3');
+  const response=await fetch(new URL('cue.mp3',import.meta.url));
   if(!response.ok)throw Error('Cue unavailable');
-  buffer=await new OfflineAudioContext(1,1,44100).decodeAudioData(await response.arrayBuffer());
- } catch {
-  $('#failure').textContent='Music unavailable. The animation can still play.';
+  return await new OfflineAudioContext(1,1,44100).decodeAudioData(await response.arrayBuffer());
+ }catch(error){
+  console.warn('Music unavailable. The animation can still play.',error);
  }
- play.disabled=false;play.focus();
 }
-function startMusic(){
- stopMusic();
- if(!ac)return;
- clockStart=ac.currentTime-time;
- mixBus=ac.createGain();mixBus.gain.value=.20;mixBus.connect(ac.destination);
- if(!buffer)return;
- const g=ac.createGain(),now=ac.currentTime,remain=lengthSec-time;
- g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.85,now+min(.045,remain*.25));
- g.gain.setValueAtTime(.85,now+max(remain-.72,remain*.25));g.gain.linearRampToValueAtTime(0,now+remain);
- source=ac.createBufferSource();source.buffer=buffer;source.connect(g);g.connect(ac.destination);
- source.start(now,time,remain)
+// The packaged cue is the 23-second passage starting at 20.5s in the supplied track.
+function startMusic(ac,buffer,now){
+ const g=ac.createGain();
+ g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.85,now+.045);
+ g.gain.setValueAtTime(.85,now+lengthSec-.72);g.gain.linearRampToValueAtTime(0,now+lengthSec);
+ const source=ac.createBufferSource();
+ source.buffer=buffer;source.connect(g);g.connect(ac.destination);
+ source.start(now,0,lengthSec);
 }
-function pause(){playing=false;cancelAnimationFrame(raf);stopMusic();seek(time)}
-function tick(now){
- const running=sound&&source&&ac?.state==='running';
- let n=min(lengthSec,running?max(time,ac.currentTime-clockStart):time+max(0,now-last)/1000);last=now;
- fx(sceneTime(time),sceneTime(n));playing=n<lengthSec;seek(n);
- if(playing)raf=requestAnimationFrame(tick);else {stopMusic();pressStamp()}
-}
-function enableAudio(){if(sound&&window.AudioContext){ac??=new AudioContext();ac.resume().catch(()=>{})}}
-play.onclick=()=>{
- if(playing)return pause();enableAudio();if(time>=lengthSec){clearStamp();time=0;}playing=true;
- if(sound)startMusic();last=performance.now();raf=requestAnimationFrame(tick)
-};
 // After the music, draw in a local coordinate system at the foot of the slide.
-const stampBox=$('#imprint');
-let stampStart=0,stampFrame=0,finishSeconds=0,finishBus=null;
-const signatureImage=$('#imprint img');
 let paintMask,plate,inkMist;
 function preparePrint(){
  // The actual source pixels define both the holes in the card and the ink below.
@@ -225,7 +232,7 @@ function sheet(s,amount){
   c.drawImage(inkMist,-176,-72,352,144);c.drawImage(paintMask,-145,-55);c.drawImage(paintMask,-145,-55);c.restore()
  }
 }
-function finishArt(s){
+function finishArt(s,W,H){
  if(!paintMask)return;
  const unit=min(max(146,W*.21),H*.34,392)/352;
  const x=W-max(16,W*.048)-unit*183, y=H-unit*87-max(6,H*.012);
@@ -254,12 +261,8 @@ function finishArt(s){
  }
  end()
 }
-function silenceFinish(){
- if(finishBus){finishBus.disconnect();finishBus=null}
-}
-function finishSound(){
- if(!sound||!ac)return;
- finishBus=ac.createGain();finishBus.connect(ac.destination);
+function finishSound(ac){
+ const finishBus=ac.createGain();finishBus.connect(ac.destination);
  const start=ac.currentTime;
  function note(at,high,low,span,level){
   const o=ac.createOscillator(),g=ac.createGain(),t=start+at;
@@ -283,39 +286,3 @@ function finishSound(){
  const pop=2.46;
  note(pop,885,174,.132,.29);note(pop+.008,485,110,.17,.18);hiss(pop,.035,1780,.11)
 }
-function clearStamp(){
- cancelAnimationFrame(stampFrame);stampBox.hidden=true;finishSeconds=0;silenceFinish()
-}
-function pressStamp(){
- clearStamp();stampBox.hidden=false;stampStart=performance.now();
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){finishSeconds=3;draw();return}
- finishSound();
- function animate(now){
-  finishSeconds=(now-stampStart)/1000;draw();
-  if(finishSeconds<2.7)stampFrame=requestAnimationFrame(animate);
-  else silenceFinish()
- }
- stampFrame=requestAnimationFrame(animate)
-}
-$('#audio').onclick=()=>{sound=!sound;$('#audio').textContent='Sound '+(sound?'on':'off');enableAudio();if(!sound){stopMusic();silenceFinish()}else if(playing)startMusic()};
-$('#reset').onclick=()=>{pause();seek(0)};
-slider.oninput=()=>{const n=+slider.value;pause();seek(n);if(time===lengthSec){enableAudio();pressStamp()}};
-
-function dismiss(move=0){
- pause();clearStamp();parent.postMessage({quietJob:'close',move},location.origin);
-}
-$('#return').onclick=()=>dismiss();
-document.onkeydown=e=>{
- if(e.code==='Space'&&!e.repeat&&e.target.tagName!=='BUTTON'){e.preventDefault();play.click()}
- if(e.key==='Escape')dismiss();
- if(e.target!==slider&&['ArrowLeft','ArrowRight'].includes(e.key))dismiss(e.key==='ArrowLeft'?-1:1);
-};
-window.addEventListener('pagehide',()=>{pause();clearStamp();ac?.close()});
-window.onresize=size;size();seek(0);
-let tries=0,check=setInterval(async()=>{
- if(++tries>220){clearInterval(check);$('#status').textContent='Could not load slide 50. Return to the lesson and try again.';return}
- if(findPrize()){
- clearInterval(check);await frame.contentDocument.fonts.ready;size();$('#status').hidden=true;await signatureImage.decode();preparePrint();await loadMusic();
- new ResizeObserver(()=>{measure();draw()}).observe(prize)
- }
-},75);

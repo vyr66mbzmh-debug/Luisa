@@ -5,12 +5,12 @@
 [Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
 
 
-<!-- LUISA-REPORT-HANDOFF v1.51 -->
-## Luisa v1.51 handoff
+<!-- LUISA-REPORT-HANDOFF v1.52 -->
+## Luisa v1.52 handoff
 
-Use the GeoGebra button and choose a question. In Hundred, try the cosine rule with sides 5 and 8 and the included angle 120°. In Pure Mathematics Year 1, try Exercise 12J and switch between the six gradient sketches. Choose Open blank GeoGebra for a fresh workspace.
+In Pure Mathematics Year 1, Chapter 2, try the GeoGebra menu on slide 8 and the dotted prize on slide 50. Hold the animation for one second to restore the lesson, even when paused. The signed-in name and sign-out action share the lesson toolbar.
 
-[Issue #317](https://github.com/vyr66mbzmh-debug/Luisa/issues/317) records the source and browser checks and the Cloudflare and ADA publication results. The Magic Mouse first-click check remains deferred. No login migration is included. Token counts unavailable. Usage is recorded separately for issue #317.
+[Issue #320](https://github.com/vyr66mbzmh-debug/Luisa/issues/320) records the catalogue, embedded activity and browser checks and the Cloudflare and ADA results. Pearson activities require a connection. Physical board acceptance and the deferred Magic Mouse first click remain separate. No login migration is included. Token counts unavailable. See issue #320 for usage evidence.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291

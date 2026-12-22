@@ -1,3 +1,4 @@
+import {questionParts} from './question-parts.js';
 import {resolve} from './source.js';
 import {inputs,indices} from './inputs.js';
 import {chapter,supplied} from './topics.js';
@@ -471,7 +472,7 @@ function available(d){
 export function models(d){
  const ig=d.ig;
  const hidePartner=ig?.s.label==='I do · We do'&&ig.s.n<ig.s.p.i.length;
- return resolve(d,available(d),extract).filter(m=>!hidePartner||!m.label.startsWith('We do')).map(m=>{
+ return questionParts(d,resolve(d,available(d),extract).filter(m=>!hidePartner||!m.label.startsWith('We do')).map(m=>{
   if(m.kind==='circle'&&ig?.s.original){
    m.derived=true;
 
@@ -482,5 +483,5 @@ export function models(d){
    if(!['Slide text','Teaching example'].includes(m.route)&&m.idx!=null)m.desc='Explore the graph';
   }
   return m;
- });
+ }));
 }

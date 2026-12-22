@@ -2,6 +2,13 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.51 -->
+## Luisa v1.51 handoff
+
+Use the GeoGebra button and choose a question. In Hundred, try the cosine rule with sides 5 and 8 and the included angle 120°. In Pure Mathematics Year 1, try Exercise 12J and switch between the six gradient sketches. Choose Open blank GeoGebra for a fresh workspace.
+
+[Issue #317](https://github.com/vyr66mbzmh-debug/Luisa/issues/317) records the source and browser checks and the Cloudflare and ADA publication results. The Magic Mouse first-click check remains deferred. No login migration is included. Token counts unavailable. Usage is recorded separately for issue #317.
+
 <!-- LUISA-REPORT-HANDOFF v1.50 -->
 ## Luisa v1.50 handoff
 

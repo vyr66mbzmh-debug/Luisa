@@ -313,6 +313,37 @@ class CourseEntrance(unittest.TestCase):
                 page.click('#clear')
                 self.assertEqual(page.locator('.counter').inner_text(), f'0 / {steps}')
 
+    def test_menu_and_question_sources(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.route('https://**', lambda r: r.abort())
+        page.goto(self.base + 'lesson-viewer.html?chapter=2&slide=8')
+        page.wait_for_function('window.FMQ_TEST?.getState()?.slide?.sourceSlide===8')
+        page.locator('a[href*="geogebra.org/classic"]').first.click()
+        buttons = page.locator('.luisa-model-menu button')
+        buttons.first.wait_for(timeout=7000)
+        self.assertEqual(buttons.evaluate_all('bs=>bs.map(b=>b.firstChild.textContent)'),
+                         ['Question 3i', 'Question 3h', 'Question 4', 'Question 5'])
+        self.assertIn('6x²-7=11x', buttons.nth(0).inner_text())
+        self.assertIn('5x²-10x²=-7+x+x²', buttons.nth(1).inner_text())
+        labels = page.evaluate(r"""async ()=>{
+            const {models}=await import('/resources/models/catalogue.js');
+            const {questionParts}=await import('/resources/models/question-parts.js');
+            const slide=(await (await fetch('/resources/pure-year-1/v11/chapter-02.json')).json()).slides[8];
+            const labelled=(d,count,prompt)=>questionParts(d,Array.from({length:count},
+                ()=>({label:'Question 7',prompt}))).map(m=>m.label);
+            const data=models({slide,n:slide.sourceSlide,pure:true,title:slide.title});
+            return [data.map(m=>m.label),data[1].desc,
+                labelled({revision:{number:'7',parts:['a','b.i','b.ii']}},2),
+                labelled({},3,'7. (a) Sets (i) Integers (ii) Naturals (b) Rationals'),
+                labelled({},2,'\\begin{parts}\\item One \\item Two\\end{parts}'),
+                labelled({},1,'Find f(x) and g(y).')];
+        }""")
+        self.assertEqual(labels, [['Question 2h', 'Question 3e', 'Question 3f'], '(2x+8)²=100',
+                                  ['Question 7a', 'Question 7b(i), 7b(ii)'],
+                                  ['Question 7a(i)', 'Question 7a(ii)', 'Question 7b'],
+                                  ['Question 7a', 'Question 7b'], ['Question 7']])
+
     def test_question_models_and_blank_option(self):
         page = self.browser.new_page(service_workers='block', has_touch=True)
         self.addCleanup(page.close)
@@ -361,7 +392,7 @@ class CourseEntrance(unittest.TestCase):
                 curve(items[2].source).at(-2),models(source).map(q=>q.label),
                 curve('x+Delete(A)'),curve('x+y'),curve('\\frac{x^2}{x+1}').at(2)];
         }""")
-        self.assertEqual(out, [[['axis','x',2],['axis','y',-2.5],[0,1,0],[0,-1,0]],['Question 15'] * 3, -1, [-1,0,5], 16, ['Question 2(a)'], None, None, 4/3])
+        self.assertEqual(out, [[['axis','x',2],['axis','y',-2.5],[0,1,0],[0,-1,0]],['Question 15'] * 3, -1, [-1,0,5], 16, ['Question 2a'], None, None, 4/3])
 
     def test_contained_green_crop_keeps_its_bookmark(self):
         page = self.browser.new_page(service_workers='block')
@@ -999,3 +1030,55 @@ class CourseEntrance(unittest.TestCase):
         page.click('#clear')
         self.assertEqual(page.locator('.worksheet-ink').count(), 0)
         self.assertEqual(image.get_attribute('src'), source)
+
+    def test_single_lesson_banner_and_role_tools(self):
+        from scripts import luisa
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.set_default_timeout(5000)
+        name = 'pure1-native-viewer.html'
+        page.route(self.base + name + '*', lambda route: route.fulfill(content_type='text/html', body=html))
+        page.route(self.base + 'logout', lambda route: route.fulfill(status=204))
+        for role in ('student', 'staff', 'owner'):
+            source = (ROOT / name).read_bytes()
+            if role != 'owner':
+                source = luisa.student_content(name, source, set(), set(), ROOT, staff=role == 'staff')
+            html = luisa.banner.add_assets(source.decode()).replace('<!--luisa-account-name-->', 'LUISA TEST')
+            html = html.replace('__LUISA_SESSION_CSRF__', 'test-token')
+            if role != 'student':
+                html = html.replace('</head>', '<script id="luisa-picker-config" type="application/json">'
+                    '{"root":"./randomiser/"}</script><script defer src="student_server/randomiser-client.js"></script></head>')
+            page.goto(self.base + name + '?chapter=2&slide=50')
+            page.locator('#compact-slide').filter(has_text='50 / 50').wait_for()
+            page.evaluate('document.fonts.ready')
+            self.assertTrue(page.locator('#slide-number').is_hidden())
+            self.assertEqual(page.locator('body > header').count(), 1)
+            self.assertEqual(page.locator('.luisa-signout').count(), int(role != 'owner'))
+            self.assertEqual(page.locator('.luisa-account').count(), int(role != 'owner'))
+            self.assertEqual(page.locator('#slide-calculator').count(), int(role != 'student'))
+            self.assertEqual(page.locator('#luisa-picker-toggle').count(), int(role != 'student'))
+            for width in (1800, 1440, 1280, 1024, 768, 390, 320):
+                with self.subTest(role=role, width=width):
+                    page.set_viewport_size(dict(width=width, height=800))
+                    self.assertTrue(page.locator('header').evaluate(
+                        'h => h.scrollWidth <= h.clientWidth + 1 && h.clientHeight < 60'))
+                    if width >= 1024:
+                        self.assertTrue(page.locator('#lesson-title').evaluate('t => t.scrollWidth <= t.clientWidth + 1'))
+                    if role != 'owner':
+                        account = page.locator('header .luisa-account')
+                        self.assertTrue(account.is_visible())
+                        self.assertEqual(account.inner_text(), 'LUISA TEST')
+                        page.locator('header .luisa-signout').click(trial=True)
+                    if width == 320:
+                        # Even when the action strip scrolls, the account stays in place.
+                        for tool in page.locator('.slide-actions > :not(details), .resources summary').all():
+                            if not tool.is_disabled():
+                                tool.click(trial=True)
+                        page.locator('details.resources summary').click()
+                        page.locator('#chapter-select').click(trial=True)
+                        page.locator('details.resources summary').click()
+            if role != 'owner':
+                with page.expect_request(self.base + 'logout') as logout:
+                    page.locator('.luisa-signout').click()
+                self.assertEqual(logout.value.method, 'POST')
+                self.assertEqual(logout.value.post_data, '_csrf=test-token')

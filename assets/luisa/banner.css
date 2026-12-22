@@ -127,3 +127,30 @@ body > header.library-header.top {
 @media(max-width:500px){
   .library-toolbar:has(nav[aria-label="Courses"]) .library-actions .library-tool {width:32px;padding:3px}
 }
+
+/* The A Level slide picker already includes the current page and total. */
+@media screen {header.slide-toolbar:has(#chapter-select) #slide-number {display:none}}
+header.slide-toolbar .luisa-session:has(.luisa-account) {
+  font:500 16px system-ui,sans-serif;
+  border-left:1px solid #78909e;padding-left:16px;height:38px;
+}
+@media(min-width:761px) {
+  header.slide-toolbar:has(#chapter-select):not(.ink-active) {
+    gap:clamp(4px,2vw - 18px,12px);padding-block:3px;
+  }
+  header.slide-toolbar:has(#chapter-select):not(.ink-active) .slide-icon {
+    width:clamp(32px,3vw - 6px,42px);
+  }
+  header.slide-toolbar:has(#chapter-select) #lesson-title {font-size:clamp(16px,4vw - 26px,32px)}
+}
+@media(min-width:761px) and (max-width:1100px) {
+  header.slide-toolbar:has(#chapter-select):not(.ink-active) .luisa-logo {width:60px;height:36px}
+  header.slide-toolbar:has(#chapter-select):not(.ink-active) #slide-select {width:76px}
+}
+@media(max-width:1100px) {
+  header.slide-toolbar .luisa-session:has(.luisa-account) {font-size:14px;padding-left:6px}
+}
+@media(max-width:590px) {
+  header.slide-toolbar .luisa-session:has(.luisa-account) {font-size:12px;gap:4px!important;padding-left:3px}
+  header.slide-toolbar .luisa-session .luisa-account {display:inline;max-width:6ch}
+}

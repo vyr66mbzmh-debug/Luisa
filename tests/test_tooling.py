@@ -35,6 +35,23 @@ class ToolingAcceptance(unittest.TestCase):
                 output = app.student_content('release.json', metadata, set(), set(), ROOT, staff=staff)
                 self.assertNotIn('challengesOrigin', json.loads(output))
 
+    def test_ada_lesson_account_belongs_to_the_viewer_only(self):
+        for staff in (False, True):
+            for name in app.TEACHING_VIEWERS | {'resources/quiet-job/index.html', 'resources/models/index.html'}:
+                with self.subTest(staff=staff, name=name):
+                    source = (ROOT / name).read_bytes()
+                    page = app.student_content(name, source, set(), set(), ROOT, staff=staff)
+                    if name.startswith('resources/'):
+                        self.assertNotIn(b'luisa-session', page)
+                        self.assertNotIn(b'luisa-signout', page)
+                        continue
+                    self.assertEqual(page.count(b'luisa-signout'), 1)
+                    self.assertEqual(page.count(b'<!--luisa-account-name-->'), 1)
+                    toolbar = page.split(b'<header class="slide-toolbar">')[1].split(b'</header>')[0]
+                    self.assertIn(b'<!--luisa-account-name-->', toolbar)
+                    self.assertIn(b'class="luisa-signout"', toolbar)
+                    self.assertEqual(b'id="slide-calculator"' in toolbar, staff)
+
     def test_pages_keeps_headroom_with_identical_skill_pdfs(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
