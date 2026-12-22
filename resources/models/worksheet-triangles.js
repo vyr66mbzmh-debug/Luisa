@@ -82,6 +82,11 @@ export function worksheetTriangle(id,idx,override){
  if(id==='3.9.12'&&idx===5)return quadrilateral();
  if(id==='3.9.13'&&idx===10)return sectorTriangle();
  if(id==='3.9.13'&&idx===11)return trialSide();
+ if(id==="3.8.04"&&idx===3&&!override){
+  const m=worksheetTriangle(id,idx,["AH","units",5,20]);
+  m.note="The printed diagram mixes 5 m and 20 cm. These cannot be the leg and hypotenuse. This construction compares 5 and 20 in the same unit, as in the working.";
+  return m;
+ }
  const row=override||triangles[id]?.[idx];
  if(!row)return;
  const [mode,u,a,b,c]=row,params=[];
