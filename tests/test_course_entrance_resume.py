@@ -208,7 +208,14 @@ class CourseEntrance(unittest.TestCase):
             first.click()
             self.assertEqual(values.all_text_contents(), expected)
         page.click('#all')
-        self.assertEqual(values.count(), 12)
+        self.assertEqual(values.count(), 11)
+        self.assertEqual(values.all_text_contents().count('1 hour'), 1)
+        if page.locator('#view').inner_text() == 'Full':
+            page.click('#view')
+        page.click('#all')
+        self.assertEqual(values.count(), 22)
+        for unit in ('1 hour', '1 minute', '1 second'):
+            self.assertEqual(values.all_text_contents().count(unit), 2)
         page.click('#clear')
         self.assertEqual(values.count(), 0)
 

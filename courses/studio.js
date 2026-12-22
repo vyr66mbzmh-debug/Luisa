@@ -1554,7 +1554,7 @@
       function entry(step,col,j,answer){
         (t.plot??=[]).push({step,answer,x:(left+col*136+2)/16.84,y:(top+j*46.4+2)/11.91,w:132/16.84,h:42/11.91});
       }
-      if(i%4===3)entry(1,1,0,times[0]);
+      // The initial time is printed in (d) and (h). Fill only the three rows beneath it.
       values.forEach((v,j)=>{
         if(j||i%4!==1)entry(j+1,0,j+1,v+(i>=4&&j===2?' km':' m'));
         if(i%4===3)entry(j+1,1,j+1,times[j]);
