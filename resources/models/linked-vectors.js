@@ -110,7 +110,7 @@ function symbolic(t){
   'Move the starting point of the second arrow. Does it have to lie on the first line?',[['Offset from line','Distance(C,l)']],['l=Line(A,B)']);
 }
 export function linkedVectors(code,source,label){
- const handler={'11-41':t=>numerical(t)||symbolic(t),'11-59':divider,'11-9':t=>mast(t)||waypoint(t),'9-33':bearings,'10-9':t=>compass(t)||bearings(t),'fm-11-18':unitVectors,'fm-11-17':systems,'fm-11-38':rotation}[code];
+ const handler={'11-41':t=>numerical(t)||symbolic(t),'11-59':divider,'11-9':t=>mast(t)||waypoint(t),'9-23':hexagon,'9-33':bearings,'10-9':t=>compass(t)||bearings(t),'fm-11-18':unitVectors,'fm-11-17':systems,'fm-11-38':rotation}[code];
  if(!handler)return [];
  const t=source.replace(/<svg\b[\s\S]*?<\/svg>/g,'').replace(/[\s$]/g,'');
  const result=handler(t);
@@ -227,4 +227,18 @@ function unitVectors(t){
   ['O=(0,0)','A=(1,0)','B=(0,1)','P=(@0,@1)','u=Vector(O,A)','v=Vector(O,B)','s=Vector(O,P)'],
   [-6,6,-6,6],'Predict the images of both unit vectors before combining them to rotate P.',
   [['Rotated horizontal','x(Q)'],['Rotated vertical','y(Q)']],['C=Rotate(A,90°,O)','D=Rotate(B,90°,O)','Q=Rotate(P,90°,O)','w=Vector(O,Q)']);
+}
+
+// Construct successive sides in directions 60° apart. Giving opposite
+// sides matching lengths closes the hexagon even when adjacent sides differ.
+function hexagon(t){
+ if(!t.includes('hexagonhasfiveanglesof120'))return;
+ const m=model('Five given angles',[variable('AB and DE',4,1,5),variable('BC and EF',2,1,5),variable('CD and FA',3,1,5)],
+  ['A=(0,0)','B=(@0,0)','C=(@0+@1/2,sqrt(3)*@1/2)','D=(x(C)-@2/2,y(C)+sqrt(3)*@2/2)',
+   'E=(x(D)-@0,y(D))','F=(-@2/2,sqrt(3)*@2/2)','p=Polygon(A,B,C,D,E,F)',
+   'a=Angle(B,A,F)','b=Angle(C,B,A)','c=Angle(D,C,B)','d=Angle(E,D,C)','e1=Angle(F,E,D)'],
+  [-4,9,-1,10],'Keep the five marked angles at 120°. Compare side lengths as you vary the three controls. Which extra condition makes this hexagon regular?',
+  [['Angle at F (°)','180*acos((Distance(F,A)^2+Distance(F,E)^2-Distance(A,E)^2)/(2*Distance(F,A)*Distance(F,E)))/pi'],
+   ['AB','Distance(A,B)'],['BC','Distance(B,C)'],['CD','Distance(C,D)']],['f1=Angle(A,F,E)']);
+ m.axes=false;return m;
 }
