@@ -62,7 +62,7 @@ class ReleaseReportTests(unittest.TestCase):
         # Verify invalidation with real files in a temporary tree, without editing
         # a classroom resource or the private approval ledger.
         item = dict(slides='igcse/9-9/index.html')
-        for name in ('app-navigation.js','courses/style.css','courses/app.js',
+        for name in ('app-navigation.js','courses/course-header.css','courses/style.css','courses/app.js',
                      'courses/access.js','courses/igcse-topics.js','student_server/igcse.py', 'student_server/app.py',
                      'courses/index.html','courses/schemes.js','student_server/randomiser-client.js',
                      'vendor/fonts/test.woff2',

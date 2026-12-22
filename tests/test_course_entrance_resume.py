@@ -33,6 +33,52 @@ class CourseEntrance(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.browser.close(); cls.playwright.stop(); cls.server.shutdown(); cls.server.server_close()
+    def test_triangle_names_follow_midpoints(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/9-13/index.html?slide=1')
+        page.click('#clear')
+        for step in range(1, 7):
+            page.click('#next-step')
+            if step not in (2, 6):
+                continue
+            names = page.locator('.example svg text[transform]').evaluate_all(
+                """tags=>Object.fromEntries(tags.map(t=>{
+                    const m=t.transform.baseVal.consolidate().matrix;
+                    return [t.textContent,[m.e,m.f]];
+                }))""")
+            base, upright = ('adjacent', 'opposite') if step == 2 else ('opposite', 'adjacent')
+            self.assertEqual(names[base][0], (50+235)/2)
+            self.assertEqual(names[upright][1], (20+125)/2)
+            x, y = names['hypotenuse']
+            self.assertAlmostEqual((x-142.5)*185-(y-72.5)*105, 0, delta=.01)
+
+    def test_original_selection_leaves_artwork_unchanged(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/11-9/index.html?page=3')
+        page.click('#colours .red')
+        page.click('#clear')
+        page.evaluate('document.fonts.ready')
+        for mode in ('band', 'full'):
+            if mode == 'full':
+                page.click('#view')
+            crop = page.locator('.data-crop')
+            before = crop.screenshot()
+            target = crop.locator('.hit-area[data-q="1"]')
+            target.hover()
+            self.assertEqual(page.locator('.pick.indicated').get_attribute('data-q'), '1')
+            target.click()
+            target.click()
+            crop.locator('.hit-area[data-q="0"]').focus()
+            self.assertEqual(page.locator('.pick[aria-pressed=true]').get_attribute('data-q'), '1')
+            self.assertTrue(before == crop.screenshot(), mode)
+            # Tap inside (c) where the previous (b) rectangle extended over it.
+            box = crop.locator('.hit-area[data-q="2"]').bounding_box()
+            page.mouse.click(box['x']+.6*box['width'], box['y']+.6*box['height'])
+            self.assertEqual(page.locator('.pick[aria-pressed=true]').get_attribute('data-q'), '2')
+            page.click('#clear')
+
     def test_student_finance_reading_survives_chapter_restriction(self):
         context = self.browser.new_context(service_workers='block')
         self.addCleanup(context.close)
@@ -97,6 +143,182 @@ class CourseEntrance(unittest.TestCase):
                 self.assertTrue(page.locator('#guide').is_visible())
                 page.locator('#next').tap()
                 self.assertEqual(page.locator('#pane').inner_html(), '')
+
+    def test_unit_circle_and_discontinuities(self):
+        page = self.browser.new_page()
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/fm-11-38/index.html?slide=0')
+        frame = page.frame_locator('main iframe')
+        frame.locator('#range').select_option('720')
+        frame.locator('[data-mode=tan]').click()
+        for angle, expected in [(-270, 'undefined'), (-90, 'undefined'), (45, '1'),
+                                (90, 'undefined'), (270, 'undefined'), (360, '0')]:
+            slider = frame.locator('#slider')
+            slider.evaluate("""(s,v)=>{s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}))}""", angle)
+            value = frame.locator('#valtan').inner_text()
+            if expected == 'undefined':
+                self.assertEqual(value, expected)
+            else:
+                self.assertEqual(float(value.replace('−', '-')), float(expected))
+        self.assertGreaterEqual(frame.locator('#tracetan').get_attribute('d').count('M'), 5)
+        page.click('#clear')
+        self.assertEqual(slider.input_value(), '0')
+        frame.locator('#next').click()
+        self.assertEqual(slider.input_value(), '15')
+
+        slider.evaluate("""s=>{s.value=-120;s.dispatchEvent(new Event('input',{bubbles:true}))}""")
+        for expected in ('-120', '0'):
+            page.click('#next')
+            page.click('#previous')
+            frame.locator('#slider').wait_for()
+            self.assertEqual(frame.locator('#slider').input_value(), expected)
+            self.assertEqual(frame.locator('#range').input_value(), '720')
+            self.assertEqual(frame.locator('[data-mode=tan]').get_attribute('aria-pressed'), 'true')
+            page.click('#clear')
+
+    def test_lesson_anchor_survives_regrouping(self):
+        page = self.browser.new_page(viewport={'width': 820, 'height': 1180})
+        self.addCleanup(page.close)
+        lesson = self.base + 'igcse/10-7/index.html'
+        def owner_page(route):
+            response = route.fetch()
+            html = response.text().replace('</head>', '<meta name="igcse-access" content="owner" data-classes="R9" data-scope="public"></head>')
+            route.fulfill(response=response, body=html)
+        page.route(lesson + '*', owner_page)
+        page.goto(lesson + '?page=3')
+        title = page.locator('#slide-select option:checked').inner_text()
+        self.assertIn('p. 3', title)
+        page.set_viewport_size({'width': 1366, 'height': 768})
+        page.goto(lesson)
+        self.assertEqual(page.locator('#slide-select option:checked').inner_text(), title)
+        page.click('#more')
+        page.locator('a[href*="practice="]').first.click()
+        page.set_viewport_size({'width': 820, 'height': 1180})
+        page.click('#pupil')
+        self.assertEqual(page.locator('#slide-select option:checked').inner_text(), title)
+
+    def test_frequency_tables_reveal_only_the_blank_cells(self):
+        page = self.browser.new_page()
+        self.addCleanup(page.close)
+        for topic, sheet, count in [('10-19', '4.2.01', 45), ('10-19', '4.2.03', 25), ('9-55', '5.2.10', 54)]:
+            with self.subTest(sheet=sheet):
+                page.goto(self.base + f'igcse/{topic}/index.html?practice={sheet}')
+                if page.locator('#view').inner_text() == 'Full':
+                    page.click('#view')
+                answer = page.locator('.field .in-answer')
+                self.assertEqual(answer.count(), 0)
+                page.click('#next-step')
+                self.assertEqual(answer.count(), int(sheet == '5.2.10'))
+                page.click('#all')
+                self.assertEqual(answer.count(), count)
+                page.click('#clear')
+                self.assertEqual(answer.count(), 0)
+
+    def test_compact_original_answers_stay_beside_each_question(self):
+        page = self.browser.new_page()
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/9-9/index.html?practice=1.6.01')
+        page.evaluate('document.fonts.ready')
+        source = page.locator('.data-crop img').get_attribute('src')
+        answers = page.locator('.data-crop .box-working .answer:visible')
+        first = page.locator('.pick[data-q="0"]')
+        first.click()
+        self.assertEqual(answers.count(), 0)
+        first.click()
+        self.assertEqual(answers.count(), 1)
+        self.assertIn('25', answers.first.inner_text())
+        self.assertEqual(first.locator('.in-answer').count(), 0)
+        page.click('#all')
+        self.assertEqual(answers.count(), 10)
+        page.set_viewport_size({'width': 1024, 'height': 768})
+        first.click()
+        self.assertEqual(answers.count(), 10)
+        self.assertTrue(answers.evaluate_all("""xs => xs.every(el => {
+            const r=el.getBoundingClientRect(), box=el.closest('.box-working').getBoundingClientRect();
+            return r.left>=box.left-1 && r.right<=box.right+1 &&
+                r.top>=box.top-1 && r.bottom<=box.bottom+1;
+        })"""))
+        page.click('#clear')
+        self.assertEqual(answers.count(), 0)
+        self.assertEqual(page.locator('.data-crop img').get_attribute('src'), source)
+
+    def test_part_reveals_keep_their_original_diagrams(self):
+        page = self.browser.new_page()
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/11-28/index.html?page=14')
+        for question in (6, 8):
+            page.click('#next')
+            if question == 8:
+                page.click('#next')
+            diagram = page.locator('main .question svg')
+            original = diagram.evaluate('x=>x.outerHTML')
+            page.click('#all')
+            self.assertEqual(diagram.count(), 1)
+            self.assertEqual(diagram.evaluate('x=>x.outerHTML'), original)
+            self.assertGreater(page.locator('main .question .answer').count(), 0)
+        page.goto(self.base + 'igcse/rev-10/index.html')
+        page.select_option('#question', 'B10-1-02')
+        parts = page.locator('.part')
+        parts.nth(1).click()
+        parts.nth(1).click()
+        self.assertEqual(page.locator('.working-row').count(), 1)
+        self.assertIn('2.755', page.locator('#working').inner_text())
+        self.assertNotIn('2.745', page.locator('#working').inner_text())
+        page.click('#scheme')
+        self.assertEqual(page.locator('#pane .criterion').count(), 1)
+        parts.first.click()
+        self.assertIn('2.745', page.locator('.working-row').first.inner_text())
+        page.click('#method')
+        self.assertEqual(page.locator('#working, #pane').all_inner_texts(), ['', ''])
+
+    def test_activity_reveal_reset_and_completion(self):
+        page = self.browser.new_page()
+        self.addCleanup(page.close)
+        for topic, slide, steps in [('10-26', 0, 3), ('10-26', 1, 6), ('10-62', 3, 2), ('10-62', 4, 6)]:
+            with self.subTest(topic=topic, slide=slide):
+                page.goto(self.base + f'igcse/{topic}/index.html?slide={slide}')
+                page.frame_locator('main iframe').locator('body').wait_for()
+                page.click('#clear')
+                self.assertEqual(page.locator('.counter').inner_text(), f'0 / {steps}')
+                page.click('#next-step')
+                self.assertEqual(page.locator('.counter').inner_text(), f'1 / {steps}')
+                page.click('#all')
+                self.assertEqual(page.locator('.counter').inner_text(), f'{steps} / {steps}')
+                page.click('#clear')
+                self.assertEqual(page.locator('.counter').inner_text(), f'0 / {steps}')
+
+    def test_course_tabs_and_wheel_momentum(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        links = ['#year9', '#year10', '#year11', 'teaching-chapters.html']
+        for topic in ('9-28', '9-13', 'fm-11-38', 'rev-01'):
+            with self.subTest(topic=topic):
+                page.goto(self.base + f'igcse/{topic}/index.html')
+                selector = '#question' if topic.startswith('rev-') else '#slide-select'
+                page.wait_for_selector(selector + ' option', state='attached', timeout=10000)
+                tabs = page.locator('header nav[aria-label="Courses"] a')
+                self.assertEqual(tabs.all_text_contents(), ['Shell', 'Remove', 'Hundred', 'A Level'])
+                self.assertEqual(tabs.evaluate_all('a=>a.map(x=>x.href)'), [self.base + link for link in links])
+                self.assertEqual(page.locator('header nav[aria-label="Courses"] a[aria-current]').count(), 1)
+                for width in (1280, 820, 390, 320):
+                    page.set_viewport_size({'width':width, 'height':800})
+                    self.assertTrue(tabs.evaluate_all('''a=>a.every(x=>x.offsetWidth &&
+                        x.getBoundingClientRect().left>=0 && x.getBoundingClientRect().right<=innerWidth+1)'''))
+                page.set_viewport_size({'width':1280, 'height':800})
+                def swipe(direction, expected):
+                    # A separate wheel gesture, then momentum over the newly rendered page.
+                    page.wait_for_timeout(310)
+                    result = page.evaluate('''([direction,selector])=>{
+                        const wheel=(x,y)=>document.querySelector('main').dispatchEvent(
+                            new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaX:x,deltaY:y}));
+                        const vertical=wheel(3,70);
+                        const horizontal=[10,25,18,80,70,40,10].map(x=>wheel(x*direction,1));
+                        return [vertical, horizontal.some(Boolean), document.querySelector(selector).selectedIndex];
+                    }''', [direction, selector])
+                    self.assertEqual(result, [True, False, expected])
+                swipe(-1, 0)
+                swipe(1, 1)
+                swipe(-1, 0)
 
     def test_a_level_fallback_respects_account_access(self):
         html = (ROOT / 'courses/index.html').read_text()
@@ -260,9 +482,14 @@ class CourseEntrance(unittest.TestCase):
         page = context.new_page()
         for width, height in [(768, 1024), (820, 1180), (1366, 768)]:
             page.set_viewport_size({'width': width, 'height': height})
-            for topic, slide in [('9-33', 7), ('11-38', 4), ('9-23', 5), ('10-7', 19)]:
+            for topic, slide in [('9-33', 7), ('11-38', 4), ('9-23', 5), ('10-7', None)]:
                 with self.subTest(width=width, topic=topic):
-                    page.goto(f'{self.base}igcse/{topic}/?slide={slide}')
+                    # Compact colour groups change the slide index with viewport height.
+                    jump = 'page=6' if topic == '10-7' else f'slide={slide}'
+                    page.goto(f'{self.base}igcse/{topic}/?{jump}')
+                    if topic == '10-7':
+                        page.locator('#colours .amber').tap()
+                        self.assertEqual(page.locator('#lesson-title').inner_text(), 'Solving Compound Inequalities')
                     page.evaluate('document.fonts.ready')
                     page.locator('#all').tap()
                     if topic == '10-7':

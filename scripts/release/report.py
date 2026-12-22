@@ -62,7 +62,7 @@ def intro(root, v):
 
 def viewer_dependencies(root, viewer):
     """Include locally served fonts, character maps and worker code with the renderer."""
-    paths = ['app-navigation.js', 'courses/access.js', 'courses/index.html',
+    paths = ['app-navigation.js', 'courses/course-header.css', 'courses/access.js', 'courses/index.html',
              'courses/app.js', 'courses/style.css', 'courses/schemes.js', 'courses/igcse-topics.js',
              'student_server/igcse.py', 'student_server/app.py', 'scripts/luisa.py']
     if viewer == 'pdf':
@@ -73,8 +73,9 @@ def viewer_dependencies(root, viewer):
         paths += ['scripts/owner-wheel.js', 'student_server/randomiser-client.js',
                   'slide-ink.js', 'slide-ink-geometry.js', 'slide-ink.css', 'slide-toolbar.css']
         folders = ['vendor/fonts']
-        if viewer != 'revision':
-            paths += ['vendor/katex.min.js', 'vendor/katex.min.css']
+        paths += ['vendor/katex.min.js', 'vendor/katex.min.css']
+        if viewer == 'revision':
+            paths += ['igcse/rev-01/viewer.js', 'igcse/rev-01/viewer.css']
         if viewer == 'line':
             paths += [str(x.relative_to(root)) for x in sorted((root/'igcse/9-28').glob('*'))
                       if x.suffix in ('.js', '.css', '.png', '.svg')]

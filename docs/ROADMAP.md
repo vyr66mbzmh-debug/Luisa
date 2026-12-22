@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## IGCSE classroom lessons v1.49
+
+[Issue #313](https://github.com/vyr66mbzmh-debug/Luisa/issues/313) brings the unit circle, party histogram and counter experiments into the lesson player. It also covers original worksheet diagrams, revision navigation, written working and classroom layout checks.
+
 ## Quantitative Finance lesson readings v1.48
 
 [Issue #309](https://github.com/vyr66mbzmh-debug/Luisa/issues/309) replaces two reading links with a single set of complete source pages matched to each lesson. All course users can open these readings. Practice permissions stay in place.

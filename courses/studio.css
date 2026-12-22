@@ -300,10 +300,9 @@ article .key[data-id="3.5.17"] .source-cell svg{min-height:29%;max-height:100px}
 .has-source .scratch .scratchpad:empty{background:repeating-linear-gradient(white 0 1.6em,#dee6ee 1.6em calc(1.6em + 1px))}
 .has-source .scratch .key-cut{flex:none;position:relative;overflow:hidden}
 .key-cut img,.crop .hit-area img{position:absolute;max-width:none;pointer-events:none;user-select:none}
-.hit-area{position:absolute;background:transparent;border:0;padding:0;overflow:hidden;touch-action:manipulation}
-.hit-area:hover,.hit-area:focus-visible{outline:2px solid #185789;outline-offset:-2px;z-index:1}
-.hit-area.current::after{content:"";inset:0;position:absolute;box-shadow:inset 0 0 0 2px #b58b48;pointer-events:none}
-.hit-area.current{z-index:2}
+.hit-area{position:absolute;appearance:none;background:transparent;border:0;padding:0;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none;box-shadow:none}
+.answers .pick.indicated{background:#fdf2da;outline:2px solid #976516;outline-offset:-3px}
+.target-cue{color:#865714}
 main.wide-table{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(86px,16%)}
 main.wide-table .scratch{display:grid;grid-template-columns:25% minmax(0,1fr);grid-template-rows:100%;align-items:center;border:1px solid var(--line);padding:4px 1vw}
 main.wide-table .scratch .scratchpad{height:100%}
@@ -439,3 +438,98 @@ main .pick .diagram-caption .in-answer{left:50%;top:50%;bottom:auto;width:100%;w
 /* Radical signs and other KaTeX glyphs need the typesetter's own dimensions,
    independent of the diagram constraints in screen and print layouts. */
 .katex svg{margin:0!important;width:100%!important;height:inherit!important;max-height:none!important}
+
+.drawn.box-working>div{flex:none;font:clamp(21px,2.1vw,43px)/1.18 Lesson,Georgia,serif;white-space:nowrap;text-align:center}
+.drawn.box-working .step{margin:.13em}
+.drawn.box-working .answer{color:#ad2033}
+main.animated{display:flex;padding:0;min-height:0}
+.lesson-animation{flex:1;min-width:0;height:100%;border:0}
+main .example{grid-column:1/-1;justify-content:center;font:clamp(22px,2.25vw,44px)/1.3 Lesson,Georgia,serif;gap:1em;padding:2vh 5vw}
+.ex-lead{font-weight:700;color:#155f63}
+main .ex-lead svg{display:block;width:100%;height:31vh;max-height:none}
+.ex-lines{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:.55em .4em;align-items:center}
+.ex-line{display:contents}
+.ex-line>span:first-child{text-align:right}
+.ex-line>span:nth-child(4){margin-left:1.5em;font-size:.88em}
+.ex-line:has(>span:first-child:empty)>span:empty{display:none}
+.ex-line:has(>span:first-child:empty)>span:last-child{grid-column:1/-1;margin-left:0}
+.example .katex{font-size:1em}
+main.compact-source .box{background:white;justify-content:flex-start}
+main.compact-source .question,main.compact-source .work .body{display:flex;flex-direction:column;justify-content:flex-start;gap:.65em;overflow:auto}
+main.compact-source svg.record{margin-top:.5em!important;padding-top:.6em}
+main.compact-source .work svg.line{margin-bottom:.4em!important}
+@media(max-width:780px){main .example{font-size:18px;padding:1em}.ex-line>span:nth-child(4){grid-column:1/-1;margin:0}.ex-lines{grid-template-columns:auto auto 1fr;gap:.2em}}
+main .data-crop svg.worksheet-ink{position:absolute;inset:0;width:100%;height:100%;max-height:none;pointer-events:none;margin:0}
+
+/* Printed records of board examples and interactive investigations. */
+article .example .ex-lead:has(svg){display:flex;align-items:center;gap:4mm}
+article .example .ex-lead svg{flex:none;width:37%;height:30mm;margin:0}
+article .example .ex-lines{grid-template-columns:auto auto auto minmax(0,1fr);gap:.25em .45em}
+article .example .ex-line>span:nth-child(4){grid-column:auto;font-size:.96em}
+article .example .ex-line:has(>span:first-child:empty)>span:last-child{grid-column:1/-1}
+article .example .ex-lines:empty{display:none}
+article .proof-notes{height:52%;border-top:1px solid var(--gold);padding-top:5mm}
+.proof-notes .investigation{height:100%;gap:3mm}
+.proof-notes .small-art svg{max-height:56mm}
+article .activity-notes svg{width:100%;max-height:none;margin:0}
+article .party-pair,.bag-pair{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.party-pair>div:first-child,.bag-pair>div{display:flex;flex-direction:column;gap:1.5mm}
+.party-pair .observations,.bag-pair .observations{flex:none;width:100%}
+.party-pair .observations{font-size:.88em}
+.party-pair .observations td{white-space:nowrap}
+.party-key{display:flex;justify-content:space-evenly;font-size:.84em}
+.party-key span:before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.3em;background:#16a59e}
+.party-key span+span:before{background:#eb9e25}
+article:has(.party) .models{height:38%}
+article:has(.party) .model:first-child{flex:1.65}
+article .party{gap:1.5mm}
+article .party .copy-lines{min-height:16mm}
+article .party-pair .identity{margin-top:1.5mm;text-align:center}
+.bag{display:inline-flex;gap:.2em;margin-right:.5em;vertical-align:middle}
+.bag b{background:#aa3143;color:white;display:inline-grid;place-items:center;border-radius:50%;width:1.5em;height:1.5em}
+.bag b.ball-G{background:#087765}
+article .investigation.bag-notes{flex:.65}
+article .investigation.tree-notes{flex:1.65}
+article .bag-pair svg{height:45mm}
+article .bag-pair td{height:10mm}
+article .investigation.traces{flex:1.7}
+article .traces>svg{height:31mm;flex:none}
+article .num:empty{display:none}
+article:has(.example, .activity-notes, .branch-tree) .models .model:only-child .fit,
+article:has(.investigation+.teaching .teach-list li:nth-child(2):last-child) .model:only-child .fit:has(>svg[viewBox="0 0 300 155"]){background:white}
+article:has(.example, .activity-notes, .proof-notes, .branch-tree) .models .model:only-child .fit>svg{height:34mm}
+article:has(.example) .models .fit>svg,
+article:has(.investigation+.teaching .teach-list li:nth-child(2):last-child) .model .fit>svg[viewBox="0 0 300 155"]{height:35mm;max-height:36mm;width:98%;background:white}
+article .model .fit .branch-tree,article .grid .question svg.branch-tree{height:41mm;max-height:41mm;width:100%;font-style:normal}
+article:has(.investigation:only-child) .models:has(.model .fit svg.branch-tree){height:50%}
+article .party-pair{grid-template-columns:53% 1fr}
+article .party .party-pair svg{height:42mm}
+article:has(.party) .model .fit>svg{width:100%;max-height:35mm;height:34mm}
+article:has(.traces,.num:empty) .folio span{white-space:nowrap}
+article:has(.traces) .models{height:29%}
+article .bag-pair td .katex{font-size:.92em}
+article .tree-notes .bag-pair .observations td{height:10.5mm}
+article:has(.example+.teaching+.example) .model:first-child{flex:1.5}
+article:has(.example+.teaching+.example) .model:first-child .step>.katex:nth-child(1){display:inline-block;text-align:right;min-width:4.95em}
+article:has(.example+.teaching+.example) .model:first-child .step>.katex:nth-child(2){padding-inline:.25em}
+article:has(.example+.teaching+.example) .model:first-child .step>.katex:nth-child(3){display:inline-block;min-width:3.9em}
+article .grid:has(.box:nth-child(2) .branch-tree):has(.box:first-child svg) .num{display:none}
+article:has(.proof-notes) .ruled,article:has(.proof-notes,.activity-notes,.example) .copy-lines{
+  background:linear-gradient(to bottom,transparent calc(100% - 1px),#cbd9e3 0) 0 0/100% 7mm repeat-y
+}
+article:has(.proof-notes) .ruled{background-size:100% 9mm}
+article:has(.proof-notes) .observations{table-layout:fixed}
+article:has(.proof-notes) .observations td{height:9mm}
+article .grid:has(.num:empty){flex:none;height:auto;display:block}
+article .grid .box:has(.num:empty){padding:5mm;border:0}
+article .grid .box .num:empty+.question{height:auto;min-height:56mm;font-size:14pt}
+article .grid .box .num:empty+.question .slot{min-width:5em}
+article:has(.num:empty):after{content:"";display:block;flex:1;background:linear-gradient(to bottom,transparent calc(100% - 1px),#cbd9e3 0) 0 0/100% 9mm repeat-y}
+article .derivation svg.tree-working{max-height:13em}
+article .derivation svg.tree-working[viewBox$="596"]{max-height:23em}
+article .typeset-key:has(.tree-working)>div{column-count:2!important}
+article:has(.investigation+.teaching) .models:has(svg.branch-tree){height:37%}
+article:has(.investigation+.teaching) .model .fit svg.branch-tree{height:34mm}
+article .derivation svg.tree-working[viewBox$="532"]{max-height:26em}
+article:has(.example+.teaching+.example) .model:first-child .step{padding-left:10em;text-indent:-10em}
+article:has(.example+.teaching+.example) .model:first-child .step>.katex{text-indent:0}

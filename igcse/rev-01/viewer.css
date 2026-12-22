@@ -1,0 +1,31 @@
+#book{padding:.08em .45em;font:inherit;min-height:0;color:inherit}
+#book:after{content:' ▾';font-size:.7em}
+#books{width:min(48em,96vw);height:auto;max-height:80dvh}
+#search{min-width:0;flex:1;padding:.55em;font:inherit}
+#choices{padding:.6em;overflow:auto}
+#choices a{display:flex;gap:1em;padding:.68em .9em;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+#choices a[aria-current],#choices a:hover{background:var(--navy);color:white}
+#choices b{color:#996617}
+#choices a:is([aria-current],:hover) b{color:var(--gold)}
+main{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+.paper-scroll,#pane{overflow:auto;display:block;flex:1}
+#prompt{position:relative;margin:.6em .7em .6em 2.4em;container-type:inline-size}
+.paper-scroll img,#pane img{display:block;width:100%;height:auto;cursor:zoom-in}
+.part{position:absolute;min-height:0;padding:0;background:#f0bf4726;border:0;border-radius:.15em;box-shadow:0 2px #ac7a22}
+.part[aria-pressed=true]{background:#00a58b29;box-shadow:0 2px #127065}
+.part:not(:disabled):hover{background:#e4a63745}
+.allocation{position:absolute;right:100%;transform:translateY(-50%);color:#966e14;font:600 max(11px,2.2cqw) Georgia}
+.revealed :is(.work-head,#teacher>.line){background:#173952;color:white}
+.revealed #teacher button:not(.primary){color:var(--navy)}
+.revealed #teacher .primary{border-color:white}
+#working{padding:.6em .7em .6em 2.4em}
+#working:empty:before,#pane:empty:before{content:'Select a part or press Space.';display:block;color:#435f75;padding:1.3em;text-align:center;font-weight:400}
+#pane:empty:before{content:'Marking guidance appears with each solution.'}
+.criterion{padding:.75em 1em;border-top:1px solid var(--line)}
+.ms{display:grid;grid-template-columns:3em 1fr;margin:.65em 0;font:normal 1.1em/1.55 KaTeX_Main,Georgia,serif}
+.ms .katex{font-size:1em}.red{color:#ba152c}
+.criterion p,.annotation{font-weight:400;color:#385063}
+@media(max-aspect-ratio:1/1),(max-width:740px){main{grid-template-columns:1fr;grid-template-rows:1.25fr 1fr}}
+@media(max-width:520px){#teacher>.line{flex-wrap:wrap}#teacher>.line button{font-size:.9em;padding:.3em}#zoomS{display:none}.info{font-size:.85em}}
+body:not([data-ready="true"]) header.revision-header :is(#pupil,#worked,#book,#fullscreen){display:none!important}
+.working-row{font:normal 1.08em/1.6 KaTeX_Main,Georgia,serif}.working-row .katex{font-size:1em}.allocation{pointer-events:none}

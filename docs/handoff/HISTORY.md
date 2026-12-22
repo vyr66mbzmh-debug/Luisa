@@ -2,6 +2,13 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.48 -->
+## Luisa v1.48 handoff
+
+Choose Lesson reading on any Quantitative Finance lesson or open Resources on a slide. The same reading is available to everyone with course access. Each PDF uses complete pages selected from the sections covered by that lesson. A page may also show the start or end of a neighbouring section.
+
+Keep practice answers restricted on ADA. Keep course files out of Git, the static editions and offline packs. Use the current private inventory for both deployments. The course remains online and independent on each host. See [issue #309](https://github.com/vyr66mbzmh-debug/Luisa/issues/309) for verification and decisions. Token counts unavailable for this release.
+
 <!-- LUISA-REPORT-HANDOFF v1.47 -->
 ## Luisa v1.47 handoff
 

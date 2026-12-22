@@ -73,7 +73,7 @@ function topicCell(n, row, col, topic) {
   ] : [['Reference',row.details.G], ['Specification',row.details.I], ['Retrieval',row.details.J]]) : '';
   return `<div class="track">
     <input type="checkbox" data-topic="${id}" title="Mark done" aria-label="Done: ${esc(label)}" ${cls.taught[id] ? 'checked' : ''}>
-    ${action}
+    ${topic.topics ? `<div>${action} <span class="revision-topics"> · ${esc(topic.topics)}</span></div>` : action}
     </div>${notes}`;
 }
 function bookletCell(topic, key, label) {

@@ -81,8 +81,9 @@ class FinanceAccess(unittest.TestCase):
         self.assertFalse(finance.available(self.root))
         from student_server import banner
         library = ('<header class="top library-header"><a href="./" aria-label="Home">Luisa</a>'
+                   '<nav><a href="./#year9">Shell</a><a href="./teaching-chapters.html">A Level</a></nav>'
                    + banner.account_link('logout') + '</header>')
-        (self.site.build / 'teaching-chapters.html').write_text(library)
+        (self.site.build / 'finance-course.html').write_text(library)
         self.resource('index.html','<html><head></head><body></body></html>')
         self.resource('resources.json')
         intro = self.root / finance.INTRO
@@ -96,6 +97,8 @@ class FinanceAccess(unittest.TestCase):
             self.assertEqual(client.get(entry, base_url=self.host).location, self.base + 'index.html')
         with self.pupil.get(self.base+'index.html',base_url=self.host) as response:
             self.assertIn(b'Back to Quantitative Finance',response.data)
+            self.assertIn(b'href="../../../../#year9"',response.data)
+            self.assertIn(b'href="../../../../teaching-chapters.html"',response.data)
             self.assertIn(b'luisa-signout',response.data)
             self.assertIn(b'action="../../../../logout"',response.data)
             self.assertIn(b'href="../../../../quantitative-finance.html"',response.data)

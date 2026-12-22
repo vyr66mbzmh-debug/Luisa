@@ -222,7 +222,7 @@ def student_restricted_pdfs(root):
 
 LIBRARY_PAGES = {'index.html', 'textbook-view.html', 'teaching-chapters.html', 'papers.html'}
 # PAP-065C: the exam paper is a teacher-only feature; pupil builds omit its files and controls.
-TEACHER_ONLY_FILES = {'class-activity.js', 'papers-exam.js', 'papers-exam.css', 'papers-exam-class.js', 'papers-exam-export.js'}
+TEACHER_ONLY_FILES = {'courses/studio.js', 'class-activity.js', 'papers-exam.js', 'papers-exam.css', 'papers-exam-class.js', 'papers-exam-export.js'}
 PREFERENCES_META = ('<meta name="luisa-preferences" content="ada" data-csrf="__LUISA_SESSION_CSRF__" '
                     'data-scope="__LUISA_TAB_SCOPE__" data-default-course="__LUISA_DEFAULT_COURSE__" '
                     'data-modules="__LUISA_PREFERENCE_MODULES__" data-state="__LUISA_PREFERENCES__">')
@@ -421,7 +421,12 @@ def extension_header(root, name, content):
     elif name != 'extensions.html':
         home = b'<a href="extensions.html" aria-label="Back to Extensions">'
     header = re.sub(rb'<img class="luisa-logo"[^>]+>', lambda m: home + m[0] + b'</a>', header, count=1)
-    header = header.replace(b'href="./">Questions', b'href="by-skill.html">Questions')
+    # Preserve the Resources chrome and role-specific tools, but show the course
+    # destinations on every extension, including the online Finance shell.
+    courses = (root / 'courses/index.html').read_bytes()
+    tabs = re.search(rb'<nav class="view-tabs" aria-label="Courses" hidden>.*?</nav>', courses, re.S)[0]
+    tabs = tabs.replace(b' hidden>', b'>').replace(b'href="', b'href="./')
+    header = re.sub(rb'<nav class="view-tabs".*?</nav>', lambda _: tabs, header, count=1, flags=re.S)
     if name == 'finance-course.html':
         return content.replace(b'<body>', b'<body>' + header, 1)
     content = content.replace(b'</head>', b'<link rel="stylesheet" href="luisa.css"></head>', 1)
@@ -687,10 +692,17 @@ def check_artifact(directory, profile, root=ROOT):
     has_entrance = 'courses/logo-formation.js' in files and 'by-skill.html' in files
     if not has_entrance:
         raise ValueError('Course entrance packaged for the wrong edition')
+    if 'courses/course-header.css' not in files:
+        raise ValueError('Missing classroom banner stylesheet')
     for name in EXTENSIONS:
         page = (directory / name).read_text()
         if page.count('<header class="top library-header">') != 1:
             raise ValueError('Shared banner missing on ' + name)
+        navigation = re.search(r'<nav class="view-tabs" aria-label="Courses">(.*?)</nav>', page, re.S)
+        links = re.findall(r'<a href="([^"]+)">([^<]+)</a>', navigation[1]) if navigation else []
+        if links != [('./#year9', 'Shell'), ('./#year10', 'Remove'), ('./#year11', 'Hundred'),
+                     ('./teaching-chapters.html', 'A Level')] or 'aria-label="Library view"' in page:
+            raise ValueError('Incorrect extension course navigation: ' + name)
     if profile == 'owner':
         for name in files:
             if name.endswith('.html') and standalone_account_menu(name):
