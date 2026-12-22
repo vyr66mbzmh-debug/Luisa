@@ -52,6 +52,9 @@ function algebra(ref){
  case 'E07.5':return [trace('Quotient of powers','16*x^(1/2)/(2^3*x^(-1/2))',1,5,12,.1),trace('Fourth root denominator','x^(5/4)*x^(-1)/(x^3)^(1/4)',1,5,4,.1)];
  case 'E07.7':return [trace('Powers of two','(x^(5/2)-x^(3/2))/x^(1/2)',2,4,14,.1),trace('Squared quotient','((x^(7/4)-x^(3/4)+x*x^(7/4))/x^(1/4))^2',1,2,65,.1),
   graph('Fourth power of a difference',[measure('x',1,3),measure('y',2,3)],[.05,3,-1,30],['f(x)=(@1^(1/2)/x^(3/4)-x^(5/4)/@1^(3/2))^4','P=(@0,f(@0))'],[['Value','y(P)']])];
+ case 'E07.8':return [
+  graph('Equation with a square root',[knob('x',1,36,0,.05)],[-1,37,-2,16],['f(x)=x-8*sqrt(x)+15','P=(@0,f(@0))'],[['Residual','y(P)']]),
+  graph('Equation in reciprocal powers',[knob('x',1,3,-3,.01)],[-3,3,-4,8],['f(x)=1/x^2-1/x-2','P=(@0,f(@0))'],[['Residual','y(P)']],'Exclude zero from the domain.')];
  case 'E01.3':case 'E01.4':{
   const first=ref==='E01.3';
   return graph('Match the two quadratic forms',[...(first?'pqr':'bca')].map((v,i)=>vary(v,i+2,32)),[-7,7,-100,40],
@@ -73,13 +76,17 @@ function algebra(ref){
  case 'E06.1':return [['2*x+3','10','<'],['5*x+3','2*x-9','≥'],['4*x+1','6*x-7','≤'],['5*(x-3)','2*(2*x+3)','≤'],['4*(2*x+5)','3*(3*x-1)','≥'],['(2*x+1)/3','(x-4)/2','>']].map(([f,g,op],i)=>comparison(f,g,'x',i<3?10:28,op));
  case 'E04.9':return graph('Area beneath the line',[knob('a',1.1,2.5,0,.01)],[-.5,3,-1,6],
   ['f(x)=5-2*x','x=@0','p=Polygon((0,0),(@0,0),(@0,f(@0)),(0,5))'],[['Area','Area(p)'],['Difference from 3','Area(p)-3']]);
+ case 'E08.2':return graph('Product of consecutive integers',[integer('First integer',1,10,-10)],[-11,13,-1,4],
+  ['A=(@0,1)','B=(@0+1,2)','C=(@0+2,3)','s=Segment((0,1),A)','t=Segment((0,2),B)','u=Segment((0,3),C)'],
+  [['Product','@0*(@0+1)*(@0+2)'],['Quotient by six','@0*(@0+1)*(@0+2)/6']],
+  'Look for a factor of two and a factor of three among the three integers.');
  case 'E08.1':return graph('Parity of the difference',[integer('n',3,10)],[0,11,-.3,1.3],['pts=Sequence((k,k^3-k^2-2*floor((k^3-k^2)/2)),k,1,@0)'],
   [['Difference','@0^3-@0^2'],['Quotient by two','(@0^3-@0^2)/2']],'The vertical coordinate shows the remainder on division by two. Test examples before proving the statement.');
  }
 }
 const refs={
- 'fm-10-21':['E22.3','E23.2','E23.3','E23.5'],'fm-10-41':['E07.4','E07.5','E07.7','E01.3','E01.4','E03.1','E03.2','E03.5','E03.7','E03.8'],
- 'fm-10-55':['E08.8'],'fm-10-7':['E04.1','E06.1'],'fm-11-13':['E04.9'],'fm-11-43':['E08.1']
+ 'fm-10-21':['E22.3','E23.2','E23.3','E23.5'],'fm-10-41':['E07.4','E07.5','E07.7','E07.8','E01.3','E01.4','E03.1','E03.2','E03.5','E03.7','E03.8'],
+ 'fm-10-55':['E08.8'],'fm-10-7':['E04.1','E06.1'],'fm-11-13':['E04.9'],'fm-11-43':['E08.1','E08.2']
 };
 export function bookFurther(ref,label,text,code){
  if(!text?.startsWith('\\item')||!ref)return [];
