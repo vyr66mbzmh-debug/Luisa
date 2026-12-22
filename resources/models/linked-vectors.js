@@ -50,7 +50,7 @@ function numerical(t){
  if(t.includes('3a+4b'))return model('Horizontal resultant',[...pair('a',3,4),step('b horizontal',-1),variable('Trial y',1,-6,6,.1)],
   ['O=(0,0)','A=(@0,@1)','B=(@2,@3)','u=Vector(O,A)','v=Vector(O,B)','C=(3*@0,3*@1)','D=(x(C)+4*@2,y(C)+4*@3)','w=Vector(O,C)','s=Vector(C,D)'],
   [-5,15,-10,19],'Adjust y until the end of the route 3a + 4b lies on the horizontal axis.',components('O','D'),['z=Vector(O,D)']);
- if(t.includes('bearing')||t.includes('north'))return t.includes('equaldistances')?bearing(4,4):
+ if(t.includes('bearing')||t.includes('north'))return t.includes('equaldistances')?bearing(1,1):
   t.includes('west')||t.includes('{-4')||t.includes('}-4')?bearing(-4,3):bearing(7,3);
  if(t.includes('twocolumns'))return model('Journey in two legs',[...pair('A',1,1),...pair('B',4,1),...pair('C',4,5)],
   [coordinate('A',0),coordinate('B',2),coordinate('C',4),vector('A','B'),vector('B','C','v')],[-2,9,-2,8],
@@ -65,9 +65,9 @@ function numerical(t){
  if(t.includes('AB=')&&t.includes('(5,6)'))return model('Travel from A to B',[...pair('A',5,6),...pair('AB',3,4)],
   ['A=(@0,@1)','B=(@0+@2,@1+@3)','u=Vector(A,B)'],[-2,13,-2,14],
   'Move the starting point while keeping the displacement unchanged.',[['B horizontal','x(B)'],['B vertical','y(B)']]);
- if(t.includes('u=(3,2)'))return model('Scalar multiples',[...pair('u',3,2),variable('Scalar',2,-4,4,.1)],
-  ['O=(0,0)','A=(@0,@1)','B=(@2*@0,@2*@1)','u=Vector(O,A)','v=Vector(O,B)'],[-14,14,-10,10],
-  'Use positive and negative multipliers. Compare directions and lengths.',components('O','B'));
+ if(t.includes('u=(3,2)'))return model('Compare candidate steps',[...pair('u',3,2),...pair('Trial vector',6,4)],
+  ['O=(0,0)','A=(@0,@1)','B=(@2,@3)','u=Vector(O,A)','v=Vector(O,B)'],[-14,14,-10,10],
+  'Test (6, 4), (−3, −2) and (6, 2). Compare both ratios before deciding parallelism.',[['Horizontal ratio','@2/@0'],['Vertical ratio','@3/@1']],['l=Line(O,A)']);
  if(t.includes('(6,-9)'))return model('Opposite directions',[...pair('First',6,-9),...pair('Second',-2,3)],
   ['O=(0,0)','A=(@0,@1)','B=(@2,@3)','u=Vector(O,A)','v=Vector(O,B)'],[-10,10,-11,9],
   'Compare the two component ratios. Check whether the arrows lie along the same line.',
@@ -110,8 +110,80 @@ function symbolic(t){
   'Move the starting point of the second arrow. Does it have to lie on the first line?',[['Offset from line','Distance(C,l)']],['l=Line(A,B)']);
 }
 export function linkedVectors(code,source,label){
- if(code!=='11-41')return [];
+ const handler={'11-41':t=>numerical(t)||symbolic(t),'11-59':divider,'11-9':mast,'10-9':compass,'fm-11-17':systems,'fm-11-38':rotation}[code];
+ if(!handler)return [];
  const t=source.replace(/<svg\b[\s\S]*?<\/svg>/g,'').replace(/[\s$]/g,'');
- const result=numerical(t)||symbolic(t);
+ const result=handler(t);
  return [result].flat().filter(Boolean).map((m,i,list)=>({...m,label:list.length===1?label:label+' · '+(i+1)}));
+}
+
+function divider(t){
+ if(t.includes('fourequalsteps'))return model('Four equal steps',[...pair('A',1,2),...pair('B',9,6),integer('Steps',1,0,4)],
+  [coordinate('A',0),coordinate('B',2),'u=Vector(A,B)','s=Sequence(A+(j/4)*Vector(A,B),j,0,4)','P=A+(@4/4)*Vector(A,B)'],
+  [-2,12,-2,9],'Compare the displacement AP with the position of P. Change the starting point and count the same number of steps.',
+  [...components('A','P'),['P horizontal','x(P)'],['P vertical','y(P)']]);
+ if(t.includes('IfAP:PB=2:3'))return model('Internal division',[integer('AP parts',2,1,8),integer('PB parts',3,1,8)],
+  ['A=(0,0)','B=(@0+@1,0)','P=(@0,0)','s=Segment(A,B)','v=Sequence((j,0),j,0,@0+@1)'],[-1,11,-2,2],
+  'Count both sets of parts to find the full length. Compare AP with the whole segment.',[['Fraction travelled','@0/(@0+@1)']]);
+ if(t.includes('quarterturn'))return model('Rotate the step',[step('Run',2,6),step('Rise',1,6)],
+  ['A=(0,0)','B=(@0,@1)','u=Vector(A,B)','C=(-@1,@0)','v=Vector(A,C)','M=Midpoint(A,B)'],[-7,7,-7,7],
+  'Move the rotated direction to the midpoint of AB. Check perpendicularity even when one gradient is undefined.',
+  [['Original gradient','@1/@0'],['Rotated gradient','-@0/@1'],['Dot product','-@0*@1+@1*@0']],['l=Line(M,M+Vector(A,C))']);
+ if(t.includes('startatdifferentpoints')||t.includes('directedsegment'))return model('Translate and reverse',
+  [...pair('Step',-2,3),...pair('Translated start',4,1),integer('Reverse',0,0,1)],
+  ['O=(0,0)','P=(@0,@1)','A=(@2,@3)','B=(@2+@0,@3+@1)','u=Vector(O,P)','v=Vector(If(@4<1,A,B),If(@4<1,B,A))'],
+  [-6,10,-5,9],'Move the second arrow without turning it. Set Reverse to one and compare the components and length.',
+  [['Horizontal','(1-2*@4)*@0'],['Vertical','(1-2*@4)*@1'],['Length','Distance(A,B)']]);
+}
+
+function mast(t){
+ if(!t.includes('radiomastAT')||!t.includes('153ft'))return;
+ const params=[integer('AB (ft)',104,1,200),integer('BC (ft)',672,1,800),integer('AT (ft)',153,1,300)];
+ return [{kind:'solid',name:'Cuboid',dims:[104,672,153,'ft'],diagonal:true,desc:'Field and mast',mast:true},
+  model('Elevations from B and C',params,['A=(0,0)','B=(@0,0)','C=(sqrt(@0^2+@1^2),0)','T=(0,@2)',
+   's=Segment(A,C)','u=Segment(A,T)','v=Segment(B,T)','w=Segment(C,T)'],[-75,850,-50,340],
+   'Compare the two vertical sections side by side on the same baseline. AC is the field diagonal, while AB is one edge.',
+   [['Elevation from B (°)','180*atan(@2/@0)/pi'],['AC (ft)','Distance(A,C)'],['TC (ft)','Distance(T,C)'],['Elevation from C (°)','180*atan(@2/x(C))/pi']],
+   ['b=Angle(T,B,A)','c=Angle(T,C,A)'])];
+}
+function compass(t){
+ if(t.includes('journeysof10km'))return model('Two journeys of 10 km',[integer('First east step',6,0,10),integer('Second east step',8,0,10)],
+  ['O=(0,0)','A=(@0,sqrt(100-@0^2))','B=(@1,sqrt(100-@1^2))','u=Vector(O,A)','v=Vector(O,B)','r=Ray(O,(0,1))','c=Circle(O,10)'],
+  [-3,13,-3,13],'Both destinations stay 10 km from the origin. The positive vertical direction is north.',
+  [['First bearing (°)','180*asin(@0/10)/pi'],['Second bearing (°)','180*asin(@1/10)/pi']]);
+ if(t.includes('3kmeast'))return bearing(3,4);
+ if(t.includes('3mileseast')&&t.includes('4milessouth'))return bearing(3,-4);
+}
+function systems(t){
+ const first=['x+y+@2','x+@2','y+@2'],second=['x+y+@2','x+2*y+3*@2'];
+ const rows=[
+  ['Subtracteachrow',first,[6,4,5]],['Compareitsmultiples',second,[6,14]],
+  ['x+y+z=9',first,[9,6,7]],['x+y+z=5',first,[5,1,6]],
+  ['x+y+z=6,x+2y+3z=14',[...second,'x+y+2*@2'],[6,14,9]],
+  ['x+y+z=7,x+2y+3z=15',[...second,'2*x+y+@2'],[7,15,9]],
+  ['x+y+z=10',['x+y+@2','x-y+@2','2*x+y+@2'],[10,6,13]],
+  ['2x+y+z=7,x+2y+z=8',['2*x+y+@2','x+2*y+@2','x+y+2*@2'],[7,8,9]]
+ ];
+ const row=rows.find(([token])=>t.includes(token));
+ if(!row)return;
+ const [,lhs,rhs]=row,scale=rhs.length===2;
+ const params=['x','y','z'].map(k=>variable('Trial '+k,1,-12,12,.1));
+ const commands=lhs.map((f,i)=>'abc'[i]+': '+f+'='+rhs[i]);
+ commands.push('P=(@0,@1)');
+ if(scale)params.push(integer('First row multiplier',2,1,5));
+ return model(scale?'Eliminate z':'Equations at a fixed z',params,commands,[-12,12,-12,12],
+  scale?'Vary the first row multiplier until its z coefficient matches the second. Compare the line obtained by subtraction.':
+   'Each line represents an equation for the selected z. Change z until the lines meet at one point, then move P there. Check that all differences are zero.',
+  [...lhs.map((f,i)=>['Difference '+(i+1),f.replace(/\bx\b/g,'@0').replace(/\by\b/g,'@1')+'-'+rhs[i]]),
+   ...(scale?[['Remaining z coefficient','@3-3']]:[])],
+  scale?['s: @3*(x+y+@2)-(x+2*y+3*@2)=6*@3-14']:[]);
+}
+function rotation(t){
+ if(!t.includes('(1,0)'))return;
+ const a=[450,240,765].find(n=>t.includes(n+'^'));
+ if(!a)return;
+ return model('Anticlockwise rotation',[integer('Degrees',a,0,900)],
+  ['O=(0,0)','A=(1,0)','c=Circle(O,1)','B=Rotate(A,@0°,O)','u=Vector(O,B)'],[-1.4,1.4,-1.4,1.4],
+  'Follow the endpoint as it turns anticlockwise. Compare the final position with the position one full revolution earlier.',
+  [['Horizontal','x(B)'],['Vertical','y(B)']],['s=Segment(B,(x(B),0))']);
 }
