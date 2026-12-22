@@ -65,10 +65,20 @@ function geometry(q,abc,show,N){
  }
  return {box,curves,dots,items,stats,equation,axis:show&&a&&valid(h)&&!q.discrete?h:null};
 }
+let perspective;
+// Rebuilding the entire applet for every slider movement resets the camera
+// and accumulates delayed layout work in Classic. Keep the current view.
+export function clearPlot(api,view){
+ if(perspective!==view){
+  api.newConstruction();api.setPerspective(view);perspective=view;
+ }else{
+  for(const name of api.getAllObjectNames().reverse())if(api.exists(name))api.deleteObject(name);
+ }
+}
 function plot(api,m){
  api.setRepaintingActive(false);
  try{
-  api.newConstruction();api.setPerspective('G');api.setAxesVisible(true,true);api.setGridVisible(true);api.setCoordSystem(...m.box);
+  clearPlot(api,'G');api.setAxesVisible(true,true);api.setGridVisible(true);api.setCoordSystem(...m.box);
   for(const {name,cmd,color,weight} of m.items){
    if(!api.evalCommand(name+'='+cmd)||!api.exists(name)||!api.isDefined(name))throw Error('Unable to draw '+name);
    api.setColor(name,...color.slice(1).match(/../g).map(c=>parseInt(c,16)));api.setFixed(name,true,false);api.setLabelVisible(name,false);

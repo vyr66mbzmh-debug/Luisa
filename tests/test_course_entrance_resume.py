@@ -345,11 +345,12 @@ class CourseEntrance(unittest.TestCase):
                 {transcription:{tex:'\\textbf{2(a)}\\quad \\[y=x^3+1\\]'}},
                 {answerFor:'a',transcription:{tex:'y=x+2'}}
             ]}};
-            return [items.map(m=>m.label),curve(items[0].source).at(2),items[1].abc,
+            const lines=models({line:[['x',2],['y',-2.5],['m',1],['m',-1]].map((axis,i)=>({task:{axis},label:String(i+1)}))});
+            return [lines.map(m=>m.abc||[m.kind,m.dir,m.value]),items.map(m=>m.label),curve(items[0].source).at(2),items[1].abc,
                 curve(items[2].source).at(-2),models(source).map(q=>q.label),
                 curve('x+Delete(A)'),curve('x+y'),curve('\\frac{x^2}{x+1}').at(2)];
         }""")
-        self.assertEqual(out, [['Question 15'] * 3, -1, [-1,0,5], 16, ['Question 2(a)'], None, None, 4/3])
+        self.assertEqual(out, [[['axis','x',2],['axis','y',-2.5],[0,1,0],[0,-1,0]],['Question 15'] * 3, -1, [-1,0,5], 16, ['Question 2(a)'], None, None, 4/3])
 
     def test_worked_prediction_steps_before_summary(self):
         page = self.browser.new_page(service_workers='block')

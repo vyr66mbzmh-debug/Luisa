@@ -169,6 +169,7 @@ function lineQuestions(line){
    const [x,y,u,v]=t.segment,m=(v-y)/(u-x);
    return make(m,y-m*x);
   }
+  if(t.axis?.[0]==='m')return make(t.axis[1],0);
   if(t.axis)return [{label,kind:'axis',dir:t.axis[0],value:t.axis[1],desc:'Parallel to an axis'}];
   if([8,9,17,18].includes(t.set))return make(t.result.split(' ').at(-1),0,true);
   if([19,20,21,25,45,47].includes(t.set)&&t.result.includes(',')){
@@ -297,7 +298,10 @@ function available(d){
  const {ig,slide,revision,line}=d;
  if(line)return lineQuestions(line);
  if(revision){
-  const all=revision.maths.flatMap(text=>graphs(text,'Question '+revision.number));
+  // A dimension printed beside a shape is not a request to plot a line.
+  // Keep the expressions for graph and algebra tasks, plus explicit equations.
+  const algebra=/algebra|equations|graphs|inequalities|calculus|functions?|indices|formulae|powers/i.test(revision.topic||'');
+  const all=revision.maths.filter(text=>algebra||text.includes('=')).flatMap(text=>graphs(text,'Question '+revision.number));
   return all.filter((m,i)=>all.findIndex(q=>q.desc===m.desc)===i);
  }
  if(ig){

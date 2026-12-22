@@ -1,6 +1,6 @@
 import {curve} from './functions.js';
 import {fmt,round,expression,ink,polynomial} from './parser.js';
-import {geometry,plot,preview} from './plot.js';
+import {geometry,plot,preview,clearPlot} from './plot.js';
 const $=s=>document.querySelector(s),lab=$('#lab'),gg=$('#gg'),dock=$('#plot');
 let api,loading=false,offline=false,latest,choice,q,abc,N,show,active,raf;
 function closeGraph(){
@@ -173,12 +173,12 @@ function drawScene(){
  if(!demo||lab.hidden||!api)return;
  clearInterval(watch);
  try{
-  api.setRepaintingActive(false);api.newConstruction();
+  api.setRepaintingActive(false);clearPlot(api,q.kind==='solid'?'T':'G');
   if(q.kind==='solid'){
-   api.setPerspective('T');api.setAxesVisible(3,false,false,false);api.setGridVisible(3,false);api.setVisible('xOyPlane',false);
+   api.setAxesVisible(3,false,false,false);api.setGridVisible(3,false);api.setVisible('xOyPlane',false);
    solidPlot()
   }else{
-   api.setPerspective('G');let axes=q.kind==='matrix'||['histogram','wave','curve','axis','distribution','energy','impulse'].includes(q.kind);api.setAxesVisible(axes,axes);api.setGridVisible(axes);
+   let axes=q.kind==='matrix'||['histogram','wave','curve','axis','distribution','energy','impulse'].includes(q.kind);api.setAxesVisible(axes,axes);api.setGridVisible(axes);
    if(custom(q.kind))drawConstruction();else if(axes)matrixPlot();else if(q.kind==='power')powerPlot();else circlePlot();
   }
   $('#connection').textContent='GeoGebra · '+(q.kind==='solid'?'3D':'Live');
@@ -489,7 +489,7 @@ function initConstruction(){
  const control=(label,v,lo,hi,step,apply)=>slider(label,v,lo,hi,step,x=>{apply(x);drawSoon()});
  if(['energy','impulse','distribution'].includes(q.kind))return initApplied(control);
  if(q.kind==='axis'){
-  control('Position',Number(demo.value),-15,15,1,x=>demo.value=x);
+  control('Position',Number(demo.value),-15,15,.5,x=>demo.value=x);
   note.textContent='Which coordinate stays fixed along this line?';
  }else if(q.kind==='curve'){
   demo.trace=1;demo.extent=6;
@@ -515,7 +515,8 @@ function drawConstruction(){
  if(q.kind==='axis'){
   const w=Math.max(10,Math.abs(demo.value)+2);
   api.setCoordSystem(-w,w,-w,w);
-  obj('line1',demo.dir+'='+Number(demo.value),sea);
+  const v=Number(demo.value);
+  obj('axisline',demo.dir==='x'?'Line(('+v+',0),('+v+',1))':'Line((0,'+v+'),(1,'+v+'))',sea);
   eq.textContent=show?demo.dir+' = '+demo.value:'Parallel to an axis';
  }else if(q.kind==='curve'){
   const f=curve(q.source),x=demo.trace,y=f.at(x),w=Math.max(demo.extent,Math.abs(x)*1.15);
