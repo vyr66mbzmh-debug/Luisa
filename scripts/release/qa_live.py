@@ -975,18 +975,19 @@ def check_question_model(page, url, role):
         choice.click()
         panel = page.locator('dialog.luisa-construction iframe')
         if role != 'owner':
-            expect(panel).to_have_attribute('src', 'https://fmq-6d9.pages.dev/resources/models/')
+            expect(panel).to_have_attribute('src', 'https://luisa-geometry-lab.pages.dev/resources/models/')
             expect(panel).to_have_attribute('referrerpolicy', 'no-referrer')
         model = panel.content_frame
         expect(model.locator('#connection')).to_have_text('GeoGebra · ' + mode, timeout=35000)
         expect(model.locator('#gg')).to_be_visible()
         expect(model.locator('.luisa-session')).to_have_count(0)
         model.locator('#reveal').click()
-        if mode == 'Live':
-            expect(model.locator('#answer strong').first).to_be_visible()
+        expect(model.locator('#answer strong').first).to_be_visible()
+        if mode == '3D':
+            expect(model.locator('#answer')).to_contain_text('1800 cm³')
+            expect(model.locator('#answer')).to_contain_text('1200 cm²')
         model.locator('#reset').click()
-        if mode == 'Live':
-            expect(model.locator('#answer')).to_be_empty()
+        expect(model.locator('#answer')).to_be_empty()
         model.locator('#close').click()
         expect(panel).to_have_count(0)
         expect(page.locator('#slide-select')).to_have_value(before)

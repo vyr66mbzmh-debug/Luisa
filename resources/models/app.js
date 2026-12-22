@@ -13,7 +13,7 @@ function closeGraph(){
  clearScene();lab.hidden=true;parent.postMessage('luisa-model-close',lessonOrigin);
 }
 window.addEventListener('message',e=>{
- const school=location.origin==='https://fmq-6d9.pages.dev'&&e.origin==='https://adazmq.marlboroughcollege.org';
+ const school=location.origin==='https://luisa-geometry-lab.pages.dev'&&e.origin===document.documentElement.dataset.lessonOrigin;
  if((e.origin!==location.origin&&!school)||e.source!==parent||!e.data?.luisaModel)return;
  lessonOrigin=e.origin;
  const {result,i,d}=e.data.luisaModel;

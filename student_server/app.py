@@ -579,7 +579,7 @@ def create_app(overrides: dict | None = None) -> Flask:
                            'v026-lesson-viewer.html', 'v027-lesson-viewer.html', 'lesson-viewer.html'}
                  or (asset.startswith('igcse/') and asset.endswith('/index.html') and
                      igcse.FILE.fullmatch(asset.removeprefix('igcse/'))))):
-            viewer = 'https://fmq-6d9.pages.dev/resources/models/'
+            viewer = 'https://luisa-geometry-lab.pages.dev/resources/models/'
             frame_policy = (frame_policy or "frame-src 'self'; ").replace(
                 "frame-src 'self'", f"frame-src 'self' {viewer}", 1)
         response.headers['Content-Security-Policy'] = frame_policy + "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors " + ("'self'" if embedded else "'none'")

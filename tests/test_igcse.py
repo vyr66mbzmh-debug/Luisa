@@ -40,7 +40,7 @@ class Scheme(unittest.TestCase):
                 for method, headers in [('GET',{}),('HEAD',{}),('GET',{'Range':'bytes=0-2'}),('GET',{'X-Luisa-Offline-Pack':'1'})]:
                     with client.open(base+path,method=method,headers=headers,base_url=self.host) as response:
                         policy = response.headers['Content-Security-Policy']
-                        frame = 'https://fmq-6d9.pages.dev/resources/models/'
+                        frame = 'https://luisa-geometry-lab.pages.dev/resources/models/'
                         if path == 'index.html' and response.status_code == 200:
                             self.assertIn(f"frame-src 'self' {frame};", policy)
                             self.assertIn("script-src 'self' 'unsafe-inline';", policy)

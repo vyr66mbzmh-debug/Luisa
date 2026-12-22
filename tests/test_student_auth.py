@@ -490,7 +490,7 @@ class StudentAuthAcceptance(unittest.TestCase):
         with self.client.get('/teaching-lesson-viewer.html', base_url=host) as teaching:
             self.assertEqual(teaching.status_code, 200)
             frames = set(teaching.headers['Content-Security-Policy'].split(';')[0].split())
-            model_frame = 'https://fmq-6d9.pages.dev/resources/models/'
+            model_frame = 'https://luisa-geometry-lab.pages.dev/resources/models/'
             self.assertIn("script-src 'self' 'unsafe-inline';", teaching.headers['Content-Security-Policy'])
             expected = {'frame-src', "'self'", model_frame, 'https://www.youtube-nocookie.com/embed/6dTyOl1fmDo',
                         'https://www.youtube-nocookie.com/embed/5XNSXbFH4xY'}
