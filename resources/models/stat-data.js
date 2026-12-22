@@ -124,7 +124,16 @@ function measures(n,s){
  case 19:return grouped([0,10,20,50,100],[7,3,8,12]);
  case 20:return q===2?grouped([64.5,69.5,74.5,79.5,84.5,89.5,94.5,99.5],[1,4,6,6,8,4,1]):grouped([6,8,10,12,14,16,18],[3,7,9,7,3,2]);
  case 21:return [[5,16,14,22,26,14],[4,12,10,28,25,13]].map(f=>grouped([15.5,25.5,35.5,45.5,55.5,65.5,75.5],f));
- case 22:return grouped([0,10,20],[8,60]);
+ case 22:{
+  const m=grouped([0,10,20],[8,60]);
+  m.params=[control('Height (cm)',5,0,20,.1)];
+  m.commands=[m.commands[0],'x=@0'];
+  const below=m.readouts.at(-1)[1];
+  m.readouts=[['Estimated count below',below],['Estimated count above','68-('+below+')']];
+  m.features=['P=(@0,'+below+')','s=Segment((0,y(P)),P)'];
+  m.note='Move the guide to the specified heights. Compare the cumulative count with the total for both classes.';
+  return m;
+ }
  case 23:return grouped([0,20,40,50],[12,8,20]);
  case 27:return grouped([80,90,100,120,200],[7,5,3,2]);
  case 28:{

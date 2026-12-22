@@ -43,7 +43,13 @@ function poisson(n,source){
  const law={
   6:[1.2,3,1,4],8:[2.3,4,1,5],9:[.35,1,1,2],10:[3.6,5,4,1]
  }[n];
- if(law)return pois(law[0],law[+source.match(/^([1-3])\./)?.[1]||1]);
+ if(law){
+  const part=Number(source.match(/(?:^|\n)([1-3])\./)?.[1]||1);
+  const m=pois(law[0],law[part]);
+  const range={6:[4,5],8:[5,5],9:[1,2],10:[4,6]}[n];
+  if(part===(n===10?2:3))m.readouts.push(['Interval probability','Poisson(@1,'+range[1]+',true)-Poisson(@1,'+(range[0]-1)+',true)']);
+  return m;
+ }
  const rates={
   7:[[25,20]],11:[[8,4],[7.5]],13:[[300/60]],15:[[.5*100/10,3]],16:[[2.5*2,7],[2.5*4,12]],
   17:[[1.8,3]],18:[[5/2,4],[5/4,0]],19:[[3/4,2]],20:[[1.5,3],[1.5*4,4]],21:[[5,2]],22:[[5,3]],

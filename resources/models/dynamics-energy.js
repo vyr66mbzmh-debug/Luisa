@@ -5,8 +5,8 @@ const asin=x=>Math.asin(x)*180/Math.PI;
 function kinetic(m,u,v=0){
  const r=Math.max(Math.hypot(u,v)*1.4,1);
  return graph('Kinetic energy',[knob('Velocity i',u,r,-r),knob('Velocity j',v,r,-r)],[-r,r,-.1*m*r*r,m*r*r],
-  ['f(x)='+m+'*(x^2+@1^2)/2','P=(@0,f(@0))'],[['Speed','sqrt(@0^2+@1^2)'],['Energy','f(@0)']],
-  'The horizontal axis is the i component. Both components contribute to the energy.');
+  ['f(x)='+m+'*(x^2+@1^2)/2','x=@0'],[['Speed','sqrt(@0^2+@1^2)'],['Energy','f(@0)']],
+  'The horizontal axis is the i component. Both components contribute to the energy.',['P=(@0,f(@0))']);
 }
 function energy(label,param,xmax,ymax,law,other,measures=[],extras=[],note=''){
  return graph(label,[param,...extras],[-.03*xmax,1.05*xmax,-.15*ymax,1.05*ymax],
@@ -36,7 +36,7 @@ function power(m,k,v,resistance,a=0){
 }
 function demand(m,r,v,sine){
  return graph('Power at steady speed',[knob('Speed',v,v*2),knob('Resistance',r,r*2)],[0,v*2,-500,4*v*(r+m*9.8*sine)],
-  ['f(x)=(@1+'+m+'*9.8*'+sine+')*x','P=(@0,f(@0))'],[['Required watts','f(@0)']],'The force balances the component of weight and the resistance.');
+  ['f(x)=(@1+'+m+'*9.8*'+sine+')*x','x=@0'],[['Required watts','f(@0)']],'The force balances the component of weight and the resistance.');
 }
 export function energyModels(group,n,s){
  if(group==='f3'&&n===31)return graph('Elastic and kinetic energy',[knob('Total energy',12,20,.5),knob('Stiffness',10,20,1),knob('Extension',.5,2)],
@@ -60,16 +60,16 @@ export function energyModels(group,n,s){
  case 9:return graph('Mechanical energy',[trial('mass',2,10,.1),trial('height',4,10),trial('speed',6,15)],[-1,16,-5,350],
   ['f(x)=@0*x^2/2','y=@0*9.8*@1','x=@2'],[['Total','f(@2)+@0*9.8*@1']]);
  case 10:
-  if(s.startsWith('10')||s.startsWith('5 '))return kinetic(10,5);
-  if(s.startsWith('2 tonnes')||s.startsWith('3 '))return kinetic(2000,3);
-  if(s.startsWith('4')||s.startsWith('50'))return kinetic(4,3,-4);
-  if(s.startsWith('20'))return kinetic(20,-5,12);
+  if(s.includes('10 kg'))return kinetic(10,5);
+  if(s.includes('2 tonnes'))return kinetic(2000,3);
+  if(s.includes('4 kg'))return kinetic(4,3,-4);
+  if(s.includes('20 kg'))return kinetic(20,-5,12);
   break;
  case 11:return uphill(3,10,asin(.6),0);
  case 12:return energy('Descending package',knob('Distance',12,15),15,65,'0.6*10^2/2+0.6*9.8*x*sin(30°)','0.6*9^2/2',
   [],[],'Compare the energy available at the lower level with the final kinetic energy.');
  case 13:return graph('Playground slide',[knob('Distance',4,6)],[-.2,6.2,-100,1150],
-  ['f(x)=25*9.8*x*sin(48°)','P=(@0,f(@0))'],[['Energy lost','f(@0)']],'Follow the loss of gravitational potential energy down the slope.');
+  ['f(x)=25*9.8*x*sin(48°)','x=@0'],[['Energy lost','f(@0)']],'Follow the loss of gravitational potential energy down the slope.');
  case 14:return energy('Energy at water level',knob('Drop height',2,4),4,24,'0.6*9.8*x','0.6*4.8^2/2');
  case 15:return energy('Energy of the car',knob('Distance',500,550),550,2300000,'750*20^2/2','750*15^2/2+750*9.8*x*sin(30°)');
  case 16:return energy('Vertical climb',trial('height',10,30),30,24000,'80*9.8*x','15700');

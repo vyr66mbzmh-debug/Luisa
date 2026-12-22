@@ -37,9 +37,9 @@ function plane(m,x,y,a,b,knownImpulse=false){
 }
 function momentum(m,x,y=0){
  const r=Math.max(Math.abs(x),Math.abs(y),1)*2;
- return model('Momentum',[knob('Mass in kg',m,m*2,.001),knob('Velocity i',x,r,-r),knob('Velocity j',y,r,-r)],sym(r*m),
-  [vec('momentum','@0*@1','@0*@2')],[['Momentum i','@0*@1'],['Momentum j','@0*@2'],['Magnitude','@0*sqrt(@1^2+@2^2)']],
-  'Mass is in kilograms and speed is in metres per second.',[],true);
+ return model('Momentum',[knob('Mass in kg',m,m*2,.001),knob('Velocity i',x,r,-r),knob('Velocity j',y,r,-r)],sym(r*Math.max(m,1)),
+  ['V=(@1,@2)'],[['Momentum i','@0*@1'],['Momentum j','@0*@2'],['Magnitude','@0*sqrt(@1^2+@2^2)']],
+  'Mass is in kilograms and speed is in metres per second. V represents velocity.',[vec('momentum','@0*@1','@0*@2')],true);
 }
 function push(f,t,trialValues=false){
  return graph('Constant force',[knob((trialValues?'Trial ':'')+'force',f,2*f),time(2*t,t)],[-t*.1,2.1*t,-.1*f,2.1*f],
@@ -75,22 +75,19 @@ function join(a,b,u,w,r,params=[]){
  if(!params.length){params=[speed(u,r)];u='@0';}
  return signedPair(a,b,u,w,...outputs(a,b,u,w,0),r,params,'Use a common final velocity when the string becomes taut or the objects join. For symbolic data use the stated common units.');
 }
-function momentumCases(n,s){
+function momentumCases(n,s,label){
  switch(n){
  case 2:return graph('Cars and lorry',[trial('car mass',1200,2400,1),trial('lorry mass',3500,7000,1)],[0,110,-3000,70000],
   ['f(x)=@0*x/3.6','g(x)=@1*x/3.6','x=30','x=100','x=50'],[],'Compare momentum against speed in kilometres per hour at 30, 50 and 100.');
  case 3:return momentum(19*14*.45359237,100/10.7);
- case 4:
-  if(/^6 kg|^5 m/.test(s))return momentum(6,5);
-  if(s.startsWith('30'))return momentum(1200,.8);
-  if(s.startsWith('13'))return momentum(5,13);
-  if(s.startsWith('65'))return momentum(523,0);
-  if(s.startsWith('0'))return momentum(3,4,7);
-  if(s.startsWith('36'))return momentum(.6,10);
-  if(s.startsWith('6 N'))return [momentum(2,3,9),momentum(20,7,7)];
+ case 4:{
+  const rows=[[6,5],[1200,.8],[5,13],[523,0],[3,4,7],[.6,10],[2,3,9],[20,7,7]];
+  const row=rows[Number(label.match(/^Row (\d+)$/)?.[1])-1];
+  if(row)return momentum(...row);
   return;
+ }
  case 5:return push(10,2,true);
- case 6:switch(s[0]){
+ case 6:switch(s.match(/(?:^|\n)([1-6])\./)?.[1]){
   case '1':return push(30,.5);
   case '2':return impulse(3,10,6,13);
   case '3':return impulse(3,10,-6,13);
@@ -196,7 +193,7 @@ function direct(n){
  case 41:return collisionCount();
  }
 }
-export function impactModels(group,n,source){
- if(group==='f1')return momentumCases(n,source);
+export function impactModels(group,n,source,label){
+ if(group==='f1')return momentumCases(n,source,label);
  if(group==='f4')return direct(n);
 }
