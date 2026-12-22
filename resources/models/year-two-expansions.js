@@ -52,6 +52,12 @@ export function expansion(n,q){
   readouts:[['Constant','1/sqrt(@1)'],['Linear coefficient','-@2/(2*@1^(3/2))'],['Quadratic coefficient','3*@2^2/(8*@1^(5/2))'],['Cubic coefficient','-5*@2^3/(16*@1^(7/2))']]});
  if(!expansions[n])return;
  const list=expansions[n].map(row=>truncated(row,n===22?1/9:n===20?.25:.01));
+ if(n===15){
+  const m=list[0];m.params[0]=variable('x',.01,-.25,.55,.001);m.bounds[1]=.55;
+ }
+ if(n===22)list[0].readouts.push(['Triple the approximation','3*g(@0)']);
+ if(n===16)list[0].readouts.push(['Scaled approximation','1000*g(@0)/97']);
+ if(n===10)list[1].readouts.push(['Five times the approximation','5*g(@0)']);
  if(n===5)for(const [a,r]of [[10,3],[-1,2],[-2,3],[.5,2]]){
   list.push(plot('Generalised coefficient',r===2?'x*(x-1)/2':'x*(x-1)*(x-2)/6',[-4,12,-10,175],
    {start:a,name:'Power',note:'Compare the falling product for a selection of '+r+' factors.'}));

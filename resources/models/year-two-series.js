@@ -43,6 +43,13 @@ function conditions(u,v,metrics=[]){
 }
 export function series(n,q){
  switch(n){
+ case 12:return [arithmetic(2,3,4,45,{max:15}),
+  ...['exp(x)','sqrt(1+x)'].map((f,i)=>plot('Compare partial expansions',f,[-1,1,-1,3],{start:.2,features:[i?'g(x)=1+x/2-x^2/8+x^3/16':'g(x)=1+x+x^2/2+x^3/6']})),
+  sequence('Harmonic partial sums','1/j',1.2,{n:3})];
+ case 59:return model('Quadratic recurrence',[variable('Trial k',1,-3,3,.01)],['f(x)=x^2-@0*x','A=(1,1)','B=(2,f(1))','C=(3,f(f(1)))','u: y=1'],
+  [0,5,-3,5],'Test which choices make the third term equal to the first. Check whether the two-term block then repeats.',
+  [['Term 2','y(B)'],['Term 3','y(C)'],['50 pairs if repeating','50*(1+y(B))']]);
+ case 60:return sequence('Linear recurrence','If(abs(@1-1)<0.5,1+5*(j-1),@1^(j-1)+5*(@1^(j-1)-1)/(@1-1))',60,{n:3,max:6,params:[integer('Trial a',2,-12,12)],lo:-20,extra:['A=(3,41)']});
  case 6:return [sequence('Linear term an + b','@1*j+@2',25,{n:8,max:12,lo:-5,params:[parameter('a'),parameter('b')],
   extra:['A=(3,5)','B=(8,20)'],note:'Fit both observations by changing the coefficient and the constant.'}),
   model('Equal gaps',[variable('Trial x',2,-2,10,.01)],['A=(1,-8)','B=(2,@0^2)','C=(3,17*@0)','s=Line(A,C)'],[0,4,-40,170],
