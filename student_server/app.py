@@ -571,6 +571,17 @@ def create_app(overrides: dict | None = None) -> Flask:
             'v026-lesson-viewer.html': "frame-src 'self' https://www.geogebra.org https://www.youtube-nocookie.com; ",
             'pure2-lesson-viewer.html': "frame-src 'self' https://www.geogebra.org https://www.youtube-nocookie.com; ",
         }.get(asset, '')
+        # The isolated model frame can load GeoGebra without letting third-party
+        # scripts run in the authenticated origin. Limit the exception to lessons.
+        if (response.status_code == 200 and asset and
+                (asset in {'teaching-lesson-viewer.html', 'pure1-native-viewer.html',
+                           'pure2-lesson-viewer.html', 'v025-lesson-viewer.html',
+                           'v026-lesson-viewer.html', 'v027-lesson-viewer.html', 'lesson-viewer.html'}
+                 or (asset.startswith('igcse/') and asset.endswith('/index.html') and
+                     igcse.FILE.fullmatch(asset.removeprefix('igcse/'))))):
+            viewer = 'https://fmq-6d9.pages.dev/resources/models/'
+            frame_policy = (frame_policy or "frame-src 'self'; ").replace(
+                "frame-src 'self'", f"frame-src 'self' {viewer}", 1)
         response.headers['Content-Security-Policy'] = frame_policy + "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors " + ("'self'" if embedded else "'none'")
         token = request.cookies.get(session_cookie())
         if token and getattr(g, 'luisa_session', None) and g.luisa_session.get('session_hash') == digest_session(token):
