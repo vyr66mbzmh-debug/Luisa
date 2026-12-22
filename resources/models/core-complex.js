@@ -5,16 +5,36 @@ const trial=(x=1,y=1,r=8)=>[knob('Real part',x,r,-r,.05),knob('Imaginary part',y
 const polarRead=(x,y)=>[['Real part',x],['Imaginary part',y],['Modulus','sqrt(('+x+')^2+('+y+')^2)'],['Argument (radians)','atan2('+y+','+x+')']];
 function roots(n){
  const [a,b,c,d,e,x,y]={
+  31:[0,1,-12,'@2','@3',5,2],33:[0,2,5,9,-6,.5,0],35:[0,1,4,-15,-68,-4,1],
+  37:[0,1,-12,'@2','@3',3,1],39:[0,2,3,3,1,-.5,0],41:[1,-10,71,'@2',442,2,-3],
   32:[0,1,-6,21,-26,2,0],34:[0,2,-4,-5,-3,3,0],36:[0,1,9,33,25,-1,0],
   38:[0,1,-6,28,'@2',2,0],40:[1,2,-1,38,130,2,3]
  }[n];
  const re=a+'*(@0^4-6*@0^2*@1^2+@1^4)+('+b+')*(@0^3-3*@0*@1^2)+('+c+')*(@0^2-@1^2)+('+d+')*@0+('+e+')';
  const im=a+'*(4*@0^3*@1-4*@0*@1^3)+('+b+')*(3*@0^2*@1-@1^3)+2*('+c+')*@0*@1+('+d+')*@1';
  const p=trial(x,y);
+ const features=['W=(@0,-@1)','s=Segment(Z,W)'];
+ const read=[];
+ if(n===31||n===37){
+  const h=n===31?2:6;
+  p.push(knob('Trial c',0,80,-80,1),knob('Trial d',0,80,-80,1));
+  features.push('R=('+h+',0)');
+  read.push(['Residual at '+h,h+'^3-12*'+h+'^2+@2*'+h+'+@3']);
+ }
+ if(n===33||n===39){
+  const q=n===33?['-3/2','sqrt(15)/2']:['-1/2','sqrt(3)/2'];
+  features.push('A=('+q+')','B=(x(A),-y(A))');
+ }
+ if(n===35)features.push('A=(4,0)');
+ if(n===41){
+  p.push(knob('Trial Q',0,300,-300,1));
+  features.push('A=(3,5)','B=(3,-5)');
+  read.push(['Remaining quadratic at A, real','x(A)^2-y(A)^2-6*x(A)+34'],['Imaginary','2*x(A)*y(A)-6*y(A)']);
+ }
  if(n===38)p.push(knob('Constant k',0,80,-80,1));
  return argand('Test a complex root',p,sym(8.5),['Z=(@0,@1)',vec('u','@0','@1')],
-  [['Real part of polynomial',re],['Imaginary part',im],['Residual at conjugate','sqrt(('+re+')^2+('+im+')^2)']],
-  'Start at the supplied root. Both components must vanish. Compare the reflection in the real axis.', ['W=(@0,-@1)','s=Segment(Z,W)']);
+  [['Real part of polynomial',re],['Imaginary part',im],['Residual at conjugate','sqrt(('+re+')^2+('+im+')^2)'],...read],
+  'Start at the supplied root. Both components must vanish. Compare the reflection in the real axis.',features);
 }
 function first(n,label,source){
  if(n===4&&label==='Question 1'){
@@ -38,7 +58,19 @@ function first(n,label,source){
   return argand('Conjugate pair and real coefficients',p,sym(6),cmd,[['Pair sum','2*@0'],['Pair product','@0^2+@1^2']],
    'Vary the imaginary part. When it reaches zero the two roots coincide on the real axis.',['s=Segment(A,B)']);
  }
- if([32,34,36,38,40].includes(n))return roots(n);
+ if(n===11)return [[2,-3,2],[1,1,3]].map(([a,b,k])=>argand('Raise to power '+k,trial(a,b,4),sym(k===2?15:5),
+  ['Z=(@0,@1)','s=Vector((0,0),Z)'],k===2?polarRead('x(A)','y(A)'):polarRead('x(B)','y(B)'),'',
+  ['A=(@0^2-@1^2,2*@0*@1)','p=Vector((0,0),A)',...(k===3?['B=(@0*x(A)-@1*y(A),@1*x(A)+@0*y(A))','q=Vector((0,0),B)']:[])]));
+ if(n===15)return [graph('Compare two real recurrences',[knob('Index',4,12,1,1)],[-1,13,-1,25],
+  ['s=Sequence((j,2*(j-1)),j,1,12)','t=Sequence((j,10*(1-2^(1-j))),j,1,12)','l: x=@0'],
+  [['First recurrence','2*(@0-1)'],['Second recurrence','10*(1-2^(1-@0))']]),
+  ...[[1,0],[0,1]].map(([x,y])=>({...first(4,'Question 1',''),params:trial(x,y,2),bounds:sym(x?6:2.3)}))];
+ if(n===18)return quotient(12,-5,3,2);
+ if(n===20)return [quotient(5,2,2,-1),argand('Equation with conjugate',trial(),sym(11),
+  ['Z=(@0,@1)','A=(3*@0-3*@1,@0-3*@1)','B=(9,-1)'],
+  [['Real residual','x(A)-9'],['Imaginary residual','y(A)+1']],'A is the left side and B is the target.',['C=(@0,-@1)','s=Segment(A,B)'])];
+ if(n===37)return [roots(37),roots(39)];
+ if(n>=31&&n<=41&&n!==39)return roots(n);
 }
 function circle(x,y,r,a=0,b=0){
  const v=1.25*Math.max(Math.abs(x)+r,Math.abs(y)+r,Math.abs(a),Math.abs(b));
@@ -59,7 +91,25 @@ function region(r,cmd,conditions,x,y){
   conditions.map((expr,i)=>['Condition '+(i+1)+' met','If('+expr+',1,0)']),
   'Move Z to test the intersection. Each condition returns one when satisfied and zero otherwise. An argument is undefined at its vertex.');
 }
+function quotient(a,b,c,d){
+ const r=1.3*Math.max(Math.hypot(a,b),Math.hypot(c,d),Math.hypot(a,b)/Math.hypot(c,d));
+ return argand('Divide in Cartesian form',trial(c,d,r),sym(r),['A=('+[a,b]+')','B=(@0,@1)','s=Vector((0,0),A)','t=Vector((0,0),B)'],
+  polarRead('x(Q)','y(Q)'),'Vary the nonzero denominator B.',['u=@0^2+@1^2','Q=((x(A)*@0+y(A)*@1)/u,(y(A)*@0-x(A)*@1)/u)','v=Vector((0,0),Q)']);
+}
 function loci(n,label){
+ if(n===15&&label==='Question 1')return [[2,2],[0,3],[-3,4],[1,-Math.sqrt(3)],[-2,-5],[-20,0],[7,-24],[-5,5]].map(([a,b])=>{
+  const r=Math.hypot(a,b)*1.3;
+  return argand('Modulus and argument',trial(a,b,r),sym(r),['Z=(@0,@1)','s=Vector((0,0),Z)'],polarRead('@0','@1'),'',['c=Circle((0,0),Z)']);
+ });
+ if(n===15&&label==='Question 2')return [quotient(3,0,1,Math.sqrt(3)),quotient(1,0,2,-1),quotient(1,1,1,-1)];
+ if(n===15&&label==='Question 3')return [[5,90],[.5,30],[6,150],[3,-120],[2*Math.SQRT2,-45],[4,390]].map(a=>power(...a));
+ if(n===17)return label==='Question 5'?power(7,330):label==='Question 6'?power(5,-240):power(4,120);
+ if(n===20&&label==='Question 4'){
+  const variable=(a,b)=>argand('Subtract arguments',[theta()],sym(1.5),[point('A',1,a+'*@0'),point('B',1,b+'*@0'),'c=Circle((0,0),1)'],
+   polarRead('x(Q)','y(Q)'),'',[point('Q',1,'('+a+'-'+b+')*@0'),'v=Vector((0,0),Q)']);
+  return [variable(5,2),combine(Math.SQRT2,90,.5,45,true),combine(3,60,4,150,true),variable(-2,3)];
+ }
+
  if(n===12)return argand('Direction of the vector sum',[knob('Modulus of z',1,9)],[-1,10,-1,12],
   ['W=(5*cos(18°),5*sin(18°))','Z=(@0*cos(72°),@0*sin(72°))','S=(x(W)+x(Z),y(W)+y(Z))','a=Vector((0,0),W)','b=Vector(W,S)','c=Ray((0,0),(cos(36°),sin(36°)))'],
   [['Argument of sum (radians)','atan2(y(S),x(S))'],['Target argument','pi/5']]);
@@ -106,6 +156,24 @@ function series(n){
   ['a=Segment(Z,(x(Z),0))','b=Segment(Z,(0,y(Z)))']);
 }
 function second(n,label){
+ if(n===9)return [[1,60],[4,180],[3*Math.SQRT2,45],[8,30],[3,-90],[1,150]].map(v=>power(...v));
+ if(n===30||n===35){
+  const trig=n===30?'sin':'cos',end=n===30?2*Math.PI:Math.PI;
+  return graph('Compare third and fifth harmonics',[knob('Angle',.5,end)],[-.1,end+.1,-5.5,5.5],
+   ['f(x)='+trig+'(5*x)','g(x)='+(n===30?'5':'-5')+'*'+trig+'(3*x)','P=(@0,f(@0))','Q=(@0,g(@0))'],
+   [['Difference','f(@0)-g(@0)'],['Fifth power identity','16*'+trig+'(@0)^5-20*'+trig+'(@0)^3+5*'+trig+'(@0)']],
+   'Look for equal heights in the specified half-open interval.',['s=Segment(P,Q)']);
+ }
+ if(n===44||n===49){
+  const sum=fn=>'Sum(Sequence('+(n===49?'(-1/2)^k*':'')+fn+'(k*@0),k,'+(n===49?'0,20':'1,8')+'))';
+  return argand(n===44?'Sum eight rotations':'Alternating complex series',[theta()],sym(n===44?9:2.5),
+   ['Z=('+sum('cos')+','+sum('sin')+')','v=Vector((0,0),Z)'],
+   n===44?[['P','x(Z)'],['Q','y(Z)'],['Ratio','y(Z)/x(Z)'],['Closed form ratio','tan(9*@0/2)']]:
+   [['Partial C','x(Z)'],['Partial S','-y(Z)'],['Limiting C','(4+2*cos(@0))/(5+4*cos(@0))'],['Limiting S','2*sin(@0)/(5+4*cos(@0))']],
+   n===44?'Z is the sum of the eight given unit vectors.':'Z represents C − iS through power 20.',
+   n===44?[point('A','sin(4*@0)/sin(@0/2)','9*@0/2')]:['A=((4+2*cos(@0))/(5+4*cos(@0)),-2*sin(@0)/(5+4*cos(@0)))']);
+ }
+
  if(n===2&&label==='Question 1'||n===11)return [combine(2,35,1.5,80),combine(2,35,1.5,80,true)];
  if(n===2&&label==='Question 4')return series(43);
  if(n===5||n===7)return argand('Euler’s formula',[angle('Angle',45)],sym(1.5),
