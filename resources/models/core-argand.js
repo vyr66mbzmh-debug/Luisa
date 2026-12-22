@@ -114,6 +114,7 @@ function plane(n,q){
 export function argandTasks(group,n,label,suffix){
  const q=Number(label.match(/^Question (\d+)/)?.[1]);
  if(group==='a1')return arithmetic(n,q);
+ if(group==='b1')return second(n,q,suffix);
  if(group==='a2')return plane(n,q);
  if(group==='a4'&&n===18)return argand('Third root and missing coefficient',xy(3,-1,5),sym(6),plot,
   [['Sum of roots','2*@0+x(R)'],['Pair products','@0^2+@1^2+2*@0*x(R)'],['Value of k','2*(@0^2+@1^2)*x(R)']],
@@ -123,4 +124,92 @@ export function argandTasks(group,n,label,suffix){
   ['L=Sequence((@1^(1/@0)*cos((@2+2*pi*j)/@0),@1^(1/@0)*sin((@2+2*pi*j)/@0)),j,0,@0-1)'],
   [['Real mean','x(G)'],['Imaginary mean','y(G)']],'Compare the centroid with the origin.',
   ['G=(Sum(Sequence(@1^(1/@0)*cos((@2+2*pi*j)/@0),j,0,@0-1))/@0,Sum(Sequence(@1^(1/@0)*sin((@2+2*pi*j)/@0),j,0,@0-1))/@0)']);
+}
+
+// Extracting roots uses the argument of the supplied complex number, with
+// integer branches added before division. No control represents the unit i.
+function rootsOf(a,b,k,{shift=0,exponent=1,excludeOne=false,midpoints=false}={}){
+ const r=Math.hypot(a,b),v=Math.pow(r,exponent/k),names='ABCDEFGH';
+ const params=xy(a,b,Math.max(r*1.4,2));
+ const start=excludeOne?1:0;
+ const features=['c=Circle(('+shift+',0),(@0^2+@1^2)^('+exponent+'/'+2*k+'))'];
+ const entries=[];
+ const read=[['Given modulus','sqrt(@0^2+@1^2)'],['Given argument','atan2(@1,@0)'],['Circle radius','(@0^2+@1^2)^('+exponent+'/'+2*k+')']];
+ for(let j=start;j<k;j++){
+  const angle='('+exponent+'*atan2(@1,@0)+2*pi*'+j+')/'+k;
+  const radius='(@0^2+@1^2)^('+exponent+'/'+2*k+')';
+  features.push(names[j]+'=('+shift+'+'+radius+'*cos('+angle+'),'+radius+'*sin('+angle+'))');
+  entries.push(names[j]);
+ }
+ if(entries.length>2)features.push('p=Polyline('+entries.join(',')+(excludeOne?'':','+entries[0])+')');
+ read.push(['Argument of '+entries[0],'atan2(y('+entries[0]+'),x('+entries[0]+'))']);
+ if(midpoints){
+  features.push('M=Midpoint(A,B)','N=Midpoint(B,C)','P=Midpoint(C,D)','Q=Midpoint(D,A)','s=Polyline(M,N,P,Q,M)');
+  read.push(['Fourth power of M, real','x(M)^4-6*x(M)^2*y(M)^2+y(M)^4'],['Fourth power of M, imaginary','4*x(M)*y(M)*(x(M)^2-y(M)^2)']);
+ }
+ return argand('Complex roots of degree '+k,params,sym(1.3*(v+Math.abs(shift))),['O=(0,0)','u=Vector(O,(@0/sqrt(@0^2+@1^2),@1/sqrt(@0^2+@1^2)))'],
+  read,'The unit arrow shows the direction of the supplied nonzero number. Reveal the roots and compare successive arguments.',features);
+}
+const cis=(r,t)=>[r*Math.cos(t),r*Math.sin(t)];
+const theta=()=>knob('Angle (radians)',.7,pi,-pi,.01);
+function second(n,q,suffix){
+ switch(n){
+ case 3:return given(2,1);
+ case 4:return [[-1,0],[0,1],[1,1],[-rt(3),1]].map(v=>given(...v));
+ case 6:return [[-1,0],[2,-3],cis(rt(2),pi/10),[-1,1],cis(2,3*pi/5)].map(v=>given(...v));
+ case 8:return [[-3,0],[0,6],[-2*rt(3),-2]].map(v=>given(...v));
+ case 13:return [given(5*rt(3),-5),image('Divide w by Z',5*rt(3),-5,'(x(A)*@0+y(A)*@1)/(@0^2+@1^2)','(y(A)*@0-x(A)*@1)/(@0^2+@1^2)',11,['A=(sqrt(2),sqrt(2))'])];
+ case 15:return argand('Imaginary quotient with fixed modulus',[theta(),knob('Trial modulus',1,4,.05,.01)],sym(5),['Z=(1,sqrt(3))','W=(@1*cos(@0),@1*sin(@0))','Q=((-2*cos(@0)+2*sqrt(3)*sin(@0))/@1,(2*cos(@0)+2*sqrt(3)*sin(@0))/@1)'],
+  [['Real part of quotient','x(Q)'],['Modulus of quotient','Distance((0,0),Q)'],['Target modulus','Distance((0,0),Z)']],
+  'Change W until the quotient Q lies on the imaginary axis and has the required modulus.',['c=Circle((0,0),Z)']);
+ case 16:return [power(1,1,2),power(1,1,16)];
+ case 18:case 19:case 20:return power(1,.5,3,n===18);
+ case 21:if(q===2)return power(1,rt(3),7);break;
+ case 22:return power(-8,8*rt(3),3);
+ case 23:{
+  const m=power(3,rt(3),5);
+  m.readouts.push(['Coefficient of i√3','y(W)/sqrt(3)']);
+  return m;
+ }
+ case 24:return suffix==='-q7'?power(...cis(rt(3),-3*pi/4),6):power(rt(3),1,4);
+ case 25:return argand('Powers of a quotient',[knob('Exponent',1,12,1,1)],sym(2.4),['A=(1,sqrt(3))','B=(1,-sqrt(3))','c=Circle((0,0),1)'],
+  [...measures('Q','Quotient '),...measures('W','Power ')],'Compare the first positive power on the positive real axis.',
+  ['Q=((x(A)*x(B)+y(A)*y(B))/4,(y(A)*x(B)-x(A)*y(B))/4)','W=(cos(@0*atan2(y(Q),x(Q))),sin(@0*atan2(y(Q),x(Q))))']);
+ case 26:{
+  const m=power(1,.5,3,true);
+  m.desc='Powers of a conjugate pair';
+  m.commands=[...m.commands,'C=(@0,-@1)'];
+  m.features.push('P=(x(W),-y(W))','S=(x(P)+x(W),y(P)+y(W))');
+  m.readouts.push(['Real part of sum','x(S)'],['Imaginary part of sum','y(S)']);
+  return m;
+ }
+ case 31:return argand('A unit number and its reciprocal',[theta()],sym(2.5),
+  ['c=Circle((0,0),1)','Z=(cos(@0),sin(@0))','W=(cos(@0),-sin(@0))'],
+  [['Real sum','x(S)'],['Imaginary sum','y(S)'],['Real difference','x(D)'],['Imaginary difference','y(D)']],'',
+  ['S=(x(Z)+x(W),y(Z)+y(W))','D=(x(Z)-x(W),y(Z)-y(W))']);
+ case 40:return argand('Complex geometric series',[theta(),knob('Ratio modulus',.7,1.15,.1),knob('Terms',8,16,1,1),knob('First term, real',1,2,-2),knob('First term, imaginary',.5,2,-2)],sym(6),
+  ['Z=(@1*cos(@0),@1*sin(@0))','W=(@3,@4)','c=Circle((0,0),1)'],[...measures('S','Sum '),['Ratio modulus','@1']],
+  'Compare the partial sums as the modulus of the common ratio approaches one.',
+  ['S=(Sum(Sequence(@1^j*(@3*cos(j*@0)-@4*sin(j*@0)),j,0,@2-1)),Sum(Sequence(@1^j*(@3*sin(j*@0)+@4*cos(j*@0)),j,0,@2-1)))']);
+ case 41:return argand('Sum rotations through π/n',[knob('n',5,16,1,1)],[-1.5,4,-1.5,12],
+  ['Z=(cos(pi/@0),sin(pi/@0))','c=Circle((0,0),1)'],[['Real sum','x(S)'],['Imaginary sum','y(S)'],['Cotangent','cos(pi/(2*@0))/sin(pi/(2*@0))']],
+  'Include the initial term one and stop at power n − 1.',['S=(Sum(Sequence(cos(j*pi/@0),j,0,@0-1)),Sum(Sequence(sin(j*pi/@0),j,0,@0-1)))']);
+ case 50:return rootsOf(1,0,3);
+ case 51:return argand('Roots of unity',[knob('Degree n',4,16,2,1)],sym(1.5),['c=Circle((0,0),1)','A=(1,0)'],
+  [['Real sum','x(S)'],['Imaginary sum','y(S)']],'Vary the degree and compare the sum of the roots.',
+  ['L=Sequence((cos(2*pi*j/@0),sin(2*pi*j/@0)),j,0,@0-1)','S=(Sum(Sequence(cos(2*pi*j/@0),j,0,@0-1)),Sum(Sequence(sin(2*pi*j/@0),j,0,@0-1)))']);
+ case 52:return rootsOf(2,2*rt(3),4);
+ case 53:return rootsOf(-2,2*rt(3),4);
+ case 54:return rootsOf(-1,0,3,{shift:-1});
+ case 55:return rootsOf(-2,-2*rt(3),4);
+ case 56:return rootsOf(2,-2*rt(3),4);
+ case 57:return rootsOf(rt(6),rt(2),3,{exponent:4});
+ case 58:return rootsOf(1,0,8,{excludeOne:true});
+ case 59:return [rootsOf(1,0,6),argand('Transfer the nontrivial roots',[knob('Branch k',1,5,1,1)],sym(1.6),['c=Circle((0,0),1)','U=(cos(2*pi*@0/6),sin(2*pi*@0/6))'],
+  measures('Z'),'Use the ratio (z + 1)/z. The root 1 is excluded.',['Z=((x(U)-1)/((x(U)-1)^2+y(U)^2),-y(U)/((x(U)-1)^2+y(U)^2))'])];
+ case 62:return argand('Equilateral triangles on OA',xy(rt(3),-rt(3),3),sym(4),['O=(0,0)','A=(@0,@1)','s=Segment(O,A)'],
+  [...measures('B','First '),...measures('C','Second ')],'Compare the two possible orientations.',
+  ['B=Rotate(A,60°,O)','C=Rotate(A,-60°,O)','p=Polyline(O,B,A,C,O)']);
+ case 63:return rootsOf(0,-12,4,{midpoints:true});
+ }
 }

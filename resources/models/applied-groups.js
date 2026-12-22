@@ -49,6 +49,7 @@ export function appliedGroups(slide,fields){
  case '3-42':return one(cells[0]);
  case '5-33':return one(...cells.slice(0,5));
  }
+ if(id==='core-pure-2-c01-full-s050')return one(cells[0]);
  if(id.startsWith('core-pure-1-c01-')){
   if(n===10)return [{label:'Question 1',parts:[cells[0],cells[1]]},{label:'Question 2',parts:[cells[0],cells[2]]},{label:'Powers of i',parts:[cells[3]]}];
   if(n===21)return one(cells[2]);
