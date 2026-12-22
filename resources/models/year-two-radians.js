@@ -34,6 +34,40 @@ export function smallAngle(){
 }
 export function radians(n,q){
  switch(n){
+ case 3:return [unit(1),sector(1,1,'Compare the arc and radius when the angle is one radian.')];
+ case 9:return ['cos(x)','sin(x)'].map((f,i)=>plot('Symmetry and periodicity',f,[-7,7,-1.3,1.3],{
+  lo:-2*pi,hi:2*pi,step:pi/12,start:i?-7*pi/6:4*pi/3,extra:[i?'g(x)=sin(pi-x)':'g(x)=cos(2*pi-x)']}));
+ case 19:return figure('Circle inscribed in a sector',[variable('Trial R (cm)',5,1,10,.001),variable('sin θ',.75,.1,.95,.01)],
+  ['O=(0,0)','T=(@0,0)','A=(@0*sqrt(1-@1^2),-@0*@1)','B=(x(A),-y(A))','C=(@0/(1+@1),0)',
+   'D=(x(C)*(1-@1^2),-x(C)*@1*sqrt(1-@1^2))','E=(x(D),-y(D))','u=CircularSector(O,A,B)','c=Circle(C,T)','s=Segment(C,E)','v=Segment(O,T)'],
+  [-1,8,-6,6],'The smaller circle stays tangent at D, E and T. Adjust R to reach the printed perimeter.',
+  [['OC','Distance(O,C)'],['r','Distance(C,T)'],['Sector perimeter','2*@0*(1+asin(@1))']]);
+ case 23:return [
+  figure('Circular segment',[variable('Radius (m)',4,1,7),variable('Chord (m)',5,.1,9)],
+   ['O=(0,0)','A=(sqrt(@0^2-@1^2/4),-@1/2)','B=(x(A),@1/2)','u=CircularSector(O,A,B)','s=Segment(A,B)'],
+   [-1,6,-5,5],'Keep the chord shorter than the diameter. Compare the triangle and sector areas.',
+   [['Central angle','2*asin(@1/(2*@0))'],['Segment area','@0^2*asin(@1/(2*@0))-@1*x(A)/2']]),
+  figure('Diameter and segment',[variable('Radius',3,.1,6),angle(1)],
+   ['O=(0,0)','A=(-@0,0)','B=(@0,0)','C=(@0*cos(@1),@0*sin(@1))','u=Polygon(A,O,C)','v=CircularSector(O,B,C)','s=Segment(B,C)'],
+   [-5,5,-1,5],'Compare triangle AOC with three copies of the minor segment BC.',
+   [['Triangle AOC','@0^2*sin(@1)/2'],['Three segments','3*@0^2*(@1-sin(@1))/2']])];
+ case 32:return figure('Sine rule and angle sum',[variable('AB (cm)',5,1,12),variable('AC (cm)',12,1,15),angle(.5)],
+  ['B=(0,0)','A=(@0*cos(@2),@0*sin(@2))','C=(x(A)+sqrt(@1^2-y(A)^2),0)','p=Polygon(A,B,C)','D=(x(A)-sqrt(@1^2-y(A)^2),0)','s=Ray(B,C)'],
+  [-10,20,-2,10],'Use the printed lengths. Check whether both intersections C and D lie on the forward ray from B and whether each pair of angles fits in a triangle.',
+  [['sin x','@0*sin(@2)/@1'],['First angle sum','@2+asin(@0*sin(@2)/@1)'],['Second angle sum','@2+pi-asin(@0*sin(@2)/@1)']],['c=Circle(A,@1)']);
+ case 36:return q===1?plot('Small positive and negative angles','(sin(2*x)+tan(x))/(2*x)',[-.4,.4,1.3,1.6],{start:.1,step:.001}):
+  [plot('Small positive and negative angles','(cos(4*x)-1)/(x*sin(2*x))',[-.4,.4,-4.3,-3.5],{start:.1,step:.001}),smallAngle()];
+ case 38:return [plot('Percentage error','100*abs((x-sin(x))/sin(x))',[-.05,.5,-.5,5],{start:.1,lo:.001,step:.001,extra:['v: y=1']}),
+  plot('First-order approximation','(4*cos(3*x)-2+5*sin(x))/(1-sin(2*x))',[-.3,.3,-1,5],{start:.1,step:.001,extra:['g(x)=9*x+2']})];
+ case 39:return figure('Two circular segments',[angle(1.6),variable('Radius (cm)',6,.1,8)],
+  ['O=(0,0)','P=(@1,0)','Q=(@1*cos(@0),@1*sin(@0))','c=Circle(O,@1)','s=Segment(P,Q)','u=CircularSector(O,P,Q)'],
+  [-7,7,-7,7],'Vary the angle while comparing the major segment with three copies of the minor segment.',
+  [['Minor','@1^2*(@0-sin(@0))/2'],['Major','pi*@1^2-@1^2*(@0-sin(@0))/2']]);
+ case 40:{
+  const m=sector(4,1.5,'Adjust the radius until the sector area is 15 cm². Compare it with the minor segment.');
+  m.params[0]=variable('Trial radius',4,1,8,.001);m.commands.push('s=Segment(A,B)');m.readouts.push(['Minor segment','@0^2*(@1-sin(@1))/2']);return m;
+ }
+
  case 2:return q===1?[unit(45),sector(3,.5)]:[plot('Solve on the given interval','sin(x)',[0,3.15,-1,1.5],{extra:['v: y=1/2']}),smallAngle()];
  case 4:return plot('Sine in radians','sin(x)',[-7,7,-2,2],{features:['A=(@0,f(@0))','s=Tangent(A,f)','g(x)=cos(x)'],readouts:[['Cosine','cos(@0)']]});
  case 5:return [...[90,45,135,72].map(x=>unit(x)),...[60,30,270,150].map(x=>unit(x,true))];
