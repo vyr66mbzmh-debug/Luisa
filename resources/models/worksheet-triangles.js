@@ -58,11 +58,11 @@ const triangles={
  ],
  '3.9.11':[
   ['SAS','cm',9,12,33],['SAS','cm',2.5,1.3,98],['AO','m',5,3],
-  null,null,['SAA','cm',11,71,63],
+  ['check','cm',7.8,5.9,62,58],['checkBoth','mm',29,17,41,75],['SAA','cm',11,71,63],
   ['SAA','cm',8.7,88,25],['area','cm',7,71,32],['areaAngle','mm',20,35,300]
  ],
  '3.9.12':[
-  ['isosceles','m',8,65],['obtuse','cm',4,35,6],null,null,['SAA','cm',8.3,101,37],null,['clock','cm',8,10,5]
+  ['isosceles','m',8,65],['SSA','cm',4,35,6],null,null,['SAA','cm',8.3,101,37],null,['clock','cm',8,10,5]
  ],
  '3.9.13':[
   ['SAS','cm',5,6,39],['SSA','cm',6.8,81,3.1],['SAS','m',1.3,1.4,61],['SAA','mm',23,32,79],
@@ -79,6 +79,9 @@ function length(label,x,u){
 function angle(label,x,hi=179){return [label+' (°)',x,1,hi,1]}
 
 export function worksheetTriangle(id,idx){
+ if(id==='3.9.12'&&idx===5)return quadrilateral();
+ if(id==='3.9.13'&&idx===10)return sectorTriangle();
+ if(id==='3.9.13'&&idx===11)return trialSide();
  const row=triangles[id]?.[idx];
  if(!row)return;
  const [mode,u,a,b,c]=row,params=[];
@@ -114,7 +117,7 @@ export function worksheetTriangle(id,idx){
   note='Compare the three lengths and the angles opposite them. Change a given value and check which other measures must change.';
   base=side('AB',a);
   let radius,theta;
-  if(mode==='SAA'||mode==='SSA'||mode==='obtuse'||mode==='complement'){
+  if(mode==='SAA'||mode==='SSA'||mode==='complement'){
    // AB faces C. The angle at A is supplied, or located from BC.
    params.push(angle(mode==='complement'?'Angle B':'Angle C',b));
    let alpha=degrees('@2');
@@ -124,12 +127,14 @@ export function worksheetTriangle(id,idx){
    }else{
     const opposite=side('BC',c);
     alpha='asin('+opposite+'*sin('+degrees('@1')+')/'+base+')';
-    if(mode==='obtuse')alpha='(pi-'+alpha+')';
     params[0][2]=a;params[2][3]=c;
     if(c>a){
      params[1][3]=b;
-     if(mode==='obtuse'){params[0][3]=a+.4;params[2][2]=c-.4}
-     note+=' The diagram selects the '+(mode==='obtuse'?'obtuse':'acute')+' angle at A.';
+     const delta=Math.floor((c-a)*4)/10;
+     params[0][3]=a+delta;params[2][2]=c-delta;
+     params.push(['Angle A · 0 acute, 1 obtuse',0,0,1,1]);
+     alpha='('+alpha+'+@3*(pi-2*'+alpha+'))';
+     note+=' Try both possible angles at A. Which one agrees with the sketch?';
     }else params[1][3]=90;
    }
    theta=alpha;
@@ -142,7 +147,17 @@ export function worksheetTriangle(id,idx){
    params.push(angle('Angle A',b));theta=degrees('@1');radius=base;
   }else{
    radius=side('AC',b);
-   if(mode==='SSS'){
+   if(mode==='check'||mode==='checkBoth'){
+    // 3.9.11 red (d) and (e) are overdetermined and inconsistent. Draw
+    // the area model from the two lengths and check the extra angles
+    // with independent rays rather than silently changing a printed value.
+    const both=mode==='checkBoth',d=row[5];
+    params.push(angle(both?'Printed angle B':'Angle A',c,c+10),angle(both?'Printed angle C':'Printed angle B',d,d+10));
+    theta=both?degrees('180-@2-@3'):degrees('@2');
+    extra.push('r=Ray(B,Rotate(A,-@'+(both?2:3)+'°,B))');
+    if(both)extra.push('t=Ray(C,Rotate(A,@3°,C))');
+    note='The printed measurements conflict. The triangle uses both lengths and '+(both?'the included angle from the angle sum. The rays check the two printed angles.':'the included angle. The ray checks the other printed angle.');
+   }else if(mode==='SSS'){
     const other=side('BC',c);
     theta='acos(('+base+'^2+'+radius+'^2-'+other+'^2)/(2*'+base+'*'+radius+'))';
     // Enforce all three triangle inequalities throughout the slider ranges.
@@ -175,9 +190,45 @@ export function worksheetTriangle(id,idx){
  }
  const readouts=[['AB ('+u+')','Distance(A,B)'],['AC ('+u+')','Distance(A,C)'],['BC ('+u+')','Distance(B,C)'],
   ['Angle A (°)','Angle(B,A,C)*180/pi'],['Angle B (°)','Angle(C,B,A)*180/pi'],['Angle C (°)','Angle(A,C,B)*180/pi'],
-  ['Area ('+u+'²)',(extra.length?'1':'0.5')+'*abs(x(B)*y(C))']];
+  ['Area ('+u+'²)',(mode==='parallelogram'||mode==='rectangle'?'1':'0.5')+'*abs(x(B)*y(C))']];
  const zoom=Math.max(...params.map(([name,n])=>name.includes('°')||name.startsWith('Area')||name==='Hour'?0:name.startsWith('√')?Math.sqrt(n):n));
- const scale=zoom*({'3.8.07':1.6,'3.8.12':1.6,'3.9.01':1.5,'3.9.13':1.6}[id]||1.25);
- return {kind:'construction',params,bounds:[-.7*scale,1.4*scale,-.2*scale,1.2*scale],desc,note,readouts,
+ if(id==='3.9.12'&&idx===4)readouts.push(['Perimeter (cm)','Distance(A,B)+Distance(B,C)+Distance(C,A)']);
+ const rad=b*Math.PI/180;
+ const factor=mode==='AT'?Math.tan(rad):mode==='OT'?1/Math.tan(rad):
+  mode==='SAA'||mode==='SSA'?1/Math.sin(rad):mode==='area'?2*c/(a*a*Math.sin(rad)):1;
+ const scale=zoom*Math.max(1.25,factor);
+ const left=mode==='clock'?1.2:.7;
+ return {kind:'construction',params,bounds:[-left*scale,1.4*scale,mode==='clock'?-scale:-.2*scale,1.2*scale],desc,note,readouts,
   commands:['A=(0,0)','B=('+base+',0)','C=('+x+','+y+')','p=Polygon(A,B,C)',...extra]};
+}
+
+
+function quadrilateral(){
+ // Put the shared diagonal AC on the horizontal axis. The top triangle
+ // fixes the diagonal by SAS and the lower one has two marked base angles.
+ const diagonal='sqrt(@0^2+@1^2-2*@0*@1*cos(@2°))';
+ const x='((@0^2+x(C)^2-@1^2)/(2*x(C)))';
+ const ad='(x(C)*sin(@4°)/sin((@3+@4)°))';
+ return {kind:'construction',desc:'Two triangles on one diagonal',bounds:[-3,13,-6,6],
+  params:[length('AB',4,'m'),length('BC',6,'m'),angle('ABC',101),angle('CAD',81,90),angle('ACD',27,80)],
+  commands:['A=(0,0)','C=('+diagonal+',0)','B=('+x+',sqrt(@0^2-'+x+'^2))','D=('+ad+'*cos(@3°),-'+ad+'*sin(@3°))','p=Polygon(A,B,C,D)','s=Segment(A,C)'],
+  readouts:[['AC (m)','Distance(A,C)'],['AD (m)','Distance(A,D)'],['CD (m)','Distance(C,D)'],['Perimeter (m)','@0+@1+Distance(A,D)+Distance(C,D)']],
+  note:'The top triangle fixes the diagonal. Which two further lengths are needed for the perimeter?'};
+}
+
+function sectorTriangle(){
+ const base='(@0*sin((@1-@2)°)/sin(@2°))';
+ return {kind:'construction',desc:'Sector and triangle',bounds:[-15,15,-3,15],
+  params:[length('Radius',11,'cm'),['Sector angle (°)',109,90,140,1],['Angle B (°)',58,30,89,1]],
+  commands:['O=(0,0)','A=(-@0,0)','C=(-@0*cos(@1°),@0*sin(@1°))','B=('+base+',0)','s=CircularSector(O,C,A)','p=Polygon(O,B,C)'],
+  readouts:[['Sector (cm²)','pi*@0^2*@1/360'],['Triangle (cm²)','x(B)*y(C)/2'],['Total area (cm²)','pi*@0^2*@1/360+x(B)*y(C)/2']],
+  note:'Which angle in the triangle is supplementary to the sector angle? Compare the two areas as the radius changes.'};
+}
+
+function trialSide(){
+ return {kind:'construction',desc:'Cosine rule with an unknown side',bounds:[-3,11,-2,8],
+  params:[['Trial x (cm)',2,.1,8,.1],['Added length (cm)',2,.1,4,.1],angle('Angle A',60,90),['Radicand',7,1,12,1]],
+  commands:['A=(0,0)','B=(@0+@1,0)','C=(@0*cos(@2°),@0*sin(@2°))','p=Polygon(A,B,C)','s=Circle(C,2*sqrt(@3))'],
+  readouts:[['BC² (cm²)','Distance(B,C)^2'],['Target (cm²)','4*@3']],
+  note:'The circle has radius twice the square root of the radicand. Find a positive x that puts B on the circle.'};
 }
