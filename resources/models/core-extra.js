@@ -155,6 +155,12 @@ function moreCalculus(group,n){
    ['f(x)='+f,'a='+a,'b='+b,'P=(a+@0*(b-a),f(a+@0*(b-a)))','l: x=a','m: x=b'],
    [['Integral','u'],['Mean value','u/(b-a)']],'',['u=Integral(f,a,b)','h: y=u/(b-a)']));
  }
+ if(group==='b5'&&n===15)return plane('Signed radii over four turns',[knob('Angle in radians',2,8*Math.PI)],sym(1.2),
+  ['c=Curve(cos(3*t/4)*cos(t),cos(3*t/4)*sin(t),t,0,8*pi)','P=(cos(3*@0/4)*cos(@0),cos(3*@0/4)*sin(@0))','s=Segment((0,0),P)'],
+  [['Signed radius','cos(3*@0/4)']],'Negative radii place points in the opposite direction.');
+ if(group==='b5'&&n===30)return plane('Area of the polar curve',[knob('a',4,10,.1,.1)],sym(13),
+  ['p=Curve((@0+3*cos(t))*cos(t),(@0+3*cos(t))*sin(t),t,0,2*pi)'],
+  [['Area integral','pi*(@0^2+9/2)'],['Target','107*pi/2']],'The integral counts both loops if the curve crosses itself.');
  if(group!=='b6')return;
  if(n===36)return [graph('Differentiate the inverse hyperbolic sine',[knob('x',1,4,.01)],[0,4,-.1,3],
   ['f(x)=ln(sqrt(x)+sqrt(x+1))','P=(@0,f(@0))'],[['Derivative','1/(2*sqrt(@0)*sqrt(1+@0))']],'',['l=Tangent(P,f)']),
