@@ -1,7 +1,7 @@
 // Parse only the small arithmetic language used in the pupil input table.
 // Text, function names, commands and unexpected punctuation reject the row.
 // Walk the same tree for viewport sampling and the GeoGebra expression.
-function parse(src){
+export function parse(src){
  if(!src||src.length>180||/[^\dA-Za-z.π√+\-×÷*/^() ]|[A-Za-z]{4}|\d +\d|\) +\d|\d +\./.test(src))return;
  const tokens=src.replaceAll('×','*').replaceAll('÷','/').match(/\d+\.\d+|\d+|[^ ]/g)||[];
  const variables=new Set(),numbers=[];
