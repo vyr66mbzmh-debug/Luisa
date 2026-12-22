@@ -58,7 +58,7 @@ const triangles={
  ],
  '3.9.11':[
   ['SAS','cm',9,12,33],['SAS','cm',2.5,1.3,98],['AO','m',5,3],
-  ['SAS','cm',7.8,5.9,62],['SAA','mm',17,41,75],['SAA','cm',11,71,63],
+  null,null,['SAA','cm',11,71,63],
   ['SAA','cm',8.7,88,25],['area','cm',7,71,32],['areaAngle','mm',20,35,300]
  ],
  '3.9.12':[
@@ -119,7 +119,8 @@ export function worksheetTriangle(id,idx){
    params.push(angle(mode==='complement'?'Angle B':'Angle C',b));
    let alpha=degrees('@2');
    if(mode==='SAA'||mode==='complement'){
-    params.push(angle('Angle A',c,179-b));params[1][3]=179-c;
+    const room=Math.floor((179-b-c)/2);
+    params.push(angle('Angle A',c,c+room));params[1][3]=b+room;
    }else{
     const opposite=side('BC',c);
     alpha='asin('+opposite+'*sin('+degrees('@1')+')/'+base+')';
