@@ -68,6 +68,7 @@ function axis(label,n){
 }
 
 function graph(src,given={},options={}){
+ if(src.split('=').length>2)return;
  const parts=src.split(/[=<>≤≥≡]/),trees=parts.map(parse);
  if(!trees.every(Boolean)||trees.length>3)return;
  const vars=[...new Set(trees.flatMap(t=>t.variables))];
@@ -124,7 +125,7 @@ function arithmetic(src){
  const tree=parse(clean);
  if(!tree||tree.variables.length||!tree.numbers.length)return;
  const env={},params=[];
- const first=tree.numbers[0];
+ 
  for(const [j,n]of tree.numbers.entries()){
   if(j===6)break;
   const step=+('1e-'+(String(n).split('.')[1]||'').length);
@@ -133,16 +134,26 @@ function arithmetic(src){
  }
  const result=tree.at({});
  if(!Number.isFinite(result)||Math.abs(result)>1e6)return;
- const scale=Math.max(1,...tree.numbers);
- const commands=params.map((p,i)=>'P_'+(i+1)+'=(@'+i+','+(params.length-i)*scale*.15+')');
+ // Re-evaluate the complete expression as the first operand varies.
+ // The marker on the x-axis is the input. Reveal adds its output.
+ const x=tree.numbers[0],scale=Math.max(1,x,Math.abs(result));
+ const commands=['f(x)='+tree.expr({...env,'#0':'x'}),'P=(@0,0)','u: x=@0'];
  const readouts=[['Expression',tree.expr(env)]];
- return {kind:'construction',axes:true,desc:'Explore the calculation',params,commands,readouts,bounds:[-scale*.15,scale*1.25,-scale*.12,scale*(params.length+1)*.15],
-  note:'Read the numbers from top to bottom in the order printed. Predict how changing one of them affects the calculation, then check it.'};
+ const desired=src.match(/ = (-?\d+)$/);
+ if(desired){
+  const target=+desired[1];
+  commands.push('v: y='+target);
+  readouts.push(['Printed target',String(target)]);
+ }
+ const r=Math.max(scale,Math.abs(+(desired?.[1]||0)));
+ return {kind:'construction',axes:true,desc:'Explore the calculation',params,commands,readouts,bounds:[-r*.3,r*1.3,-r*1.2,r*1.2],
+  note:'The horizontal input replaces the first number in '+src.split(' = ')[0]+'. The graph tracks the result.'+(desired?' Compare it with the target line.':'')};
 }
 
 function fractions(src){
  const matches=[...src.matchAll(/(?:(\d+) )?\((\d+)\/(\d+)\)/g)];
  if(!matches.length||matches.length>5)return;
+ if(/[%]|\d\.\d/.test(src))return;
  const params=[],commands=[],readouts=[];
  let max=1;
  for(const [i,[,whole,a,b]]of matches.entries()){
@@ -161,8 +172,72 @@ function fractions(src){
   note:'Each row represents a printed fraction, in order. Compare its position with the line through one whole.'};
 }
 
+function composition(src){
+ const [request,defs]=src.split(' ; ');
+ const call=request.match(/^([fgh]{2,3})\((.+)\)$/),arg=call&&parse(call[2]);
+ if(!arg||arg.variables.length||!defs)return;
+ const commands=[],readouts=[];
+ for(const part of defs.split(', ')){
+  const [,fn,expression]=part.match(/^([fgh])\(x\)=(.+)$/)||[];
+  const tree=parse(expression);
+  if(!tree||tree.variables.join('')!=='x')return;
+  commands.push(fn+'(x)='+tree.expr({x:'x'}));
+ }
+ let value='@0';
+ for(const fn of [...call[1]].reverse()){
+  value=fn+'('+value+')';readouts.push([fn+' output',value]);
+ }
+ commands.push('P=(@0,0)','u: x=@0');
+ const start=arg.at({}),r=Math.max(10,Math.abs(start)+3);
+ const param=axis('Input',start);param[4]=.05;param[2]=start-20;param[3]=start+20;
+ return {kind:'construction',desc:'Composite functions',axes:true,params:[param],commands,readouts,bounds:[-r,r,-r,r],
+  note:'Evaluate '+call[1]+' from right to left. The output of each function is the input to the next.'};
+}
+function nth(src){
+ const tree=parse(src);
+ if(!tree||tree.variables.join('')!=='n')return;
+ const values=Array.from({length:8},(_,j)=>tree.at({n:j+1})).filter(Number.isFinite);
+ if(!values.length)return;
+ const commands=['f(x)='+tree.expr({n:'x'}),'u: x=@0'];
+ const hi=Math.max(1,...values),lo=Math.min(0,...values);
+ return {kind:'construction',desc:'Explore the nth term',params:[['Term number',2,1,20,1]],axes:true,bounds:[-1,10,lo-2,hi+2],
+  commands,readouts:[['Term value','f(@0)']],note:'Only positive integer inputs are term numbers. Follow the vertical line through the graph.'};
+}
+
+function inequalities(src){
+ const commands=['P=(@0,@1)'];
+ const clauses=src.split(/, | and /);
+ for(const clause of clauses){
+  const sides=clause.split(/[<>≤≥]/).map(parse);
+  if(sides.length<2||!sides.every(t=>t&&t.variables.every(v=>v==='x'||v==='y')))return;
+  for(let j=1;j<sides.length;j++){
+   const env={x:'x',y:'y'};
+   commands.push('uvwkl'[commands.length-1]+': '+sides[j-1].expr(env)+'='+sides[j].expr(env));
+  }
+ }
+ return {kind:'construction',desc:'Test the boundaries',params:[axis('Trial x',1),axis('Trial y',1)],commands,axes:true,bounds:[-8,8,-6,6],
+  note:'Move P to each side of the boundary lines. Check the coordinates in every printed inequality. Does the region include its edge?'};
+}
+
+function restricted(src){
+ const m=src.match(/^f\(x\) = (.+) for x ([≥≤]) (-?[\d.]+)$/);
+ if(!m)return;
+ const tree=parse(m[1]);if(!tree||tree.variables.join('')!=='x')return;
+ const a=+m[3],pos=m[2]==='≥',x=pos?a+1:a-1;
+ const params=[['x',x,pos?a:a-10,pos?a+10:a,.1]];
+ const r=Math.max(8,Math.abs(a)+4,Math.abs(tree.at({x}))+3);
+ return {kind:'construction',desc:'Restricted domain',params,axes:true,bounds:[-r,r,-r,r],
+  commands:['f(x)=If(x'+(pos?'>=':'<=')+'('+a+'),'+tree.expr({x:'x'})+')','P=(@0,f(@0))','u: y=x'],
+  features:['Q=(f(@0),@0)'],readouts:[['Output','f(@0)']],note:'Trace the permitted branch of the curve and predict the reflection of P in the line y = x.'};
+}
+
 export function worksheetAlgebra(id,idx,src){
  if(!src)return;
+ if(['2.3.39','2.3.40'].includes(id))return inequalities(src);
+ if(['1.6.22','1.6.23','2.11.05'].includes(id)||id==='1.1.04'&&idx>=14||id==='1.8.10'&&src.includes('='))return graph(src);
+ if(id==='2.8.14')return composition(src);
+ if(id==='2.8.23')return restricted(src);
+ if(['2.7.06','2.7.09','7.3.08'].includes(id))return nth(src);
  if(/^2\.5\./.test(id))return system(src);
  if(/^2\.10\./.test(id)&&src.includes(' and ')&&src.split('=').length===3){
   const m=system(src);
@@ -172,7 +247,7 @@ export function worksheetAlgebra(id,idx,src){
  if(/^1\.(?:1|2|8|10|11)\./.test(id)){
   if(['1.1.03','1.2.12','1.2.16'].includes(id))return fractions(src);
   if(id==='1.1.21'&&idx<12)return fractions(src);
-  if(['1.1.04','1.1.06','1.1.14','1.1.16','1.1.21','1.1.22','1.2.04','1.8.10','1.8.11','1.8.12','1.8.13','1.8.18','1.10.04','1.10.09','1.10.11','1.11.01','1.11.04'].includes(id))return arithmetic(src);
+  if(['1.1.04','1.2.02','1.2.05','1.11.06','1.9.10','1.1.06','1.1.14','1.1.16','1.1.21','1.1.22','1.2.04','1.8.10','1.8.11','1.8.12','1.8.13','1.8.18','1.10.04','1.10.09','1.10.11','1.11.01','1.11.04'].includes(id))return arithmetic(src);
  }
  if(['2.1.17','2.1.21','2.1.22'].includes(id)){
   const [expression,assignments]=src.split(' ; ');
@@ -210,5 +285,5 @@ export function worksheetAlgebra(id,idx,src){
   return m;
  }
  if(id==='7.3.22'&&idx<6)return graph(src);
- if(id==='7.3.08'&&src.includes('/'))return graph(src);
+ 
 }
