@@ -21,8 +21,14 @@ function overlap(a,b,c,note='',names='AB'){
  return chart('Two events',[p(names[0],a),p(names[1],b),p('Intersection',c)],[-.12,1.12,-.4,1.6],[
   'first=Segment((0,1),(@0,1))','second=Segment((@0-@2,0),(@0-@2+@1,0))','x=0','x=1',
   'left=Segment((@0-@2,0),(@0-@2,1))','right=Segment((@0,0),(@0,1))'],
-  [['Union','@0+@1-@2'],['Neither','1-@0-@1+@2'],['Product','@0*@1'],[names[0]+' given '+names[1],'@2/@1']],
+  [['Union','@0+@1-@2'],['Neither','1-@0-@1+@2'],['Product','@0*@1'],[names[0]+' given '+names[1],'@2/@1'],[names[1]+' outside '+names[0],'(@1-@2)/(1-@0)']],
   note||'Compare the overlap of the two probability intervals. Check that both remain inside the unit interval.');
+}
+function conditional(name,other,a,b){
+ return chart('Condition on '+name,[control('Joint probability',b,0,a,.01)],[-.05,1.05,-.2,1.2],
+  ['sample=Segment((0,1),(1,1))','event=Segment((0,0),('+a+',0))','x=@0'],
+  [[other+' given '+name,'@0/'+a],['Complement given '+name,'1-@0/'+a]],
+  'The lower segment is the conditioning event. Compare its length with the joint probability.');
 }
 function independent(a,b,note=''){
  return chart('Independent events',[p('A',a),p('B',b)],[-.1,1.1,-.1,1.1],[
@@ -143,7 +149,7 @@ function yearTwo(n,s){
  case 14:return triple('MGE',[['M',.5],['G',.4],['E',.6],['MG',.3],['Trial ME',.15],['GE',0],['MGE',0]]);
  case 15:return independent(.5,.5,'Vary x and y using the A and B controls.');
  case 18:return s.startsWith('1.')?partition(['FB','FBc','FcB','Neither'],[14,38,26,22]):partition(['A only','Both','B only','Neither'],[2,6,4,3]);
- case 19:return [binary(.5,.6,.5,['A','Outside A']),binary(.6,2/3,.5,['Y','Outside Y']),overlap(.5,.5,.4)];
+ case 19:return [conditional('A','B',.5,.3),conditional('Y','X',.6,.4),overlap(.5,.5,.4)];
  case 20:return regions([.11,'@0','@1','@2'],pqr,'EF');
  case 21:return [regions([.4,'@0','@1',.25],pqr.slice(0,2)),regions([.35,.12,'@0',.03],pqr.slice(0,1)),overlap(.3,.8,.2)];
  case 23:return partition(['Sport','Both','Drama','Neither'],[38,18,59,5]);
@@ -157,7 +163,10 @@ function yearTwo(n,s){
  case 31:return independent(1/3,1/4);
  case 32:return s.includes('0.6')?overlap(.2,.6,.18,'The intersection follows from P(C given D) = 0.3.','CD'):
   independent(.25,.4,'Find a trial value for P(B) giving a union of two thirds.');
- case 33:if(s.includes('0.7'))return independent(.2,.5,'Here B denotes the second independent event C. Vary it to match the union of 0.7.');break;
+ case 33:if(s.includes('0.7'))return chart('A and C independent',[p('Trial probability of C',.5)],[-.1,1.1,-.1,1.1],
+  ['frame=Polygon((0,0),(1,0),(1,1),(0,1))','x=0.2','x=0.6','y=@0'],
+  [['A or C','0.2+@0-0.2*@0'],['A or B','0.2+0.4'],['A given C','0.2*@0/@0']],
+  'A and B occupy the first two vertical strips. Set the height of C to match the union of 0.7. Only its overlap with A is constrained.');break;
  case 35:return triple('ABC',[['A',.42],['B',.37],['C',.3],['AB',.12],['AC',.42*.3],['BC',0],['ABC',0]]);
  case 36:return triple('ABC',[['A',.4],['B',.7],['C',.4],['AB',.3],['AC',0],['BC',.7*.4],['ABC',0]]);
  case 37:return overlap(.3,.7,.2,'Adjust the intersection to test the outside region of 0.1.');

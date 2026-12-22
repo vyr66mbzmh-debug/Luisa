@@ -38,7 +38,9 @@ export function sampleModels(group,n,s){
  case 13:return chart('Sampling fraction',[control('Trial stratum size',100,5,500,5)],[0,510,-5,110],
   ['f(x)=.2*x','P=(@0,f(@0))'],[['Allocation','f(@0)']],'Sample one fifth of each stratum.');
  case 14:return strata([15*15,15*15,75,75],40,'Compare boys and girls in the 15 classes, then boys and girls in the sixth form.');
- case 15:return s.startsWith('2.')?systematic(2000,100):systematic(100000,100);
+ case 15:return s.startsWith('2.')?systematic(2000,100):chart('Membership numbers',[control('Final three digits',0,0,999)],[8000,102000,-1,1],
+  ['sample=Sequence((1000*j+@0,0),j,10,99)'],[['Spacing','1000']],
+  'Start at 000 and compare possible endings. The points show five-digit numbers, assuming no leading zero.');
  case 16:return s.startsWith('4.')?strata([70,85,50,75],40):systematic(480,30);
  case 17:return strata([121,145,104],30);
  case 20:return strata([1400,600,450],30);
@@ -53,6 +55,7 @@ export function sampleModels(group,n,s){
  case 27:if(s.includes('1.2'))return grouped([1.2,1.3,1.4,1.5,1.6],[8,28,32,22]);break;
  case 32:return [ranges([[10,20],[8,29],[6,24],[4,23],[4,19],[8,33],[15,31],[8,25]],'Temperature ranges'),
   ranges([[3,18],[3,19],[2,19],[3,17],[3,23],[2,9],[1,12],[4,14]],'Wind speed ranges')];
+ case 33:return [ranges([[8,52],[0,60],[0,16],[0,8]],'UK gusts, rainfall, sunshine and cloud cover'),ranges([[988,1038]],'Pressure in hPa')];
  case 34:return chart('June gusts',[control('Trial date',1,1,20)],[0,21,-2,50],
   [...[19,22,25,17,33,46,27,19,19,null,18,null,15,18,25,25,27,24,33,17].flatMap((v,i)=>v?['day'+i+'=('+(i+1)+','+v+')']:[]),'x=@0'],
   [],'Each point shows the maximum gust in knots. Missing dates have no point.');

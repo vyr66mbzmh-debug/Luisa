@@ -2,7 +2,7 @@ import {chart,control,discrete,fair} from './stat-tools.js';
 
 const rate=(key='p',p=.15)=>control('Trial '+key,p,.01,.99,.01);
 function unknown(xs,ps,letters='ab'){
- const points=ps.map(v=>String(v).replace(/[abc]/g,k=>'@'+(1+letters.indexOf(k))));
+ const points=ps.map(v=>String(v).replace(/[abcpq]/g,k=>'@'+(1+letters.indexOf(k))));
  const model=discrete(xs,points,Array.from(letters,k=>rate(k)),'Unknown probabilities',
   'Match the total mass and the stated moments together. The weighted sums are expectations only when the mass is one.');
  const total=d=>points.map((v,i)=>'('+v+')*('+xs[i]+')^'+d).join('+');
@@ -20,7 +20,7 @@ function first(n){
  case 2:case 14:case 15:return fair(6);
  case 3:return [fair(6),discrete([1,2,3,4,5,6],[9,11,10,8,12,10].map(v=>v/60),[],'Observed relative frequencies')];
  case 4:return [discrete([1,2,3],[.1,.6,.3]),discrete([4,6,8],[.5,.25,.25]),discrete([10,20,30],[.25,.5,.25])];
- case 5:return unknown([1,2,3,4,5],[.1,'a',.3,'b',.2],'ab');
+ case 5:return unknown([1,2,3,4,5],[.1,'p',.3,'q',.2],'pq');
  case 6:return unknown([1,2,3,4,5,6],['a','a','a','b','b',.3]);
  case 7:return [[1,2,3],[2,4,6],[1,4,9]].map(x=>discrete(x,[.1,.4,.5]));
  case 8:return discrete([-2,0,1],[.3,.6,.1]);

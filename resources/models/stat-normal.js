@@ -46,7 +46,11 @@ function applied(n,s){
  const approx={50:[80,.5,38],51:[80,.5,38],52:[80,.55,50],53:[200,.48,90]}[n];
  if(approx)return approximation(...approx);
  switch(n){
- case 3:case 4:case 6:return trial(180,10,180);
+ case 3:case 4:case 6:{
+  const m=n===3?trial(180,10,180,'spread'):trial(0,1,0);
+  m.note='Move the mean and standard deviation to compare the centre and spread of the density.';
+  return m;
+ }
  case 10:return s.includes('dormice')?trial(68,5,70,'mean'):trial(52,4,52,'both',47.5);
  case 12:return chart('Barn owl heights',[control('Trial centre',34,29,43,.1),control('Trial spread',3,.1,5,.1)],[28.5,43.5,-.2,1.1],
   ['f(x)=exp(-(x-36)^2/8)','x=@0','x=@0-@1','x=@0+@1'],[],
@@ -69,7 +73,10 @@ function applied(n,s){
  case 54:return approximation(...({'2':[150,.45,60],'3':[200,.53,90],'4':[100,.6,58],'5':[70,.5,45],'6':[1200,50/101,600]}[s[0]]));
  case 55:return [bin(20,.45,10),approximation(240,.45,110)];
  case 56:return s.includes('drill')?[bin(30,.52,17),approximation(600,.52,300)]:approximation(100,.56,55);
- case 57:return normal(50.5,Math.sqrt((100**2-1)/12),55,3,'Compare the sample mean with the population centre. A normal fit is only a trial for n = 3.');
+ case 57:return chart('Three uniform integers',[control('Sum',134,3,300)],[0,101,-.0004,.008],
+  ['bars=BarChart(Sequence(j/3,j,3,300),Sequence(((j-1)*(j-2)-3*If(j>102,(j-101)*(j-102),0)+3*If(j>202,(j-201)*(j-202),0))/2000000,j,3,300),0.28)','x=@0/3'],
+  [['Sample mean','(55+74+5)/3'],['Selected mean','@0/3']],
+  'The bars count ordered triples of integers from 1 to 100 and divide by the number of possible triples.');
  case 58:case 59:case 60:case 61:return sample(n===58?1:n===61?3:2);
  case 62:case 63:return [sample(1),sample(2),sample(3)];
  case 76:return [normal(240,14,247,20),normal(165,15,172.9,10),normal(240,24,226,15)];

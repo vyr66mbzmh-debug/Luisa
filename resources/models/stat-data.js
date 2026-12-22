@@ -153,7 +153,15 @@ function measures(n,s){
  case 60:return data([6.1,8.3,8.3,8.4,8.5,8.7]);
  case 61:return summary(8,86.8,985.88);
  case 62:return summary(20,374,7600);
- case 64:return [summary(1,70,70**2+5**2),summary(1,70,70**2+20**2)];
+ case 42:{
+  const m=position(43);
+  m.params[0][1]=57;
+  m.note='Use the unrounded position for grouped observations.';
+  return m;
+ }
+ case 64:return chart('Compare spreads',[control('Number of deviations',1,.1,3,.1)],[0,140,-1,2],
+  ['x=70','spanA=Segment((70-5*@0,0),(70+5*@0,0))','spanB=Segment((70-20*@0,1),(70+20*@0,1))'],
+  [['Width for X','10*@0'],['Width for Y','40*@0']],'Compare the widths at the same number of standard deviations from 70.');
  case 65:return grouped([0,5,8,11,12,14],[12,6,8,3,2]);
  case 71:return grouped(...plants);
  case 72:return summary(20+30,1200+2100,75000+160000);
@@ -176,7 +184,7 @@ function measures(n,s){
 function display(n,s){
  const bins={
   20:[[15,20,50],[15,15]],21:[[15,20,50],[15,15]],23:[[0,10,15,35,45],[40,6,52,10]],
-  24:[[9,12,18],[37.5,22.5]],29:[[3.5,6.5,8.5,9.5,12.5,15.5,20.5],[6,14,21,45,9,5]],
+  28:[[.5,2.5,6.5,9.5],[4,3,3]],29:[[3.5,6.5,8.5,9.5,12.5,15.5,20.5],[6,14,21,45,9,5]],
   30:[[0,4,6],[8,9]],31:[[9.5,15.5,18.5],[15,9]],33:[[0,20,30,35,40,50,70],[4,10,15,25,7,6]],
   34:[[9.5,12.5,14.5,17.5,25.5],[6,24,18,12]],35:[[4,8,10,11,12,15,16],[4,8,6,7,5,1]],
   37:[[59.5,60.5,61.5,65.5,67.5,70.5,75.5,78.5,90.5],[12,14,16,24,33,20,9,12]],
@@ -187,7 +195,18 @@ function display(n,s){
  if(bins[n])return grouped(...bins[n],'histogram',n===33?[2,3]:[]);
  if([25,26,27,32].includes(n))return grouped([10,15,20,30,35,40,45],[30,0,240,90,30,60],'histogram');
  switch(n){
- case 3:case 4:return box([3,15,17,22,27]);
+ case 3:return box([3,15,17,22,27]);
+ case 4:case 5:{
+  // Interpolate against the two end ticks in the original drawing.
+  const ticks=n===4?[222.37,321.24,351.48,449.76,684.99]:[219.2,438.4,468.7,566.9,657.7];
+  const m=box(ticks.map(x=>(x-(n===4?162.48:166.3))*30/544.31));
+  m.note='Positions are estimated from the drawing. Compare the widths on each side of the median.';
+  return m;
+ }
+ case 24:return chart('Runners by time',[control('Time in seconds',14,9,18,.1)],[8,19,-.4,6],
+  ['a=Polygon((9,0),(12,0),(12,5),(9,5))','b=Polygon((12,0),(18,0),(18,1.5),(12,1.5))','x=@0'],
+  [['Total area','3*5+6*1.5'],['Runners per unit area','60/(3*5+6*1.5)'],['Above threshold','60*If(@0<12,(12-@0)*5+9,(18-@0)*1.5)/(3*5+6*1.5)']],
+  'Use the 60 runners to scale the area to the right of the time marker.');
  case 6:return [data([2.2,2.5,2.7,2.7,2.8,3,3.1,3.1,3.2,4,4.7]),data([17,18,18,19,20,20,20,20,21,23,24,32])];
  case 7:return data([11,18,20,27,30,31,32,32,35,36,37,58,63,78,105]);
  case 8:return box([0,8,10,14,21,27]);
