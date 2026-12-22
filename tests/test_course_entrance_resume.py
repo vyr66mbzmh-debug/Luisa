@@ -408,9 +408,10 @@ class CourseEntrance(unittest.TestCase):
             const wait=models({slide:{id:'fs1-03-23',chapter:3,sourceSlide:23,shapes:[]}})[0];
             window.postMessage({luisaModel:{result:{out:[angle]},i:0,d:{title:'Cosine rule'}}},location.origin);
             return [angle.sides,angle.angleUnknown,answer(line),answer(volume),answer(signed),
-                    answer(worksheet('1.9.01-1.svg',0)),answer(volume,false),answer(wait)[0]];
+                    answer(worksheet('1.9.01-1.svg',0)),answer(volume,false),answer(wait)[0],
+                    answer(worksheet('1.9.01-1.svg',27))[2],answer({...wait,values:[.9,1]})[1]];
         }""")
-        self.assertEqual(data, [[7,6,8],True,[-4,10,-.4],[500],[-10],[9,10,10],[],12])
+        self.assertEqual(data, [[7,6,8],True,[-4,10,-.4],[500],[-10],['9','10','10'],[],12,'1.00','1e-24'])
         field = page.locator('#controls input')
         field.wait_for(state='attached')
         self.assertEqual(field.get_attribute('aria-label'), 'Side BC')

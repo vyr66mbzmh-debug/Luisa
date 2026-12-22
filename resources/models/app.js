@@ -583,6 +583,7 @@ function initConstruction(){
 }
 function drawConstruction(){
  ans.replaceChildren();
+ if(demo.type==='geometric')eq.textContent=demo.values[1]===1?'Geometric distribution':'Negative binomial distribution';
  if(q.kind==='study')return plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show});
  if(['energy','impulse','distribution'].includes(q.kind))return drawApplied();
  if(q.kind==='axis'){

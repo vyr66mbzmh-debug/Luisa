@@ -121,7 +121,9 @@ export function plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show}){
   api.setCoordSystem(low-unit*.2,high+unit*.2,-1,1);
   line('interval',low,0,high,0);
   pt('L',[low,0],sea);pt('U',[high,0],sea);pt('P',[a,0],berry);
-  if(show)stats([['Lower multiple',fmt(low,8)],['Upper multiple',fmt(high,8)],['Nearest',fmt(near,8)]]);
+  // The trailing zero in e.g. 1.00 communicates the requested precision.
+  const fixed=n=>n.toFixed(Math.max(0,-Math.round(Math.log10(unit))));
+  if(show)stats([['Lower multiple',fixed(low)],['Upper multiple',fixed(high)],['Nearest',fixed(near)]]);
  }else if(t==='bisector'){
   const h=a*Math.sqrt(b*b-.25);
   box(a*2,a*1.5);
@@ -138,7 +140,14 @@ export function plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show}){
   }
   api.setCoordSystem(-1,26,-.05,Math.max(.1,...bars)*1.2);
   bars.forEach((p,i)=>{if(p>1e-9)line('bar'+i,b+i,0,b+i,p)});
-  panel([['Expected trials',b/a],['P(X > 24)',Math.max(0,1-bars.reduce((u,w)=>u+w,0))]]);
+  // A wait of more than 24 trials means fewer than b successes in 24.
+  // Summing those probabilities directly keeps small positive tails.
+  let tail=0,comb=1;
+  for(let k=0;k<b;k++){
+   tail+=comb*a**k*(1-a)**(24-k);
+   comb*=(24-k)/(k+1);
+  }
+  panel([['Expected trials',b/a],['P(X > 24)',String(+tail.toPrecision(6))]]);
  }else if(t==='pgf'){
   api.setCoordSystem(-.2,1.4,-.2,2);
   obj('f','('+(1-b)+'+'+b+'*x)^'+a,sea);pt('P',[1,1]);

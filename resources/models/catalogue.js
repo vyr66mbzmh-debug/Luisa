@@ -366,7 +366,15 @@ function classroom(ig){
   if(code==='fm-11-38'&&d.interactive)return ['sin','cos','tan'].map(wave=>({label:'y = '+wave+' x',kind:'wave',wave,degrees:true}));
   return options([d.lead,d.ask,...(d.headers||[])].join('$'),d.title);
  }
- if(s.set)return p.items.filter(q=>s.full||(s.only!=null?q.band===s.only:Number(q.band>=p.cut)===s.half)).flatMap(q=>options(q.prompt,tag({label:q.label,colour:p.bands[q.band].colour})));
+ if(s.set){
+  const counts=new Map();
+  return p.items.flatMap(q=>{
+   const index=(counts.get(q.band)||0)+1;
+   counts.set(q.band,index);
+   if(!s.full&&!(s.only!=null?q.band===s.only:Number(q.band>=p.cut)===s.half))return [];
+   return options(q.prompt,tag({label:q.label||'Item '+index,colour:p.bands[q.band].colour}));
+  });
+ }
  if(s.ids)return s.ids.flatMap(i=>options(p.qs[i][0],'Question '+((p.start||0)+i+1)));
  if(p.theory)return ['i','we'].flatMap(k=>p[k]?.[0]?options(p[k][0],k==='i'?'I do':'We do'):[]);
  return [];
