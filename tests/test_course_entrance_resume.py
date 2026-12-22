@@ -405,6 +405,8 @@ class CourseEntrance(unittest.TestCase):
             const line=models({line:[{label:'12',task:{set:17,ask:'$(-5,-2.5)$ and $(5,-6.5)$',steps:['']}}]})[0];
             const volume=worksheet('3.10.06-1.svg',0);
             const signed=worksheet('1.10.09-1.svg',0);
+            const motion=models({revision:{number:12,topic:'Calculus',maths:['s=t^3-5t^2-8t+3'],skills:['Velocity']}})[0];
+            if(!motion.time||motion.source!=='y=x^3-5x^2-8x+3')throw Error('Displacement expression');
             const wait=models({slide:{id:'fs1-03-23',chapter:3,sourceSlide:23,shapes:[]}})[0];
             window.postMessage({luisaModel:{result:{out:[angle]},i:0,d:{title:'Cosine rule'}}},location.origin);
             return [angle.sides,angle.angleUnknown,answer(line),answer(volume),answer(signed),

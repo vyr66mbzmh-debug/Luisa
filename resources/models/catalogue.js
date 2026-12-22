@@ -412,6 +412,13 @@ function available(d){
  const {ig,slide,revision,line}=d;
  if(line)return lineQuestions(line);
  if(revision){
+  // The time variable in the particle questions is t, not the graph's x.
+  if(revision.topic==='Calculus'){
+   const rule=revision.maths.find(x=>/^s=[-+0-9t^]+$/.test(x)&&x.includes('t^3'));
+   const source=rule?.replace('s=','y=').replaceAll('t','x');
+   if(source&&curve(source))return [{label:'Question '+revision.number,kind:'curve',source,time:true,
+    desc:rule.replaceAll('^3','³').replaceAll('^2','²').replaceAll('-','−')}];
+  }
   const solids=revisionSolids(revision);if(solids.length)return solids;
   // A dimension printed beside a shape is not a request to plot a line.
   // Keep the expressions for graph and algebra tasks, plus explicit equations.
@@ -423,7 +430,20 @@ function available(d){
   if(rows)return rows.flatMap((row,i)=>transcribed(row,label+(rows.length>1?' · '+(i+1):'')));
   const exact=supplied(revision.maths.filter(text=>!/tikz|\\(?:draw|node|path|begin|end|coordinate)/.test(text)).join(' '),label)
    .filter(m=>m.type!=='sequence'||/sequence|series|nth term/i.test(revision.topic+' '+(revision.skills||[]).join(' ')));
-  return exact.length?exact:example(label,revision.topic+' '+(revision.skills||[]).join(' '));
+  if(exact.length)return exact;
+  // A secondary skill such as rounding should not replace a trigonometry model.
+  const skills=(revision.skills||[]).join(' ');
+  const subject={
+   'Calculus':'tangent','Vectors':'vectors','Set language and notation':'sets',
+   'Trigonometry':'right','Advanced trigonometry':/bearing/i.test(skills)?'bearing':'triangle',
+   'Statistical measures':'data','Graphical representation of Data':/histogram|density/i.test(skills)?'histogram':'data',
+   'Geometry':/parallel lines/i.test(skills)?'angles':null,
+   'Area and perimeter':/parallel lines/i.test(skills)?'rectangle':null,
+   'Proportion':/inverse/i.test(skills)?'inverse':'direct',
+   'Circle properties':/surds|square root/i.test(skills)?'circle':null,
+   'Ratio and proportion':'ratio','Inequalities':/quadratic/i.test(skills)?'quadratic':'line'
+  }[revision.topic];
+  return subject?example(label,'',subject):example(label,revision.topic+' '+skills);
  }
  if(ig){
   if(ig.code==='10-41'||(!location.search.includes('practice=')&&['10-14','11-28','fm-11-18'].includes(ig.code))){

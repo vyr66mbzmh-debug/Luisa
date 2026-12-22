@@ -553,9 +553,9 @@ function initConstruction(){
   note.textContent='Which coordinate stays fixed along this line?';
  }else if(q.kind==='curve'){
   demo.trace=1;demo.extent=6;
-  control('Input x',1,-12,12,.05,x=>demo.trace=x);
+  control(q.time?'Time (s)':'Input x',1,q.time?0:-12,12,.05,x=>demo.trace=x);
   control('Window',6,2,24,1,x=>demo.extent=x);
-  note.textContent='Move the point along the curve. Predict its height before showing the coordinates.';
+  note.textContent=q.time?'Move the point along the displacement–time graph. When is its tangent horizontal?':'Move the point along the curve. Predict its height before showing the coordinates.';
  }else if(q.kind==='wave'){
   demo.angle=q.angle??30;
   switcher(['Degrees','Radians'],demo.degrees?0:1,i=>{demo.degrees=!i;drawSoon()});
@@ -596,10 +596,10 @@ function drawConstruction(){
   const f=curve(q.source),x=demo.trace,y=f.at(x),w=Math.max(demo.extent,Math.abs(x)*1.15);
   const h=Math.max(w,Number.isFinite(y)?Math.min(1e5,Math.abs(y)*1.15):0);
   api.setCoordSystem(-w,w,-h,h);
-  obj('f',f.cmd,sea);
+  obj('f',q.time?'If(x>=0,'+f.cmd+')':f.cmd,sea);
   if(Number.isFinite(y)&&Math.abs(y)<=h)pt('P',[x,y],berry);
   eq.textContent=q.desc;
-  if(show)stats([['x',fmt(x)],['y',Number.isFinite(y)?fmt(y):'Undefined']]);
+  if(show)stats([[q.time?'Time (s)':'x',fmt(x)],[q.time?'Displacement (m)':'y',Number.isFinite(y)?fmt(y):'Undefined']]);
  }else if(q.kind==='wave'){
   const period=demo.degrees?360:2*Math.PI,x=demo.angle/360*period;
   api.setCoordSystem(Math.min(-period*1.05,x-period/4),Math.max(period*2.05,x+period/4),-3.2,3.2);

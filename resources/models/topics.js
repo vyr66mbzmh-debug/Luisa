@@ -29,7 +29,7 @@ export function chapter(slide){
 }
 function topic(title){
  const rules=[
-  [/negative indices|index laws/i,'powers'],[/bisect|loci|locus|compass|construction/i,'bisector'],[/histogram|frequency density/i,'histogram'],
+  [/negative indices|index laws/i,'powers'],[/bisect|\bloci\b|locus|compass|construction/i,'bisector'],[/histogram|frequency density/i,'histogram'],
   [/perpendicular.*line|parallel.*line|gradient.*line/i,'line'],[/area.*sector/i,'sector'],[/conditional probability|tree diagram/i,'bag'],[/negative number|negatives\b/i,'arithmetic'],
   [/venn|set notation|set language|universal set/i,'sets'],[/histogram/i,'histogram'],[/sequence|nth term/i,'sequence'],[/rounding|bounds|error interval|truncat/i,'bounds'],[/surds|rationalis|square root/i,'root'],
   [/polygon|quadrilateral/i,'polygon'],[/right.angled|pythagoras|trig ratio/i,'right'],
