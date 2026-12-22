@@ -1,3 +1,5 @@
+import {springs} from './dynamics-springs.js';
+import {energyModels} from './dynamics-energy.js';
 import {impactModels} from './dynamics-impact.js';
 import {momentsModels} from './dynamics-moments.js';
 import {statics} from './dynamics-statics.js';
@@ -21,7 +23,7 @@ function index(slide){
 export function dynamics(slide,label,source){
  const [group,n]=index(slide);
  if(!group||!source.trim())return [];
- const result=kinematics(group,n,source)||projectile(group,n)||vectors(group,n,source)||forceModels(group,n,source)||statics(group,n)||momentsModels(group,n,source)||impactModels(group,n,source);
+ const result=kinematics(group,n,source)||projectile(group,n)||vectors(group,n,source)||forceModels(group,n,source)||statics(group,n)||momentsModels(group,n,source)||impactModels(group,n,source)||energyModels(group,n,source)||springs(group,n);
  if(!result)return [];
  const list=[result].flat();
  return list.map((m,i)=>({...m,label:list.length===1?label:label+' · '+(i+1)}));
