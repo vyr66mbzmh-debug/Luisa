@@ -401,14 +401,17 @@ class CourseEntrance(unittest.TestCase):
               plotStudy(q,{api:{setCoordSystem(){}},obj(){},pt(){},show,fmt:n=>n,stats:r=>results=r});
               return results.map(r=>r[1]);
             };
-            const topic=(code,title)=>models({ig:{code,s:{d:{title},p:{title}},targets:[]}})[0];
-            if(answer(topic('fm-10-28','Count by stages'))[0]!==12||
-               answer(topic('9-23','Area of a Trapezium'))[0]!==20||
-               topic('9-23','Angles and parallel lines').type!=='angles'||
-               topic('10-11','Speed and average speed').type!=='direct'||
-               topic('9-9','Simplifying index expressions').type!=='powers'||
-               topic('fm-10-41','Exponential functions').type!=='exponential'||
-               topic('fm-10-41','Completing the square').abc[0]!==1)throw Error('Teaching illustration topic');
+            const topic=(code,title,lead)=>models({ig:{code,s:{d:{title,lead},p:{title}},targets:[]}});
+            for(const [code,title] of [['fm-10-28','Count by stages'],['9-23','Area of a Trapezium'],
+              ['9-23','Angles and parallel lines'],['10-11','Speed and average speed'],['9-9','Simplifying index expressions'],
+              ['fm-10-41','Exponential functions'],['fm-10-41','Completing the square']]){
+              if(topic(code,title).length)throw Error('A title is not a question');
+            }
+            for(const [a,b,c] of [[5,8,120],[6,9,105]]){
+              const [q]=topic('11-9','Obtuse angles and the cosine rule',
+                'Two sides measure '+a+' and '+b+' with an included angle of '+c+'°.');
+              if(q.kind!=='triangle'||q.sides.join()!==[a,b,c].join())throw Error('Wrong printed givens');
+            }
             const angle=worksheet('3.9.06-1.svg',5,['$\\cos m=\\frac{7^2+6^2-8^2}{2\\times 7\\times 6}$']);
             const line=models({line:[{label:'12',task:{set:17,ask:'$(-5,-2.5)$ and $(5,-6.5)$',steps:['']}}]})[0];
             const volume=worksheet('3.10.06-1.svg',0);
@@ -417,14 +420,15 @@ class CourseEntrance(unittest.TestCase):
             if(!motion.time||motion.source!=='y=x^3-5x^2-8x+3')throw Error('Displacement expression');
             const wait=models({slide:{id:'fs1-03-23',chapter:3,sourceSlide:23,shapes:[]}})[0];
             window.postMessage({luisaModel:{result:{out:[angle]},i:0,d:{title:'Cosine rule'}}},location.origin);
-            return [angle.sides,angle.angleUnknown,answer(line),answer(volume),answer(signed),
+            return [angle.params.map(row=>row[1]),angle.commands[2].includes('acos('),answer(line),answer(volume),answer(signed),
                     answer(worksheet('1.9.01-1.svg',0)),answer(volume,false),answer(wait)[0],
                     answer(worksheet('1.9.01-1.svg',27))[2],answer({...wait,values:[.9,1]})[1]];
         }""")
         self.assertEqual(data, [[7,6,8],True,[-4,10,-.4],[500],[-10],['9','10','10'],[],12,'1.00','1e-24'])
-        field = page.locator('#controls input')
-        field.wait_for(state='attached')
-        self.assertEqual(field.get_attribute('aria-label'), 'Side BC')
+        fields = page.locator('#controls input')
+        fields.first.wait_for(state='attached')
+        self.assertEqual(fields.evaluate_all('a=>a.map(e=>e.getAttribute("aria-label"))'), ['AB (cm)', 'AC (cm)', 'BC (cm)'])
+        field = fields.nth(2)
         self.assertEqual(field.input_value(), '8')
 
     def test_source_model_regressions(self):

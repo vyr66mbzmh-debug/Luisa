@@ -20,8 +20,24 @@
   dismiss();close();focus=trigger;
   modal=make('dialog');modal.className='luisa-construction';
   modal.setAttribute('aria-label','GeoGebra');
+  const media={};
+  if(out[i].sheet){
+   const data=document.getElementById('sheet-'+out[i].sheet)?.textContent;
+   if(data)media.sheet='data:image/svg+xml;base64,'+data.replace(/\s/g,'');
+  }
+  if(out[i].book)media.book=document.querySelector('#prompt img')?.src;
+  if(out[i].figures){
+   media.figures=[];
+   for(const id of out[i].figures){
+    const img=document.querySelector('.lesson-shape[data-shape="'+CSS.escape(id)+'"] .lesson-picture-crop img');
+    if(!img||!img.complete||!img.naturalWidth||!img.getClientRects().length||getComputedStyle(img).visibility==='hidden')continue;
+    const canvas=document.createElement('canvas');
+    canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    try{canvas.getContext('2d').drawImage(img,0,0);media.figures.push(canvas.toDataURL())}catch{}
+   }
+  }
   const frame=make('iframe');frame.title='GeoGebra · '+out[i].label;
-  frame.addEventListener('load',()=>frame.contentWindow.postMessage({luisaModel:{result:{out},i,d:{title}}},location.origin),{once:true});
+  frame.addEventListener('load',()=>frame.contentWindow.postMessage({luisaModel:{result:{out,media},i,d:{title}}},location.origin),{once:true});
   frame.src=new URL('index.html',base);
   modal.append(frame);document.body.append(modal);
   modal.addEventListener('cancel',close);modal.showModal();frame.focus();

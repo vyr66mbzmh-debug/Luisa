@@ -58,3 +58,9 @@ nav button{font-size:14px;padding:9px 11px}
 :root{--bar:0px} #lab{inset:0;height:100%}
 #choices select{width:100%;max-width:100%}#note,#equation,code,small{overflow-wrap:anywhere}
 @media(max-width:650px){#top{align-items:flex-start}#close{font-size:13px;padding:8px}h1{font-size:20px}}
+#source{overflow:auto;max-height:36vh;line-height:1.5;color:var(--navy);white-space:pre-line;overflow-wrap:anywhere;background:white;padding:12px;border-left:3px solid var(--gold);font:19px/1.45 var(--serif)}
+#source .source-image{overflow:hidden;width:100%}
+#source img{width:100%;display:block}
+#source button{margin-top:7px;font-size:14px;padding:6px 10px}
+#source .katex{font-size:1em}
+aside{min-width:0}

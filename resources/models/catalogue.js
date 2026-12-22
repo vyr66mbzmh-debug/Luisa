@@ -1,3 +1,4 @@
+import {resolve} from './source.js';
 import {inputs,indices} from './inputs.js';
 import {chapter,example,supplied} from './topics.js';
 import {study} from './studies.js';
@@ -161,12 +162,20 @@ function lineQuestions(line){
  return line.flatMap(q=>{
   if(!q.task)return q.abc?.every(Number.isFinite)?[q]:[];
   const {task:t,label}=q;
-  function make(m,c,illustration=false){
+  function make(m,c){
    const num=v=>{const [a,b]=String(v).split('/');return Number(a)/Number(b||1)};
    const abc=[0,num(m),num(c)];
    if(!abc.every(Number.isFinite))return [];
-   return [{label,abc,linear:true,v:'x',route:illustration?'Teaching example':'Worksheet working',desc:'Explore the line',
-     note:illustration?'An example with the given gradient or condition. Change the intercept and compare the lines.':undefined}];
+   return [{label,abc,linear:true,v:'x',route:'Worksheet working',desc:'Explore the line'}];
+  }
+  if(t.set===45&&['45-0-A','45-0-B','45-0-F'].includes(t.id)){
+   const intercept=t.id==='45-0-A',compare=t.id==='45-0-F';
+   return [{kind:'construction',label,desc:'Family of lines',axes:true,prompt:t.ask,
+    params:[[intercept||compare?'Gradient':'Intercept',compare?1.5:0,-8,8,.1]],
+    commands:compare?['f(x)=1+3*x/2','g(x)=1+@0*x']:[intercept?'f(x)=@0*x+3':'f(x)=4*x+@0'],
+    bounds:[-9,9,-6,6],features:compare?['P=(1,f(1))','Q=(1,g(1))']:['P=(0,f(0))'],
+    readouts:[['Gradient',intercept||compare?'@0':'4'],['Intercept',intercept?'3':compare?'1':'@0']],
+    note:compare?'Compare the size of each gradient. Can a falling line also be steeper?':'Change the free value. Which property stays fixed?'}];
   }
   if(t.m!=null&&t.c!=null)return make(t.m,t.c);
   if(t.sketch)return make(...t.sketch);
@@ -184,7 +193,7 @@ function lineQuestions(line){
    if(steps)return [{label,...study('gradient',[0,0,+steps[1],+steps[2]],{note:'Slide the gradient triangle to the origin. Its rise and run stay the same.'})}];
   }
   if([19,20,21,25,45,47].includes(t.set)&&t.result.includes(',')){
-   const [m,c]=t.result.split(',');return make(m,c,t.set===45);
+   const [m,c]=t.result.split(',');return make(m,c);
   }
   if(t.options)return t.options.flatMap((s,i)=>graphs(s,label+' · '+['Left','Middle','Right'][i]));
   if(t.set===23||t.set===47){
@@ -382,7 +391,7 @@ function classroom(ig){
 function extract(shapes){
  return (shapes||[]).flatMap(shape=>{
   if(shape.answerFor||shape.revealWith)return [];
-  const source=shape.transcription?.tex||shape.text?.paragraphs?.map(p=>p.parts?.map(x=>x.text||'').join('')).join('\n');
+  const source=shape.transcription?.tex||shape.text?.paragraphs?.map(p=>p.parts?.map(x=>x.text||x.tex||'').join('')).join('\n');
   return [source,...extract(shape.children)].filter(Boolean);
  });
 }
@@ -486,10 +495,10 @@ function available(d){
 export function models(d){
  const ig=d.ig;
  const hidePartner=ig?.s.label==='I do · We do'&&ig.s.n<ig.s.p.i.length;
- return available(d).filter(m=>!hidePartner||m.label!=='We do').map(m=>{
+ return resolve(d,available(d),extract).filter(m=>!hidePartner||!m.label.startsWith('We do')).map(m=>{
   if(m.kind==='circle'&&ig?.s.original){
    m.derived=true;
-   if(ig.s.page===3&&m.idx>=2||ig.s.page===6&&m.idx>=5)m.route='Teaching example';
+
   }
   if(!m.kind&&!m.special&&!m.parameter&&!m.capacity){
    // A coefficient can be the answer, even if it came from a supplied equation.

@@ -1,0 +1,113 @@
+import {statModels} from './stat-source.js';
+import {wordProblem} from './quantities.js';
+import {calculus} from './calculus.js';
+import {trigonometry} from './trigonometry.js';
+import {mechanics} from './mechanics.js';
+import {relations} from './relations.js';
+import {expressionModels} from './expressions.js';
+// Source boundaries are questions, not topics. Never infer a value from a slide title.
+import {worksheetSource} from './worksheet-source.js';
+import {bookSource,bookPrompt} from './book-source.js';
+import {algebraModels} from './source-algebra.js';
+import {namedGivens,exactOptions} from './givens.js';
+import {exercises} from './exercises.js';
+const exact=m=>m.route!=='Teaching example';
+const tag=t=>(t.colour?t.colour[0].toUpperCase()+t.colour.slice(1)+'  ':'')+t.label;
+function assigned(models,label,source,extra={}){
+ return (models.length?models:[{kind:'source',label,desc:'Work on the question'}]).map(m=>({
+  ...m, ...extra, prompt:source.split('<svg')[0].trim(), label:m.label||label
+ }));
+}
+function classroom(ig,previous){
+ const {s,code,targets}=ig,p=s.p;
+ if(s.original&&p?.sheet)return targets.flatMap(t=>{
+  const linked=worksheetSource(p.id?ig:{...ig,s:{...s,p:{...p,id:p.sheet.split('-')[0]}}},t,previous);
+
+  const {idx}=t;
+  const frame=p.layout?.bands?.[t.band]||p.layout?.content||{x:0,y:0,w:100,h:100};
+  const {x,y,w,h}=frame;
+  return assigned(linked,tag(t),'',{sheet:p.sheet,box:[x,y,w,h],idx});
+ });
+ if(s.original)return previous.filter(exact);
+ if(s.d?.interactive)return previous.filter(exact);
+ function item(text,label,extra={}){
+  if(!text)return [];
+  const picture=String(text).match(/<svg\b[\s\S]*?<\/svg>/)?.[0];
+  const scanned=String(text).startsWith('<svg');
+  const source=scanned&&exercises[code+'/'+p.ref]||String(text);
+  const context=wordProblem(source,label);
+  const given=context.length?context:namedGivens(ig,label,source);
+  const old=previous.filter(m=>m.label===label);
+  const trig=trigonometry(source,label,true);
+  const native=given.length?given:trig.length?trig:exactOptions(source,label,old);
+  const built=native.length?native:relations(source,label);
+  return assigned(built.length?built:expressionModels(source,label,p.title),label,source,{...extra,...(picture?{diagram:picture}:{})});
+ }
+ if(s.d){
+  const d=s.d;
+  if(!d.lead&&!d.ask)return previous.filter(exact);
+  const data=[d.lead,d.ask].filter(Boolean).join('\n');
+  return item(data,d.title);
+ }
+ if(s.set){
+  const counts=new Map();
+  return p.items.flatMap(q=>{
+   const index=(counts.get(q.band)||0)+1;counts.set(q.band,index);
+   if(!s.full&&!(s.only!=null?q.band===s.only:Number(q.band>=p.cut)===s.half))return [];
+   return item([p.bands[q.band].intro,q.prompt].filter(Boolean).join("\n"),tag({label:q.label||'Item '+index,colour:p.bands[q.band].colour}));
+  });
+ }
+ if(s.ids)return s.ids.flatMap(i=>item(p.qs[i][0],'Question '+((p.start||0)+i+1)));
+ if(p.theory)return ['i','we'].flatMap(k=>item(p[k]?.[0],k==='i'?'I do':'We do'));
+ return previous.filter(exact);
+}
+function advanced(d,previous,extract){
+ const {slide}=d;
+ if(slide.titlePage||slide.sourceSlide===1&&/^(?:pure-y2-|core-pure-|mech-y[12]-)/.test(slide.id)||slide.shapes?.some(s=>s.media?.type==='geogebra'))return [];
+ const hidden=new Set([...(slide.covers||[]),...(slide.animation?.initialHidden||[]).map(t=>t.spid)]);
+ const visible=shapes=>shapes.filter(s=>!hidden.has(s.id)&&!s.answerFor&&!s.revealWith)
+  .map(s=>s.children?{...s,children:visible(s.children)}:s);
+ const pieces=visible(slide.shapes||[]);
+ const fields=extract(pieces);
+ for(const part of slide.singlePageExercise?.parts||[])for(const prompt of [part.beforePrompt,part.prompt]){
+  if(typeof prompt==='string'&&prompt&&!fields.some(s=>s.includes(prompt)))fields.push(prompt);
+ }
+ const figures=pieces.filter(s=>s.asset&&!s.transcription&&!s.cover).map(s=>s.id);
+ const title=slide.title||'Explore';
+ const groups=[];
+ for(const field of fields){
+  const text=field.trim();if(!text)continue;
+  const ref=text.match(/^(?:Question\s+(\d+[a-z]?)\b|(?:\\textbf\{)?(\d{1,2})(?=[}.](?!\d)|\s+[A-Z]))/i);
+  const number=ref?.[1]||ref?.[2];
+  const label=number?'Question '+number:title;
+  if(!groups.length||number&&groups.at(-1).label!==label)groups.push({label,parts:[]});
+  groups.at(-1).parts.push(text);
+ }
+ const old=previous.filter(exact);
+ if(!groups.length)return figures.length?assigned(old,title,'',{figures}):old;
+ if(!old.length&&/^(?:this )?chapter overview$|^contents$|^references$|^credits$|^would you like \$1,000,000/i.test(title)&&!fields.some(f=>/\?|\b(?:find|solve|draw|calculate)\b/i.test(f)))return [];
+ return groups.flatMap(({parts,label})=>{
+  const source=parts.join('\n');
+  const linked=groups.length===1?old:old.filter(m=>m.label===label);
+  const parsed=parts.flatMap(t=>algebraModels(t,label));
+  const stats=typeof slide.id==='string'?statModels(slide,label,source):[];
+  const integrals=calculus(source,label);
+  const trig=trigonometry(source,label,/^p1-/.test(slide.id));
+  const motion=mechanics(slide,label,source);const family=relations(source,label);
+  const out=stats.length?stats:motion.length?motion:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
+  return assigned(out.filter((m,i)=>out.findIndex(n=>n.desc===m.desc&&n.label===m.label)===i),label,source,{figures});
+ });
+}
+export function resolve(d,previous,extract){
+ if(d.ig)return classroom(d.ig,previous);
+ if(d.revision){
+  const r=d.revision,label='Question '+r.number;
+  const source=bookPrompt(r);
+  if(!source&&!r.id)return previous.filter(exact);
+  const built=bookSource(r,previous);
+  const parsed=built.length?built:algebraModels(source,label);
+  return assigned(parsed.length?parsed:expressionModels(source,label),label,source,{book:r.id});
+ }
+ if(d.slide)return advanced(d,previous,extract);
+ return previous.filter(exact);
+}
