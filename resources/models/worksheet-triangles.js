@@ -78,11 +78,11 @@ function length(label,x,u){
 }
 function angle(label,x,hi=179){return [label+' (°)',x,1,hi,1]}
 
-export function worksheetTriangle(id,idx){
+export function worksheetTriangle(id,idx,override){
  if(id==='3.9.12'&&idx===5)return quadrilateral();
  if(id==='3.9.13'&&idx===10)return sectorTriangle();
  if(id==='3.9.13'&&idx===11)return trialSide();
- const row=triangles[id]?.[idx];
+ const row=override||triangles[id]?.[idx];
  if(!row)return;
  const [mode,u,a,b,c]=row,params=[];
  function side(label,x){
