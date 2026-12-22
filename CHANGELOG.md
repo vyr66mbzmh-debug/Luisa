@@ -1,3 +1,10 @@
+## Luisa v1.51
+
+- Open GeoGebra on a lesson or revision page and choose a question. The constructions use the supplied values, equations, tables and figures. Trial controls let you explore unknown quantities.
+- Switch between parts to compare curves, shapes or data. In Pure Mathematics Year 1, Exercise 12J, select one of the six graphs to explore its gradient.
+- Embedded activities still open in place. Open blank GeoGebra remains available on every menu, including introductory and reference pages.
+- Keep the printed diagram in view for sketches and questions with inconsistent measurements. Where the drawing gives no formula, the model follows the supplied sketch.
+
 ## Luisa v1.50
 
 - In Hundred revision, open the booklet number and search by topic or skill. Choose a printed question number to go straight to that question with its answers hidden.

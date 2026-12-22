@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Question data in GeoGebra v1.51
+
+[Issue #317](https://github.com/vyr66mbzmh-debug/Luisa/issues/317) tracks matching GeoGebra constructions to the supplied questions and verification on Cloudflare and ADA.
+
 ## Classroom lessons and revision v1.50
 
 [Issue #315](https://github.com/vyr66mbzmh-debug/Luisa/issues/315) tracks direct question links, revision tools, interactive models, worked examples, worksheet placement and The Quiet Job. See the issue for coverage and outstanding checks.
