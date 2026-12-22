@@ -576,3 +576,117 @@ class CourseEntrance(unittest.TestCase):
                         self.assertTrue(choice.locator('.in-answer').is_visible())
                         choice.tap()
                         self.assertIn('protractor reading', pad.inner_text())
+
+    def test_original_grid_builds_one_vector_at_a_time(self):
+        page = self.browser.new_page(viewport={'width': 1366, 'height': 768}, has_touch=True)
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/11-41/?practice=3.13.01')
+        page.click('#clear')
+        page.evaluate('document.fonts.ready')
+        crop = page.locator('.data-crop')
+        source = crop.locator('img').get_attribute('src')
+        first = crop.locator('.hit-area[data-q="0"]')
+        ink = crop.locator('.worksheet-ink[data-target="0"] path')
+        self.assertEqual(ink.count(), 0)
+        first.tap()
+        self.assertEqual(ink.count(), 1)
+        self.assertEqual(ink.first.get_attribute('d'), 'M56 294L251 294')
+        first.tap()
+        self.assertEqual(ink.count(), 2)
+        self.assertEqual(ink.last.get_attribute('d'), 'M251 294L251 177')
+        page.click('#view')
+        page.set_viewport_size({'width': 1120, 'height': 1450})
+        self.assertEqual(ink.count(), 2)
+        first.tap()
+        self.assertEqual(ink.count(), 4)
+        bounds = crop.bounding_box()
+        first.tap()
+        self.assertEqual(crop.bounding_box(), bounds)
+        crop.locator('.hit-area[data-q="1"]').tap()
+        self.assertEqual(ink.count(), 4)
+        page.click('#all')
+        self.assertEqual(crop.locator('.worksheet-ink').count(), 15)
+        page.click('#clear')
+        self.assertEqual(crop.locator('.worksheet-ink').count(), 0)
+        self.assertEqual(crop.locator('img').get_attribute('src'), source)
+
+    def test_further_maths_working_tracks_the_question_on_resize(self):
+        page = self.browser.new_page(viewport={'width': 1120, 'height': 1450})
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/fm-11-13/?page=16')
+        page.evaluate('document.fonts.ready')
+        for width, height in [(1120, 1450), (1366, 768), (1093, 614)]:
+            page.set_viewport_size({'width': width, 'height': height})
+            page.wait_for_function("""() => {
+              const q = document.querySelector('.question svg.source').getBoundingClientRect();
+              const a = document.querySelector('.question svg.record').getBoundingClientRect();
+              return a.top >= q.bottom && a.top - q.bottom <= 20;
+            }""")
+            page.click('#clear')
+            start = page.locator('svg.source').bounding_box()
+            page.keyboard.press('Space')
+            page.click('#all')
+            self.assertEqual(page.locator('svg.source').bounding_box(), start)
+            self.assertTrue(page.locator('main .question,main .work .body').evaluate_all(
+                'xs => xs.every(x => x.scrollHeight <= x.clientHeight + 2)'))
+
+    def test_original_full_follows_selected_colour_and_skips_repeated_groups(self):
+        page = self.browser.new_page(viewport={'width': 1366, 'height': 720}, has_touch=True)
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/9-21/?page=3')
+        page.evaluate('document.fonts.ready')
+        view = page.locator('#view')
+        question = page.locator('.pick[data-q="14"]')
+        selected = page.locator('#slide-select option:checked')
+        self.assertEqual(question.count(), 0)
+        view.tap()
+        self.assertEqual(page.locator('.pick').count(), 16)
+        question.tap()
+        step = page.locator('.scratchpad .step').first
+        answer = step.inner_text()
+        view.tap()
+        self.assertTrue(question.is_visible())
+        self.assertEqual(step.inner_text(), answer)
+        self.assertEqual(page.locator('.pick').count(), 8)
+        view.tap()
+        page.keyboard.press('ArrowLeft')
+        self.assertTrue(selected.inner_text().startswith('p. 2 '))
+        self.assertEqual(view.inner_text(), 'Band')
+        page.evaluate("""()=>{
+          const main=document.querySelector('main');
+          const contact=x=>new Touch({identifier:1,target:main,clientX:x,clientY:180});
+          main.dispatchEvent(new TouchEvent('touchstart',{touches:[contact(350)]}));
+          main.dispatchEvent(new TouchEvent('touchend',{changedTouches:[contact(150)]}));
+        }""")
+        self.assertTrue(selected.inner_text().startswith('p. 3 '))
+        self.assertEqual(page.locator('.pick').count(), 16)
+        self.assertEqual(question.get_attribute('aria-pressed'), 'true')
+        self.assertEqual(step.inner_text(), answer)
+        page.click('#clear')
+        self.assertEqual(page.locator('.scratchpad .step').count(), 0)
+
+    def test_original_scale_designs_keep_the_reference_and_true_aspect(self):
+        page = self.browser.new_page(viewport={'width': 1366, 'height': 768})
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/9-33/?practice=3.12.11')
+        page.evaluate('document.fonts.ready')
+        image = page.locator('.data-crop img')
+        source = image.get_attribute('src')
+        for part, count in [(0, 7), (1, 8)]:
+            pick = page.locator(f'.pick[data-q="{part}"]')
+            plan = page.locator(f'.worksheet-ink[data-target="{part}"]')
+            self.assertEqual(plan.count(), 0)
+            for objects in (0, 0, 4, count, count):
+                pick.click()
+                self.assertEqual(plan.locator('rect,circle').count(), objects)
+                self.assertEqual(image.get_attribute('src'), source)
+            aspect = plan.locator('path').first.evaluate('''path => {
+              const box = path.getBBox(), matrix = path.getScreenCTM();
+              return box.width * matrix.a / (box.height * matrix.d);
+            }''')
+            self.assertAlmostEqual(aspect, 19/16 if part == 0 else 18/25, places=3)
+        page.click('#all')
+        self.assertEqual(page.locator('.worksheet-ink').count(), 2)
+        page.click('#clear')
+        self.assertEqual(page.locator('.worksheet-ink').count(), 0)
+        self.assertEqual(image.get_attribute('src'), source)

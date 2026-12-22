@@ -41,6 +41,23 @@
     layers.set(id,art);
     return art;
   }
+  function diceTable(prompt,n){
+    const [question,a,b]=prompt.split('\n');
+    const table=(raw,mark,symbol)=>{
+      let i=0;
+      return fmt(raw.replace(/\\quad/g,()=>{
+        const row=1+Math.floor(i/6),col=1+i++%6;
+        return mark(row,col)?symbol:'\\phantom{'+symbol+'}';
+      }));
+    };
+    const ticks='\\color{#087572}{\\checkmark}',crosses='\\color{#ab2431}{\\times}';
+    return fmt(question)+'<div class="dice-tables">'+
+      '<div>'+table(a,(x,y)=>n>=1&&x!==4&&y!==4,ticks)+'<div class="answer">'+(n>=1?'(a) '+fmt('$25/36$'):'&nbsp;')+'</div></div>'+
+      '<div>'+table(b,(x,y)=>n>=2&&x+y===11,crosses)+'<div class="answer">'+(n>=3?'(b) '+fmt('$17/18$'):'&nbsp;')+'</div></div></div>';
+  }
+  function dicePrompt(q){
+    return topic.key==='9-58'&&q[0].startsWith('Two fair, six-sided dice are thrown.')&&q[0].includes('\\begin{array}');
+  }
   function problem(q,n) {
     const entries=q.slice(1,n+1).filter(Array.isArray);
     return fmt(q[0]).replace(/\[\[(\d+)\]\](\s*<svg\b[\s\S]*?<\/svg>)?/g,(_,i,diagram='')=>{
@@ -65,8 +82,15 @@
   }
   function box(p,i,n,active=false,print=false) {
     const q=p.qs[i], index=p.start+i+1;
-    return '<div class="box '+colour(p,i)+(active?' active':'')+'" '+(print?'':'tabindex="0" role="button" data-q="'+i+'" aria-label="Question '+index+'"')+'><b class="num">'+(p.singleLabel?'':index)+'</b><div class="question">'+problem(q,n)+
-      (print && n ? steps(q,n) : answer(q,n))+'</div></div>';
+    const dice=!print&&dicePrompt(q);
+    const histogram=!print&&topic.key==='10-26'&&q[0].startsWith('4. This histogram shows');
+    let content=dice?diceTable(q[0],n):problem(q,n);
+    if(histogram){
+      if(n>=1)content=content.replace(' (b) ',' <strong class="answer">3.1</strong> (b) ');
+      if(n>=2)content=content.replace(' (c) ',' <strong class="answer">31 calls</strong> (c) ');
+    }
+    return '<div class="box '+colour(p,i)+(active?' active':'')+'" '+(print?'':'tabindex="0" role="button" data-q="'+i+'" aria-label="Question '+index+'"')+'><b class="num">'+(p.singleLabel?'':index)+'</b><div class="question">'+content+
+      (print && n ? steps(q,n) : dice?'':answer(q,n))+'</div></div>';
   }
 
   const noteText=t=>Array.isArray(t)?'<strong>'+fmt(t[0])+'</strong> '+fmt(t[1]):fmt(t);
@@ -575,6 +599,14 @@
     dialog.onclose=()=>{dialog.classList.remove('extras');dialog.onclick=null;dialog.onclose=null};
     dialog.showModal();
   }
+  // A Full sheet already includes every colour or half. Neither arrows nor
+  // swipes should present one of those same groups as a new exercise.
+  function adjacent(delta){
+    const s=slides[index];
+    let j=index+delta;
+    if(s.full)while(slides[j]?.p===s.p)j+=delta;
+    return j;
+  }
   function nav(delta){
     const s=slides[index];
     if(s.set&&s.only!=null&&!s.full){
@@ -584,7 +616,16 @@
         slides[j].only=next;slides[j].full=false;slides[j].active=null;go(j);return;
       }
     }
-    go(index+delta);
+    const j=adjacent(delta);
+    if(!slides[j])return;
+    // Keep one canonical Full state per exercise when returning by arrow.
+    if(s.full&&(slides[j].original||slides[j].set)){
+      const previous=slides.findIndex(t=>t.p===slides[j].p&&t.full);
+      if(previous>=0){go(previous);return}
+      slides[j].only=null;
+      slides[j].full=true;
+    }
+    go(j);
   }
 
 
@@ -804,7 +845,7 @@
         }
       }
       fitSteps();
-      if(node.matches('.scratchpad') && node.clientWidth>=520 && node.scrollHeight>node.clientHeight+2){
+      if(node.matches('.scratchpad') && node.clientWidth>=360 && node.scrollHeight>node.clientHeight+2){
         node.classList.add('split-work');
         fitSteps();
         if(node.scrollWidth>node.clientWidth+2){
@@ -1420,7 +1461,7 @@
         }
       }else{
         blank([185,422,632][i-3],[452,398,452][i-3],1,[4,5,6][i-3]);
-        const slots=i===3?[6,10,11,13,15]:i===4?[3,4,8,10,12,13,16,17]:Array.from({length:18},(_,j)=>j);
+        const slots=i===3?[6,10,11,13,15]:i===4?[3,4,8,9,11,12,13,16]:Array.from({length:18},(_,j)=>j);
         slots.forEach((slot,j)=>{
           const step=i===5?3+Math.floor(j/6):3;
           blank([59,282,506][i-3]+(slot%6)*35,326+Math.floor(slot/6)*15.5,step,
@@ -1430,8 +1471,465 @@
     }
   }
 
+
+  // Additional white space measured within each printed target. Coordinates
+  // are percentages of that cell. Key by sheet, as page 2 can restart at (a).
+  const extraSpace={
+    "1.11.04-1.svg":[null,null,null,null,null,null,null,null,null,null,null,null,null,[2,37,96,19],null,null],
+    "1.12.01-1.svg":[null,null,null,null,null,null,null,null,null,null,null,null,[71,49,27,47],[72,49,26,47]],
+    "1.9.11-1.svg":[[46,3,14,95],[74,61,13,37],[74,3,13,95],[46,3,14,95],[46,3,14,95],[46,3,14,95],[46,3,14,93]],
+    "2.3.27-1.svg":[null,null,null,null,[60,29,38,21],null,[66,31,32,39],null,null,[2,81,36,17],null],
+    "2.3.28-1.svg":[[75,47,23,27],[53,47,21,21],[53,47,27,21],[70,47,28,27],[2,49,42,27],[2,49,44,27],[71,47,27,29],[53,47,45,29],[68,47,30,29],[2,49,42,25],null,null,null,null,null,null,null,null,null,null],
+    "2.3.29-1.svg":[null,null,null,null,[61,33,37,29],[61,33,37,27],[31,41,40,25],[61,33,37,27],null,null,null,null,null,null,null,null],
+    "2.3.41-1.svg":[[2,81,96,17],[2,81,96,17],[2,83,96,15],[2,83,96,15],[2,83,96,15],[2,83,96,15],[2,83,96,15],[2,83,96,15],[2,83,96,15],[2,83,96,15],[2,81,96,17],[2,83,96,15]],
+    "2.3.42-1.svg":[[2,85,96,13],[2,83,96,15],[2,83,96,15],[2,83,96,15],[2,83,96,15],[2,83,96,15],[2,83,96,15],[2,83,96,15],[2,83,96,15],[2,81,96,17],[2,81,96,17],[2,83,96,15]],
+    "2.5.17-1.svg":[[80,61,18,19],[79,59,19,21],[80,61,18,19],[80,61,18,19],[80,85,18,13]],
+    "2.6.20-1.svg":[null,null,null,null,[2,25,96,59],[2,25,96,59],[2,25,96,59],[1,25,97,59],null,null,null,null],
+    "2.6.27-1.svg":[[2,53,96,21],[2,57,96,19],[2,55,96,19],null,null,null],
+    "2.9.03-1.svg":[[43,3,19,79],[43,3,19,81],[43,3,19,87],[1,29,93,67],[1,29,93,67],[1,29,93,67],[1,29,95,67]],
+    "2.9.09-1.svg":[[43,3,19,79],[43,3,19,81],[43,3,19,87],[1,27,92,69],[1,27,91,69],[1,27,92,69],[1,27,95,69]],
+    "3.1.26-1.svg":[null,null,null,null,null,null,null,null,[66,47,32,51]],
+    "3.1.30-1.svg":[null,null,null,null,null,null,null,null,null,[2,85,43,13],null,null,null,null],
+    "3.10.20-1.svg":[[86,85,12,13],[89,85,9,13],[91,17,7,13],[89,85,9,13],[85,85,13,13],[2,85,96,13],[2,85,96,13],[2,85,96,13],null,null],
+    "3.10.21-1.svg":[[92,45,6,13],[80,85,18,13],[38,67,60,13]],
+    "3.12.04-1.svg":[[2,45,96,53],[2,47,96,51],null,null,null,null],
+    "3.12.05-1.svg":[[46,73,52,25],[46,73,52,25],[37,29,61,37],[45,29,53,27],[47,73,51,25],[2,73,53,25],[2,13,58,35],[2,25,58,25],[2,59,49,19]],
+    "3.12.12-1.svg":[[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65]],
+    "3.13.04-1.svg":[[83,77,15,21],[83,77,15,21],null,[56,63,42,35],[55,63,43,35],null,null,null,null,null],
+    "3.13.05-1.svg":[null,null,[2,43,62,55],[2,49,63,49],null,null,null,null,null,null],
+    "3.13.06-1.svg":[[70,83,28,15],[20,81,31,17],[65,37,33,15]],
+    "3.13.09-1.svg":[[63,55,35,43],[63,57,35,41],[15,39,35,41],[63,49,35,31]],
+    "3.13.11-1.svg":[[63,63,35,35],[64,59,34,39],[2,43,57,19],[63,61,35,37]],
+    "3.13.12-1.svg":[null,null,null,[8,31,90,21]],
+    "3.2.01-1.svg":[null,null,null,null,null,null,null,null,null,[54,33,45,63],[30,77,68,19],[30,75,67,21]],
+    "3.2.09-1.svg":[null,null,null,null,null,null,null,null,null,[52,33,47,65],[51,33,47,65],[48,33,49,65]],
+    "3.2.14-1.svg":[null,null,null,null,null,null,null,null,null,[35,33,64,65],[39,33,59,65],[1,79,96,19]],
+    "3.2.25-1.svg":[[51,25,47,27],[1,25,38,17],[65,27,33,25],[1,39,38,19],[1,85,97,13],[72,85,26,13]],
+    "3.2.26-1.svg":[null,[51,83,47,15],null,null,null,[84,85,14,13]],
+    "3.4.05-1.svg":[null,[52,37,46,15],[61,27,37,17],[2,35,44,13],[47,37,51,15],[2,85,96,13],[54,29,44,13],[2,29,50,17],null],
+    "3.5.04-1.svg":[null,null,[2,19,45,29],null,null,null,null,[66,17,32,35],[19,85,56,13],null,null,null],
+    "3.5.06-1.svg":[[69,37,29,17],[40,85,58,13],null,[61,61,37,17],null,[14,85,47,13],[35,63,32,35],[68,17,30,17],null,[43,73,28,23],[27,83,61,13],null],
+    "3.5.08-1.svg":[null,null,null,null,null,null,null,null,null,null,null,[2,85,67,13]],
+    "3.5.10-1.svg":[null,null,null,[55,85,43,13],null,[2,85,96,13],null,null,null,[34,57,34,19],null,null],
+    "3.5.11-1.svg":[null,null,null,[2,81,96,17],null,null,null,null,null,[59,85,39,13],[62,17,36,33],null],
+    "3.5.19-1.svg":[[2,19,54,13],[26,61,47,13],[21,61,47,13],null,[24,55,55,13],[26,63,52,13],[30,63,42,13],null,[37,83,35,15],null,null,null],
+    "3.5.21-1.svg":[null,null,null,[43,17,28,33],null,[28,83,70,15],null,[1,81,97,17],null,null,null,[28,45,44,13]],
+    "3.6.04-1.svg":[null,null,[63,27,35,29],[35,69,32,13],[34,41,35,13],[69,85,29,13],[61,85,37,13],[58,85,40,13],[65,23,33,13],null,[2,85,96,13],[70,85,28,13]],
+    "3.6.05-1.svg":[[63,85,35,13],[60,85,38,13],[60,85,38,13],[64,79,34,19],null,[68,85,30,13],[23,67,44,13],[60,85,38,13],[59,85,39,13],[65,57,33,41],null,null],
+    "3.6.06-1.svg":[[19,65,39,19],[69,65,29,33],[69,63,29,35],[16,69,43,13],[13,37,46,13],[68,61,30,37],[70,67,28,31],[65,79,33,19],[67,21,31,37],[69,63,29,35],null,[70,63,28,35]],
+    "3.6.07-1.svg":[[20,63,53,13],null,null,[79,85,19,13],[41,77,22,15],[75,85,23,13],[74,85,24,13],[77,85,21,13],[37,31,29,13],[25,63,51,13],[32,69,37,13],[73,85,25,13]],
+    "3.6.08-1.svg":[[59,85,39,13],[63,85,35,13],[16,39,44,13],[68,65,30,33],[12,61,51,13],[70,63,28,35],[68,61,30,37],[61,85,37,13],[70,63,28,35],[69,17,29,13],null,null],
+    "3.6.09-1.svg":[[69,63,29,35],[70,67,28,31],[69,53,29,35],[68,61,30,37],[63,85,35,13],[70,65,28,33],[77,73,21,25],[66,59,32,39],[70,65,28,33],[26,59,39,15],null,null],
+    "3.6.10-1.svg":[[64,79,34,19],[68,83,30,15],[65,79,33,19],[65,57,33,41],[67,61,31,37],[68,61,30,37],[69,65,29,33],[62,83,36,15],[67,65,31,33],[68,61,30,37],null,null],
+    "3.6.11-1.svg":[[64,79,34,19],[67,61,31,37],[68,63,30,35],[66,59,32,39],[68,61,30,37],[59,85,39,13],[67,61,31,37],[11,43,50,13],[64,79,34,19],[69,63,29,35],null,[59,27,39,29]],
+    "3.6.12-1.svg":[[63,79,35,19],[17,67,44,13],[69,63,29,35],[66,29,32,39],[68,65,30,33],[55,17,43,13],[65,17,33,35],[13,65,46,13],[78,73,20,25],[76,21,22,27],[67,27,31,33],[59,31,39,47]],
+    "3.6.13-1.svg":[[67,47,31,37],[69,63,29,35],[68,63,30,35],[70,67,28,31],[70,83,28,15],[67,73,31,25],[65,57,33,41],[71,69,27,29],[66,39,32,39],[58,17,40,13],null,null],
+    "3.6.15-1.svg":[[75,59,23,27],[75,59,23,27],[60,85,38,13],[70,27,28,15],[75,73,23,25],[82,85,16,13],[74,85,24,13],[38,73,33,13],[41,71,32,15],[74,57,24,29],[70,77,28,21],[77,73,21,25]],
+    "3.6.16-1.svg":[null,null,[49,19,49,27],null,null,null,null,null,[45,27,53,37]],
+    "3.6.17-1.svg":[null,[70,85,28,13],[77,73,21,25],[2,79,37,19],[76,23,22,13],null,null,[66,85,32,13],[70,83,28,15],[2,85,39,13],[61,79,37,19],[71,83,27,15]],
+    "3.8.15-1.svg":[[40,21,58,17],null,null,null,null,null,null,null],
+    "4.2.18-1.svg":[[86,69,12,13],[85,55,13,13],[2,85,96,13]],
+    "4.2.24-1.svg":[[38,69,60,13],[83,69,15,13],[86,69,12,13]],
+    "4.2.25-1.svg":[[64,27,34,53],[73,41,25,39],[72,57,26,41],[68,37,30,47]],
+    "5.1.16-1.svg":[[2,79,96,19],[1,85,48,13],[2,85,47,13]],
+    "5.2.11-1.svg":[[84,75,14,23],[81,71,17,27],[81,71,17,27],[82,57,16,27]],
+    "5.3.17-1.svg":[[51,85,47,13],[2,19,96,45],[2,45,96,53]],
+    "6.0.12-1.svg":[null,null,null,null,null,null,[2,43,36,27],[2,45,96,53],null,[21,23,77,23],[46,57,52,19],[69,21,29,13]],
+    "6.0.18-1.svg":[null,[62,67,36,31],[22,85,5,13],[49,85,49,13],[40,51,58,15],null],
+  };
+  // Local coordinates in the printed cell. Keep the transparent overlay on
+  // the source, so toggling Full changes only the crop transform.
+  function prepareInk(p,t){
+    const key=p.id,i=t.idx;
+    const field=(step,x,y,w,h,answer)=>{
+      (t.plot??=[]).push({x:t.x+t.w*x/100,y:t.y+t.h*y/100,w:t.w*w/100,h:t.h*h/100,step,answer});
+    };
+    if(key==='3.12.11'){
+      // The printed bedroom and park are reference sketches. Register a
+      // second, uniformly scaled plan *inside* each outline. In particular
+      // the printed 100 m and 80 m edges look equal, so tracing them or
+      // fitting a solution SVG to the bounding box would teach a false scale.
+      const park=i===1;
+      const plan=new DOMParser().parseFromString(t.work.at(-1),'image/svg+xml').documentElement;
+      const paths=[...plan.querySelectorAll('path')];
+      paths[0].setAttribute('stroke','#ac1935');
+      const objects=[...plan.querySelectorAll('rect,circle')];
+      const rows=park?[0,1,2,3,4,5,5,6]:[0,6,1,2,3,4,5];
+      const revealAt=row=>row<4?3:4;
+      const sizes=park?['10 × 8','8 × 4','3 × 2','6 × 4.5','2 × 2','5 × 1','r = 2.5']:['6 × 8','7 × 3','4 × 2','4 × 2','3 × 3','4 × 7','2 × 2'];
+      const text=(x,y,value,size=22)=>'<text x="'+x+'" y="'+y+'" fill="currentColor" text-anchor="middle" stroke="none" font-size="'+size+'">'+value+'</text>';
+      t.ink=n=>{
+        const x=park?65:69,top=park?605:586;
+        const scale=park?text(79,157,'1 cm')+text(79,184,'= 10 m'):text(72,179,'19 × 16')+text(72,207,'cm');
+        const labels=scale+text(x,top-47,'cm')+sizes.map((size,j)=>n>=revealAt(j)?
+          text(x,top+46.5*j,size)+text(park?723:696,top+46.5*j,String(j+1),28):'').join('');
+        // Convert the model coordinates to the source cell. Leave a gap
+        // around the supplied dimensions and keep the door swing visible.
+        const transform=park?'translate(245 129) scale(1.22)':'translate(250 129)';
+        const outline=n>=(park?2:1)?paths[0].outerHTML:'';
+        const door=!park&&n>=2?text(71,351,'Door 3')+text(71,382,'Window 8',21):'';
+        const items=objects.map((obj,j)=>{
+          if(n<revealAt(rows[j]))return '';
+          const label=obj.nextElementSibling;
+          const small=park&&rows[j]===5;
+          const number=text(+label.getAttribute('x'),+label.getAttribute('y')+(small?0:3),String(rows[j]+1),small?10:18);
+          return obj.outerHTML+(obj.localName==='circle'?number.replace('currentColor','white'):number);
+        }).join('');
+        const fittings=!park&&n>=2?paths.slice(1).map(path=>path.outerHTML).join(''):'';
+        return labels+door+'<g transform="'+transform+'" stroke-width="1" stroke="none">'+outline+fittings+items+'</g>';
+      };
+    }
+    if(key==='6.0.06'&&i===13){
+      t.ink=n=>'<circle cx="144" cy="144" r="11"/>'+(n>=2?arrow(133,144,57,144):'');
+    }
+    if(key==='6.0.12'&&i===3){
+      field(1,1,59,22,8,'Sector');
+      t.ink=n=>n>1?line(103,211,270,211):'';
+    }
+    if(key==='6.0.12'&&i===7){
+      t.space=null;
+      t.ink=()=>line(69,167,307,167);
+    }
+    if(key==='6.0.18'&&i===0){
+      t.ink=n=>n>=2?line(116,351,138,373)+line(138,351,116,373):'';
+    }
+    if(key==='6.0.18'&&i===2){
+      [5,7,2,2,4].forEach((v,j)=>field(j<2?1:2,80,39+j*11.7,17,10,String(v)));
+      t.ink=n=>[5,7,2,2,4].slice(0,n===1?2:5).map((count,j)=>{
+        let marks='';
+        const y=181+52*j;
+        for(let k=0;k<count;k++){
+          const x=489+k*13;
+          marks+=k===4?line(x-59,y+24,x-5,y+3):line(x,y,x,y+30);
+        }
+        return marks;
+      }).join('');
+    }
+    if(key==='6.0.18'&&i===3){
+      field(1,56,38,40,8,'Starling');
+      field(4,72,85,19,9,'13');
+      t.ink=n=>n<2?'':Array.from({length:9},(_,k)=>{
+        const x=155+51*Math.floor(k/4)+22*(k%2),y=354+22*Math.floor((k%4)/2);
+        return '<rect x="'+x+'" y="'+y+'" width="22" height="22" stroke-width="2"/>';
+      }).join('');
+    }
+    if(key==='2.9.14'&&i===4){
+      t.ink=n=>n<2?'':'<g stroke="none" transform="translate(63,113)">'+
+        t.work.at(-1).replace(/<svg[^>]*>|<\/svg>/g,'').replace(/<polyline [^>]*\/>/,shape=>n>=3?shape:'')+'</g>';
+    }
+    if(key==='3.11.03'&&i>=9){
+      t.ink=n=>n<3?'':'<rect x="'+(i===9?178:98)+'" y="'+(i===9?112:147)+'" width="33" height="33" stroke="none" fill="currentColor" opacity=".58"/>';
+    }
+    if(key==='1.4.20'&&(i===6||i===7)){
+      if(i===6){
+        field(3,33,71,20,19,'2');field(3,68,71,20,19,'5');
+      }else{
+        field(1,21,35,20,15,'10');
+        [2,5,3,3].forEach((v,j)=>field(3,[10,34.5,53,77][j],70,16,19,String(v)));
+      }
+    }
+    if(key==='5.1.16'){
+      const entries=i===0?[[7,'6','x-6',8],[2,2,1,2]]:i===1?
+        [['19-x','12',2,'15-x','x-4',0,4,0],[2,3,1,3,1,3,1,3]]:
+        [['x-7','x-8','30-x','x+20','15-x','21-x','x',6],[2,3,1,4,1,1,1,1]];
+      const centers=i===0?[[114,516],[226,516],[345,516],[421,608]]:
+        [[174,509],[348,509],[261,487],[261,663],[206,584],[318,584],[261,549],[436,698]];
+
+      centers.forEach(([x,y],j)=>{
+        const w=i===0?67:j===6?36:i===2&&[2,4,5].includes(j)?51:76;
+        field(entries[1][j],(x-w/2)*100/[454,533,533][i],(y-16+(i===2&&j===2?11:0))/9.72,w*100/[454,533,533][i],3.3,'$'+entries[0][j]+'$');
+      });
+      field(t.work.length,14,87,72,10,['$x=15$','$x=8$','$x=13$'][i]);
+    }
+    if(key==='5.3.17'&&i===0){
+      for(const [x,y,value] of [[9,45,.55],[50,36,.55],[50,41,.45],[50,54,.55]])field(1,x,y,16,3.3,String(value));
+      field(3,20,70,60,6,'0.3025');
+      field(5,20,89,60,6,'0.495');
+    }
+    if(key==='5.3.09'&&i===0){
+      for(const [x,y,value] of [[18,65,.4],[52,54,.4],[52,60,.6],[52,77,.4]])field(1,x,y,13,5,String(value));
+      field(3,69,91,23,6,'0.16');
+    }
+    if(key==='5.3.13'&&i===0){
+      t.ink=n=>n<2?'':treeFraction(181,284,'3/10',1.2)+treeFraction(320,229,'3/9',1.2)+
+        treeFraction(320,301,'7/9',1.2)+treeFraction(320,342,'2/9',1.2);
+      field(4,68,90,24,8,'$1/15$');
+    }
+    if(key==='2.5.19'&&i===0){
+      t.space=null;
+      t.ink=n=>line(64,404,210,502)+(n>=2?line(64,307,356,502):'');
+      field(4,53,37,33,9,'No solution');
+    }
+    if(key==='3.12.05'||key==='3.12.07'&&i<6){
+      const measuring=key==='3.12.05';
+      const [x,y]=measuring?[[131,357],[139,367],[117,325],[152,287],[207,304],[205,346],[228,365],[218,308],[201,368]][i]:
+        [[24,247],[42,245],[188,251],[208,234],[80,176],[214,238]][i];
+      const degree=Number(t.work.at(-1).match(/\d+/)[0]);
+      const a=degree*Math.PI/180,r=measuring?42:29;
+      const arc='<path d="M'+x+' '+(y-r)+'A'+r+' '+r+' 0 '+Number(degree>180)+' 1 '+[x+r*Math.sin(a),y-r*Math.cos(a)].join(' ')+'"/>';
+      t.ink=n=>n<2?'':arc;
+      t.space=null;
+      const dx=Math.sin(a/2)*r*1.9,dy=-Math.cos(a/2)*r*1.9;
+      const width=p.layout.width*t.w/50,height=p.layout.height*t.h/50;
+      const left=Math.min(width-64,Math.max(2,x+dx-31));
+      field(2,left/width*100,(y+dy-12)/height*100,62/width*100,24/height*100,String(degree).padStart(3,'0')+'°');
+    }
+    if(key==='3.12.15'||key==='3.12.16'){
+      // The reference solutions use a 6 cm by 4 cm rectangle. Register its
+      // mathematical boundaries to the four corners of each printed frame.
+      const harder=key==='3.12.16';
+      const [x,y]=(harder?[[82,175],[81,174],[80,170],[85,174],[89,173],[77,175]]:
+        [[83,150],[81,145],[80,145],[82,172],[84,158],[74,158]])[i];
+      const edge=['M3 0A3 3 0 0 1 0 3','M0 1A3 3 0 0 1 3 4','M0 2H6','M3 0V4','M0 0L4 4','M3 0V4'];
+      const rules=harder?[
+        [edge[0],edge[2]],['M3 0A3 3 0 0 0 6 3','M6 0L2 4'],[edge[4],edge[2]],
+        [edge[3],edge[2]],[edge[5],'M4 0A4 4 0 0 1 0 4'],[edge[1],'M2 0A4 4 0 0 0 6 4']
+      ][i]:[edge[i]];
+      const [a,b]=harder?[[0,0],[6,0],[0,0],[0,0],[0,0],[0,4]][i]:[0,0];
+      const inside=harder?[
+        (x,y)=>y>2&&x*x+y*y<9,(x,y)=>x+y<6&&(x-a)**2+y*y>9,(x,y)=>y>x&&y<2,
+        (x,y)=>x>3&&y>2,(x,y)=>x<3&&x*x+y*y>16,(x,y)=>x*x+(y-b)**2>9&&(x-6)**2+y*y>16
+      ][i]:[(x,y)=>x*x+y*y<9,(x,y)=>x*x+(y-4)**2>9,(x,y)=>y>2,x=>x>3,(x,y)=>y<x,x=>x<3][i];
+      let shade='';
+      for(let j=0;j<240;j++){
+        const cells=[];
+        for(let k=0;k<160;k++)if(inside((j+.5)/40,(k+.5)/40))cells.push(k);
+        if(cells.length)shade+='M'+j/40+' '+cells[0]/40+'h.025v'+cells.length/40+'h-.025Z';
+      }
+      t.ink=n=>'<g transform="translate('+x+' '+y+') scale(55.35)" stroke-width=".047">'+
+        rules.map(d=>'<path stroke-dasharray=".1 .07" d="'+d+'"/>').join('')+
+        (n>=2?'<path d="'+shade+'" fill="#057a74" fill-opacity=".33" stroke="none"/>':'')+'</g>';
+    }
+    if(key==='3.12.13'){
+      const [x,y,a,b,r]=[[248,302,248,302,109],[241,284,241,284,110],[236,268,236,268,138],
+        [169,280,339,318,83],[162,289,340,289,110],[262,206,244,347,83]][i];
+      const outside=i===1||i===4,dx=a-x,dy=b-y;
+      const angle=Math.atan2(dy,dx)*180/Math.PI,length=Math.hypot(dx,dy);
+      const capsule='M0 '+(-r)+'H'+length+'a'+r+' '+r+' 0 0 1 0 '+(2*r)+'H0a'+r+' '+r+' 0 0 1 0 '+(-2*r)+'Z';
+      const transform='translate('+x+' '+y+') rotate('+angle+')';
+      t.ink=n=>n<2?'':'<g transform="'+transform+'"><path d="'+capsule+'" stroke-width="2.5" stroke-dasharray="6 4"/>'+
+        (n>=3?'<path fill="#087572" fill-opacity=".28" stroke="none" fill-rule="evenodd" d="'+
+          (outside?(i===1?'M-219 -121h445v270h-445Z':'M-130 -125h446v263h-446Z'):'')+capsule+'"/>':'')+'</g>';
+    }
+    if(['3.12.01','3.12.02','3.12.14'].includes(key)){
+      const shade=key==='3.12.14';
+      const points={
+        '3.12.01':[[123,345,420,261],[126,171,360,397],[101,265,405,319],[95,327,382,123,419,384],[412,385,258,98,99,412],[304,426,18,355,483,221]],
+        '3.12.02':[[60,340,403,169,354,554],[87,329,431,459],[51,347,465,448],[60,456,466,311]],
+        '3.12.14':[[132,356,410,277],[132,194,355,410],[109,257,397,309],[105,365,375,176,409,418],[402,418,258,152,109,446],[405,399,109,399,405,125]]
+      };
+      const [x,y,a,b,c,d]=points[key][i];
+      const ang=Math.atan2(b-y,a-x),deg=ang*180/Math.PI;
+      const group=(x,y,angle,s)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')" stroke-width="2.5">'+s+'</g>';
+      const arc=(x,y,r,start,end)=>'<path stroke="#926625" d="M'+(x+r*Math.cos(start))+' '+(y+r*Math.sin(start))+'A'+r+' '+r+' 0 0 1 '+(x+r*Math.cos(end))+' '+(y+r*Math.sin(end))+'"/>';
+      if(c!=null){
+        const delta=Math.atan2(d-y,c-x)-ang;
+        const half=Math.atan2(Math.sin(delta),Math.cos(delta))/2;
+        const u=107*Math.cos(half),v=107*Math.sin(half);
+        const r=Math.hypot(u-174,v);
+        const q=Math.atan2(v,174-u);
+        const side=i===4?-v:v;
+        t.ink=n=>group(x,y,deg+half*180/Math.PI,
+          arc(0,0,107,-Math.abs(half)-.1,Math.abs(half)+.1)+
+          (n>=2?arc(u,v,r,-q-.29,-q+.29)+arc(u,-v,r,q-.29,q+.29)+line(0,0,248,0):'')+
+          (n>=3&&shade?'<path fill="#087572" stroke="none" fill-opacity=".28" d="M0 0H225L'+(u*2)+' '+(-2*side)+'Z"/>':''));
+      }else{
+        const length=Math.hypot(a-x,b-y);
+        const span=length/2,theta=Math.atan2(81,span),r=Math.hypot(span,81);
+        const perp=key==='3.12.02'&&i>=2;
+        if(perp){
+          const [px,py]=i===2?[175,532]:[183,412];
+          const distance=(px-x)*Math.sin(ang)-(py-y)*Math.cos(ang);
+          const tilt=Math.atan2(distance,79);
+          t.ink=n=>group(px,py,deg,arc(0,0,Math.hypot(79,distance),tilt-.15,tilt+.15)+
+            arc(0,0,Math.hypot(79,distance),Math.PI-tilt-.15,Math.PI-tilt+.15)+
+            (n>=2?arc(-79,distance,Math.hypot(79,108),-1.15,-.68)+arc(79,distance,Math.hypot(79,108),Math.PI+.68,Math.PI+1.15):'')+
+            (n>=3?line(0,distance-141,0,Math.max(distance+68,20)):''));
+        }else{
+          const pair=(origin,a)=>arc(origin,0,r,a-theta-.15,a-theta+.15)+arc(origin,0,r,a+theta-.15,a+theta+.15);
+          t.ink=n=>group((x+a)/2,(y+b)/2,deg,pair(-span,0)+
+            (n>=2?pair(span,Math.PI)+line(0,-115,0,115):'')+
+            (shade&&n>=3?'<rect x="'+(i===1?-span:0)+'" y="-82" width="'+span+'" height="164" fill="#087572" fill-opacity=".25" stroke="none"/>':''));
+        }
+      }
+    }
+    if(key==='5.2.11'){
+      const xs=[[370,455,545,642,733],[393,496,580,666,751],[342,435,537,642,735],[330,444,554,662,755]][i];
+      const cw=i%2?767:746;
+      const order=['12 24 11 23 31 33','22 34 23 31 11 13','11 22 13 24 33 34','32 24 21 33 11 13'];
+      order[i].split(' ').forEach(([r,c],j)=>{
+        field(j+1,(xs[c-1]+2)*100/cw,(i<2?114:111)/4.81+(r-1)*9.8,
+          (xs[c]-xs[c-1]-4)*100/cw,8.9,t.work[j].match(/=(\d+)\$$/)[1]);
+      });
+      field(8,83,63,15,10,['$1/4$','$55/129$','$13/53$','$46/155$'][i]);
+      field(9,83,85,15,10,['$19/180$','$101/258$','$6/25$','$54/127$'][i]);
+    }
+    if(key==='2.5.17'){
+      const lines=[
+        [[0,5,5,0],[0,3,9,0]],[[0,7,7,0],[0,10,4,0]],
+        [[0,1,9,10],[0,9,9,0]],[[0,0,6,12],[0,12,6,0]],
+        [[0,8,8,0],[0,0,12,12],[0,5,12,11],[0,11,11,0]]
+      ][i];
+      const intersections=[[[3,2]],[[2,5]],[[4,5]],[[3,6]],[[4,4],[2,6],[5.5,5.5]]][i];
+      const scale=[27.1,27.1,27.1,22.8,31.15][i];
+      const X=x=>[120,122,120,122,41][i]+scale*x;
+      const Y=y=>(i===4?437:395)-scale*y;
+      t.ink=n=>lines.slice(0,n).map(([a,b,c,d],j)=>
+        '<g stroke="'+['#ad1632','#087569','#4c51bb','#a65802'][j]+'">'+line(X(a),Y(b),X(c),Y(d))+'</g>').join('')+
+        intersections.slice(0,Math.max(0,n-lines.length)).map(([x,y])=>
+          '<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="6" fill="currentColor"/>').join('');
+      if(i===4)intersections.forEach(([x,y],j)=>field(6+j,56,50+21*j,35,7,'$('+x+','+y+')$'));
+      else field(4,80,60,19,15,'$('+intersections[0].join(',')+')$');
+    }
+    if(key==='3.13.04'&&i<5){
+      const [x,y,a,b]=[[83,313,311,132],[357,175,128,222],[20,312,68,117],[29,313,277,214],[22,313,170,165]][i];
+      t.ink=n=>{
+        if(i===2)return (n>=2?arrow(x,y,a,b):'')+(n>=3?arrow(x,y,264,214):'');
+        const tail=i===3?arrow(79,165,a,b):i===4?arrow(268,214,a,b):'';
+        return tail+(n>=2?arrow(x,y,a,b):'');
+      };
+      if(i<3)t.space=null;
+    }
+    if(key==='3.13.05'&&(i===2||i===3)){
+      t.ink=()=>i===2?arrow(502,302,732,256):arrow(738,302,554,72);
+    }
+    if(key==='5.1.08'){
+      if(i<3){
+        const values=[[5,11,8,23],[23,21,25,2],[0,9,22,5]][i];
+        values.forEach((v,j)=>field(j+1,73,60+9.5*j,22,8,String(v)));
+      }else{
+        const values=[[8,5,3,4],[6,7,3,4],[5,10,3,2],[4,6,10,5],[5,5,2,8],[4,4,7,10]][i-3];
+        const times=[[1,1,2,3],[1,2,2,3],[3,1,1,2],[2,1,1,3],[2,1,2,3],[3,2,3,1]][i-3];
+        t.ink=n=>'<g font-size="24" stroke="none" text-anchor="middle" fill="currentColor">'+
+          '<g stroke="#183b55" stroke-width="2" fill="none"><rect x="14" y="290" width="307" height="172"/><circle cx="116" cy="376" r="67"/><circle cx="204" cy="376" r="67"/></g>'+
+          '<text x="39" y="319">A</text><text x="275" y="319">B</text>'+
+          values.map((v,j)=>times[j]<=n?'<text x="'+[87,160,232,297][j]+'" y="'+(j===3?438:385)+'">'+v+'</text>':'').join('')+'</g>';
+      }
+    }
+    if(key==='5.1.10'||key==='5.1.14'){
+      const triple=key==='5.1.14';
+      // Bit 0 denotes A, bit 1 B, bit 2 C. Shade precisely the requested
+      // regions, with the original borders and labels visible through them.
+      const regions=(triple?[[3,7],[0,1],[2,6],[0,1,2,3,4,5,6],[0],[5],[2,4,6],[0,2,3,4,5,6,7]]:
+        [[0,2],[3],[1,2,3],null,null,[1],[0],null,[0,2,3],[0],null,null])[i];
+      if(regions){
+        const y=i===9?199:201;
+        const circles=triple?[[220,200,59],[300,200,59],[260,257,59]]:[[145,y,65],[246,y,65]];
+        const rect=triple?'<rect x="112" y="127" width="299" height="215"/>':'<rect x="61" y="'+(y-109)+'" width="280" height="202"/>';
+        t.ink=n=>{
+          if(n<2)return '';
+          const masks=circles.map(([x,y,r],j)=>[0,1].map(k=>
+            '<mask maskUnits="userSpaceOnUse" x="0" y="0" width="501" height="360" id="region-'+i+'-'+j+'-'+k+'"><rect width="501" height="360" fill="'+(k?'black':'white')+'"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(k?'white':'black')+'"/></mask>').join('')).join('');
+          return '<g stroke="none" fill="currentColor" opacity=".35"><defs>'+masks+'</defs>'+
+            regions.map(bits=>circles.reduce((s,_,j)=>'<g mask="url(#region-'+i+'-'+j+'-'+((bits>>j)&1)+')">'+s+'</g>',rect)).join('')+'</g>';
+        };
+      }else field(3,25,1,73,11,t.work.at(-1));
+    }
+    if(key==='3.11.01'&&i!==5){
+      if(i>=10)t.ink=n=>n<3?'':'<rect x="'+(i===10?141:117)+'" y="'+(i===10?70:131)+'" width="30" height="30" stroke="none" fill="currentColor" opacity=".65"/>';
+      else{
+        const [x,y,r,angle,count]=[[112,103,105,0,1],[139,73,95,90,1],[118,79,81,0,4],
+          [144,69,100,0,1],[123,83,75,90,1],null,[122,83,86,0,6],[139,81,91,0,4],[127,105,91,90,3],[139,86,83,0,8]][i];
+        t.ink=n=>n<t.work.length?'':Array.from({length:count},(_,k)=>
+          '<path transform="translate('+x+' '+y+') rotate('+(angle+180*k/count)+')" d="M-'+r+' 0H'+r+'" stroke-dasharray="7 4" stroke-width="2.8"/>').join('');
+      }
+    }
+    if(key==='3.12.04'){
+      const svg=t.work.find(w=>w.includes('<svg'));
+      const parts=[...svg.matchAll(/<path [^>]+\/>/g)].map(m=>m[0]);
+      t.ink=n=>{
+        const steps=i<2?[1,2,2]:i<4?[1,3,2]:[1,3,3];
+        return '<g stroke="none" transform="translate(70,211)">'+parts.filter((_,j)=>n>=(steps[j]||t.work.length)).join('')+'</g>';
+      };
+      t.space=null;
+    }
+    if(key==='3.10.29'){
+      for(let j=0;j<6;j++)field(j+2,3,22.7+14.63*j,94,3.9,t.work[j+1].replace(/^\$\\text\{\([iv]+\) \}/,'$'));
+    }
+    if(key==='5.2.09'){
+      const xs=[[8,110,212,314,416],[12,109,199,324,432,511],[14,127,241,354,468,553]][i];
+      const ys=i===1?[493,540,594,649,696]:[500,547,594,641,688];
+      const cw=[425,524,567][i];
+      const values=[
+        [[11,21,32],[12,19,31],[23,40,63]],
+        [[11,19,6,36],[33,9,22,64],[44,28,28,100]],
+        [[9,11,8,28],[18,5,7,30],[27,16,15,58]]
+      ][i];
+      const order=[
+        [[1,1,1],[2,1,3],[2,5,4]],
+        [[3,2,3,1],[4,2,4,1],[5,2,5,1]],
+        [[3,1,2,1],[4,5,2,1],[6,6,2,6]]
+      ][i];
+      const cell=(row,col,step,v)=>field(step,(xs[col]+1)*100/cw,(ys[row]+1)/9.74,
+        (xs[col+1]-xs[col]-2)*100/cw,(ys[row+1]-ys[row]-2)/9.74,String(v));
+      if(i===2){
+        ['A','B','C','Total'].forEach((v,j)=>cell(0,j+1,1,v));
+        ['X','Y','Total'].forEach((v,j)=>cell(j+1,0,1,v));
+      }
+      values.forEach((row,r)=>row.forEach((v,c)=>cell(r+1,c+1,order[r][c],v)));
+      field(t.work.length-1,[63,80,57][i],79.4,[34,19,41][i],4.1,['$23/63$','$1/4$','$19/28$'][i]);
+      field(t.work.length,30,94.4,66,5,['$21/40$','$3/4$','$43/58$'][i]);
+    }
+    if(key==='2.1.22')t.space=[4,i>=12?56:43,92,i>=12?41:54];
+    if(key==='3.13.01'){
+      const x=[56,60,58,58,60,98,92,90,94,96,98,92,96,94,96][i];
+      const y=[294,292,296,296,298,296,292,294,292,294,288,292,292,290,292][i];
+      const [dx,dy]=t.work.slice(0,2).map(w=>Number(w.match(/is ([-.\d]+)/)[1]));
+      const start=x+39*(dx<0?Math.ceil(-dx):0),base=y-39*(dy<0?Math.ceil(-dy):0);
+      t.ink=n=>{
+        const end=start+dx*39,top=base-dy*39;
+        const horizontal=line(start,base,end,base,true);
+        if(n<2)return horizontal;
+        const guides=horizontal+line(end,base,end,top,true);
+        return n<3?guides:guides+arrow(start,base,end,top);
+      };
+    }
+    if(key==='3.12.06'){
+      const [x,y]=[[140,313],[133,311],[143,305],[144,300],[196,300],[198,300],[201,300],[133,300],[204,301]][i];
+      const degree=Number(t.work.at(-1).match(/\d+/)[0]),a=degree*Math.PI/180;
+      const point=r=>[x+r*Math.sin(a),y-r*Math.cos(a)];
+      const arc='<path d="M'+x+' '+(y-52)+'A52 52 0 '+Number(degree>180)+' 1 '+point(52).join(' ')+'"/>';
+      t.ink=n=>n<2?'':arc+(n>=3?arrow(x,y,...point(137)):'');
+    }
+    if(key==='2.3.28'&&i>=10||key==='2.3.29'&&i>=8){
+      const two=key==='2.3.29';
+      const j=i-(two?8:10);
+      const negative=j>=(two?4:5);
+      const zero=(two?[42,42,46,40,39,44,45,43]:[16,16,16,16,16,21,24,23,26,22])[j];
+      const scale=two?(negative?48:49):(negative?42.6:43.6);
+      const X=v=>zero+scale*(Number(v)+(negative?3:0));
+      const y=(two?[182,185,182,185,186,184,188,188]:[180,180,180,180,180,194,191,194,195,194])[j]-28;
+      const endpoints=t.work.at(-1).match(/-?\d+/g).map(X);
+      const circle=k=>'<circle cx="'+endpoints[k]+'" cy="'+y+'" r="9" fill="'+(t.work[k].startsWith('Open')?'none':'currentColor')+'"/>';
+      t.ink=n=>{
+        const [a,b]=endpoints;
+        if(two)return circle(0)+(n>1?circle(1):'')+(n>2?line(a+9,y,b-9,y):'');
+        const right=t.work[1].includes('right');
+        return circle(0)+(n>1?arrow(a+(right?9:-9),y,right?zero+scale*6:zero,y):'');
+      };
+    }
+    function line(x,y,a,b,guide=false){
+      return '<path d="M'+x+' '+y+'L'+a+' '+b+'"'+(guide?' stroke="#08726f" stroke-dasharray="7 4"':'')+'/>';
+    }
+    function arrow(x,y,a,b){
+      return line(x,y,a,b)+'<path transform="translate('+a+' '+b+') rotate('+Math.atan2(b-y,a-x)*180/Math.PI+')" d="M-14 -7L0 0L-14 7"/>';
+    }
+  }
+  function drawInk(host,p,t,box){
+    const ink=t.ink(t.n);
+    if(!ink)return;
+    const sx=p.layout.width/50,sy=p.layout.height/50;
+    const view=[(box.x-t.x)*sx,(box.y-t.y)*sy,box.w*sx,box.h*sy];
+    host.insertAdjacentHTML('beforeend','<svg class="worksheet-ink" data-target="'+t.idx+'" viewBox="'+view.join(' ')+'" aria-label="Work on '+escape(t.label)+'"><g color="#ac1935" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4">'+ink+'</g></svg>');
+  }
+
   function prepareOriginal(p,page){
     prepareFrequencies(p);
+    for(const t of p.layout.targets){
+      t.space=extraSpace[p.sheet]?.[t.idx]??(t.strip?lineEnds:writingSpace)[p.id]?.[t.idx];
+      prepareInk(p,t);
+    }
+    marginRows(p);
     const bands=p.layout.bands;
     const proposal=combined[p.id];
     if(proposal&&bands.length===proposal[0]+proposal[1]){
@@ -1769,14 +2267,74 @@
     div.innerHTML='<div>'+fixedSteps(['',...steps],n)+'</div>';
     host.append(div);
   }
+  // Keep derivations in Working. In short answer spaces retain an
+  // explicit variable and the final value, including its unit.
+  function shortResult(line){
+    const parts=line.match(/^\$([^$]+)\$$/);
+    if(!parts||/\\(?:begin|text|quad|Rightarrow|implies|iff)|[,;](?!\d)|[<>≤≥]/.test(parts[1].replaceAll('\\,','')))return line;
+    const chain=parts[1].split('=');
+    if(chain.length<2)return line;
+    const lhs=chain[0].trim(),rhs=chain.at(-1).trim();
+    if(!rhs||/\{[^}]*$|^[^{]*\}/.test(rhs)||/\\(left|right|iff|implies|to|Rightarrow)/.test(rhs))return line;
+    if(/^\\angle\s*[A-Z]{3}$/.test(lhs)&&/^\d+(?:\.\d+)?\^\\circ$/.test(rhs))return '$'+rhs+'$';
+    if(/^[a-zA-Z]$/.test(lhs))return '$'+lhs+'='+rhs+'$';
+    if(/^[\d. +*/^-]+(\\(div|times|cdot|,|,\s*)[\d. +*/^-]+)*$/.test(lhs))return '$'+rhs+'$';
+    return line;
+  }
   function writeCalculation(host,box,t,rect){
     const [x,y,w,h]=rect;
     const cell={x:t.x+x*t.w/100,y:t.y+y*t.h/100,w:w*t.w/100,h:h*t.h/100};
     // Preserve the original steps and timing. Prose stays in Working.
     const maths=t.work.map((line,i)=>[line,i]).filter(([line,i])=>i===t.work.length-1||/^\s*\$[^$]+\$\s*$/.test(line));
-    const rows=!t.strip&&h>=33&&w>=48?maths:maths.slice(-1);
-    writeInCell(host,box,cell,rows.map(([line])=>line),rows.filter(([,i])=>i<t.n).length);
+    const rows=(!t.strip||t.label.startsWith('R'))&&h>=33&&w>=48?maths:maths.slice(-1);
+    writeInCell(host,box,cell,rows.map(([line])=>rows.length===1?shortResult(line):line),rows.filter(([,i])=>i<t.n).length);
+    host.lastElementChild.dataset.answerFor=t.idx;
   }
+  // Narrow practice sheets have no blank beside many lines. Continue the
+  // same row into the margin on its own side of the page. Keep all printed
+  // columns at a single scale and give neighbouring rows disjoint regions.
+  function marginRows(p){
+    if(p.layout.width/p.layout.height>=.5)return;
+    const groups={left:[],right:[]};
+    for(const t of p.layout.targets){
+      if(!t.strip||t.plot?.length||t.fills?.length||t.ink||t.gridTest)continue;
+      const illustration=t.work.findIndex(w=>w.includes('<svg'));
+      if(illustration>=0)t.figureStep=illustration+1;
+      const side=t.x+t.w/2<42?'left':'right';
+      t.margin=side;
+      groups[side].push(t);
+    }
+    for(const group of Object.values(groups)){
+      group.sort((a,b)=>a.y-b.y||a.x-b.x);
+      for(const [i,t] of group.entries()){
+        const prev=group[i-1],next=group[i+1];
+        const center=t.y+t.h/2;
+        const before=prev?(prev.y+prev.h/2+center)/2:0;
+        const after=next?(next.y+next.h/2+center)/2:100;
+        // A request to draw may occupy only one printed line. Use the
+        // available gap after the preceding answer for the actual diagram.
+        t.marginBox={y:t.figureStep?before:Math.max(before,t.y-t.h*.3),bottom:Math.min(after,t.y+t.h*1.3)};
+      }
+    }
+  }
+  function writeMargin(t,box){
+    const {y,bottom}=t.marginBox;
+    const line=document.createElement('div');
+    line.className='drawn margin-answer '+t.margin;
+    line.dataset.q=t.idx;
+    if(t.space)line.classList.add('repeat-small');
+    line.dataset.at=((t.figureStep?(y+bottom)/2:t.y+t.h/2)-box.y)/box.h;
+    line.dataset.size=(bottom-y)/box.h;
+    const value=shortResult(t.work.at(-1));
+    if(t.figureStep&&t.n>=t.figureStep){
+      const art=t.work[t.figureStep-1];
+      line.innerHTML=art.slice(art.indexOf('<svg'),art.lastIndexOf('</svg>')+6);
+    }else if(done(t)&&!value.includes('<svg')){
+      line.innerHTML='<span class="in-answer">'+(t.label?'<b>'+escape(t.label)+'</b> ':'')+fmt(value)+'</span>';
+    }
+    main.querySelector('.row-notes').append(line);
+  }
+
   function drawTargets(s,box,list){
     const host=main.querySelector('.data-crop');
     // Hit boxes may overlap. Keep all focus feedback outside the artwork.
@@ -1810,6 +2368,8 @@
       host.append(button);
     }
     for(const t of list){
+      if(t.margin&&(!t.space||s.full))writeMargin(t,box);
+      if(t.n&&t.ink)drawInk(host,s.p,t,box);
       if(t.gridTest && t.n){
         const r=t.gridTest,layer=document.createElement('div');
         layer.className='drawn plot-graph grid-solution';
@@ -1828,7 +2388,7 @@
         host.append(fill);
       }
       const result=t.work.at(-1);
-      const rect=t.strip?lineEnds[s.p.id]?.[t.idx]:writingSpace[s.p.id]?.[t.idx];
+      const rect=t.space;
       if(['3.7.04','3.7.06','2.6.07'].includes(s.p.id)&&t.idx===0){
         mount(t,t,null); // Already worked in print.
         continue;
@@ -1839,7 +2399,9 @@
         continue;
       }
       if(t.box&&t.table&&!t.fills?.length&&t.n){
-        const cap=s.p.id==='2.6.32'?.23:.31;
+        // The bottom five prompts include the shared heading and three lines
+        // of conditions. Start their working below all of the printed text.
+        const cap=s.p.id==='2.6.32'?(t.idx>=15?.49:.23):.31;
         const r=t.box;
         writeInCell(host,box,{...r,y:r.y+cap*r.h,h:(1-cap)*r.h},t.work,t.n);
       }
@@ -1847,7 +2409,7 @@
         t.fills.forEach(r=>mount(t,r,(t.n||0)>=r.step?r.answer:null,true));
       }else{
         const tight=s.p.layout.cells?.length&&!rect;
-        mount(t,t,!t.gridTest&&!t.plot?.length&&!t.strip&&!t.table&&done(t)&&!result.includes('<svg')&&result.length<95&&!tight?result:null);
+        mount(t,t,!t.ink&&!t.gridTest&&!t.plot?.length&&!t.strip&&!t.table&&done(t)&&!result.includes('<svg')&&result.length<95&&!tight?result:null);
       }
     }
   }
@@ -1857,6 +2419,8 @@
     const top=!s.full&&header&&header.h>0.5?clipSheet(p,header,'shared'):'';
     const box=s.full?l.content:s.b;
     const cuts=clipSheet(p,box,'data-crop');
+    const margins=p.layout.targets.some(t=>t.margin);
+    const notes=margins?'<div class="row-notes"></div>':'';
     const list=visibleTargets(s);
     const current=list.find(t=>t.idx===s.active);
     const detail=current?fixedSteps(['',...current.work.map((w,i)=>current.plot?.some(r=>r.graph&&r.step===i+1)?plotConclusion(s.p,current):w)],current.n):'';
@@ -1866,24 +2430,25 @@
     const cells=list.map(t=>{
       // Keep the source visible. Use a fixed answer space for constructions
       // and diagrams which cannot be superimposed on a source grid.
-      const diagram=!t.gridTest&&!t.plot?.length && t.work.findIndex(v=>v.includes('<svg'));
-      const illustrated=diagram!==false && diagram>=0;
+      const protractor=p.id==='3.12.07'&&t.idx<6;
+      const diagram=(protractor||!t.ink&&!t.gridTest&&!t.plot?.length) && t.work.findIndex(v=>v.includes('<svg'));
+      const illustrated=diagram!==false && diagram>=0&&!(t.margin&&t.work.at(-1).includes('<svg'));
       const ready=illustrated && t.n>diagram;
       const value=t.work.at(-1);
-      const beside=t.strip&&lineEnds[p.id]?.[t.idx];
-      const caption=!beside&&!value.includes('<svg')&&(t.strip||value.length>=95);
+      const beside=t.space||t.ink||t.plot?.length||t.margin;
+      const caption=(illustrated&&t.strip||!beside&&(t.strip||value.length>=95))&&!value.includes('<svg');
       const art=ready?t.work[diagram]:'';
       const drawing=ready?'<span class="drawing-result">'+fmt(art.slice(art.indexOf('<svg'),art.lastIndexOf('</svg>')+6))+'</span>':'';
-      const unplaced=s.p.layout.cells?.length&&!writingSpace[s.p.id]?.[t.idx]&&!t.fills?.length&&!t.gridTest&&!t.plot?.length&&!illustrated;
+      const unplaced=s.p.layout.cells?.length&&!beside&&!t.fills?.length&&!t.gridTest&&!t.plot?.length&&!illustrated;
       const answer=done(t)&&(caption||unplaced)?'<span class="in-answer">'+fmt(value)+'</span>':'';
       // Reserve both spaces before the first click, including on a completed bearing.
       const show=drawing+(illustrated&&caption?'<span class="diagram-caption">'+answer+'</span>':answer);
-      const style=illustrated?(caption?' visual captioned':' visual'):value.length>=85?' long':'';
+      const style=illustrated?(caption?' visual captioned':' visual'):!beside&&value.length>=85?' long':'';
       return '<button type="button" data-q="'+t.idx+'" class="pick '+t.colour+style+(done(t)?' finished':'')+'" aria-pressed="'+(current===t)+'">'+escape(t.label)+show+'</button>'
     }).join('');
-    const rail='<div class="answers'+(list.some(t=>t.strip||t.work.at(-1).length>=95&&!t.work.at(-1).includes('<svg'))?' strips':'')+'">'+cells+'</div>';
+    const rail='<div class="answers'+(list.some(t=>!t.margin&&!t.space&&!t.ink&&(t.strip||t.work.at(-1).length>=95&&!t.work.at(-1).includes('<svg')))?' strips':'')+'">'+cells+'</div>';
     const previous=main.querySelector('.answers')?.scrollTop||0;
-    main.innerHTML='<section class="original"><div class="cropArea">'+top+cuts+'</div>'+(table?'':rail)+'</section><section class="scratch"><h2>Working'+label+'</h2><div class="scratchpad fit'+(current?' used':'')+'">'+detail+'</div></section>';
+    main.innerHTML='<section class="original'+(s.full&&p.layout.width/p.layout.height<.5?' narrow-full':'')+'"><div class="cropArea">'+top+cuts+notes+'</div>'+(table?'':rail)+'</section><section class="scratch"><h2>Working'+label+'</h2><div class="scratchpad fit'+(current?' used':'')+'">'+detail+'</div></section>';
     const answers=main.querySelector('.answers');
     if(answers){
       answers.scrollTop=previous;
@@ -1900,19 +2465,78 @@
   }
   function fitSource(){
     const area=main.querySelector('.cropArea');if(!area)return;
-    const figures=[...area.children],aspects=figures.map(f=>Number(f.style.getPropertyValue('--aspect')));
-    let width=Math.min(area.clientWidth-8,(area.clientHeight-12)/aspects.reduce((k,a)=>k+1/a,0));
+    const figures=[...area.querySelectorAll('.crop')],aspects=figures.map(f=>Number(f.style.getPropertyValue('--aspect')));
+    const notes=area.querySelector('.row-notes');
+    const left=notes?.querySelector('.left'),right=notes?.querySelector('.right');
+    const share=left&&right ? .24 : left||right ? .34 : 0;
+    const reserved=share*area.clientWidth;
+    const cap=area.clientWidth-8-(left?reserved:0)-(right?reserved:0);
+    let width=Math.min(cap,(area.clientHeight-12)/aspects.reduce((k,a)=>k+1/a,0));
     figures.forEach((el,i)=>{el.style.width=width+'px';el.style.height=width/aspects[i]+'px'});
+    if(notes){
+      const shift=(left&&!right?1:right&&!left?-1:0)*reserved/2;
+      for(const crop of figures)crop.style.left=shift+'px';
+      const r=figures.at(-1).getBoundingClientRect();
+      const viewport=area.getBoundingClientRect();
+      notes.style.top=r.top-viewport.top+'px';
+      notes.style.height=r.height+'px';
+      notes.style.setProperty('--before',r.left-viewport.left-4+'px');
+      notes.style.setProperty('--after',viewport.right-r.right-4+'px');
+      for(const side of ['left','right']){
+        const cells=[...notes.querySelectorAll('.'+side)].sort((a,b)=>a.dataset.at-b.dataset.at);
+        if(!cells.length)continue;
+        const minimum=Math.min(23,r.height/cells.length);
+        let previous=0;
+        cells.forEach((cell,i)=>{
+          const h=Math.max(minimum,Math.min(r.height*cell.dataset.size,r.height-previous-minimum*(cells.length-i-1)));
+          const y=Math.max(previous,Math.min(r.height*cell.dataset.at-h/2,r.height-h-minimum*(cells.length-i-1)));
+          cell.style.top=y+'px';cell.style.height=h+'px';
+          previous=y+h;
+        });
+      }
+    }
     for(const el of main.querySelectorAll('.box-working>div')){
       const p=el.parentElement;
-      const factor=Math.min(1,Math.max(0,p.clientHeight-3)/el.scrollHeight,Math.max(0,p.clientWidth-3)/el.scrollWidth);
+      const width=Math.max(0,p.clientWidth-3),height=Math.max(0,p.clientHeight-3);
+      const fit=()=>Math.min(1,height/el.scrollHeight,width/el.scrollWidth);
+      el.classList.remove('dense','wrap');
+      el.style.width='';
+      let factor=fit();
+      const em=parseFloat(getComputedStyle(el).fontSize);
+      if(factor*em<14){
+        // Measure every step including the concealed ones, so a later
+        // equality cannot move a line already copied by the class.
+        el.classList.add('dense');
+        factor=fit();
+        if(factor*em<13&&height>el.scrollHeight*factor*1.3){
+          const linear=factor;
+          el.classList.add('wrap');
+          el.style.width=Math.floor(width*em/13)+'px';
+          factor=fit();
+          if(factor<=linear||el.scrollWidth>el.clientWidth+1){
+            el.style.width='';
+            el.classList.remove('wrap');
+            factor=linear;
+          }
+        }
+      }
       el.style.transform='scale('+factor+')';
+      const copy=notes?.querySelector('.repeat-small[data-q="'+p.dataset.answerFor+'"]');
+      if(copy)copy.hidden=factor*el.scrollHeight/el.children.length>=14;
     }
     for(const el of main.querySelectorAll('.in-answer')){
       const parent=el.parentElement;
+      if(parent.hidden)continue;
       el.hidden=false;
-      if(parent.matches('.diagram-caption')){
-        const factor=Math.min(1,(parent.clientWidth-2)/el.scrollWidth,(parent.clientHeight-2)/el.scrollHeight);
+      if(parent.matches('.margin-answer'))el.style.width='';
+      if(parent.matches('.diagram-caption,.margin-answer')){
+        let factor=Math.min(1,(parent.clientWidth-2)/el.scrollWidth,(parent.clientHeight-2)/el.scrollHeight);
+        if(parent.matches('.margin-answer')){
+          el.style.width='max-content';
+          const oneLine=Math.min(1,(parent.clientWidth-2)/el.scrollWidth,(parent.clientHeight-2)/el.scrollHeight);
+          if(oneLine>=factor)factor=oneLine;
+          else el.style.width='';
+        }
         el.style.transform='translate(-50%,-50%) scale('+Math.max(.01,factor)+')';
         continue;
       }
@@ -1967,7 +2591,8 @@
       button.onclick=()=>{
         const j=slides.findIndex(t=>t.p===s.p&&(s.original?(t.group?t.group.includes(i):t.i===i):t.half===Number(i>=s.p.cut)));
         if(j<0)return;
-        const to=slides[j];to.full=false;if(to.group)to.active=to.p.layout.targets.find(t=>t.band===i)?.idx;
+        for(const other of slides)if(other.p===s.p)other.full=false;
+        const to=slides[j];if(to.group)to.active=to.p.layout.targets.find(t=>t.band===i)?.idx;
         if(s.set){to.only=to.only===i?null:i;to.active=null;}
         go(j);
       };
@@ -1994,7 +2619,11 @@
       prepareSet(p,page);
     } else {
       p.counts=p.qs.map(()=>0);
-      const parts=Math.ceil(p.qs.length/(topic.key==='11-32' && p.kind==='Topic revision'?1:p.qs.some(q=>q[0].split('<svg').length>2 || (q[0].includes('<svg') && q[0].split('\n').length>4))?1:p.qs.some(q=>q[0].includes('<svg') || q[0].length>150)?2:4));
+      // Keep complete long graph and table tasks at a legible scale,
+      // with the same printed page and question numbers.
+      const single=p.kind==='Topic revision'&&(topic.key==='11-32'||
+        (p.qs.length>1&&p.qs.some(q=>dicePrompt(q)||q[0].indexOf('<svg')>30)));
+      const parts=Math.ceil(p.qs.length/(single?1:p.qs.some(q=>q[0].split('<svg').length>2 || (q[0].includes('<svg') && q[0].split('\n').length>4))?1:p.qs.some(q=>q[0].includes('<svg') || q[0].length>150)?2:4));
       for(let j=0;j<parts;j++){
         const ids=p.qs.map((_,i)=>i).slice(Math.floor(j*p.qs.length/parts),Math.floor((j+1)*p.qs.length/parts));
         slides.push({p,page,label:p.kind+(parts>1?' · '+(p.start+ids[0]+1)+'–'+(p.start+ids.at(-1)+1):''),ids});
@@ -2064,8 +2693,8 @@
     $('#context').textContent=[classCode(year),innerWidth<=900?(s.d?.title||p.title):topic.title,s.label].filter(Boolean).join(' · ');
     $('#compact-slide').textContent=(chosen?'Extra ':'p. ')+s.page;
     select.selectedIndex=index;
-    $('#previous').disabled=!index;
-    $('#next').disabled=index===slides.length-1;
+    $('#previous').disabled=adjacent(-1)<0;
+    $('#next').disabled=adjacent(1)>=slides.length;
     $('#pupil').href='../../courses/pupils/'+topic.key+'.pdf#page='+s.page;
     $('#worked').href='worked.pdf#page='+s.page;
     if(chosen){
@@ -2155,7 +2784,24 @@
     render();
   }
   $('#reset').remove();
-  $('#view').onclick=()=>{const s=slides[index];s.full=!s.full;s.only=null;s.active=null;render();main.focus()};
+  $('#view').onclick=()=>{
+    const s=slides[index];
+    s.full=!s.full;
+    if(!s.full&&s.active!=null){
+      const target=s.original?s.p.layout.targets.find(t=>t.idx===s.active):s.p.items[s.active];
+      const j=slides.findIndex(t=>t.p===s.p&&(s.original?
+        (t.group||[t.i]).includes(target.band):t.half===Number(target.band>=s.p.cut)));
+      if(j>=0){
+        const to=slides[j];
+        to.full=false;
+        if(to.only!==target.band)to.only=null;
+        to.active=s.active;
+        if(j!==index)s.active=null;
+        index=j;
+      }
+    }
+    render();main.focus();
+  };
   const dialog=$('.note-dialog');
   $('#notes').onclick=()=>{
     const {p}=slides[index];
