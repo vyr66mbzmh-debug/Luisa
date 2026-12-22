@@ -994,7 +994,46 @@ def check_question_model(page, url, role):
         ok(role + ' GeoGebra question model, reveal, reset and return passed for ' + description)
 
 
+def check_question_parts_and_prize(page, url, role):
+    route = url + 'pure1-native-viewer.html?chapter=2&slide='
+    page.goto(route + '8', wait_until='domcontentloaded')
+    tool = page.locator('a[href*="geogebra.org/classic"]').first
+    expect(tool).to_have_attribute('aria-expanded', 'false')
+    tool.click()
+    choices = page.locator('.luisa-model-menu button')
+    expect(choices).to_have_count(4)
+    assert choices.evaluate_all('bs=>bs.map(b=>b.firstChild.textContent)') == [
+        'Question 3i', 'Question 3h', 'Question 4', 'Question 5']
+    expect(choices.nth(0)).to_contain_text('6x²-7=11x')
+    expect(choices.nth(1)).to_contain_text('5x²-10x²=-7+x+x²')
+    page.goto(route + '50', wait_until='domcontentloaded')
+    prize = page.locator('.quiet-job-prize')
+    expect(prize).to_be_visible()
+    expect(page.locator('header.slide-toolbar')).to_have_count(1)
+    expect(page.locator('#slide-number')).to_be_hidden()
+    expect(page.locator('.luisa-signout')).to_have_count(int(role != 'owner'))
+    if role != 'owner':
+        name = page.locator('header.slide-toolbar .luisa-account')
+        expect(name).to_be_visible()
+        assert name.inner_text().strip()
+        expect(page.locator('header.slide-toolbar .luisa-signout')).to_be_visible()
+    assert prize.evaluate('e=>getComputedStyle(e).textDecorationStyle') == 'dotted'
+    prize.click()
+    expect(page.locator('#quiet-job canvas')).to_be_visible(timeout=20000)
+    page.keyboard.press('Space')
+    expect(page.locator('#quiet-job')).to_have_attribute('data-state', 'paused')
+    page.mouse.move(80, 160)
+    page.mouse.down()
+    try:
+        expect(page.locator('#quiet-job')).to_have_count(0, timeout=2500)
+    finally:
+        page.mouse.up()
+    expect(prize).to_be_visible()
+    ok(role + ' lesson banner, printed parts, prize, pause and hold to restore passed')
+
+
 def check_classroom_updates(page, url, role):
+    check_question_parts_and_prize(page, url, role)
     check_question_model(page, url, role)
     catalogue = json.loads((ROOT / 'teaching-catalogue.js').read_text().split('=', 1)[1].strip().rstrip(';'))
     for book, number in [('maths-pure-year-1', 14), ('maths-applied-year-2', 6), ('further-core-pure-2', 1)]:
