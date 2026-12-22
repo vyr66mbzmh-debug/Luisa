@@ -1,11 +1,11 @@
 import {model,plot,variable} from './year-two-tools.js';
 
 const pi=Math.PI,half=pi/2,full=pi*2;
-function track(x,y,a,b,bounds,opts={}){
+export function track(x,y,a,b,bounds,opts={}){
  const {desc='Parametric curve',params=[],extra=[],features=[],scale=false,readouts=[],name='t',note}=opts;
  const marker=expr=>expr.replace(/\bt\b/g,'@0');
  const commands=['c=Curve('+x+','+y+',t,'+a+','+b+')','P=('+marker(x)+','+marker(y)+')',...extra];
- return model(desc,[variable(name,a,a,b,(b-a)/1200),...params],commands,bounds,
+ return model(desc,[variable(name,opts.start??a,a,b,(b-a)/1200),...params],commands,bounds,
   note||'Follow P as the parameter increases. Use both coordinates to check the Cartesian equation and its domain. The window shows a finite part of any unbounded curve.',
   [['x','x(P)'],['y','y(P)'],...readouts],features,scale);
 }
