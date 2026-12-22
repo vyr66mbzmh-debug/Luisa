@@ -27,8 +27,8 @@
   }
   if(out[i].book)media.book=document.querySelector('#prompt img')?.src;
   if(out[i].figures){
-   media.figures=[];
-   for(const id of out[i].figures){
+   media.byId=Object.create(null);
+   for(const id of new Set(out.flatMap(m=>m.figures||[]))){
     const img=document.querySelector('.lesson-shape[data-shape="'+CSS.escape(id)+'"] .lesson-picture-crop img');
     if(!img||!img.complete||!img.naturalWidth||!img.getClientRects().length||getComputedStyle(img).visibility==='hidden')continue;
     const canvas=document.createElement('canvas');
@@ -40,7 +40,7 @@
     const height=Math.min(img.naturalHeight-top,frame.height*img.naturalHeight/rect.height);
     if(width<1||height<1)continue;
     canvas.width=Math.round(width);canvas.height=Math.round(height);
-    try{canvas.getContext('2d').drawImage(img,left,top,width,height,0,0,canvas.width,canvas.height);media.figures.push(canvas.toDataURL())}catch{}
+    try{canvas.getContext('2d').drawImage(img,left,top,width,height,0,0,canvas.width,canvas.height);media.byId[id]=canvas.toDataURL()}catch{}
    }
   }
   const frame=make('iframe');frame.title='GeoGebra · '+out[i].label;

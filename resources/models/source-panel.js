@@ -18,7 +18,8 @@ export function question(q,media){
  host.replaceChildren();host.hidden=false;
  // Inline worksheet SVG inherits the HTML namespace. A standalone image needs it explicitly.
  const svg=q.diagram&&!/^<svg[^>]* xmlns=/.test(q.diagram)?q.diagram.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'):q.diagram;
- const url=q.sheet?media.sheet:q.book?media.book:q.diagram?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg):media.figures?.[0];
+ const figures=media.byId?(q.figures||[]).map(id=>media.byId[id]).filter(Boolean):media.figures||[];
+ const url=q.sheet?media.sheet:q.book?media.book:q.diagram?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg):figures[0];
  let image=null;
  if(q.prompt&&!q.sheet&&!q.book&&!q.diagram?.includes('class="source"'))textBlock(host,q.prompt);
 
@@ -48,7 +49,7 @@ export function question(q,media){
    };host.append(b);
   }
  }
- for(const src of media.figures?.slice(1)||[]){
+ for(const src of figures.slice(1)){
   const figure=el('img');figure.src=src;figure.alt=q.label;host.append(figure);
  }
  host.hidden=!host.childNodes.length;

@@ -431,6 +431,49 @@ class CourseEntrance(unittest.TestCase):
         field = fields.nth(2)
         self.assertEqual(field.input_value(), '8')
 
+    def test_geo_question_groups_and_intervals(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.route('https://www.geogebra.org/**', lambda r: r.abort())
+        page.goto(self.base + 'resources/models/index.html')
+        data = page.evaluate("""async () => {
+            const {models}=await import('./catalogue.js');
+            const {discovery}=await import('./discovery.js');
+            const {prompts}=await import('./discovery-data.js');
+            const {question}=await import('./source-panel.js');
+            const {validCommand}=await import('./construction.js');
+            const get=async (c,n)=>{
+                const url='../pure-year-1/v11/chapter-'+String(c).padStart(2,'0')+'.json';
+                const slide=(await (await fetch(url)).json()).slides[n-1];
+                return models({slide,pure:true,title:slide.title});
+            };
+            const bars=Object.entries(prompts).filter(([,a])=>a[0]==='bins').map(([key])=>{
+                const j=key.indexOf('/');
+                return discovery(key.slice(0,j),key.slice(j+1))[0].bins;
+            });
+            const sketches=await get(12,67),pairs=await get(4,24),starter=await get(14,2);
+            const choices=sketches.map(m=>m.figures.join());
+            const pic=question(sketches[1],{byId:{'given-a':'data:image/png;base64,AA==',
+                'given-b':'data:image/png;base64,AQ=='}});
+            return {bars,choices,second:pic?.src,pairs:pairs.map(m=>m.commands.slice(0,3)),
+                scatter:starter.find(m=>m.desc==='Line of best fit')?.commands,
+                paths:sketches.every(m=>m.commands.some(x=>x.includes('Curve('))),
+                safe:sketches.concat(starter,pairs).every(m=>m.commands.every(validCommand)),
+                unknown:models({slide:{id:'test-only',title:'Trigonometry',
+                    shapes:[{transcription:{tex:'Explore the topic.'}}]}}).length};
+        }""")
+        self.assertIn([[0, 2, 8], [2, 6, 8], [6, 10, 12]], data['bars'])
+        for bars in data['bars']:
+            self.assertTrue(all(a < b and f >= 0 for a, b, f in bars))
+            self.assertTrue(all(a[1] == b[0] for a, b in zip(bars, bars[1:])))
+        self.assertEqual(data['choices'], ['given-' + s for s in 'abcdef'])
+        self.assertEqual(data['second'], 'data:image/png;base64,AQ==')
+        self.assertTrue(data['paths'] and data['safe'])
+        self.assertEqual(len(data['pairs']), 5)
+        self.assertEqual(data['pairs'][-1][::2], ['f(x)=-3/x', 'g(x)=-8/x'])
+        self.assertIn('E=(5.8,12.8)', data['scatter'])
+        self.assertEqual(data['unknown'], 0)
+
     def test_source_model_regressions(self):
         page = self.browser.new_page(service_workers='block')
         self.addCleanup(page.close)

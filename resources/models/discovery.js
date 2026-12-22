@@ -23,7 +23,7 @@ export function discovery(code,title){
    [deg?-25:-radius,radius,-limit*.6,limit],fns.map((f,i)=>'P_'+i+'=(@0,'+f+'(@0))'),fns.map((f,i)=>[a[i],f+'(@0)']),true,'Move the vertical line and compare the values at the same input.');
  }
  if(kind==='bins'){
-  const bins=[];for(let i=0;i<values.length-1;i+=2)bins.push([values[i],values[i+1],values[i+2]]);
+  const bins=[];for(let i=0;i<values.length-1;i+=2)bins.push([i===0?values[0]:values[i-1],values[i+1],values[i+2]]);
   return one({kind:'histogram',bins});
  }
  if(kind==='path'){
