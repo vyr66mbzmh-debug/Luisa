@@ -51,7 +51,7 @@ function variable(n){
 function basic(n,q){
  switch(n){
  case 2:return s([0,3,0,2],3);
- case 5:return components(3,4);
+ case 5:return [components(3,4),components(-3,0)];
  case 6:return q===1?polar(5,60):q===2?components(5,-12):polar(8,-45);
  case 7:return q===1?polar(6,-150):q===2?components(6,-8):polar(4,150);
  case 8:return q===1?model('Successive displacements',[knob('Second i component',5,9),knob('Second j component',-12,3,-15)],[-2,17,-13,8],

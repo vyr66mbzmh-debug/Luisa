@@ -1,3 +1,5 @@
+import {vectors} from './dynamics-vectors.js';
+import {projectile} from './dynamics-projectile.js';
 import {kinematics} from './dynamics-motion.js';
 
 function index(slide){
@@ -15,7 +17,7 @@ function index(slide){
 export function dynamics(slide,label,source){
  const [group,n]=index(slide);
  if(!group||!source.trim())return [];
- const result=kinematics(group,n,source);
+ const result=kinematics(group,n,source)||projectile(group,n)||vectors(group,n,source);
  if(!result)return [];
  const list=[result].flat();
  return list.map((m,i)=>({...m,label:list.length===1?label:label+' · '+(i+1)}));
