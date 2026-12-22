@@ -100,6 +100,25 @@ class Scheme(unittest.TestCase):
 
 
 class Catalogue(unittest.TestCase):
+    def test_mark_codes_match_each_revision_part_and_total(self):
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        for number in range(1, 14):
+            source = (root / 'igcse' / f'rev-{number:02}' / 'index.html').read_text()
+
+            def records(name):
+                return json.loads(source.split(f'id="{name}" type="application/json">', 1)[1].split('</script>', 1)[0])
+
+            locations = records('locations')
+            for item in records('revision-data'):
+                with self.subTest(question=item['id']):
+                    parts = locations[item['id']]['parts']
+                    self.assertEqual(' '.join(p[6] for p in parts).strip(), item['codes'])
+                    self.assertEqual(sum(p[5] or 0 for p in parts), item['marks'])
+                    for part in parts:
+                        self.assertEqual(sum(map(int, re.findall(r'[MAB](\d+)', part[6]))), part[5] or 0)
+
     def test_main_rows_and_release_fingerprints(self):
         from pathlib import Path
         from hashlib import sha256
