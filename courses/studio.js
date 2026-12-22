@@ -761,7 +761,25 @@
     const answer=sol?d.why.map(w=>'<div>'+fmt(w)+'</div>').join('')+'<div class="identity">'+fmt(d.rule)+'</div>':'<div class="copy-lines"></div>';
     return '<div class="investigation"><h3>'+escape(d.title)+'</h3><div>'+fmt(d.lead)+'</div><div class="printstudy'+(fan?' wideart':'')+'">'+art+table(d,d.rows,sol?d.rows.length:0,0,true)+'</div><strong>'+fmt(d.ask)+'</strong>'+answer+'</div>';
   }
+  // Scale each original question together with its entire answer, including
+  // concealed rows. The strips share a common width at every reveal. Size
+  // from the actual panels, since viewport height and zoom can change.
+  function fitStrips(panel, strips){
+    if(!strips.length)return;
+    const ratios=strips.map(({viewBox:{baseVal:r}})=>r.height/r.width);
+    const gap=strips.length===2?Math.min(18,panel.clientHeight*.04):Math.min(6,panel.clientHeight*.1/strips.length);
+    const available=panel.clientHeight-gap*(strips.length-1)-2;
+    const width=Math.min(panel.clientWidth,available/ratios.reduce((a,b)=>a+b));
+    panel.style.gap=gap+'px';
+    strips.forEach((strip,i)=>{
+      strip.style.setProperty('height',width*ratios[i]+'px','important');
+      strip.style.flex='none';
+    });
+  }
   function fitStable(){
+    for(const panel of main.querySelectorAll('.question:has(svg.source),.work .body:has(svg.line)')){
+      fitStrips(panel,[...panel.querySelectorAll('svg.source,svg.record,svg.line')]);
+    }
     main.querySelectorAll('.fit').forEach(node=>{
       node.style.fontSize='';
       node.classList.remove('split-work');
@@ -2074,14 +2092,7 @@
       main.querySelectorAll('.question').forEach(n=>{
         const src=n.querySelector('svg.source'),record=n.querySelector('svg.record');
         if(src&&record){
-          const ratio=el=>el.viewBox.baseVal.height/el.viewBox.baseVal.width;
-          if(ratio(src)+ratio(record)<.7){
-            main.classList.add('compact-source');
-            for(const el of [src,record,...main.querySelectorAll('.work svg.line')]){
-              el.style.setProperty('height','auto','important');
-              el.style.setProperty('flex','none');
-            }
-          }
+          main.classList.add('compact-source');
         }
         n.classList.add('fit');
         if(n.querySelectorAll('svg').length>1)n.classList.add('multiple');
