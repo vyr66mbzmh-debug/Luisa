@@ -88,6 +88,13 @@ const a='First set',b='Second set',both='Both',total='Total',outside='Neither',e
 const survey=(t,x,y,z,letters)=>[[total,t,a,x,b,y,both,z],['@0-@1-@2+@3','@1-@3','@2-@3','@3'],letters];
 const filled=(x,z,y,w,letters)=>[['First only',x,both,z,'Second only',y,outside,w],['@3','@0','@2','@1'],letters,true];
 function counts(id,idx){
+ if(id==='5.1.15'){
+  if(idx>=6)return [[total,35,'Art only',8,'All three',6,'Chess and art only',3,'Art',18,'Chess only',3,'Drama only',4],
+   ['0','@5','@6','@0-@4-@5-@6','@1','@3','@4-@1-@2-@3','@2'],'CDA'];
+  return [idx<3?[total,100,'Statistics',42,'Maths',40,'Physics',50,'S and M',17,'S and P',19,'M and P',21,'All three',5]:
+   [total,200,'Sports',82,'Garden',80,'Fashion',84,'S and G',36,'S and F',31,'G and F',25,'All three',14],
+   ['@0-@1-@2-@3+@4+@5+@6-@7','@1-@4-@5+@7','@2-@4-@6+@7','@4-@7','@3-@5-@6+@7','@5-@7','@6-@7','@7'],idx<3?'SMP':'SGF'];
+ }
  if(id==='5.1.08')return [
   filled(6,5,10,2),filled(2,7,16,5),[['First only',13,'Second only',4,outside,5],['@2','@0','@1','0'],'AB',true],
   [[both,5,a,13,either,16,total,20],['@3-@2','@1-@0','@2-@1','@0']],
@@ -121,7 +128,7 @@ function sizes(id,idx,[data,expressions,titles='AB',given]){
  }
  const sum=expr=>[...expr.matchAll(/([+-]?)@(\d+)/g)].reduce((s,[,sign,k])=>s+(sign==='-'?-1:1)*values[k],0);
  const rows=expressions.filter(e=>e&&e!=='0').map(e=>[e,sum(e)]);
- if(threeSets&&idx<3)rows.push(['@0-@6-@5-@4-@2-@3+@1',sum('@0-@6-@5-@4-@2-@3+@1')]);
+ if(id==='5.1.18'&&idx<3)rows.push(['@0-@6-@5-@4-@2-@3+@1',sum('@0-@6-@5-@4-@2-@3+@1')]);
  for(let i=0;i<values.length;i++){
   for(const pair of rows)if(pair[0].includes('-@'+i)){
    if(pair[1]>0)pair[1]--;
@@ -142,7 +149,11 @@ function sizes(id,idx,[data,expressions,titles='AB',given]){
   (given?m.commands:m.features).push('n_'+k+'=Text('+rewrite(expr)+',('+(x-.18)+','+(y-.12)+'))');
  });
  m.readouts=expressions.flatMap((e,k)=>e?[[k===0?(threeSets?'None':'Neither'):[...titles].filter((letter,j)=>k&(2**j)).join(' ∩ ')+' only',rewrite(e)]]:[]);
- if(threeSets&&idx<3)m.readouts.push(['Crisps only + cake only',rewrite('@0-@6-@5-@4-@2-@3+@1')]);
+ if(id==='5.1.18'&&idx<3)m.readouts.push(['Crisps only + cake only',rewrite('@0-@6-@5-@4-@2-@3+@1')]);
+ if(id==='5.1.15'){
+  const ids=idx===1?[1,2,4]:idx===5?[3,5,6]:idx===8?[1,3,5,7]:[];
+  if(ids.length)m.readouts.push([idx===8?'Chess':idx===5?'Exactly two':'Exactly one',rewrite(ids.map(i=>expressions[i]).join('+'))]);
+ }
  const probability={
   '5.1.17':['@3/(@0+@1+@2+@3)','@0/(@0+@1+@2+@3)','@1/(@1+@2)',null,'1-@1/@0','(@1+@2-@3)/@0','@3/@1',null,'(@0-@1-@2+@3)/@0','@3/@2'],
   '5.1.18':[null,'(@1+@4)/@0','@3/(@5+@2+@3-@1)',null,'(@0-@1-@2-@3+@4+@5+@6-@7)/@0','@5/@1','@7/(@1+@2+@3-@4-@5-@6+@7)']
@@ -153,15 +164,64 @@ function sizes(id,idx,[data,expressions,titles='AB',given]){
   m.params.push(['Marker x',0,-4.9,4.9,.1],['Marker y',0,-3.9,3.9,.1]);
   m.commands.push('P=(@'+k+',@'+(k+1)+')');
  }
- m.note='Read '+[...titles].join(', ')+' in the order given. Each count in the diagram belongs to a single region.'+(given?'':' Mark a region with P before checking its count.')+''+(threeSets&&idx<3?' K stands for cake. The two blank regions have only a combined count.':'');
+ m.note='Read '+[...titles].join(', ')+' in the order given. Each count in the diagram belongs to a single region.'+(given?'':' Mark a region with P before checking its count.')+''+(id==='5.1.18'&&idx<3?' K stands for cake. The two blank regions have only a combined count.':'');
  return m;
 }
 
 export function worksheetSets(id,idx){
  if(!id.startsWith('5.1.'))return;
+ if(id==='5.1.01'&&idx<7)return introductory(idx);
+ if(id==='5.1.16')return unknown(idx);
  if(id==='5.1.10'||id==='5.1.14')return shading(id,idx);
  const items=sets(id,idx);
  if(items)return membership(id,idx,items);
  const row=counts(id,idx);
  if(row)return sizes(id,idx,row);
+}
+
+function unknown(idx){
+ const [titles,start,lo,hi,target,expressions]=[
+  ['BS',10,6,22,30,['8','7','@0-6','6']],
+  ['FGS',6,4,15,40,['0','21-6-@0+4','18-6','6-4','15-@0','@0-4','0','4']],
+  ['DCS',9,8,15,90,['6','38-30-15+@0','43-30-21+@0','30-@0','56-15-21+@0','15-@0','21-@0','@0']]
+ ][idx];
+ const m=frame(titles.length,titles);
+ m.params.push(['Trial x',start,lo,hi,1],['Target total',target,target-5,target+5,1]);
+ const regions=idx===0?two:three;
+ expressions.forEach((e,i)=>{
+  const [x,y]=regions[i];
+  (e.includes('@')||e.includes('-')?m.features:m.commands).push('n_'+i+'=Text('+e+',('+(x-.2)+','+(y-.1)+'))');
+ });
+ const sum=expressions.join('+');
+ m.readouts=[['Total',sum],['Difference from target',sum+'-@1']];
+ m.note='Vary x and check the numbers in each region. A solution must give the stated total without any negative counts.';
+ return m;
+}
+function introductory(idx){
+ if(idx===2||idx===5){
+  const months=idx===5;
+  const words=months?'January February March April May June July August September October November December'.split(' '):
+   ['Europe','Asia','Africa','...'];
+  const commands=['s=Circle((0,0),4.8)'],features=[];
+  words.forEach((v,i)=>{
+   const x=-2.9+3.2*(i%2),y=(months?3:1)-Math.floor(i/2)*1.2;
+   (months?features:commands).push(label(i,v,x,y));
+  });
+  commands.push('P=(-3.3+3.2*(@0-1-2*floor((@0-1)/2)),'+(months?3.15:1.15)+'-floor((@0-1)/2)*1.2)');
+  return {kind:'construction',desc:'Set elements',bounds:[-7,7,-5,5],commands,features,
+   params:[['Element position',1,1,words.length,1]],note:months?'Choose a position in calendar order. Identify that month before checking the set.':'Use the marker to compare the named elements. What belongs in the set?'};
+ }
+ const list=[[4,8,12,16,20,24,28],[1,4,9,16,25],null,[1,2,3,4,6,12]][idx];
+ if(list){
+  const commands=list.map((x,i)=>'P_'+i+'=('+(i+1)+','+x+')');
+  commands.push('v:x=@0');
+  return {kind:'construction',desc:'Set pattern',axes:true,independentAxes:true,bounds:[-.5,list.length+1,-1,list.at(-1)*1.2],
+   params:[['Position',1,1,list.length,1]],commands,note:'Look at each element vertically above its position. What rule describes every element?'};
+ }
+ const factors=idx===6;
+ return {kind:'construction',desc:factors?'Factor pairs':'Multiples',axes:true,independentAxes:true,
+  params:factors?[['Number',25,1,35,1],['Trial divisor',2,1,35,1]]:[['Multiple of',7,1,12,1],['Upper limit',30,5,50,1],['Trial index',1,1,8,1]],
+  bounds:factors?[-2,30,-2,30]:[-1,9,-3,38],commands:factors?['f(x)=@0/x','P=(@1,f(@1))']:['f(x)=@0*x','h:y=@1','P=(@2,f(@2))'],
+  readouts:factors?[['Quotient','f(@1)'],['Remainder','@0-@1*floor(f(@1))']]:[['Product','f(@2)']],
+  note:factors?'Look for positive whole-number coordinates on the curve.':'Use positive integer positions. Keep the product strictly below the horizontal line.'};
 }
