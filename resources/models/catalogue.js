@@ -271,6 +271,20 @@ function fromWorksheet(t,sheet){
   return [{...study('index',[reciprocal?1:0],{base,target,factor,offset,reciprocal,negative,desc}),label:tag(t),idx:t.idx,
    note:'The teal graph shows the exponent '+exponent+'. Rewrite the other side using the same base, then reveal its index and compare.'}];
  }
+ if(sheet==='6.0.12-1.svg'){
+  const item={idx:t.idx,label:tag(t)};
+  const illustration={...item,route:'Teaching example'};
+  const conversion=(scale,value,from,to)=>({...item,...study('direct',[scale,value],{
+   desc:from+' to '+to,controls:['Conversion factor','Input ('+from+')'],note:'Follow the point from the input in '+from+' to the output in '+to+'.'
+  })});
+  const solid=(name,dims)=>({...illustration,kind:'solid',name,dims,desc:'Rotate the solid',hideName:true});
+  const choices=[solid('Cylinder',[3,5]),conversion(.01,720,'cm','m'),{...item,...study('polygon',[5])},
+   {...illustration,...study('sector',[4,65],{desc:'Shaded region'})},solid('Cuboid',[4,3,2]),
+   conversion(1000,5.4,'kg','g'),solid('Triangular prism',[4,3,6]),{...item,...study('points',[0,0,4.2,0]),desc:'Endpoints 4.2 units apart'},
+   conversion(.001,2700,'ml','litres'),{...illustration,...study('sector',[4,120],{desc:'Measure an angle'})},
+   {...item,...study('turn',[205,90])},{...illustration,kind:'triangle',sides:[4,4,75],desc:'Compare the sides'}];
+  return choices[t.idx]?[choices[t.idx]]:[];
+ }
  const source=transcribed(inputs[sheet]?.[t.idx],tag(t),t.idx);
  if(source.length)return source;
  const label=tag(t),work=(t.work||[]).filter(x=>typeof x==='string'&&!x.includes('<svg'));
@@ -316,7 +330,7 @@ function classroom(ig){
  });
  if(s.d){
   const d=s.d;
-  if(code==='10-26'&&d.interactive)return [{label:d.title,kind:'histogram',bins:[[15,20,15],[20,50,15]],desc:'Guests by age'}];
+  if(code==='10-26'&&d.interactive)return [{label:d.title,kind:'histogram',bins:[[15,20,15],[20,50,15]],party:true,desc:'Guests by age'}];
   if(code==='10-62'&&d.interactive)return [{label:d.title,...study('bag',[4,2,d.part===0?1:0])}];
   if(code==='fm-11-38'&&d.interactive)return ['sin','cos','tan'].map(wave=>({label:'y = '+wave+' x',kind:'wave',wave,degrees:true}));
   return options([d.lead,d.ask,...(d.headers||[])].join('$'),d.title);

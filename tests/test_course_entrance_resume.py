@@ -363,6 +363,16 @@ class CourseEntrance(unittest.TestCase):
         }""")
         self.assertEqual(out, [[['axis','x',2],['axis','y',-2.5],[0,1,0],[0,-1,0]],['Question 15'] * 3, -1, [-1,0,5], 16, ['Question 2(a)'], None, None, 4/3])
 
+    def test_contained_green_crop_keeps_its_bookmark(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/11-50/?anchor=6:band4')
+        page.wait_for_function('window.LuisaModelPage?.().s.page===6')
+        self.assertEqual(page.locator('#colours button').all_text_contents(), ['Red','Amber','Green','Purple'])
+        self.assertEqual(page.evaluate('LuisaModelPage().targets.map(t=>t.label)'), ['(h)','(i)','(j)'])
+        page.locator('#all').click()
+        self.assertIn('2.7', page.locator('main').inner_text())
+
     def test_source_model_regressions(self):
         page = self.browser.new_page(service_workers='block')
         self.addCleanup(page.close)

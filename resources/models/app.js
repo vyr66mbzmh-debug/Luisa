@@ -207,7 +207,7 @@ function pt(n,loc,c=navy,drag=false){
 }
 function initSolid(){
  const {dims:d,name}=demo;
- rev.textContent='Show measures';eq.textContent=name;
+ rev.textContent='Show measures';eq.textContent=demo.hideName?'Explore the solid':name;
  const isPrism=name.includes('prism'),isBall=['Sphere','Hemisphere','Inscribed sphere'].includes(name);
  const units=demo.u=d.find(v=>typeof v==='string')||'cm';
  demo.view=0;demo.scale=1;
@@ -569,7 +569,10 @@ function initConstruction(){
   }
   note.textContent='Keep the two sides fixed. How does the third side change as the angle increases?';
  }else{
-  demo.bins.forEach(([a,b,n],i)=>control(a+' to '+b,n,0,Math.max(20,n*2),1,x=>demo.bins[i][2]=x));
+  demo.bins.forEach(([a,b,n],i)=>{
+   control(demo.party?a+' ≤ age < '+b:a+' to '+b,n,0,Math.max(20,n*2),1,x=>demo.bins[i][2]=x);
+   if(demo.party)controls.lastElementChild.style.borderLeft='5px solid '+(i?'#b57619':'#137c79');
+  });
   note.textContent='Each slider sets a frequency. How does class width affect the height of a bar?';
  }
 }
@@ -610,7 +613,7 @@ function drawConstruction(){
  }else{
   const bins=demo.bins,hi=Math.max(1,...bins.map(([a,b,n])=>n/(b-a))),w=bins.at(-1)[1]-bins[0][0];
   api.setCoordSystem(bins[0][0]-.08*w,bins.at(-1)[1]+.05*w,-.1*hi,1.18*hi);
-  bins.forEach(([a,b,n],i)=>{const h=n/(b-a);if(n)obj('bar'+i,'Polygon(('+a+',0),('+b+',0),('+b+','+h+'),('+a+','+h+'))',sea,3,.35)});
+  bins.forEach(([a,b,n],i)=>{const h=n/(b-a);if(n)obj('bar'+i,'Polygon(('+a+',0),('+b+',0),('+b+','+h+'),('+a+','+h+'))',demo.party&&i?gold:sea,3,.35)});
   eq.textContent='Frequency density';
   if(show)stats(bins.map(([a,b,n])=>[a+' to '+b,fmt(n/(b-a))]));
  }

@@ -1966,6 +1966,16 @@
     }
     marginRows(p);
     const bands=p.layout.bands;
+    // A second crop can be entirely contained in a larger group of
+    // the same colour. Retain the old band number for saved links.
+    const grouped=new Map();
+    for(const [i,b] of bands.entries()){
+      if(p.layout.targets.some(t=>t.band===i))continue;
+      const parent=bands.findIndex((r,j)=>j!==i&&r.colour===b.colour&&
+        p.layout.targets.some(t=>t.band===j)&&r.x<=b.x+.01&&r.y<=b.y+.01&&
+        r.x+r.w>=b.x+b.w-.01&&r.y+r.h>=b.y+b.h-.01);
+      if(parent>=0)grouped.set(i,parent);
+    }
     const proposal=combined[p.id];
     if(proposal&&bands.length===proposal[0]+proposal[1]){
       const fit=innerHeight-235>=proposal[2]*innerWidth*.00059;
@@ -1979,7 +1989,11 @@
       return;
     }
     if(!bands.length)slides.push({p,page,original:true,label:'You do',n:0,full:true});
-    else bands.forEach((b,i)=>slides.push({p,page,original:true,label:'You do · '+(b.colour||'Part '+(i+1)),n:0,b,i,full:false}));
+    else bands.forEach((b,i)=>{
+      if(grouped.has(i))return;
+      const aliases=[...grouped.keys()].filter(j=>grouped.get(j)===i);
+      slides.push({p,page,original:true,label:'You do · '+(b.colour||'Part '+(i+1)),n:0,b,i,aliases,full:false});
+    });
   }
   // Keep the artwork and scale handouts inside the same permission and offline boundary as the lesson.
   const drawings=new Map();
@@ -2750,7 +2764,8 @@
     nav.innerHTML='';nav.hidden=true;
     if(!s.original&&!s.set)return;
     const rows=s.original?s.p.layout.bands:s.p.bands;
-    const bands=rows.map((r,i)=>[r.colour,i]).filter(([c])=>c&&c!=='table'&&c!=='navy');
+    const bands=rows.map((r,i)=>[r.colour,i]).filter(([c,i])=>c&&c!=='table'&&c!=='navy'&&
+      (!s.original||!slides.some(t=>t.p===s.p&&t.aliases?.includes(i))));
     if(!bands.length)return;
     nav.hidden=false;
     const seen=new Map();
@@ -2820,7 +2835,7 @@
   function resolveAnchor(anchor,fallback){
     if(!anchor)return fallback;
     const found=slides.findIndex(s=>s.original?
-      (s.group||[s.i??0]).some(i=>anchor===s.page+':band'+i):bookmark(s)===anchor);
+      (s.group||[s.i??0,...(s.aliases||[])]).some(i=>anchor===s.page+':band'+i):bookmark(s)===anchor);
     return found<0?fallback:found;
   }
   function returnUrl(){

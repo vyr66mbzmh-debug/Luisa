@@ -23,6 +23,7 @@ const studies={
  projectile:['Projectile motion','Vary the launch angle at fixed speed. Ignore air resistance.',['Speed (m/s)',20,1,60,.5],['Angle (°)',35,1,89,1]],
  forces:['Resolving a force','Compare each component with the original force.',['Magnitude (N)',10,1,100,1],['Direction (°)',35,0,360,1]],
  data:['Mean and range','Change one value. Which measures change?',['First value',4],['Second value',6],['Third value',8],['Fourth value',10]],
+ turn:['Angles at a point','What is the size of the remaining angle?',['Reflex angle (°)',205,181,265,1],['Second angle (°)',90,10,90,1]],
  arithmetic:['Signed numbers','Move the first number, then add the second number. Which way does a negative step move you?',['Start',3,-10,10,1],['Change',-5,-10,10,1]],
  bag:['Two draws','Move the replacement switch between 0 (keep the first counter out) and 1 (put it back). Read each path from left to right.',['Red',4,1,25,1],['Green',2,1,25,1],['Replacement',0,0,1,1]],
  index:['Equating powers','Write both sides as powers of the same base. Move x until the exponents match.',['x',0,-6,7,1/12]],
@@ -138,6 +139,10 @@ export function plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show}){
   api.setCoordSystem(-range*.1,range*1.1,-height*.15,height*1.25);
   obj('flight','Function('+(y/x)+' x - '+(4.9/(x*x))+' x^2,0,'+range+')',sea);
   panel([['Range (m)',range],['Greatest height (m)',height]]);
+ }else if(t==='turn'){
+  box(5);
+  for(const [i,k] of [0,-b,360-b-a].entries())line('ray'+i,0,0,4*Math.cos(k*rad),4*Math.sin(k*rad),i===2?berry:sea);
+  panel([['Remaining angle (°)',360-b-a]]);
  }else if(t==='arithmetic'){
   api.setCoordSystem(-22,22,-4,4);
   pt('A',[a,0],navy);
