@@ -401,6 +401,14 @@ class CourseEntrance(unittest.TestCase):
               plotStudy(q,{api:{setCoordSystem(){}},obj(){},pt(){},show,fmt:n=>n,stats:r=>results=r});
               return results.map(r=>r[1]);
             };
+            const topic=(code,title)=>models({ig:{code,s:{d:{title},p:{title}},targets:[]}})[0];
+            if(answer(topic('fm-10-28','Count by stages'))[0]!==12||
+               answer(topic('9-23','Area of a Trapezium'))[0]!==20||
+               topic('9-23','Angles and parallel lines').type!=='angles'||
+               topic('10-11','Speed and average speed').type!=='direct'||
+               topic('9-9','Simplifying index expressions').type!=='powers'||
+               topic('fm-10-41','Exponential functions').type!=='exponential'||
+               topic('fm-10-41','Completing the square').abc[0]!==1)throw Error('Teaching illustration topic');
             const angle=worksheet('3.9.06-1.svg',5,['$\\cos m=\\frac{7^2+6^2-8^2}{2\\times 7\\times 6}$']);
             const line=models({line:[{label:'12',task:{set:17,ask:'$(-5,-2.5)$ and $(5,-6.5)$',steps:['']}}]})[0];
             const volume=worksheet('3.10.06-1.svg',0);

@@ -72,6 +72,13 @@ export function example(label,context,base,idx){
  // estimating a histogram frequency or choosing a trigonometric ratio.
  const lesson=base?.replace(/^fm-/,'');
  const priorities={
+  'fm-10-28':'counting',
+  'fm-10-41':/completing the square/i.test(context)?'quadratic':/exponential|equal steps/i.test(context)?'exponential':'powers',
+  '10-11':/tiles|lengths, areas and volumes/i.test(context)?'solid':'direct',
+  '9-9':/prime factors|splitting/i.test(context)?'factors':'powers',
+  '9-23':/parallel lines|sliding angle/i.test(context)?'angles':
+   /trapezium/i.test(context)?'trapezium':/perimeter and area|cut, slide and halve/i.test(context)?'rectangle':
+   /build a prism/i.test(context)?'solid':/moves preserve/i.test(context)?'matrix':null,
   '10-19':'data','10-45':'data','11-53':/histogram|density|area as a count/i.test(context)?'histogram':'data',
   '11-32':/triangle/i.test(context)?'triangle':'bisector','fm-11-28':'sector','fm-11-43':'sequence',
   '11-56':'quadratic','10-58':'quadratic','9-60':'rectangle',

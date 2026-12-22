@@ -1,6 +1,8 @@
 // Each study declares the variables that can be varied. Only numeric
 // parameters enter commands. A caption or a worksheet is never executed.
 const studies={
+ counting:['Product rule for counting','Each dot pairs a first choice with a second choice. How many pairs are possible?',['First choices',3,1,8,1],['Second choices',4,1,8,1]],
+ trapezium:['Area of a trapezium','How do the two parallel sides affect the area?',['Bottom base',7,1,10,.5],['Top base',3,1,10,.5],['Height',4,1,8,.5]],
  angles:['Angles on a straight line','Move the ray. Which two angles add up to a half turn?',['Direction (°)',65,1,179,1]],
  cartesian:['Equation of a circle','Move the centre. What changes in the equation when only the radius changes?',['Centre x',2],['Centre y',1],['Radius',3,.5,12,.5]],
  expansion:['Binomial expansion','Compare the coefficients of (1 + x)ⁿ with the next row of Pascal’s triangle.',['Power n',4,1,10,1]],
@@ -168,6 +170,16 @@ export function plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show}){
   const w=t==='root'?Math.sqrt(a):a,h=t==='root'?w:b;
   api.setCoordSystem(-1,w+1,-1,h+1);poly('rect',[[0,0],[w,0],[w,h],[0,h]],sea);
   panel([['Width',w],['Perimeter',2*(w+h)],['Area',w*h]]);
+ }else if(t==='counting'){
+  api.setCoordSystem(0,a+1,0,b+1);
+  for(let i=1;i<=a;i++)for(let j=1;j<=b;j++)obj('P'+(10*i+j),'('+i+','+j+')',i%2?sea:berry);
+  panel([['Pairs',a*b]]);
+ }else if(t==='trapezium'){
+  const x=(a-b)/2;
+  api.setCoordSystem(Math.min(x,0)-1,Math.max(a,x+b)+1,-1,c+1);
+  poly('trap',[[0,0],[a,0],[x+b,c],[x,c]],sea);
+  line('height',a/2,0,a/2,c,berry);
+  panel([['Area',(a+b)*c/2]]);
  }else if(t==='polygon'){
   box(5);poly('regular',Array.from({length:a},(_,i)=>[4*Math.cos(i*2*Math.PI/a),4*Math.sin(i*2*Math.PI/a)]),sea);
   panel([['Interior angle (°)',180-360/a],['Exterior angle (°)',360/a],['Interior sum (°)',180*(a-2)]])
