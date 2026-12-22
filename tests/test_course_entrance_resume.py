@@ -401,14 +401,17 @@ class CourseEntrance(unittest.TestCase):
               plotStudy(q,{api:{setCoordSystem(){}},obj(){},pt(){},show,fmt:n=>n,stats:r=>results=r});
               return results.map(r=>r[1]);
             };
-            const topic=(code,title)=>models({ig:{code,s:{d:{title},p:{title}},targets:[]}})[0];
-            if(answer(topic('fm-10-28','Count by stages'))[0]!==12||
-               answer(topic('9-23','Area of a Trapezium'))[0]!==20||
-               topic('9-23','Angles and parallel lines').type!=='angles'||
-               topic('10-11','Speed and average speed').type!=='direct'||
-               topic('9-9','Simplifying index expressions').type!=='powers'||
-               topic('fm-10-41','Exponential functions').type!=='exponential'||
-               topic('fm-10-41','Completing the square').abc[0]!==1)throw Error('Teaching illustration topic');
+            const topic=(code,title,lead)=>models({ig:{code,s:{d:{title,lead},p:{title}},targets:[]}});
+            for(const [code,title] of [['fm-10-28','Count by stages'],['9-23','Area of a Trapezium'],
+              ['9-23','Angles and parallel lines'],['10-11','Speed and average speed'],['9-9','Simplifying index expressions'],
+              ['fm-10-41','Exponential functions'],['fm-10-41','Completing the square']]){
+              if(topic(code,title).length)throw Error('A title is not a question');
+            }
+            for(const [a,b,c] of [[5,8,120],[6,9,105]]){
+              const [q]=topic('11-9','Obtuse angles and the cosine rule',
+                'Two sides measure '+a+' and '+b+' with an included angle of '+c+'°.');
+              if(q.kind!=='triangle'||q.sides.join()!==[a,b,c].join())throw Error('Wrong printed givens');
+            }
             const angle=worksheet('3.9.06-1.svg',5,['$\\cos m=\\frac{7^2+6^2-8^2}{2\\times 7\\times 6}$']);
             const line=models({line:[{label:'12',task:{set:17,ask:'$(-5,-2.5)$ and $(5,-6.5)$',steps:['']}}]})[0];
             const volume=worksheet('3.10.06-1.svg',0);
@@ -417,15 +420,100 @@ class CourseEntrance(unittest.TestCase):
             if(!motion.time||motion.source!=='y=x^3-5x^2-8x+3')throw Error('Displacement expression');
             const wait=models({slide:{id:'fs1-03-23',chapter:3,sourceSlide:23,shapes:[]}})[0];
             window.postMessage({luisaModel:{result:{out:[angle]},i:0,d:{title:'Cosine rule'}}},location.origin);
-            return [angle.sides,angle.angleUnknown,answer(line),answer(volume),answer(signed),
+            return [angle.params.map(row=>row[1]),angle.commands[2].includes('acos('),answer(line),answer(volume),answer(signed),
                     answer(worksheet('1.9.01-1.svg',0)),answer(volume,false),answer(wait)[0],
                     answer(worksheet('1.9.01-1.svg',27))[2],answer({...wait,values:[.9,1]})[1]];
         }""")
         self.assertEqual(data, [[7,6,8],True,[-4,10,-.4],[500],[-10],['9','10','10'],[],12,'1.00','1e-24'])
-        field = page.locator('#controls input')
-        field.wait_for(state='attached')
-        self.assertEqual(field.get_attribute('aria-label'), 'Side BC')
+        fields = page.locator('#controls input')
+        fields.first.wait_for(state='attached')
+        self.assertEqual(fields.evaluate_all('a=>a.map(e=>e.getAttribute("aria-label"))'), ['AB (cm)', 'AC (cm)', 'BC (cm)'])
+        field = fields.nth(2)
         self.assertEqual(field.input_value(), '8')
+
+    def test_distinct_questions_constants_and_covered_answers(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.route('https://www.geogebra.org/**', lambda r: r.abort())
+        page.goto(self.base + 'resources/models/index.html')
+        data = page.evaluate(r"""async () => {
+            const {models}=await import('./catalogue.js');
+            const {question}=await import('./source-panel.js');
+            const get=async (book,c,n)=>{
+                const path='../'+book+'/chapter-'+String(c).padStart(2,'0')+'.json';
+                const slide=(await (await fetch(path)).json()).slides[n-1];
+                return models({slide,pure:true,title:slide.title});
+            };
+            const pure=(c,n)=>get('pure-year-1/v11',c,n);
+            const alg=await pure(2,17), trig=await pure(10,22), pop=await pure(14,17);
+            const imaginary=await get('teaching/v003/core-pure-1',1,26);
+            const energy=await get('teaching/v003/further-mechanics-1',2,10);
+            question((await pure(1,21))[0],{});
+            return {alg:alg.map(m=>m.label),last:alg.at(-1).commands[0],
+                tangent:trig.map(m=>m.commands[0]),population:pop[0].commands[0],
+                trial:imaginary.some(m=>m.params?.some(p=>p[0]==='Trial i')),
+                energy:energy.map(m=>m.prompt),math:document.querySelectorAll('#source .katex').length};
+        }""")
+        self.assertEqual(data['alg'], ['Question 4 · 2C', 'Question 5', 'Question 4 · 2D'])
+        self.assertIn('2*@1*x+@2', data['last'])
+        self.assertIn('2*cos', data['tangent'][0])
+        self.assertIn('tan', data['tangent'][1])
+        self.assertIn('100*exp(3*x)', data['population'])
+        self.assertFalse(data['trial'])
+        self.assertEqual(len(data['energy']), 4)
+        self.assertNotRegex(' '.join(data['energy']), r'(125|9000|50|1690)\s*J')
+        self.assertGreater(data['math'], 0)
+
+    def test_geo_question_groups_and_intervals(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.route('https://www.geogebra.org/**', lambda r: r.abort())
+        page.goto(self.base + 'resources/models/index.html')
+        data = page.evaluate(r"""async () => {
+            const {models}=await import('./catalogue.js');
+            const {discovery}=await import('./discovery.js');
+            const {prompts}=await import('./discovery-data.js');
+            const {question}=await import('./source-panel.js');
+            const {validCommand}=await import('./construction.js');
+            const get=async (c,n)=>{
+                const url='../pure-year-1/v11/chapter-'+String(c).padStart(2,'0')+'.json';
+                const slide=(await (await fetch(url)).json()).slides[n-1];
+                return models({slide,pure:true,title:slide.title});
+            };
+            const {groupedTable}=await import('./comparisons.js');
+            const source=String.raw`\begin{array}{l|ccc}\text{Height (cm)}&0\!-\!5&5\!-\!8&8\!-\!10\\\hline\text{Frequency}&15&24&18\end{array}`;
+            const study=t=>groupedTable(t+' '+source,'We do')[0];
+            const bars=Object.entries(prompts).filter(([,a])=>a[0]==='bins').map(([key])=>{
+                const j=key.indexOf('/');
+                return discovery(key.slice(0,j),key.slice(j+1))[0].bins;
+            });
+            const sketches=await get(12,67),pairs=await get(4,24),starter=await get(14,2);
+            const choices=sketches.map(m=>m.figures.join());
+            const pic=question(sketches[1],{byId:{'given-a':'data:image/png;base64,AA==',
+                'given-b':'data:image/png;base64,AQ=='}});
+            return {classes:study('Draw a histogram').bins,
+                totals:study('Cumulative frequency').commands,
+                products:study('Estimate the mean').readouts,bars,choices,second:pic?.src,pairs:pairs.map(m=>m.commands.slice(0,3)),
+                scatter:starter.find(m=>m.desc==='Line of best fit')?.commands,
+                paths:sketches.every(m=>m.commands.some(x=>x.includes('Curve('))),
+                safe:sketches.concat(starter,pairs).every(m=>m.commands.every(validCommand)),
+                unknown:models({slide:{id:'test-only',title:'Trigonometry',
+                    shapes:[{transcription:{tex:'Explore the topic.'}}]}}).length};
+        }""")
+        self.assertEqual(data['classes'], [[0, 5, 15], [5, 8, 24], [8, 10, 18]])
+        self.assertIn('D=(10,@0+@1+@2)', data['totals'])
+        self.assertEqual(data['products'][1][1], '6.5*@1')
+        self.assertIn([[0, 2, 8], [2, 6, 8], [6, 10, 12]], data['bars'])
+        for bars in data['bars']:
+            self.assertTrue(all(a < b and f >= 0 for a, b, f in bars))
+            self.assertTrue(all(a[1] == b[0] for a, b in zip(bars, bars[1:])))
+        self.assertEqual(data['choices'], ['given-' + s for s in 'abcdef'])
+        self.assertEqual(data['second'], 'data:image/png;base64,AQ==')
+        self.assertTrue(data['paths'] and data['safe'])
+        self.assertEqual(len(data['pairs']), 5)
+        self.assertEqual(data['pairs'][-1][::2], ['f(x)=-3/x', 'g(x)=-8/x'])
+        self.assertIn('E=(5.8,12.8)', data['scatter'])
+        self.assertEqual(data['unknown'], 0)
 
     def test_source_model_regressions(self):
         page = self.browser.new_page(service_workers='block')

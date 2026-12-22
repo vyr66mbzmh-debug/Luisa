@@ -5,12 +5,12 @@
 [Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
 
 
-<!-- LUISA-REPORT-HANDOFF v1.50 -->
-## Luisa v1.50 handoff
+<!-- LUISA-REPORT-HANDOFF v1.51 -->
+## Luisa v1.51 handoff
 
-Open the Hundred booklet number to search by skill. Try “parabola” and choose Booklet 08, Coordinates and graphs, question 15. GeoGebra lists available constructions, labelled illustrations and a blank Classic tab. On dense worksheet pages use Answers to read the results revealed so far. The live applet needs a connection. In Pure Mathematics Year 1, Chapter 2, select the prize on slide 50.
+Use the GeoGebra button and choose a question. In Hundred, try the cosine rule with sides 5 and 8 and the included angle 120°. In Pure Mathematics Year 1, try Exercise 12J and switch between the six gradient sketches. Choose Open blank GeoGebra for a fresh workspace.
 
-[Issue #315](https://github.com/vyr66mbzmh-debug/Luisa/issues/315) records the classroom review, including the scope of the model, worksheet and device checks. Cloudflare is the only requested target for this version. Account changes are outside its scope. OpenAI GPT-6 token counts were unavailable.
+[Issue #317](https://github.com/vyr66mbzmh-debug/Luisa/issues/317) records the source and browser checks and the Cloudflare and ADA publication results. The Magic Mouse first-click check remains deferred. No login migration is included. Token counts unavailable. Usage is recorded separately for issue #317.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291

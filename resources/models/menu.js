@@ -20,8 +20,31 @@
   dismiss();close();focus=trigger;
   modal=make('dialog');modal.className='luisa-construction';
   modal.setAttribute('aria-label','GeoGebra');
+  const media={};
+  if(out[i].sheet){
+   const data=document.getElementById('sheet-'+out[i].sheet)?.textContent;
+   if(data)media.sheet='data:image/svg+xml;base64,'+data.replace(/\s/g,'');
+  }
+  if(out[i].book)media.book=document.querySelector('#prompt img')?.src;
+  if(out[i].figures){
+   media.byId=Object.create(null);
+   for(const id of new Set(out.flatMap(m=>m.figures||[]))){
+    const img=document.querySelector('.lesson-shape[data-shape="'+CSS.escape(id)+'"] .lesson-picture-crop img');
+    if(!img||!img.complete||!img.naturalWidth||!img.getClientRects().length||getComputedStyle(img).visibility==='hidden')continue;
+    const canvas=document.createElement('canvas');
+    const frame=img.closest('.lesson-picture-crop').getBoundingClientRect(),rect=img.getBoundingClientRect();
+    if(!rect.width||!rect.height)continue;
+    const left=Math.max(0,frame.left-rect.left)*img.naturalWidth/rect.width;
+    const top=Math.max(0,frame.top-rect.top)*img.naturalHeight/rect.height;
+    const width=Math.min(img.naturalWidth-left,frame.width*img.naturalWidth/rect.width);
+    const height=Math.min(img.naturalHeight-top,frame.height*img.naturalHeight/rect.height);
+    if(width<1||height<1)continue;
+    canvas.width=Math.round(width);canvas.height=Math.round(height);
+    try{canvas.getContext('2d').drawImage(img,left,top,width,height,0,0,canvas.width,canvas.height);media.byId[id]=canvas.toDataURL()}catch{}
+   }
+  }
   const frame=make('iframe');frame.title='GeoGebra · '+out[i].label;
-  frame.addEventListener('load',()=>frame.contentWindow.postMessage({luisaModel:{result:{out},i,d:{title}}},location.origin),{once:true});
+  frame.addEventListener('load',()=>frame.contentWindow.postMessage({luisaModel:{result:{out,media},i,d:{title}}},location.origin),{once:true});
   frame.src=new URL('index.html',base);
   modal.append(frame);document.body.append(modal);
   modal.addEventListener('cancel',close);modal.showModal();frame.focus();
@@ -86,7 +109,7 @@
    if(token!==request)return;
    heading.textContent=revision?'Question '+revision.number+' · '+title:ig?'Page '+ig.s.page+' · '+title:title;
    if(!frames.length)out.forEach((m,i)=>{
-    const b=add(m.label,m.route==='Teaching example'?'Illustration'+(m.desc?' · '+m.desc:''):m.desc,()=>launch(out,i,title));
+    const b=add(m.label,m.desc,()=>launch(out,i,title));
     if(m.idx!=null&&m.idx===ig?.s.active){selected=b;b.classList.add('selected')}
    });
    if(!list.childElementCount)heading.textContent='No prepared model for this page';

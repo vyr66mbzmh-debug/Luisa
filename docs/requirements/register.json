@@ -10439,7 +10439,8 @@
         "Offer on-demand mathematical constructions by visible question from one GeoGebra logo across IGCSE, Further Maths, revision and A Level. Preserve embedded work. Blank last. Inventory source correspondence, model behaviour, offline dependencies and gaps."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/317"
       ]
     },
     {
@@ -10470,6 +10471,36 @@
       ],
       "evidence": [
         "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
+      ]
+    },
+    {
+      "id": "P151-01",
+      "scope": "Luisa v1.51",
+      "requirement": "Construct the GeoGebra model for every applicable lesson question from its actual data. Check source correspondence, including mixed sets and diagrams, separately from launch, reveal and reset. Never count topic examples as coverage.",
+      "priority": "P1",
+      "origin": "Owner correction · GitHub #317",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "acceptance": [
+        "Construct the GeoGebra model for every applicable lesson question from its actual data. Check source correspondence, including mixed sets and diagrams, separately from launch, reveal and reset. Never count topic examples as coverage."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/317"
+      ]
+    },
+    {
+      "id": "P151-02",
+      "scope": "Luisa v1.51",
+      "requirement": "Following full verification publish the reviewed release to Cloudflare and ADA. Verify the live sites. Keep the physical Magic Mouse follow-up deferred.",
+      "priority": "P1",
+      "origin": "Owner correction · GitHub #317",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Following full verification publish the reviewed release to Cloudflare and ADA. Verify the live sites. Keep the physical Magic Mouse follow-up deferred."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/317"
       ]
     }
   ]

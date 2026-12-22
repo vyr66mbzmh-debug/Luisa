@@ -226,8 +226,8 @@ export function plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show}){
   api.setCoordSystem(-1,ys.length+1,Math.min(0,...ys)-2,Math.max(0,...ys)+2);
   ys.forEach((y,i)=>obj('P'+i,'('+(i+1)+','+y+')',sea));
   if(t==='regression')obj('trend','FitLine({P0,P1,P2,P3,P4,P5})',berry);
-  if(t==='data'&&show)line('meanline',0,mean,5,mean,berry);
-  panel(t==='sequence'?[['Last term',ys.at(-1)],['Sum',sum]]:[['Mean height',mean],['Range',Math.max(...ys)-Math.min(...ys)]]);
+  if(t==='data'&&show)line('meanline',0,mean,ys.length+1,mean,berry);
+  panel(t==='sequence'?[['Last term',ys.at(-1)],['Sum',sum]]:[['Mean',mean],['Range',Math.max(...ys)-Math.min(...ys)]]);
  }else if(t==='scale'){
   api.setCoordSystem(-b*1.25,a*b*1.25,-1,Math.max(c,a*c)*1.25);
   poly('original',[[-b,0],[0,0],[-b,c]],navy);poly('image',[[0,0],[a*b,0],[0,a*c]],sea);
@@ -270,7 +270,7 @@ export function plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show}){
    [5,5,-2,9,-.5,'R',a,k],[6,5,-2,9,-3.5,'G',b-1+c,k]
   ]){
    const outcome=colour==='R'?first:second;
-   const col=colour==='R'?berry:sea;
+   const col=colour==='R'?berry:second==='B'?'#1c5ba3':sea;
    const mx=(x+u)/2,my=(y+w)/2;
    if(show){
     // Leave a gap for the stacked fraction centred on the stem.
