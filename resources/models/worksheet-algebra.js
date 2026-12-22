@@ -84,7 +84,7 @@ export function graph(src,given={},options={}){
  const readouts=trees.map((t,i)=>[trees.length===1?'Value':'Graph '+'fgh'[i],'fgh'[i]+'(@0)']);
  // The input is always defined, even when the curve has a pole.
  commands.push('P=(@0,0)','u: x=@0');
- let range=Math.max(6,Math.abs(start)*1.25);
+ let range=Math.max(6,Math.ceil(Math.abs(start)*1.25));
  if(trees.length===2){
   // Estimate a useful window, without displaying the coordinates of roots.
   const diff=x=>{const [a,b]=sample(x);return a-b};
