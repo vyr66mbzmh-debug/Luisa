@@ -24,9 +24,9 @@ function scenes({code,s,targets}){
    // Dimensions calculated from a supplied area or volume belong to the reveal.
    if(t)unknown=({
     2:{5:[1],6:[0,1]},3:{6:[1],7:[1],8:[0],9:[1],10:[0]},
-    6:{6:[1],8:[0,1],9:[1]},7:{6:[0],7:[0],8:[0],9:[1]}
+    6:{6:[1],8:[0,1],9:[1]},7:{6:[0],7:[0],8:[0],9:[1]},10:{3:[0]}
    })[p]?.[t.idx]||[];
-   add(label,'solid',name,{name,dims,unknown,impossible:p===6&&t?.idx===7,approx:p===2&&t?.idx===3,band:t?.colour},t?.idx)
+   add(label,'solid',name,{name,dims,unknown,printedSide:p===2&&t?.idx===2?8.7:undefined,impossible:p===6&&t?.idx===7,approx:p===2&&t?.idx===3,band:t?.colour},t?.idx)
   }
   if(s.original)for(const t of targets)solid(tag(t),sets[p]?.[t.idx],t);
   else if(s.d){
@@ -43,7 +43,7 @@ function scenes({code,s,targets}){
   if(s.ids?.length>1)return s.ids.flatMap(k=>scenes({code,s:{...s,ids:[k]},targets}));
   if(s.ids){
    const k=s.ids[0],n=parseInt(s.p.qs[k][0].replace(/^No diagrams.*?\n/,'')),label='Question '+n;
-   if(p===13){
+   if(p===13&&!s.p.qs[k][0].startsWith('No diagrams')){
     if(n===1){circle('1(a)','same',23,'Find angle p');circle('1(b)','same',53,'Find angle q')}
     if(n===2){circle('2(a)','diameter',28,'Find angle r');circle('2(c)','cyclic',62,'Find angle s')}
     if(n===4)circle(label,'same',71,'Same segment');
@@ -107,7 +107,8 @@ function scenes({code,s,targets}){
    const m=[[3,0,-4,-4],[0,3,2,-1],[0,0,4,7],I,I,I,[2.5,-2,-.5,2],[-1,0,0,1],I,I][t.idx];
    const pair={3:[[1,-2,-7,1],[3,2,7,5]],4:[[4,-1,-7,2],[2,1,1,4]],7:[I,[3,-2,4,-3]],8:[[-5,3,3,-2],I],9:[[1,.5,-2,1],[1,1,-2/3,-4/9]]}[t.idx];
    if(pair)mat(tag(t),'Make the identity',pair[0],U,pair[1]);
-   else mat(tag(t),['C','D','E','','','I²','A'][t.idx],m)
+   else mat(tag(t),['B + C = I','D − A = I','B + 2I = E','','','I²','2A + I²'][t.idx],m);
+   if([0,1,2,6].includes(t.idx))out.at(-1).derived=true;
   }
   if(p===17){mat('Question 1','Matrix product',[1,2,3,4],U,S);mat('Question 2','Two reflections',[1,0,0,-1],U,S)}
  }
@@ -125,7 +126,7 @@ function approved(d){
   const ref=pureLabels[d.n]?.[j];
   if(!d.ig&&ref)x.label=/^\d/.test(ref)?'Question '+ref:ref;
   if(['Graph','Explore','Parameter'].includes(x.label))x.label=formula||d.title;
-  if(x.idx!=null){const t=d.ig.targets.find(t=>t.idx===x.idx);x.label=tag(t);x.desc=expression(x.abc,x.v)}
+  if(x.idx!=null){const t=d.ig.targets.find(t=>t.idx===x.idx);x.label=tag(t);x.desc='Explore the graph'}
   if(x.idx==null&&x.label!==formula&&!x.special&&x.route!=='Worked example')x.desc=formula||expression(x.abc,x.v)
  }
  return r
@@ -223,10 +224,10 @@ function graphs(text,label,idx,route='Slide text',numbered=false){
   if(numbered&&!explicit&&!src.includes('=')&&!/expand|factoris|simplif|sketch|plot|differentiat|integrat|graph/i.test(source+' '+label))continue;
   try{
    if(/\^\s*\{(?!2\})|\\frac(?!\s*(?:\d|\{-?\d+(?:\.\d+)?\})(?:\d|\{\d+(?:\.\d+)?\}))/.test(src))throw Error();
-   const abc=straight(src)||polynomial(src);
+   const line=straight(src),abc=line||polynomial(src);
    if(!abc[0]&&!abc[1]||abc.some(x=>Math.abs(x)>1e7))continue;
    if(out.some(q=>q.label===name&&String(q.abc)===String(abc)))continue;
-   out.push({label:name,idx,abc,v:'x',linear:!abc[0],raw:clean(src),route,desc:route==='Slide text'?expression(abc,'x'):'Explore the graph'});
+   out.push({label:name,idx,abc,v:'x',linear:!abc[0],raw:clean(src),rearranged:!!line&&!clean(src).startsWith('y='),route,desc:route==='Slide text'?clean(src).replaceAll('^2','²').replaceAll('-','−').replaceAll('*','×'):'Explore the graph'});
   }catch{
    if(!explicit||route!=='Slide text'||!curve(src))continue;
    const desc=src.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g,'($1)/($2)').replace(/\\frac([0-9])([a-z0-9])/g,'$1/$2')
@@ -321,5 +322,16 @@ function available(d){
 export function models(d){
  const ig=d.ig;
  const hidePartner=ig?.s.label==='I do · We do'&&ig.s.n<ig.s.p.i.length;
- return available(d).filter(m=>!hidePartner||m.label!=='We do');
+ return available(d).filter(m=>!hidePartner||m.label!=='We do').map(m=>{
+  if(m.kind==='circle'&&ig?.s.original){
+   m.derived=true;
+   if(ig.s.page===3&&m.idx>=2||ig.s.page===6&&m.idx>=5)m.route='Teaching example';
+  }
+  if(!m.kind&&!m.special&&!m.parameter&&!m.capacity){
+   // A coefficient can be the answer, even if it came from a supplied equation.
+   m.derived=true;
+   if(!['Slide text','Teaching example'].includes(m.route)&&m.idx!=null)m.desc='Explore the graph';
+  }
+  return m;
+ });
 }

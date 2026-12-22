@@ -80,13 +80,17 @@ function choose(index){
 }
 function update(){
  latest=geometry(q,abc,show,N);
- $('#equation').textContent=latest.equation;
+ const conceal=q.derived&&!show;
+ $('#controls').hidden=conceal;
+ $('details').hidden=conceal;
+ $('#equation').textContent=conceal?(q.route==='Slide text'&&q.raw?q.raw:q.desc||'Explore the graph'):latest.equation;
  if(q.capacity){
   const v=q.ticket,r=v*Math.min(25000,40000-1000*v);
   latest.items.push({name:'Ticket',cmd:'('+v+','+r+')',color:ink,weight:5});
   latest.dots.push([v,r,ink]);latest.stats.unshift(['Revenue','£'+r.toLocaleString('en-GB')]);
  }
- if(q.raw?.includes('=')&&!q.raw.endsWith('=')&&!/^(y|r|g|[fg]\(x\))=/.test(q.raw)&&q.raw.split('=')[1]!=='0'&&!q.special){$('#equation').insertAdjacentHTML('beforeend','<p>Graph of the left side minus the right side.</p>');}
+ if(!conceal&&q.rearranged)$('#equation').insertAdjacentHTML('beforeend','<p>Rearrange the equation to make y the subject.</p>');
+ else if(!conceal&&q.raw?.includes('=')&&!q.raw.endsWith('=')&&!/^(y|r|g|[fg]\(x\))=/.test(q.raw)&&q.raw.split('=')[1]!=='0'&&!q.special){$('#equation').insertAdjacentHTML('beforeend','<p>Graph of the left side minus the right side.</p>');}
  $('#reveal').textContent=show?'Hide features':'Show features';
  $('#answer').innerHTML=show?latest.stats.map(([l,v,c])=>'<div><span>'+l+'</span><strong style="color:'+(c||ink)+'">'+v+'</strong></div>').join(''):'';
  const explanation=$('#explain');
@@ -115,7 +119,7 @@ let demo,watch,initialView;
 const controls=$('#controls'),ans=$('#answer'),eq=$('#equation'),note=$('#note'),rev=$('#reveal');
 function clearScene(){
  cancelAnimationFrame(raf);clearInterval(watch);watch=null;demo=null;show=false;
- gg.style.visibility='hidden';$('details').hidden=false;
+ controls.hidden=false;gg.style.visibility='hidden';$('details').hidden=false;
  if(api)api.setRepaintingActive(true);
 }
 function drawSoon(){
@@ -162,8 +166,8 @@ function startScene(item){
 function toggleScene(){
  show=!show;
  if(custom(q.kind)){rev.textContent=show?'Hide features':'Show features';drawSoon()}
+ for(const row of controls.querySelectorAll('[data-derived]'))row.hidden=!show;
  if(q.kind==='solid'){
-  for(const row of controls.querySelectorAll('[data-derived]'))row.hidden=!show;
   rev.textContent=show?'Hide measures':'Show measures';drawSoon()}
  if(q.kind==='matrix'){rev.textContent=show?'Hide working':'Show working';matrixStats()}
  if(q.kind==='power'){rev.textContent=show?'Hide lengths':'Show lengths';drawSoon()}
@@ -205,6 +209,7 @@ function initSolid(){
  const units=demo.u=d.find(v=>typeof v==='string')||'cm';
  demo.view=0;demo.scale=1;
  let noteText='Drag the solid to rotate it. Use the scroll wheel or pinch to zoom.';
+ if(demo.printedSide)noteText='The worksheet rounds each sloping edge to 8.7 cm. Change the base or height to use the new calculated lengths.';
  if(demo.approx)noteText='The diagram is illustrative. Use the printed end area of 50 cm² for the calculation.';
  if(demo.unknown?.length)noteText='Use Show measures to see the missing dimensions. Reset restores the original solid.';
  if(demo.impossible)noteText='A slant length of 4.2 cm cannot give the printed curved area. This is a comparison cone with a fixed slant length.';
@@ -213,7 +218,7 @@ function initSolid(){
  const unit=' ('+units+')';
  const bind=(label,i,m=1)=>{
   const orig=d[i]*m,inc=orig<3?.05:orig<10?.1:.5;
-  slider(label+unit,orig,inc,Math.ceil(orig*2.2/inc)*inc,inc,v=>{d[i]=v/m;drawSoon()});
+  slider(label+unit,orig,inc,name==='Prism with a cube'?6:Math.ceil(orig*2.2/inc)*inc,inc,v=>{d[i]=v/m;drawSoon()});
   if(demo.unknown?.includes(i)){
    const row=controls.lastElementChild;
    row.dataset.derived='';row.hidden=true;
@@ -225,7 +230,7 @@ function initSolid(){
  else if(name==='Cube')bind('Edge',0);
  else if(name.endsWith('opening'))bind('Height',0);
  else if(name==='Two cuboids')bind('Tower height',0);
- else if(name==='Prism with a cube')slider('Cube edge (cm)',4,.5,6,.1,v=>{d[0]=v;drawSoon()});
+ else if(name==='Prism with a cube')bind('Cube edge',0);
  else if(demo.impossible)slider('Radius (cm)',d[0],.1,4.1,.1,v=>{d[0]=v;d[1]=Math.sqrt(4.2**2-v*v);drawSoon()});
  else{
   const diam=d.at(-1)===true;bind(diam?'Diameter':'Radius',0,diam?2:1);
@@ -261,7 +266,11 @@ function solidPlot(){
   const t=d[3]?-x/2:0;
   prism([[-x/2,-y/2],[x/2,-y/2],[t,y/2]],z);
   size=Math.hypot(x,y,z);V=x*y*z/2;S=x*y+z*(x+Math.hypot(t+x/2,y)+Math.hypot(x/2-t,y));
-  extra=[['End area',fmt(x*y/2,3)+' '+u+'²',gold]]
+  if(demo.printedSide&&x===q.dims[0]&&y===q.dims[1]){
+   S=x*y+z*(x+2*demo.printedSide);
+   extra.push(['Printed sloping side',demo.printedSide+' '+u]);
+  }
+  extra.push(['End area',fmt(x*y/2,3)+' '+u+'²',gold]);
  }else if(name==='Trapezoidal prism'){
   prism([[-y/2,-z/2],[y/2,-z/2],[x/2,z/2],[-x/2,z/2]],d[3]);size=Math.hypot(y,z,d[3]);V=(x+y)*z*d[3]/2;S=(x+y)*z+(x+y+2*Math.hypot(z,(y-x)/2))*d[3]
  }else if(name==='Pentagonal prism'){
@@ -324,6 +333,10 @@ function initCircle(){
  note.textContent=type==='diameter'?'Drag P along the semicircle. Which of the three angles never changes?':type==='cyclic'?'Drag P or Q. What happens when you add the two opposite angles?':type==='same'?'Drag P and Q along the same arc. What do you notice about the two angles?':type==='tangent'?'Drag P on the far arc. Compare the angle at P with the angle between the tangent and chord AB.':'Drag P along the arc. How does the angle at P compare with the angle at O?';
  rev.textContent='Show angles';
  if(type!=='diameter')slider('Arc AB (degrees)',q.value*(type==='centre'?1:2),20,type==='tangent'?176:320,1,v=>{demo.value=v/(type==='centre'?1:2);drawSoon()});
+ if(demo.derived&&type!=='diameter'){
+  const row=controls.lastElementChild;row.dataset.derived='';row.hidden=true;
+ }
+ if(q.route==='Teaching example')note.textContent='Theorem illustration. '+note.textContent;
  const cap=document.createElement('div');cap.className='keys';cap.innerHTML='<span style="color:'+sea+'">Drag the teal point'+(['cyclic','same'].includes(type)?'s':'')+'</span>';controls.append(cap)
 }
 function circlePlot(){
@@ -389,12 +402,13 @@ function initMatrix(){
    f.setAttribute('aria-label',title+', row '+(1+(i>>1))+', column '+(1+(i%2)));
    f.oninput=()=>{if(f.value!==''&&f.validity.valid){a[i]=+f.value;drawSoon()}};
    f.onchange=()=>f.value=a[i];box.append(f)
-  });controls.append(box)
+  });controls.append(box);
+  if(demo.derived)for(const el of [name,box]){el.dataset.derived='';el.hidden=true}
  };
  if(n){switcher(['First step','Both steps'],1,i=>{demo.stage=i+1;drawSoon()});field(n,'First matrix')}
  field(m,n?'Second matrix':demo.rowOnly?'Price row':demo.power?'Matrix M':'Transformation matrix');
  const cap=document.createElement('div');cap.className='keys';cap.innerHTML='<span style="color:'+navy+'">Original</span><span style="color:'+sea+'">Image</span>';controls.append(cap);
- note.textContent=demo.rowOnly?'The horizontal coordinate of the teal point is the row multiplied by the column.':demo.power?'Track the unit square as you apply M repeatedly.':n?'Apply the right-hand matrix first. Switch between the first step and both steps to see the effect of the order.':q.shape.length===1?'Change an entry and compare the two coordinates.':'Change an entry in the matrix. Which images preserve the area?';
+ note.textContent=demo.derived?'Predict the matrix from the images of the two unit vectors. Show working to check and edit its entries.':demo.rowOnly?'The horizontal coordinate of the teal point is the row multiplied by the column.':demo.power?'Track the unit square as you apply M repeatedly.':n?'Apply the right-hand matrix first. Switch between the first step and both steps to see the effect of the order.':q.shape.length===1?'Change an entry and compare the two coordinates.':'Change an entry in the matrix. Which images preserve the area?';
 }
 function matrixStats(){
  const m=matrixValue(),points=demo.shape.map(p=>times(m,p));

@@ -352,6 +352,34 @@ class CourseEntrance(unittest.TestCase):
         }""")
         self.assertEqual(out, [[['axis','x',2],['axis','y',-2.5],[0,1,0],[0,-1,0]],['Question 15'] * 3, -1, [-1,0,5], 16, ['Question 2(a)'], None, None, 4/3])
 
+    def test_model_answers_wait_for_explicit_reveal(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.route('https://www.geogebra.org/**', lambda r: r.abort())
+        page.goto(self.base + 'resources/models/index.html')
+        examples = page.evaluate("""async () => {
+            const {models}=await import('./catalogue.js');
+            const worksheet=(code,page,idx)=>models({ig:{code,s:{page,original:true},targets:[{idx,label:'(a)'}]}})[0];
+            const qs=[['No diagrams have been drawn to scale.\\n1.(a) Find YC.']];
+            const [yc]=models({ig:{code:'11-28',s:{page:13,p:{qs},ids:[0]},targets:[]}});
+            const out=[worksheet('10-14',10,3),worksheet('11-28',6,1),worksheet('fm-11-18',15,0),
+                ...models({revision:{number:'2',topic:'Algebra',maths:['(x+2)(x-5)','5x+2y=10']}})];
+            window.postMessage({luisaModel:{result:{out},i:0,d:{title:'Example'}}},location.origin);
+            return [yc.data,out[3].desc,out[4].rearranged,worksheet('10-14',2,2).printedSide];
+        }""")
+        self.assertEqual(examples, [['tangents',8,17], '(x+2)(x−5)', True, 8.7])
+        page.wait_for_selector('#choices select')
+        for i in range(5):
+            page.select_option('#choices select', str(i))
+            for _ in range(2):
+                self.assertEqual(page.locator('#controls input:visible').count(), 0)
+                self.assertEqual(page.locator('#answer').text_content(), '')
+                page.click('#reveal')
+                self.assertGreater(page.locator('#controls input:visible').count(), 0)
+                if i == 4:
+                    self.assertIn('make y the subject', page.locator('#equation').inner_text())
+                page.click('#reset')
+
     def test_worked_prediction_steps_before_summary(self):
         page = self.browser.new_page(service_workers='block')
         self.addCleanup(page.close)
