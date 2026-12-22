@@ -31,6 +31,12 @@ function first(n,s){
  switch(n){
  case 2:return [scatter([6,7,7,8,9,9,10],[9,7,6,7,5,4,5]),line(.34,-3.21,-5,5,'Straight line')];
  case 3:return line(7.23,1.82,0,20);
+ case 4:return [
+  [[32,40,41,58,65,66,68,75,86,90,99],[45,55,92,67,57,72,80,78,75,100,97],'English score and maths score'],
+  [[7,10,12,20,30,32,40,44,62,78],[14,15,13,16,20,8,6,10,3,4],'Age and weekly hours online'],
+  [[5,7,9,10,17,26,32,56,65,100,120],[2.4,3.3,4.3,5,9,13.4,17,29,34.5,47,63.4],'Distance in kilometres and train fare'],
+  [[8000,9700,15800,21500,23000,23200,32000,41200,50700,52700,54500],[13,18,28,15,11,3,34,28,16,14,11],'Name count and crime rate']
+ ].map(([x,y,title])=>scatter(x,y,false,false,title+'. Coordinates read from the source grid are approximate.'));
  case 6:return marks(n);
  case 7:return scatter([5.2,5.5,5.8,6,6.8,8.3,9.3,13,13.6,16],[300,310,270,200,230,205,208,235,175,180]);
  case 8:return scatter([0,6.8,.9,4.8,0,21.7,1.7,4.9,.1,2.2,.1],[8.4,4.9,10.2,4.5,3.3,3.9,5.4,1.8,9.7,1,4.6]);
