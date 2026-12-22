@@ -1,6 +1,6 @@
 // Only authored tools and arithmetic are executable. Prompt text stays in the
 // separate source panel. No scripts, commands supplied via URLs or file access.
-const primitives=new Set(('Median Quartile1 Quartile3 Min Max Mean Q1 Q3 Element LCM GCD Segment Polygon Circle Vector Line Angle Ray Semicircle Rotate Text Midpoint Point AngleBisector PerpendicularBisector PerpendicularLine ParallelLine Intersect Tangent Ellipse Arc CircularArc CircularSector Curve Function If Polyline PolyLine Spline Integral Sum Sequence BarChart Histogram BinomialDist Normal Poisson Distance Length Area sin cos tan asin acos atan atan2 sinh cosh tanh sqrt abs exp ln log log10 floor ceil round min max nCr nPr x y').split(' '));
+const primitives=new Set(('Median Quartile1 Quartile3 Min Max Mean Q1 Q3 Element LCM GCD Segment Polygon Circle Center Vector Line Angle Ray Semicircle Rotate Text Midpoint Point AngleBisector PerpendicularBisector PerpendicularLine ParallelLine Intersect Tangent Ellipse Arc CircularArc CircularSector Curve Function If Polyline PolyLine Spline Integral Sum Sequence BarChart Histogram BinomialDist Normal Poisson Distance Length Area sin cos tan asin acos atan atan2 sinh cosh tanh sqrt abs exp ln log log10 floor ceil round min max nCr nPr x y').split(' '));
 export function validCommand(s){
  if(typeof s!=='string'||s.length>4800||/[^a-zA-Z0-9 ._+,=@:*/^(){}π°!<>≤≥≠|&"\-]/.test(s))return false;
  const body=s.replace(/"[^"]*"/g,'');

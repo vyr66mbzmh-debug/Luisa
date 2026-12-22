@@ -259,6 +259,13 @@ function initSolid(){
   slider('x',1,.05,volume?2.95:3.95,.05,x=>{
    demo.dims=volume?[x+1,3-x,2*x+5]:[12-3*x,x,x];drawSoon();
   });
+ }else if(name==='Tetrahedron'){
+  bind('Base edge',0);
+  if(demo.apex)slider('Apex angle (°)',d[1],10,110,1,v=>{d[1]=v;drawSoon()});
+ }else if(demo.givenDiagonal){
+  slider('AB',d[0],1,8,.1,v=>{d[0]=v;drawSoon()});
+  slider('BC',d[1],1,4,.1,v=>{d[1]=v;drawSoon()});
+  slider('AG',d[2],9,20,.1,v=>{d[2]=v;drawSoon()});
  }else if(name==='Cuboid'||name==='Pyramid'){
   bind(demo.square?'Side':'Width',0);if(!demo.square)bind('Depth',1);bind('Height',2);
  }else if(name==='Frustum'){
@@ -286,7 +293,7 @@ function rotateView(){
  api.evalCommand('SetViewDirection(Vector('+dir+'),false)')
 }
 function solidPlot(){
- const {dims:d,name,u}=demo,[x,depth,z]=d,pi=Math.PI,y=demo.square?x:depth;
+ const {dims:d,name,u}=demo,[x,depth,third]=d,z=demo.givenDiagonal?Math.sqrt(third**2-x**2-depth**2):third,pi=Math.PI,y=demo.square?x:depth;
  const point=(x,y,z)=>'('+[x,y,z].map(round).join(',')+')';
  let size,V,S,extra=[],i=0;
  const paint=(cmd,col=sea,op=.42)=>{
@@ -305,7 +312,16 @@ function solidPlot(){
   if(show)paint('Polygon('+row.join(',')+')',gold,.72)
  };
  const block=(w,l,h,cx,cz,col)=>prism([[cx-w/2,cz-h/2],[cx+w/2,cz-h/2],[cx+w/2,cz+h/2],[cx-w/2,cz+h/2]],l,0,col);
- if(name==='Cuboid'){
+ if(name==='Tetrahedron'){
+  const edge=demo.apex?x/(2*Math.sin(depth*pi/360)):x,r=x/Math.sqrt(3),h=Math.sqrt(edge**2-r**2);
+  const base=[0,1,2].map(i=>point(r*Math.cos(i*2*pi/3),r*Math.sin(i*2*pi/3),-h/2));
+  const top=point(0,0,h/2);
+  paint('Pyramid(Polygon('+base.join(',')+'),'+top+')');
+  if(show)paint('Segment('+top+','+point(0,0,-h/2)+')',gold);
+  size=2*Math.max(r,h);V=x*x*Math.sqrt(3)*h/12;S=x*x*Math.sqrt(3)/4+1.5*x*Math.hypot(h,r/2);
+  extra.push(['Height',fmt(h,4)],['Sloping edge',fmt(edge,4)],['Edge to base',fmt(Math.atan2(h,r)*180/pi,3)+'°'],['Face to base',fmt(Math.atan2(h,r/2)*180/pi,3)+'°']);
+ }else if(name==='Cuboid'){
+  if(demo.givenDiagonal)extra.push(['Height',fmt(z,4)+' '+u]);
   if(demo.mast){
    const a=point(-x/2,-y/2,-z/2),b=point(x/2,-y/2,-z/2),t=point(-x/2,-y/2,z/2);
    paint('Polygon('+[a,b,point(x/2,y/2,-z/2),point(-x/2,y/2,-z/2)].join(',')+')');

@@ -1,3 +1,5 @@
+import {coreModels} from './core-source.js';
+import {furtherExercises} from './further-exercises.js';
 import {differentialModels} from './differential.js';
 import {discovery} from './discovery.js';
 import {circleQuestions} from './circle-questions.js';
@@ -48,6 +50,8 @@ function classroom(ig,previous){
   const picture=String(text).match(/<svg\b[\s\S]*?<\/svg>/)?.[0];
   const scanned=String(text).startsWith('<svg');
   const source=scanned&&exercises[code+'/'+p.ref]||String(text);
+  const further=scanned?furtherExercises(p.ref,label,source):[];
+  if(further.length)return assigned(further,label,source,{...extra,diagram:picture});
   const table=tableModel(extra.table,source,label);
   const change=code==='10-16'?percentages(source,label):[];
   const sequence=sequences(source,label,code);
@@ -126,7 +130,8 @@ function advanced(d,previous,extract){
   const dif=typeof slide.id==="string"?differentialModels(slide,label,source):[];
   const current=typeof slide.id==='string'?dynamics(slide,label,source):[];
   const count=discrete(source,label,'');
-  const out=dif.length?dif:current.length?current:stats.length?stats:count.length?count:sequence.length?sequence:motion.length?motion:radius.length?radius:vector.length?vector:shape.length?shape:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
+  const core=coreModels(slide,label,source);
+  const out=core.length?core:dif.length?dif:current.length?current:stats.length?stats:count.length?count:sequence.length?sequence:motion.length?motion:radius.length?radius:vector.length?vector:shape.length?shape:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
   const unique=[...new Map(out.map(m=>[JSON.stringify(m),m])).values()];
   return assigned(unique.map((m,i)=>unique.some((v,j)=>j!==i&&v.desc===m.desc&&v.label===m.label)?
     {...m,label:(m.label||label)+' · '+(i+1)}:m),label,source,{figures});
