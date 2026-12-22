@@ -1,3 +1,5 @@
+import {appliedGroups} from './applied-groups.js';
+import {linkedVectors} from './linked-vectors.js';
 import {linkedAlgebra} from './linked-algebra.js';
 import {questionFigure} from './question-figures.js';
 import {linkedContext} from './linked-context.js';
@@ -98,6 +100,10 @@ function classroom(ig,previous){
   const group=scanned||code==="fm-10-41"||code==="fm-10-55"?bookFurther(p.ref,label,source,code):[];
   const further=group.length?group:scanned?furtherExercises(p.ref,label,source):[];
   if(further.length)return assigned(further,label,source,{...extra,diagram:picture});
+  if(code==='11-28'&&s.page===13&&source.includes('Find angle p'))return assigned(
+   [23,53].map((value,i)=>({kind:'circle',type:'same',value,label:label+'('+'ab'[i]+')',desc:'Find angle '+'pq'[i]})),label,source,{...extra,diagram:picture});
+  const arrows=linkedVectors(code,source,label);
+  if(arrows?.length)return assigned(arrows,label,source,{...extra,diagram:picture});
   const equations=linkedAlgebra(code,source,label);
   if(equations?.length)return assigned(equations,label,source,{...extra,diagram:picture});
   const special=coordinateTask(code,source)||linkedContext(code,source);
@@ -126,7 +132,8 @@ function classroom(ig,previous){
   const d=s.d;
   if(!d.lead&&!d.ask)return previous.filter(exact);
   const data=[d.lead,d.ask].filter(Boolean).join('\n');
-  const linked=discovery(code,d.title);
+  const arrows=linkedVectors(code,data,d.title);
+  const linked=arrows?.length?arrows:discovery(code,d.title);
   return linked.length?assigned(linked,d.title,data):item(data,d.title);
  }
  if(s.set){
@@ -141,21 +148,53 @@ function classroom(ig,previous){
  if(p.theory)return ['i','we'].flatMap(k=>item(p[k]?.[0],k==='i'?'I do':'We do'));
  return previous.filter(exact);
 }
+// Legacy PowerPoint tables can keep answer text inside a scaled group with
+// the masking rectangle on the parent slide. Compare in slide coordinates.
+function uncovered(slide,shapes){
+ const covers=new Set(slide.covers||[]);
+ if(!covers.size)return shapes;
+ const rects=new Map(),masks=[];
+ function locate(items,tx=0,ty=0,sx=1,sy=1){
+  for(const item of items){
+   const b=item.box;if(!b)continue;
+   const x=tx+b.x*sx,y=ty+b.y*sy,w=b.w*sx,h=b.h*sy;
+   const rect={x,y,w,h};rects.set(item.id,rect);
+   if(covers.has(item.id))masks.push(rect);
+   if(item.children){
+    const dx=b.childW?w/b.childW:sx,dy=b.childH?h/b.childH:sy;
+    locate(item.children,x-(b.childX||0)*dx,y-(b.childY||0)*dy,dx,dy);
+   }
+  }
+ }
+ locate(slide.shapes||[]);
+ function keep(items){
+  return items.flatMap(s=>{
+   if(s.children)return [{...s,children:keep(s.children)}];
+   const b=rects.get(s.id);
+   if(!b)return [s];
+   const x=b.x+b.w/2,y=b.y+b.h/2;
+   return masks.some(m=>m.x<=x&&x<=m.x+m.w&&m.y<=y&&y<=m.y+m.h)?[]:[s];
+  });
+ }
+ return keep(shapes);
+}
 function advanced(d,previous,extract){
  const {slide}=d;
  if(slide.titlePage||slide.sourceSlide===1&&/^(?:pure-y2-|core-pure-|mech-y[12]-)/.test(slide.id)||slide.shapes?.some(s=>s.media?.type==='geogebra'))return [];
  const hidden=new Set([...(slide.covers||[]),...(slide.animation?.initialHidden||[]).map(t=>t.spid)]);
  const visible=shapes=>shapes.filter(s=>!hidden.has(s.id)&&!s.answerFor&&!s.revealWith)
   .map(s=>s.children?{...s,children:visible(s.children)}:s);
- const pieces=visible(slide.shapes||[]);
+ const originals=visible(slide.shapes||[]);
+ const explicit=appliedGroups(slide,extract(originals));
+ const pieces=uncovered(slide,originals);
  const fields=extract(pieces);
  for(const part of slide.singlePageExercise?.parts||[])for(const prompt of [part.beforePrompt,part.prompt]){
   if(typeof prompt==='string'&&prompt&&!fields.some(s=>s.includes(prompt)))fields.push(prompt);
  }
  const figures=pieces.filter(s=>s.asset&&!s.transcription&&!s.cover).map(s=>s.id);
  const title=slide.title||'Explore';
- const groups=[];
- for(const field of fields){
+ const groups=explicit||[];
+ for(const field of explicit?[]:fields){
   const text=field.trim();if(!text)continue;
   const sub=text.match(/^\\textbf\{(\d{1,2})\(([a-z])\)\}/i);
   if(sub){
@@ -165,7 +204,7 @@ function advanced(d,previous,extract){
    continue;
   }
   const ref=text.match(/^(?:Question\s+(\d+[a-z]?)\b|(?:\\textbf\{)?(\d{1,2})(?=[}.](?!\d)|\s+[A-Z]))/i);
-  const number=ref?.[1]||ref?.[2];
+  const number=/^\d+\s+(?:kg|cm|km|m|g|s|ms|cats|N|J|W|Hz|tonnes|kgms|kJ)(?:\b|\d)/.test(text)?null:ref?.[1]||ref?.[2];
   const label=number?'Question '+number:title;
   if(!groups.length||number&&groups.at(-1).label!==label)groups.push({label,parts:[]});
   groups.at(-1).parts.push(text);
@@ -185,18 +224,28 @@ function advanced(d,previous,extract){
   }
   if(chapter){
    const c=Number(chapter[1]),n=Number(chapter[2]);
+   if(c===14&&n===13)return [[6,5,1],[4,0,-1],[8,2,1]].map(([y,h,sign],j)=>{
+    const part='abc'[j];
+    const curve={kind:'construction',desc:'Match the intercept and asymptote',params:[['Trial b',sign,sign<0?-3:.1,sign<0?-.1:3,.1]],
+     commands:['P=(0,'+y+')','l: y='+h,'f(x)=('+y+'-'+h+')*exp(@0*x)+'+h],bounds:[-6,6,-1,13],axes:true,
+     note:'The sketch fixes the sign of b. Vary its magnitude to compare possible curves.'};
+    return assigned([curve],'Question 4('+part+')',source,{figures:['native-'+(4+3*j)]})[0];
+   });
    if(c===12&&n===67&&index===1)return gradientFigures().map((m,j)=>{
     const part='abcdef'[j];
     return assigned([m],label+'('+part+')',source,{figures:['given-'+part]})[0];
    });
    const direct=assign(groupModels(c,n,index,source)??(c<9?elementary(c,n,index,source):c<11?yearTrig(c,n,index,source):c===11?planar(n,index,source):rates(c,n,index,source)),label);
-   if(direct.length)return assigned(direct,label,source,{figures});
+   if(direct.length){
+    const name=c===2&&n===17&&index===4?label+(source.includes('2bx')?' · 2D':' · 2C'):label;
+    return assigned(direct.map(m=>m.label===label?{...m,label:name}:m),name,source,{figures});
+   }
   }
   if(/^pure-y2-c12-/.test(slide.id)&&slide.sourceSlide>2){
    const direct=assign(spatial(slide.sourceSlide,index,source,label),label);
    if(direct.length)return assigned(direct,label,source,{figures});
   }
-  const linked=groups.length===1?old:old.filter(m=>m.label===label);
+  const linked=groups.length===1?old:groups.filter(g=>g.label===label).length===1?old.filter(m=>m.label===label):[];
   const parsed=parts.flatMap(t=>algebraModels(t,label));
   const yearTwo=yearTwoModels(slide,label,source);if(yearTwo.length)return assigned(yearTwo,label,source,{figures});
   const stats=typeof slide.id==='string'?statModels(slide,label,source):[];

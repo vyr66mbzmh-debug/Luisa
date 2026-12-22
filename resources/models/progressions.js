@@ -12,6 +12,8 @@ export function sequences(raw,label,topic){
  if(!/sequence|series|progression|seats|each fold|yearly profit|invested £300|^10-55|^9-26|^pure-y2-c03/i.test(topic+' '+raw.slice(0,270)))return [];
  const t=raw.replace(/\\[()]|\\[[\]]|\\ |\\qquad|\\quad|[$]|\\,|\^?\{\\text\{th\}\}|(?<=\d),(?=\d{3}\b)/g,'').replace(/−/g,'-').replace(/\\[cl]dots/g,'...').replace(/\s+/g,' ');
  const make=(...args)=>progression(label,...args);
+ const position=t.match(/(?:term (\d+)|(\d+)(?:th|st|nd|rd) term)/i);
+ if(topic==='9-26'&&position&&t.includes('3n+58'))return [make('add',[amount('First term',61),amount('Step',3)],Number(position[1]||position[2]),null,'3n + 58')];
  const count=+(t.match(/first (\d+) (?:terms|even|natural|integers)|sum to (\d+) terms|(\d+)(?:th|st|rd) term\b(?! is)/i)?.slice(1).find(Boolean)||(/tenth term/.test(t)?10:10));
  const target=t.match(/exceeds?\s+([\d.]*\d)( million)?/i);
  const goal=target?+target[1]*(target[2]?1e6:1):null;

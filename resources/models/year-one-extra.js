@@ -10,6 +10,20 @@ function fit(n){
   note:'Vertical axis uses base 10 logarithms. '+(n===52?'Horizontal axis shows years after 2015.':'Horizontal axis uses base 10 logarithms.')};
 }
 export function extra(c,n,q,t){
+ if(c===2&&n===17&&q===4){
+  if(t.includes('2bx'))return plot('Complete the square with b and c','x^2+2*@1*x+@2',[p('x',0),p('Trial b',1),p('Trial c',0)],[-6,6,-6,12],[],['g(x)=(x+@1)^2+@2-@1^2']);
+  return plot('Complete the square with a and b','x^2+3*x+6',[p('x',0),p('Trial a',0),p('Trial b',0)],[-6,6,-2,14],['g(x)=(x+@1)^2+@2']);
+ }
+ if(c===3&&n===4)return [
+  ['One solution','x+y=9','x-y=1'],['Two solutions','x^2+y^2=10','x+y=4'],
+  ['No solutions','x+y=1','x+y=3'],['Infinitely many solutions','x+y=1','2*x+2*y=2']
+ ].map(([name,a,b])=>build(name,[p('Guide x',0)],['a: '+a,'b: '+b,'l: x=@0'],[-6,10,-6,10],[],[],true));
+ if(c===10&&n===22&&q===7)return plot('Check the original equation','2*cos(x°)',[knob('Angle (°)',0,-180,180,.1)],[-180,180,-4,4],['g(x)=3*sin(x°)','Q=(@0,g(@0))']);
+ if(c===10&&n===28&&q===6)return ['x°','2*x°'].map((x,i)=>plot(i?'Double angle':'Single angle','4*sin('+x+')',[knob('Angle (°)',0,0,360,.1)],[0,360,-5,5],['g(x)=3*cos('+x+')','Q=(@0,g(@0))']));
+ if(c===14&&n===17)return plot('Population in years','100*exp(3*x)',[knob('Time (years)',0,0,1,.01)],[-.1,1.1,-50,2100],[],['g(x)=300*exp(3*x)']);
+ if(c===14&&n===18)return plot('Pesticide density','160*exp(-0.006*x)',[knob('Time (days)',15,0,300,1)],[-10,310,-10,180]);
+ if(c===14&&n===19)return plot('Pressure in bars','exp(-0.13*x)',[knob('Altitude (km)',4.394,0,12,.001)],[-.5,12.5,-.1,1.1]);
+ if(c===14&&n===20)return {...build('Tractor depreciation',[knob('Time (years)',1,0,15,.1)],['f(x)=20000*exp(-0.24*x)','g(x)=19000*exp(-0.255*x)+1000','P=(@0,f(@0))','Q=(@0,g(@0))'],[-1,16,-500,21000],[],[['Model 1 (£)','f(@0)'],['Model 2 (£)','g(@0)']],true),independentAxes:true};
  if(c===1&&n===11){
   const lhs='y*z*(z-y)+z*x*(x-z)+x*y*(y-x)';
   return [formula(lhs+'=(z-y)*(x-z)*(y-x)'),formula(lhs+'=(z-y)*(z-x)*(y-x)'),formula('y*z*(x+y)+z*x*(z+x)+x*y*(y+x)=(z+y)*(z+x)*(y+x)'),

@@ -2,16 +2,36 @@
 // Never copy lesson DOM, the answer layers, revealed steps or the teacher's ink.
 const el=t=>document.createElement(t);
 function textBlock(host,text){
- for(const part of text.replace(/\\text\{((?:[^{}]|\{[^{}]*\})*)\}/g,'$1').replace(/\\(?:quad|qquad)\b/g,' ').replace(/\\par\b/g,'\n').replace(/\\textbf\{([^{}]+)\}/g,'$1')
-  .replace(/\[\[\d+\]\]/g,' ___ ').split(/(\$[^$]+\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/)){
-  if(part.startsWith('$')||/^\\[[(]/.test(part)){
-   const node=el('span');
-   const i=part.startsWith('$')?1:2;
-   try{window.katex.render(part.slice(i,-i),node,{trust:false,strict:false,maxSize:10,maxExpand:400,output:'html'})}
-   catch{node.textContent=part}
-   host.append(node);
-  }else host.append(document.createTextNode(part));
- }
+ const render=(formula,fallback)=>{
+  const node=el('span');
+  try{window.katex.render(formula,node,{trust:false,strict:false,maxSize:10,maxExpand:400,output:'html'})}
+  catch{node.textContent=fallback}
+  host.append(node);
+ };
+ const plain=s=>s.replace(/\\(?:text|textbf)\{((?:[^{}]|\{[^{}]*\})*)\}/g,' $1 ').replace(/\\(?:text|textbf)\{([^{}]+)\}/g,'$1').replace(/\\(?:quad|qquad|noindent|hfill|hspace\{[^}]*\})/g,' ').replace(/\\pounds/g,'£');
+ const rows=text.replace(/\[\[\d+\]\]/g,' ___ ').split(/\\par(?=\d|\b)|\n/);
+ rows.forEach((row,i)=>{
+  if(i)host.append(document.createTextNode('\n'));
+  const pieces=row.split(/(\$[^$]+\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/);
+  if(pieces.length===1&&/\\(?:d?frac|sqrt|begin|left|times|div|sin|cos|tan|log|ln|theta|cdot|mathbf|mathbb|mathrm|sum|int|leq?|geq?|pm|pi|infty)\b|\\frac\d|[_^]\{/.test(row)){
+   render(row,plain(row));
+   return;
+  }
+  for(const part of pieces.length===1?[row]:row.replace(/^\\text\{(.*)\}$/,'$1').split(/(\$[^$]+\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/)){
+   if(part.startsWith('$')||/^\\[[(]/.test(part)){
+    const k=part.startsWith('$')?1:2;
+    render(part.slice(k,-k).replace(/\\multicolumn5c\{\\text\{row entries\}\}/g,'\\text{row entries}'),part);
+   }else{
+    let content=plain(part);
+    if(pieces.length>1){
+     content=content.replace(/\\(?:text|textbf)\{([^{}]*)$/,'$1');
+     while((content.match(/\}/g)||[]).length>(content.match(/\{/g)||[]).length)content=content.replace('}','');
+    }
+    if(/\\[a-zA-Z]{2,}/.test(content))render(content,content);
+    else host.append(document.createTextNode(content));
+   }
+  }
+ });
 }
 export function question(q,media){
  const host=document.querySelector('#source');

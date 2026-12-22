@@ -431,6 +431,39 @@ class CourseEntrance(unittest.TestCase):
         field = fields.nth(2)
         self.assertEqual(field.input_value(), '8')
 
+    def test_distinct_questions_constants_and_covered_answers(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.route('https://www.geogebra.org/**', lambda r: r.abort())
+        page.goto(self.base + 'resources/models/index.html')
+        data = page.evaluate(r"""async () => {
+            const {models}=await import('./catalogue.js');
+            const {question}=await import('./source-panel.js');
+            const get=async (book,c,n)=>{
+                const path='../'+book+'/chapter-'+String(c).padStart(2,'0')+'.json';
+                const slide=(await (await fetch(path)).json()).slides[n-1];
+                return models({slide,pure:true,title:slide.title});
+            };
+            const pure=(c,n)=>get('pure-year-1/v11',c,n);
+            const alg=await pure(2,17), trig=await pure(10,22), pop=await pure(14,17);
+            const imaginary=await get('teaching/v003/core-pure-1',1,26);
+            const energy=await get('teaching/v003/further-mechanics-1',2,10);
+            question((await pure(1,21))[0],{});
+            return {alg:alg.map(m=>m.label),last:alg.at(-1).commands[0],
+                tangent:trig.map(m=>m.commands[0]),population:pop[0].commands[0],
+                trial:imaginary.some(m=>m.params?.some(p=>p[0]==='Trial i')),
+                energy:energy.map(m=>m.prompt),math:document.querySelectorAll('#source .katex').length};
+        }""")
+        self.assertEqual(data['alg'], ['Question 4 · 2C', 'Question 5', 'Question 4 · 2D'])
+        self.assertIn('2*@1*x+@2', data['last'])
+        self.assertIn('2*cos', data['tangent'][0])
+        self.assertIn('tan', data['tangent'][1])
+        self.assertIn('100*exp(3*x)', data['population'])
+        self.assertFalse(data['trial'])
+        self.assertEqual(len(data['energy']), 4)
+        self.assertNotRegex(' '.join(data['energy']), r'(125|9000|50|1690)\s*J')
+        self.assertGreater(data['math'], 0)
+
     def test_geo_question_groups_and_intervals(self):
         page = self.browser.new_page(service_workers='block')
         self.addCleanup(page.close)
