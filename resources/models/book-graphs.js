@@ -4,6 +4,14 @@ const guide=(value=0,lo=-10,hi=10,label='Trial x',step=.1)=>[label,value,lo,hi,s
 const graph=(desc,cmds,bounds=small,params=[guide(0,bounds[0],bounds[1])],features=[],note='Move the guide to compare the coordinates.')=>
  model(desc,params,bounds,[...cmds,'probe=Line((@0,0),(@0,1))'],features,note,true);
 function functions(n){
+ if(n===31)return [
+  {...model('Fit the cosine graph',[guide(1,-3,3,'Trial a',.1),guide(0,-360,360,'Trial b (degrees)',1)],[-8,368,-3.4,3.4],
+   ['f(x)=If(x>=0 && x<=360,2.5*cos((x-60)°))','g(x)=If(x>=0 && x<=360,@0*cos((x+@1)°))'],['P=(60,f(60))','Q=(240,f(240))'],
+   'Match the curve on the printed degree scale.',true),independentAxes:true,readouts:[['Gap at zero','g(0)-f(0)'],['Gap at 60°','g(60)-f(60)']]},
+  {...model('Transform the given minimum',[guide(2,.5,4,'Input multiplier',.1),guide(-7,-10,10,'Vertical shift')],[-2,10,-6,9],
+   ['A=(4,5)'],['B=(x(A)/@0,y(A))','C=(x(A),y(A)+@1)'],'Apply each change separately to A. B uses the input multiplier and C uses the vertical shift.',true),
+   readouts:[['B x','x(B)'],['B y','y(B)'],['C x','x(C)'],['C y','y(C)']]}];
+
  const pairs={
   1:['(3*x-5)/4','sqrt(19-x)'],2:['2*x-3','x/(3*x+1)'],3:['4-3*x','1/(1-2*x)'],
   4:['(x-4)^2','4/(x+3)'],5:['5*x-7','5*x/(x+4)'],6:['x^2+6','x-10','(2*x-4)/x'],
@@ -21,7 +29,7 @@ function functions(n){
   const bounds={1:[-12,22,-10,12],6:[-17,17,-14,20],8:[-35,35,-50,15],10:[-15,15,-13,13],18:[-15,25,-40,32],21:[-20,26,-46,20],29:[-17,17,-15,15]}[n];
   return graph('Function notation',cmds,bounds,params,[],'Compare the functions at the same input. Observe any restrictions in the question.');
  }
- const point={13:[3,-4],14:[-6,-4],24:[4,3],25:[6,5],27:[4,6],28:[-3,4],31:[4,5],33:[-9,15],34:[3,5]}[n];
+ const point={13:[3,-4],14:[-6,-4],24:[4,3],25:[6,5],27:[4,6],28:[-3,4],33:[-9,15],34:[3,5]}[n];
  if(point){
   const [x,y]=point;
   // A turning point alone does not determine a curve. Transform just the
@@ -118,6 +126,9 @@ function lines(n){
   33:[['B=(@0,1)','D=(8,7)','lineA=Line(B,D)','5*y-3*x=6'],guide(-1,-20,-.1,'Trial k'),[-22,15,-12,15]]
  };
  const [commands,p,box,q]=trials[n];
+ if(n===30)return {...model('Right angle and gradient',[p,q],box,commands,
+  ['l: 7*(y-10)=-6*(x-@0)','h=PerpendicularLine(B,Line(A,B))'],'C must lie on the line of gradient −6/7 through A and the perpendicular to AB through B.',true),
+  readouts:[['Gradient AC','(@1-10)/(8-@0)'],['BA · BC','9*(@0+1)+15*(@1+5)']]};
  return model('Coordinate constraints',[p,...q?[q]:[]],box,commands,[],'Vary the unknown coordinates to test the stated constraints.',true);
 }
 export function graphs(group,n){

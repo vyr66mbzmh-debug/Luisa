@@ -72,13 +72,30 @@ function setDiagram(n){
  return model('Venn diagram',params,bounds,[...commands,dot('@0','@1')],features,facts[n]+' Move the ring to test a region.');
 }
 function probabilities(n){
+ if(n===22)return {...setDiagram(23),readouts:[['Intersection','(62+30-68)/80'],['A or outside B','1-(68-62)/80']]};
+ if(n===41){
+  const commands=['w=@0/9','d=@1/9','l=1-w-d'];
+  const outcomes=['w','d','l'];
+  outcomes.forEach((p,i)=>{
+   const y=4-4*i;
+   commands.push('s'+i+'=Segment((0,0),(4,'+y+'))',tag(i,['Win','Draw','Loss'][i],4.1,y));
+   outcomes.forEach((q,j)=>{
+    const end=y+1-j;
+    commands.push('t'+i+j+'=Segment((5.5,'+y+'),(9,'+end+'))',value(i+'p'+j,p+'*'+q,9.3,end));
+   });
+  });
+  return {...model('Independent games',[row('Win ninths',2,1,4),row('Draw ninths',4,1,5)],[-1,13,-6,6],commands,[],
+   'At each fork the branches read win, draw, loss from top to bottom. The endpoints show the joint probabilities.'),
+   readouts:[['Loss probability','l'],['Equal scores after two games','d^2+2*w*l'],['Equal scores after three games','d^3+6*w*d*l']]};
+ }
+
  const venn={20:1,22:23,23:4,24:18,25:11,26:10,27:20};
  if(venn[n])return setDiagram(venn[n]);
  const table={
   1:['Banana|Strawberry|Chocolate',[.35,.32,.12]],3:['Red|Blue',[.26,.3]],
   4:['Red|Blue|Green',[.15,.26,.33]],5:['2|5',[.18,.26]],7:['Assam|Darjeeling|Rize',[.38,.24,.16]],
   8:['Red|Yellow|Green',[.25,.2,.2]],9:['Blue|Yellow',[.24,.31]],16:['Green|Red',[.2,.35]],
-  21:['Comedy|Romance',[.24,.4]],41:['Win|Draw',[2/9,4/9]]
+  21:['Comedy|Romance',[.24,.4]]
  };
  if(table[n]){
   const [names,nums]=table[n],cmds=['unit=Segment((0,0),(10,0))'];
@@ -86,7 +103,7 @@ function probabilities(n){
   const params=names.split('|').map((label,i)=>{
    const prev=sum;sum+='+@'+i;
    cmds.push('part'+i+'=Segment((10*('+prev+'),'+(i+1)+'),(10*('+sum+'),'+(i+1)+'))');
-   return [label,nums[i],n===41?1/9:.01,n===41?5/9:nums[i]+.05,n===41?1/9:.01];
+   return [label,nums[i],.01,nums[i]+.05,.01];
   });
   return {...model('Probability intervals',params,[-1,11,-2,6],cmds,[], 'The baseline represents probability 1. The other intervals correspond to the supplied probabilities in order.'),
    readouts:[['Unassigned probability','1-('+sum+')']]};

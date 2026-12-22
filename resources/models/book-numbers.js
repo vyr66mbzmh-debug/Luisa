@@ -48,6 +48,10 @@ function proportional(n){
   [[label[1],exp]]);
 }
 function accuracy(n){
+ if(n===2||n===6||n===7)return [interval(n),interval(n+19)];
+ return interval(n);
+}
+function interval(n){
  const [row,expression]=[null,[[['First factor',68.3,10],['Second factor',42.8,10],['Divisor',.021,.01]],'@0*@1/@2'],
   [[['Weight (kg)',2.75,.01]],'@0'],[[['Length (cm)',33.8,.1]],'@0'],[[['e',8.31,.01],['f',.65,.01]],'@0-@1'],
   [[['a',6,1],['b',15,5]],'@1-@0'],[[['Weight (kg)',4.3,.1]],'@0'],[[['e',4.8,.1],['f',.26,.01]],'@0*@1'],
@@ -57,13 +61,18 @@ function accuracy(n){
   [[['x',8,1],['a',4.6,.1],['m',20,10]],'@1/(@2-@0)'],[[['a',3.46,.01],['b',6.3,.1]],'6*@0/(@1-@0)'],
   [[['AD',8.3,.1],['DC',7.2,.1],['EH',6.2,.1],['HG',5.3,.1]],'@0*@1-@2*@3'],
   [[['Edge (mm)',125,1],['Volume (cm³)',140,10]],'(@0/10)^3/@1'],[[['Mass (kg)',5,.05],['Volume (m³)',.00184,.00001]],'@0/@1'],
-  [[['v',45.23,.01],['u',5.12,.01],['t',8.5,.1]],'(@0-@1)/@2'],[[['Radius (cm)',2.8,.1],['M',260,10]],'3*@1/(4*@0^3)']][n];
+  [[['v',45.23,.01],['u',5.12,.01],['t',8.5,.1]],'(@0-@1)/@2'],[[['Radius (cm)',2.8,.1],['M',260,10]],'3*@1/(4*@0^3)'],
+  [[['First factor',81.3,10],['Second factor',59.2,10],['Squared base',1.9,1]],'@0*@1/@2^2'],null,null,null,
+  [[['e',17,1],['f',9.4,.1]],'@0-@1'],[[['t',2.73,.01],['w',.04,.01]],'@0/@1']][n];
  const params=[],cmds=[];
  row.forEach(([name,value,unit],i)=>{
   const y=5-i*1.5;
   params.push([name,value,round(value-unit/2),round(value+unit/2),unit/100]);
   cmds.push(axis(i,y),mark(i,'5+10*(@'+i+'-'+value+')/'+unit,y));
  });
+ if(n===21)return withReadings(model('One significant figure',params,bounds,cmds,[],
+  'Move each input towards a one-significant-figure estimate. The denominator is squared.'),
+  [['Trial estimate',expression],['Original calculation','81.3*59.2/1.9^2'],['Claimed result','13332.29917']]);
  return withReadings(model(n===1?'Approximate the calculation':'Measurement intervals',params,bounds,cmds,[],
   n===1?'Move the factors and divisor to convenient nearby numbers.':'Each line spans one rounding interval. Treat the upper endpoint as a limiting value.'),[['Value',expression]]);
 }
@@ -83,10 +92,18 @@ function ratio(n){
  if(n===17){params[0][3]=3;params[1][2]=2;params[2][2]=3}
  const val='@'+numbers.length;
  const factor='('+val+(n===14?'-3':'')+')/('+relation+')';
+ const detail={
+  5:[['Largest minus smallest','@2-@0']],6:[['Adults','(@0+@1)*2/3']],7:[['Gift','3*@1/5']],8:[['Length in centimetres','100*@0']],
+  9:[['Girls sailing','2*@0/3'],['Boys sailing','(1-16/25)*@1'],['Total sailing','2*@0/3+(1-16/25)*@1']],
+  10:[['Extra five-pence coins','@1-@0']],12:[['Total mass','@0+@1+@2']],14:[['Present age','@1+3']],
+  15:[['Wins minus losses','@0-@2']],17:[['Remaining money','@0-48.5']],
+  18:[['Chocolate profit','2*@0'],['Lemon profit','1.7*3*@1/4'],['Fruit profit','2.4*7*@2/8'],['Total profit','2*@0+1.7*3*@1/4+2.4*7*@2/8']]
+ }[n]||[];
  return withReadings(model('Ratio bars',params,bounds,numbers.flatMap((_,i)=>[axis(i,5-i*2),
   mark(i,width+'*@'+i,5-i*2)]),[],n===11?'Orange links the two given ratios. Compare the corresponding shares.':
   'The points show relative shares in printed order. Vary the number of parts and compare.'),
- [['One part',factor],...numbers.map((_,i)=>['Share '+(i+1),'@'+i+'*('+factor+')'])]);
+ [['One part',factor],...numbers.map((_,i)=>['Share '+(i+1),'@'+i+'*('+factor+')']),
+ ...detail.map(([name,expr])=>[name,expr.replace(/@([012])/g,k=>'('+k+'*('+factor+'))')])]);
 }
 function standard(text,n){
  const items=[];
@@ -116,12 +133,33 @@ function standard(text,n){
 function terms(n){
  const s={1:[1,5,9,13,17],2:[2,9,16,23],3:[7,11,15,19,23],4:[7,10,13,16,19],5:[6,10,14,18],6:[7,11,15,19,23],7:[10,16,22,28,34],9:[8,15,22,29,36],
   21:[1,2/3,3/5,4/7],22:[1,3,6,10,15,21]}[n];
- if(s){
-  const k=5/Math.max(...s);
-  return model('Printed terms',[['Term number',...integer(1,1,s.length)]],bounds,
-   [...s.map((v,i)=>mark(i,(i+1)*2,k*v)),line(1,'2*@0',0,'2*@0',6)],[],
-   'Move through the supplied terms. Compare the vertical change between consecutive terms.');
+ if(!s)return;
+ const d=s[1]-s[0],f=n===21?'x/(2*x-1)':n===22?'x*(x+1)/2':s[0]+'+(x-1)*'+d;
+ const max=[4,9].includes(n)?100:n===6?24:12;
+ const box=[0,n===6?41:max+1,n===7?-4:0,n===21?1.2:n===22?100:Math.max(s[0]+d*max+3,n===6?86:n===7?145:0)];
+ const params=[['Term number',...integer(1,1,max)]],cmd=s.map((v,j)=>mark(j,j+1,v));
+ const features=['f(x)='+f,'A=(@0,f(@0))'],read=[['Term','f(@0)']];
+ if(n<21)read.push(['Common difference',String(d)],['Constant',String(s[0]-d)]);
+ if(n===1){
+  params.push(['m',...integer(1,1,6)]);
+  cmd.push('g(x)=3*x+5','B=(2*@1,g(2*@1))');read.push(['Second sequence at 2m','g(2*@1)']);
  }
+ if(n===4||n===9){
+  const lo=n===4?1:50;
+  features.push('u=Sequence((j,f(j)),j,'+lo+',100)');
+  read.push(['Sum from '+lo+' to 100','(101-'+lo+')*(f('+lo+')+f(100))/2']);
+ }
+ if(n===5)read.push(['Following term','f(@0+1)']);
+ if(n===6||n===7){
+  params.push(['Second index',...integer(1,1,n===6?40:12)]);
+  cmd.push(n===6?'g(x)=80-2*x':'g(x)=x^2-3','B=(@1,g(@1))');
+  features.push('v=Sequence((j,g(j)),j,1,'+(n===6?40:12)+')');
+  read.push(['Second term value','g(@1)'],['Gap','f(@0)-g(@1)']);
+ }
+ if(n===21)read.push(['Odd denominator','2*@0-1'],['Remainder after squaring','(2*@0-1)^2-4*floor((2*@0-1)^2/4)']);
+ if(n===22)read.push(['Next term','f(@0+1)'],['Sum','f(@0)+f(@0+1)'],['Square','(@0+1)^2']);
+ return {...model('Printed terms',params,box,[...cmd,'l: x=@0'],features,
+  'Only the points at positive integer positions are terms. Curves show the relationships between them.',true),independentAxes:true,readouts:read};
 }
 export function numbers(id,text){
  const n=Number(id.slice(-2));
