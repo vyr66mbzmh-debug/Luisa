@@ -181,5 +181,70 @@ function polar(row){
   note:circle?'Turn the diagram. Track the chords and radii that determine the marked angles.':'Turn the triangle. Use the given relationships to check the missing angles.'};
 }
 export function worksheetCircles(id,idx){
+ if(id==="3.6.03")return notation(idx);
+ if(id==="3.6.16"||id==="3.6.17"&&[7,10,11].includes(idx))return chords(id,idx);
  const row=shapes[id]?.[idx];if(row)return polar(row);
+}
+
+function notation(idx){
+ const lower=idx>=8;
+ // The upper printed labels are inconsistent (e.g. 56° and 126° are
+ // opposite cyclic angles). Retain them for this angle-reading exercise.
+ const names=['ABC','BED','BAD','EDC','CDA','EBA','DCB','DCB','DEF','CFE','OCD','DCA','BCF','OCA','DCB','EDC'];
+ const printed=['31','126','56','68','25','54+31','112','248','123','88','35','55','68','55+35','35+22+68','57+35'];
+ const centre=lower?'O':'C';
+ const angles=lower?{C:270,D:160,E:94,F:46}:{A:96,B:214,E:286,D:326};
+ const commands=[centre+'=(0,0)','c=Circle('+centre+',4)'];
+ Object.entries(angles).forEach(([k,n])=>commands.push(k+'=(4*cos(('+n+'+@0)°),4*sin(('+n+'+@0)°))'));
+ if(lower)commands.push('A=Rotate((-5,-4),@0°,O)','B=Rotate((5,-4),@0°,O)');
+ (lower?'AC CB CD DE EF FC OD OC':'AB AD BC CD BE ED').split(' ').forEach(([u,v],i)=>commands.push('s_'+i+'=Segment('+u+','+v+')'));
+ const [u,v,w]=names[idx];
+ return {kind:'construction',params:[['Turn (°)',0,-180,180,1]],desc:'Angle notation',commands,bounds:[-7,7,-7,7],
+  features:['r=Ray('+v+','+u+')','t=Ray('+v+','+w+')'],readouts:[[names[idx]+' (°)',printed[idx]]],
+  note:'Identify the vertex and trace both arms of the marked angle.'+(lower?'':' The printed angles conflict. Read the labels on the worksheet, using this figure only to locate the arms.')};
+}
+
+function chords(id,idx){
+ const revision=id==='3.6.17';
+ if(revision&&idx===11)return {kind:'construction',desc:'Related central and inscribed angles',params:[['Trial x (°)',10,5,25,1]],
+  bounds:[-5,5,-5,5],commands:['C=(0,0)','c=Circle(C,4)','A=(0,-4)','B=Rotate(A,-5*@0°,C)','P=Rotate(A,(180-2*@0)°,C)',
+   'Q=Rotate(A,50°,C)','s=Segment(A,C)','t=Segment(B,C)','p=Polygon(A,B,P,Q)','d=Segment(A,P)'],
+  readouts:[['Marked multiple (°)','6*@0'],['Angle at Q (°)','90+@0']],
+  note:'Compare the angle at Q with six times the trial angle. When do the two agree?'};
+ const j=revision?(idx===7?9:10):idx;
+ const secant=[2,3,5,8,10].includes(j);
+ // First line has endpoints at signed distances a and b from O.
+ // The other line has endpoints at signed distances p and q.
+ const u=j===6?'mm':'cm';
+ const rows=[
+  [[15,3,10],'-@0','@1','@2','-@0*@1/@2','@0*@1/@2'],
+  [[8,6.5,5],'-@0','@1','@2','-@0*@1/@2','@0*@1/@2'],
+  [[5,10,30],'@0','(@0+@1)','@2','@0*(@0+@1)/@2','@0*(@0+@1)/@2'],
+  [[5,13,6],'@0','(@0+@1)','@2','@0*(@0+@1)/@2','@0*(@0+@1)/@2-@2'],
+  [[4,6.25],'-@0','@1','sqrt(@0*@1)','-sqrt(@0*@1)','sqrt(@0*@1)'],
+  [[3,9,4],'@0','(@0+@1)','@2','@0*(@0+@1)/@2','@0*(@0+@1)/@2-@2'],
+  [[8,15,10],'-@0','@1','@2','-@0*@1/@2','(@2+@0*@1/@2)/2'],
+  [[4.5,6,10],'-@0','(2*@1-@0)','@2','-@0*(2*@1-@0)/@2','@0*(2*@1-@0)/@2'],
+  [[6,15,2],'@0','(@0+@2)','@2','(@2+@1)','@0*(@0+@2)-@2*(@2+@1)'],
+  [[5,8,4],'-@0','@1','@2','-@0*@1/@2','@2+@0*@1/@2'],
+  [[6,5,2],'@2','(@2+@0)','@1','(@1+2*@2)','@2*(@2+@0)-@1*(@1+2*@2)']
+ ];
+ const [data,a,b,p,q,result]=rows[j],trial=j===8||j===10;
+ const labels=secant?['External','Internal',j===2?'Other total':'Other external']:['First arm','Second arm','Third arm'];
+ if(j===7)labels[1]='Radius';
+ if(j===10){labels[0]='Internal';labels[1]='Other external'}
+ if(trial)labels[2]='Trial x';
+ const params=data.map((n,i)=>[labels[i]+' ('+u+')',n,n-.5,n+.5,.05]);
+ if(trial)params[2]=['Trial x (cm)',2,.1,12,.01];
+ params.push(['Crossing angle (°)',secant?25:85,secant?15:55,secant?38:125,1]);
+ const angle='@'+data.length+'°';
+ const commands=['O=(0,0)','A=('+a+',0)','B=('+b+',0)','P=('+p+'*cos('+angle+'),'+p+'*sin('+angle+'))',
+  'Q=('+q+'*cos('+angle+'),'+q+'*sin('+angle+'))','s=Line(A,B)','t=Line(P,Q)','c=Circle(A,B,P)'];
+ const r=Math.max(...data)*1.7;
+ const readouts=[[trial?'Difference of products (cm²)':(j===6?'Radius':j===9?'AC':'Length')+' ('+u+')',result]];
+ const note=trial?'Vary x until Q lies on the circle through A, B and P. Check the two products.':
+  j===6||j===7?'The printed diameter and chord lengths conflict. This construction shows the two chord products. Treat the diameter calculation separately.':
+  'Vary the angle between the lines. Compare the products of the two distances from O on each line.';
+ return {kind:'construction',desc:secant?'Secant products':'Intersecting chords',params,commands,readouts,note,
+  bounds:secant?[-.2*r,r,-.5*r,.7*r]:[-r,r,-r,r]};
 }
