@@ -160,9 +160,14 @@ export function plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show}){
   ]){
    const outcome=colour==='R'?first:second;
    const col=colour==='R'?berry:sea;
-   line('stem'+j,x,y,u,w,col);
-   obj('end'+j,'Text("'+outcome+'",('+(u+.2)+','+(w-.17)+'))',col);
-   if(show)obj('prob'+j,'Text("'+count+'/'+total+'",('+((x+u)/2-.32)+','+((y+w)/2+(w>y?.38:-.83))+'))',navy);
+   const mx=(x+u)/2,my=(y+w)/2;
+   if(show){
+    // Leave a gap for the stacked fraction centred on the stem.
+    line('stem'+j,x,y,mx-.18*(u-x),my-.18*(w-y),col);
+    line('tip'+j,mx+.18*(u-x),my+.18*(w-y),u,w,col);
+    obj('prob'+j,'Text("\\frac{'+count+'}{'+total+'}",('+mx+','+my+'),false,true,0,0)',navy);
+   }else line('stem'+j,x,y,u,w,col);
+   obj('end'+j,'Text("'+outcome+'",('+(u+.5)+','+w+'),false,false,0,0)',col);
    if(j>2)rows.push([(j<=4?first:second)+outcome,(j<=4?a:b)*count/(n*k)]);
   }
   panel(rows);

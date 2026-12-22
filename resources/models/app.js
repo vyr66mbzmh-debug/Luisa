@@ -185,7 +185,7 @@ function drawScene(){
    api.setAxesVisible(3,false,false,false);api.setGridVisible(3,false);api.setVisible('xOyPlane',false);
    solidPlot()
   }else{
-   let axes=q.kind==='matrix'||['study','histogram','wave','curve','axis','distribution','energy','impulse'].includes(q.kind);api.setAxesVisible(axes,axes);api.setGridVisible(axes);
+   let axes=q.kind==='matrix'||q.type!=='bag'&&['study','histogram','wave','curve','axis','distribution','energy','impulse'].includes(q.kind);api.setAxesVisible(axes,axes);api.setGridVisible(axes);
    if(custom(q.kind))drawConstruction();else if(axes)matrixPlot();else if(q.kind==='power')powerPlot();else circlePlot();
   }
   $('#connection').textContent='GeoGebra · '+(q.kind==='solid'?'3D':'Live');
