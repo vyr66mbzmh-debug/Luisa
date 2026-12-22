@@ -135,7 +135,7 @@ function measures(n){
   22:['Speed units','Speed (m/s)',[50],'@0*3600/1000','Speed (km/h)'],
   23:['Speed units','Speed (m/s)',[22],'@0*3600/1000','Speed (km/h)'],
   24:['Metal sphere','Radius (cm)|Mass (g)',[1.5,109.6],'3*@1/(4*pi*@0^3)','Density (g/cm³)'],
-  25:['Box faces','Force (N)|Length (m)|Width (m)|Height (m)',[105,5,4,3],'@0/min(@2*@3,min(@1*@3,@1*@2))-@0/max(@2*@3,max(@1*@3,@1*@2))','Pressure difference'],
+  25:['Box faces','Force (N)|Length (m)|Width (m)|Height (m)',[105,5,4,3],'@0/(@2*@3)-@0/(@1*@2)','Pressure difference'],
   26:['Cube','Force (N)|Pressure (N/cm²)',[56,.14],'(sqrt(@0/@1))^3','Volume (cm³)'],
   27:['Cylinder','Radius (cm)|Volume (cm³)',[8,1208],'@1/(pi*@0^2)','Height (cm)'],
   28:['Iron cylinder','Diameter (cm)|Height (cm)|Mass (kg)',[18,3.5,7.04],'1000*@2/(pi*(@0/2)^2*@1)','Density (g/cm³)'],

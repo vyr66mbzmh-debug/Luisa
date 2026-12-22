@@ -54,6 +54,8 @@ export function compareSolids(n,base){
   n===5?'Compare the two water towers on the model scale.':'Compare the scaled profiles. Shape B uses the length factor from A to B.'),readouts};
 }
 export function measureShape(n,base){
+ // Keep the face areas in the same order throughout the trial.
+ if(n===25)for(const p of base.params.slice(1)){p[2]=p[1]-.3;p[3]=p[1]+.3;}
  const boxes={
   4:['@0','@1',null,3],19:['@4','@3','@2',11],20:['@1','@0/(@1*@2)',null,1.8],
   21:['@0','@0',null,2],25:['@1','@3','@2',8],26:['sqrt(@0/@1)','sqrt(@0/@1)','sqrt(@0/@1)',35]
