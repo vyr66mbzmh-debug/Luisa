@@ -1,3 +1,6 @@
+const tangent=['u=PerpendicularLine(A,Line(C,A))'];
+const pair=[...tangent,'v=PerpendicularLine(B,Line(C,B))','T=Intersect(u,v)'];
+const bisector=['M=Midpoint(A,B)','r=Line(C,M)'];
 // Positions are polar angles around C. The absolute orientation is arbitrary.
 // Half of the arc between endpoints is the angle at the opposite circumference.
 // Every parameter is either a marked angle in degrees or an explicit trial.
@@ -88,6 +91,75 @@ const shapes={
   [175,[61],[0,'2*@1',180,300,70],'AP BP AQ BQ AD BD',{p:'@1',q:'180-@1'}],
   [135,['55'],[0,'2*@1',180,285],'AP BP AQ BQ',{y:'180-@1'},['r=Ray(B,P)']],
   [180,['40'],[0,'2*@1',180,'180+2*@1'],'AP BQ AQ BP AB',{y:'2*@1'}]
+ ],
+ '3.6.11':[
+  [97,[49],[0,'180-2*@1'],'AC BC AB',{a:'@1'},bisector],
+  [0,[71],[0,'-2*@1'],'AC BC AB',{b:'90-@1'},bisector],
+  [40,[145],[0,'2*@1-360'],'AC BC AB',{c:'@1-90'},bisector],
+  [90,[135],[0,'360-2*@1'],'AC BC AB',{d:'@1-90'},bisector],
+  [15,[234],[0,'@1-360'],'AC BC AB',{e:'(@1-180)/2'},bisector],
+  [190,[41],[0,'180-2*@1',250],'AC BC AB AP BP',{f:'90-@1',g:'90-@1'},bisector],
+  [100,[52],[0,'180-2*@1','270-@1'],'AC BC AB AP CP',{h:'(90-@1)/2'},bisector],
+  [0,[39],[0,'-2*@1',180],'AC BC AB AP BP',{j:'90-@1',k:'@1'},bisector],
+  [90,[118],[0,'2*@1-360','2*@1-180'],'AC BC AB AP',{m:'180-@1'},bisector],
+  [0,[53,68],[0,'-2*@2','180-2*@1','180-2*@2+2*@1'],'AC BC AB AP PQ QB',{n:'90-@1+@2'},bisector],
+  [160,['36'],[0,'180-2*@1'],'AC BC AB',{y:'90+@1'},bisector],
+  [60,['30'],[0,'-2*@1'],'AC BC AB',{y:'270+@1'},bisector]
+ ],
+ '3.6.12':[
+  [40,[],[0],'AC',{a:'90'},tangent],
+  [96,[36],[0,'@1-90'],'AC',{b:'90-@1'},[...tangent,'v=Line(C,B)','T=Intersect(u,v)']],
+  [185,[70],[0,'-@1'],'AC',{c:'90-@1'},[...tangent,'v=Line(C,B)','T=Intersect(u,v)']],
+  [285,[300],[0,'360-@1'],'AC',{d:'@1-270'},[...tangent,'v=Line(C,B)','T=Intersect(u,v)']],
+  [90,[125],[0,'-@1'],'AC BC',{e:'180-@1'},pair],
+  [60,[58],[0,'@1-180'],'AC BC',{f:'180-@1'},pair],
+  [270,[105],[0,'@1'],'AC BC',{g:'@1'},pair],
+  [17,[63],[0,'2*@1'],'AC BC AB',{h:'90-@1',j:'2*@1'},tangent],
+  [90,[76,36],[0,'180-@1','360-@1-2*@2'],'AC BC AP BP',{m:'(180-@1)/2',k:'(180-@1)/2-@2'},pair],
+  [10,[55,78],[0,180,'2*@1','180+@2'],'AB AP BP BQ CQ',{n:'90',p:'270-@1+@2/2'},tangent],
+  [-85,['50'],[0,'180-@1'],'AC BC',{y:'180+@1'},pair],
+  [-85,['30'],[0,'90-@1',200],'AC AP BP',{y:'(90-@1)/2'},[...tangent,'v=Line(C,B)','T=Intersect(u,v)']]
+ ],
+ '3.6.13':[
+  [270,[65],[0,'2*@1',240],'AB AP BP',{a:'@1'},tangent],
+  [0,[72,35],[0,'2*@1','-2*@2'],'AB AP BP',{b:'@1',c:'@2'},tangent],
+  [255,[51,79],[0,'2*@2','2*(@1+@2)'],'AB AP BP',{d:'180-@1-@2'},tangent],
+  [125,[71,73],[0,'2*@2','2*(@1+@2)'],'AB AP BP',{e:'@2',f:'180-@1-@2'},tangent],
+  [20,[108],[0,'360-2*@1',210],'AB AP BP',{g:'180-@1'},[...tangent,'r=Ray(A,P)']],
+  [260,[75,295],[0,'2*(@2-360)','2*(@2-360-@1)'],'AB AP BP',{h:'360-@2',j:'@2-180-@1'},tangent],
+  [105,[38],[0,'-2*@1','180-2*@1'],'AB AP BP',{k:'@1',m:'90-@1'},tangent],
+  [190,[66],[0,'-2*@1','360-4*@1'],'AB AP BP',{n:'@1',p:'180-2*@1'},tangent],
+  [280,[33,70,61],[0,'-2*@3','2*@2','-2*(@1+@3)'],'AB AP BP BQ PQ',{q:'@2+@3',r:'180-@1-@2-@3'},tangent],
+  [90,[28,21],[0,'180-2*@1','360-2*@1-2*@2'],'AB BC BP CP',{s:'180-2*@2',t:'90-@1'},tangent],
+  [0,['48'],[0,'2*@1',210],'AB AP BP',{y:'180-@1'},[...tangent,'r=Ray(A,P)']],
+  [180,['35'],[0,'-2*@1','2*@1'],'AB AP BP',{y:'180-2*@1'},tangent]
+ ],
+ '3.6.15':[
+  [270,[15],[0,'2*@1-180'],'AC AB BC',{ABD:'90-@1'},tangent],
+  [270,[43],[0,'-2*@1',105],'AB AP BP',{EBA:'@1'},tangent],
+  [-60,[116],[0,'@1'],'AC BC',{ABC:'180-@1'},pair],
+  [270,[35],[0,'180-2*@1',230],'AC BC AB AP BP',{BED:'90-@1'},tangent],
+  [80,[72,44],[0,'2*@1','-2*@2',220],'AB AP BP BQ QP',{DEF:'@1+@2'},tangent],
+  [135,[86],[0,'180-@1',225],'AC BC AP BP',{BCD:'(180-@1)/2'},pair],
+  [215,[66],[0,'2*@1',180],'AB AP BP',{DBC:'@1'},tangent],
+  [170,[29],[0,'-2*@1',210],'AC BC AB AP BP',{ABE:'@1'},tangent],
+  [90,[76],[0,'180-@1','(180-@1)/2'],'AC BC AP BP',{ADC:'90+@1/2'},pair],
+  [270,[29,30],[0,180,'180+2*@1','90-@2'],'AB AP BP BQ',{EDC:'90-@1+(90-@2)/2'},[...tangent,'v=Line(C,Q)','T=Intersect(u,v)']],
+  [-10,[290,18],[0,'@1','@1-180+2*@2'],'AC BC AP BP',{DBC:'(@1-180)/2+@2'},tangent],
+  [90,[27,64],[0,'2*@2','4*@2','4*@2+2*@1'],'AB AP BP AQ QP',{FEB:'180-2*@2-@1'},tangent]
+ ],
+ '3.6.17':[
+  [-120,['40'],[0,'@1',215,270],'BC PQ',{},tangent],
+  [245,[37],[0,'2*@1',220],'AC BC AP BP',{AOB:'2*@1'}],
+  [145,[28],[0,180,'-2*@1'],'AB AP BP',{ABC:'90-@1'}],
+  [135,[71],[0,'2*@1',260,225,80],'AP BP AQ BQ AD BD',{BED:'@1',BCD:'180-@1'}],
+  [270,[79,66],[0,'-2*@1','-2*(@1+@2)',130],'AB AP BP BQ PQ',{ADB:'@1',BCD:'180-@2'},tangent],
+  [145,[31,68],[0,'-2*@2','180-2*@1','-@2'],'AC BC AP BP AQ BQ',{BOD:'2*@2',ADO:'@2-@1'}],
+  [75,[53],[0,'@1-180',100],'AC BC AP BP',{ADC:'(180-@1)/2'},pair],
+  null,
+  [15,[],[0,180,90,225],'AB AP BP PQ QA',{BAC:'135/2'}],
+  [290,['40'],[0,'180-2*@1',205],'AC BC AP BP',{y:'90-@1'},tangent],
+  null,null
  ]
 };
 function polar(row){
@@ -104,7 +176,7 @@ function polar(row){
  });
  edges.split(' ').forEach(([a,b],i)=>commands.push('s_'+i+'=Segment('+a+','+b+')'));
  commands.push(...extra);
- return {kind:'construction',desc:circle?'Angles in a circle':'Triangle angles',params,commands,bounds:[-5,5,-5,5],
+ return {kind:'construction',desc:circle?'Angles in a circle':'Triangle angles',params,commands,bounds:extra.some(t=>t.startsWith('T='))?[-12,12,-12,12]:[-5,5,-5,5],
   readouts:Object.entries(answers).map(([k,expr])=>[k+' (°)',expr]),
   note:circle?'Turn the diagram. Track the chords and radii that determine the marked angles.':'Turn the triangle. Use the given relationships to check the missing angles.'};
 }
