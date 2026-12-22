@@ -16,8 +16,8 @@ function volumes(n,t){
  if(n===11)return discs('sqrt((x^3+2*x-3)/5)','0',1,4,[-1,6,-5,5]);
  if(n===29)return discs('x^(1/3)','x',0,1,[-.2,1.3,-1.2,1.2]);
  if(n===34)return plane('Cylinder with a hemispherical cavity',[knob('Slice height',1,3)],[-4,4,-1,4],
-  ['p=Polyline((-2,0),(-3,0),(-3,3),(3,3),(3,0),(2,0))','f(x)=sqrt(4-x^2)','r=sqrt(max(0,4-@0^2))','s=Segment((r,@0),(3,@0))','t=Segment((-r,@0),(-3,@0))'],
-  [['Inner radius','r'],['Slice area','pi*(9-r^2)'],['Volume','pi*(27-Integral(4-x^2,0,2))']],'The cavity extends as far as y = 2.');
+  ['p=Polyline((-2,0),(-3,0),(-3,3),(3,3),(3,0),(2,0))','c=Curve(2*cos(t),2*sin(t),t,0,pi)','A=(sqrt((4-@0^2+abs(4-@0^2))/2),@0)','s=Segment(A,(3,@0))','t=Segment((-x(A),@0),(-3,@0))'],
+  [['Inner radius','x(A)'],['Slice area','pi*(9-x(A)^2)'],['Volume','pi*(27-4*2+2^3/3)']],'The cavity extends as far as y = 2.');
 }
 function transforms(n,t,suffix){
  if(n===12||n===30){
@@ -86,8 +86,8 @@ function revolving(n){
   vertical('1/t',1,3,[-1.3,1.3,0,4]),vertical('sqrt((t+4)/2)',46,238,[-12,12,0,260])];
  if(n===21)return vertical('sqrt((t-5)/2)',5,10,[-2,2,4,11]);
  if(n===22)return vertical('1+sqrt(t)',1,9,[-5,5,0,10]);
- if(n===35)return vertical('sqrt(25-5*t)',0,5,[-6,6,-1,6],'max(0,4-t)');
- if(n===36)return discs('4*(x-1)/3','sqrt(max(0,(x^3-4*x)/6))',1,4,[0,5,-5,5]);
+ if(n===35)return vertical('sqrt(25-5*t)',0,5,[-6,6,-1,6],'((4-t+abs(4-t))/2)');
+ if(n===36)return discs('4*(x-1)/3','sqrt((x^3-4*x+abs(x^3-4*x))/12)',1,4,[0,5,-5,5]);
  if(n===37)return discs('4-x^2','x^(1/3)',0,1,[-.5,2,-4.5,4.5]);
  if(n===38)return discs('sqrt(11-x^2)','x^2+1',-Math.SQRT2,Math.SQRT2,[-4,4,-4,4]);
  if(n===45)return vertical('(50*t)^(1/3)',0,18,[-11,11,-1,19],'0',
@@ -97,7 +97,7 @@ function parametric(n){
  if(n===9)return discs('x*exp(-x)','x/4',0,Math.log(4),[-.2,2,-.55,.55]);
  if(n===17)return [graph('Fifth sine power',[knob('Angle',1,Math.PI)],[-.1,3.3,-.1,1.1],
   ['f(x)=sin(x)^5','P=(@0,f(@0))'],[['Power','f(@0)'],['Harmonic sum','g(@0)']],'',['g(x)=(10*sin(x)-5*sin(3*x)+sin(5*x))/16']),
-  vertical('sin(t)^2*sqrt(max(0,sin(t)))',Math.PI/4,Math.PI,[-1.2,1.2,0,3.3])];
+  vertical('sin(t)^2*sqrt(abs(sin(t)))',Math.PI/4,Math.PI,[-1.2,1.2,0,3.3])];
  if(n===20)return plane('Rotate a parametric arc',[knob('Parameter',1,2,-2)],[-5,5,-1,5],
   ['c=Curve(2*t,t^2,t,-2,2)','P=(-4,4)','Q=(4,4)','s=Segment(P,Q)','A=(2*@0,@0^2)','d=Segment(A,(-2*@0,@0^2))'],
   [['Squared radius','x(A)^2'],['Volume','pi*Integral(8*x^3,0,2)']],'Integrate the right-hand half only. Rotation already includes the reflected half.');
