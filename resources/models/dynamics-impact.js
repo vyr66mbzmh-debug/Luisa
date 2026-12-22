@@ -151,14 +151,11 @@ function walls(distance=2,v='@0',common=true){
 // velocities (v, 100w). A block encounter and a wall bounce together
 // turn the state through twice the angle between the reflection lines.
 function collisionCount(){
- const theta='atan(1/100)',k='min(@0,floor(pi/'+theta+'))';
- const turn='(2*ceil('+k+'/2)*'+theta+')';
- const v='(-1)^('+k+')*100*sin('+turn+')',w='-cos('+turn+')';
- return model('Elastic blocks and a wall',[knob('Trial collision number',0,350,0,1)],sym(115),
-  ['c=Circle((0,0),100)','P=('+v+',100*('+w+'))','u=Vector((0,0),P)'],
-  [['Collisions so far',k],['1 kg velocity','x(P)'],['10 000 kg velocity','y(P)/100'],['Kinetic energy','(x(P)^2+y(P)^2)/2']],
+ return {...model('Elastic blocks and a wall',[knob('Trial collision number',0,350,0,1)],sym(115),
+  ['c=Circle((0,0),100)','u0=0','v0=-100','P=(u0,v0)','u=Vector((0,0),P)'],
+  [['Collisions so far','n0'],['1 kg velocity','x(P)'],['10 000 kg velocity','y(P)/100'],['Kinetic energy','(x(P)^2+y(P)^2)/2']],
   'Take right as positive and the initial speed as one. Assume elastic impacts on a smooth floor. P shows the two velocities, scaling the heavy block by 100. Advance until no further collision is possible.',
-  ['l=Line((0,0),(1,100))'],true);
+  ['l=Line((0,0),(1,100))'],true),collisionMasses:[1,10000]};
 }
 function direct(n){
  switch(n){

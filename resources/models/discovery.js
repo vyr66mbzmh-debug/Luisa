@@ -8,7 +8,7 @@ export function discovery(code,title){
  const one=q=>[{label:title,desc:title,...q}];
  const model=(params,commands,bounds,features=[],readouts=[],axes=false,note='Vary one input at a time. What changes and what stays the same?')=>one({kind:'construction',params,commands,bounds,features,readouts,axes,independentAxes:axes,note});
  const param=(s,x)=>[s,x,0,Math.max(10,x*2),1];
- if(kind==='rhombus')return model([['Angle (°)',a,30,150,1]],['A=(0,0)','B=(1,0)','D=(cos(@0°),sin(@0°))','C=B+(D-A)','p=Polygon(A,B,C,D)'],[-1,2,-.5,1.5],['u=Angle(A,B,C)'],[['Adjacent angle (°)','180-@0'],['Total (°)','2*(@0+180-@0)']],false,'Start with the square. Change the angle to 60° while keeping the four sides equal.');
+ if(kind==='rhombus'&&code==='9-23')return model([['Angle (°)',a,30,150,1]],['A=(0,0)','B=(1,0)','D=(cos(@0°),sin(@0°))','C=B+(D-A)','p=Polygon(A,B,C,D)'],[-1,2,-.5,1.5],['u=Angle(A,B,C)'],[['Adjacent angle (°)','180-@0'],['Total (°)','2*(@0+180-@0)']],false,'Start with the square. Change the angle to 60° while keeping the four sides equal.');
  if(kind==='curve'){
   const deg=a.some(f=>f.includes('°'));
   const radius=deg?360:Math.max(5,Math.abs(b)*1.35);

@@ -1,6 +1,6 @@
 import {resolve} from './source.js';
 import {inputs,indices} from './inputs.js';
-import {chapter,example,supplied} from './topics.js';
+import {chapter,supplied} from './topics.js';
 import {study} from './studies.js';
 import {revisionSolids} from './revision-solids.js';
 import {curve} from './functions.js';
@@ -300,16 +300,14 @@ function fromWorksheet(t,sheet){
  }
  if(sheet==='6.0.12-1.svg'){
   const item={idx:t.idx,label:tag(t)};
-  const illustration={...item,route:'Teaching example'};
   const conversion=(scale,value,from,to)=>({...item,...study('direct',[scale,value],{
    desc:from+' to '+to,controls:['Conversion factor','Input ('+from+')'],note:'Follow the point from the input in '+from+' to the output in '+to+'.'
   })});
-  const solid=(name,dims)=>({...illustration,kind:'solid',name,dims,desc:'Rotate the solid',hideName:true});
-  const choices=[solid('Cylinder',[3,5]),conversion(.01,720,'cm','m'),{...item,...study('polygon',[5])},
-   {...illustration,...study('sector',[4,65],{desc:'Shaded region'})},solid('Cuboid',[4,3,2]),
-   conversion(1000,5.4,'kg','g'),solid('Triangular prism',[4,3,6]),{...item,...study('points',[0,0,4.2,0]),desc:'Endpoints 4.2 units apart'},
-   conversion(.001,2700,'ml','litres'),{...illustration,...study('sector',[4,120],{desc:'Measure an angle'})},
-   {...item,...study('turn',[205,90])},{...illustration,kind:'triangle',sides:[4,4,75],desc:'Compare the sides'}];
+  const choices={
+   1:conversion(.01,720,'cm','m'),2:{...item,...study('polygon',[5])},
+   5:conversion(1000,5.4,'kg','g'),7:{...item,...study('points',[0,0,4.2,0]),desc:'Endpoints 4.2 units apart'},
+   8:conversion(.001,2700,'ml','litres'),10:{...item,...study('turn',[205,90])}
+  };
   return choices[t.idx]?[choices[t.idx]]:[];
  }
  const source=transcribed(inputs[sheet]?.[t.idx],tag(t),t.idx);
@@ -362,11 +360,11 @@ function classroom(ig){
    if(waves.length)return waves.map(wave=>({kind:'wave',label,idx,wave,degrees:true,angle:angle?+angle[1]:30,desc:'y = '+wave+' x'}));
   }
   const models=[...graphs(text,label,idx),...supplied(text,label,idx)];
-  return models.length?models:example(label,p.title,code,idx);
+  return models;
  }
  if(s.original)return targets.flatMap(t=>{
   const models=fromWorksheet(t,p.sheet);
-  return models.length?models:example(tag(t),p.title,code,t.idx);
+  return models;
  });
  if(s.d){
   const d=s.d;
@@ -406,15 +404,9 @@ function extraModels(text,title){
   if(type==='Po'?v>0&&v<=30&&!b:type==='B'?v>0&&v<=250&&Number.isInteger(v)&&b&&u>0&&u<1:u>0&&Number.isFinite(u))
    out.push({kind:'distribution',label,type,params:[v,u],desc:raw.replace(/\\sim\s*/,'').replace(/\\[td]?frac(\d)(\d)/,'$1/$2').replace('^2','²')});
  }
- for(const [,a,b,c,d] of src.matchAll(/\\begin\{pmatrix\}\s*(-?\d+)\s*&\s*(-?\d+)\s*\\\\\s*(-?\d+)\s*&\s*(-?\d+)\s*\\end\{pmatrix\}/g)){
-  const m=[a,b,c,d].map(Number);
-  if(m.every(x=>Math.abs(x)<=30))out.push({kind:'matrix',label,m,shape:[[0,0],[1,0],[1,1],[0,1]],labels:'OABC',desc:'Unit square · ['+a+', '+b+' / '+c+', '+d+']',route:'Teaching example'});
- }
  const motion=src.replace(/\\[()[\]]|[$~{}]|\s/g,'');
  const impulse=motion.match(/forceof(\d+(?:\.\d+)?)N(?:isexertedonanobject)?for(\d+(?:\.\d+)?)s/i);
  if(impulse)out.push({kind:'impulse',label,desc:'Force and time',force:+impulse[1],duration:+impulse[2]});
- const energy=motion.match(/mass(?:of)?(\d+(?:\.\d+)?)kg.{0,95}?speed(?:of)?(\d+(?:\.\d+)?)ms\^-1/i);
- if(energy&&+energy[1]>0&&+energy[2]>0)out.push({kind:'energy',label,desc:'Speed and kinetic energy',mass:+energy[1],speed:+energy[2],route:'Teaching example'});
  return out;
 }
 function available(d){
@@ -440,19 +432,7 @@ function available(d){
   const exact=supplied(revision.maths.filter(text=>!/tikz|\\(?:draw|node|path|begin|end|coordinate)/.test(text)).join(' '),label)
    .filter(m=>m.type!=='sequence'||/sequence|series|nth term/i.test(revision.topic+' '+(revision.skills||[]).join(' ')));
   if(exact.length)return exact;
-  // A secondary skill such as rounding should not replace a trigonometry model.
-  const skills=(revision.skills||[]).join(' ');
-  const subject={
-   'Calculus':'tangent','Vectors':'vectors','Set language and notation':'sets',
-   'Trigonometry':'right','Advanced trigonometry':/bearing/i.test(skills)?'bearing':'triangle',
-   'Statistical measures':'data','Graphical representation of Data':/histogram|density/i.test(skills)?'histogram':'data',
-   'Geometry':/parallel lines/i.test(skills)?'angles':null,
-   'Area and perimeter':/parallel lines/i.test(skills)?'rectangle':null,
-   'Proportion':/inverse/i.test(skills)?'inverse':'direct',
-   'Circle properties':/surds|square root/i.test(skills)?'circle':null,
-   'Ratio and proportion':'ratio','Inequalities':/quadratic/i.test(skills)?'quadratic':'line'
-  }[revision.topic];
-  return subject?example(label,'',subject):example(label,revision.topic+' '+skills);
+  return [];
  }
  if(ig){
   if(ig.code==='10-41'||(!location.search.includes('practice=')&&['10-14','11-28','fm-11-18'].includes(ig.code))){
@@ -478,18 +458,14 @@ function available(d){
   const n=+slide.sourceSlide;
   const success=({2:1/6,4:1/6,5:.6,10:1/6,13:.15,14:.12,23:.5})[n];
   if(success)return [{label:parent,...study('geometric',[success,n===23?6:1])}];
-  if(n>=17&&n<=28)return [{label:parent,...study('geometric',[.5,3]),route:'Teaching example'}];
  }
  const out=math.flatMap(text=>{
   const ref=text.match(/^\s*(?:\\textbf\{|Question\s+)(\d{1,2}(?:\s*\([a-z]\))?)(?:[}\\]|\.(?!\d)|\s|$)/i);
   const label=ref?'Question '+ref[1]:parent;
   const exact=[...graphs(text,parent,undefined,'Slide text',true),...extraModels(text,parent),...supplied(text,label)];
-  if(exact.length||!ref||!unit||slide.titlePage)return exact;
-  return example(label,'',unit);
+  return exact;
  });
- if(!out.length&&unit&&!slide.titlePage&&!/^(?:chapter |course )?overview|^contents$|^references$|^credits$|^would you like \$1,000,000/i.test(title))return example(title,'',unit);
- return out.filter((m,i)=>out.findIndex(n=>n.label===m.label&&n.desc===m.desc)===i&&
-  (m.route!=='Teaching example'||!out.some(n=>n.label===m.label&&n.route!=='Teaching example')));
+ return out.filter((m,i)=>out.findIndex(n=>n.label===m.label&&n.desc===m.desc)===i);
 }
 
 export function models(d){

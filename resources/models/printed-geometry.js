@@ -16,7 +16,7 @@ function angles(part){
  if(!ns)return;
  const commands=['O=(0,0)','A=(2,0)'],params=[],features=[],terms=[];let base='A';
  ns.forEach((n,i)=>{
-  const a='(180-360/@'+i+')',name='BCD'[i];
+  const a='(180-360/@'+i+')',name='V'+(i+1);
   params.push(['Polygon '+(i+1)+' sides',n,3,12,1]);terms.push(a);
   const inset=i&&[1,3].includes(part);
   if(inset)base='A';
@@ -26,10 +26,10 @@ function angles(part){
  const beta=terms[0],gap='(360-'+terms.join('-')+')';
  let result=gap;
  if([1,3].includes(part))result=beta+'-'+terms[1];
- if(part===10){result='(180-'+gap+')/2';features.push('g=Segment(A,C)')}
+ if(part===10){result='(180-'+gap+')/2';features.push('g=Segment(A,V2)')}
  if(part>=4&&part<=7){
-  commands.push('D=Rotate(A,(360/@0)°,O)','E=Rotate(B,(-360/@0)°,O)','g=Segment(B,D)');
-  if(part>=6)commands.push('h=Segment(A,E)');
+  commands.push('V4=Rotate(O,(360/@0-180)°,A)','V5=Rotate(O,(180-360/@0)°,V1)','g=Segment(O,V4)');
+  if(part>=6)commands.push('h=Segment(O,V5)');
   result=beta+'-'+(part<6?1:part===7?4:2)+'*180/@0';
  }
  const readouts=[['x (°)',result]];

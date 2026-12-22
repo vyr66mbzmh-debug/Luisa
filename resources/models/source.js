@@ -1,3 +1,8 @@
+import {moreModels} from './year-one-more.js';
+import {groupModels} from './year-one-groups.js';
+import {bookFurther} from './book-further.js';
+import {gradientFigures} from './gradient-figures.js';
+import {yearTwoModels} from './year-two-source.js';
 import {elementary} from './year-one-algebra.js';
 import {rates} from './year-one-calculus.js';
 import {planar,spatial} from './year-one-vectors.js';
@@ -34,7 +39,9 @@ import {exercises} from './exercises.js';
 const exact=m=>m.route!=='Teaching example';
 const tag=t=>(t.colour?t.colour[0].toUpperCase()+t.colour.slice(1)+'  ':'')+t.label;
 function assigned(models,label,source,extra={}){
- return (models.length?models:[{kind:'source',label,desc:'Work on the question'}]).map(m=>({
+ // A heading or introductory direction may have no construction of its own.
+ // Keep the children's models. Never turn an empty result into a stock drawing.
+ return models.map(m=>({
   ...m, ...extra, prompt:source.replace(/<svg\b[\s\S]*?<\/svg>/g,' ').trim(), label:m.label||label
  }));
 }
@@ -55,7 +62,8 @@ function classroom(ig,previous){
   const picture=String(text).match(/<svg\b[\s\S]*?<\/svg>/)?.[0];
   const scanned=String(text).startsWith('<svg');
   const source=scanned&&exercises[code+'/'+p.ref]||String(text);
-  const further=scanned?furtherExercises(p.ref,label,source):[];
+  const group=scanned?bookFurther(p.ref,label,source,code):[];
+  const further=group.length?group:scanned?furtherExercises(p.ref,label,source):[];
   if(further.length)return assigned(further,label,source,{...extra,diagram:picture});
   const table=tableModel(extra.table,source,label);
   const change=code==='10-16'?percentages(source,label):[];
@@ -132,9 +140,18 @@ function advanced(d,previous,extract){
   const source=parts.join('\n');
   const chapter=slide.id?.match(/^p1-c(\d+)-s(\d+)$/);
   const index=Number(label.match(/^Question (\d+)/)?.[1]);
+  const numbered=slide.id?.match(/^p1-c(\d+)-s(\d+)/);
+  if(numbered){
+   const more=moreModels(+numbered[1],+numbered[2],index,source,label);
+   if(more.length)return assigned(more,label,source,{figures});
+  }
   if(chapter){
    const c=Number(chapter[1]),n=Number(chapter[2]);
-   const direct=assign(c<9?elementary(c,n,index,source):c<11?yearTrig(c,n,index,source):c===11?planar(n,index,source):rates(c,n,index,source),label);
+   if(c===12&&n===67&&index===1)return gradientFigures().map((m,j)=>{
+    const part='abcdef'[j];
+    return assigned([m],label+'('+part+')',source,{figures:['given-'+part]})[0];
+   });
+   const direct=assign(groupModels(c,n,index,source)??(c<9?elementary(c,n,index,source):c<11?yearTrig(c,n,index,source):c===11?planar(n,index,source):rates(c,n,index,source)),label);
    if(direct.length)return assigned(direct,label,source,{figures});
   }
   if(/^pure-y2-c12-/.test(slide.id)&&slide.sourceSlide>2){
@@ -143,6 +160,7 @@ function advanced(d,previous,extract){
   }
   const linked=groups.length===1?old:old.filter(m=>m.label===label);
   const parsed=parts.flatMap(t=>algebraModels(t,label));
+  const yearTwo=yearTwoModels(slide,label,source);if(yearTwo.length)return assigned(yearTwo,label,source,{figures});
   const stats=typeof slide.id==='string'?statModels(slide,label,source):[];
   const shape=shapes(source,label);
   const integrals=calculus(source,label);

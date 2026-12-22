@@ -109,7 +109,7 @@
    if(token!==request)return;
    heading.textContent=revision?'Question '+revision.number+' · '+title:ig?'Page '+ig.s.page+' · '+title:title;
    if(!frames.length)out.forEach((m,i)=>{
-    const b=add(m.label,m.route==='Teaching example'?'Illustration'+(m.desc?' · '+m.desc:''):m.desc,()=>launch(out,i,title));
+    const b=add(m.label,m.desc,()=>launch(out,i,title));
     if(m.idx!=null&&m.idx===ig?.s.active){selected=b;b.classList.add('selected')}
    });
    if(!list.childElementCount)heading.textContent='No prepared model for this page';

@@ -1,6 +1,6 @@
 import {plotProgression} from './progressions.js';
-import {question,trace} from './source-panel.js';
-let media={},image,ticket=0,mediaReady=Promise.resolve();
+import {question} from './source-panel.js';
+let media={},image;
 import {setup,construct} from './construction.js';
 import {initStudy,plotStudy} from './studies.js';
 import {curve} from './functions.js';
@@ -45,7 +45,7 @@ new ResizeObserver(fit).observe(dock);
 function choose(index){
  clearScene();active=index;q=choice[index];image=question(q,media);if(q.kind){startScene(q);return}abc=q.abc?.slice();show=false;N=8;
  $('#controls').replaceChildren();
- $('#badge').textContent=(q.route==='Teaching example'?'Illustration':'GeoGebra')+' · '+q.label;
+ $('#badge').textContent=('GeoGebra')+' · '+q.label;
  $('#note').textContent=q.note||(q.parameter?'Move '+q.parameter+' and watch the roots change.':q.linear?'Which output do you get when the input is 3?':q.points?'Show features to see the points used in the table.':q.linear?'How does changing the gradient affect the line?':'Can you predict how many times the curve meets the horizontal axis?');
  function bind(label,initial,step,lo,hi,change){
   const el=document.createElement('div');
@@ -99,7 +99,7 @@ function update(){
  $('#reveal').textContent=show?'Hide features':'Show features';
  $('#answer').innerHTML=show?latest.stats.map(([l,v,c])=>'<div><span>'+l+'</span><strong style="color:'+(c||ink)+'">'+v+'</strong></div>').join(''):'';
  const explanation=$('#explain');
- explanation.textContent=({'Worksheet working':'The worksheet is an image. This graph comes from the corresponding algebra in the teacher’s working.','Worksheet substitution':'The interpreter substitutes the constants from the worked example.','Worksheet coefficients':'The teacher’s working supplies the three coefficients.','Table of values':'The curve was fitted to three table entries and checked against every remaining value.','Teaching example':'A teacher-selected illustration is supplied for this slide.','Worked example':'The equation comes from the worked solution.','Parameter':'An unknown coefficient becomes a slider.','Slide text':'The interpreter reads the mathematical expression from the lesson.'})[q.route]||q.route;
+ explanation.textContent=({'Worksheet working':'The worksheet is an image. This graph comes from the corresponding algebra in the teacher’s working.','Worksheet substitution':'The interpreter substitutes the constants from the worked example.','Worksheet coefficients':'The teacher’s working supplies the three coefficients.','Table of values':'The curve was fitted to three table entries and checked against every remaining value.','Worked example':'The equation comes from the worked solution.','Parameter':'An unknown coefficient becomes a slider.','Slide text':'The interpreter reads the mathematical expression from the lesson.'})[q.route]||q.route;
  for(const s of [q.raw,latest.items[0]?.cmd])if(s){const code=document.createElement('code');code.textContent=s;explanation.append(code)}
  explanation.append('The graph is built in this tab. No .ggb file is created.');
  cancelAnimationFrame(raf);
@@ -123,7 +123,6 @@ const navy='#183c59',sea='#008784',berry='#b03358',gold='#b77418';
 let demo,watch,initialView;
 const controls=$('#controls'),ans=$('#answer'),eq=$('#equation'),note=$('#note'),rev=$('#reveal');
 function clearScene(){
- ticket++;
  cancelAnimationFrame(raf);clearInterval(watch);watch=null;demo=null;show=false;
  controls.hidden=false;gg.style.visibility='hidden';$('details').hidden=false;
  if(api)api.setRepaintingActive(true);
@@ -161,15 +160,9 @@ function stats(rows){
 function startScene(item){
  demo=structuredClone(item);
  controls.replaceChildren();ans.replaceChildren();eq.replaceChildren();note.textContent='';
- $('#badge').textContent=(q.route==='Teaching example'?'Illustration':({progression:'Sequences',space:'Space coordinates',source:'Drawing tools',construction:'Construction',study:'Explore',solid:'3D',circle:'Circle theorems',power:'Hundred · Circle theorems',matrix:'Matrices',distribution:'Distribution',energy:'Illustration',impulse:'Impulse',triangle:'Cosine rule',histogram:'Histogram',wave:'Trigonometry',curve:'Explore the graph',axis:'Straight lines'})[q.kind])+' · '+q.label;
+ $('#badge').textContent=(({progression:'Sequences',space:'Space coordinates',source:'Drawing tools',construction:'Construction',study:'Explore',solid:'3D',circle:'Circle theorems',power:'Hundred · Circle theorems',matrix:'Matrices',distribution:'Distribution',energy:'Illustration',impulse:'Impulse',triangle:'Cosine rule',histogram:'Histogram',wave:'Trigonometry',curve:'Explore the graph',axis:'Straight lines'})[q.kind])+' · '+q.label;
  $('details').hidden=true;$('#fallback').textContent='Opening GeoGebra…';
  $('#connection').textContent=offline?'Reconnect for GeoGebra':'';
- if(item.kind==='source'){
-  demo.mode=0;
-  switcher(['Angle','Normal','Circle'],0,i=>{demo.mode=i;drawSoon()});
-  note.textContent='Drag A, B and C onto the drawing. Measurements apply only to the drawing. Use the printed values for your calculation.';
-  rev.textContent='Show measurements';
- }
  if(custom(item.kind))initConstruction();
  if(item.kind==='solid')initSolid();
  if(item.kind==='space'){
@@ -185,7 +178,6 @@ function startScene(item){
 }
 function toggleScene(){
  show=!show;
- if(q.kind==='source'){rev.textContent=show?'Hide measurements':'Show measurements';drawSoon()}
  if(custom(q.kind)){rev.textContent=show?'Hide features':'Show features';drawSoon()}
  for(const row of controls.querySelectorAll('[data-derived]'))row.hidden=!show;
  if(q.kind==='space'){rev.textContent=show?'Hide distances':'Show distances';drawSoon()}
@@ -205,14 +197,7 @@ function drawScene(){
    solidPlot()
   }else{
    let axes=q.axes===true||q.kind==='matrix'||q.type!=='bag'&&['study','histogram','wave','curve','axis','distribution','energy','impulse'].includes(q.kind);api.setAxesVisible(axes,axes);api.setGridVisible(axes);
-   const stamp=++ticket;
-   mediaReady=Promise.resolve();
-   if(q.kind==='source'){
-    const current=()=>stamp===ticket;
-    mediaReady=trace(api,image,q.box,demo.mode,show,stats,colour,current).catch(e=>{
-     if(current()){$('#connection').textContent='Could not load the question';console.error(e)}
-    });
-   }else if(custom(q.kind))drawConstruction();else if(axes)matrixPlot();else if(q.kind==='power')powerPlot();else circlePlot();
+   if(custom(q.kind))drawConstruction();else if(axes)matrixPlot();else if(q.kind==='power')powerPlot();else circlePlot();
   }
   $('#connection').textContent='GeoGebra · '+(q.kind==='solid'?'3D':'Live');
   fit();gg.style.visibility='visible'
@@ -446,7 +431,7 @@ function initCircle(){
  if(demo.derived&&type!=='diameter'){
   const row=controls.lastElementChild;row.dataset.derived='';row.hidden=true;
  }
- if(q.route==='Teaching example')note.textContent='Theorem illustration. '+note.textContent;
+
  const cap=document.createElement('div');cap.className='keys';cap.innerHTML='<span style="color:'+sea+'">Drag the teal point'+(['cyclic','same'].includes(type)?'s':'')+'</span>';controls.append(cap)
 }
 function circlePlot(){

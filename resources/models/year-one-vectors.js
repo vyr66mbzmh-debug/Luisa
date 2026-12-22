@@ -18,7 +18,7 @@ export function planar(n,q,t){
   case 25:case 26:return sketch('Parallelogram intersections',[...oa,'C=A+(B-O)','p=Polygon(O,A,C,B)','l=Segment(O,C)',...(n===25?['m=Segment(A,B)']:['Q=O+1/3*(A-O)','m=Segment(B,Q)'])],['X=Intersect(l,m)']);
   case 28:return sketch('Equal consecutive vectors',['W=(0,0)','X=(@0,0)','Y=(4,@1)','Z=Y+(Y-X)','s=Segment(X,Z)','u=Vector(W,X)','v=Vector(W,Y)','w=Vector(W,Z)']);
   case 29:return sketch('Three midpoints',[...oa,'p=Polygon(O,A,B)','P=Midpoint(O,A)','Q=Midpoint(A,B)','R=Midpoint(O,B)'],['u=Polygon(P,Q,R)']);
-  case 30:return sketch('Parallel through M',[...oa,'p=Polygon(O,A,B)','M=O+2/3*(A-O)','l=ParallelLine(M,Line(O,B))','N=Intersect(l,Line(A,B))']);
+  case 30:return sketch('Parallel through M',[...oa,'p=Polygon(O,A,B)','M=O+2/3*(A-O)','l=Line(M,Line(O,B))','N=Intersect(l,Line(A,B))']);
   case 31:return sketch('Division in the square',['O=(0,0)','A=(@0,0)','B=(@0,@0)','C=(0,@0)','s=Polygon(O,A,B,C)','M=Midpoint(O,A)','Q=B+1/4*(C-B)','l=Segment(A,C)','m=Segment(M,Q)'],['P=Intersect(l,m)'],[knob('Side',5,1,8)]);
   case 32:return sketch('Collinearity',['O=(0,0)','P=(@0,0)','Q=(1,@1)','t=Polygon(O,P,Q)','R=P+1/3*(Q-P)','S=O+3*(R-O)','T=O-(Q-O)','s=Segment(O,S)'],['l=Line(S,T)']);
   case 33:return sketch('Intersecting cevians',['O=(0,0)','A=(7,0)','B=(1,5)','C=O+@0*(A-O)+@1*(B-O)','t=Polygon(O,A,B)','l=Line(A,C)','m=Line(B,C)','P=Intersect(m,Line(O,A))','Q=Intersect(l,Line(O,B))'],['R=O+1/(@0+@1)*(C-O)'],[knob('α',.3,.05,.45,.01),knob('β',.4,.05,.45,.01)]);

@@ -25,6 +25,17 @@ export function setup(d,control){
  }
 }
 export function construct(d,{api,colour,show,stats,fmt,sea,navy,berry,gold}){
+ if(d.collisionMasses){
+  const [light,heavy]=d.collisionMasses;
+  const scale=Math.sqrt(heavy/light),theta=Math.atan(1/scale);
+  const count=Math.min(Math.round(d.params[0][1]),Math.ceil(Math.PI/theta)-1);
+  const turn=2*Math.ceil(count/2)*theta;
+  const state={u0:((-1)**count)*scale*Math.sin(turn),v0:-scale*Math.cos(turn)};
+  d={...d,commands:['n0='+count,...d.commands.map(c=>{
+   const key=c.split('=')[0];
+   return Object.hasOwn(state,key)?key+'='+state[key].toFixed(12):c;
+  })]};
+ }
  const bounds=d.bounds;
  if(!bounds?.every(Number.isFinite)||bounds[1]<=bounds[0]||bounds[3]<=bounds[2])throw Error('Invalid window');
  // Keep equal units on both axes so circles and angles retain their geometry.

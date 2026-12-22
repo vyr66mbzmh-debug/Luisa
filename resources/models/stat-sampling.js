@@ -1,3 +1,4 @@
+import {discussion} from './sampling-choices.js';
 import {chart,control} from './stat-tools.js';
 import {data,grouped} from './stat-data.js';
 
@@ -28,6 +29,7 @@ function ranges(values,name){
 }
 export function sampleModels(group,n,s){
  if(group!=='a1')return;
+ const prompt=discussion(n,s);if(prompt)return prompt;
  switch(n){
  case 5:return data([0,1],[1,4]);
  case 7:return data([320,260,240,180]);
