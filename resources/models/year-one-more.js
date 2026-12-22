@@ -332,7 +332,7 @@ function proofs(n,t){
  if(n===31)return [graph('Sum of five digits',[4,7,2,3,1].map((d,i)=>integer('Digit '+(i+1),d,9,i?0:1)),[0,46,-2,2],
   ['P=(@0+@1+@2+@3+@4,0)','l: x=43','h: x=39'],[['Digit sum','x(P)']]),
   graph('Distribute the deficit from 99999',[integer('Target sum',43,45,37)],[36,46,-10,525],
-   ['f(x)=nCr(49-x,4)','l: x=@0'],[['Deficit','45-@0'],['Arrangements','nCr(49-@0,4)']],
+   ['f(x)=(49-x)*(48-x)*(47-x)*(46-x)/24','l: x=@0'],[['Deficit','45-@0'],['Arrangements','nCr(49-@0,4)']],
    'For a deficit of at most eight, distributing it over five positions keeps every digit valid.',['s=Sequence((j,f(j)),j,37,45)','P=(@0,f(@0))'])];
  if(n===32)return [graph('Parity of a product',[integer('n',2,10,-10)],[-11,11,-2,115],['f(x)=x^2+x','P=(@0,f(@0))'],[['Remainder on division by two','f(@0)-2*floor(f(@0)/2)']],evidence),
   graph('Search for a composite value',[integer('n',1,50),integer('Trial divisor',2,50,2)],[-2,52,-50,2550],['f(x)=x^2-x+41','P=(@0,f(@0))'],
@@ -373,6 +373,16 @@ function row(n,r,a=1,b=1,title='Coefficient row'){
 const pascal=(n,r)=>graph('Add neighbouring entries',[integer('Upper row n',n,10,2),integer('Index r',r,10,1)],[-1,12,-.05,.65],
  ['u=Sequence((j,nCr(@0,j)/2^@0),j,0,@0)','l: x=@1'],[['From 1','nCr(@0,@1)'],['From x','nCr(@0,@1-1)'],['Next row','nCr(@0+1,@1)']],
  'Choose r at most n and compare successive rows. Heights are divided by each row sum.',['v=Sequence((j,nCr(@0+1,j)/2^(@0+1)),j,0,@0+1)']);
+const arrangements=a=>graph('Arrangements',[integer('Objects',a,6)],[-1,7,-5,145],['f(x)=x!','P=(@0,f(@0))'],[['Factorial','f(@0)']]);
+function factorialRatio(n,r){
+ return graph('Choose using factorials',[integer('Selection size',r,n)],[-1,n+1,-2,n+2],
+  ['l: x+y='+n,'P=(@0,'+n+'-@0)'],[['Upper factorial',n+'!'],['Selected','(@0)!'],['Remaining','('+n+'-@0)!'],['Ratio',n+'!/((@0)!*('+n+'-@0)!)']],
+  'The two coordinates give the factorial arguments in the denominator.');
+}
+const symmetry=(n,r)=>graph('Complementary selections',[integer('Row n',n,20,1),integer('Index r',r,20)],[-1,21,-.04,.55],
+ ['s=Sequence((j,nCr(@0,j)/2^@0),j,0,@0)','P=(@1,nCr(@0,@1)/2^@0)'],
+ [['Selected','nCr(@0,@1)'],['Complement','nCr(@0,@0-@1)']],
+ 'Choose r no larger than n. Heights are divided by the row sum.',['Q=(@0-@1,nCr(@0,@0-@1)/2^@0)','l: x=@0/2']);
 function binomials(n,q){
  if(n===2){
   const two=(f,g)=>graph('Expand with two variables',[xParam(1),vary('y',2)],[-5,5,-10,100],['f(x)='+f,'P=(@0,f(@0))'],
@@ -386,7 +396,9 @@ function binomials(n,q){
   return graph('Powers of a + b',[vary('a',1,3),vary('b',.5,3)],[-3.5,3.5,-5,25],['f(x)=(@0+x)^'+i,'P=(@1,f(@1))'],[...c.map((v,j)=>['Coefficient of b^'+j,v]),['Value','g(@1)']],
    'The horizontal axis represents b.',['g(x)='+polynomial(c)]);
  });
- if(n===5)return [row(4,1,2,1),expansion(4,2,1)];
+ if(n===5)return [model('Rows of Pascal’s triangle',[integer('Selected row',3,5)],[-4,4,-6,1],
+  Array.from({length:6},(_,i)=>Array.from({length:i+1},(_,j)=>'t'+i+j+'=Text(nCr('+i+','+j+'),('+(j-i/2)+','+(-i)+'))')).flat().concat('s=Segment((-3,-@0-0.15),(3,-@0-0.15))')),
+  row(4,1,2,1),expansion(4,2,1)];
  if(n===6)return expansion(4,2,3);
  if(n===7)return expansion(3,1,-2);
  if(n===8)return coefficient(5,2,'-x',2,'c',2,'720');
@@ -402,11 +414,13 @@ function binomials(n,q){
  if(n===13)return graph('Positive integer pairs',[integer('y',2,512,1)],[-20,1080,-20,550],
   ['l: (x+2*y)=2^10','P=(2^10-2*@0,@0)'],[['x','x(P)'],['Expanded cube','x(P)^3+6*x(P)^2*@0+12*x(P)*@0^2+8*@0^3'],['Target','2^30'],['Number of positive pairs','2^9-1']],
   'Both coordinates must be strictly positive.',['A=(2^10-2,1)','B=(2,2^9-1)']);
- if(n===14)return [graph('Arrangements',[integer('Objects',3,7)],[-1,8,-1,130],['f(x)=x!','P=(@0,f(@0))'],[['Factorial','f(@0)']]),row(10,4)];
+ if(n===14)return [arrangements(3),row(10,4)];
+ if(n===15)return [arrangements(5),factorialRatio(5,3),arrangements(0),...[1,0,2,18].map(r=>factorialRatio(20,r))];
  if(n===16)return [row(4,1),row(20,1,3,1)];
  if(n===17)return pascal(3,2);
  if(n===18)return [[50,13],[35,17]].map(([m,r])=>graph('Missing factorial',[integer('Trial value',5,m)],[-1,m+1,-2,m+3],
   ['l: x+y='+m,'P=('+(m===50?r:m-r)+',@0)'],[['Required value',String(m===50?m-r:r)],['Choose','nCr('+m+','+r+')']],'The two lower factorial arguments sum to the upper argument.'));
+ if(n===19)return [symmetry(10,3),symmetry(14,5)];
  if(n===20)return row(5,2);
  if(n===21)return expansion(10,1,3,3,.05,.2);
  if(n===22)return expansion(7,2,-1/3,2);
