@@ -8,7 +8,7 @@ function pageSwipe(move) {
   let last=-Infinity, total=0, used=false;
   return event => {
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||
-       document.querySelector('dialog[open],iframe[role="dialog"],#luisa-picker:not([hidden]),.ink-active,.resources[open]')||
+       document.querySelector('dialog[open],iframe[role="dialog"],#luisa-picker:not([hidden]),.ink-active,.resources[open],.luisa-model-menu,.luisa-model-expanded')||
        Math.abs(event.deltaX)<=1.5*Math.abs(event.deltaY))return;
     const now=performance.now();
     if(now-last>280){total=0;used=false}

@@ -2851,7 +2851,7 @@
   select.onchange=()=>{go(select.selectedIndex);select.blur();};
   let lastSwipe=-Infinity;
   const wheelPage=window.LUISA_NAVIGATION.pageSwipe(nav);
-  document.addEventListener('wheel',wheelPage,{passive:false});
+  document.addEventListener('wheel',wheelPage,{capture:true,passive:false});
   main.onclick=e=>{
     if(e.target.closest('.lab button,.lab select,.lab label,.lab input,.lab-graph')||performance.now()-lastSwipe<420)return;
     const cell=e.target.closest('[data-q]');

@@ -446,6 +446,27 @@ class CourseEntrance(unittest.TestCase):
                 swipe(1, 1)
                 swipe(-1, 0)
 
+    def test_swipe_over_controls_and_non_cancelable_momentum(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        for topic in ('9-28','9-13','rev-01'):
+            with self.subTest(topic=topic):
+                page.goto(self.base + 'igcse/' + topic + '/index.html')
+                target = '#question' if topic == 'rev-01' else '#slide-select'
+                page.wait_for_selector(target + ' option', state='attached')
+                result = page.evaluate("""selector=>{
+                    const control=document.querySelector(selector);
+                    const start=control.selectedIndex;
+                    const send=(deltaX, cancelable)=>control.dispatchEvent(
+                        new WheelEvent('wheel',{deltaX,cancelable,bubbles:true}));
+                    control.addEventListener('wheel',e=>e.stopPropagation());
+                    const cancelled=!send(12,true);
+                    send(38,false);
+                    send(85,false);
+                    return [cancelled,control.selectedIndex-start];
+                }""",target)
+                self.assertEqual(result,[True,1])
+
     def test_a_level_fallback_respects_account_access(self):
         html = (ROOT / 'courses/index.html').read_text()
         for modules, expected in [('skill', 'by-skill.html'), ('courses', None)]:

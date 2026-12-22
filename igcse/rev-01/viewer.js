@@ -531,7 +531,7 @@ for(const example of examples)for(const part of example.parts){
       if(!e.repeat&&i>=0)showPart(i);
     }
   });
-  document.addEventListener('wheel',window.LUISA_NAVIGATION.pageSwipe(go),{passive:false});
+  document.addEventListener('wheel',window.LUISA_NAVIGATION.pageSwipe(go),{capture:true,passive:false});
   const main = document.querySelector('main');
   let start;
   main.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;},{passive:true});
