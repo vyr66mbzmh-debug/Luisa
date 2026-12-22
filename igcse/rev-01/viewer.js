@@ -55,7 +55,7 @@ const tex=String.raw;
 const math=expression=>katex.renderToString(expression,{throwOnError:true,strict:'error',output:'htmlAndMathml',trust:false});
 const red=code=>'<span class="red">'+math(tex`\mathrm{${code}}`)+'</span>';
 function typeset(text){
- return text.split('$').map((piece,i)=>i%2?math(piece):piece.replace(/\[(B[12]|A1|M1)\]/g,(_,c)=>red(c))).join('');
+ return text.split(/(?<!\\)\$/).map((piece,i)=>i%2?math(piece):piece.replace(/\[(B[12]|A1|M1)\]/g,(_,c)=>red(c))).join('');
 }
 const examples=[
 {paper:'June 2018 · Paper 1 · Question 14',parts:[
@@ -99,6 +99,8 @@ for(const example of examples)for(const part of example.parts){
       '(c) The difference approaches its upper bound as $e$ approaches $17.5$ from below with $f=9.35$ [M1]. $17.5-9.35=8.15$ [A1]']
   };
   const finalSteps={
+    'B06-1-16':tex`$\mathord{\$}62\,500\times100=\mathord{\$}6\,250\,000$ [A1]`,
+    'B10-1-07':'78 to 2 significant figures [A1]',
     'B08-2-19':'$2(13+19.5)=65$ cm [A1]',
     'B08-3-01':tex`$5.5\times10^7$ [A1]`,
     'B08-3-13':tex`$3.2\times10^{125}$ [A1]`,
@@ -194,7 +196,12 @@ for(const example of examples)for(const part of example.parts){
       const [, , ,from,to,m,codes]=part;
       const row=document.createElement('div');
       row.className='working-row';
-      const split=sharedLines[current.id]?.[i];
+      // The two printed lines overlap vertically in the unmarked arc exercise.
+      const arc=current.id==='B06-4-01'&&i>=12?[
+        tex`(m) The fence runs along both straight sides and the arc. Its length is $30+\tfrac{130}{360}\times30\pi$ metres. The cost is $\pounds 18.99\times(30+\tfrac{130}{360}\times30\pi)\approx\boxed{\pounds 1216.00}$ to the nearest penny.`,
+        tex`(n) One sweep covers $\tfrac{15}{360}\times2\pi(48)=4\pi$ cm. In 60 seconds there are 30 complete cycles, each containing two sweeps. The distance is $60\times4\pi=240\pi$ cm, about $\boxed{7.54\text{ m}}$.`
+      ][i-12]:null;
+      const split=arc||sharedLines[current.id]?.[i];
       if(split)row.innerHTML=typeset(split);
       else draw(row,card('s',from,to).replaceAll('#966e14','#ba152c'),'Working · '+label(part));
       if(i===parts.length-1&&finalSteps[current.id])row.insertAdjacentHTML('beforeend',typeset(finalSteps[current.id]));

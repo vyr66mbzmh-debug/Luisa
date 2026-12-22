@@ -120,6 +120,54 @@ class CourseEntrance(unittest.TestCase):
         frame.locator('#next').click()
         self.assertEqual(slider.input_value(), '15')
 
+        slider.evaluate("""s=>{s.value=-120;s.dispatchEvent(new Event('input',{bubbles:true}))}""")
+        for expected in ('-120', '0'):
+            page.click('#next')
+            page.click('#previous')
+            frame.locator('#slider').wait_for()
+            self.assertEqual(frame.locator('#slider').input_value(), expected)
+            self.assertEqual(frame.locator('#range').input_value(), '720')
+            self.assertEqual(frame.locator('[data-mode=tan]').get_attribute('aria-pressed'), 'true')
+            page.click('#clear')
+
+    def test_lesson_anchor_survives_regrouping(self):
+        page = self.browser.new_page(viewport={'width': 820, 'height': 1180})
+        self.addCleanup(page.close)
+        lesson = self.base + 'igcse/10-7/index.html'
+        def owner_page(route):
+            response = route.fetch()
+            html = response.text().replace('</head>', '<meta name="igcse-access" content="owner" data-classes="R9" data-scope="public"></head>')
+            route.fulfill(response=response, body=html)
+        page.route(lesson + '*', owner_page)
+        page.goto(lesson + '?page=3')
+        title = page.locator('#slide-select option:checked').inner_text()
+        self.assertIn('p. 3', title)
+        page.set_viewport_size({'width': 1366, 'height': 768})
+        page.goto(lesson)
+        self.assertEqual(page.locator('#slide-select option:checked').inner_text(), title)
+        page.click('#more')
+        page.locator('a[href*="practice="]').first.click()
+        page.set_viewport_size({'width': 820, 'height': 1180})
+        page.click('#pupil')
+        self.assertEqual(page.locator('#slide-select option:checked').inner_text(), title)
+
+    def test_frequency_tables_reveal_only_the_blank_cells(self):
+        page = self.browser.new_page()
+        self.addCleanup(page.close)
+        for topic, sheet, count in [('10-19', '4.2.01', 45), ('10-19', '4.2.03', 25), ('9-55', '5.2.10', 54)]:
+            with self.subTest(sheet=sheet):
+                page.goto(self.base + f'igcse/{topic}/index.html?practice={sheet}')
+                if page.locator('#view').inner_text() == 'Full':
+                    page.click('#view')
+                answer = page.locator('.field .in-answer')
+                self.assertEqual(answer.count(), 0)
+                page.click('#next-step')
+                self.assertEqual(answer.count(), int(sheet == '5.2.10'))
+                page.click('#all')
+                self.assertEqual(answer.count(), count)
+                page.click('#clear')
+                self.assertEqual(answer.count(), 0)
+
     def test_part_reveals_keep_their_original_diagrams(self):
         page = self.browser.new_page()
         self.addCleanup(page.close)
