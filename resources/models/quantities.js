@@ -11,7 +11,7 @@ function weighted(values,counts){
   features:['u: x='+average],readouts:[['Number of observations',n],['Total',sum],['Mean',average]],note:'The height at each value shows its frequency. Move a frequency to see how the balance point changes.'};
 }
 function quantities(t){
- const bag=t.match(/(\d+) red(?: counters)? and (\d+) (green|blue) (?:beads|counters|balls)/i);
+ const bag=t.match(/(\d+) red(?: counters)? and (\d+) (green|blue) (?:beads|counters|balls|tokens)/i);
  if(bag&&/replacement/i.test(t)){
   const blue=bag[3].toLowerCase()==='blue';
   return study('bag',[+bag[1],+bag[2],/with replacement/i.test(t)?1:0],{controls:['Red',blue?'Blue':'Green','Replacement'],outcomes:blue?'RB':'RG'});

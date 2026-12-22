@@ -1,3 +1,5 @@
+import {dynamics} from './dynamics.js';
+import {fromDiagram} from './diagrams.js';
 import {loci} from './loci.js';
 import {sequences} from './progressions.js';
 import {percentages,tableModel} from './comparisons.js';
@@ -20,7 +22,7 @@ const exact=m=>m.route!=='Teaching example';
 const tag=t=>(t.colour?t.colour[0].toUpperCase()+t.colour.slice(1)+'  ':'')+t.label;
 function assigned(models,label,source,extra={}){
  return (models.length?models:[{kind:'source',label,desc:'Work on the question'}]).map(m=>({
-  ...m, ...extra, prompt:source.split('<svg')[0].trim(), label:m.label||label
+  ...m, ...extra, prompt:source.replace(/<svg\b[\s\S]*?<\/svg>/g,' ').trim(), label:m.label||label
  }));
 }
 function classroom(ig,previous){
@@ -44,7 +46,8 @@ function classroom(ig,previous){
   const change=code==='10-16'?percentages(source,label):[];
   const sequence=sequences(source,label,code);
   const compass=code==='11-32'?loci(source,label):[];
-  const context=compass.length?compass:sequence.length?sequence:table.length?table:change.length?change:wordProblem(source,label);
+  const scene=fromDiagram(code,s.page,label,source.replace(/<svg[\s\S]*?<\/svg>/g,' '),picture);
+  const context=scene.length?scene:compass.length?compass:sequence.length?sequence:table.length?table:change.length?change:wordProblem(source,label);
   const given=context.length?context:namedGivens(ig,label,source);
   const old=previous.filter(m=>m.label===label);
   const trig=trigonometry(source,label,true);
@@ -109,7 +112,8 @@ function advanced(d,previous,extract){
   const radius=/^core-pure-2-c05/.test(slide.id)?polar(source,label):[];
   const motion=mechanics(slide,label,source);const family=relations(source,label);
   const sequence=sequences(source,label,slide.id);
-  const out=stats.length?stats:sequence.length?sequence:motion.length?motion:radius.length?radius:vector.length?vector:shape.length?shape:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
+  const current=typeof slide.id==='string'?dynamics(slide,label,source):[];
+  const out=current.length?current:stats.length?stats:sequence.length?sequence:motion.length?motion:radius.length?radius:vector.length?vector:shape.length?shape:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
   return assigned(out.filter((m,i)=>out.findIndex(n=>n.desc===m.desc&&n.label===m.label)===i),label,source,{figures});
  });
 }

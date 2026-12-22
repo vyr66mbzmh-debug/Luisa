@@ -18,7 +18,7 @@ export function question(q,media){
  host.replaceChildren();host.hidden=false;
  const url=q.sheet?media.sheet:q.book?media.book:q.diagram?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(q.diagram):media.figures?.[0];
  let image=null;
- if(q.prompt&&!q.sheet&&!q.book&&!q.diagram)textBlock(host,q.prompt);
+ if(q.prompt&&!q.sheet&&!q.book&&!q.diagram?.includes('class="source"'))textBlock(host,q.prompt);
 
  if(q.table){
   const table=el('table');

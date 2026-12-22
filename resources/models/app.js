@@ -305,7 +305,13 @@ function solidPlot(){
  };
  const block=(w,l,h,cx,cz,col)=>prism([[cx-w/2,cz-h/2],[cx+w/2,cz-h/2],[cx+w/2,cz+h/2],[cx-w/2,cz+h/2]],l,0,col);
  if(name==='Cuboid'){
-  block(x,y,z,0,0,sea);size=Math.hypot(x,y,z);V=x*y*z;S=2*(x*y+x*z+y*z)
+  if(demo.mast){
+   const a=point(-x/2,-y/2,-z/2),b=point(x/2,-y/2,-z/2),t=point(-x/2,-y/2,z/2);
+   paint('Polygon('+[a,b,point(x/2,y/2,-z/2),point(-x/2,y/2,-z/2)].join(',')+')');
+   paint('Segment('+a+','+t+')',navy);paint('Segment('+b+','+t+')',gold);
+   extra.push(['Elevation from B',fmt(Math.atan2(z,x)*180/pi,3)+'°']);
+  }else block(x,y,z,0,0,sea);
+  size=Math.hypot(x,y,z);V=x*y*z;S=2*(x*y+x*z+y*z)
  }else if(name==='Pyramid'){
   const base=[[-x,-y],[x,-y],[x,y],[-x,y]].map(([a,b])=>point(a/2,b/2,-z/2));
   paint('Pyramid(Polygon('+base.join(',')+'),'+point(0,0,z/2)+')');
@@ -390,9 +396,16 @@ function solidPlot(){
   }
   if(show){paint('Segment('+a+','+r+')',gold);paint('Segment('+a+','+b+')',navy);if(cone)paint('Segment('+r+','+b+')',berry)}
  }
+ if(demo.diagonal){
+  const pyramid=name==='Pyramid',run=Math.hypot(x,y)/(pyramid?2:1);
+  const a=point(x/2,y/2,-z/2),b=point(pyramid?0:-x/2,pyramid?0:-y/2,-z/2),c=point(pyramid?0:-x/2,pyramid?0:-y/2,z/2);
+  paint('Segment('+a+','+c+')',berry);
+  if(show)paint('Polygon('+[a,b,c].join(',')+')',gold,.48);
+  extra.push(['Horizontal run',fmt(run,4)+' '+u],['Sloping length',fmt(Math.hypot(run,z),4)+' '+u],['Elevation',fmt(Math.atan2(z,run)*180/pi,3)+'°']);
+ }
  const t=size*(name.includes('prism')?.416:.47);
  api.evalCommand('ZoomIn('+[-t,-t,-t,t,t,t].join(',')+')');rotateView();
- stats(show?[...extra,['Volume',fmt(V,3)+' '+u+'³',sea],['Surface area',fmt(S,3)+' '+u+'²']]:[])
+ stats(show&&demo.diagonal?extra:show?[...extra,['Volume',fmt(V,3)+' '+u+'³',sea],['Surface area',fmt(S,3)+' '+u+'²']]:[])
 }
 function initCircle(){
  const type=q.type;
