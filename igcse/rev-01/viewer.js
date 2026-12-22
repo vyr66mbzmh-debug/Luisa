@@ -3,9 +3,12 @@
   const el = id => document.getElementById(id);
   const status = el('status');
   const records = JSON.parse(el('revision-data').textContent);
+  const locations = JSON.parse(el('locations').textContent);
+  const formulae = JSON.parse(el('revision-maths').textContent);
+  for(const q of records)q.skills.push(...(locations[q.id].extraSkills||[]));
   const items = new Map(records.map(item => [item.id,item]));
   const topic = el('topic'), skill = el('skill'), question = el('question');
-  const modal = document.querySelector('dialog');
+  const modal = el('large').closest('dialog');
   const sequence = new Set();
   let current, filtered, inSequence = false, bookmark, isScheme = false;
   const packed = Uint8Array.from(atob(el('artwork').textContent), c => c.charCodeAt(0));
@@ -32,24 +35,20 @@
     const image = document.createElement('img');
     image.alt = alt;
     image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    const box = svg.match(/viewBox="([^"]+)"/)[1].split(' ');
+    image.style.aspectRatio=box[2]+' / '+box[3];
     image.onclick = () => enlarge(image);
     host.replaceChildren(image);
   }
   function card(which,from=0,to=current[which][1][3]) {
     const [key,source] = current[which];
-    const box=[source[0],source[1]+from,source[2],to-from];
-    return pages[key].replace(/width="[^"]+" height="[^"]+" viewBox="[^"]+"/,
+    const box=layout.crop ? [46.5,source[1]+from,502,to-from] : [source[0],source[1]+from,source[2],to-from];
+    let art=pages[key];
+    // In the approved reference these totals move from the title to the printed lines.
+    if(which==='q'&&layout.crop)art=art.replace(/<use [^>]*transform="matrix\([^"]*,([\d.]+),([\d.]+)\)" fill="#966e14"\/>/g,
+      (tag,x,y)=>Number(x)>300&&Math.abs(Number(y)-source[1]-17.5)<2?'':tag);
+    return art.replace(/width="[^"]+" height="[^"]+" viewBox="[^"]+"/,
       'width="'+box[2]+'" height="'+box[3]+'" viewBox="'+box.join(' ')+'"');
-  }
-  function table() {
-    let top = 0;
-    const images = current.rows.map(([width,height,data]) => {
-      const size = Math.min(1400,width), h = height*size/width;
-      const image = '<image x="'+((1400-size)/2)+'" y="'+top+'" width="'+size+'" height="'+h+'" href="data:image/png;base64,'+data+'"/>';
-      top += h+12;
-      return image;
-    });
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="'+top+'" viewBox="0 0 1400 '+top+'">'+images.join('')+'</svg>';
   }
 const tex=String.raw;
 const math=expression=>katex.renderToString(expression,{throwOnError:true,strict:'error',output:'htmlAndMathml',trust:false});
@@ -88,6 +87,39 @@ for(const example of examples)for(const part of example.parts){
   // Some printed solutions share a line. Split these before rendering so the
   // teacher can select either part without disclosing its neighbour.
   const sharedLines={
+    'B12-1-17':[
+      '(a)(i) Draw the vertical line at $1.5$ [B1].',
+      '(a)(ii) Draw the diagonal through $(0,0)$ and $(7,7)$ [B1].',
+      '(a)(iii) Draw the line through $(0,6)$ and $(6,0)$ [B1].'],
+    'B13-1-13':[
+      '(a)(i) Shift 4 right to $(7,-4)$ [B1].',
+      '(a)(ii) Triple the height to get $(3,-12)$ [B1].',
+      '(a)(iii) Double the horizontal coordinate to get $(6,-4)$ [B1].'],
+    'B13-1-14':[
+      '(a)(i) Add 5 to the height, giving $(-6,1)$ [B1].',
+      '(a)(ii) Divide the horizontal coordinate by 3 to get $(-2,-4)$ [B1].'],
+    'B13-1-24':[
+      '(a)(i) Shift right 5 to $(9,3)$ [B1].',
+      '(a)(ii) Multiply the height by 3 to obtain $(4,9)$ [B1].'],
+    'B13-1-27':[
+      '(a)(i) Shift 4 left to $(0,6)$ [B1].',
+      '(a)(ii) Halve the horizontal coordinate to get $(2,6)$ [B1].'],
+    'B13-1-31':[null,
+      '(b)(i) $2x=4$, so the minimum is $(2,5)$ [B1].',
+      '(b)(ii) Subtract 7 from the minimum height. $(4,-2)$ [B1].'],
+    'B13-1-33':[
+      '(a)(i) Move 3 left to $(-12,15)$ [B1].',
+      '(a)(ii) Divide the height by 3 to give $(-9,5)$ [B1].'],
+    'B13-1-34':[
+      '(a)(i) Shift left 3 to $(0,5)$ [B1].',
+      '(a)(ii) Double the height to get $(3,10)$ [B1].',
+      '(a)(iii) Divide the horizontal coordinate by 3 to get $(1,5)$ [B1].'],
+    'B13-3-12':[
+      '(a)(i) Subtract 3 from the height to obtain $(-3,-1)$ [B1].',
+      '(a)(ii) $x/2=-3$ gives $x=-6$, so the image is $(-6,2)$ [B1].'],
+    'B09-1-13':[null,
+      tex`(b)(i) Measure from $P$ to the hall, about 7.7 cm. Multiply by 20 for the real distance [B1]. $7.7\times20=154$ metres.`,
+      tex`(b)(ii) The hall lies about $28^\circ$ west of north from $P$. Measure clockwise, $360^\circ-28^\circ=332^\circ$ [B1].`],
     'B10-1-02':[
       tex`Half of 0.01 kg is 0.005 kg. (a) $2.75-0.005=2.745$ kg [B1].`,
       tex`Half of 0.01 kg is 0.005 kg. (b) $2.75+0.005=2.755$ kg [B1].`,
@@ -112,21 +144,48 @@ for(const example of examples)for(const part of example.parts){
     'B09-3-07':'$22$ [A1]',
     'B09-3-21':'Since $k^2+k$ is an integer, the square is one more than a multiple of 4, giving remainder 1 [A1].'
   };
+  // Most grids have a continuous vertical rule between working and credit.
+  // Stack the two cells in criteria view. Original grid keeps their printed order.
   function gridRows(entry,i){
-    // Boundaries are measured in the original consecutive scans, before scaling.
-    const start=layout.grid[i],end=layout.grid[i+1];
+    const grid=layout.grid, start=grid[i]||0;
+    const end=grid[i+1]??Infinity;
+    const joint=layout.attachment;
     let offset=0;
-    for(const [w,h,data] of current.rows){
-      const y=Math.max(0,start-offset),height=Math.min(h,end-offset)-y;
+    current.rows.forEach(([w,h,data],index)=>{
+      const top=offset;
       offset+=h;
-      if(height<=0)continue;
-      const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+height+'" viewBox="0 '+y+' '+w+' '+height+'"><image width="'+w+'" height="'+h+'" href="data:image/png;base64,'+data+'"/></svg>';
-      const crop=document.createElement('div');
-      draw(crop,svg,'Mark scheme · '+label(parts[i]));
-      entry.append(crop);
-    }
+      let y=Math.max(0,start-top),bottom=Math.min(h,end-top);
+      if(index&&joint){
+        if(i!==joint[0]||!joint.every(j=>opened.has(j)))return;
+        y=0;bottom=h;
+      }
+      if(layout.sharedAfter&&!(opened.has(1)&&opened.has(2)))bottom=Math.min(bottom,layout.sharedAfter-top);
+      if(bottom<=y)return;
+      // The inequalities scheme prints a finished figure alongside all
+      // three rows. Crop that illustration until the region is also open.
+      const shared=layout.gridFigure;
+      const conceal=shared&&index===0&&opened.size<parts.length&&y<shared[2];
+      if(conceal)bottom=Math.min(bottom,shared[3]);
+      // Adjacent methods can use different column widths, or run across
+      // the full table. Each segment ends at an existing horizontal rule.
+      const segments=isScheme?[[h,0]]:layout.pieces?.[index]||[[h,layout.divider?.[index]]];
+      for(const [edge,split] of segments){
+        if(edge<=y)continue;
+        const height=Math.min(bottom,edge)-y;
+        for(const [x,width] of split?[[0,split],[split,w-split]]:[[0,w]]){
+          const mask=conceal?'<rect x="'+shared[0]+'" y="0" width="'+(shared[1]-shared[0])+'" height="'+shared[2]+'" fill="white"/>':'';
+          const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="'+x+' '+y+' '+width+' '+height+'"><image width="'+w+'" height="'+h+'" href="data:image/png;base64,'+data+'"/>'+mask+'</svg>';
+          const crop=document.createElement('div');
+          crop.dataset.inkAnchor='grid-'+i+'-'+index+'-'+x+'-'+width+'-'+y;
+          draw(crop,svg,'Mark scheme · '+label(parts[i]));
+          entry.append(crop);
+        }
+        if(edge>=bottom)break;
+        y=edge;
+      }
+    });
   }
-  const locations=JSON.parse(el('locations').textContent), opened=new Set();
+  const opened=new Set();
   let parts,layout;
   const label=part=>part[0]?'('+part[0].replace(/^\./,'').replace('.',')(')+')':'Question '+current.number;
   const marks=n=>n?n+(n===1?' mark':' marks'):'';
@@ -143,30 +202,72 @@ for(const example of examples)for(const part of example.parts){
   function resetSheet(){
     layout=locations[current.id];
     parts=layout.parts;
-    const [,,width,height]=current.q[1],h=layout.height||height;
+    const [,[left,top,width0,height]]=current.q;
+    const width=layout.crop?502:width0, h=layout.crop?.[1]||layout.height||height;
+    const dy=layout.crop?layout.crop[0]-top:0, dx=layout.crop?46.5-left:0;
     const prompt=el('prompt');
-    draw(prompt,card('q',0,h),'Question '+current.number+' · '+current.topic+' · '+current.caption);
+    prompt.dataset.inkAnchor='question';
+    prompt.classList.toggle('preview',!!layout.crop);
+    prompt.classList.toggle('two-columns',parts.some(p=>p[1]>=100&&p[5]));
+    draw(prompt,card('q',dy,dy+h),'Question '+current.number+' · '+current.topic+' · '+current.caption);
     parts.forEach((part,i)=>{
       const [,x,y,,,m]=part;
       const button=document.createElement('button');
       button.className='part';
-      button.setAttribute('aria-label','Reveal '+label(part));
-      button.style.cssText='left:'+(x-2)*100/width+'%;top:'+(y-1.5)*100/h+'%;width:'+(part[0]?18:57)*100/width+'%;height:'+14*100/h+'%';
+      button.setAttribute('aria-label','Reveal '+label(part)+(m?' · '+marks(m):''));
+      const x0=x-dx-2,y0=y-dy-1.5;
+      const wide=!!layout.crop;
+      button.style.cssText='left:'+x0*100/width+'%;top:'+y0*100/h+'%;width:'+(wide?width-x0-2:part[0]?18:57)*100/width+'%;height:'+14*100/h+'%';
       button.onclick=()=>showPart(i);
       prompt.append(button);
-      if(m&&parts.length>1){
+      if(m&&part[0]){
         const badge=document.createElement('span');
         badge.className='allocation';
-        badge.style.top=(y+5.5)*100/h+'%';
-        if(x>=100)badge.style.right=(width-x+4)*100/width+'%';
-        badge.textContent='['+m+']';
+        badge.style.top=(y+5.5-dy)*100/h+'%';
+        const inline=part[0].includes(".")&&parts.some(([,,v],j)=>j<i&&Math.abs(y-v)<2);
+        if(inline)badge.style.right=(width-x+2)*100/width+'%';
+        else if(x>=100)badge.classList.add('second');
+        badge.textContent=layout.crop?marks(m):'['+m+']';
         prompt.append(badge);
       }
     });
-    document.querySelector('.paper-scroll').scrollTop=0;
+    document.querySelector('.paper-scroll').scrollTo(0,0);
+    el('pane').scrollTo(0,0);
     clear();
   }
+  // Coordinates use the printed question crop in PDF points. Keep the given
+  // artwork untouched when a part adds labels, construction lines or shading.
+  function transferAnswers(){
+    const prompt=el('prompt');
+    prompt.querySelector('.answers')?.remove();
+    if(!layout.answers||!opened.size)return;
+    const [,,width,height]=current.q[1];
+    const node=(name,attrs)=>{
+      const n=document.createElementNS('http://www.w3.org/2000/svg',name);
+      for(const [key,value] of Object.entries(attrs))n.setAttribute(key,value);
+      return n;
+    };
+    const svg=node('svg',{class:'answers',viewBox:[0,0,layout.crop?502:width,layout.crop?.[1]||layout.height||height].join(' '),'aria-hidden':'true'});
+    parts.forEach((_,i)=>{
+      if(!opened.has(i))return;
+      for(const [x,y,text,size] of layout.answers[i]||[]){
+        if(size==='math'){
+          const box=node('foreignObject',{x,y,width:125,height:20});
+          const span=document.createElement('span');
+          span.innerHTML=math(text);
+          box.append(span);
+          svg.append(box);
+        }else if(size){
+          const n=node('text',{x,y,'font-size':size});
+          n.textContent=text;
+          svg.append(n);
+        }else svg.append(node('path',{d:x,class:y}));
+      }
+    });
+    if(svg.childElementCount)prompt.append(svg);
+  }
   function teacher(){
+    transferAnswers();
     const all=opened.size===parts.length,any=!!opened.size;
     const pane=el('pane'),work=el('working');
     const grid=all||layout.grid.length===parts.length+1;
@@ -178,13 +279,17 @@ for(const example of examples)for(const part of example.parts){
     el('zoomS').disabled=true;
     el('progress').textContent=opened.size+' / '+parts.length;
     document.querySelector('main').classList.toggle('revealed',any);
+    el('working').classList.toggle('reference',!!layout.crop);
     el('prompt').querySelectorAll('.part').forEach((b,i)=>b.setAttribute('aria-pressed',String(opened.has(i))));
+    const left=document.querySelector('.paper-scroll');
+    const scroll=[left.scrollTop,pane.scrollTop];
     pane.replaceChildren();
     work.replaceChildren();
-    if(!any)return;
+    if(!any){document.dispatchEvent(new Event('revisionrender'));return;}
     const note=document.createElement('div');
     note.id='guide';
     note.textContent=current.marks?(isScheme?'Original grid':'Suggested booklet credit')+' · ':'Unmarked practice';
+    if(all&&isScheme&&layout.paperTotal)note.textContent='Original paper '+marks(layout.paperTotal)+' · Booklet '+marks(current.marks)+' · ';
     const credit=document.createElement('span');
     credit.id='credit';
     credit.textContent=all?current.codes:parts.filter((_,i)=>opened.has(i)).map(p=>p[6]).join('  ');
@@ -196,6 +301,7 @@ for(const example of examples)for(const part of example.parts){
       const [, , ,from,to,m,codes]=part;
       const row=document.createElement('div');
       row.className='working-row';
+      row.dataset.inkAnchor='work-'+i;
       // The two printed lines overlap vertically in the unmarked arc exercise.
       const arc=current.id==='B06-4-01'&&i>=12?[
         tex`(m) The fence runs along both straight sides and the arc. Its length is $30+\tfrac{130}{360}\times30\pi$ metres. The cost is $\pounds 18.99\times(30+\tfrac{130}{360}\times30\pi)\approx\boxed{\pounds 1216.00}$ to the nearest penny.`,
@@ -203,36 +309,41 @@ for(const example of examples)for(const part of example.parts){
       ][i-12]:null;
       const split=arc||sharedLines[current.id]?.[i];
       if(split)row.innerHTML=typeset(split);
-      else draw(row,card('s',from,to).replaceAll('#966e14','#ba152c'),'Working · '+label(part));
+      else{
+        const cuts=layout.crop?.[2],top=current.s[1][1];
+        // Combined figures in the printed working may show later answers.
+        // Until complete, show just the selected labels on the given diagram.
+        const bottom=!all&&layout.sharedFigure?.[0]===i?layout.sharedFigure[1]:to;
+        if(layout.sharedFigure?.[0]===i)row.dataset.inkAspect=(to-from)/current.s[1][2];
+        const svg=cuts?card('s',cuts[i]-top,cuts[i+1]-top):card('s',from,bottom);
+        draw(row,svg.replaceAll('fill="#966e14"','fill="#ba152c"'),'Working · '+label(part));
+      }
       if(i===parts.length-1&&finalSteps[current.id])row.insertAdjacentHTML('beforeend',typeset(finalSteps[current.id]));
       work.append(row);
-      if(!current.marks||isScheme&&all)return;
+      if(!current.marks)return;
       const entry=document.createElement('div');
       entry.className='criterion';
-      entry.textContent=[label(part),marks(m)].filter(Boolean).join(' · ');
+      entry.dataset.inkAnchor=(isScheme?'original-':'criterion-')+i;
+      const heading=document.createElement('strong'),total=document.createElement('span');
+      heading.textContent=(part[0]?'Part ':'')+label(part);
+      total.textContent=marks(m);
+      entry.append(heading,total);
       pane.append(entry);
       if(example&&!isScheme){
         const item=example.parts[i];
         for(const [code,desc] of item.ms)entry.insertAdjacentHTML('beforeend','<div class="ms">'+red(code)+'<div>'+desc+'</div></div>');
         if(item.note)entry.insertAdjacentHTML('beforeend','<div class="annotation">'+item.note+'</div>');
-      }else if(layout.grid.length){
-        gridRows(entry,i);
-      }else if(!all){
-        const hint=document.createElement('p');
-        hint.textContent=(codes?codes+' · ':'')+'The source grid covers several parts. Reveal all to open it.';
-        entry.append(hint);
-      }
+      }else gridRows(entry,i);
     });
     if(all&&layout.summary){
       const end=document.createElement('div');
+      end.dataset.inkAnchor='summary';
       draw(end,card('s',parts.at(-1)[4]),'Complete answer');
       work.append(end);
     }
-    if(all&&current.marks&&(isScheme||!layout.grid.length)){
-      const original=document.createElement('div');
-      draw(original,table(),'Mark scheme · '+current.topic+' Q'+current.number);
-      pane.append(original);
-    }
+    left.scrollTop=scroll[0];
+    pane.scrollTop=scroll[1];
+    document.dispatchEvent(new Event('revisionrender'));
     el('zoomS').disabled=!pane.querySelector('img');
   }
   function updateSelection() {
@@ -261,6 +372,14 @@ for(const example of examples)for(const part of example.parts){
     el('pupil').hash = 'page='+item.student;
     el('worked').hash = 'page='+item.worked;
     updateSelection();
+    if(location.hash.startsWith('#question=')&&location.hash!=='#question='+item.id){
+      history.replaceState(null,'','#question='+item.id);
+    }
+    window.LuisaRevisionQuestion=()=>({
+      id:item.id,number:item.number,topic:item.topic,section:item.topic,caption:item.caption,
+      skills:[...item.skills],parts:parts.map(p=>p[0]),maths:[...formulae[item.id]]
+    });
+    document.dispatchEvent(new CustomEvent('revisionchange',{detail:window.LuisaRevisionQuestion()}));
   }
   function go(delta) {
     const item = filtered[filtered.indexOf(current)+delta];
@@ -274,11 +393,16 @@ for(const example of examples)for(const part of example.parts){
     if (!image) return;
     const copy = image.cloneNode();
     el('detail').textContent = image.alt;
-    el('large').replaceChildren(copy);
+    const frame=document.createElement('div');
+    frame.className='enlargement';
+    frame.append(copy);
+    const answers=image.parentElement.querySelector('.answers');
+    if(answers)frame.append(answers.cloneNode(true));
+    el('large').replaceChildren(frame);
     let size = 100;
     const zoom = delta => {
       size = Math.max(75,Math.min(300,size+delta));
-      copy.style.width = size+'%';
+      frame.style.width = size+'%';
       el('less').disabled = size===75;
       el('more').disabled = size===300;
     };
@@ -291,7 +415,10 @@ for(const example of examples)for(const part of example.parts){
   el('previous').onclick = () => go(-1);
   el('next').onclick = () => go(1);
   el('toggle').onclick = () => { if(opened.size===parts.length)clear();else {parts.forEach((_,i)=>opened.add(i));teacher()} };
-  el('method').onclick = clear;
+  el('method').onclick = () => {
+    clear();
+    document.dispatchEvent(new Event('revisionreset'));
+  };
   el('scheme').onclick = () => switchTab(!isScheme);
   el('zoomQ').onclick = () => enlarge(el('prompt').querySelector('img'));
   el('zoomS').onclick = () => enlarge(el('pane').querySelector('img'));
@@ -300,31 +427,82 @@ for(const example of examples)for(const part of example.parts){
   topic.onchange = () => { skills();selectSet(); };
   skill.onchange = () => selectSet();
   question.onchange = () => showItem(items.get(question.value));
+  function jump(id){
+    if(!items.has(id))return;
+    inSequence=false;
+    topic.value='';
+    skills();
+    selectSet(id);
+    el('books').close();
+    el('revision-board').focus({preventScroll:true});
+  }
   function filter(){
-    const query=el('search').value.trim().toLowerCase();
+    const query=el('search').value.trim();
+    const {matches,suggestions}=window.LuisaRevisionSearch(query);
     const list=el('choices');
     list.replaceChildren();
-    for(const [key,topic] of Object.entries(window.IGCSE_TOPICS)){
-      if(!key.startsWith('rev-'))continue;
-      const code=key.slice(4);
-      if(!(code+' '+topic.topics).toLowerCase().includes(query))continue;
-      const a=document.createElement('a');
-      a.href='../'+key+'/index.html';
+    list.scrollTop=0;
+    if(suggestions.length){
+      const bar=document.createElement('div');
+      bar.className='suggestions';
+      for(const {name} of suggestions.slice(0,6)){
+        const b=document.createElement('button');
+        b.textContent=name;
+        b.onclick=()=>{el('search').value=name;filter();el('search').focus()};
+        bar.append(b);
+      }
+      list.append(bar);
+    }
+    for(const {key,code,cover,found} of matches){
+      const group=document.createElement('div'),title=document.createElement('a');
+      title.className='book-link';
+      title.href='../'+key+'/index.html';
       const number=document.createElement('b');
       number.textContent=code;
-      a.append(number,topic.topics);
-      if(code===el('book').textContent){
-        a.setAttribute('aria-current','page');
-        a.onclick=e=>{e.preventDefault();el('books').close()};
+      title.append(number,cover);
+      const local=code===el('book').textContent;
+      if(local){
+        title.setAttribute('aria-current','page');
+        title.onclick=e=>{e.preventDefault();el('books').close()};
       }
-      list.append(a);
+      group.append(title);
+      if(query)for(const {section,entries} of found){
+        const links=document.createElement('div');
+        links.className='matches';
+        const name=document.createElement('strong');
+        name.textContent=section;
+        links.append(name);
+        for(const {id,label} of entries){
+          const a=document.createElement('a');
+          a.textContent='Q'+label;
+          a.dataset.question=id;
+          a.setAttribute('aria-label','Booklet '+code+' · '+section+' · Question '+label);
+          a.href=title.href+'#question='+id;
+          if(local)a.onclick=e=>{
+            if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+            e.preventDefault();
+            history.replaceState(null,'','#question='+id);
+            jump(id);
+          };
+          links.append(a);
+        }
+        group.append(links);
+      }
+      list.append(group);
     }
-    if(!list.children.length)list.textContent='No matching booklet.';
+    if(!matches.length)list.textContent='No matching booklet.';
   }
   el('book').onclick=()=>{el('search').value='';filter();el('books').showModal();el('search').focus()};
   el('search').oninput=filter;
-  el('search').onkeydown=e=>{if(e.key==='Enter')el('choices').querySelector('a')?.click()};
+  el('search').onkeydown=e=>{
+    if(e.key==='Enter')el('choices').querySelector('[data-question],.book-link:only-child')?.click();
+  };
   el('dismiss').onclick=()=>el('books').close();
+  el('slide-calculator').onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    window.open(e.currentTarget.href,'_blank','popup,noopener,noreferrer,width='+Math.round(screen.availWidth/4)+',height='+screen.availHeight+',top='+(screen.availTop||0));
+  };
   el('add').onclick = () => {
     if (sequence.has(current.id)) sequence.delete(current.id);
     else sequence.add(current.id);
@@ -342,7 +520,7 @@ for(const example of examples)for(const part of example.parts){
   full.onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   document.onfullscreenchange = () => { full.textContent = document.fullscreenElement?'Exit full screen':'Full screen'; };
   document.addEventListener('keydown', e => {
-    if (modal.open || el("books").open || document.querySelector('iframe') || e.altKey || e.metaKey || e.ctrlKey || e.target.closest('select')) return;
+    if (modal.open || document.querySelector('dialog[open]') || el("books").open || document.querySelector('iframe') || e.altKey || e.metaKey || e.ctrlKey || e.target.closest('select')) return;
     if (e.key==='ArrowLeft'||e.key==='ArrowRight') {
       e.preventDefault();
       if(!e.repeat)go(e.key==='ArrowLeft'?-1:1);
@@ -361,11 +539,15 @@ for(const example of examples)for(const part of example.parts){
     if (!start) return;
     const last = e.changedTouches[0], dx = last.clientX-start.clientX, dy = last.clientY-start.clientY;
     start = null;
+    const paper=e.target.closest('.paper-scroll');
+    if(paper&&paper.scrollWidth>paper.clientWidth)return;
     if (Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(dy)) go(dx>0?-1:1);
   },{passive:true});
   window.addEventListener('pagehide',()=>{ clear();if (modal.open) modal.close(); });
+  const target=()=>new URLSearchParams(location.hash.slice(1)).get('question');
+  addEventListener('hashchange',()=>jump(target()));
   skills();
-  selectSet();
+  selectSet(target());
   status.hidden = true;
   document.body.dataset.ready = 'true';
 })().catch(error => {
