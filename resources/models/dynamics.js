@@ -1,0 +1,22 @@
+import {kinematics} from './dynamics-motion.js';
+
+function index(slide){
+ const id=slide.id,n=Number(slide.sourceSlide),chapter=Number(slide.chapter);
+ if(id==='moments-4c-q9')return ['b4',28];
+ if(id==='moments-4d-q6')return ['b4',35];
+ if(id.startsWith('mech-y1-'))return ['a'+chapter,n];
+ if(id.startsWith('mech-y2-')){
+  if(chapter!==4)return ['b'+chapter,n];
+  return ['b4',id.endsWith('-door')?20:n+Number(n>=20)+Number(n>=27)+Number(n>=33)];
+ }
+ if(/^fm1-|^[1-5][ABCDMR]-/.test(id))return ['f'+chapter,n];
+ return [];
+}
+export function dynamics(slide,label,source){
+ const [group,n]=index(slide);
+ if(!group||!source.trim())return [];
+ const result=kinematics(group,n,source);
+ if(!result)return [];
+ const list=[result].flat();
+ return list.map((m,i)=>({...m,label:list.length===1?label:label+' · '+(i+1)}));
+}
