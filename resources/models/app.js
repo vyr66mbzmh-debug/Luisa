@@ -1,6 +1,6 @@
 import {plotProgression} from './progressions.js';
 import {question,trace} from './source-panel.js';
-let media={},image,ticket=0;
+let media={},image,ticket=0,mediaReady=Promise.resolve();
 import {setup,construct} from './construction.js';
 import {initStudy,plotStudy} from './studies.js';
 import {curve} from './functions.js';
@@ -206,9 +206,10 @@ function drawScene(){
   }else{
    let axes=q.axes===true||q.kind==='matrix'||q.type!=='bag'&&['study','histogram','wave','curve','axis','distribution','energy','impulse'].includes(q.kind);api.setAxesVisible(axes,axes);api.setGridVisible(axes);
    const stamp=++ticket;
+   mediaReady=Promise.resolve();
    if(q.kind==='source'){
     const current=()=>stamp===ticket;
-    trace(api,image,q.box,demo.mode,show,stats,colour,current).catch(e=>{
+    mediaReady=trace(api,image,q.box,demo.mode,show,stats,colour,current).catch(e=>{
      if(current()){$('#connection').textContent='Could not load the question';console.error(e)}
     });
    }else if(custom(q.kind))drawConstruction();else if(axes)matrixPlot();else if(q.kind==='power')powerPlot();else circlePlot();

@@ -5,7 +5,7 @@ import {mathsParts} from './source-algebra.js';
 export function plain(raw){
  let s=raw.replace(/[−–]/g,'-').replace(/\\(?:left|right|displaystyle|,|!|;|:| )/g,'')
   .replace(/\\(?:cdot|times)/g,'*').replace(/\\div/g,'/').replace(/\\(?:d|t)frac/g,'\\frac')
-  .replace(/\\leq?\b/g,'≤').replace(/\\geq?\b/g,'≥').replace(/\\equiv/g,'≡')
+  .replace(/\\leq?(?![A-Za-z])/g,'≤').replace(/\\geq?(?![A-Za-z])/g,'≥').replace(/\\equiv/g,'≡')
   .replace(/\\sqrt\[(\d+)\]\{([^{}]+)\}/g,'(($2)^(1/$1))')
   .replace(/\\sqrt([0-9A-Za-z])/g,'√($1)').replace(/\\sqrt/g,'√')
   .replace(/²/g,'^2').replace(/³/g,'^3').replace(/(?<=\d)(?=\\frac)/g,'+')
@@ -55,7 +55,7 @@ export function expressionModels(text,label,topic=''){
  }
  for(const raw of chunks){
   const part=plain(raw);
-  if(/(?:d[xyzt]|[XYZA-Z]{2})\/d|^(?:dy|dx|dt|du|dz|dr|ds|dv)$|^(?:[a-zA-Z][<>≥≤]0|[a-zA-Z]=[a-zA-Z])$/.test(part)||!part||part.length>165||/[^0-9a-zA-Z√^*/().+×÷=<>≤≥≡-]/.test(part)||/[a-zA-Z]{3}|[A-Z]{2}|[A-Za-z]\([^)]*\)=|^[a-zA-Z]$|[a-zA-Z]{2}\d/.test(part))continue;
+  if(/(?:d[xyzt]|[XYZA-Z]{2})\/d|^(?:dy|dx|dt|du|dz|dr|ds|dv)$|^(?:[a-zA-Z][<>≥≤]0|[a-zA-Z]=[a-zA-Z])$/.test(part)||!part||part.length>165||/[^0-9a-zA-Z√^*/().+×÷=<>≤≥≡-]/.test(part)||/[a-zA-Z]{3}|[A-Z]{2}|[fgh]\([^)]*\)=|^[a-zA-Z]$|[a-zA-Z]{2}\d/.test(part))continue;
   if(out.some(m=>m.clause===part))continue;
   const formula=reciprocal?'1/('+part+')':part;
   let model;
@@ -66,6 +66,12 @@ export function expressionModels(text,label,topic=''){
    model=graph(expr,given);
   }
   if(!model&&/[√^*/×÷]|[0-9)][+-]/.test(formula)&&!/[=<>≤≥]/.test(formula))model=arithmetic(formula);
+  const product=formula.match(/^(\d+)\^(\d+)\*(\d+)\^(\d+)$/);
+  if(!model&&product&&product[1]===product[3]){
+   const [,a,b,,d]=product.map(Number);
+   model={kind:'construction',desc:'Powers of '+a,params:[['Base',a,1,Math.max(a,12),1],['First index',b,0,20,1],['Second index',d,0,20,1]],
+    axes:true,bounds:[-1,b+d+2,-4,4],commands:['A=(0,0)','B=(@1,0)','C=(@1+@2,0)','s=Segment(A,B)','t=Segment(B,C)'],readouts:[['Combined index','@1+@2'],['Value','@0^@1*@0^@2']],note:'Each step multiplies by one more copy of the base.'};
+  }
   if(model)out.push({...model,label,clause:part});
  }
  return out.map((m,i)=>({...m,desc:m.desc+(out.length>1?' · '+(i+1):'')}));

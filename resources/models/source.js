@@ -1,3 +1,7 @@
+import {circleQuestions} from './circle-questions.js';
+import {patterns} from './patterns.js';
+import {applications} from './classroom.js';
+import {discrete} from './discrete.js';
 import {dynamics} from './dynamics.js';
 import {fromDiagram} from './diagrams.js';
 import {loci} from './loci.js';
@@ -47,7 +51,11 @@ function classroom(ig,previous){
   const sequence=sequences(source,label,code);
   const compass=code==='11-32'?loci(source,label):[];
   const scene=fromDiagram(code,s.page,label,source.replace(/<svg[\s\S]*?<\/svg>/g,' '),picture);
-  const context=scene.length?scene:compass.length?compass:sequence.length?sequence:table.length?table:change.length?change:wordProblem(source,label);
+  const count=discrete(source,label,code);
+  const applied=applications(source,label,code);
+  const circle=circleQuestions(source,label,code);
+  const pattern=patterns(source,label,code);
+  const context=pattern.length?pattern:circle.length?circle:applied.length?applied:count.length?count:scene.length?scene:compass.length?compass:sequence.length?sequence:table.length?table:change.length?change:wordProblem(source,label);
   const given=context.length?context:namedGivens(ig,label,source);
   const old=previous.filter(m=>m.label===label);
   const trig=trigonometry(source,label,true);
@@ -113,7 +121,8 @@ function advanced(d,previous,extract){
   const motion=mechanics(slide,label,source);const family=relations(source,label);
   const sequence=sequences(source,label,slide.id);
   const current=typeof slide.id==='string'?dynamics(slide,label,source):[];
-  const out=current.length?current:stats.length?stats:sequence.length?sequence:motion.length?motion:radius.length?radius:vector.length?vector:shape.length?shape:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
+  const count=discrete(source,label,'');
+  const out=count.length?count:current.length?current:stats.length?stats:sequence.length?sequence:motion.length?motion:radius.length?radius:vector.length?vector:shape.length?shape:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
   return assigned(out.filter((m,i)=>out.findIndex(n=>n.desc===m.desc&&n.label===m.label)===i),label,source,{figures});
  });
 }

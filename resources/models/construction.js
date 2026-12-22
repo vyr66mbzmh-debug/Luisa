@@ -50,7 +50,7 @@ export function construct(d,{api,colour,show,stats,fmt,sea,navy,berry,gold}){
   for(const cmd of d.features||[])draw(cmd,true);
   if(d.readouts?.length)stats(d.readouts.map(([label,expr],j)=>{
    const id='measure'+j;
-   if(!api.evalCommand(id+'='+substitute(expr,d.params)))throw Error('Invalid measure');
+   if(!api.evalCommand(id+'='+substitute(expr,d.params)))throw Error('Invalid measure '+expr);
    api.setVisible(id,false);
    const v=api.getValue(id);return [label,Number.isFinite(v)?fmt(v,6):'Undefined'];
   }));

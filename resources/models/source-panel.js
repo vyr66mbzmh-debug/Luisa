@@ -16,7 +16,9 @@ function textBlock(host,text){
 export function question(q,media){
  const host=document.querySelector('#source');
  host.replaceChildren();host.hidden=false;
- const url=q.sheet?media.sheet:q.book?media.book:q.diagram?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(q.diagram):media.figures?.[0];
+ // Inline worksheet SVG inherits the HTML namespace. A standalone image needs it explicitly.
+ const svg=q.diagram&&!/^<svg[^>]* xmlns=/.test(q.diagram)?q.diagram.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"'):q.diagram;
+ const url=q.sheet?media.sheet:q.book?media.book:q.diagram?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg):media.figures?.[0];
  let image=null;
  if(q.prompt&&!q.sheet&&!q.book&&!q.diagram?.includes('class="source"'))textBlock(host,q.prompt);
 
