@@ -89,6 +89,21 @@ const refs={
  'fm-10-55':['E08.8'],'fm-10-7':['E04.1','E06.1'],'fm-11-13':['E04.9'],'fm-11-43':['E08.1','E08.2']
 };
 export function bookFurther(ref,label,text,code){
+ if(code==='fm-10-41'&&text?.includes('then $y=4$'))return [{...graph('Two intervals',[knob('Input',1,3,0,.01)],[-.5,3.5,-.5,5],
+  ['f(x)=If(x>=0 && x<2,x)','g(x)=If(x>=2 && x<=3,4)','A=(0,0)','B=(2,4)','C=(3,4)','v: x=@0'],
+  [['Value','If(@0<2,@0,4)']],'The first interval excludes x = 2. The second includes it.',['P=(@0,If(@0<2,@0,4))']),label}];
+ if(code==='fm-10-41'&&text?.includes('and $y=5-x$'))return [{...plane('Switch formula at one',[vary('Input',0,5)],[-3,6,-4,6],
+  ['f(x)=If(x<1,2*x,5-x)','P=(@0,f(@0))'],[['Value','f(@0)'],['At zero','f(0)'],['At one','f(1)']],'',['A=(0,f(0))','B=(1,f(1))']),label}];
+ if(code==='fm-10-55'&&text){
+  const data=text.includes('180,176,172')?[180,-4,-1000,320]:text.includes('7,13,19')?[7,6,100,20]:text.includes('8,13,18')?[8,5,null,15]:null;
+  if(data){
+   const [a,d,target,end]=data;
+   return [{...graph('Step from the first term',[integer('Position',1,end)],[0,end+1,Math.min(-5,a+d*end),Math.max(a+20,a+d*end)],
+    ['u=Sequence((j,'+a+'+(j-1)*('+d+')),j,1,'+end+')','P=(@0,'+a+'+(@0-1)*('+d+'))',...(target?['l: y='+target]:[])],
+    [['Jumps','@0-1'],['Term','y(P)'],...(target?[['Target gap','y(P)-('+target+')'],['Position required','1+('+target+'-'+a+')/('+d+')']]:[])],
+    'Only positive integer positions belong to the sequence.'),label}];
+  }
+ }
  if(!text?.startsWith('\\item')||!ref)return [];
  const n=Number(ref.split('.')[1]);
  const handler={
