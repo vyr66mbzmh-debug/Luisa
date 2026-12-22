@@ -97,7 +97,7 @@ const cut=(x,y,r2,l)=>plane('Circle and line',[knob('Squared radius',r2,2*r2,1,1
  ['M=('+[x,y]+')','k=Circle(M,sqrt(@0))','l: '+l],[...coords('A'),...coords('B'),['Centre to line','Distance(M,l)'],['Radius','sqrt(@0)']],
  'Compare the centre-to-line distance and the radius. A repeated point indicates tangency.',['A=Intersect(k,l,1)','B=Intersect(k,l,2)','s=Segment(A,B)']);
 export function moreModels(c,n,q,t,label){
- const result=c===5?lines(n,q):c===6?circles(n,q):c===7?polynomials(n,t):null;
+ const result=c===5?lines(n,q):c===6?circles(n,q):c===7?polynomials(n,t):c===8?binomials(n,q):null;
  const items=result?[result].flat():[];
  return items.map((m,i)=>({...m,label:items.length>1?label+' · '+(i+1):label}));
 }
@@ -341,4 +341,101 @@ function proofs(n,t){
  if(n===34&&t.includes('counterexample'))return [1,-1].map(s=>graph('Compare sum and square root',[knob('p',2*s,s===1?8:-.1,s===1?.1:-8,.1),knob('q',3*s,s===1?8:-.1,s===1?.1:-8,.1)],
   [s===1?0:-9,s===1?9:0,-17,17],['f(x)=x+@1','g(x)=sqrt(4*x*@1)','P=(@0,f(@0))','Q=(@0,g(@0))'],[['Difference','f(@0)-g(@0)']],evidence));
  if(n===34)return compare('x+1/x','2',1,[0,8,0,10],knob('a',1,8,.1,.1));
+}
+
+const terms=(n,a,b,last=n)=>Array.from({length:last+1},(_,r)=>[
+ 'nCr('+n+','+r+')',...(n===r?[]:['('+a+')^'+(n-r)]),...(r===0?[]:['('+b+')^'+r])].join('*'));
+const polynomial=coef=>coef.map((v,i)=>'('+v+')'+(i?'*x^'+i:'')).join('+');
+const valuesOf=coef=>coef.map((v,i)=>[i?'Coefficient of x^'+i:'Constant',v]);
+function expansion(n,a,b,last=n,x=.1,r=.5,scale=1,name='x'){
+ const c=terms(n,a,b,last).map(v=>scale+'*'+v),h=scale*a**n;
+ return graph(last===n?'All binomial terms':'First '+(last+1)+' binomial terms',[vary(name,x,r,r/500)],[-r,r,-.5*h,4*h],
+  ['f(x)='+scale+'*('+a+'+('+b+')*x)^'+n,'P=(@0,f(@0))'],[...valuesOf(c),['Exact value','f(@0)'],['Expansion','g(@0)'],['Error','f(@0)-g(@0)']],
+  'Reveal the expansion and compare its value with the original power.',['g(x)='+polynomial(c),'Q=(@0,g(@0))']);
+}
+function coefficient(n,a,b,last,id,r,target,limit=6,initial=1,step=.05,nonzero=false){
+ const c=terms(n,a,b,last);
+ const toTrial=s=>s.replaceAll('x','@0'),scaled=n===30;
+ const bound=Number(target)||(scaled?45000:n===7?14000:limit===2?130:5000);
+ return graph('Coefficient condition in '+id,[vary(id,initial,limit,step)],[-limit,limit,-bound*1.4,bound*1.8],
+  [scaled?'f(x)=435*x^2':'f(x)='+c[r],scaled?'g(x)=4350*x':'g(x)='+target,'P=(@0,f(@0))','Q=(@0,g(@0))'],
+  [...valuesOf(c.map(toTrial)),['Target',toTrial(target)],[scaled?'Scaled residual':'Residual','f(@0)-g(@0)']],
+  'The horizontal axis is '+id+'. Compare the required coefficient with the target.'+(scaled?' Both graphs divide by 5²⁸.':'')+(nonzero?' Exclude zero as specified.':''),['s=Segment(P,Q)']);
+}
+function row(n,r,a=1,b=1,title='Coefficient row'){
+ const size=Array.from({length:Math.floor(n/2)},(_,i)=>(n-i)/(i+1)).reduce((u,v)=>u*v,1);
+ const scale=n>50?'/2^'+n:'',max=n>50?size/2**n:size;
+ return graph(title,[integer('Selected power',r,n),...(a==='@1'?[vary('a',2)]:[])],[-1,n+1,-.1*max,1.25*max],
+  ['p=Sequence((j,nCr('+n+',j)'+scale+'),j,0,'+n+')','l: x=@0'],
+  [['Pascal entry','nCr('+n+',@0)'],['Complementary power',n+'-@0'],['Term coefficient','nCr('+n+',@0)*('+a+')^('+n+'-@0)*('+b+')^@0']],
+  'The points show the binomial coefficients before including powers of the factors.'+(scale?' Heights are divided by 2⁷⁵.':''),['P=(@0,nCr('+n+',@0)'+scale+')']);
+}
+const pascal=(n,r)=>graph('Add neighbouring entries',[integer('Upper row n',n,10,2),integer('Index r',r,10,1)],[-1,12,-.05,.65],
+ ['u=Sequence((j,nCr(@0,j)/2^@0),j,0,@0)','l: x=@1'],[['From 1','nCr(@0,@1)'],['From x','nCr(@0,@1-1)'],['Next row','nCr(@0+1,@1)']],
+ 'Choose r at most n and compare successive rows. Heights are divided by each row sum.',['v=Sequence((j,nCr(@0+1,j)/2^(@0+1)),j,0,@0+1)']);
+function binomials(n,q){
+ if(n===2){
+  const two=(f,g)=>graph('Expand with two variables',[xParam(1),vary('y',2)],[-5,5,-10,100],['f(x)='+f,'P=(@0,f(@0))'],
+   [['Original','f(@0)'],['Expanded','g(@0)']],'',['g(x)='+g,'Q=(@0,g(@0))']);
+  return [two('(2*x-3*@1)^2','4*x^2-12*x*@1+9*@1^2'),two('(x-@1)^3','x^3-3*x^2*@1+3*x*@1^2-@1^3'),expansion(3,2,1),
+   ...[['(-2*x)^3','-8*x^3'],['(3*x)^(-4)','1/(81*x^4)'],['(2*x/5)^2','4*x^2/25'],['(x/3)^(-3)','27/x^3'],
+   ['(25*x)^(1/2)','5*sqrt(x)'],['(64*x)^(-2/3)','1/(16*(x^2)^(1/3))'],['(9*x/100)^(-1/2)','10/(3*sqrt(x))'],['(8*x/27)^(4/3)','16*(x^4)^(1/3)/81']].map(([f,g])=>compare(f,g,1,[-2,5,-12,33]))];
+ }
+ if(n===4)return [0,1,2,3,4].map(i=>{
+  const c=terms(i,'@0',1);
+  return graph('Powers of a + b',[vary('a',1,3),vary('b',.5,3)],[-3.5,3.5,-5,25],['f(x)=(@0+x)^'+i,'P=(@1,f(@1))'],[...c.map((v,j)=>['Coefficient of b^'+j,v]),['Value','g(@1)']],
+   'The horizontal axis represents b.',['g(x)='+polynomial(c)]);
+ });
+ if(n===5)return [row(4,1,2,1),expansion(4,2,1)];
+ if(n===6)return expansion(4,2,3);
+ if(n===7)return expansion(3,1,-2);
+ if(n===8)return coefficient(5,2,'-x',2,'c',2,'720');
+ if(n===9)return coefficient(7,2,'x',2,'k',2,'6*('+terms(7,2,'x',1)[1]+')');
+ if(n===10)return [
+  compare('(1+3*x)*(1+2*x)^3','1+9*x+30*x^2+44*x^3+24*x^4',.5,[-2,2,-25,130]),expansion(3,2,1,3,.5,1,1,'y'),
+  compare('(2+x-x^2)^3','8+12*x-6*x^2-11*x^3+3*x^4+3*x^5-x^6',.5,[-3,3,-8,14])];
+ if(n===11)return [coefficient(3,2,'x',2,'a',2,'54'),
+  graph('Cubic coefficient in b',[vary('b',2,7,.0001)],[-3,7,-55,105],['f(x)=2*x^3-9*x^2','h: y=45','P=(@0,f(@0))'],
+   [['First contribution','2*@0^3'],['Second contribution','-9*@0^2'],['Residual','f(@0)-45']],'The horizontal axis represents b.')];
+ if(n===12&&q===9)return expansion(5,1,.01,2,5,15,500,'Rate in percent');
+ if(n===12)return graph('Coefficient as a function of p',[vary('p',2)],[-10,10,-125,125],['f(x)=nCr(3,2)*x*(-2)^2','P=(@0,f(@0))'],[['Coefficient','f(@0)']],'The horizontal axis represents p.');
+ if(n===13)return graph('Positive integer pairs',[integer('y',2,512,1)],[-20,1080,-20,550],
+  ['l: (x+2*y)=2^10','P=(2^10-2*@0,@0)'],[['x','x(P)'],['Expanded cube','x(P)^3+6*x(P)^2*@0+12*x(P)*@0^2+8*@0^3'],['Target','2^30'],['Number of positive pairs','2^9-1']],
+  'Both coordinates must be strictly positive.',['A=(2^10-2,1)','B=(2,2^9-1)']);
+ if(n===14)return [graph('Arrangements',[integer('Objects',3,7)],[-1,8,-1,130],['f(x)=x!','P=(@0,f(@0))'],[['Factorial','f(@0)']]),row(10,4)];
+ if(n===16)return [row(4,1),row(20,1,3,1)];
+ if(n===17)return pascal(3,2);
+ if(n===18)return [[50,13],[35,17]].map(([m,r])=>graph('Missing factorial',[integer('Trial value',5,m)],[-1,m+1,-2,m+3],
+  ['l: x+y='+m,'P=('+(m===50?r:m-r)+',@0)'],[['Required value',String(m===50?m-r:r)],['Choose','nCr('+m+','+r+')']],'The two lower factorial arguments sum to the upper argument.'));
+ if(n===20)return row(5,2);
+ if(n===21)return expansion(10,1,3,3,.05,.2);
+ if(n===22)return expansion(7,2,-1/3,2);
+ if(n===23)return [expansion(6,2,-1,2),expansion(5,3,-2,2),compare('(x+1/x)^5','x^5+5*x^3+10*x+10/x+5/x^3+1/x^5',1,[-3,3,-110,110])];
+ if(n===24)return [graph('Generalised coefficients',[vary('n',2,4,.025)],[-1.5,3,-35,130],
+  ['f(x)=x*(x-1)/2*(12*x/5)^2','g(x)=x*(x-1)*(x-2)/6*(12*x/5)^3','P=(@0,f(@0))','Q=(@0,g(@0))'],
+  [['Quadratic coefficient','f(@0)'],['Cubic coefficient','g(@0)'],['Difference','f(@0)-g(@0)']],'The horizontal axis represents n. Discard matches with zero coefficients.'),
+  graph('Sum a coefficient row',[integer('n',5,12,1)],[-1,13,-.05,.65],['s=Sequence((j,nCr(@0,j)/2^@0),j,0,@0)'],
+  [['Sum','Sum(Sequence(nCr(@0,j),j,0,@0))'],['Power of two','2^@0']],'Heights are divided by 2ⁿ. Substitute x = 1 in the expansion.')];
+ if(n===25)return [row(10,3,'@1',1),row(75,50,-1,2),row(12,7,3,-1),row(16,3,4,3)];
+ if(n===26)return coefficient(10,1,'x',4,'q',4,'3360',3);
+ if(n===27)return coefficient(10,1,'x',3,'a',3,'2*45*x^2',2,.5,.01,true);
+ if(n===28)return graph('Compare coefficients as p changes',[integer('p',3,10,1)],[-1,11,-5,180],
+  ['f(x)=2*x*(x-1)','h: y=40','P=(@0,f(@0))'],[['Linear coefficient','-2*@0'],['Quadratic coefficient','f(@0)'],['Cubic coefficient','-8*@0*(@0-1)*(@0-2)/6']],'The horizontal axis represents p.');
+ if(n===29)return coefficient(30,5,'x',2,'p',2,'29*30*5^29*x',12,1,.1,true);
+ if(n===30)return coefficient(10,1,'x',3,'q',3,'108*10*x',4,1,.05,true);
+ if(n===31)return coefficient(11,1,'x',2,'p',1,'77',9);
+ if(n===32)return graph('Compare two expressions for q',[vary('7p',-2,14,1)],[-2,2,-35,90],
+  ['f(x)=-15*x','g(x)=105*x^2/5','P=(@0/7,f(@0/7))','Q=(@0/7,g(@0/7))'],
+  [['p','@0/7'],['Constant','1'],['Linear coefficient','15*@0/7'],['Quadratic coefficient','105*(@0/7)^2'],['q from linear term','f(@0/7)'],['q from quadratic term','g(@0/7)']],
+  'The horizontal axis represents p. Use the control for 7p to test exact sevenths. Exclude zero.');
+ if(n===33)return graph('Adjacent coefficient ratio',[integer('First index',9,29)],[-1,31,-1e7,17e7],
+  ['s=Sequence((j,nCr(30,j)),j,0,30)','P=(@0,nCr(30,@0))','Q=(@0+1,nCr(30,@0+1))'],[['p','y(P)'],['q','y(Q)'],['Ratio','y(Q)/y(P)']]);
+ if(n===34)return [graph('Choose xy and y² factors',[integer('n',5,12,1)],[-1,13,-15,2100],
+  ['f(x)=x*(x-1)*(x-2)*(x-3)/6','P=(@0,f(@0))'],[['Coefficient of x³y⁵','f(@0)'],['Four times n choose 4','4*nCr(@0,4)']],'Track the number of ways to select three xy factors and one y² factor.'),pascal(5,2)];
+ if(n===36)return expansion(10,1,.5,3,.01,.25);
+ if(n===37)return expansion(10,3,-.2,2,.1,1);
+ if(n===38)return [expansion(5,1,-3,3,.01,.2),compare('(1+x)*(1-3*x)^5','1-14*x',.01,[-.15,.15,-1,5],vary('x',.01,.15,.001))];
+ if(n===39)return graph('Fault-free production run',[knob('Fault probability',.0005,.000999,0,.000001)],[0,.001,.8,1.01],
+  ['f(x)=(1-x)^200','l: y=0.92','P=(@0,f(@0))'],[['Exact','f(@0)'],['Quadratic estimate','g(@0)'],['Target gap','g(@0)-0.92'],['Threshold','(200-sqrt(200^2-4*19900*0.08))/(2*19900)']],
+  'Compare the exact probability with the second-degree approximation for p below 0.001.',['g(x)=1-200*x+nCr(200,2)*x^2','Q=(@0,g(@0))']);
 }
