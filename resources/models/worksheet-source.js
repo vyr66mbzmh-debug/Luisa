@@ -1,3 +1,4 @@
+import {worksheetRates} from "./worksheet-rates.js";
 import {worksheetSets} from "./worksheet-sets.js";
 import {worksheetNumber} from "./worksheet-number.js";
 import {worksheetSequence} from "./worksheet-sequences.js";
@@ -158,7 +159,7 @@ export function worksheetSource(ig,t,previous=[]){
  const {id,sheet}=ig.s.p,idx=t.idx,src=worksheetPrompt(ig,t);
  const label=(t.colour?t.colour[0].toUpperCase()+t.colour.slice(1)+'  ':'')+t.label;
  const old=existing(sheet,t,previous);
- const m=worksheetSets(id,idx)||worksheetNumber(id,idx)||worksheetMatrix(id,idx)||worksheetSequence(id,idx,src)||worksheetAngles(id,idx)||worksheetDiscrete(id,idx)||worksheetExtras(id,idx,src)||worksheetMeasures(id,idx)||worksheetTransform(id,idx)||worksheetTriangle(id,idx)||charts(sheet,idx)||
+ const m=worksheetRates(id,idx)||worksheetSets(id,idx)||worksheetNumber(id,idx)||worksheetMatrix(id,idx)||worksheetSequence(id,idx,src)||worksheetAngles(id,idx)||worksheetDiscrete(id,idx)||worksheetExtras(id,idx,src)||worksheetMeasures(id,idx)||worksheetTransform(id,idx)||worksheetTriangle(id,idx)||charts(sheet,idx)||
   (id==='2.11.09'?{kind:'wave',wave:['sin','cos','tan'][idx],degrees:true,angle:0,desc:src}:null)||
   numbers(id,idx,src)||series(id,src)||proportion(id,src)||
   (old.length?null:worksheetAlgebra(id,idx,src));
