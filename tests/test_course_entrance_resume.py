@@ -214,8 +214,12 @@ class CourseEntrance(unittest.TestCase):
             page.click('#view')
         page.click('#all')
         self.assertEqual(values.count(), 22)
-        for unit in ('1 hour', '1 minute', '1 second'):
-            self.assertEqual(values.all_text_contents().count(unit), 2)
+        self.assertEqual(values.all_text_contents(), [
+            '1500 m', '25 m', '45000 m', '750 m', '12.5 m',
+            '126000 m', '1 hour', '2100 m', '1 minute', '35 m', '1 second',
+            '9000 m', '9 km', '1800 m', '108000 m', '108 km',
+            '450 m', '1 minute', '27000 m', '1 hour', '27 km', '1 hour',
+        ])
         page.click('#clear')
         self.assertEqual(values.count(), 0)
 

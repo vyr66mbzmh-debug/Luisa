@@ -1546,7 +1546,7 @@
       // second row of (b) and (f) is already supplied too.
       t.space=null;
       if(i%4===0){t.printed=true;return}
-      const times=i<4?['1 hour','1 minute','1 second']:['1 second','1 minute','1 hour'];
+      const times=i<4?['1 hour','1 minute','1 second']:['1 minute','1 hour','1 hour'];
       const values=[null,[90000,1500,25],[45000,750,12.5],[126000,2100,35],
         null,[150,9000,9],[1800,108000,108],[450,27000,27]][i];
       const left=[0,524,i===2?882:893,1262][i%4];
