@@ -84,7 +84,7 @@ const refs={
 export function bookFurther(ref,label,text,code){
  if(!text?.startsWith('\\item')||!ref)return [];
  const n=Number(ref.split('.')[1]);
- const result=refs[code]?.includes(ref)?algebra(ref):({'fm-10-33':surds,'fm-10-48':coordinates,'fm-10-62':circles})[code]?.(n);
+ const result=code==='fm-11-23'?(ref.startsWith('E09.')?differentiate(n):stationary(n)):refs[code]?.includes(ref)?algebra(ref):({'fm-10-33':surds,'fm-10-48':coordinates,'fm-10-62':circles})[code]?.(n);
  if(!result)return [];
  return [result].flat().map((entry,i,list)=>({...entry,label:list.length===1?label:label+' · '+(i+1)}));
 }
@@ -162,5 +162,68 @@ function circles(n){
  case 14:return plane('Circle through three points',position(0,-4),sym(9),['A=(-2,2)','B=(6,2)','D=(@0,@1)','s=Segment(A,B)','t=Segment(B,D)'],
   centre('M','A'),'Find the centre at the intersection of the two perpendicular bisectors.',
   ['l=PerpendicularBisector(A,B)','m=PerpendicularBisector(B,D)','M=Intersect(l,m)','c=Circle(M,A)']);
+ }
+}
+
+// Differentiate the coefficient rows explicitly so the tangent, normal,
+// derivative curve and numerical diagnostics use the same polynomial.
+const derivative=row=>row.slice(1).map((a,i)=>a*(i+1));
+const expression=row=>row.map((a,i)=>'('+a+')'+(i?'*x^'+i:'')).join('+')||'0';
+function calculus(row,start=1,bounds=[-4,4,-15,15],extra=[],read=[],note=''){
+ const [left,right]=bounds;
+ const f=expression(row),g=expression(derivative(row)),h=expression(derivative(derivative(row)));
+ return graph('Gradient and tangent',[knob('x',start,right,left,.001)],bounds,['f(x)='+f,'P=(@0,f(@0))'],
+  [['Value','f(@0)'],['Gradient','g(@0)'],['Second derivative',h.replaceAll('x','@0')],...read],
+  note||'Move P to test the sign of the gradient. Reveal the tangent and the derivative curve.',
+  ['g(x)='+g,'t: y=f(@0)+g(@0)*(x-@0)',...extra]);
+}
+function differentiate(n){
+ switch(n){
+ case 1:return [[1,2],[0,-5,0,1],[0,2,1]].map(a=>calculus(a));
+ case 2:return [[1,-4,3],[-2,1,1],[0,0,0,0,0,0,-1,1]].map(a=>calculus(a));
+ case 3:return calculus([0,3,-1,-3,0,2],-1,[-2,2,-25,25]);
+ case 4:return calculus([-3,2,-3,2],2,[-1,3,-15,30]);
+ case 5:return calculus([0,12,0,-1],0,[-4,4,-20,20]);
+ case 6:return calculus([1,-1,0,0,1],1,[-2,2,-5,12],[],[['Tangent intercept','f(@0)-@0*g(@0)']]);
+ case 7:return calculus([0,-1,1],3,[-2,36,-4,15],['m=PerpendicularLine(P,t)','Q=Intersect(m,xAxis)'],
+  [['Normal intercept x','x(Q)'],['Check x + 5y at P','x(P)+5*y(P)']]);
+ case 8:return calculus([0,0,2,1],1,[-4,3,-9,15],['y=4'],[],'Find where the derivative curve meets the line of height 4.');
+ case 9:return graph('Compare two curves at P',[vary('x',1,2)],[-2,2,-8,10],
+  ['f(x)=2*x^3','g(x)=3*x^2-1','P=(@0,f(@0))','Q=(@0,g(@0))'],
+  [['First gradient','6*@0^2'],['Second gradient','6*@0'],['Point separation','Distance(P,Q)']],
+  'Reveal both tangents and compare them at x = 1.',['s=Tangent(P,f)','t=Tangent(Q,g)']);
+ case 10:return graph('Fit the cubic at x = 1',[vary('a'),vary('b')],[-2,2,-16,16],
+  ['f(x)=@0*x^3+@1*x','A=(1,8)','P=(1,f(1))','l: y=8+12*(x-1)'],
+  [['Value at 1','f(1)'],['Gradient at 1','3*@0+@1']],'Match the target point and tangent at the same time.',['t=Tangent(P,f)']);
+ case 11:return calculus([2,1,0,1],1,[-2,20,-4,12],
+  ['O=(0,0)','m=PerpendicularLine(P,t)','Q=Intersect(m,xAxis)','p=Polygon(O,P,Q)'],
+  [['Tangent intercept','f(@0)-@0*g(@0)'],['Normal intercept x','x(Q)'],['Area OPQ','Area(p)']]);
+ case 12:return calculus([0,0,1],3,[-1,6,-11,15],['A=Intersect(t,yAxis)'],[['Tangent intercept','y(A)']]);
+ case 13:return plane('Intersect tangents and normals',[measure('Second root',4,5)],[-4,8,-11,3],
+  ['f(x)=x^2-@0*x','O=(0,0)','C=(@0,0)','p=Tangent(O,f)','q=Tangent(C,f)','r=PerpendicularLine(O,p)','s=PerpendicularLine(C,q)'],
+  [['Centre x','x(M)'],['Centre y','y(M)'],['Radius','Distance(M,O)'],['MB','Distance(M,B)']],
+  'Compare the four distances from the midpoint of BD.',['D=Intersect(p,q)','B=Intersect(r,s)','M=Midpoint(B,D)','c=Circle(M,O)']);
+ }
+}
+function stationary(n){
+ switch(n){
+ case 1:return calculus([0,9,6,1],-2,[-5,2,-10,12]);
+ case 2:return calculus([0,2,1,-4],0,[-1.5,1.5,-5,5]);
+ case 3:return calculus([6,0,-3,1],1,[-2,4,-4,12]);
+ case 4:return calculus([-27,0,18,-8,1],1,[-2,5,-35,36]);
+ case 5:return calculus([0,0,0,-2,1],1,[-1,3,-4,6]);
+ case 6:return graph('Fit a minimum at (4, −11)',[vary('p',-4,10),vary('q',10,30),vary('x',1,6)],[-3,7,-30,45],
+  ['f(x)=x^3+@0*x^2+@1','A=(4,-11)','P=(@2,f(@2))'],
+  [['Value at 4','f(4)'],['Gradient at 4','g(4)'],['Gradient at P','g(@2)'],['Value at P','y(P)']],
+  'Match the supplied value and zero gradient at x = 4, then locate the other turning point.',['g(x)=3*x^2+2*@0*x','t=Tangent(P,f)']);
+ case 7:return graph('Stationary points at −1 and 3',[vary('a'),vary('b',-2,15),vary('c',1,20)],[-4,6,-22,32],
+  ['f(x)=x^3+@0*x^2+@1*x+@2','P=(1,1)','x=-1','x=3'],[['Value at 1','f(1)'],['Gradient at −1','g(-1)'],['Gradient at 3','g(3)']],
+  'Match the point P and the two gradient conditions.',['g(x)=3*x^2+2*@0*x+@1','A=(-1,f(-1))','B=(3,f(3))']);
+ case 8:return calculus([4,3,-5,1],1,[-2,5,-8,15],['y=f(@0)'],[],'Move P to the local minimum. Compare the curve with the horizontal line through P.');
+ case 9:return [calculus([0,54,-57,20],.95,[-.5,2.5,-10,50]),
+  graph('Inspect the gradient near the flat section',[knob('x',.95,1.15,.75,.001)],[.75,1.15,-.3,2.4],
+   ['g(x)=60*x^2-114*x+54','P=(@0,g(@0))'],[['Gradient','g(@0)'],['Second derivative','120*@0-114']],'Count the zeros of the derivative curve.')];
+ case 10:return [[10,-3,-1],[0,0,-6,3],[0,-15,-1,2]].map(a=>calculus(a));
+ case 11:return [1,3,-1].map(v=>calculus([-7,1,6,-2],v,[-2,4,-16,16]));
  }
 }
