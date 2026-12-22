@@ -12,7 +12,7 @@ function binomial(a,b,n,k,two=false){
  return graph('Binomial terms',[integer('Index of second factor',k,n,0)],[-1,n+1,-1,n+1],
   ['terms=Sequence((j,'+n+'-j),j,0,'+n+')','P=(@0,'+power+')'],
   [[two?'Power of a':'Power of x',power],...(two?[['Power of b','@0']]:[]),['Coefficient',coef]],
-  'The horizontal coordinate counts copies of the second term. The vertical coordinate counts copies of the first.');
+  'Order the two terms with the variable of interest first. The horizontal coordinate counts copies of the other term.');
 }
 function comparison(expr1,expr2,v='x',r=12,op='=='){
  return graph('Compare the two sides',[knob('Trial '+v,1,r,-r,.05)],[-r,r,-5*r,5*r],['f(x)='+expr1,'g(x)='+expr2,'x=@0'],
@@ -34,7 +34,7 @@ function surds(n){
   const v=radicands[j];
   if(n===2&&j===2)f=f.replaceAll('sqrt(5)','sqrt(x)');
   if(n===2&&j===3)f=f.replace('sqrt(18)','sqrt(x)');
-  const item=trace('Surd expression',f,v,v*1.6,n===3?45:12,.1);
+  const item=trace('Surd expression',f,v,v*1.6,n===3?45:18,.1);
   item.params[0][0]='Radicand';
   item.note='At reset, x is the number under the first square root. Repeated copies of this radicand vary together.';
   return item;
@@ -84,7 +84,14 @@ const refs={
 export function bookFurther(ref,label,text,code){
  if(!text?.startsWith('\\item')||!ref)return [];
  const n=Number(ref.split('.')[1]);
- const result=code==='fm-11-23'?(ref.startsWith('E09.')?differentiate(n):stationary(n)):refs[code]?.includes(ref)?algebra(ref):({'fm-10-33':surds,'fm-10-48':coordinates,'fm-10-62':circles})[code]?.(n);
+ const handler={
+  'fm-10-33':surds,'fm-10-48':coordinates,'fm-10-62':circles,
+  'fm-11-23':ref.startsWith('E09.')?differentiate:stationary,
+  'fm-11-18':ref.startsWith('E19.')?transform:null
+ }[code];
+ const result=refs[code]?.includes(ref)?algebra(ref):
+  ['fm-10-9','fm-11-28','fm-11-9'].includes(code)?concrete(ref):
+  ['fm-11-15','fm-11-36','fm-11-38','fm-11-44'].includes(code)?functions(ref):handler?.(n);
  if(!result)return [];
  return [result].flat().map((entry,i,list)=>({...entry,label:list.length===1?label:label+' · '+(i+1)}));
 }
@@ -225,5 +232,84 @@ function stationary(n){
    ['g(x)=60*x^2-114*x+54','P=(@0,g(@0))'],[['Gradient','g(@0)'],['Second derivative','120*@0-114']],'Count the zeros of the derivative curve.')];
  case 10:return [[10,-3,-1],[0,0,-6,3],[0,-15,-1,2]].map(a=>calculus(a));
  case 11:return [1,3,-1].map(v=>calculus([-7,1,6,-2],v,[-2,4,-16,16]));
+ }
+}
+
+function transform(n){
+ if(n===1)return [[-.5,0,0,-.5],[0,-1,-1,0]].map(m=>({kind:'matrix',m,shape:[[0,0],[1,0],[1,1],[0,1]],labels:'OABC',desc:'Image of the unit square'}));
+ if(n===5)return plane('Transform a unit square',['a','b','c','d'].map((v,i)=>vary(v,i%3===0?1:0,3)),sym(4.5),
+  ['p=Polygon((0,0),(1,0),(1,1),(0,1))','O=(0,0)','A=(@0,@2)','B=(@0+@1,@2+@3)','C=(@1,@3)','q=Polygon(O,A,B,C)'],
+  [['Area','abs(@0*@3-@1*@2)'],['OA','Distance(O,A)'],['OC','Distance(O,C)'],['Dot product','@0*@1+@2*@3']],
+  'The rows are (a, b) and (c, d). Seek two matrices giving a square with area 2.');
+ if(n===6)return plane('Match the image of (1, −2)',[vary('a'),vary('k',2)],sym(8),
+  ['P=(1,-2)','Q=(5*x(P)+2*y(P),4*x(P)+@0*y(P))','R=(@1,-2*@1)','l: y=-2*x'],
+  [['Image x','x(Q)'],['Image y','y(Q)'],['Separation','Distance(Q,R)']],'Adjust a and k so the image Q and target R coincide.');
+}
+function concrete(ref){
+ switch(ref){
+ case 'E14.4':return model('Right triangle with a surd hypotenuse',[knob('Angle (degrees)',60,75,25,.5)],[-1,9,-1,8],
+  ['A=(0,0)','B=(0,(sqrt(3)+sqrt(27))*cos(@0°))','C=((sqrt(3)+sqrt(27))*sin(@0°),0)','t=Polygon(A,B,C)'],
+  [['Hypotenuse','Distance(B,C)'],['Missing side p','Distance(A,C)']],'Use the exact sine ratio before checking the length.');
+ case 'E14.5':{
+  const commands=['O=(0,0)','A=(-1,0)'];
+  for(let i=1;i<=4;i++){
+   const a=i+'*@0°',r='cos(@0°)^'+i,b='ABCDE'[i];
+   commands.push(b+'=(-cos('+a+')/'+r+',-sin('+a+')/'+r+')','t'+i+'=Polygon(O,'+'ABCDE'[i-1]+','+b+')');
+  }
+  return model('Four similar right triangles',[knob('Repeated angle',30,35,15,.5)],[-1.6,2.7,-2.8,.6],commands,
+   [...'BCDE'].map(b=>['O'+b,'Distance(O,'+b+')']),'The first length is one. Follow the radii from OA round to the final side OE.');
+ }
+ case 'E16.1':return model('Complementary angles',[measure('AB',10,18),knob('AC',26,32,19)],[-2,23,-2,34],
+  ['A=(0,0)','B=(@0,0)','C=(@0,sqrt(@1^2-@0^2))','t=Polygon(A,B,C)'],
+  [['BC','y(C)'],['sin A and cos C','y(C)/@1'],['cos A and sin C','@0/@1'],['tan A','y(C)/@0'],['tan C','@0/y(C)']]);
+ case 'E16.6':return [['Sine',12,13,1],['Sine',7,25,-1],['Tangent',8,15,-1]].map(([name,y,l,sign])=>{
+  const x=name==='Sine'?sign+'*sqrt(@1^2-@0^2)':'-@1';
+  return plane(name+' in the '+(sign===1?'first':'second')+' quadrant',[integer('Opposite',y,l-1),integer(name==='Sine'?'Hypotenuse':'Horizontal length',l,l+5,l)],
+   sym(l*1.4),['O=(0,0)','P=('+x+',@0)','A=(x(P),0)','t=Polygon(O,A,P)'],
+   [['Sine','y(P)/Distance(O,P)'],['Cosine','x(P)/Distance(O,P)'],['Tangent','y(P)/x(P)']],'The angle is measured anticlockwise from the positive horizontal axis.');
+ });
+ case 'E13.3':return model('Triangle with sides 10 and 26',[measure('Vertical side',10,18),knob('Hypotenuse',26,32,19)],[-2,34,-2,21],
+  ['A=(0,0)','B=(0,@0)','C=(sqrt(@1^2-@0^2),0)','t=Polygon(A,B,C)'],
+  [['Perimeter','@0+@1+x(C)'],['Area','Area(t)']],'The drawing is interpreted as right-angled at the lower left.');
+ case 'E13.6':return model('Three semicircles',[knob('AB',6,9,2,.1)],[-1,10,-3,6],
+  ['A=(0,0)','B=(@0,0)','C=Midpoint(A,B)','large=Semicircle(B,A)','lower=Semicircle(A,C)','upper=Semicircle(B,C)'],
+  [['Large area divided by π','@0^2/8'],['Small area divided by π','@0^2/32'],['Combined area divided by π','@0^2/8+@0^2/32-@0^2/32']],
+  'Compare the area added below the diameter with the area removed above it.');
+ case 'E17.1':return [{kind:'solid',name:'Cuboid',desc:'Cuboid and diagonals',dims:[10,7,5,'cm'],diagonal:true},
+  model('Angles with the four planes',[measure('AB',10,13),measure('BC',7,10),measure('Height',5,9)],[-3,21,-3,16],
+   ['A=(0,0)','B=(@0,0)','D=(@1*0.5,@1*0.4)','C=B+(D-A)','E=(0,@2)','F=B+(E-A)','G=C+(E-A)','H=D+(E-A)',
+    'base=Polygon(A,B,C,D)','top=Polygon(E,F,G,H)','s=Segment(A,E)','t=Segment(B,F)','u=Segment(C,G)','v=Segment(D,H)','d=Segment(A,G)','b=Segment(B,H)'],
+   [['AG to ABCD','atan(@2/sqrt(@0^2+@1^2))*180/pi'],['BH to ADHE','atan(@0/sqrt(@1^2+@2^2))*180/pi'],
+    ['BCHE to ABCD','atan(@2/@0)*180/pi'],['BDG to ABCD','atan(@2*sqrt(@0^2+@1^2)/(@0*@1))*180/pi']],
+   'The drawing is an oblique projection. The angles in degrees use the actual perpendicular distances.', ['p=Polygon(B,C,H,E)','q=Polygon(B,D,G)'])];
+ case 'E17.4':return model('Greatest slope of FMH',[measure('Base edge',12,18),measure('Height',35,40)],[-5,32,-7,52],
+  ['F=(0,0)','G=(@0*0.45,-@0*0.3)','I=(@0,@0*0.15)','H=G+(I-F)','J=(0,@1)','K=G+(J-F)','L=H+(J-F)','M=I+(J-F)',
+   'base=Polygon(F,G,H,I)','top=Polygon(J,K,L,M)','s=Segment(F,J)','t=Segment(G,K)','u=Segment(H,L)','v=Segment(I,M)','triangle=Polygon(F,M,H)'],
+  [['FM','sqrt(@0^2+@1^2)'],['Angle HFM (degrees)','acos(@0/sqrt(2*(@0^2+@1^2)))*180/pi'],['Greatest slope (degrees)','atan(@1*sqrt(2)/@0)*180/pi']],
+  'M is directly above I. The line of greatest slope meets FH at its midpoint. Angles use the 3D lengths.',
+  ['N=Midpoint(F,H)','a=Segment(N,I)','b=Segment(N,M)']);
+ }
+}
+function functions(ref){
+ switch(ref){
+ case 'E01.5':case 'E01.6':{
+  const one=ref==='E01.5';
+  return graph('Solve for x at a given height',[knob('y',8,24,one?4:-25/3,.1)],[-7,8,-11,26],
+   ['f(x)='+(one?'x^2-4*x+8':'3*x^2+8*x-3'),'y=@0'],
+   [['Left input','x(A)'],['Right input','x(B)']],'Compare the two inverse branches at a selected height.',
+   one?['A=(2-sqrt(@0-4),@0)','B=(2+sqrt(@0-4),@0)']:['A=((-4-sqrt(25+3*@0))/3,@0)','B=((-4+sqrt(25+3*@0))/3,@0)']);
+ }
+ case 'E02.1':return [['1-3*x'],['1-3*x',0],['x^2'],['x^2+1'],['x^2+1',1]].map(([f,b])=>graph('Domain and range',
+  [knob('x',2,5,b===undefined?-5:b+.01,.01)],[-5,5,-15,27],
+  ['f(x)='+(b===undefined?f:'If(x>'+b+','+f+')'),'P=(@0,f(@0))'],[['Output','y(P)']],
+  b===undefined?'The input may be any real number.':'The input must be strictly greater than '+b+'.'));
+ case 'E16.3':return [40,160].map(v=>graph('Equal sine values',[integer('Reference angle',v,180,0)], [80,550,-1.25,1.25],
+  ['f(x)=If(x>=90&&x<=540,sin(x°))','y=sin(@0°)'],[['Target sine','sin(@0°)']],'Find all crossings between 90° and 540°.'));
+ case 'E15.1':return ['sqrt(1-cos(x°)^2)/tan(x°)','sin(x°)/sqrt(1-sin(x°)^2)','cos(x°)^2/(1+sin(x°))'].map(f=>
+  graph('Trigonometric simplification',[integer('Angle (degrees)',30,360,0)],[-10,370,-4,4],['f(x)='+f,'P=(@0,f(@0))'],
+   [['Original value','f(@0)'],['Sine','sin(@0°)'],['Cosine','cos(@0°)']],'Take the non-negative square root and keep track of excluded angles.'));
+ case 'E15.4':return [['sin','1/sqrt(2)'],['sin','-1/2'],['cos','sqrt(3)/2'],['cos','-1/sqrt(2)']].map(([fn,target])=>
+  graph('Exact trigonometric values',[integer('Angle (degrees)',0,360,0)],[-10,370,-1.3,1.3],['f(x)='+fn+'(x°)','y='+target,'P=(@0,f(@0))'],
+   [['Difference from target','f(@0)-('+target+')']],'Seek all crossings in one revolution.'));
  }
 }
