@@ -20,5 +20,34 @@ export function appliedGroups(slide,fields){
  if(id.startsWith('fs1-c02-')&&[6,8,9,10].includes(n)){
   return cells.slice(1).map((t,i)=>({label:'Question '+(i+1),parts:[cells[0],t]}));
  }
+ // Keep the supplied class counts, without the completed cumulative column.
+ const classes=(j,count)=>[cells[j],cells[j+1],...Array.from({length:count},(_,i)=>cells.slice(j+3+3*i,j+5+3*i)).flat()];
+ if(id.startsWith('stats-y1-c02-'))switch(n){
+ case 19:return one(...cells.slice(1,12));
+ case 29:case 30:case 31:{
+  const j=cells.indexOf('Height of tree (m)');
+  return one(...classes(j,5),...cells.filter(t=>/^(?:What fraction|Median =|Find the median|Use linear interpolation)/.test(t)));
+ }
+ case 32:return [0,14].map((j,i)=>({label:'Question '+(i+1),parts:[...classes(j,3),...cells.slice(j+12,j+(i?13:14))]}));
+ case 35:return one(...cells.slice(4));
+ case 43:return one(cells[0],cells[2]);
+ case 67:return one(...cells.slice(0,5),cells[7]);
+ case 81:return one(...cells.slice(0,4));
+ case 89:return one(cells[3],...cells.slice(0,3).reverse(),...cells.slice(4,18));
+ case 90:return one(cells[0],cells[1]);
+ }
+ if(id.startsWith('stats-y2-c03-'))switch(n){
+ case 19:return one(cells[2]);
+ case 20:return one(cells[1]);
+ case 27:return one(cells[0],cells[1]);
+ case 28:return one(cells[0],...cells.slice(-4));
+ }
+ if(id.startsWith('fm1-'))switch(slide.chapter+'-'+n){
+ case '1-11':return one(...cells.slice(0,3),...cells.slice(7,13));
+ case '1-12':return one(cells[7],...cells.slice(1,7),...cells.slice(8,26));
+ case '3-6':return one(cells[1]);
+ case '3-42':return one(cells[0]);
+ case '5-33':return one(...cells.slice(0,5));
+ }
  return null;
 }

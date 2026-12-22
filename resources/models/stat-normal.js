@@ -42,6 +42,20 @@ function applied(n,s){
   74:[8.6,1.2,442/50,50],75:[8.6,1.2,442/50,50],77:[67.4,3.8,65.8,24],78:[15,1.41,14.64,80],
   79:[60,3,59.1,16],80:[.58,.015,.587,50],81:[250,5.4,248,90],84:[9.5,3.1,12.2,25],86:[100,15,127],87:[100,15,130]
  };
+ if(n===19){
+  const m=normal(20,3);
+  m.commands.push('x=16');
+  m.readouts.push(['Probability between 16 and a','Normal(@1,@2,@0,true)-Normal(@1,@2,16,true)']);
+  m.params[0][2]=16;
+  return m;
+ }
+ if(n===28){
+  const m=normal(0,1,-1.3);
+  m.commands.push('x=-2','x=1','x=-@0');
+  m.readouts.push(['Between −2 and 1','Normal(@1,@2,1,true)-Normal(@1,@2,-2,true)'],
+   ['Between opposite cutoffs','Normal(@1,@2,abs(@0),true)-Normal(@1,@2,-abs(@0),true)']);
+  return m;
+ }
  if(laws[n])return normal(...laws[n]);
  const approx={50:[80,.5,38],51:[80,.5,38],52:[80,.55,50],53:[200,.48,90]}[n];
  if(approx)return approximation(...approx);
@@ -57,7 +71,12 @@ function applied(n,s){
   'The curve follows the printed sketch. Set the centre and compare the two outer guides with the changes in curvature.');
  case 16:return s.includes('soap')?normal(6,.8,7):normal(500,14,505);
  case 23:return s.includes('drivers')?normal(72,6):normal(60,2);
- case 27:return [normal(50,4,53),normal(127,16)];
+ case 27:{
+  const m=normal(50,4,53);
+  m.commands.push('x=55');
+  m.readouts.push(['Standard score at 55','(55-@1)/@2'],['Upper tail at 55','1-Normal(@1,@2,55,true)']);
+  return [m,normal(127,16)];
+ }
  case 29:return s.includes('Find a such')?normal(0,1):normal(100,15,s.includes('115')?115:100);
  case 30:return [normal(0,1),normal(80,4)];
  case 31:return [normal(0,1),normal(57,2)];
@@ -91,6 +110,20 @@ function applied(n,s){
 }
 function central(n){
  const laws={6:[10,2,11,9],8:[10,2,12,6],9:[3.03,.2,3,100],12:[28500,6800,25000,15],16:[2,Math.sqrt(1.6),2.4,20]};
+ if(n===19){
+  const m=normal(20,3);
+  m.commands.push('x=16');
+  m.readouts.push(['Probability between 16 and a','Normal(@1,@2,@0,true)-Normal(@1,@2,16,true)']);
+  m.params[0][2]=16;
+  return m;
+ }
+ if(n===28){
+  const m=normal(0,1,-1.3);
+  m.commands.push('x=-2','x=1','x=-@0');
+  m.readouts.push(['Between −2 and 1','Normal(@1,@2,1,true)-Normal(@1,@2,-2,true)'],
+   ['Between opposite cutoffs','Normal(@1,@2,abs(@0),true)-Normal(@1,@2,-abs(@0),true)']);
+  return m;
+ }
  if(laws[n])return normal(...laws[n]);
  switch(n){
  case 2:return fair(3,2);
