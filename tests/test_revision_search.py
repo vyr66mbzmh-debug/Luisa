@@ -172,3 +172,35 @@ class RevisionViewer(unittest.TestCase):
         p.locator('.part').last.tap()
         radical = p.locator('#prompt .answers foreignObject svg path').first
         self.assertNotEqual(radical.evaluate('n=>getComputedStyle(n).fill'), 'none')
+
+    def test_repeat_mark_scheme_tables_follow_each_part(self):
+        p = self.page
+        for key, alternatives in [
+                ('B06-1-50', {2: [0, 425, 705]}),
+                ('B07-1-41', {1: [0, 128, 426, 849]}),
+                ('B13-1-21', {1: [0, 62, 474], 2: [0, 62, 532]})]:
+            self.load(int(key[1:3]), key)
+            for i in reversed(range(p.locator('.part').count())):
+                p.locator('.part').nth(i).tap()
+                p.click('#scheme')
+                for index, cuts in alternatives.items():
+                    row = p.locator(f'[data-ink-anchor^="grid-{i}-{index}-"] img')
+                    viewbox = row.evaluate("""img=>new DOMParser().parseFromString(
+                        decodeURIComponent(img.src.split(',').slice(1).join(',')), 'image/svg+xml'
+                    ).documentElement.getAttribute('viewBox').split(' ').map(Number)""")
+                    self.assertEqual((viewbox[1], viewbox[3]), (cuts[i], cuts[i+1] - cuts[i]))
+                p.click('#method')
+
+    def test_original_credit_and_shared_working(self):
+        self.load(7, 'B07-1-08')
+        p = self.page
+        p.locator('.part').last.tap()
+        self.assertEqual(p.locator('.criterion > span').text_content(), 'Booklet 2 marks · Paper 3 marks')
+        self.load(7, 'B07-1-41')
+        p.locator('.part').last.tap()
+        image = p.locator('[data-ink-anchor="work-2"] img')
+        def decoded():
+            return image.evaluate('img=>decodeURIComponent(img.src)')
+        self.assertIn('width="35" height="19" fill="white"', decoded())
+        p.locator('.part').nth(1).tap()
+        self.assertNotIn('width="35" height="19" fill="white"', decoded())

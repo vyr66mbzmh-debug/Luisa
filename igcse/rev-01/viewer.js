@@ -144,17 +144,67 @@ for(const example of examples)for(const part of example.parts){
     'B09-3-07':'$22$ [A1]',
     'B09-3-21':'Since $k^2+k$ is an integer, the square is one more than a multiple of 4, giving remainder 1 [A1].'
   };
+  // A second method can restart the table at part (a) on a later page.
+  // Boundaries are the original horizontal rules, in that page's pixels.
+  const schemeEnd={
+    'B01-3-07':425, 'B02-2-62':425, 'B10-2-14':425,
+    'B02-3-15':256, 'B07-1-49':550, 'B13-2-28':590
+  };
+  const alternativeRows={
+    'B06-1-50':{2:[0,425,705]},
+    'B07-1-41':{1:[0,128,426,849]},
+    'B13-1-21':{1:[0,62,474],2:[0,62,532]}
+  };
+  // Some booklets redistribute marks even when the total is unchanged.
+  // Preserve the printed allocation and identify the source credit separately.
+  const paperAllocations={
+    'B01-1-06':[2,1], 'B02-2-23':[1,2,3,2,1], 'B03-1-14':[2,2],
+    'B04-3-43':[1,4], 'B05-1-19':[1,1,1,1], 'B07-1-08':[1,3],
+    'B07-1-31':[2,3], 'B13-1-32':[1,2]
+  };
+  // The printed last line sometimes quotes an earlier answer. Keep that
+  // part of the line covered until both responses have been requested.
+  // [earlier part, ...rectangles in PDF points relative to the solution]
+  const sharedNotes={
+    'B01-1-04':[0,[11,85,496,14]],
+    'B01-3-01':[0,[332,122,175,14],[11,136,60,13]],
+    'B01-3-04':[1,[335,64,172,13],[11,77,21,13]],
+    'B01-3-16':[1,[140,141,367,14],[11,155,45,14]],
+    'B02-2-50':[1,[249,128,258,14],[11,142,158,13]],
+    'B02-2-53':[0,[333,137,174,14],[11,151,53,14]],
+    'B05-1-48':[0,[245,154,221,15]],
+    'B12-3-44':[0,[245,154,221,15]],
+    'B07-1-34':[1,[64,257.8,37,17.7]],
+    'B07-1-37':[1,[64,272.3,32,17.7]],
+    'B07-1-41':[1,[64,413,35,19]],
+    'B07-1-42':[1,[64,259.2,37,17.7]],
+    'B07-1-43':[1,[64,243.5,35,17.7]],
+    'B07-1-47':[1,[65,285,35,19]]
+  };
+  function concealNote(svg,i){
+    const note=sharedNotes[current.id];
+    if(!note||i!==parts.length-1||opened.has(note[0]))return svg;
+    const [left,top]=current.s[1];
+    const blocks=note.slice(1).map(([x,y,w,h])=>
+      `<rect x="${left+x}" y="${top+y}" width="${w}" height="${h}" fill="white"/>`).join('');
+    return svg.replace('</svg>',blocks+'</svg>');
+  }
   // Most grids have a continuous vertical rule between working and credit.
   // Stack the two cells in criteria view. Original grid keeps their printed order.
   function gridRows(entry,i){
     const grid=layout.grid, start=grid[i]||0;
-    const end=grid[i+1]??Infinity;
+    const end=Math.min(grid[i+1]??Infinity,schemeEnd[current.id]??Infinity);
     const joint=layout.attachment;
     let offset=0;
     current.rows.forEach(([w,h,data],index)=>{
       const top=offset;
       offset+=h;
       let y=Math.max(0,start-top),bottom=Math.min(h,end-top);
+      const alternative=alternativeRows[current.id]?.[index];
+      if(alternative){
+        y=alternative[i];
+        bottom=alternative[i+1];
+      }
       if(index&&joint){
         if(i!==joint[0]||!joint.every(j=>opened.has(j)))return;
         y=0;bottom=h;
@@ -168,7 +218,9 @@ for(const example of examples)for(const part of example.parts){
       if(conceal)bottom=Math.min(bottom,shared[3]);
       // Adjacent methods can use different column widths, or run across
       // the full table. Each segment ends at an existing horizontal rule.
-      const segments=isScheme?[[h,0]]:layout.pieces?.[index]||[[h,layout.divider?.[index]]];
+      const extra=current.id==='B06-2-18'?[[220,665],[265,0],[h,653]]:
+        current.id==='B06-2-27'&&index===1?[[h,924]]:null;
+      const segments=isScheme?[[h,0]]:extra||layout.pieces?.[index]||[[h,layout.divider?.[index]]];
       for(const [edge,split] of segments){
         if(edge<=y)continue;
         const height=Math.min(bottom,edge)-y;
@@ -316,7 +368,7 @@ for(const example of examples)for(const part of example.parts){
         const bottom=!all&&layout.sharedFigure?.[0]===i?layout.sharedFigure[1]:to;
         if(layout.sharedFigure?.[0]===i)row.dataset.inkAspect=(to-from)/current.s[1][2];
         const svg=cuts?card('s',cuts[i]-top,cuts[i+1]-top):card('s',from,bottom);
-        draw(row,svg.replaceAll('fill="#966e14"','fill="#ba152c"'),'Working · '+label(part));
+        draw(row,concealNote(svg,i).replaceAll('fill="#966e14"','fill="#ba152c"'),'Working · '+label(part));
       }
       if(i===parts.length-1&&finalSteps[current.id])row.insertAdjacentHTML('beforeend',typeset(finalSteps[current.id]));
       work.append(row);
@@ -326,7 +378,9 @@ for(const example of examples)for(const part of example.parts){
       entry.dataset.inkAnchor=(isScheme?'original-':'criterion-')+i;
       const heading=document.createElement('strong'),total=document.createElement('span');
       heading.textContent=(part[0]?'Part ':'')+label(part);
-      total.textContent=marks(m);
+      const official=paperAllocations[current.id]?.[i]??layout.paperTotal;
+      total.textContent=official&&official!==m?
+        'Booklet '+marks(m)+' · Paper '+marks(official):marks(m);
       entry.append(heading,total);
       pane.append(entry);
       if(example&&!isScheme){
