@@ -30,6 +30,26 @@ function invert(p,a,method=false){
   'The determinant must be non-zero for the inverse to exist. Entries are displayed to three decimal places.',determinantRead,['A','',method?'Cofactors':'Inverse']);
 }
 export function matrices(group,n,label,source){
+ if(n===33){
+  const a=[[1,-3],[2,1]],b=[[-1,'@0'],[4,3]],c=rowProduct(a,b);
+  return arrays('Match a determinant',[knob('k',1,10,-10,.5)],a,b,c,'Match the determinant of N to seven.',
+   [['det M',determinant(a)],['det N',determinant(b)],['det MN',determinant(c)]],['M','N','MN']);
+ }
+ if(n===39){
+  const b=[[5,-4],[2,1]],ab=[['@0',-1],[-8,9],[-2,-1]];
+  return arrays('Recover A',[knob('First entry of AB',11,15,-15,1)],b,ab,rowProduct(ab,inverse(b)),
+   'Multiply the product on the right by the inverse of B.',[],['B','AB','A']);
+ }
+ if(n===49)return invert([value('k',2)],[['@0',-1,1],[1,0,-1],[3,-2,1]]);
+ if(n===52){
+  const a=[[5,'@0',4],['@1',-7,8],[2,-2,'@2']];
+  return arrays('Self-inverse matrix',params('abc'),a,null,rowProduct(a,a),'Adjust the unknowns until the square is the identity.',[],['A','','A squared']);
+ }
+ if(n===62){
+  const a=[[2,3,-1],[3,-1,'@0'],[1,1,1]];
+  return arrays('Unique solution',[knob('k',1,20,-20,1)],a,[[13],[11],[7]],null,'Test when the coefficient matrix is invertible.',
+   [['Determinant',determinant(a)]],['Coefficients','Constants']);
+ }
  if(n===2)return arrays('Rows and columns',[value('First entry',1)], [['@0',0,-2],[3,3,0]],null,[['@0',3],[0,3],[-2,0]],'Compare the first row with the first column of the transpose.',[],['A','','Transpose']);
  if(n===6){
   const a=[[14,9,4,1,21,11,10,31],[14,8,3,3,27,17,10,27]];

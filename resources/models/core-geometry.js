@@ -18,6 +18,34 @@ function mapping(name,x,y,linearTest=false){
  return plane(name,p,sym(linearTest?10:7),cmd,read,linearTest?'D is a multiple of A. E is the image of D and F is the same multiple of B. A mismatch disproves linearity.':'Reveal the image and the two transformed unit vectors.',features);
 }
 function transformation(n,suffix){
+ if(n===18&&!suffix)return plane('Successive reflections',[...xy(),knob('Power',50,60,1,1)],sym(5),
+  ['l: y=x','P=(@0,@1)','Q=(@1,@0)'],[['Final x','x(R)'],['Final y','y(R)']],'',
+  ['h=@2-2*floor(@2/2)','R=((1-h)*@0+h*@1,(1-h)*@1+h*@0)']);
+ if(n===24||n===35&&suffix==='-11'){
+  const a=n===24;
+  return plane('Recover the original area',[knob('Base',4,8,1),knob('Height',2,10,1)],sym(25),
+   ['P=(@0,0)','Q=(0,@1)','p=Polygon((0,0),P,Q)'],
+   [['Original area','Area(p)'],['Image area','Area(q)'],['Target',a?'72':'75'],['Area multiplier','Area(q)/Area(p)']],
+   'The initial triangle is variable. Match its image area to the supplied target.',
+   [a?'R=(2*@0,-@0)':'R=(0,-5*@0)',a?'S=(-2*@1,3*@1)':'S=(5*@1,0)','q=Polygon((0,0),R,S)']);
+ }
+ if(n===25&&suffix==='-8')return plane('Enlarge triangle T',[variable('a',2,8)],[-8,36,-5,20],
+  ['A=(@0,1)','B=(4,1)','C=(4,3)','t=Polygon(A,B,C)'],[['Area of image','Area(u)'],['Gap from target','Area(u)-60']],'',
+  ['U=(2*sqrt(5)*@0,2*sqrt(5))','V=(8*sqrt(5),2*sqrt(5))','W=(8*sqrt(5),6*sqrt(5))','u=Polygon(U,V,W)']);
+ if(n===26&&!suffix)return plane('Matrix squared',[variable('p',1),knob('q',2,5,.05,.05)],sym(10),
+  ['U=(@0,@0)','V=(1,@1)','A=(@0^2+@0,@0^2+@0*@1)','B=(@0+@1,@0+@1^2)'],
+  [['First column error','Distance(A,(6,0))'],['Second column error','Distance(B,(0,6))']],'A and B are the columns of the square.',
+  ['C=(6,0)','D=(0,6)']);
+ if(n===31)return plane('Rotate and reflect',[...xy()],sym(6),['P=(@0,@1)','l: y=-x','Q=Rotate(P,90°,(0,0))'],
+  [['Final x','x(R)'],['Final y','y(R)']],'',['R=(-y(Q),-x(Q))','s=Polyline(P,Q,R)']);
+ if(n===44&&!suffix)return image3([variable('k',2)],['@0','-@0',0],['-sqrt(3)*@0/2','-@0','@0/2'],'Image in three dimensions');
+ if(n===46)return [mapping('Rotate anticlockwise','-Y','X'),mapping('Apply M','3*X+4*Y','2*X-5*Y'),mapping('Map the rotated basis','-4*X+3*Y','5*X+2*Y')];
+ if(n===48)return plane('Undo an enlargement',[knob('Scale',4,6,1)],[-1,11,-1,9],['A=(4,6)','B=(9,7)','C=(3,1)','t=Polygon(A,B,C)'],
+  [['Original area','Area(u)']],'',['D=(4/@0,6/@0)','E=(9/@0,7/@0)','F=(3/@0,1/@0)','u=Polygon(D,E,F)']);
+ if(n===49&&suffix==='-7')return plane('Find the preimage',[angle('Rotation',-30)],sym(4),['P=((1-2*sqrt(3))/2,(2+sqrt(3))/2)'],
+  [['p','x(Q)'],['q','y(Q)']],'',['Q=Rotate(P,-@0°,(0,0))','s=Segment(P,Q)']);
+ if(n===49&&!suffix)return plane('Undo two stretches',[variable('a',2),variable('b',3)],sym(11),['P=(-6,8)'],
+  [['p','-6/@0'],['q','8/@1']],'Keep both factors nonzero.',['D=(-6/@0,8/@1)','s=Segment(D,P)']);
  if(n===5)return [['2*X','Y+1'],['X^2','Y'],['2*X+Y','X+X*Y'],['Y','-X'],['Y+3','X+3'],['2*X','3*Y-2*X']].map(([x,y],i)=>mapping('Test transformation '+'PQRSTU'[i],x,y,true));
  if(n===6)return [mapping('Matrix for P','Y+2*X','-Y'),mapping('Matrix for Q','-Y','X+2*Y')];
  if(n===16)return plane('Search for invariant lines',[variable('Slope'),variable('Intercept',0)],sym(8),
