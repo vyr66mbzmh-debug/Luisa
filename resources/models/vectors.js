@@ -21,9 +21,15 @@ function arrows(label,rows){
  return {kind:'construction',label,desc:'Vector components',commands,params,features,readouts,axes:true,bounds:[-size,size,-size,size],
   note:'The arrows follow the order of the printed vectors. Change a component and compare the lengths and directions.'};
 }
-export function vectors(t,label){
+export function vectors(t,label,tuples=false){
  const src=t.replace(/\\(?:mathbf|boldsymbol|hat|bold|vec|,|;|!| )|\s/g,'').replace(/[{}]/g,'').replace(/−/g,'-');
  const rows=[];
+ if(tuples){
+  for(const match of src.matchAll(/\((-?[\d.]+),(-?[\d.]+)(?:,(-?[\d.]+))?\)/g)){
+   const v=match.slice(1).filter(x=>x!=null).map(Number);
+   if(v.every(Number.isFinite))rows.push(v);
+  }
+ }
  for(const z of t.matchAll(/\\begin\{[pb]matrix\}([^\{\}&]*)\\end\{[pb]matrix\}/g)){
   const parts=z[1].split('\\\\').map(r=>r.trim()).filter(Boolean);
   if(parts.length>=2&&parts.length<=3&&parts.every(s=>/^[+-]?\d+(\.\d+)?$/.test(s)))rows.push(parts.map(Number));

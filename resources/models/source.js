@@ -1,3 +1,8 @@
+import {elementary} from './year-one-algebra.js';
+import {rates} from './year-one-calculus.js';
+import {planar,spatial} from './year-one-vectors.js';
+import {yearTrig} from './year-one-trig.js';
+import {assign} from './year-one-tools.js';
 import {coreModels} from './core-source.js';
 import {furtherExercises} from './further-exercises.js';
 import {differentialModels} from './differential.js';
@@ -106,6 +111,13 @@ function advanced(d,previous,extract){
  const groups=[];
  for(const field of fields){
   const text=field.trim();if(!text)continue;
+  const sub=text.match(/^\\textbf\{(\d{1,2})\(([a-z])\)\}/i);
+  if(sub){
+   const heading=groups.find(g=>g.label==='Question '+sub[1]);
+   groups.push({label:'Question '+sub[1]+'('+sub[2]+')',parts:[...(heading?.parts||[]),text]});
+   if(heading)heading.instruction=true;
+   continue;
+  }
   const ref=text.match(/^(?:Question\s+(\d+[a-z]?)\b|(?:\\textbf\{)?(\d{1,2})(?=[}.](?!\d)|\s+[A-Z]))/i);
   const number=ref?.[1]||ref?.[2];
   const label=number?'Question '+number:title;
@@ -115,8 +127,20 @@ function advanced(d,previous,extract){
  const old=previous.filter(exact);
  if(!groups.length)return figures.length?assigned(old,title,'',{figures}):old;
  if(!old.length&&/^(?:this )?chapter overview$|^contents$|^references$|^credits$|^would you like \$1,000,000/i.test(title)&&!fields.some(f=>/\?|\b(?:find|solve|draw|calculate)\b/i.test(f)))return [];
- return groups.flatMap(({parts,label})=>{
+ return groups.flatMap(({parts,label,instruction})=>{
+  if(instruction)return [];
   const source=parts.join('\n');
+  const chapter=slide.id?.match(/^p1-c(\d+)-s(\d+)$/);
+  const index=Number(label.match(/^Question (\d+)/)?.[1]);
+  if(chapter){
+   const c=Number(chapter[1]),n=Number(chapter[2]);
+   const direct=assign(c<9?elementary(c,n,index,source):c<11?yearTrig(c,n,index,source):c===11?planar(n,index,source):rates(c,n,index,source),label);
+   if(direct.length)return assigned(direct,label,source,{figures});
+  }
+  if(/^pure-y2-c12-/.test(slide.id)&&slide.sourceSlide>2){
+   const direct=assign(spatial(slide.sourceSlide,index,source,label),label);
+   if(direct.length)return assigned(direct,label,source,{figures});
+  }
   const linked=groups.length===1?old:old.filter(m=>m.label===label);
   const parsed=parts.flatMap(t=>algebraModels(t,label));
   const stats=typeof slide.id==='string'?statModels(slide,label,source):[];

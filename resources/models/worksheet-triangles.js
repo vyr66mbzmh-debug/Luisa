@@ -140,7 +140,7 @@ export function worksheetTriangle(id,idx,override){
      params.push(['Angle A · 0 acute, 1 obtuse',0,0,1,1]);
      alpha='('+alpha+'+@3*(pi-2*'+alpha+'))';
      note+=' Try both possible angles at A. Which one agrees with the sketch?';
-    }else params[1][3]=90;
+    }else params[1][3]=Math.max(90,b);
    }
    theta=alpha;
    radius='('+base+'*sin('+degrees('@1')+'+'+alpha+')/sin('+degrees('@1')+'))';

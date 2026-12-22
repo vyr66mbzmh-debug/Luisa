@@ -32,8 +32,15 @@
     const img=document.querySelector('.lesson-shape[data-shape="'+CSS.escape(id)+'"] .lesson-picture-crop img');
     if(!img||!img.complete||!img.naturalWidth||!img.getClientRects().length||getComputedStyle(img).visibility==='hidden')continue;
     const canvas=document.createElement('canvas');
-    canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
-    try{canvas.getContext('2d').drawImage(img,0,0);media.figures.push(canvas.toDataURL())}catch{}
+    const frame=img.closest('.lesson-picture-crop').getBoundingClientRect(),rect=img.getBoundingClientRect();
+    if(!rect.width||!rect.height)continue;
+    const left=Math.max(0,frame.left-rect.left)*img.naturalWidth/rect.width;
+    const top=Math.max(0,frame.top-rect.top)*img.naturalHeight/rect.height;
+    const width=Math.min(img.naturalWidth-left,frame.width*img.naturalWidth/rect.width);
+    const height=Math.min(img.naturalHeight-top,frame.height*img.naturalHeight/rect.height);
+    if(width<1||height<1)continue;
+    canvas.width=Math.round(width);canvas.height=Math.round(height);
+    try{canvas.getContext('2d').drawImage(img,left,top,width,height,0,0,canvas.width,canvas.height);media.figures.push(canvas.toDataURL())}catch{}
    }
   }
   const frame=make('iframe');frame.title='GeoGebra · '+out[i].label;

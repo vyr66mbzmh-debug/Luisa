@@ -262,6 +262,10 @@ function initSolid(){
  }else if(name==='Tetrahedron'){
   bind('Base edge',0);
   if(demo.apex)slider('Apex angle (°)',d[1],10,110,1,v=>{d[1]=v;drawSoon()});
+ }else if(demo.vectorsCase){
+  bind('a',0);bind('b',1);bind('c',2);
+  if(demo.vectorsCase===17)slider('Shear',1,-2,2,.1,v=>{demo.shear=v;drawSoon()});
+  note.textContent='The vectors are symbolic. Vary the edge lengths to test the stated ratios.';
  }else if(demo.givenDiagonal){
   slider('AB',d[0],1,8,.1,v=>{d[0]=v;drawSoon()});
   slider('BC',d[1],1,4,.1,v=>{d[1]=v;drawSoon()});
@@ -322,7 +326,16 @@ function solidPlot(){
   extra.push(['Height',fmt(h,4)],['Sloping edge',fmt(edge,4)],['Edge to base',fmt(Math.atan2(h,r)*180/pi,3)+'°'],['Face to base',fmt(Math.atan2(h,r/2)*180/pi,3)+'°']);
  }else if(name==='Cuboid'){
   if(demo.givenDiagonal)extra.push(['Height',fmt(z,4)+' '+u]);
-  if(demo.mast){
+  if(demo.vectorsCase){
+   const shear=demo.vectorsCase===17?(demo.shear??1):0;
+   const at=(a,b,c)=>point((a-.5)*x+shear*(c-.5),(b-.5)*y,(c-.5)*z);
+   const O=at(0,0,0),A=at(1,0,0),B=at(0,1,0),C=at(0,0,1),E=at(1,1,1);
+   paint('Prism(Polygon('+[O,A,at(1,1,0),B].join(',')+'),'+C+')');
+   paint('Segment('+O+','+E+')',berry);
+   const other=demo.vectorsCase===15?[B,at(1,0,1)]:demo.vectorsCase===17?[A,at(0,1,1)]:[A,at(2/3,1,1)];
+   paint('Segment('+other.join(',')+')',gold);
+   if(show)pt('M',demo.vectorsCase===18?[x/4,y/4,z/4]:[0,0,0]);
+  }else if(demo.mast){
    const a=point(-x/2,-y/2,-z/2),b=point(x/2,-y/2,-z/2),t=point(-x/2,-y/2,z/2);
    paint('Polygon('+[a,b,point(x/2,y/2,-z/2),point(-x/2,y/2,-z/2)].join(',')+')');
    paint('Segment('+a+','+t+')',navy);paint('Segment('+b+','+t+')',gold);
@@ -422,7 +435,7 @@ function solidPlot(){
  }
  const t=size*(name.includes('prism')?.416:.47);
  api.evalCommand('ZoomIn('+[-t,-t,-t,t,t,t].join(',')+')');rotateView();
- stats(show&&demo.diagonal?extra:show?[...extra,['Volume',fmt(V,3)+' '+u+'³',sea],['Surface area',fmt(S,3)+' '+u+'²']]:[])
+ stats(demo.vectorsCase?[]:show&&demo.diagonal?extra:show?[...extra,['Volume',fmt(V,3)+' '+u+'³',sea],['Surface area',fmt(S,3)+' '+u+'²']]:[])
 }
 function initCircle(){
  const type=q.type;
