@@ -180,6 +180,7 @@ function uncovered(slide,shapes){
 }
 function advanced(d,previous,extract){
  const {slide}=d;
+ if(slide.id==='pure-y2-c10-full-s046'&&slide.sourceSlide===26)return []; // Name the movie.
  if(slide.titlePage||slide.sourceSlide===1&&/^(?:pure-y2-|core-pure-|mech-y[12]-)/.test(slide.id)||slide.shapes?.some(s=>s.media?.type==='geogebra'))return [];
  const hidden=new Set([...(slide.covers||[]),...(slide.animation?.initialHidden||[]).map(t=>t.spid)]);
  const visible=shapes=>shapes.filter(s=>!hidden.has(s.id)&&!s.answerFor&&!s.revealWith)

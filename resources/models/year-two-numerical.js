@@ -80,7 +80,10 @@ export function numerical(n,q){
  case 20:case 21:case 22:case 23:return fixed(n-20);
  case 24:return [iteration('sqrt(6*x-1)',2),iteration('(x^2+1)/6',10,[-1,18,-1,18])];
  case 25:return iteration('If(x^4<6,-((6-x^4)/3)^(1/3),((x^4-6)/3)^(1/3))',0,[-3,4,-3,4]);
- case 26:case 31:return step(cubic,2,[-3.5,3,-7,7],'Use the cubic from the chapter demonstration to explore how the tangent supplies the next input.');
+ case 31:return model('Newton–Raphson tangent',[variable('Starting value',2),variable('Trial f(x₀)',1),variable('Trial gradient',2)],
+  ['P=(@0,0)','A=(@0,@1)','s=Segment(P,A)','l: y=@1+@2*(x-@0)'],[-6,6,-5,5],
+  'Choose the starting point, function value and gradient. The intercept gives the next input unless the gradient is zero.',
+  [['Next input','@0-@1/@2']],['B=(@0-@1/@2,0)']);
  case 28:case 33:case 36:case 37:return step(cubic,2,[1.15,2.2,-2,8]);
  case 29:return [1.343,1.212].map(x=>step(cubic,x));
  case 30:return [.762,.2].map(x=>step(cubic,x));

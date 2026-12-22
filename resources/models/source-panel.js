@@ -13,7 +13,7 @@ function textBlock(host,text){
  rows.forEach((row,i)=>{
   if(i)host.append(document.createTextNode('\n'));
   const pieces=row.split(/(\$[^$]+\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/);
-  if(pieces.length===1&&/\\(?:d?frac|sqrt|begin|left|times|div|sin|cos|tan|log|ln|theta|cdot|mathbf|mathbb|mathrm|sum|int|leq?|geq?|pm|pi|infty)\b|\\frac\d|[_^]\{/.test(row)){
+  if(pieces.length===1&&/\\(?:d?frac|sqrt|begin|left|times|div|sin|cos|tan|log|ln|theta|cdot|mathbf|mathbb|mathrm|sum|int|leq?|geq?|pm|pi|infty)\b|\\frac\d|[_^]\{|\\text(?:bf)?\{.*\}.*\^[\da-zA-Z]/.test(row)){
    render(row,plain(row));
    return;
   }
