@@ -59,8 +59,7 @@ export function worksheetTransform(id,idx){
    note:'Move T from the marked vertex to the matching vertex on the other polygon. Would the same displacement work for every vertex?'};
  }
  const row=shapes[id]?.[idx];
- // The printed factor is absent on this item.
- if(!row||id==='3.11.19'&&idx===4)return;
+ if(!row)return;
  const [[kind,a,b,c],points]=row;
  const commands=[polygon('p',points)],params=[];
  let transform,desc='Reflection',note='Compare the perpendicular distances to the mirror line.';
