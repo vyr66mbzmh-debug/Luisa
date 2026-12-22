@@ -290,14 +290,14 @@ class CourseEntrance(unittest.TestCase):
     def test_course_tabs_and_wheel_momentum(self):
         page = self.browser.new_page(service_workers='block')
         self.addCleanup(page.close)
-        links = ['#year9', '#year10', '#year11', 'teaching-chapters.html']
+        links = ['#year9', '#year10', '#year11']
         for topic in ('9-28', '9-13', 'fm-11-38', 'rev-01'):
             with self.subTest(topic=topic):
                 page.goto(self.base + f'igcse/{topic}/index.html')
                 selector = '#question' if topic.startswith('rev-') else '#slide-select'
                 page.wait_for_selector(selector + ' option', state='attached', timeout=10000)
                 tabs = page.locator('header nav[aria-label="Courses"] a')
-                self.assertEqual(tabs.all_text_contents(), ['Shell', 'Remove', 'Hundred', 'A Level'])
+                self.assertEqual(tabs.all_text_contents(), ['Shell', 'Remove', 'Hundred'])
                 self.assertEqual(tabs.evaluate_all('a=>a.map(x=>x.href)'), [self.base + link for link in links])
                 self.assertEqual(page.locator('header nav[aria-label="Courses"] a[aria-current]').count(), 1)
                 for width in (1280, 820, 390, 320):

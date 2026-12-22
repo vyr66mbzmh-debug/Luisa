@@ -425,6 +425,8 @@ def extension_header(root, name, content):
     # destinations on every extension, including the online Finance shell.
     courses = (root / 'courses/index.html').read_bytes()
     tabs = re.search(rb'<nav class="view-tabs" aria-label="Courses" hidden>.*?</nav>', courses, re.S)[0]
+    # IGCSE subject pages now have three tabs. Extensions retains the fourth.
+    tabs = tabs.replace(b'</nav>', b'<a href="teaching-chapters.html">A Level</a></nav>')
     tabs = tabs.replace(b' hidden>', b'>').replace(b'href="', b'href="./')
     header = re.sub(rb'<nav class="view-tabs".*?</nav>', lambda _: tabs, header, count=1, flags=re.S)
     if name == 'finance-course.html':

@@ -46,12 +46,6 @@ function pageSwipe(move) {
      if(!tabs)return;
      tabs.closest('header').classList.add('course-header');
      tabs.setAttribute('aria-label','Courses');
-     if(!tabs.querySelector('a[href$="teaching-chapters.html"]')){
-       const link=document.createElement('a');
-       link.href=new URL('teaching-chapters.html',base);
-       link.textContent='A Level';
-       tabs.append(link);
-     }
      // Equation of a line uses its own gesture code. Route horizontal wheel
      // events through one latch, including over its interactive question cells.
      if(tabs.classList.contains('year-links')){
