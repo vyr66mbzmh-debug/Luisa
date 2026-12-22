@@ -1,0 +1,87 @@
+import {study} from './studies.js';
+
+// The fallback is a labelled illustration. It never substitutes invented
+// dimensions into the question, and it never reads answer layers.
+const chapters={
+ 'p1':'powers quadratic line quadratic line circle fraction sequence wave wave vectors tangent integral exponential',
+ 'pure-y2':'fraction quadratic sequence powers wave wave wave parametric tangent tangent integral vectors',
+ 'stats-y1':'data data histogram regression events binomial binomial',
+ 'stats-y2':'regression events normal',
+ 'mech-y1':'- - - - - - - motion motion forces motion',
+ 'mech-y2':'- - - moments forces projectile forces motion',
+ 'core-pure-1':'complex complex sequence quadratic integral matrix matrix sequence vectors',
+ 'core-pure-2':'complex sequence integral integral polar hyperbolic exponential exponential',
+ 'fm1':'impulse energy spring impulse impulse',
+ 'fs1':'binomial poisson geometric binomial normal data binomial binomial'
+};
+const subjects={
+ '9-9':'powers','9-11':'right','9-13':'right','9-15':'quadratic','9-19':'line','9-21':'line','9-23':'triangle','9-26':'sequence','9-31':'ratio','9-33':'bearing','9-36':'fraction','9-40':'factors','9-42':'quadratic','9-45':'matrix','9-47':'sector','9-50':'line','9-53':'scale','9-55':'sets','9-58':'events','9-60':'percent','9-65':'points',
+ '10-7':'line','10-9':'right','10-11':'direct','10-14':'solid','10-16':'percent','10-19':'data','10-21':'quadratic','10-26':'histogram','10-28':'sets','10-31':'fraction','10-33':'root','10-37':'bounds','10-39':'direct','10-41':'quadratic','10-45':'data','10-48':'line','10-52':'line','10-55':'sequence','10-58':'scale','10-62':'events',
+ '11-9':'triangle','11-11':'line','11-13':'quadratic','11-14':'fraction','11-15':'quadratic','11-16':'line','11-23':'tangent','11-28':'circle','11-30':'motion','11-32':'sets','11-36':'quadratic','11-38':'quadratic','11-41':'vectors','11-43':'sequence','11-47':'quadratic','11-50':'triangle','11-53':'data','11-56':'tangent','11-59':'vectors',
+ 'fm-10-28':'events','fm-10-62':'circle','fm-11-14':'line','fm-11-15':'line','fm-11-16':'fraction','fm-11-17':'line','fm-11-18':'matrix','fm-11-29':'circle','fm-11-37':'quadratic','fm-11-38':'wave','fm-11-44':'wave'
+};
+export function chapter(slide){
+ const m=slide.id?.match(/^(.+?)-c(\d+)/);
+ if(!m&&/^moments-/.test(slide.id))return 'moments';
+ if(!m&&/^fs1-/.test(slide.id))return chapters.fs1.split(' ')[slide.chapter-1];
+ if(!m&&/^\d[A-Z]-/.test(slide.id))return chapters.fm1.split(' ')[slide.chapter-1];
+ return m&&chapters[m[1]]?.split(' ')[Number(m[2])-1]
+}
+function topic(title){
+ const rules=[
+  [/rounding|bounds|accuracy|error interval|estimat|truncat/i,'bounds'],[/surds|rationalis|square root/i,'root'],
+  [/polygon|quadrilateral/i,'polygon'],[/right.angled|pythagoras|trig ratio/i,'right'],
+  [/similar|scale drawing/i,'scale'],[/^decimal|mixed number|negative number|operations with|order of operation/i,'fraction'],
+  [/^linear |straight line|solving.*step/i,'line'],[/^area and perimeter|area of.*(?:rectangle|parallelogram)|perimeter of 2d/i,'rectangle'],
+  [/distance.time|speed.time|velocity.time/i,'motion'],[/currency/i,'direct'],[/translations?/i,'vectors'],
+  [/volume of a cylinder|area of a cylinder/i,'cylinder'],[/surface area|volume|3d shapes/i,'solid'],[/prime factor|multiples|HCF|LCM/i,'factors'],[/gradient of.*curve|differentiat|calculus/i,'tangent'],[/integrat/i,'integral'],
+  [/vectors?/i,'vectors'],[/circle theorem|circle propert|cyclic quadrilateral/i,'circle'],[/sector|arc length|perimeter|mensuration/i,'sector'],
+  [/bearings?/i,'bearing'],[/pythagoras|right.angled/i,'right'],[/cosine rule|sine rule|area of a triangle/i,'triangle'],[/trigonomet|sine|cosine/i,'wave'],
+  [/similar|scale factor/i,'scale'],[/matri|transformations?$/i,'matrix'],[/histogram/i,'histogram'],[/scatter|regression/i,'regression'],
+  [/probability|independent event/i,'events'],[/venn|set notation|set language|construction/i,'sets'],[/averag|statisti|data|mean|median/i,'data'],
+  [/sequence|arithmetic series|nth term/i,'sequence'],[/indices|powers|standard form/i,'powers'],[/percentage|profit/i,'percent'],[/ratio\b/i,'ratio'],
+  [/inverse proportion/i,'inverse'],[/proportion|compound measures|speed/i,'direct'],[/quadratic|factoris|algebraic|expressions|function|harder graphs/i,'quadratic'],
+  [/line|equation|formula|inequalit/i,'line'],[/coordinate|accuracy/i,'points'],[/decimal|fraction/i,'fraction'],[/geometr|angle/i,'triangle']
+ ];
+ return rules.find(([r])=>r.test(title))?.[1];
+}
+function illustration(type){
+ switch(type){
+ case 'matrix':return {kind:'matrix',m:[0,-1,1,0],shape:[[0,0],[2,0],[2,1],[0,1]],labels:'OABC',desc:'Rotate a rectangle'};
+ case 'histogram':return {kind:'histogram',bins:[[0,2,6],[2,6,8],[6,7,4]],desc:'Unequal class widths'};
+ case 'wave':return {kind:'wave',wave:'sin',degrees:true,desc:'Sine graph'};
+ case 'cylinder':return {kind:'solid',name:'Cylinder',dims:[3,5],desc:'Cylinder'};
+ case 'solid':return {kind:'solid',name:'Cuboid',dims:[3,4,5],desc:'Cuboid'};
+ case 'circle':return {kind:'circle',type:'centre',value:110,desc:'Angle at the centre'};
+ case 'right':case 'triangle':return {kind:'triangle',sides:[3,4,type==='right'?90:55],desc:type==='right'?'Right-angled triangle':'Included angle'};
+ case 'line':case 'quadratic':return {abc:type==='line'?[0,2,-1]:[1,1,-6],v:'x',linear:type==='line',desc:type==='line'?'Gradient and intercept':'Quadratic graph'};
+ case 'binomial':case 'normal':case 'poisson':case 'geometric':{
+  const [law,params,desc]=({normal:['N',[5,1],'Normal'],poisson:['Po',[4,0],'Poisson'],binomial:['B',[10,.5],'Binomial'],geometric:['B',[1,.5],'One Bernoulli trial']})[type];
+  return {kind:'distribution',type:law,params,desc:desc+' distribution'}
+ }
+ case 'energy':return {kind:'energy',mass:2,speed:3,desc:'Kinetic energy'};
+ case 'impulse':return {kind:'impulse',force:5,duration:3,desc:'Impulse'};
+ case 'points':return study('points',[1,3,4,5]);
+ default:return study(type);
+ }
+}
+export function example(label,context,base,idx){
+ const type=topic(context)||subjects[base]||subjects[base?.replace(/^fm-/,'')]||base;
+ if(!type||type==='-'||/^\D*\d+-\d+$/.test(type))return [];
+ return [{label,idx,...illustration(type),route:'Teaching example'}]
+}
+export function supplied(text,label,idx){
+ const src=String(text||'').split('<svg')[0].replace(/\\(?:left|right|,|!|;|:| )/g,'').replace(/−/g,'-');
+ const result=[];
+ const add=(type,v,desc)=>result.push({...study(type,v),label,idx,desc});
+ for(const [,x,y] of src.matchAll(/\\begin\{(?:p|b)matrix\}\s*(-?\d+(?:\.\d+)?)\s*\\\\\s*(-?\d+(?:\.\d+)?)\s*\\end\{(?:p|b)matrix\}/g))
+  add('vectors',[+x,+y],'Vector ('+x+', '+y+')');
+ const pts=Array.from(src.matchAll(/\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g),m=>[+m[1],+m[2]]).flat();
+ if(pts.length&&pts.length<=16&&/point|verti|coordinate|through|line|triangle|rectangle|square|[A-Z]\s*\(/i.test(src)&&!/(?:sim|operatorname|probability|distribution)/i.test(src))add('points',pts,'Given coordinates');
+ const pct=src.match(/(\d+(?:\.\d+)?)\\?%\s*\$?\s*of\s*\$?£?(\d+(?:\.\d+)?)(?![\d,])/i);
+ if(pct&&+pct[2]>0)add('percent',[+pct[1],+pct[2]],'Percentage of a quantity');
+ const seq=src.replace(/\\q+uad/g,',').match(/(?:^|[^\d.])(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)(?![\d.])/);
+ if(seq&&seq[2]-seq[1]===seq[3]-seq[2]&&seq[3]-seq[2]===seq[4]-seq[3])add('sequence',[+seq[1],seq[2]-seq[1],4],'Arithmetic sequence');
+ for(const item of result)if(item.type==='sequence')item.concealed=true;
+ return result;
+}

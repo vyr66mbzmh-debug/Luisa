@@ -1,3 +1,7 @@
+import {inputs} from './inputs.js';
+import {chapter,example,supplied} from './topics.js';
+import {study} from './studies.js';
+import {revisionSolids} from './revision-solids.js';
 import {curve} from './functions.js';
 import {analyse,clean,polynomial,expression} from './parser.js';
 // Models use the viewer's live page, band and target IDs rather than a viewport-specific slide number.
@@ -186,6 +190,16 @@ function lineQuestions(line){
    const axis=t.steps.at(-1).match(/^([xy])=(-?\d+)$/);
    if(axis&&t.ask.includes('equation of this line'))return [{label,kind:'axis',dir:axis[1],value:+axis[2],desc:'Parallel to an axis'}];
   }
+  if(t.set===23){
+   const pairs=str=>Array.from(str.matchAll(/\((-?\d+),\s*(-?\d+)\)/g),m=>[+m[1],+m[2]]).flat();
+   const given=pairs(t.ask),v=given.length?given:pairs(t.result);
+   if(v.length)return [{label,...study('points',v,{concealed:!given.length})}];
+  }
+  if(t.id==='14-0-2')return t.steps.flatMap((step,i)=>{
+   const label='2 · Line '+(i+1),axis=step.match(/^([xy])=(-?\d+)/);
+   return axis?[{label,kind:'axis',dir:axis[1],value:+axis[2],concealed:true,desc:'Read the equation'}]:
+    [{...make(step.startsWith('y=-')?-1:1,0)[0],label}];
+  });
   if(t.set===14)return (t.choices||[]).flatMap(([l,s])=>{
    const a=clean(s).match(/^([xy])=(-?\d+)$/);
    return a?[{label:'Choices · '+l,kind:'axis',dir:a[1],value:Number(a[2]),desc:'Parallel to an axis'}]:graphs(s,'Choices · '+l);
@@ -238,13 +252,25 @@ function graphs(text,label,idx,route='Slide text',numbered=false){
  }
  return out;
 }
-function fromWorksheet(t){
+function transcribed(row,label,idx){
+ if(!row)return [];
+ const [kind,...values]=row;
+ if(kind==='graph')return graphs(values[0],label,idx);
+ return [{...study(kind,values),label,idx,concealed:kind==='sequence'}];
+}
+function fromWorksheet(t,sheet){
+ const source=transcribed(inputs[sheet]?.[t.idx],tag(t),t.idx);
+ if(source.length)return source;
  const label=tag(t),work=(t.work||[]).filter(x=>typeof x==='string'&&!x.includes('<svg'));
  const rows=work.map(x=>x.match(/^\$(\d+(?:\.\d+)?)\\div\((\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)\)=(\d+(?:\.\d+)?)\$$/)).filter(Boolean);
  if(rows.length>1&&rows.every(([,n,b,a,h],j)=>+b>+a&&Math.abs(+n/(b-a)-h)<1e-7&&(!j||+a===+rows[j-1][2]))){
   return [{label,kind:'histogram',bins:rows.map(([,n,b,a])=>[+a,+b,+n]),idx:t.idx,desc:'Class intervals'}]
  }
  for(const line of work){
+  const legs=line.match(/^\$[a-z]\^2=(\d+(?:\.\d+)?)\^2\+(\d+(?:\.\d+)?)\^2\$$/i);
+  if(legs&&+legs[1]>0&&+legs[2]>0)return [{label,idx:t.idx,kind:'triangle',sides:[+legs[1],+legs[2],90],desc:'Right-angled triangle'}];
+  const missing=line.match(/^\$[a-z]\^2\+(\d+(?:\.\d+)?)\^2=(\d+(?:\.\d+)?)\^2\$$/i);
+  if(missing&&+missing[2]>+missing[1]&&+missing[1]>0)return [{label,idx:t.idx,kind:'triangle',sides:[+missing[1],Math.sqrt(missing[2]**2-missing[1]**2),90],missing:true,desc:'Right-angled triangle'}];
   const match=line.match(/=\s*(\d+(?:\.\d+)?)\^2\+(\d+(?:\.\d+)?)\^2-2\\times\s*[\d.]+\\times\s*[\d.]+\\cos\s*(\d+(?:\.\d+)?)\^/);
   if(match&&+match[3]>0&&+match[3]<180)return [{label,idx:t.idx,kind:'triangle',sides:match.slice(1).map(Number),desc:'Included angle'}];
   if(/\\(?:Rightarrow|therefore|implies)|\^\{[^}]*[a-z]/.test(line))continue;
@@ -254,16 +280,23 @@ function fromWorksheet(t){
  return [];
 }
 function classroom(ig){
- const {s,targets}=ig,p=s.p;
- if(s.original)return targets.flatMap(fromWorksheet);
+ const {s,targets,code}=ig,p=s.p;
+ function options(text,label,idx){
+  const models=[...graphs(text,label,idx),...supplied(text,label,idx)];
+  return models.length?models:example(label,p.title,code,idx);
+ }
+ if(s.original)return targets.flatMap(t=>{
+  const models=fromWorksheet(t,p.sheet);
+  return models.length?models:example(tag(t),p.title,code,t.idx);
+ });
  if(s.d){
   const d=s.d;
-  if(ig.code==='fm-11-38'&&d.interactive)return ['sin','cos','tan'].map(wave=>({label:'y = '+wave+' x',kind:'wave',wave,degrees:true}));
-  return graphs([d.lead,d.ask,...(d.headers||[])].join('$'),d.title);
+  if(code==='fm-11-38'&&d.interactive)return ['sin','cos','tan'].map(wave=>({label:'y = '+wave+' x',kind:'wave',wave,degrees:true}));
+  return options([d.lead,d.ask,...(d.headers||[])].join('$'),d.title);
  }
- if(s.set)return p.items.filter(q=>s.full||(s.only!=null?q.band===s.only:Number(q.band>=p.cut)===s.half)).flatMap(q=>graphs(q.prompt,tag({label:q.label,colour:p.bands[q.band].colour})));
- if(s.ids)return s.ids.flatMap(i=>graphs(p.qs[i][0],'Question '+(p.start+i+1)));
- if(p.theory)return ['i','we'].flatMap(k=>graphs(p[k]?.[0],k==='i'?'I do':'We do'));
+ if(s.set)return p.items.filter(q=>s.full||(s.only!=null?q.band===s.only:Number(q.band>=p.cut)===s.half)).flatMap(q=>options(q.prompt,tag({label:q.label,colour:p.bands[q.band].colour})));
+ if(s.ids)return s.ids.flatMap(i=>options(p.qs[i][0],'Question '+((p.start||0)+i+1)));
+ if(p.theory)return ['i','we'].flatMap(k=>p[k]?.[0]?options(p[k][0],k==='i'?'I do':'We do'):[]);
  return [];
 }
 function extract(shapes){
@@ -299,15 +332,28 @@ function available(d){
  const {ig,slide,revision,line}=d;
  if(line)return lineQuestions(line);
  if(revision){
+  const solids=revisionSolids(revision);if(solids.length)return solids;
   // A dimension printed beside a shape is not a request to plot a line.
   // Keep the expressions for graph and algebra tasks, plus explicit equations.
   const algebra=/algebra|equations|graphs|inequalities|calculus|functions?|indices|formulae|powers/i.test(revision.topic||'');
   const all=revision.maths.filter(text=>algebra||text.includes('=')).flatMap(text=>graphs(text,'Question '+revision.number));
-  return all.filter((m,i)=>all.findIndex(q=>q.desc===m.desc)===i);
+  if(all.length)return all.filter((m,i)=>all.findIndex(q=>q.desc===m.desc)===i);
+  const label='Question '+revision.number;
+  const rows=inputs[revision.id];
+  if(rows)return rows.flatMap((row,i)=>transcribed(row,label+(rows.length>1?' · '+(i+1):'')));
+  const exact=supplied(revision.maths.join(' '),label);
+  return exact.length?exact:example(label,revision.topic+' '+(revision.skills||[]).join(' '));
  }
  if(ig){
   if(ig.code==='10-41'||(!location.search.includes('practice=')&&['10-14','11-28','fm-11-18'].includes(ig.code))){
-   const {out}=approved(d);if(out.length)return out;
+   const {out}=approved(d);
+   if(out.length){
+    if(ig.s.original&&out.every(m=>m.idx!=null))return ig.targets.flatMap(t=>{
+     const linked=out.filter(m=>m.idx===t.idx);
+     return linked.length?linked:classroom({...ig,targets:[t]});
+    });
+    return out;
+   }
   }
   return classroom(ig);
  }
@@ -315,8 +361,19 @@ function available(d){
  if(d.pure){const {out}=approved(d);if(out.length)return out}
  const answers=new Set([...(slide.covers||[]),...(slide.animation?.initialHidden||[]).map(t=>t.spid)]);
  const math=extract((slide.shapes||[]).filter(s=>!answers.has(s.id)));
- const out=math.flatMap(text=>[...graphs(text,slide.title||'Graph',undefined,'Slide text',true),...extraModels(text,slide.title||'Explore')]);
- return out.filter((m,i)=>out.findIndex(n=>n.label===m.label&&n.desc===m.desc)===i);
+ const unit=chapter(slide),title=slide.title||'Explore';
+ const numbered=math.map(text=>text.trim().match(/^Question\s+(\d+[a-z]?)$/i)?.[1]).filter(Boolean);
+ const parent=numbered.length===1?'Question '+numbered[0]:title;
+ const out=math.flatMap(text=>{
+  const ref=text.match(/^\s*(?:\\textbf\{|Question\s+)(\d{1,2}(?:\s*\([a-z]\))?)(?:[.}\\]|\s|$)/i);
+  const label=ref?'Question '+ref[1]:parent;
+  const exact=[...graphs(text,parent,undefined,'Slide text',true),...extraModels(text,parent),...supplied(text,label)];
+  if(exact.length||!ref||!unit||slide.titlePage)return exact;
+  return example(label,'',unit);
+ });
+ if(!out.length&&unit&&!slide.titlePage&&!/^(?:chapter |course )?overview|^contents$|^references$|^credits$|^would you like \$1,000,000/i.test(title))return example(title,'',unit);
+ return out.filter((m,i)=>out.findIndex(n=>n.label===m.label&&n.desc===m.desc)===i&&
+  (m.route!=='Teaching example'||!out.some(n=>n.label===m.label&&n.route!=='Teaching example')));
 }
 
 export function models(d){

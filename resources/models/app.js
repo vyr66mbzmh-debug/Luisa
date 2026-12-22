@@ -1,3 +1,4 @@
+import {initStudy,plotStudy} from './studies.js';
 import {curve} from './functions.js';
 import {fmt,round,expression,ink,polynomial} from './parser.js';
 import {geometry,plot,preview,clearPlot} from './plot.js';
@@ -113,7 +114,7 @@ $('#reset').onclick=()=>choose(active);
 $('#close').onclick=closeGraph;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGraph()});
 
-const custom=kind=>['histogram','triangle','wave','curve','axis','distribution','energy','impulse'].includes(kind);
+const custom=kind=>['study','histogram','triangle','wave','curve','axis','distribution','energy','impulse'].includes(kind);
 const navy='#183c59',sea='#008784',berry='#b03358',gold='#b77418';
 let demo,watch,initialView;
 const controls=$('#controls'),ans=$('#answer'),eq=$('#equation'),note=$('#note'),rev=$('#reveal');
@@ -153,7 +154,7 @@ function stats(rows){
 function startScene(item){
  demo=structuredClone(item);
  controls.replaceChildren();ans.replaceChildren();eq.replaceChildren();note.textContent='';
- $('#badge').textContent=({solid:'Remove · 3D',circle:'Hundred · Circle theorems',power:'Hundred · Circle theorems',matrix:'Matrices',distribution:'Distribution',energy:'Illustration',impulse:'Impulse',triangle:'Cosine rule',histogram:'Histogram',wave:'Trigonometry',curve:'Explore the graph',axis:'Straight lines'})[q.kind]+' · '+q.label;
+ $('#badge').textContent=(q.route==='Teaching example'?'Illustration':({study:'Explore',solid:'3D',circle:'Circle theorems',power:'Hundred · Circle theorems',matrix:'Matrices',distribution:'Distribution',energy:'Illustration',impulse:'Impulse',triangle:'Cosine rule',histogram:'Histogram',wave:'Trigonometry',curve:'Explore the graph',axis:'Straight lines'})[q.kind])+' · '+q.label;
  $('details').hidden=true;$('#fallback').textContent='Opening GeoGebra…';
  $('#connection').textContent=offline?'Reconnect for GeoGebra':'';
  if(custom(item.kind))initConstruction();
@@ -182,7 +183,7 @@ function drawScene(){
    api.setAxesVisible(3,false,false,false);api.setGridVisible(3,false);api.setVisible('xOyPlane',false);
    solidPlot()
   }else{
-   let axes=q.kind==='matrix'||['histogram','wave','curve','axis','distribution','energy','impulse'].includes(q.kind);api.setAxesVisible(axes,axes);api.setGridVisible(axes);
+   let axes=q.kind==='matrix'||['study','histogram','wave','curve','axis','distribution','energy','impulse'].includes(q.kind);api.setAxesVisible(axes,axes);api.setGridVisible(axes);
    if(custom(q.kind))drawConstruction();else if(axes)matrixPlot();else if(q.kind==='power')powerPlot();else circlePlot();
   }
   $('#connection').textContent='GeoGebra · '+(q.kind==='solid'?'3D':'Live');
@@ -224,8 +225,22 @@ function initSolid(){
    row.dataset.derived='';row.hidden=true;
   }
  };
- if(name==='Triangular prism'){bind('Base',0);bind('Perpendicular height',1);bind('Length',2)}
- else if(isPrism)bind('Length',name==='Pentagonal prism'?1:name==='Trapezoidal prism'?3:0);
+ if(demo.vary){
+  const volume=demo.vary==='volume';
+  eq.textContent=volume?'(x + 1)(3 − x)(2x + 5)':'(12 − 3x) × x × x';
+  slider('x',1,.05,volume?2.95:3.95,.05,x=>{
+   demo.dims=volume?[x+1,3-x,2*x+5]:[12-3*x,x,x];drawSoon();
+  });
+ }else if(name==='Cuboid'||name==='Pyramid'){
+  bind(demo.square?'Side':'Width',0);if(!demo.square)bind('Depth',1);bind('Height',2);
+ }else if(name==='Frustum'){
+  bind('Base radius',0);bind('Full cone height',1);
+  slider('Removed height ÷ full height',d[2],.01,.99,.01,v=>{d[2]=v;drawSoon()});
+  if(demo.unknown?.includes(2)){controls.lastElementChild.dataset.derived='';controls.lastElementChild.hidden=true}
+ }else if(name==='Hollow sphere'){bind('Inner radius',0);bind('Thickness',1)}
+ else if(name==='Triangular prism'){bind('Base',0);bind('Perpendicular height',1);bind('Length',2)}
+ else if(name==='Trapezoidal prism'){bind('Top',0);bind('Base',1);bind('Height',2);bind('Length',3)}
+ else if(isPrism)bind('Length',name==='Pentagonal prism'?1:0);
  else if(name==='Joined cubes')slider('Number of cubes',d[0],1,7,1,v=>{d[0]=v;drawSoon()});
  else if(name==='Cube')bind('Edge',0);
  else if(name.endsWith('opening'))bind('Height',0);
@@ -243,7 +258,7 @@ function rotateView(){
  api.evalCommand('SetViewDirection(Vector('+dir+'),false)')
 }
 function solidPlot(){
- const {dims:d,name,u}=demo,[x,y,z]=d,pi=Math.PI;
+ const {dims:d,name,u}=demo,[x,depth,z]=d,pi=Math.PI,y=demo.square?x:depth;
  const point=(x,y,z)=>'('+[x,y,z].map(round).join(',')+')';
  let size,V,S,extra=[],i=0;
  const paint=(cmd,col=sea,op=.42)=>{
@@ -262,7 +277,28 @@ function solidPlot(){
   if(show)paint('Polygon('+row.join(',')+')',gold,.72)
  };
  const block=(w,l,h,cx,cz,col)=>prism([[cx-w/2,cz-h/2],[cx+w/2,cz-h/2],[cx+w/2,cz+h/2],[cx-w/2,cz+h/2]],l,0,col);
- if(name==='Triangular prism'){
+ if(name==='Cuboid'){
+  block(x,y,z,0,0,sea);size=Math.hypot(x,y,z);V=x*y*z;S=2*(x*y+x*z+y*z)
+ }else if(name==='Pyramid'){
+  const base=[[-x,-y],[x,-y],[x,y],[-x,y]].map(([a,b])=>point(a/2,b/2,-z/2));
+  paint('Pyramid(Polygon('+base.join(',')+'),'+point(0,0,z/2)+')');
+  size=Math.hypot(x,y,z);V=x*y*z/3;S=x*y+x*Math.hypot(y/2,z)+y*Math.hypot(x/2,z)
+ }else if(name==='Half cylinder'){
+  paint('Surface('+x+' cos(u),v,'+x+' sin(u),u,0,pi,v,'+(-y/2)+','+y/2+')');
+  for(const a of [-y/2,y/2])paint('Surface(u cos(v),'+a+',u sin(v),u,0,'+x+',v,0,pi)',gold);
+  paint('Polygon('+[[-x,-y],[x,-y],[x,y],[-x,y]].map(([a,b])=>point(a,b/2,0)).join(',')+')');
+  size=Math.hypot(2*x,y);V=pi*x*x*y/2;S=pi*x*(x+y)+2*x*y;
+ }else if(name==='Frustum'){
+  const h=y*(1-z),r=x*z;
+  paint('Surface(('+x+'-'+(x-r)+' v) cos(u),('+x+'-'+(x-r)+' v) sin(u),'+h+' (v-0.5),u,0,2pi,v,0,1)');
+  for(const [a,b] of [[x,-h/2],[r,h/2]])paint('Surface(u cos(v),u sin(v),'+b+',u,0,'+a+',v,0,2pi)',gold);
+  size=Math.hypot(2*x,h);V=pi*h*(x*x+r*x+r*r)/3;S=pi*(x*x+r*r+(x+r)*Math.hypot(x-r,h));
+  extra.push(['Height',fmt(h,3)+' '+u],['Top radius',fmt(r,3)+' '+u])
+ }else if(name==='Hollow sphere'){
+  paint('Sphere((0,0,0),'+(x+y)+')',sea,.15);paint('Sphere((0,0,0),'+x+')',gold);
+  size=2*(x+y);V=4*pi*((x+y)**3-x**3)/3;S=4*pi*((x+y)**2+x*x);
+  extra.push(['Thickness',fmt(y*100,4)+' cm'])
+ }else if(name==='Triangular prism'){
   const t=d[3]?-x/2:0;
   prism([[-x/2,-y/2],[x/2,-y/2],[t,y/2]],z);
   size=Math.hypot(x,y,z);V=x*y*z/2;S=x*y+z*(x+Math.hypot(t+x/2,y)+Math.hypot(x/2-t,y));
@@ -272,7 +308,11 @@ function solidPlot(){
   }
   extra.push(['End area',fmt(x*y/2,3)+' '+u+'²',gold]);
  }else if(name==='Trapezoidal prism'){
-  prism([[-y/2,-z/2],[y/2,-z/2],[x/2,z/2],[-x/2,z/2]],d[3]);size=Math.hypot(y,z,d[3]);V=(x+y)*z*d[3]/2;S=(x+y)*z+(x+y+2*Math.hypot(z,(y-x)/2))*d[3]
+  const shift=demo.right?(x-y)/2:0;
+  prism([[-y/2,-z/2],[y/2,-z/2],[x/2+shift,z/2],[-x/2+shift,z/2]],d[3]);
+  size=Math.hypot(Math.max(x,y),z,d[3]);V=(x+y)*z*d[3]/2;
+  const legs=demo.right?z+Math.hypot(z,y-x):2*Math.hypot(z,(y-x)/2);
+  S=(x+y)*z+(x+y+legs)*d[3]
  }else if(name==='Pentagonal prism'){
   const r=x/(2*Math.sin(pi/5));prism(Array.from({length:5},(_,k)=>[r*Math.sin(2*pi*k/5),r*Math.cos(2*pi*k/5)]),y);size=Math.hypot(2*r,y);V=50*y;S=100+5*x*y
  }else if(['L-shaped prism','Compound prism'].includes(name)){
@@ -501,9 +541,13 @@ function powerPlot(){
 function initConstruction(){
  rev.textContent='Show features';
  const control=(label,v,lo,hi,step,apply)=>slider(label,v,lo,hi,step,x=>{apply(x);drawSoon()});
+ if(q.kind==='study'){
+  note.textContent=q.note;eq.textContent=q.desc;return initStudy(demo,control,controls);
+ }
  if(['energy','impulse','distribution'].includes(q.kind))return initApplied(control);
  if(q.kind==='axis'){
   control('Position',Number(demo.value),-15,15,.5,x=>demo.value=x);
+  if(demo.concealed){controls.lastElementChild.dataset.derived='';controls.lastElementChild.hidden=true}
   note.textContent='Which coordinate stays fixed along this line?';
  }else if(q.kind==='curve'){
   demo.trace=1;demo.extent=6;
@@ -517,6 +561,10 @@ function initConstruction(){
   note.textContent='Move the point along the curve. How far apart are matching points?';
  }else if(q.kind==='triangle'){
   demo.sides.forEach((v,i)=>control(['Side AB','Side AC','Angle BAC (°)'][i],v,i===2?1:0.1,i===2?179:Math.max(v*2,10),i===2?1:.1,x=>demo.sides[i]=x));
+  if(q.missing){
+   const input=controls.children[1];input.dataset.derived='';input.hidden=true;
+   note.textContent='Use the hypotenuse and the known side to predict the other length.';return;
+  }
   note.textContent='Keep the two sides fixed. How does the third side change as the angle increases?';
  }else{
   demo.bins.forEach(([a,b,n],i)=>control(a+' to '+b,n,0,Math.max(20,n*2),1,x=>demo.bins[i][2]=x));
@@ -525,6 +573,7 @@ function initConstruction(){
 }
 function drawConstruction(){
  ans.replaceChildren();
+ if(q.kind==='study')return plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show});
  if(['energy','impulse','distribution'].includes(q.kind))return drawApplied();
  if(q.kind==='axis'){
   const w=Math.max(10,Math.abs(demo.value)+2);
@@ -554,7 +603,7 @@ function drawConstruction(){
   api.setCoordSystem(l-m,r+m,-m,Y+m);
   pt('A',[0,0]);pt('B',[b,0]);pt('C',[X,Y]);
   obj('p','Polygon(A,B,C)',sea,4,.17);obj('angleA','Angle(B,A,C)',gold);
-  eq.textContent='AB = '+b+'   AC = '+c+'   ∠BAC = '+t+'°';
+  eq.textContent='AB = '+fmt(b,3)+'   '+(q.missing&&!show?'BC = '+fmt(Math.hypot(X-b,Y),3):'AC = '+fmt(c,3))+'   ∠BAC = '+t+'°';
   if(show)stats([['BC',fmt(Math.hypot(X-b,Y))]]);
  }else{
   const bins=demo.bins,hi=Math.max(1,...bins.map(([a,b,n])=>n/(b-a))),w=bins.at(-1)[1]-bins[0][0];
