@@ -533,3 +533,11 @@ article:has(.investigation+.teaching) .model .fit svg.branch-tree{height:34mm}
 article .derivation svg.tree-working[viewBox$="532"]{max-height:26em}
 article:has(.example+.teaching+.example) .model:first-child .step{padding-left:10em;text-indent:-10em}
 article:has(.example+.teaching+.example) .model:first-child .step>.katex{text-indent:0}
+
+/* A worked line and its explanation are one reveal, in both editions. */
+.teaching .paired-step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7em;align-items:center}
+.teaching .paired-step>div:first-child{color:#086663}
+.teaching .paired-step>div+div{min-width:0;font-size:.9em;line-height:1.24}
+article .teaching .paired-step{border:0;padding:0;line-height:1.16;gap:.45em}
+article .teaching .paired-step>div+div{font-size:1em}
+article .teaching .check-lines{min-height:21mm}

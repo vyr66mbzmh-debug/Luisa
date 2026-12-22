@@ -76,15 +76,329 @@
       const face='<div class="stage-label">From A</div><div class="challenge">'+fmt(d.lead)+'</div><div class="picture">'+d.art[Math.min(3,n)]+'</div>';
       return '<section class="discovery teaching"><div class="experiment fit">'+face+'</div><div class="reasoning fit"><div class="stage-label">The three rules</div><ol class="teach-list">'+d.notes.map((r,i)=>'<li><span><strong>'+fmt(r[0])+'</strong>'+(n>i?' '+fmt(r[1]):'')+'</span></li>').join('')+'</ol>'+d.reasons.map((r,i)=>n<=count+i?'':i===2?'<div class="takeaway"><div>'+fmt(r)+'</div></div>':'<div class="reason">'+fmt(r)+'</div>').join('')+'</div></section>';
     }
-    const countShown=Math.max(0,n-d.reasons.length);
     const question='<div class="stage-label">Predict</div><div class="challenge">'+fmt(d.lead)+'</div>';
-    const why=d.reasons.map((r,i)=>'<div class="reason"'+(i<n?'':' style="visibility:hidden" aria-hidden="true"')+'>'+fmt(r)+'</div>').join('');
-    const notes=d.notes.map((t,i)=>'<li class="'+(i>=countShown?'pending':'')+'"><span>'+noteText(t)+'</span></li>').join('');
-    return '<section class="discovery teaching"><div class="experiment fit">'+question+why+'</div><div class="reasoning fit"><div class="stage-label">Key ideas</div><ol class="teach-list">'+notes+'</ol></div></section>';
+    const notes=d.notes.map((t,i)=>'<li class="'+(i>=n-d.reasons.length?'pending':'')+'"><span>'+noteText(t)+'</span></li>').join('');
+    return '<section class="discovery teaching"><div class="experiment fit">'+question+reasonRows(d,n)+'</div><div class="reasoning fit"><div class="stage-label">Key ideas</div><ol class="teach-list">'+notes+'</ol></div></section>';
+  }
+  // A calculation and its reason advance together. The same sequence is
+  // printed ahead of the summary, with an empty row for each pupil step.
+  const workedChecks={
+    "10-11": {
+      "Lengths, areas and volumes": ["100\\times100", "100^2\\times100", "10^4,\\ 10^6"],
+      "Speed and average speed": ["60/60,\\ 60/30", "1+2=3", "120/3=40"],
+      "Density and pressure": ["\\text{Mass and volume}", "\\text{Force per area}", "\\text{Pressure rises}"]
+    },
+    "10-14": {
+      "Prisms and cylinders": ["\\tfrac12\\times6\\times4", "A=12", "V=12\\times10"],
+      "Cones and spheres": ["3V_{\\rm cone}=V_{\\rm cyl}", "V_{\\rm cyl}=\\pi r^2h", "V_{\\rm cone}=\\tfrac13\\pi r^2h"],
+      "Adding exposed faces": ["6+6=12", "1+1=2", "12-2=10"]
+    },
+    "10-16": {
+      "The original is 100%": ["50-40=10", "10/40,\\ 10/50", "25\\%,\\ 20\\%"],
+      "Recovering the starting value": ["72\\div9=8", "10\\times8=80", "80-8=72"],
+      "Repeated change": ["100\\times1.1", "110+11", "100(1.1)^2"]
+    },
+    "10-19": {
+      "One list, four descriptions": ["3\\to3", "80-8=72", "78-6=72"],
+      "Combining groups": ["3(10),\\ 7(20)", "170/10", "17"],
+      "Values and frequencies": ["2+5=7", "2(1)+5(4)", "22/7"],
+      "Grouped data": ["6(11),\\ 6(19)", "(10+20)/2", "6(15)=90"]
+    },
+    "10-21": {
+      "Choosing factors": ["(-2)(-5)=10", "-2x-5x", "(x-2)(x-5)"],
+      "Using the zero product rule": ["x=0", "x-4=0", "x\\in\\{0,4\\}"],
+      "Rearranging and modelling": ["x(x+3)=40", "(x+8)(x-5)=0", "5\\times8=40"]
+    },
+    "10-26": {
+      "Plotting unequal classes": ["wh=20", "20/5,\\ 20/10", "4:2=2:1"],
+      "Estimates inside a bar": ["25-20=5", "5/15=1/3", "30/3=10"]
+    },
+    "10-28": {
+      "What belongs in a set?": ["2,\\ 3", "\\{2,3\\}", "\\lvert\\{2,3\\}\\rvert=2"],
+      "One region per person": ["15+14=29", "29>24", "29-24=5"],
+      "Defining sets with conditions": ["x\\in\\mathbb Z", "x\\in\\mathbb R", "x^2<5"]
+    },
+    "10-31": {
+      "Place value and percentages": ["45/1000", "0.045\\times100", "4.5\\%"],
+      "The repeating block": ["10x=2.\\overline{72}", "100x=27.\\overline{27}", "99x=27"],
+      "When the repeat starts later": ["x=0.1\\overline6", "100x-10x", "x=15/90"]
+    },
+    "10-33": {
+      "Working exactly": ["\\sqrt{25}=5", "3+4=7", "5\\ne7"],
+      "Expanding brackets": ["-3\\sqrt5+3\\sqrt5", "9-5", "4"],
+      "Rationalising a denominator": ["(2-\\sqrt3)/(2-\\sqrt3)", "2^2-(\\sqrt3)^2", "2-\\sqrt3"]
+    },
+    "10-37": {
+      "Estimating before calculating": ["4.070\\times10^{-3}", "4,0,7,0", "4.1\\times10^{-3}"],
+      "What could the measurement be?": ["3.2-0.05", "3.2+0.05", "[3.15,3.25)"],
+      "Combining positive measurements": ["d/t", "10/2=5", "d/t<5"]
+    },
+    "10-39": {
+      "A constant ratio": ["(1,5),\\ (2,8)", "5/1\\ne8/2", "y(0)=2"],
+      "Powers and roots": ["y=k\\sqrt x", "k\\sqrt{9x}", "3k\\sqrt x"],
+      "A constant product": ["4\\times18=72", "6t=72", "t=12"]
+    },
+    "10-41": {
+      "Factorising non-monic quadratics": ["2x^2,\\ 3", "2x+3x", "6x+x"],
+      "Completing the square": ["(x+3)^2", "3^2=9", "(x+3)^2-9"],
+      "Using the quadratic formula": ["-b=3", "9+8=17", "\\frac{3\\pm\\sqrt{17}}4"],
+      "Plotting a quadratic": ["x=2", "2+2=4", "(4-2)^2-4"]
+    },
+    "10-45": {
+      "Splitting an ordered list": ["3+3=6", "7,\\ 9", "(7+9)/2"],
+      "Running totals": ["17\\to29", "29-17", "17+12=29"],
+      "Plotting cumulative frequency": ["75\\%", "0.75(80)=60", "Q_3"]
+    },
+    "10-48": {
+      "Plotting and reading a line": ["(4,2),\\ (4,7)", "\\text{Run}=0", "x=4"],
+      "Equal gradients": ["2y=6x-8", "y=3x-4", "1-(-4)=5"],
+      "Negative reciprocals": ["(3,2)", "(-2,3)", "\\tfrac23(-\\tfrac32)=-1"]
+    },
+    "10-52": {
+      "Building two equations": ["2p+r=7,\\ p+r=4", "p=7-4", "r=4-3"],
+      "One point on both lines": ["5\\ne6", "2x+1=8-x", "(7/3,17/3)"]
+    },
+    "10-55": {
+      "How many terms?": ["(67-7)/5", "12+1", "13\\times37"],
+      "Working backwards": ["1+l", "145/5=29", "29-1=28"]
+    },
+    "10-58": {
+      "A quadratic from a rectangle": ["w(w+2)=48", "(w+8)(w-6)", "6\\times8"],
+      "Volume, density and units": ["8\\ \\mathrm{g/cm^3}", "250(8)=2000", "2000\\ \\mathrm g=2\\ \\mathrm{kg}"],
+      "The missing group": ["180-76", "12-4", "104/8=13"]
+    },
+    "10-62": {
+      "Restricting the sample space": ["12", "5", "5/12"],
+      "Trees without replacement": ["\\tfrac23\\times\\tfrac12", "\\tfrac13\\times\\tfrac22", "\\tfrac13+\\tfrac13"]
+    },
+    "10-7": {
+      "Marking the solution set": ["2<3", "2.9,\\ 2.99,\\ldots", "x<3"],
+      "Isolating the variable": ["0<6", "-6<2x", "x>-3"],
+      "Two conditions at once": ["-4<2x\\le6", "-2<x\\le3", "(-2,3]"]
+    },
+    "10-9": {
+      "Choosing a ratio": ["h/10", "\\sin30^\\circ=1/2", "h=5"],
+      "Finding the angle": ["4/5=0.8", "\\tan\\theta=0.8", "\\theta\\approx38.7^\\circ"],
+      "Three-figure bearings": ["3,\\ 4", "\\tan\\theta=3/4", "037^\\circ"],
+      "Looking up and down": ["\\text{Two horizontals}", "\\text{Alternate angles}", "25^\\circ"]
+    },
+    "11-11": {
+      "Horizontal and vertical boundaries": ["2\\ngtr2", "3>2", "y>2"],
+      "Oblique lines and common regions": ["2(3)+0=6", "2(0)+0\\le6", "2x+y\\le6"]
+    },
+    "11-13": {
+      "Squares and intervals": ["(-4)^2=16", "x=\\pm3", "\\lvert x\\rvert>3"],
+      "Find the critical values": ["-3,\\ 2", "+,\\ -,\\ +", "[-3,2]"],
+      "Compare expressions": ["x^2-2x-3<0", "(x-3)(x+1)<0", "-1<x<3"]
+    },
+    "11-14": {
+      "Factor before cancelling": ["(x-3)(x+3)", "x\\ne3", "(3,6)\\ \\text{excluded}"],
+      "Multiply and divide": ["x\\ne0", "\\tfrac x2\\times\\tfrac3x", "3/2"],
+      "Add and subtract": ["x(x+1)", "(x+1)+x", "\\frac{2x+1}{x(x+1)}"],
+      "Clear denominators": ["x\\ne2", "x+2=4", "x=2\\ \\text{excluded}"]
+    },
+    "11-15": {
+      "Substitution": ["3+2x,\\ 7+x", "x=4", "(4,11)"],
+      "Substitute into a quadratic": ["x^2=x+2", "(x-2)(x+1)=0", "(2,4),\\ (-1,1)"],
+      "Lines, circles and curves": ["x^2+25=25", "x^2=0", "(0,5)"]
+    },
+    "11-16": {
+      "Collect and factor": ["ax-cx=d-b", "x(a-c)=d-b", "\\frac{d-b}{a-c}"],
+      "A subject in the denominator": ["x\\ne-2", "x+2=3/y", "y\\ne0"]
+    },
+    "11-23": {
+      "The tangent and the power rule": ["2xh+h^2", "2x+h", "2x"],
+      "Sums, products and target gradients": ["3x^2", "3x^2=12", "(2,8),\\ (-2,-8)"],
+      "Stationary points and sketching": ["3x^2=0", "3x^2>0\\ (x\\ne0)", "(0,0)"],
+      "Rates of change and motion": ["10/2=5", "v=2t+3", "v(2)=7"]
+    },
+    "11-28": {
+      "Diameters and cyclic quadrilaterals": ["78^\\circ,\\ 96^\\circ", "360^\\circ/2", "180^\\circ-78^\\circ"],
+      "Angles from a chord": ["\\text{Same arc}", "\\text{Opposite angles}", "90^\\circ+90^\\circ"],
+      "Tangents and equal chords": ["OA\\perp PA", "OP,\\ OA=OB", "PA=PB"],
+      "Products of lengths": ["\\text{Similar triangles}", "3(8)=4PD", "PD=6"]
+    },
+    "11-30": {
+      "Time and average speed": ["60+20=80", "400/80", "5\\times3.6=18"],
+      "Distance from the start": ["3-8=-5", "-5/1", "5\\ \\mathrm{km/h}"],
+      "Speed against time": ["4(3)=12", "\\tfrac12(3)(6)=9", "12+9=21"],
+      "Curves and estimates": ["2\\le t\\le6", "t=4", "\\Delta v/\\Delta t"]
+    },
+    "11-32": {
+      "Bisect lines and angles": ["PA=PB", "r=AB/2", "r>AB/2"],
+      "Construct a triangle": ["3+4=7", "7<8", "3+4<8"],
+      "Two triangles and four sides": ["\\text{Ray}", "\\text{Circle}", "\\text{Two intersections}"],
+      "Scale drawings": ["PA=PB", "200\\,000/50\\,000", "PC=4\\ \\mathrm{cm}"]
+    },
+    "11-36": {
+      "Inputs and outputs": ["3^2=9", "(-3)^2=9", "f(3)=f(-3)"],
+      "Composition": ["f(g(4))", "g(f(4))", "14\\ne11"],
+      "Inverse functions": ["y=3x-6", "3x=y+6", "f^{-1}(x)=(x+6)/3"],
+      "Domain and range": ["(x-2)^2\\ge0", "y(2)=1", "y\\ge1"]
+    },
+    "11-38": {
+      "Shapes and intercepts": ["x=0", "y=0", "xy=1"],
+      "The intersection method": ["(3-3)^2=0", "(x-3)^2\\ge0", "(3,0)"],
+      "Sine and cosine": ["\\cos0^\\circ=1", "\\sin0^\\circ=0", "\\sin90^\\circ=1"],
+      "Translations and reflections": ["f(3)=5", "x+2=3", "(1,5)"],
+      "Horizontal and vertical stretches": ["2\\sin90^\\circ", "\\sin180^\\circ", "2\\ne0"]
+    },
+    "11-41": {
+      "From one point to another": ["(1-4,3+2)", "(4-1,-2-3)", "(-3,5)"],
+      "Bearing of a vector": ["(-4,3)", "\\tan\\theta=4/3", "360^\\circ-53.13^\\circ"],
+      "Vector algebra and parallelism": ["6/(-2)", "-9/3", "-3(-2,3)"],
+      "Prove a straight line": ["\\text{Parallel lines}", "\\overrightarrow{AB}=2\\overrightarrow{BC}", "\\text{Common point B}"]
+    },
+    "11-43": {
+      "Show an identity or a bound": ["n=1,\\ldots,10", "\\tfrac14<\\tfrac12", "n(n-1)\\ge0"],
+      "Consecutive integers and factors": ["(n-2)+(n+2)", "(n-1)+(n+1)", "5n"],
+      "Odd and even integers": ["(2a+1)(2b+1)", "4ab+2a+2b+1", "2(2ab+a+b)+1"]
+    },
+    "11-47": {
+      "Common factors and restrictions": ["x(x-1)", "x\\ne0", "(0,-1)\\ \\text{excluded}"],
+      "The subject on both sides": ["y(x-3)=2x+1", "x(y-2)=3y+1", "y\\ne2"],
+      "Proof by factorisation": ["(n+1)^2-n^2", "(n+1-n)(2n+1)", "2n+1"]
+    },
+    "11-50": {
+      "Two sides and the included angle": ["h\\le6", "\\tfrac12(10)(6)", "A\\le30"],
+      "Chords, arcs and sectors": ["\\pi(6^2)/4", "\\tfrac12(6)(6)", "9\\pi-18"],
+      "From a triangle to a solid": ["l^2=3^2+4^2", "l=5", "\\pi(3)(5)"]
+    },
+    "11-53": {
+      "Area as a count": ["8\\times3", "5\\times4", "24-20=4"],
+      "Conditions and overlaps": ["7/15", "7/12", "7/15<7/12"],
+      "Without replacement": ["\\tfrac46\\times\\tfrac25", "\\tfrac26\\times\\tfrac45", "16/30"]
+    },
+    "11-56": {
+      "Order of composition": ["(x+1)^2,\\ x^2+1", "2x=0", "x=0"],
+      "Stationary points": ["2x-6=0", "(x-3)^2-5", "(3,-5)"],
+      "Displacement, velocity and acceleration": ["2t-6=0", "a=2", "t=3"]
+    },
+    "11-59": {
+      "Displacement between two points": ["(4,6)-(1,2)", "(-2,1)+(3,4)", "(3,4)"],
+      "Dividing a segment": ["2+3=5", "\\tfrac25(10,5)", "(5,4)"],
+      "The perpendicular bisector": ["0/6", "(4,3)", "x=4"]
+    },
+    "11-9": {
+      "Obtuse angles and the cosine rule": ["5^2+8^2", "-80\\cos120^\\circ", "89+40=129"],
+      "The sine rule and two possible angles": ["\\sin^{-1}(0.6)", "180^\\circ-36.87^\\circ", "36.87^\\circ,\\ 143.13^\\circ"],
+      "Area and mixed problems": ["\\tfrac12(4)(7)", "\\sin30^\\circ=\\sin150^\\circ", "14/2=7"],
+      "Bearings": ["065^\\circ+180^\\circ", "245^\\circ-140^\\circ", "105^\\circ"],
+      "Angles in three dimensions": ["\\sqrt{6^2+8^2}", "5/10", "\\tan^{-1}(0.5)"]
+    },
+    "9-11": {
+      "The longest side": ["8^2", "5^2+6^2", "64\\ne61"],
+      "A shorter side": ["13^2-5^2", "144", "\\sqrt{144}=12"]
+    },
+    "9-13": {
+      "Choosing a ratio": ["3/4", "\\sqrt{3^2+4^2}", "3/5"]
+    },
+    "9-15": {
+      "Like terms and formulae": ["3(2)+2(1)", "5(2)(1)", "8\\ne10"],
+      "Substitution": ["-(-3)^2", "(-(-3))^2", "-9\\ne9"],
+      "Expanding brackets": ["-2(x-3)", "-2x+6", "5-2x+6"]
+    },
+    "9-19": {
+      "Balance the equation": ["3x+1=10", "6x+2=10", "6x+2=20"],
+      "Form an equation": ["0,\\ 1", "3(x+2)=3x+6", "\\text{All inputs}"]
+    },
+    "9-21": {
+      "Undo operations in reverse": ["y=10", "2(-1)+6=4", "x=(y-6)/2"],
+      "Fractions and powers": ["r^2=A/\\pi", "r^2=9", "r=3"]
+    },
+    "9-23": {
+      "Angles and parallel lines": ["68^\\circ,\\ 72^\\circ", "68^\\circ\\ne72^\\circ", "\\text{Not parallel}"],
+      "Angles in polygons": ["4(180^\\circ)", "720^\\circ-600^\\circ", "120^\\circ"],
+      "Perimeter and area": ["8,\\ 3", "8\\times3", "24"],
+      "Congruence, symmetry and solids": ["3,\\ 5", "180^\\circ", "\\text{Two axes}"]
+    },
+    "9-26": {
+      "Position and membership": ["4n+1=63", "n=62/4", "61<63<65"],
+      "Finding the rule": ["8+5(0)", "n-1", "5n+3"]
+    },
+    "9-31": {
+      "Sharing a quantity": ["2+3=5", "60/5=12", "2(12)=24"],
+      "Combining and changing ratios": ["2:3,\\ 4:5", "8:12,\\ 12:15", "8:15"],
+      "Percentage multipliers": ["100-30", "80(70/100)", "0.7(80)=56"]
+    },
+    "9-33": {
+      "Read and draw a bearing": ["40^\\circ", "360^\\circ-40^\\circ", "040^\\circ,\\ 320^\\circ"],
+      "Return bearings and intersections": ["195^\\circ+180^\\circ", "375^\\circ-360^\\circ", "015^\\circ"]
+    },
+    "9-36": {
+      "A common denominator": ["\\tfrac12=\\tfrac36", "\\tfrac13=\\tfrac26", "\\tfrac56"],
+      "Multiply and divide": ["\\tfrac12=\\tfrac24", "3(2)", "6"],
+      "Clear the fractions": ["x+6=15", "x+2=15", "9,\\ 13"]
+    },
+    "9-40": {
+      "Product of prime factors": ["1,\\ 2", "1\\times2", "2"],
+      "Which factors count?": ["6<12", "12,\\ 24,\\ 36", "36"]
+    },
+    "9-42": {
+      "Take out a common factor": ["3(4x+6)", "3(2)(2x+3)", "6(2x+3)"],
+      "Two brackets": ["-12,\\ -1", "3,\\ -4", "(x+3)(x-4)"]
+    },
+    "9-45": {
+      "Translations and reflections": ["5-2=3", "2-3=-1", "(-1,1)"],
+      "Rotation and enlargement": ["(3,4)-(1,1)", "2(2,3)", "(5,7)"]
+    },
+    "9-47": {
+      "Circumference and area": ["\\tfrac12(2\\pi)(4)", "2(4)", "4\\pi+8"],
+      "Sectors and arcs": ["L\\to2L", "L+2r", "2L+2r"]
+    },
+    "9-50": {
+      "Eliminate a matching term": ["2y-2y=0", "4x=12", "x=3,\\ y=2"],
+      "Make the coefficients match": ["2x+2y=10", "x=2", "y=3"]
+    },
+    "9-53": {
+      "Lengths and maps": ["4(25\\,000)", "100\\,000\\ \\mathrm{cm}", "1\\ \\mathrm{km}"],
+      "Areas and volumes": ["k^3=27", "k=3", "k^2=9"]
+    },
+    "9-55": {
+      "Probability and its complement": ["1-0.35", "\\text{No rain}", "0.65"],
+      "When can we add?": ["2,\\ 4,\\ 6", "5,\\ 6", "4/6"]
+    },
+    "9-58": {
+      "Independent events": ["HH,\\ HT,\\ TH,\\ TT", "HT,\\ TH", "2/4>1/4"],
+      "Draw the routes": ["3-1=2", "2/4", "\\tfrac35\\times\\tfrac24"]
+    },
+    "9-60": {
+      "From perimeter to area": ["l+w=10", "2(8),\\ 4(6)", "16\\ne24"],
+      "Two percentage changes": ["100\\to80", "80+16", "20/80"],
+      "Which scale factor?": ["12:75", "4:25", "2:5"]
+    },
+    "9-65": {
+      "Distance on a grid": ["4,\\ -3", "4^2+(-3)^2", "5"],
+      "Two right triangles": ["3^2+4^2=25", "5^2+12^2=169", "13"]
+    },
+    "9-9": {
+      "Powers and prime factors": ["2+2+2", "2\\times2\\times2", "8"],
+      "Multiplication of powers": ["4+8", "(2^2)(2^3)", "12\\ne32"],
+      "Division and brackets": ["(x^3)^2", "x^8/x^2", "x^6"],
+      "Powers of products": ["(2x^3)(2x^3)", "2^2x^6", "4x^6"],
+      "Zero and negative powers": ["9/9", "3^{2-2}", "3^0=1"],
+      "Reciprocals and coefficients": ["2^{-2}", "(1/2)^{-2}", "1/4<4"],
+      "Fractional powers": ["\\sqrt[3]{27}=3", "3^2", "9"],
+      "Combine the operations": ["8^{2/3}=4", "1/4", "4(1/4)=1"],
+      "Algebraic indices": ["x=-4", "\\sqrt{16}=4", "\\lvert x\\rvert"],
+      "Writing large and small numbers": ["0.00072", "7.2/10^4", "7.2\\times10^{-4}"],
+      "Correcting standard form": ["46=4.6(10)", "10\\times10^5", "4.6\\times10^6"],
+      "Comparing": ["9\\times10^{-4}", "11\\times10^{-4}", "9<11"],
+      "Products and quotients": ["10^8/10^{-3}", "8-(-3)=11", "3\\times10^{11}"],
+      "Combining powers of ten": ["20\\times10^5", "23\\times10^5", "2.3\\times10^6"],
+      "Using standard form": ["2\\times10^{-3}", "0.5\\times10^2", "50"]
+    }
+  };
+  function reasonRows(d,n){
+    const maths=workedChecks[topic.key]?.[d.title];
+    return d.reasons.map((r,i)=>'<div class="reason paired-step"'+(i<n?'':' style="visibility:hidden" aria-hidden="true"')+'>'+
+      (maths?'<div>'+fmt('$'+maths[i]+'$')+'</div>':'')+'<div>'+fmt(r)+'</div></div>').join('');
   }
   function printTest(d,sol){
     if(d.mode==='bearing')return '<div class="investigation"><h3>Three rules of bearings</h3><ol class="teach-list">'+d.notes.map(r=>'<li>'+(sol?noteText(r):'<span class="blanknote"></span>')+'</li>').join('')+'</ol><div class="printstudy"><div class="small-art">'+d.art[sol?3:0]+'</div><div>'+fmt(d.lead)+'</div></div>'+(sol?d.reasons.map(r=>'<div>'+fmt(r)+'</div>').join(''):'<div class="copy-lines"></div>')+'</div>';
-    return '<div class="investigation teaching"><h3>Key ideas</h3><ol class="teach-list">'+d.notes.map(t=>'<li>'+(sol?noteText(t):'<span class="blanknote"></span>')+'</li>').join('')+'</ol><h3>Test the idea</h3><div>'+fmt(d.lead)+'</div>'+(sol?d.reasons.map((t,i)=>'<div class="'+(i===2?'identity':'')+'">'+fmt(t)+'</div>').join(''):'<div class="copy-lines"></div>')+'</div>'
+    return '<div class="investigation teaching"><h3>'+escape(d.title)+'</h3><div>'+fmt(d.lead)+'</div>'+
+      (sol?reasonRows(d,d.reasons.length):'<div class="copy-lines check-lines"></div>')+
+      '<h3>Key ideas</h3><ol class="teach-list">'+d.notes.map(t=>'<li>'+(sol?noteText(t):'<span class="blanknote"></span>')+'</li>').join('')+'</ol></div>';
   }
 
 
@@ -1670,6 +1984,10 @@
     }
   });
   if(optional&&!chosen)slides.push({p:topic.pages[5],d:optional,page:6,label:'Enrichment',n:0});
+  window.LuisaModelPage=()=>{
+    const s=slides[index];
+    return {s,index,code:topic.key,targets:s.original?visibleTargets(s):[]};
+  };
   const select=$('#slide-select');
   $('#more').textContent=options.length?'More practice':'Practice';$('#more').hidden=false;
   $('#more').onclick=openPracticeSelector;
