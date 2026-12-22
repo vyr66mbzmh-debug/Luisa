@@ -1,3 +1,5 @@
+import {printedGraphs} from "./printed-graphs.js";
+import {printed} from "./printed-geometry.js";
 import {study} from './studies.js';
 import {worksheetTriangle} from './worksheet-triangles.js';
 const span=(s,x)=>[s,x,x/2,x*1.5,.1];
@@ -32,6 +34,8 @@ function transform(t,svg){
 export function fromDiagram(code,n,label,text,svg=''){
  const t=text.replace(/[$]/g,'').replace(/\^?\\circ/g,'°');
  const words=[...svg.matchAll(/<text[^>]*>([^<>]+)</g)].map(m=>m[1]).join(' ');
+ const linked=printed(code,n,label,t,words,svg);if(linked.length)return linked;
+ const chart=printedGraphs(code,n,label,t,words,svg);if(chart.length)return chart;
  const x=[...words.matchAll(/\d+(?:\.\d+)?/g)].map(m=>+m[0]);
  const wrap=m=>m?[{...m,label}]:[];
  const triangle=(...s)=>wrap(worksheetTriangle('',0,s));

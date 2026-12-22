@@ -147,7 +147,7 @@ export const prompts={
  "9-21/Run the machine backwards":["curve", ["4*x+3", "(x-3)/4"], 2.0],
  "9-23/A sliding angle":["angles", 46],
  "9-23/Angles and parallel lines":["compare", 68, 72],
- "9-23/Can we share the total equally?":["shear", 8, 5, 3],
+ "9-23/Can we share the total equally?":["rhombus", 90],
  "9-23/Cut, slide and halve":["shear", 8, 5, 3],
  "9-23/Perimeter and area":["shear", 8, 5, 3],
  "9-23/Two copies of a trapezium":["trapezium", 5, 3, 4],

@@ -1,3 +1,4 @@
+import {differentialModels} from './differential.js';
 import {discovery} from './discovery.js';
 import {circleQuestions} from './circle-questions.js';
 import {patterns} from './patterns.js';
@@ -122,10 +123,13 @@ function advanced(d,previous,extract){
   const radius=/^core-pure-2-c05/.test(slide.id)?polar(source,label):[];
   const motion=mechanics(slide,label,source);const family=relations(source,label);
   const sequence=sequences(source,label,slide.id);
+  const dif=typeof slide.id==="string"?differentialModels(slide,label,source):[];
   const current=typeof slide.id==='string'?dynamics(slide,label,source):[];
   const count=discrete(source,label,'');
-  const out=count.length?count:current.length?current:stats.length?stats:sequence.length?sequence:motion.length?motion:radius.length?radius:vector.length?vector:shape.length?shape:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
-  return assigned(out.filter((m,i)=>out.findIndex(n=>n.desc===m.desc&&n.label===m.label)===i),label,source,{figures});
+  const out=dif.length?dif:current.length?current:stats.length?stats:count.length?count:sequence.length?sequence:motion.length?motion:radius.length?radius:vector.length?vector:shape.length?shape:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
+  const unique=[...new Map(out.map(m=>[JSON.stringify(m),m])).values()];
+  return assigned(unique.map((m,i)=>unique.some((v,j)=>j!==i&&v.desc===m.desc&&v.label===m.label)?
+    {...m,label:(m.label||label)+' · '+(i+1)}:m),label,source,{figures});
  });
 }
 export function resolve(d,previous,extract){
