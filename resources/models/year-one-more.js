@@ -97,7 +97,7 @@ const cut=(x,y,r2,l)=>plane('Circle and line',[knob('Squared radius',r2,2*r2,1,1
  ['M=('+[x,y]+')','k=Circle(M,sqrt(@0))','l: '+l],[...coords('A'),...coords('B'),['Centre to line','Distance(M,l)'],['Radius','sqrt(@0)']],
  'Compare the centre-to-line distance and the radius. A repeated point indicates tangency.',['A=Intersect(k,l,1)','B=Intersect(k,l,2)','s=Segment(A,B)']);
 export function moreModels(c,n,q,t,label){
- const result=c===5?lines(n,q):c===6?circles(n,q):null;
+ const result=c===5?lines(n,q):c===6?circles(n,q):c===7?polynomials(n,t):null;
  const items=result?[result].flat():[];
  return items.map((m,i)=>({...m,label:items.length>1?label+' · '+(i+1):label}));
 }
@@ -235,4 +235,110 @@ function circleTheorems(n){
  if(n===40)return plane('Incircle of three lines',[knob('t',.6,1.5,.05,.01)],[-1,6,-1,4],
   ['l: 3*y=4*x','h: 4*y+3*x=15','O=(0,0)','A=Intersect(h,xAxis)','B=Intersect(l,h)','tri=Polygon(O,A,B)','C=(2*@0,@0)','k=Circle(C,@0)'],
   [['Radius','@0'],['Third-side distance','Distance(C,h)']],'Compare the radius with the distance to the third side.',['P=Intersect(h,PerpendicularLine(C,h))','s=Segment(C,P)']);
+}
+
+const integer=(name,v,max=20,min=0)=>knob(name,v,max,min,1);
+const compare=(f,g,x=1,b=[-9,9,-32,32],param=xParam(x),desc='Compare expressions')=>graph(desc,[param],b,
+ ['f(x)='+f,'g(x)='+g,'A=(@0,f(@0))','B=(@0,g(@0))'],[['First','f(@0)'],['Second','g(@0)'],['Difference','f(@0)-g(@0)']],'',['s=Segment(A,B)']);
+const division=(a,b)=>graph('Quotient and remainder',[integer('Divisor',b,2*b,1)],[-1,2*a/b,-1,2*b],
+ ['q=floor('+a+'/@0)','r='+a+'-@0*q','P=(q,r)'],[['Quotient','q'],['Remainder','r'],['Decimal',a+'/@0'],['Check','@0*q+r']],'The horizontal coordinate is the whole quotient. The vertical coordinate is the remainder.');
+const fraction=(num,den,short,excluded)=>graph('Cancel common factors',[xParam(.5)],[-9,9,-12,12],
+ ['f(x)=('+num+')/('+den+')','P=(@0,f(@0))'],[['Original numerator',num.replaceAll('x','@0')],['Original denominator',den.replaceAll('x','@0')],['Reduced expression','g(@0)']],
+ 'The vertical guides on reveal mark values excluded from the original expression.',
+ ['g(x)='+short,'Q=(@0,g(@0))',...excluded.map((v,i)=>'l'+i+': x='+v)]);
+// Divide by ax+b using the coefficient recurrence. The quotient curve and the
+// evaluation at -b/a are only drawn when the solution features are shown.
+function dividePoly(coef,a,b){
+ const law=arr=>arr.map((v,i)=>'('+v+')*x^'+(arr.length-i-1)).join('+').replace(/\*x\^0$/,'');
+ const quotient=[];
+ for(const v of coef.slice(0,-1))quotient.push((v-b*(quotient.at(-1)||0))/a);
+ const p='(-('+b+')/'+a+')';
+ const features=['g(x)='+law(quotient),'R=('+p+',f('+p+'))','Q=(@0,g(@0))'];
+ const vals=[['Remainder','f('+p+')'],['Check at x','f(@0)-h(@0)*g(@0)-f('+p+')'],...quotient.map((v,i)=>['Quotient x^'+(quotient.length-1-i),String(v)])];
+ if(quotient.length===3){
+  const [u,v,w]=quotient,d=v*v-4*u*w;
+  vals.push(['Quotient discriminant',String(d)]);
+  if(d>=0){
+   features.push('U=((-('+v+')-sqrt('+d+'))/(2*'+u+'),0)','V=((-('+v+')+sqrt('+d+'))/(2*'+u+'),0)');
+   vals.push(['First quotient zero','x(U)'],['Second quotient zero','x(V)']);
+  }
+ }else if(quotient.join() === '9,0,-1,0'){
+  features.push('U=(0,0)','V=(1/3,0)','W=(-1/3,0)');
+  vals.push(['Quotient zeros','x(U)'],['Second zero','x(V)'],['Third zero','x(W)']);
+ }
+ const h=Math.max(16,Math.min(160,2*Math.abs(coef.reduce((s,v)=>s*(-b/a)+v,0))));
+ return graph('Divide by a linear factor',[xParam(1)],[-8,9,-h,h],['f(x)='+law(coef),'h(x)='+a+'*x+('+b+')','P=(@0,f(@0))'],vals,
+  'The straight line represents the divisor. Compare the polynomial at the zero of this line with the remainder.',features);
+}
+function polynomials(n,t){
+ if(n===2)return [
+  compare('3*x^2*5*x^5','15*x^7',1,[-1.5,1.5,-55,55]),
+  graph('Cancel powers in two variables',[xParam(2),vary('y',3)],sym(8),['f(x)=5*x^3*@1^2/(15*x^2*@1^3)','P=(@0,f(@0))'],[['Original','f(@0)'],['Reduced','@0/(3*@1)']],'Keep the original restriction that x and y are nonzero.',['g(x)=x/(3*@1)']),
+  compare('x^2-2*x-24','(x-6)*(x+4)'),compare('3*x^2-17*x+20','(3*x-5)*(x-4)'),
+  division(197041,23),division(56168,34),rise(-1,4,5,-14),rise(2,-6,8,-3),
+  compare('x^2-2*x-20','(x-1)^2-21'),compare('2*x^2+4*x+15','2*(x+1)^2+13')];
+ if(n===4)return [fraction('x^2-1','x^2+x','(x-1)/x',[-1,0]),fraction('x^2+3*x+2','x+1','x+2',[-1]),
+  fraction('2*x^2+11*x+12','x^2+9*x+20','(2*x+3)/(x+5)',[-4,-5]),fraction('4-x^2','x^2+2*x-8','-(x+2)/(x+4)',[2,-4])];
+ if(n===5&&t.includes('84x'))return fraction('6*x^3+3*x^2-84*x','6*x^2-33*x+42','x*(x+4)/(x-2)',[2,3.5]);
+ if(n===5)return [fraction('2*x^2+3*x+1','x^2-x-2','(2*x+1)/(x-2)',[-1,2]),fraction('x^2+6*x+8','3*x^2+7*x+2','(x+4)/(3*x+1)',[-2,'-1/3']),fraction('2*x^2-5*x-3','2*x^2-9*x+9','(2*x+1)/(2*x-3)',[3,1.5])];
+ if(n===7)return division(423,11);
+ if(n===8)return dividePoly([6,28,-7,15],1,5);
+ if(n===9)return dividePoly([3,0,-2,4],1,-1);
+ if(n===10)return dividePoly([2,-5,-16,10],1,-4);
+ if(n===11)return dividePoly([8,0,0,-1],2,-1);
+ if(n===12&&t.includes('47x'))return [dividePoly([3,-14,-47,-14],1,-3),dividePoly([3,-14,-47,-14],1,2)];
+ if(n===12)return dividePoly([10,43,-2,-10],5,4);
+ if(n===13)return [-2,3].map(b=>dividePoly([1,6,5,-12],1,b));
+ if(n===14)return dividePoly([2,3,-8,3],2,-1);
+ if(n===15)return dividePoly([12,5,2,-1],4,-1);
+ if(n===16)return dividePoly([1,1,-4,-4],1,-2);
+ if(n===17)return [dividePoly([1,1,-4,-4],1,-2),dividePoly([2,1,-18,-9],1,-3)];
+ if(n===18||n===19){
+  const question=graph('Choose a to make a factor',[vary('a',1)],[-3,3,-8,8],n===18?['f(x)=6*x^3+@0*x^2+1','g(x)=2*x+1','p=-1/2']:['f(x)=3*x^3+11*x^2+@0*x+1','g(x)=3*x-1','p=1/3'],[['Remainder','f(p)']],'',['R=(p,f(p))']);
+  return n===18?question:[dividePoly([6,13,0,-4],2,3),dividePoly([6,13,0,-4],1,2),question];
+ }
+ if(n===20)return dividePoly([3,-12,6,-24],1,-4);
+ if(n===21)return dividePoly([4,4,-11,-6],1,2);
+ if(n===22)return dividePoly([9,-18,-1,2,0],1,-2);
+ if(n===23)return [graph('Two given factors',[vary('a',-3),vary('b',2)],[-5,5,-14,14],['f(x)=x^3+@0*x+@1','l: x=1','m: x=2'],[['First remainder','f(1)'],['Second remainder','f(2)']],'',['P=(1,f(1))','Q=(2,f(2))']),
+  graph('Test both roots of x² − 1',[integer('n',5,20,1)],[-1.3,1.3,-810,300],['f(x)=@0^2*x^(2*@0+3)-25*@0*x^(@0+1)+150*x^7','l: x=1','m: x=-1'],[['At 1','f(1)'],['At −1','f(-1)']],'',['P=(1,f(1))','Q=(-1,f(-1))']),
+  graph('Remainder for successive sums',[integer('n',4,15,2)],[-1,12,-25,25],['f(x)=@0*x-@0*(@0+1)/2','g(x)=(@0-1)*(x-@0/2)'],[['Zero of divisor','@0/2'],['Remainder','f(@0/2)']],'',['P=(@0/2,f(@0/2))'])];
+ return proofs(n,t);
+}
+const evidence='A single counterexample can disprove a claim. Use algebra to prove a statement for every case.';
+function proofs(n,t){
+ if(n===24)return [graph('Represent an even number as a sum of primes',[knob('Even integer',12,30,4,2)],[-1,31,-1,31],
+  ['l: x+y=@0','p={2,3,5,7,11,13,17,19,23,29}',...Array.from({length:10},(_,i)=>'s'+i+'=Sequence((Element(p,'+(i+1)+'),Element(p,j)),j,1,10)')],[],evidence),
+  graph('Compare positive integer powers',[integer('a',3,6,1),integer('b',4,6,1),integer('c',5,6,1),integer('n',3,6,3)],[-1,7,-10,450],
+   ['f(x)=x^@3','l: y=@0^@3+@1^@3','P=(@2,f(@2))'],[['Sum of powers','@0^@3+@1^@3'],['Power of c','@2^@3'],['Difference','@0^@3+@1^@3-@2^@3']],evidence)];
+ if(n===25)return [
+  graph('Product of odd integers',[integer('First index',2,5,-5),integer('Second index',1,5,-5)],[-12,12,-122,122],['a=2*@0+1','b=2*@1+1','f(x)=a*x','P=(b,f(b))'],
+   [['Product','a*b'],['Remainder on division by 2','a*b-2*floor(a*b/2)']],evidence),
+  compare('(3*x+2)*(x-5)*(x+7)','3*x^3+8*x^2-101*x-70',1,[-9,7,-320,320]),compare('x*(x-1)','x^2-x'),compare('x^2','4')];
+ if(n===26)return plane('Test three consecutive sides',[integer('First length',2,10,1)],[-2,13,-2,13],
+  ['A=(0,0)','B=(@0,0)','C=(0,@0+1)','tri=Polygon(A,B,C)'],[['Hypotenuse','Distance(B,C)'],['Third length','@0+2'],['Squared difference','@0^2+(@0+1)^2-(@0+2)^2']],evidence,['k=Circle(B,@0+2)']);
+ if(n===27)return [compare('x^2+4*x+5','0'),graph('Squares of consecutive odd numbers',[integer('Index',1,6,-6)],[-7,7,-5,410],['f(x)=(2*x+1)^2+(2*x+3)^2','P=(@0,f(@0))'],
+  [['Sum','f(@0)'],['Remainder on division by eight','f(@0)-8*floor(f(@0)/8)']],evidence)];
+ if(n===28&&t.includes('5kx'))return graph('Test the no-root condition',[vary('k',.3,1,.01)],[-12,8,-6,15],['f(x)=@0*x^2+5*@0*x+3'],[['Discriminant','25*@0^2-12*@0'],['Leading coefficient','@0']],'Check k = 0 separately.',['V=(-2.5,f(-2.5))']);
+ if(n===28)return compare('x^2+8*x+20','4');
+ if(n===29&&t.includes('circle'))return plane('Two distinct crossings',[vary('a',1,4),knob('k',2,4,.01,.01)],sym(4),['C=(1,0)','k=Circle(C,sqrt(@1))','l: y=@0*x'],
+  [['Centre distance squared','Distance(C,l)^2'],['Radius squared','@1'],['Difference','@1-@0^2/(1+@0^2)']],'',['D=Intersect(l,PerpendicularLine(C,l))','s=Segment(C,D)','A=Intersect(k,l,1)','B=Intersect(k,l,2)']);
+ if(n===29)return graph('Test the two-root condition',[vary('p',1,3,.01)],[-9,9,-20,20],['f(x)=@0*x^2-5*x-6'],
+  [['Discriminant','25+24*@0'],['Leading coefficient','@0']],'Check p = 0 separately.',['V=(5/(2*@0),f(5/(2*@0)))']);
+ if(n===30&&t.includes('square'))return model('Square and four triangles',[knob('a',3,6,.1),knob('b',4,6,.1)],[-1,13,-1,13],
+  ['u=@0+@1','A=(0,0)','B=(u,0)','C=(u,u)','D=(0,u)','P=(@0,0)','Q=(u,@0)','R=(@1,u)','S=(0,@1)','j=Polygon(A,P,S)','k=Polygon(B,Q,P)','l=Polygon(C,R,Q)','m=Polygon(D,S,R)'],
+  [['Outer area','u^2'],['Four triangles','4*Area(j)'],['Inner area','Area(h)'],['Sum of squares','@0^2+@1^2']],'',['h=Polygon(P,Q,R,S)']);
+ if(n===30)return cut(-4,3,100,'4*y-3*x+26=0');
+ if(n===31)return [graph('Sum of five digits',[4,7,2,3,1].map((d,i)=>integer('Digit '+(i+1),d,9,i?0:1)),[0,46,-2,2],
+  ['P=(@0+@1+@2+@3+@4,0)','l: x=43','h: x=39'],[['Digit sum','x(P)']]),
+  graph('Distribute the deficit from 99999',[integer('Target sum',43,45,37)],[36,46,-10,525],
+   ['f(x)=nCr(49-x,4)','l: x=@0'],[['Deficit','45-@0'],['Arrangements','nCr(49-@0,4)']],
+   'For a deficit of at most eight, distributing it over five positions keeps every digit valid.',['s=Sequence((j,f(j)),j,37,45)','P=(@0,f(@0))'])];
+ if(n===32)return [graph('Parity of a product',[integer('n',2,10,-10)],[-11,11,-2,115],['f(x)=x^2+x','P=(@0,f(@0))'],[['Remainder on division by two','f(@0)-2*floor(f(@0)/2)']],evidence),
+  graph('Search for a composite value',[integer('n',1,50),integer('Trial divisor',2,50,2)],[-2,52,-50,2550],['f(x)=x^2-x+41','P=(@0,f(@0))'],
+   [['Value','f(@0)'],['Quotient','floor(f(@0)/@1)'],['Remainder','f(@0)-@1*floor(f(@0)/@1)']],'Look for a divisor between 1 and the value. A zero remainder means it divides exactly.')];
+ if(n===33&&t.includes('x+6'))return compare('(x+6)^2','2*x+11',-4,[-11,3,-13,35]);
+ if(n===34&&t.includes('counterexample'))return [1,-1].map(s=>graph('Compare sum and square root',[knob('p',2*s,s===1?8:-.1,s===1?.1:-8,.1),knob('q',3*s,s===1?8:-.1,s===1?.1:-8,.1)],
+  [s===1?0:-9,s===1?9:0,-17,17],['f(x)=x+@1','g(x)=sqrt(4*x*@1)','P=(@0,f(@0))','Q=(@0,g(@0))'],[['Difference','f(@0)-g(@0)']],evidence));
+ if(n===34)return compare('x+1/x','2',1,[0,8,0,10],knob('a',1,8,.1,.1));
 }
