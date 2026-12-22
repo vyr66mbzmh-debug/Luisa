@@ -109,6 +109,48 @@ function vectorAngle(a,b,c,triangle=false){
   ['t=Polygon(A,B,C)'],'Set the direction to −1 to reverse BC.');
 }
 function vectors(n){
+ if(n===12)return skew([2,1,-3],[-1,2,4],[4,-1,3],[2,-4,-8]);
+ if(n===17){
+  const c=[4,-1,2],a=[5,-1,6],d=[1,3,-2],p=linear(a,d,'@0');
+  return space('Distance to the centre',[variable('Line parameter')],15,
+   [point('C',c),point('P',p),point('D',a),point('E',linear(a,d,1)),'l=Line(D,E)','s=Segment(C,P)'],
+   [...coords(p),['Squared distance',dot(minus(p,c),minus(p,c))],['Radius squared','45']],[point('A',linear(a,d,-1)),point('B',linear(a,d,2))]);
+ }
+ if(n===24||n===26){
+  const a=n===24?[2,-1,3]:[3,-2,1],b=n===24?[3,2,-2]:[-2,3,5],c=n===24?[1,-1,3]:[4,2,-3],normal=n===24?[4,-11,-5]:[-19,14,-16];
+  const p=linear(linear(a,b,'@0'),c,'@1');
+  return (n===24?[[7,-1,'@2'],[1,'@2',11],['@2',-4,10],[10,'@2','-@2']]:[[1,-7,2]]).map(q=>{
+   const line=linear([9,5,0],[-8,-12,2],'@2');
+   return space('Test plane membership',[variable('First parameter'),variable('Second parameter',2),n===24?variable('k',1,15):variable('Line parameter',.5,2)],22,
+    [point('P',a),point('D',linear(a,b,1)),point('E',linear(a,c,1)),'u=Vector(P,D)','v=Vector(P,E)',point('A',p),point('B',q)],
+    [...coords(p),['Plane residual at B',dot(normal,minus(q,a))],...(n===26?[['Squared length OC',dot(line,line)],['Squared length of original OA','106']]:[])],
+    n===26?[point('H',[9,5,0]),point('C',line),'l=Line(H,B)']:['s=Segment(A,B)'],
+    n===26?'Check the printed B independently. The line uses A at the original parameters 1 and 2.':'Vary k until the residual is zero.');
+  });
+ }
+ if(n===43){
+  const p=linear(linear([3,1,2],[0,2,-1],'@0'),[3,2,2],'@1');
+  return space('Line and plane',[variable('First parameter'),variable('Second parameter')],12,
+   [point('P',[3,1,2]),point('A',[1,3,3]),point('Q',p),'l=Line(A,P)','s=Segment(P,Q)'],
+   [['Normal x','6'],['Normal y','-3'],['Normal z','-6'],['Angle in degrees','asin(24/(9*3))*180/pi']],
+   [point('N',[9,-2,-4]),'u=Vector(P,N)']);
+ }
+ if(n===47){
+  const a=linear([1,3,3],[3,2,-1],'@0'),b=linear([3,5,-2],[-4,-3,1],'@1'),d=minus(b,a);
+  return space('Angle with the joining line',[variable('First parameter',3),variable('Second parameter',-2)],16,
+   [point('P',[1,3,3]),point('Q',[3,5,-2]),point('A',a),point('B',b),'l=Line(P,A)','m=Line(Q,B)','s=Segment(A,B)'],
+   [...coords(d),['Acute angle','acos(abs('+dot(d,[3,2,-1])+')/(sqrt(14)*'+len(d)+'))*180/pi']]);
+ }
+ if(n===71||n===76||n===77){
+  const normal=n===71?[3,-4,2]:n===76?[3,-2,4]:[1,-1,-1],constant=n===71?5:n===76?6:4;
+  const p=n===71?[6,2,'@0']:n===76?[4,-1,'@0']:linear([2,-1,2],[4,-3,4],'@0');
+  const offset='(('+dot(normal,p)+')-'+constant+')/('+dot(normal,normal)+')',q=linear(p,normal,'-'+offset),r=linear(p,normal,'-2*'+offset);
+  return space(n===77?'Reflect a line in a plane':'Perpendicular distance',[variable(n===77?'Line parameter':'Point z',n===71?12:n===76?8:0,15)],20,
+   [point('P',p),point('Q',q),'s=Segment(P,Q)'],[['Perpendicular distance','abs('+offset+')*'+len(normal)],...coords(n===77?r:q),...(n===76?[['Normal dot first direction','2*2-5*2+2*3'],['Normal dot second direction','-6+6'],['Acute angle','acos(4/sqrt(29*33))*180/pi']]:[])],
+   n===77?[point('R',r),point('D',linear(p,[4,-3,4],1)),point('E',linear(r,[2,-1,6],1)),'l=Line(P,D)','m=Line(R,E)','h=Segment(Q,R)']:[],
+   'Q is the perpendicular foot on the plane.');
+ }
+
  if(n===9)return space('Vector equation of a line',[variable('Parameter'),variable('Direction x',2),variable('Direction y',0),variable('Direction z',1)],7,
   [point('A',[1,2,1]),point('B',linear([1,2,1],['@1','@2','@3'],1)),'l=Line(A,B)',point('P',linear([1,2,1],['@1','@2','@3'],'@0'))],
   coords(linear([1,2,1],['@1','@2','@3'],'@0')),[],'Illustrate the general equation at A = (1, 2, 1). Set a direction component to zero and vary the parameter.');

@@ -48,6 +48,7 @@ function transforms(n,t,suffix){
   ['Q=(-@0,@1)','R=(-@0,-@1)','s=Polyline(P,Q,R)']);
 }
 export function extra(group,n,label,t,suffix){
+ const direct=sums(group,n)||moreCalculus(group,n);if(direct)return direct;
  if(group==='a4'&&n===28)return plane('Pair of real roots and conjugates',[variable('First real root',-2),variable('Second real root',1)],sym(5),
   ['G=(3,1)','D=(3,-1)','A=(@0,0)','B=(@1,0)'],
   [['Sum condition','4*(@0+@1)+5'],['Product condition','4*@0*@1-1'],['Quadratic coefficient','4*(10+6*(@0+@1)+@0*@1)'],['Linear coefficient','4*(-10*(@0+@1)-6*@0*@1)']],
@@ -108,4 +109,62 @@ function parametric(n){
   ['c=Curve(2*sin(2*t),3*sin(t),t,0,pi)','P=(2*sin(2*@0),3*sin(@0))','s=Segment(P,(-x(P),y(P)))'],
   [['Radius squared','x(P)^2'],['Cartesian form','16*y(P)^2*(9-y(P)^2)/81'],['Volume in mm³','v'],['Whole earrings','floor(300/v)']],
   'The volume calculation assumes a solid casting.',['v=pi*Integral(16*x^2*(9-x^2)/81,0,3)']);
+}
+
+function partial(term,lo,hi,expected,n=4,r=12){
+ const tiny=term.includes('/'),top=tiny?(term.startsWith('3/')?.14:2):term==='j'?r+1:term.includes('j^3')?r**3:term.includes('j^2*')?(2*r)**3:(3*r+3)**2;
+ const right=hi.includes('3*')?3*r:hi.includes('2*')?2*r:r;
+ return graph('Compare a finite sum',[knob('n',n,r,1,1)],[-1,right+1,-.05*top,top],
+  ['s=Sequence((j,'+term+'),j,'+lo+','+hi+')'],
+  [['Finite sum','Sum(Sequence('+term+',j,'+lo+','+hi+'))'],['Comparison',expected]],
+  'Compare the sum of the displayed terms with the proposed expression.');
+}
+function sums(group,n){
+ if(group==='a3'){
+  if(n===5)return [[1,10],[1,99],[11,20],[100,200]].map(([a,b])=>graph('Inclusive sum',[knob('Last integer',b,b,a,1)],[-1,b+1,-1,b+1],
+   ['s=Sequence((j,j),j,'+a+',@0)'],[['Total','(@0-'+a+'+1)*(@0+'+a+')/2']]));
+  if(n===19)return partial('j^2','@0+1','2*@0','@0*(2*@0+1)*(7*@0+1)/6',1);
+  if(n===20)return [partial('(j+2)*(j+3)',1,'@0','@0*(@0^2+9*@0+26)/3'),partial('(j+2)*(j+3)','@0+1','3*@0','2*@0*(13*@0^2+36*@0+26)/3')];
+  if(n===26)return [partial('j^2*(j-1)',1,'@0','@0*(@0+1)*(3*@0^2-@0-2)/12'),partial('j^2*(j-1)',1,'2*@0-1','@0*(2*@0-1)*(6*@0^2-7*@0+1)/3')];
+  if(n===30)return [partial('j^3-j^2',1,'@0','@0*(@0+1)*(@0-1)*(3*@0+2)/12'),partial('j^3-j^2',1,'@0','7*@0*(@0+1)/2')];
+ }
+ if(group==='a8'&&(n===2||n===16))return partial('j',1,'@0',n===2?'@0*(@0+1)/2':'(@0^2+@0+1)/2',n===2?3:1);
+ if(group==='b2'){
+  if(n===16)return [partial('(j+1)^2-(j-1)^2',1,'@0','2*@0*(@0+1)'),partial('3/((3*j+1)*(3*j+4))',1,'@0','1/4-1/(3*@0+4)'),partial('3/((3*j+1)*(3*j+4))','@0','2*@0','3*(@0+1)/(2*(3*@0+1)*(3*@0+2))')];
+  if(n===17)return partial('(2*j+1)/(j*(j+1))',1,'@0','1-1/(@0+1)');
+  if(n===18)return partial('1/(j*(j+2))',1,'@0','3/4-(2*@0+3)/(2*(@0+1)*(@0+2))');
+  const approximations={
+   35:[['cos(x-pi/4)','(1+x-x^2/2-x^3/6+x^4/24)/sqrt(2)']],
+   37:[['3*sin(x)-4*x*cos(x)+x','3*x^3/2-17*x^5/120'],['(3*sin(x)-4*x*cos(x)+x)/x^3','3/2-17*x^2/120']],
+   39:[['tan(x)','x+x^3/3+2*x^5/15']],
+   43:[['ln((1+x)/(1-x))','2*(x+x^3/3+x^5/5)'],['ln(sqrt((1+x)/(1-x)))','x+x^3/3+x^5/5']],
+   45:[['cos(2*x)','1-2*x^2+2*x^4/3-4*x^6/45+2*x^8/315'],['sin(x)^2','x^2-x^4/3+2*x^6/45-x^8/315']],
+   47:[['sin(x)/(1-x)^2','x+2*x^2+17*x^3/6+11*x^4/3']],
+   50:[['exp(x-ln(x))*sin(x)','1+x+x^2/3']],
+   51:[['sin(2*x)-cos(2*x)','-1+2*x+2*x^2-4*x^3/3-2*x^4/3']]
+  }[n];
+  if(approximations)return approximations.map(([f,g])=>graph('Compare the Maclaurin polynomial',[knob('x',n===43?-.2:.1,.99,n===50?.01:-.99,.001)],[-1,1,-2.5,3],
+   ['f(x)='+f,'P=(@0,f(@0))'],[['Original','f(@0)'],['Approximation','g(@0)'],['Difference','f(@0)-g(@0)']],'',['g(x)='+g,'Q=(@0,g(@0))']));
+ }
+}
+function moreCalculus(group,n){
+ if(group==='b3'&&(n===16||n===20)){
+  const rows=n===16?[['4/sqrt(2+3*x)',2,6],['4/(1+exp(x))','ln(2)','ln(6)'],['4/(1+exp(x))+4','ln(2)','ln(6)'],['-4/(1+exp(x))','ln(2)','ln(6)']]:
+   [['5*x/((2*x-1)*(x+2))',1,5],['5*x/((2*x-1)*(x+2))+ln(@1)',1,5]];
+  return rows.map(([f,a,b])=>graph('Mean value over the interval',[knob('Fraction across',.5,1),...(f.includes('@1')?[knob('k',2,5,.1)]:[])],[0,7,-3,7],
+   ['f(x)='+f,'a='+a,'b='+b,'P=(a+@0*(b-a),f(a+@0*(b-a)))','l: x=a','m: x=b'],
+   [['Integral','u'],['Mean value','u/(b-a)']],'',['u=Integral(f,a,b)','h: y=u/(b-a)']));
+ }
+ if(group!=='b6')return;
+ if(n===36)return [graph('Differentiate the inverse hyperbolic sine',[knob('x',1,4,.01)],[0,4,-.1,3],
+  ['f(x)=ln(sqrt(x)+sqrt(x+1))','P=(@0,f(@0))'],[['Derivative','1/(2*sqrt(@0)*sqrt(1+@0))']],'',['l=Tangent(P,f)']),
+  graph('Square the inverse hyperbolic cosine',[knob('x',1,3,.34)],[0,3,0,12],
+   ['f(x)=ln(3*x+sqrt(9*x^2-1))^2','P=(@0,f(@0))'],
+   [['First derivative','g(@0)'],['First identity residual','(9*@0^2-1)*g(@0)^2-36*f(@0)'],['Second identity','(9*@0^2-1)*h(@0)+9*@0*g(@0)']],'',
+   ['g(x)=6*ln(3*x+sqrt(9*x^2-1))/sqrt(9*x^2-1)','h(x)=(18-9*x*g(x))/(9*x^2-1)'])];
+ if(n===69)return graph('Squared hyperbolic cosine',[knob('Upper limit',Math.log(2),2,0)],[-.1,2,0,3],
+  ['f(x)=cosh(x/2)^2','l: x=@0'],[['Integral','u'],['Printed comparison','(3+ln(16))/8']],'',['u=Integral(f,0,@0)']);
+ if(n===72)return graph('Hyperbolic substitution',[knob('u',1,1.5)],[-.1,5,0,8],
+  ['f(x)=sqrt(x^2-4)','P=(2*cosh(@0),2*sinh(@0))'],[['Integral from 2','Integral(f,2,x(P))'],['Antiderivative','x(P)*y(P)/2-2*@0']]);
+ if(n===80)return discs('sinh(x)','0',0,1,[-.2,1.2,-1.4,1.4]);
 }
