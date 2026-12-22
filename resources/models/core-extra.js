@@ -48,7 +48,12 @@ function transforms(n,t,suffix){
   ['Q=(-@0,@1)','R=(-@0,-@1)','s=Polyline(P,Q,R)']);
 }
 export function extra(group,n,label,t,suffix){
- if(group==='a5')return volumes(n,t);
+ if(group==='a4'&&n===28)return plane('Pair of real roots and conjugates',[variable('First real root',-2),variable('Second real root',1)],sym(5),
+  ['G=(3,1)','D=(3,-1)','A=(@0,0)','B=(@1,0)'],
+  [['Sum condition','4*(@0+@1)+5'],['Product condition','4*@0*@1-1'],['Quadratic coefficient','4*(10+6*(@0+@1)+@0*@1)'],['Linear coefficient','4*(-10*(@0+@1)-6*@0*@1)']],
+  'The given conjugate pair contributes the factor x² − 6x + 10. Test both remaining coefficients.');
+ if(group==='a5')return volumes(n,t)||revolving(n);
+ if(group==='b4'&&n!==7)return parametric(n);
  if(group==='a7')return transforms(n,t,suffix);
  if(group==='b1'&&n===64&&t.includes('hexagon'))return plane('Hexagon in the Argand plane',[angle('Additional rotation',0)],sym(14),
   ['O=(0,0)','P=Rotate((8,8),@0°,O)','k=Circle(O,P)'],[...'ABCDE'].flatMap(coords),'Read horizontal coordinates as real parts and vertical coordinates as imaginary parts.',
@@ -62,4 +67,45 @@ export function extra(group,n,label,t,suffix){
   ['A=(0,80)','B=(800,@0)','s=Segment(A,B)'],[['Average gradient','(@0-80)/800'],['Rate of decrease','(80-@0)/800']],
   'Read the endpoint from the source graph. The segment is the secant between the readings.');
  if(group==='b4'&&n===7)return discs('sqrt((4*x+3)/((x+2)*(2*x-1)))','0',1,4,[-.2,5,-2,2]);
+}
+
+function vertical(radius,lo,hi,bounds,inner='0',custom=[]){
+ const point=s=>s.replaceAll(/\bt\b/g,'@0'),sq='('+radius+')^2-('+inner+')^2';
+ const curve=(s,r)=>'Curve('+s+'('+r+'),t,t,'+lo+','+hi+')';
+ return graph('Cross-sections about the y-axis',[knob('Slice height',(lo+hi)/2,hi,lo)],bounds,
+  ['f='+curve('',radius),'l: y='+lo,'m: y='+hi,'P=('+point(radius)+',@0)','Q=('+point(inner)+',@0)','s=Segment(P,Q)',...(inner==='0'?[]:['j='+curve('',inner)])],
+  [['Outer radius','x(P)'],['Inner radius','x(Q)'],['Slice area','pi*h(@0)'],['Volume','pi*Integral(h,'+lo+','+hi+')'],...custom],
+  'The height is the integration variable. The horizontal segment joins the inner and outer radii.',
+  ['g='+curve('-',radius),...(inner==='0'?[]:['k='+curve('-',inner)]), 'h(x)='+sq.replaceAll(/\bt\b/g,'x')]);
+}
+function revolving(n){
+ if(n===12)return plane('Move the lower limit',[knob('a',1,1.99,.01,.01)],[-.5,2.5,-2.5,2.5],
+  ['f(x)=x*sqrt(4-x^2)','l: x=@0','P=(@0,f(@0))','s=Segment(P,(@0,0))'],
+  [['Volume','pi*Integral(h,@0,2)'],['Target','657*pi/160']],'',['g(x)=-f(x)','h(x)=4*x^2-x^4']);
+ if(n===17)return [vertical('t/2+1',2,5,[-4,4,0,6]),vertical('t^2/4',0,1,[-.3,.3,-.1,1.1]),
+  vertical('1/t',1,3,[-1.3,1.3,0,4]),vertical('sqrt((t+4)/2)',46,238,[-12,12,0,260])];
+ if(n===21)return vertical('sqrt((t-5)/2)',5,10,[-2,2,4,11]);
+ if(n===22)return vertical('1+sqrt(t)',1,9,[-5,5,0,10]);
+ if(n===35)return vertical('sqrt(25-5*t)',0,5,[-6,6,-1,6],'max(0,4-t)');
+ if(n===36)return discs('4*(x-1)/3','sqrt(max(0,(x^3-4*x)/6))',1,4,[0,5,-5,5]);
+ if(n===37)return discs('4-x^2','x^(1/3)',0,1,[-.5,2,-4.5,4.5]);
+ if(n===38)return discs('sqrt(11-x^2)','x^2+1',-Math.SQRT2,Math.SQRT2,[-4,4,-4,4]);
+ if(n===45)return vertical('(50*t)^(1/3)',0,18,[-11,11,-1,19],'0',
+  [['Diameter','2*900^(1/3)'],['Paddle area','Integral((50*x)^(1/3),0,12)'],['Paddle sweep volume','pi*Integral(h,0,12)'],['Swept fraction','(12/18)^(5/3)']]);
+}
+function parametric(n){
+ if(n===9)return discs('x*exp(-x)','x/4',0,Math.log(4),[-.2,2,-.55,.55]);
+ if(n===17)return [graph('Fifth sine power',[knob('Angle',1,Math.PI)],[-.1,3.3,-.1,1.1],
+  ['f(x)=sin(x)^5','P=(@0,f(@0))'],[['Power','f(@0)'],['Harmonic sum','g(@0)']],'',['g(x)=(10*sin(x)-5*sin(3*x)+sin(5*x))/16']),
+  vertical('sin(t)^2*sqrt(max(0,sin(t)))',Math.PI/4,Math.PI,[-1.2,1.2,0,3.3])];
+ if(n===20)return plane('Rotate a parametric arc',[knob('Parameter',1,2,-2)],[-5,5,-1,5],
+  ['c=Curve(2*t,t^2,t,-2,2)','P=(-4,4)','Q=(4,4)','s=Segment(P,Q)','A=(2*@0,@0^2)','d=Segment(A,(-2*@0,@0^2))'],
+  [['Squared radius','x(A)^2'],['Volume','pi*Integral(8*x^3,0,2)']],'Integrate the right-hand half only. Rotation already includes the reflected half.');
+ if(n===21)return graph('Choose the upper limit',[knob('a',1,3,.01,.001)],[-1.2,1.2,-.1,3.2],
+  ['c=Curve(exp(-t),t,t,0,3)','l: y=@0','P=(exp(-@0),@0)','s=Segment(P,(0,@0))'],
+  [['Parameter at P','exp(@0)/2'],['Volume','pi*Integral(exp(-2*x),0,@0)'],['Target','24*pi/49']],'',['d=Curve(-exp(-t),t,t,0,@0)']);
+ if(n===29)return plane('Silver earring',[knob('Angle',1,Math.PI)],[-2.5,2.5,-.5,3.5],
+  ['c=Curve(2*sin(2*t),3*sin(t),t,0,pi)','P=(2*sin(2*@0),3*sin(@0))','s=Segment(P,(-x(P),y(P)))'],
+  [['Radius squared','x(P)^2'],['Cartesian form','16*y(P)^2*(9-y(P)^2)/81'],['Volume in mm³','v'],['Whole earrings','floor(300/v)']],
+  'The volume calculation assumes a solid casting.',['v=pi*Integral(16*x^2*(9-x^2)/81,0,3)']);
 }
