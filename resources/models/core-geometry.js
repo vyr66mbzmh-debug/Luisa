@@ -24,10 +24,10 @@ function transformation(n,suffix){
  if(n===24||n===35&&suffix==='-11'){
   const a=n===24;
   return plane('Recover the original area',[knob('Base',4,8,1),knob('Height',2,10,1)],sym(25),
-   ['P=(@0,0)','Q=(0,@1)','p=Polygon((0,0),P,Q)'],
-   [['Original area','Area(p)'],['Image area','Area(q)'],['Target',a?'72':'75'],['Area multiplier','Area(q)/Area(p)']],
+   ['P=(@0,0)','Q=(0,@1)','polyA=Polygon((0,0),P,Q)'],
+   [['Original area','@0*@1/2'],['Image area',a?'4*@0*@1/2':'25*@0*@1/2'],['Target',a?'72':'75'],['Area multiplier',a?'4':'25']],
    'The initial triangle is variable. Match its image area to the supplied target.',
-   [a?'R=(2*@0,-@0)':'R=(0,-5*@0)',a?'S=(-2*@1,3*@1)':'S=(5*@1,0)','q=Polygon((0,0),R,S)']);
+   [a?'R=(2*@0,-@0)':'R=(0,-5*@0)',a?'S=(-2*@1,3*@1)':'S=(5*@1,0)','polyB=Polygon((0,0),R,S)']);
  }
  if(n===25&&suffix==='-8')return plane('Enlarge triangle T',[variable('a',2,8)],[-8,36,-5,20],
   ['A=(@0,1)','B=(4,1)','C=(4,3)','t=Polygon(A,B,C)'],[['Area of image','Area(u)'],['Gap from target','Area(u)-60']],'',

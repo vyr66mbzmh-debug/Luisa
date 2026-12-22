@@ -30,5 +30,21 @@ export function extra(c,n,q,t){
  if(c===12&&n===47&&q===4)return plot('Second derivative condition','@1*x^3-3*@1*x^2+x^2-4',[p('x',2),p('Trial p',1)],[-4,5,-10,10],['l: x=2','m: y=-1'],['g(x)=6*@1*x-6*@1+2']);
  if(c===13&&n===6)return ['2*x+7','x^2-1','2/x^7','x^(1/3)','33*x^(5/6)'].map((deriv,i)=>plot('Derivative '+(i+1),deriv,[p('Input',1),p('Trial constant',0)],[-4,5,-10,15],[],['g(x)='+['x^2+7*x','x^3/3-x','-1/(3*x^6)','3*x^(4/3)/4','18*x^(11/6)'][i]+'+@1']));
  if(c===13&&n===17&&q===5)return plot('Integral through a point','3/sqrt(x)-2*x*sqrt(x)',[p('Input',4),knob('Trial constant',0,-20,25)],[-1,7,-25,20],['A=(4,10)'],['g(x)=6*sqrt(x)-2*x^(5/2)/2.5+@1']);
+ if(c===9&&n===42)return build('Triangle with angles in arithmetic progression',[knob('BC',2,1,4),knob('sin A',Math.sqrt(15)/5,.6,.85,.001)],
+  ['u=asin(@1)','v=pi-u-pi/3','w=@0*sin(v)/@1','B=(0,0)','C=(@0,0)','A=(w/2,w*sqrt(3)/2)','s=Polygon(A,B,C)'],[-2,6,-1,6],[],[['AC','Distance(A,C)'],['AB','w'],['Area','Area(s)']]);
+ if(c===12&&n===78)return build('Grazing area',[knob('a',1,.2,2,.01),knob('Tether position along side',.5,.001,.999,.001)],
+  ['u=2*@0','v=u*@1','barn=Polygon((0,0),(u,0),(u,u),(0,u))','A=(v,0)',
+   'g=CircularSector(A,(v-2*u,0),(v+2*u,0))','h=CircularSector((0,0),(0,2*u-v),(v-2*u,0))',
+   'i=CircularSector((u,0),(2*u+v,0),(u,u+v))','j=CircularSector((0,u),(0,2*u-v),(v-u,u))',
+   'k=CircularSector((u,u),(u+v,u),(u,u+v))'],[-9,13,-9,10],[],[['Distance from corner','v'],['Rope length','2*u'],['Accessible area','pi*(2*u^2+((2*u-v)^2+(u+v)^2+(u-v)^2+v^2)/4)']]);
+ if(c===13&&n===25)return [
+  plot('MAT 2009 · I(a)','x^2-2*x/3+1/5',[knob('a',0,-1,2,.01)],[-1,2,-.1,3]),
+  build('MAT 2015 · Compositions',[knob('A',1,.01,2.5,.01)],['f(x)=x^2/3','g(x)=x^3/3','P=(@0,f(g(@0)))','Q=(@0,g(f(@0)))'],[-1,3,-1,5],[],[['f(g(A))','f(g(@0))'],['g(f(A))','g(f(@0))']],true)];
+ if(c===13&&n===46)return [
+  plot('MAT 2005 · Area between graphs','x^2',[knob('x',1,-1,2,.01)],[-3,4,-2,7],['g(x)=x+2','s=Segment(P,(@0,g(@0)))']),
+  build('MAT 2016 · Two enclosed areas',[knob('a',1,.01,5,.01)],['f(x)=@0-x^2','g(x)=x^4-@0'],[-4,4,-6,6],[],[['Area for f','4*@0^(3/2)/3'],['Area for g','8*@0^(5/4)/5']],true)];
+ if(c===14&&n===34)return [
+  build('Sum and logarithms to base 6',[knob('Trial a',8,6.51,12.99,.01)],['b=13-@0','f(x)=13-x','g(x)=6^2/x','P=(@0,b)'],[0,14,0,14],[],[['b','b'],['Sum of logarithms','(ln(@0)+ln(b))/ln(6)']],true),
+  build('Quotient law',[knob('Base a',2,1.1,4),p('m',2),p('n',1)],['f(x)=ln(x)/ln(@0)','P=(@0^@1,@1)','Q=(@0^@2,@2)','R=(@0^(@1-@2),@1-@2)'],[-1,10,-4,6],[],[['x','@0^@1'],['y','@0^@2'],['logₐ(x/y)','@1-@2']],true)];
  if(c===14&&[51,52,53].includes(n))return fit(n);
 }

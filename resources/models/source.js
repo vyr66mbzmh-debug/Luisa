@@ -48,6 +48,36 @@ function assigned(models,label,source,extra={}){
   ...m, ...extra, prompt:source.replace(/<svg\b[\s\S]*?<\/svg>/g,' ').trim(), label:m.label||label
  }));
 }
+function coordinateTask(code,text){
+ if(!['11-59','11-41'].includes(code))return null;
+ const pts=[...text.matchAll(/\((-?\d+),\s*(-?\d+)\)/g)].map(m=>[+m[1],+m[2]]);
+ if(pts.length!==2&&!(pts.length===3&&text.includes('two columns')))return null;
+ const ratio=text.match(/AP:PB=(\d+):(\d+)/);
+ const mid=/perpendicular bisector|negative reciprocal/i.test(text);
+ const split=text.includes('four equal steps');
+ if(!ratio&&!mid&&!split&&!/magnitude|reversing the journey|two columns/.test(text))return null;
+ const names='ABC',limit=Math.max(6,...pts.flat().map(Math.abs))+3;
+ const params=pts.flatMap(([x,y],i)=>[['x'+names[i],x,-limit,limit,1],['y'+names[i],y,-limit,limit,1]]);
+ const commands=pts.map((_,i)=>names[i]+'=(@'+(2*i)+',@'+(2*i+1)+')');
+ const features=[],readouts=[];
+ let desc='Directed segment';
+ if(ratio||split){
+  desc='Divide the segment';
+  params.push(['AP',ratio?+ratio[1]:1,1,10,1],['PB',ratio?+ratio[2]:3,1,10,1]);
+  commands.push('s=Segment(A,B)','P=A+(@4/(@4+@5))*Vector(A,B)');
+  readouts.push(['x of P','x(P)'],['y of P','y(P)']);
+ }else if(mid){
+  desc='Perpendicular bisector';
+  commands.push('s=Segment(A,B)','M=Midpoint(A,B)');
+  features.push('l=PerpendicularBisector(A,B)');
+  readouts.push(['Midpoint x','x(M)'],['Midpoint y','y(M)']);
+ }else{
+  commands.push('u=Vector(A,B)');
+  if(pts.length===3){commands.push('v=Vector(B,C)');features.push('w=Vector(A,C)');}
+  readouts.push(['Horizontal step','x(B)-x(A)'],['Vertical step','y(B)-y(A)'],['Length AB','Distance(A,B)']);
+ }
+ return {kind:'construction',desc,params,commands,features,readouts,bounds:[-limit,limit,-limit,limit],axes:true};
+}
 function classroom(ig,previous){
  const {s,code,targets}=ig,p=s.p;
  if(s.original&&p?.sheet)return targets.flatMap(t=>{
@@ -70,7 +100,7 @@ function classroom(ig,previous){
   if(further.length)return assigned(further,label,source,{...extra,diagram:picture});
   const equations=linkedAlgebra(code,source,label);
   if(equations?.length)return assigned(equations,label,source,{...extra,diagram:picture});
-  const special=linkedContext(code,source);
+  const special=coordinateTask(code,source)||linkedContext(code,source);
   if(special)return assigned([special],label,source,{...extra,...picture?{diagram:picture}:{}});
   const table=tableModel(extra.table,source,label);
   const change=code==='10-16'?percentages(source,label):[];
