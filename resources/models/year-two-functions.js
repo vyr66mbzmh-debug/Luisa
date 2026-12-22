@@ -50,6 +50,28 @@ export function functions(n,q){
    ['P=(@0,@1)'],[-8,8,-6,6],'Test an arbitrary input and output. Compare the absolute output with the two images of a non-negative input.',
    [],['Q=(@0,abs(@1))','R=If(@0>=0,(-@0,@1))']);
   break;
+ case 3:return [6,-7.1].map(start=>plot('Modulus','abs(x)',[-10,10,-2,10],{start}));
+ case 4:return [5,-2,1].map(start=>plot('Evaluate f','abs(2*x-3)+1',[-6,6,-1,16],{start}));
+ case 15:return [plot('Range of f','exp(x)+2'),plot('Range of g','If(x>=0,If(x<=5,x^2-4*x+1))')];
+ case 22:return compose('x+1','2*x',1);
+ case 23:return [compose('x^2+1','4*x-2',2,'38',[-5,5,-5,50]),compare('4*(x^2+1)-2','38',[],[-5,5,-5,60]),plot('Repeated f','(x^2+1)^2+1')];
+ case 29:return [
+  compare('(-1)^@1*(x+@2)+@3','8-x',[integer('Applications of T',1,0,8),integer('S before T',1,0,12),integer('S after T',1,0,12)]),
+  compare('2*(2*(x+@1)+@2)+@3','4*x+4*@4',['k','j','i','m'].map(k=>integer(k,1,0,12)))];
+ case 30:return inverse('2*x+1','(x-1)/2',[-6,6,-6,6],1);
+ case 31:return q===2?inverse('(x+2)/(2*x-1)','(x+2)/(2*x-1)',[-6,6,-6,6],1):q===1?
+  inverse('3-4*x','(3-x)/4',[-6,6,-6,6],1):inverse('2*x+1','(x-1)/2',[-6,6,-6,6],1);
+ case 33:return inverse('sqrt(x-2)','If(x>=0,x^2+2)',[-2,9,-2,9],3);
+ case 34:return inverse('If(x>=0,x^2-3)','sqrt(x+3)',[-4,7,-4,7],2);
+ case 35:return inverse('exp(x)+2','ln(x-2)',[-4,9,-4,9],1);
+ case 38:return plot('One-to-one restriction','If(x>@1,x^2+4*x+9)',[-7,5,-1,26],{extra:['v: y=@2'],start:2,params:[trial('a',-3),trial('Height',6)]});
+ case 40:return inverse('If(x>4,3*(x+2)/(x^2+x-20)-2/(x-4))','If(x>0,If(x<1/9,1/x-5))',[-1,10,-1,10],5);
+ case 43:return transform('If(abs(x)<=2*pi,sin(x))',[-6.5,6.5,-1.5,1.5],modulus);
+ case 49:return model('Transform labelled points',[variable('A x',2),variable('A y',-1),variable('B x',6),variable('B y',4)],
+  ['A=(@0,@1)','B=(@2,@3)'],[-8,8,-6,6],'Compare the two images of A and B in the printed order.',
+  [],['C=(@0/2,-@1)','D=(@2/2,-@3)','E=(-@0,abs(@1))','F=(-@2,abs(@3))']);
+ case 56:return compare('3*abs(x-1)-2','x/2+3');
+ case 57:return compare('2-abs(x+1)','x/2');
  case 7:return [compare('abs(x+1)','2*x+5'),compare('abs(4*x-1)','2*x')];
  case 8:return q===5?compare('abs(4-3*x/2)','5'):q===8?compare('abs(3*x-5)','11-x'):compare('abs(6-x)','x/2-5');
  case 9:return q===12?compare('abs(2*x+9)','14-x',[],[-26,10,-2,48]):compare('abs(6-x)','x/2+@1',[trial('k')]);
