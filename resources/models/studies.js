@@ -1,6 +1,17 @@
 // Each study declares the variables that can be varied. Only numeric
 // parameters enter commands. A caption or a worksheet is never executed.
 const studies={
+ angles:['Angles on a straight line','Move the ray. Which two angles add up to a half turn?',['Direction (°)',65,1,179,1]],
+ cartesian:['Equation of a circle','Move the centre. What changes in the equation when only the radius changes?',['Centre x',2],['Centre y',1],['Radius',3,.5,12,.5]],
+ expansion:['Binomial expansion','Compare the coefficients of (1 + x)ⁿ with the next row of Pascal’s triangle.',['Power n',4,1,10,1]],
+ conversion:['Unit conversion','Move the input along the horizontal axis. What does the vertical coordinate measure?',['Quantity',5]],
+ signed:['Signed numbers','Predict the result, then show the second point. Which side of zero is it on?',['First number',1,-15,15,1],['Second number',2,-15,15,1]],
+ rounding:['Rounding','Which marked multiple is closest to the point?',['Number',8]],
+ gradient:['Gradient triangle','Move B and compare the rise and run.',['A · x',0],['A · y',0],['B · x',2],['B · y',4]],
+ bisector:['Perpendicular bisector','Keep the compass opening the same at each end of AB. Where do the arcs meet?',['Length AB',6,1,16,.5],['Radius ÷ AB',.72,.52,1.2,.01]],
+ pgf:['Probability generating function','Compare the generating function of a binomial variable with its derivative at 1.',['Trials',4,1,12,1],['Success probability',.5,0,1,.01]],
+ chisq:['Chi-squared contribution','Move the observed count past its expected value. Compare the change on either side.',['Observed',9,0,30,1],['Expected',12,1,30,1]],
+ geometric:['Waiting time','Count trials up to and including the target success. How does the shape change as the target increases?',['Success probability',.35,.01,1,.01],['Target successes',1,1,10,1]],
  bounds:['Rounding interval','Vary the recorded value and the rounding unit. Compare the two end points.',['Recorded value',12,0,50,1],['Rounding unit',1,.1,2,.1]],
  rectangle:['Area and perimeter','How do the area and perimeter respond to a change of width?',['Width',6,1,15,.5],['Height',4,1,15,.5]],
  polygon:['Regular polygon','Compare the angles as you change the number of sides.',['Sides',6,3,16,1]],
@@ -41,12 +52,17 @@ const studies={
 };
 export function study(type,values,more={}){
  const [desc,note,...controls]=studies[type];
+ if(type==='geometric')return {kind:'study',type,desc:values?.[1]>1?'Negative binomial distribution':'Geometric distribution',note,values:values||[.35,1],...more};
  return {kind:'study',type,desc,note,values:values||controls.map(c=>c[1]),...more};
 }
 export function initStudy(demo,control,controls){
  const specs=studies[demo.type].slice(2);
  demo.values.forEach((v,i)=>{
   const [title,,lo=-15,hi=15,step=.5]=specs[i]||[(demo.labels||'ABCDEFGH')[i>>1]+' · '+(i%2?'y':'x')];
+  if(demo.type==='rounding'||demo.type==='conversion'){
+   const step=demo.unit?demo.unit/10:v/20;
+   return control(demo.controls?.[i]||title,v,Math.max(0,v-20*step),v+20*step,step,n=>demo.values[i]=n);
+  }
   const scale=demo.type==='direct'&&v>0&&(v<lo||v>hi);
   control(demo.controls?.[i]||title,v,scale?v/20:Math.min(v,lo),scale?v*2:Math.max(v,hi),scale?v/20:step,n=>demo.values[i]=n);
   if(demo.concealed){controls.lastElementChild.dataset.derived='';controls.lastElementChild.hidden=true}
@@ -59,7 +75,81 @@ export function plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show}){
  const poly=(name,xy,col)=>obj(name,'Polygon('+xy.map(p=>'('+p.join(',')+')').join(',')+')',col,3,.3);
  const panel=rows=>{if(show)stats(rows.map(([k,n])=>[k,typeof n==='number'?fmt(n,4):n]))};
  const arrow=(x,y)=>{pt('P',[x,y],berry);if(x||y)obj('arrow','Vector((0,0),P)',sea)};
- if(t==='bounds'){
+ if(t==='angles'){
+  box(5);
+  pt('O',[0,0]);pt('L',[-4,0]);pt('R',[4,0]);pt('P',[4*Math.cos(a*rad),4*Math.sin(a*rad)]);
+  line('base',-4,0,4,0);obj('rayOP','Segment(O,P)',navy);
+  obj('firstAngle','Angle(R,O,P)',gold);obj('secondAngle','Angle(P,O,L)',berry);
+  panel([['Angle ROP',a+'°'],['Angle POL',(180-a)+'°']]);
+ }else if(t==='cartesian'){
+  box(Math.max(Math.abs(a),Math.abs(b))+c+2);
+  pt('C',[a,b]);pt('P',[a+c,b]);obj('circleCP','Circle(C,P)',sea);
+  obj('radiusCP','Segment(C,P)',gold);
+  const term=(x,n)=>n?'('+x+(n<0?' + ':' − ')+Math.abs(n)+')²':x+'²';
+  panel([['Equation',term('x',a)+' + '+term('y',b)+' = '+fmt(c*c)]]);
+ }else if(t==='expansion'){
+  const row=[1];
+  for(let i=1;i<=a;i++)row.push(Math.round(row[i-1]*(a-i+1)/i));
+  api.setCoordSystem(-1,a+1,-1,Math.max(...row)*1.2);
+  row.forEach((n,i)=>line('term'+i,i,0,i,n));
+  panel([['Coefficients',row.join(', ')],['Sum',2**a]]);
+ }else if(t==='conversion'){
+  const y=a*demo.scale;
+  box(Math.max(a,.01)*1.4,Math.max(y,.000001)*1.4);
+  obj('f',demo.scale+'*x',sea);pt('P',[a,y],berry);
+  if(show)stats([[demo.to,fmt(y,10)]]);
+ }else if(t==='gradient'){
+  const [x,y,u,w]=v;
+  box(Math.max(4,...v.map(Math.abs))+2);
+  pt('A',[x,y]);pt('B',[u,w]);
+  if(x!==u||y!==w)obj('segment','Segment(A,B)',navy);
+  if(x!==u)line('run',x,y,u,y,gold);
+  if(y!==w)line('rise',u,y,u,w,sea);
+  panel([['Rise',w-y],['Run',u-x],['Gradient',x===u?'Undefined':(w-y)/(u-x)]]);
+ }else if(t==='signed'){
+  const result=demo.op==='+'?a+b:demo.op==='-'?a-b:demo.op==='×'?a*b:b?a/b:null;
+  box(1.2*Math.max(3,Math.abs(a),Math.abs(b),show?Math.abs(result):0),2);
+  pt('A',[a,0],navy);
+  if(show&&result!==null){
+   if(result!==a)obj('move','Vector(A,('+result+',0))',sea);
+   pt('B',[result,0],berry);
+  }
+  panel([['Result',result??'Undefined']]);
+ }else if(t==='rounding'){
+  const unit=demo.unit,ratio=a/unit,k=Math.floor(ratio+1e-10);
+  const low=k*unit,high=(k+1)*unit,near=(ratio-k>=.5-1e-10?high:low);
+  api.setCoordSystem(low-unit*.2,high+unit*.2,-1,1);
+  line('interval',low,0,high,0);
+  pt('L',[low,0],sea);pt('U',[high,0],sea);pt('P',[a,0],berry);
+  if(show)stats([['Lower multiple',fmt(low,8)],['Upper multiple',fmt(high,8)],['Nearest',fmt(near,8)]]);
+ }else if(t==='bisector'){
+  const h=a*Math.sqrt(b*b-.25);
+  box(a*2,a*1.5);
+  pt('A',[-a/2,0]);pt('B',[a/2,0]);line('base',-a/2,0,a/2,0);
+  obj('leftArc','Circle(A,'+a*b+')',sea);obj('rightArc','Circle(B,'+a*b+')',gold);
+  if(show){pt('P',[0,h]);pt('Q',[0,-h]);obj('bisector','Line(P,Q)',berry)}
+  panel([['Half length',a/2],['Radius',a*b]]);
+ }else if(t==='geometric'){
+  const bars=[];
+  let mass=a**b;
+  for(let i=b;i<=24;i++){
+   bars.push(mass);
+   mass*=i/(i-b+1)*(1-a);
+  }
+  api.setCoordSystem(-1,26,-.05,Math.max(.1,...bars)*1.2);
+  bars.forEach((p,i)=>{if(p>1e-9)line('bar'+i,b+i,0,b+i,p)});
+  panel([['Expected trials',b/a],['P(X > 24)',Math.max(0,1-bars.reduce((u,w)=>u+w,0))]]);
+ }else if(t==='pgf'){
+  api.setCoordSystem(-.2,1.4,-.2,2);
+  obj('f','('+(1-b)+'+'+b+'*x)^'+a,sea);pt('P',[1,1]);
+  if(show)obj('tangentLine','1+'+a*b+'*(x-1)',berry);
+  panel([['G(1)',1],['Expected value',a*b]]);
+ }else if(t==='chisq'){
+  const contribution=(a-b)**2/b;
+  api.setCoordSystem(-2,32,-2,Math.max(10,contribution*1.25));
+  obj('f','(x-'+b+')^2/'+b,sea);pt('P',[a,contribution]);
+  panel([['Contribution',contribution]]);
+ }else if(t==='bounds'){
   const mid=Math.round(a/b)*b;
   api.setCoordSystem(mid-2*b,mid+2*b,-1,1);
   line('interval',mid-b/2,0,mid+b/2,0);

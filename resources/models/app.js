@@ -142,8 +142,8 @@ function slider(label,value,lo,hi,step,act){
  // Anchor the steps to the exact initial value, including derived measures.
  const min=lo+Math.max(0,(value-lo)-Math.floor((value-lo)/step+1e-9)*step);
  Object.assign(input,{min,max:hi,step,value});input.setAttribute('aria-label',label);
- val.textContent=fmt(value,3);
- input.oninput=()=>{val.textContent=fmt(+input.value,3);act(+input.value)};
+ val.textContent=fmt(value,9);
+ input.oninput=()=>{val.textContent=fmt(+input.value,9);act(+input.value)};
  controls.append(row)
 }
 function stats(rows){
@@ -562,6 +562,11 @@ function initConstruction(){
   control('Angle (°)',demo.angle,Math.min(-360,demo.angle-90),Math.max(720,demo.angle+90),1,x=>demo.angle=x);
   note.textContent='Move the point along the curve. How far apart are matching points?';
  }else if(q.kind==='triangle'){
+  if(q.angleUnknown){
+   const [b,c,a]=demo.sides;
+   control('Side BC',a,Math.abs(b-c)+.01,b+c-.01,.1,x=>demo.sides[2]=x);
+   note.textContent='Keep AB and AC fixed. How does the angle at A change when BC gets longer?';return;
+  }
   demo.sides.forEach((v,i)=>control(['Side AB','Side AC','Angle BAC (°)'][i],v,i===2?1:0.1,i===2?179:Math.max(v*2,10),i===2?1:.1,x=>demo.sides[i]=x));
   if(q.missing){
    const input=controls.children[1];input.dataset.derived='';input.hidden=true;
@@ -603,12 +608,18 @@ function drawConstruction(){
   eq.textContent='y = '+demo.wave+' x';
   if(show)stats([['x',fmt(x)+(demo.degrees?'°':' rad')],['y',pole?'Undefined':fmt(y)],['Period',fmt(period/(demo.wave==='tan'?2:1))+(demo.degrees?'°':' rad')]]);
  }else if(q.kind==='triangle'){
-  const [b,c,t]=demo.sides,a=t*Math.PI/180,X=c*Math.cos(a),Y=c*Math.sin(a);
+  const [b,c,value]=demo.sides;
+  const a=q.angleUnknown?Math.acos((b*b+c*c-value*value)/(2*b*c)):value*Math.PI/180,X=c*Math.cos(a),Y=c*Math.sin(a);
   const l=Math.min(0,X),r=Math.max(b,X),m=Math.max(r-l,Y)*.16;
   api.setCoordSystem(l-m,r+m,-m,Y+m);
   pt('A',[0,0]);pt('B',[b,0]);pt('C',[X,Y]);
   obj('p','Polygon(A,B,C)',sea,4,.17);obj('angleA','Angle(B,A,C)',gold);
-  eq.textContent='AB = '+fmt(b,3)+'   '+(q.missing&&!show?'BC = '+fmt(Math.hypot(X-b,Y),3):'AC = '+fmt(c,3))+'   ∠BAC = '+t+'°';
+  if(q.angleUnknown){
+   eq.textContent='AB = '+fmt(b)+'   AC = '+fmt(c)+'   BC = '+fmt(value);
+   if(show)stats([['∠BAC',fmt(a*180/Math.PI,3)+'°']]);
+   return;
+  }
+  eq.textContent='AB = '+fmt(b,3)+'   '+(q.missing&&!show?'BC = '+fmt(Math.hypot(X-b,Y),3):'AC = '+fmt(c,3))+'   ∠BAC = '+value+'°';
   if(show)stats([['BC',fmt(Math.hypot(X-b,Y))]]);
  }else{
   const bins=demo.bins,hi=Math.max(1,...bins.map(([a,b,n])=>n/(b-a))),w=bins.at(-1)[1]-bins[0][0];

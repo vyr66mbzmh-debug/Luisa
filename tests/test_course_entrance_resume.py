@@ -385,6 +385,37 @@ class CourseEntrance(unittest.TestCase):
         }""")
         self.assertEqual(data,[['Red  (d)',[0,.06,-1.5]],['Red  (d)',[0,1.0035,-291015]],['Red  (d)',[0,-7.5,10.5]]])
 
+    def test_gradient_units_rounding_and_cosine_sources(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.route('https://www.geogebra.org/**', lambda r: r.abort())
+        page.goto(self.base + 'resources/models/index.html')
+        data = page.evaluate(r"""async () => {
+            const {models}=await import('./catalogue.js');
+            const {plotStudy}=await import('./studies.js');
+            function worksheet(sheet,idx,work=[]){
+              return models({ig:{code:'11-9',s:{original:true,p:{sheet}},targets:[{idx,label:'(a)',work}]}})[0];
+            }
+            const answer=(q,show=true)=>{
+              let results=[];
+              plotStudy(q,{api:{setCoordSystem(){}},obj(){},pt(){},show,fmt:n=>n,stats:r=>results=r});
+              return results.map(r=>r[1]);
+            };
+            const angle=worksheet('3.9.06-1.svg',5,['$\\cos m=\\frac{7^2+6^2-8^2}{2\\times 7\\times 6}$']);
+            const line=models({line:[{label:'12',task:{set:17,ask:'$(-5,-2.5)$ and $(5,-6.5)$',steps:['']}}]})[0];
+            const volume=worksheet('3.10.06-1.svg',0);
+            const signed=worksheet('1.10.09-1.svg',0);
+            const wait=models({slide:{id:'fs1-03-23',chapter:3,sourceSlide:23,shapes:[]}})[0];
+            window.postMessage({luisaModel:{result:{out:[angle]},i:0,d:{title:'Cosine rule'}}},location.origin);
+            return [angle.sides,angle.angleUnknown,answer(line),answer(volume),answer(signed),
+                    answer(worksheet('1.9.01-1.svg',0)),answer(volume,false),answer(wait)[0]];
+        }""")
+        self.assertEqual(data, [[7,6,8],True,[-4,10,-.4],[500],[-10],[9,10,10],[],12])
+        field = page.locator('#controls input')
+        field.wait_for(state='attached')
+        self.assertEqual(field.get_attribute('aria-label'), 'Side BC')
+        self.assertEqual(field.input_value(), '8')
+
     def test_source_model_regressions(self):
         page = self.browser.new_page(service_workers='block')
         self.addCleanup(page.close)

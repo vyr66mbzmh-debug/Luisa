@@ -176,7 +176,13 @@ function lineQuestions(line){
   }
   if(t.axis?.[0]==='m')return make(t.axis[1],0);
   if(t.axis)return [{label,kind:'axis',dir:t.axis[0],value:t.axis[1],desc:'Parallel to an axis'}];
-  if([8,9,17,18].includes(t.set))return make(t.result.split(' ').at(-1),0,true);
+  if(t.set===18&&t.ends)return [{label,...study('gradient',t.ends)}];
+  if([8,9,17].includes(t.set)){
+   const ends=Array.from(t.ask.matchAll(/\((-?[\d.]+),\s*~?(-?[\d.]+)\)/g),m=>[+m[1],+m[2]]).flat();
+   if(ends.length===4)return [{label,...study('gradient',ends)}];
+   const steps=t.steps[0].match(/Delta x=(-?\d+).*Delta y=(-?\d+)/);
+   if(steps)return [{label,...study('gradient',[0,0,+steps[1],+steps[2]],{note:'Slide the gradient triangle to the origin. Its rise and run stay the same.'})}];
+  }
   if([19,20,21,25,45,47].includes(t.set)&&t.result.includes(',')){
    const [m,c]=t.result.split(',');return make(m,c,t.set===45);
   }
@@ -259,6 +265,18 @@ function transcribed(row,label,idx){
   const labels=values.shift();
   return [{...study(kind,values,{labels}),label,idx}];
  }
+ if(kind==='units'){
+  const [from,to,value,scale]=values;
+  return [{...study('conversion',[value],{scale,desc:from+' → '+to,controls:[from],to}),label,idx}];
+ }
+ if(kind==='signed'){
+  const [op,a,b]=values;
+  return [{...study(kind,[a,b],{op,desc:'Signed numbers ('+op+')'}),label,idx}];
+ }
+ if(kind==='rounding'){
+  const [value,unit]=values;
+  return [{...study(kind,[value],{unit,desc:'Nearest '+unit}),label,idx}];
+ }
  if(kind==='graph')return graphs(values[0],label,idx);
  return [{...study(kind,values),label,idx,concealed:kind==='sequence'}];
 }
@@ -293,6 +311,11 @@ function fromWorksheet(t,sheet){
   return [{label,kind:'histogram',bins:rows.map(([,n,b,a])=>[+a,+b,+n]),idx:t.idx,desc:'Class intervals'}]
  }
  for(const line of work){
+  const cosine=line.match(/\\cos\s*[a-z]=\\frac\{([\d.]+)\^2\+([\d.]+)\^2-([\d.]+)\^2\}\{2\\times\s*\1\\times\s*\2\}/i);
+  if(cosine){
+   const [b,c,a]=cosine.slice(1).map(Number);
+   if(a>Math.abs(b-c)&&a<b+c)return [{label,idx:t.idx,kind:'triangle',sides:[b,c,a],angleUnknown:true,desc:'Three known sides'}];
+  }
   const legs=line.match(/^\$[a-z]\^2=(\d+(?:\.\d+)?)\^2\+(\d+(?:\.\d+)?)\^2\$$/i);
   if(legs&&+legs[1]>0&&+legs[2]>0)return [{label,idx:t.idx,kind:'triangle',sides:[+legs[1],+legs[2],90],desc:'Right-angled triangle'}];
   const missing=line.match(/^\$[a-z]\^2\+(\d+(?:\.\d+)?)\^2=(\d+(?:\.\d+)?)\^2\$$/i);
@@ -308,6 +331,14 @@ function fromWorksheet(t,sheet){
 function classroom(ig){
  const {s,targets,code}=ig,p=s.p;
  function options(text,label,idx){
+  const raw=String(text).split('<svg')[0];
+  const length=raw.match(/segment \$?([\d.]+)\$? cm long/i);
+  if(length&&/perpendicular bisector/i.test(text))return [{label,idx,...study('bisector',[+length[1],.72])}];
+  const units=raw.match(/^Convert ([\d.]+)\s*(cm|mm|m|km)([²³]?) (?:into|to) (cm|mm|m|km)\3(?![a-z²³])/);
+  if(units){
+   const [,value,from,power,to]=units,scale={km:1000,m:1,cm:.01,mm:.001};
+   return transcribed(['units',from+power,to+power,+value,(scale[from]/scale[to])**(power==='³'?3:power==='²'?2:1)],label,idx);
+  }
   if(code==='10-62'){
    if(text.includes('7 reds and 3 greens'))return [{label,...study('bag',[7,3,0])}];
    if(text.includes('4 girls are left-handed'))return [{label,...study('bag',[4,19,0],{outcomes:'LR',controls:['Left-handed','Right-handed']})}];
@@ -406,6 +437,12 @@ function available(d){
  const unit=chapter(slide),title=slide.title||'Explore';
  const numbered=math.map(text=>text.trim().match(/^Question\s+(\d+[a-z]?)$/i)?.[1]).filter(Boolean);
  const parent=numbered.length===1?'Question '+numbered[0]:title;
+ if(unit==='geometric'&&!slide.titlePage&&/^fs1-/.test(slide.id)){
+  const n=+slide.sourceSlide;
+  const success=({2:1/6,4:1/6,5:.6,10:1/6,13:.15,14:.12,23:.5})[n];
+  if(success)return [{label:parent,...study('geometric',[success,n===23?6:1])}];
+  if(n>=17&&n<=28)return [{label:parent,...study('geometric',[.5,3]),route:'Teaching example'}];
+ }
  const out=math.flatMap(text=>{
   const ref=text.match(/^\s*(?:\\textbf\{|Question\s+)(\d{1,2}(?:\s*\([a-z]\))?)(?:[}\\]|\.(?!\d)|\s|$)/i);
   const label=ref?'Question '+ref[1]:parent;
