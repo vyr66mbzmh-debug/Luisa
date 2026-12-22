@@ -1,3 +1,5 @@
+import {vectors,polar} from './vectors.js';
+import {shapes} from './shape-text.js';
 import {statModels} from './stat-source.js';
 import {wordProblem} from './quantities.js';
 import {calculus} from './calculus.js';
@@ -39,8 +41,10 @@ function classroom(ig,previous){
   const given=context.length?context:namedGivens(ig,label,source);
   const old=previous.filter(m=>m.label===label);
   const trig=trigonometry(source,label,true);
-  const native=given.length?given:trig.length?trig:exactOptions(source,label,old);
-  const built=native.length?native:relations(source,label);
+  const shape=shapes(source,label);
+  const native=given.length?given:shape.length?shape:trig.length?trig:exactOptions(source,label,old);
+  const vector=vectors(source.split("<svg")[0],label);
+  const built=native.length?native:vector.length?vector:relations(source,label);
   return assigned(built.length?built:expressionModels(source,label,p.title),label,source,{...extra,...(picture?{diagram:picture}:{})});
  }
  if(s.d){
@@ -91,10 +95,13 @@ function advanced(d,previous,extract){
   const linked=groups.length===1?old:old.filter(m=>m.label===label);
   const parsed=parts.flatMap(t=>algebraModels(t,label));
   const stats=typeof slide.id==='string'?statModels(slide,label,source):[];
+  const shape=shapes(source,label);
   const integrals=calculus(source,label);
   const trig=trigonometry(source,label,/^p1-/.test(slide.id));
+  const vector=vectors(source,label);
+  const radius=/^core-pure-2-c05/.test(slide.id)?polar(source,label):[];
   const motion=mechanics(slide,label,source);const family=relations(source,label);
-  const out=stats.length?stats:motion.length?motion:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
+  const out=stats.length?stats:motion.length?motion:radius.length?radius:vector.length?vector:shape.length?shape:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
   return assigned(out.filter((m,i)=>out.findIndex(n=>n.desc===m.desc&&n.label===m.label)===i),label,source,{figures});
  });
 }

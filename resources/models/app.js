@@ -736,7 +736,7 @@ function spacePlot(){
   const name=labels[i],xyz=v.slice(i*3,i*3+3);
   pt(name,xyz);
   if(!i)continue;
-  if(connect)obj('seg'+i,'Segment('+labels[0]+','+name+')',sea);
+  if(connect)obj('seg'+i,(demo.vectors?'Vector(':'Segment(')+labels[0]+','+name+')',sea);
   rows.push([labels[0]+name,fmt(Math.hypot(...xyz.map((x,j)=>x-v[j])),4)]);
  }
  const t=1.3*Math.max(2,...v.map(Math.abs));
