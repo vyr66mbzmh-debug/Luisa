@@ -244,7 +244,7 @@ export function worksheetAlgebra(id,idx,src){
   if(m){m.desc='Compare the lines';m.note='Change x. Compare the two heights and the gap between the lines.'}
   return m;
  }
- if(/^1\.(?:1|2|8|10|11)\./.test(id)){
+ if(/^1\.(?:1|2|8|9|10|11)\./.test(id)){
   if(['1.1.03','1.2.12','1.2.16'].includes(id))return fractions(src);
   if(id==='1.1.21'&&idx<12)return fractions(src);
   if(['1.1.04','1.2.02','1.2.05','1.11.06','1.9.10','1.1.06','1.1.14','1.1.16','1.1.21','1.1.22','1.2.04','1.8.10','1.8.11','1.8.12','1.8.13','1.8.18','1.10.04','1.10.09','1.10.11','1.11.01','1.11.04'].includes(id))return arithmetic(src);

@@ -1,3 +1,4 @@
+import {worksheetExtras} from "./worksheet-extras.js";
 import {worksheetMeasures} from "./worksheet-measures.js";
 import {worksheetTransform} from "./worksheet-transform.js";
 // Exact worksheet lookup. Main and additional practice can reuse the same
@@ -151,7 +152,7 @@ export function worksheetSource(ig,t,previous=[]){
  const {id,sheet}=ig.s.p,idx=t.idx,src=worksheetPrompt(ig,t);
  const label=(t.colour?t.colour[0].toUpperCase()+t.colour.slice(1)+'  ':'')+t.label;
  const old=existing(sheet,t,previous);
- const m=worksheetMeasures(id,idx)||worksheetTransform(id,idx)||worksheetTriangle(id,idx)||charts(sheet,idx)||
+ const m=worksheetExtras(id,idx,src)||worksheetMeasures(id,idx)||worksheetTransform(id,idx)||worksheetTriangle(id,idx)||charts(sheet,idx)||
   (id==='2.11.09'?{kind:'wave',wave:['sin','cos','tan'][idx],degrees:true,angle:0,desc:src}:null)||
   numbers(id,idx,src)||series(id,src)||proportion(id,src)||
   (old.length?null:worksheetAlgebra(id,idx,src));
