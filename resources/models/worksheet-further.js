@@ -82,6 +82,7 @@ function product(idx){
   note:idx===23?'Compare the gradient at different values of x.':'Compare the graph with your expansion, including the constant term.'};
 }
 export function worksheetFurther(id,idx){
+ if(id==='7.3.22')return binomial(idx);
  if(id==='7.2.03')return tangent(idx);
  if(id==='7.2.08')return divide(idx);
  if(id==='7.3.12')return cubic(idx);
@@ -89,4 +90,38 @@ export function worksheetFurther(id,idx){
  if(id==='7.3.26')return planes(idx);
  if(id==='7.6.06')return identity(idx);
  if((id==='7.4.01'||id==='2.12.01')&&idx>=22)return product(idx);
+}
+
+// A term indexed by k uses k copies of the second summand. Its power
+// need not equal k when expanding a reciprocal or a power of x.
+const binomials=[
+ [1,1,1,0,5],[1,1,2,0,3],[1,1,-1,0,3],[1,1,1,0,4],[2,1,1,0,4],[2,1,-3,0,5],
+ [2,1,-1,0,4],[3,0,-1,1,3],null,null,[1,2,2,0,4],[1,1,1,-1,5]
+];
+function binomial(idx){
+ if(idx===8||idx===9)return {kind:'construction',desc:'Adjacent rows',params:[['Row number',10,3,14,1]],
+  commands:['A=(0,1)','B=(1,@0)','C=(2,@0*(@0-1)/2)'],features:['D=(0,1)','E=(1,1+@0)','F=(2,@0+@0*(@0-1)/2)'],
+  axes:true,independentAxes:true,bounds:[-.3,2.8,-5,70],
+  readouts:[['Next row, first','1'],['Next row, second','1+@0'],['Next row, third','@0+@0*(@0-1)/2']],
+  note:'Read the positions from zero. Compare the first three values of this row with those of the following row.'};
+ if(idx===12)return {kind:'construction',desc:'Coefficient of x²',axes:true,independentAxes:true,bounds:[-4,4,-100,1800],
+  params:[['Coefficient of x',2,1,6,1],['Target',960,500,1500,10],['Trial a',1,-4,4,.01]],
+  commands:['f(x)=15*@0^2*x^4','t:y=@1','P=(@2,f(@2))'],readouts:[['Trial coefficient','f(@2)']],
+  note:'Use the sixth row of Pascal’s triangle to choose two x factors. Compare positive and negative trial values of a.'};
+ const [a,p,b,q,n]=binomials[idx];
+ const twoVariables=idx>=3&&idx<=5;
+ const commands=['t:x=@0'],features=[],readouts=[];
+ let max=0;
+ for(let k=0,c=1;k<=n;k++){
+  const coeff=c*a**(n-k)*b**k;
+  const power=p*(n-k)+q*k;
+  max=Math.max(max,Math.abs(coeff));
+  features.push('P_'+k+'=('+k+','+coeff+')');
+  commands.push('A_'+k+'=('+k+','+c+')');
+  readouts.push([twoVariables?'Powers '+power+', '+k:'Power '+power,String(coeff)]);
+  c=c*(n-k)/(k+1);
+ }
+ return {kind:'construction',desc:'Binomial coefficients',axes:true,independentAxes:true,params:[['Second factors',0,0,n,1]],
+  commands,features,readouts,bounds:[-.5,n+.5,-1.15*max,1.15*max],
+  note:'The first points show Pascal’s row. Count how often the second term occurs, then include both numerical factors and their signs.'};
 }
