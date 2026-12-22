@@ -88,9 +88,74 @@ function calculus(t){
 }
 
 export function linkedAlgebra(code,source,label){
- const handler={'10-41':quadratics,'11-15':simultaneous,'11-23':calculus}[code];
+ const handler={'10-41':quadratics,'11-15':simultaneous,'11-23':calculus,'11-36':functions,'11-38':transformations,'11-56':revision}[code];
  if(!handler)return [];
  const t=source.replace(/<svg\b[\s\S]*?<\/svg>/g,'').replace(/[\s$]/g,'');
  const result=handler(t);
- return [result].flat().filter(Boolean).map((m,i,list)=>({...m,label:list.length===1?label:label+' ('+'abcdefghijk'[i]+')'}));
+ return [result].flat().filter(Boolean).map((m,i,list)=>({...m,label:list.length===1?label:label+' · '+(i+1)}));
+}
+
+function composite(f,g,x,self=false){
+ const a=self?'f(f(@0))':'f(g(@0))',b=self?'g(g(@0))':'g(f(@0))';
+ return model('Order of composition',[variable('Input',x,-10,10,.1)],['f(x)='+f,'g(x)='+g,'u: x=@0','P=(@0,0)'],
+  [-10,10,-15,35],'Follow the input through each function. Read compositions from right to left.',
+  [['f','f(@0)'],['g','g(@0)'],[self?'ff':'fg',a],[self?'gg':'gf',b]],['A=(@0,f(@0))','B=(@0,g(@0))'],true);
+}
+function functions(t){
+ if(t.includes('x^2+3x+1'))return plot('Substitute three inputs','x^2+3*x+1',[-6,6,-4,34],{
+  start:4,extra:['B=(-2,0)','C=(0,0)'],readouts:[['At 4','f(4)'],['At −2','f(-2)'],['At zero','f(0)']]});
+ if(t.includes('to3-4x'))return plot('Inputs of g','3-4*x',[-8,6,-15,34],{start:-2,name:'Input a',extra:['v: y=21'],
+  readouts:[['g(2a)','f(2*@0)'],['g(a + 2)','f(@0+2)'],['g(a − 2)','f(@0-2)']]});
+ if(t.includes('g(x)=3x+2'))return composite('x^2','3*x+2',4);
+ if(t.includes('g(x)=5x+8'))return composite('2*x-3','5*x+8',4);
+ if(t.includes('to1-3x'))return composite('x^2','1-3*x',4,true);
+ if(t.includes('f(x)=x+3'))return composite('x+3','2*x',1);
+ if(t.includes('g(x)=x+3'))return composite('2*x','x+3',1);
+ if(t.includes('g(x)=5-'))return [composite('10-2*x','5-x/2',1),
+  compare('10-2*x','x',[-3,10,-3,14]),compare('5-x/2','3',[-3,10,-3,14])];
+ if(t.includes('f(x)=3x^2+k'))return plot('Fit the constant','3*x^2+@1',[-5,18,-10,100],{
+  start:-2,params:[integer('Trial k',1,-10,15)],extra:['A=(-2,19)'],readouts:[['At 17','f(17)']]});
+ if(t.includes('2x}{x+3}'))return compare('2*x/(x+3)','x+12',[-13,8,-12,18],{features:['h(x)=2*x/(2-x)','v: y=x'],
+  note:'Locate the excluded input. Compare with the line and predict the inverse before revealing the reflection.'});
+ if(t.includes('x^2+6x+1'))return plot('Minimum and range','x^2+6*x+1',[-9,4,-10,20]);
+ if(t.includes('mustbeexcluded'))return ['sqrt(x)','sqrt(x+2)','sqrt(x)+2'].map(f=>plot('Permitted inputs',f,[-4,4,-1,5],
+  {lo:-3,hi:2,step:1,extra:['v=Sequence((j,0),j,-3,2)']}));
+ if(t.includes('1,2,3,4'))return [[1,4],[-2,2]].map(([a,b])=>plot('Finite domain','x^2',[-3,5,-1,18],
+  {lo:a,hi:b,step:1,extra:['v=Sequence((j,j^2),j,'+a+','+b+')']}));
+ if(t.includes('Squaretheinputs'))return plot('Restricted domain','If(x>=-2,If(x<3,x^2))',[-3,4,-1,11],{lo:-2,hi:3});
+ if(t.includes('3x-6'))return compare('3*x-6','1/(3*x-6)',[-7,8,-8,10],{extra:['v: y=x'],features:['h(x)=(x+6)/3']});
+ if(t.includes('3x+5')||t.includes('4x-7'))return plot('Function and inverse',t.includes('3x+5')?'3*x+5':'4*x-7',[-10,10,-10,10],
+  {extra:['v: y=x'],features:[t.includes('3x+5')?'g(x)=(x-5)/3':'g(x)=(x+7)/4','A=(@0,f(@0))','B=(f(@0),@0)']});
+}
+function transformations(t){
+ if(t.includes('sin(x+30'))return [compare('sin((x+30)°)','sin(x°)',[-360,360,-2,2],{name:'Angle (°)',start:0,step:1}),
+  compare('sin(x°)+1','sin(x°)',[-360,360,-2,3],{name:'Angle (°)',start:0,step:1})];
+ if(t.includes('2\\cosx'))return ['2*cos(x°)','cos(x°/2)'].map(f=>compare(f,'cos(x°)',[-360,720,-3,3],{name:'Angle (°)',start:0,step:1}));
+ if(t.includes('translate6down'))return ['x^3-6','(x+6)^3','6*x^3'].map(f=>compare('x^3',f,[-10,5,-18,18],{
+  note:'Compare the original cubic with the transformed curve. Track a point on each side of the origin.'}));
+ if(t.includes('x^{2}+5'))return compare('x^2','x^2+5',[-5,5,-1,20],{start:0});
+ if(t.includes('y=2x+k'))return compare('x^2','2*x+@1',[-5,6,-4,14],{params:[variable('k',2)]});
+ if(t.includes('-x^{3}+3x-1'))return compare('-x^3+3*x-1',t.includes('=x-2')?'x-2':'1',[-4,4,-6,5]);
+ if(t.includes('450'))return model('Rotation about the origin',[integer('Angle (°)',450,0,720)],
+  ['O=(0,0)','A=(2,0)','P=(2*cos(@0°),2*sin(@0°))','c=Circle(O,2)','u=Segment(O,P)'],[-3,3,-3,3],
+  'Trace P anticlockwise from A. Compare positions one complete turn apart.',[['x','x(P)'],['y','y(P)']]);
+ if(t.includes('3-2s'))return compare('sin(x°)','3-2*sin(x°)',[0,360,-2,6],{name:'Angle (°)',start:0,step:1});
+ if(t.includes('2\\sinx')&&t.includes('90'))return compare('2*sin(x°)','sin(2*x°)',[0,360,-3,3],{name:'Angle (°)',start:90,step:1});
+ if(t.includes('Mirr')||t.includes('reflectionfixes'))return model('Mirror points',[variable('x',2),variable('y',3)],
+  ['P=(@0,@1)','A=(@0,-@1)','B=(-@0,@1)'],[-8,8,-8,8],'Move P onto either axis. Which image is fixed?');
+ const rows=[['(3,5)',3,5,2,'@0-@2','@1'],['(2,-6)',2,-6,3,'@0-@2','@1'],['(-1,6)',-1,6,-4,'@0-@2','@1'],
+  ['f(2x)',6,5,2,'@0/@2','@1'],['2f(x)',6,5,2,'@0','@1*@2']];
+ for(const [token,x,y,k,a,b] of rows){
+  if(!t.includes(token))continue;
+  const stretch=t.includes('(6,5)');
+  return model('Transform a point',[variable('Initial x',x),variable('Initial y',y),variable(stretch?'Scale factor':'Inside shift',k,stretch?.1:-6,6)],
+   ['A=(@0,@1)'],[-12,13,-14,14],'Compare how the printed transformation affects each coordinate. Predict the image of A before revealing it.',
+   [['Image x',a],['Image y',b]],['B=('+a+','+b+')','u=Vector(A,B)']);
+ }
+}
+function revision(t){
+ const rows=[['5x-3','5*x-3','x^2+1',-2],['-2x+4','-2*x+4','x^2-3',3],['2x+1','2*x+1','x^2+3',2],['3x+1','3*x+1','x^2+2',1]];
+ for(const [token,f,g,x]of rows)if(t.includes('f(x)='+token))return composite(f,g,x);
+ for(const [token,f,b]of [['-x^2+10x-22','-x^2+10*x-22',[-2,12,-27,6]],['4x^2+24x+34','4*x^2+24*x+34',[-8,2,-6,45]],
+  ['x^2-4x+7','x^2-4*x+7',[-4,8,-2,16]],['x^2+4x+8','x^2+4*x+8',[-8,4,-2,16]]])if(t.includes(token))return slope(f,0,b);
 }
