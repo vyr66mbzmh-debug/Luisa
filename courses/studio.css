@@ -564,3 +564,34 @@ main .dice-tables .katex{font-size:.9em}
 .drawn.box-working .dense .step{margin:.02em .04em;line-height:1.08}
 .drawn.box-working .dense .katex .mspace[style*="margin-right:1em"]{margin-right:.35em!important}
 .drawn.box-working .wrap,.drawn.box-working .wrap .katex{white-space:normal}
+
+/* A larger reading copy uses the existing working area. Keep its footprint
+   fixed even when a pupil opens an answer or changes the page. */
+main.has-source .scratch{position:relative;--read-size:clamp(20px,1.7vw,32px)}
+main.has-source .scratch .read-tools{display:flex;align-items:center;gap:8px;height:29px;flex:none;min-width:0}
+.read-tools h2{flex:1}
+.read-tools button,.read-tools output{font:600 14px system-ui;color:var(--navy)}
+.read-tools button{height:29px;border:1px solid #b3c7d6;background:white;border-radius:5px;padding:0 10px}
+.read-tools button:disabled{opacity:.55}
+.read-tools span{white-space:nowrap}
+.read-tools span:not([hidden]){margin-left:auto}
+main.has-source .scratch #read-answers:not([hidden]){position:absolute;inset:calc(clamp(8px,1.5vw,28px) + 49px) clamp(8px,1.5vw,28px) clamp(8px,1.5vw,28px);display:flex;flex-wrap:wrap;align-content:start;align-items:start;gap:6px}
+main.wide-table .scratch #read-answers:not([hidden]){inset:4px 1vw 4px 26%}
+main .read-entry{max-width:100%;min-width:0;font:var(--read-size)/1.27 Lesson,Georgia,serif;padding:3px 7px;gap:.5em;align-items:baseline;border:1px solid var(--line);border-left:5px solid var(--band);border-radius:4px;background:white;color:#ac1935;text-align:left}
+main .read-entry:not([hidden]){display:flex}
+.read-entry b{color:var(--navy);font-size:.76em;white-space:nowrap}
+.read-entry .calculation{color:var(--navy)}
+.read-entry>span{min-width:0;overflow-wrap:anywhere}
+.read-entry .katex{white-space:normal}
+.read-entry:hover,.read-tools button:enabled:hover{background:#f4f7f9}
+main.wide-table .scratch .read-tools{height:auto;flex-wrap:wrap;gap:4px}
+main.wide-table .scratch .read-tools button{white-space:nowrap}
+main.wide-table .scratch .read-tools span:not([hidden]){margin-left:0}
+main .read-entry.long-equality{flex-direction:column;align-items:start;gap:0;padding-inline:3px}
+main .read-entry.long-equality>span{max-width:100%}
+main .read-entry.long-equality .katex-html>.base{white-space:normal;display:inline}
+main .original .answers:has(.pick.visual.captioned:nth-child(5)){gap:3px}
+main .original .answers:has(.pick.visual.captioned:nth-child(5)) .pick.visual.captioned{flex-basis:31%;height:clamp(54px,10vh,124px)}
+@media(max-width:1150px){
+  .read-tools button{font-size:13px;padding:0 7px}
+}

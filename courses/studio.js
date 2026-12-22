@@ -1962,6 +1962,7 @@
     for(const t of p.layout.targets){
       t.space=extraSpace[p.sheet]?.[t.idx]??(t.strip?lineEnds:writingSpace)[p.id]?.[t.idx];
       prepareInk(p,t);
+      if(['3.7.04','3.7.06','2.6.07'].includes(p.id)&&t.idx===0)t.printed=true;
     }
     marginRows(p);
     const bands=p.layout.bands;
@@ -2416,6 +2417,7 @@
         if(r.graph)continue;
         if((t.n||0)<r.step)continue;
         const fill=document.createElement('div');
+        fill.dataset.answerFor=t.idx;
         fill.className=r.graph?'drawn plot-graph':'drawn';
         fill.style.cssText='left:'+(r.x-box.x)*100/box.w+'%;top:'+(r.y-box.y)*100/box.h+'%;width:'+r.w*100/box.w+'%;height:'+r.h*100/box.h+'%';
         fill.innerHTML=r.graph?fmt(t.work[r.step-1]):'<span class="in-answer">'+fmt(r.answer)+'</span>';
@@ -2423,7 +2425,7 @@
       }
       const result=t.work.at(-1);
       const rect=t.space;
-      if(t.printed||(['3.7.04','3.7.06','2.6.07'].includes(s.p.id)&&t.idx===0)){
+      if(t.printed){
         mount(t,t,null); // Already worked in print.
         continue;
       }
@@ -2438,6 +2440,7 @@
         const cap=s.p.id==='2.6.32'?(t.idx>=15?.49:.23):.31;
         const r=t.box;
         writeInCell(host,box,{...r,y:r.y+cap*r.h,h:(1-cap)*r.h},t.work,t.n);
+        host.lastElementChild.dataset.answerFor=t.idx;
       }
       if(t.fills?.length){
         t.fills.forEach(r=>mount(t,r,(t.n||0)>=r.step?r.answer:null,true));
@@ -2447,6 +2450,134 @@
       }
     }
   }
+  // Keep the worksheet at its printed scale. Reuse only the lines which
+  // have actually appeared on it. In particular, do not read the final
+  // answer from a target whose table is only partly filled in.
+  function answerReader(s,list){
+    const scratch=main.querySelector('.scratch'),pad=scratch.querySelector('.scratchpad');
+    const heading=scratch.querySelector('h2');
+    const tools=document.createElement('div');
+    tools.className='read-tools';
+    tools.innerHTML='<button type="button" class="read-toggle" aria-controls="read-answers">Answers</button>'+
+      '<span hidden><button type="button" aria-label="Previous answers">‹</button> <output></output> <button type="button" aria-label="Next answers">›</button></span>';
+    heading.before(tools);
+    tools.prepend(heading);
+    const toggle=tools.querySelector('button'),nav=tools.lastElementChild;
+    const reader=document.createElement('div');
+    reader.id='read-answers';
+    reader.hidden=true;
+    scratch.append(reader);
+    const steps=document.createElement('button');
+    steps.type='button';
+    steps.textContent='Include steps';
+    steps.hidden=true;
+    nav.before(steps);
+    let page=0,pages=[],expanded=false;
+    steps.onclick=()=>{expanded=!expanded;page=0;scratch.layoutAnswers()};
+    function showPage(n){
+      page=Math.max(0,Math.min(n,pages.length-1));
+      pages.forEach((group,i)=>group.forEach(el=>el.hidden=page!==i));
+      nav.hidden=pages.length<2;
+      nav.firstElementChild.disabled=!page;
+      nav.lastElementChild.disabled=page===pages.length-1;
+      nav.querySelector('output').textContent=(page+1)+' / '+pages.length;
+    }
+    nav.firstElementChild.onclick=()=>showPage(page-1);
+    nav.lastElementChild.onclick=()=>showPage(page+1);
+    toggle.onclick=()=>{s.reading=reader.hidden;scratch.layoutAnswers()};
+    for(const el of [tools,reader]){
+      el.addEventListener('click',e=>{if(e.target.closest('button'))e.stopPropagation()});
+      el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')e.stopPropagation()});
+    }
+    scratch.layoutAnswers=()=>{
+      const lines=[...main.querySelectorAll('.original .box-working .step:not([aria-hidden]),.original .in-answer')]
+        .filter(el=>el.getClientRects().length&&!el.closest('.repeat-small'));
+      toggle.disabled=!lines.length;
+      // Construction sheets can already show a large caption beneath
+      // every diagram. Keep the protractor and explanation together then.
+      if(s.reading==='auto')s.reading=lines.some(el=>{
+        const id=el.parentElement.dataset.answerFor;
+        const caption=main.querySelector('.pick[data-q="'+id+'"] .diagram-caption .in-answer');
+        return el.getBoundingClientRect().height<14&&!(caption?.getBoundingClientRect().height>=16);
+      });
+      const open=s.reading&&lines.length;
+      reader.hidden=!open;
+      pad.inert=!!open;
+      pad.style.visibility=open?'hidden':'';
+      heading.hidden=!!open;
+      toggle.textContent=open?'Working':'Answers';
+      toggle.setAttribute('aria-expanded',String(!!open));
+      nav.hidden=true;
+      steps.hidden=true;
+      if(!open)return;
+      const groups=new Map();
+      for(const el of lines){
+        const host=el.closest('[data-answer-for],[data-q]');
+        const id=Number(host.dataset.answerFor??host.dataset.q);
+        if(!groups.has(id))groups.set(id,[]);
+        // The original and a separate construction caption can both
+        // carry the very same measurement. List it once.
+        const group=groups.get(id);
+        if(!el.closest('.diagram-caption')||!group.some(other=>other.textContent===el.textContent))group.push(el);
+      }
+      reader.replaceChildren();
+      for(const t of list){
+        const group=groups.get(t.idx)||[];
+        // Start with the results for a quick class check. The teacher
+        // can also read all preceding calculations or revisit one part.
+        const multi=group.length>1&&group.some(el=>el.matches('.step.answer'));
+        if(multi){
+          steps.hidden=false;
+          steps.textContent=expanded?'Results':'Include steps';
+        }
+        for(const el of group){
+          if(multi&&!expanded&&el.matches('.step:not(.answer)'))continue;
+          const item=document.createElement('button');
+          item.type='button';
+          item.className='read-entry '+t.colour;
+          item.dataset.part=t.idx;
+          item.title='Show working for '+t.label;
+          const value=document.createElement('span');
+          value.innerHTML=el.innerHTML;
+          if(el.closest('.margin-answer'))value.querySelector(':scope>b')?.remove();
+          if(el.matches('.step:not(.answer)'))value.className='calculation';
+          item.innerHTML='<b>'+escape(t.label)+'</b>';
+          item.append(value);
+          item.onclick=()=>{s.reading=false;s.active=t.idx;render();main.focus()};
+          reader.append(item);
+        }
+      }
+      // Measure typeset rows, grouping them without splitting a fraction
+      // across screens. No scrolling or rescaling the source sheet.
+      const items=[...reader.children];
+      for(const item of items){
+        const value=item.lastElementChild;
+        if(value.scrollWidth>value.clientWidth+1||item.offsetHeight>reader.clientHeight){
+          const ratio=Math.min((value.clientWidth-1)/value.scrollWidth,(reader.clientHeight-8)/value.scrollHeight);
+          value.style.fontSize=Math.max(16,Math.floor(parseFloat(getComputedStyle(value).fontSize)*ratio))+'px';
+          // A long algebraic expression can take the whole row. Break
+          // after an operator instead of squeezing its indices further.
+          if(value.scrollWidth>value.clientWidth+1){
+            item.classList.add('long-equality');
+            for(const node of value.querySelectorAll('.katex-html>.base>:is(.mrel,.mpunct,.mbin)')){
+              node.after(document.createElement('wbr'));
+            }
+          }
+        }
+      }
+      pages=[];
+      let first=0;
+      for(const item of items){
+        if(!pages.length||item.offsetTop+item.offsetHeight-first>reader.clientHeight){
+          pages.push([]);
+          first=item.offsetTop;
+        }
+        pages.at(-1).push(item);
+      }
+      showPage(page);
+    };
+  }
+
   function renderOriginal(s){
     const p=s.p,l=p.layout;
     const header=p.id==='3.12.10'&&s.i===1?{...l.header,h:30.6}:l.header;
@@ -2494,6 +2625,7 @@
       }
     }
     drawTargets(s,box,list);
+    answerReader(s,list);
     $('#all').hidden=!list.length;
     fitSource();
   }
@@ -2584,6 +2716,7 @@
       }
       el.style.transform='translateX(-50%) scale('+Math.max(.01,scale)+')';
     }
+    main.querySelector('.scratch')?.layoutAnswers?.();
   }
   function printWorked(p){
     const list=p.layout.targets;
@@ -2779,7 +2912,13 @@
       if(lab) all?lab.all():lab.next();
       return;
     }
-    if(s.original){stepOriginal(s,i,all);render();return}
+    if(s.original){
+      // A whole-sheet check can open large answers. Keep an existing
+      // derivation in view if the class has already started a part.
+      if(!all&&i==null&&s.reading&&visibleTargets(s).every(done))return;
+      s.reading=all&&(s.active==null||s.reading)?'auto':false;
+      stepOriginal(s,i,all);render();return;
+    }
     if(s.d)s.n=all?sizeOf(s.d):Math.min(sizeOf(s.d),s.n+1);
     else if(s.set)stepSet(s,i,all);
     else if(s.ids) {
@@ -2805,7 +2944,7 @@
     const s=slides[index];
     if(s.original){
       for(const t of s.p.layout.targets||[])t.n=0;
-      for(const slide of slides)if(slide.p===s.p)slide.active=null;
+      for(const slide of slides)if(slide.p===s.p){slide.active=null;slide.reading=false;}
     } else if(s.set){
       for(const q of s.p.items)q.n=0;
       for(const slide of slides)if(slide.p===s.p)slide.active=null;
