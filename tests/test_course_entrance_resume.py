@@ -373,6 +373,18 @@ class CourseEntrance(unittest.TestCase):
         page.locator('#all').click()
         self.assertIn('2.7', page.locator('main').inner_text())
 
+    def test_decimal_is_not_a_question_number(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/10-16/')
+        data = page.evaluate("""async () => {
+            const {models}=await import('/resources/models/catalogue.js');
+            const targets=['0.06x=1.5','1.0035x=291015','6.5-5x=2.5x-4'].map((text,idx)=>
+              ({idx,label:'(d)',colour:'red',work:['$'+text+'$']}));
+            return models({ig:{code:'10-16',s:{original:true,p:{}},targets}}).map(q=>[q.label,q.abc]);
+        }""")
+        self.assertEqual(data,[['Red  (d)',[0,.06,-1.5]],['Red  (d)',[0,1.0035,-291015]],['Red  (d)',[0,-7.5,10.5]]])
+
     def test_source_model_regressions(self):
         page = self.browser.new_page(service_workers='block')
         self.addCleanup(page.close)

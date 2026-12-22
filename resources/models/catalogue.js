@@ -215,7 +215,7 @@ function graphs(text,label,idx,route='Slide text',numbered=false){
  const out=[];
  const source=String(text??'').split('<svg')[0].replace(/\\(?:dfrac|tfrac)/g,'\\frac')
   .replace(/\\(?:left|right|mathrm|displaystyle|,|!|;|:| )/g,'').replace(/−/g,'-');
- const question=numbered?source.match(/^\s*(?:\\textbf\{)?(\d+(?:\s*\([a-z]+\)|\s*[a-z]\b)?)[}. )\\]/):null;
+ const question=numbered?source.match(/^\s*(?:\\textbf\{)?(\d+(?:\s*\([a-z]+\)|\s*[a-z]\b)?)(?:[} )\\]|\.(?!\d))/):null;
  if(question)label='Question '+question[1];
  const parts=source.split(/\\(?:text\{[^}]*\}|qquad|quad|par\b|Rightarrow|therefore|begin\{[^}]*\}|end\{[^}]*\}|[()[\]])|\\\\|[,$;\n]/);
  let part='';
@@ -226,7 +226,7 @@ function graphs(text,label,idx,route='Slide text',numbered=false){
    if(sub){part=' ('+sub[1]+')';continue}
   }
   if(!bit.includes('x'))continue;
-  const prefix=bit.match(/^\s*(\d+\s*\([a-z]\)|\([a-z]\)|\d+\.)\s*/);
+  const prefix=bit.match(/^\s*(\d+\s*\([a-z]\)|\([a-z]\)|\d+\.(?!\d))\s*/);
   if(prefix)bit=bit.slice(prefix[0].length);
   const src=bit.replace(/^(?:.*?\s)?((?:y|[fgh]\s*\(x\))\s*&?=)/,'$1').replace(/[.?!]$/,'');
   if(/^x=/.test(clean(src))||/(?:[<>]|\\(?:le|ge|neq|approx))/.test(src))continue;
@@ -350,7 +350,7 @@ function extract(shapes){
 function extraModels(text,title){
  const out=[];
  const src=text.replace(/\\(?:left|right|,|!|;|:| )/g,'').replace(/\\mathrm\{(Po|m|s|kg|N)\}/g,'$1');
- const ref=src.match(/^\s*(?:\\textbf\{)?(\d{1,2}(?:\([a-z]\))?)[. }\\]/);
+ const ref=src.match(/^\s*(?:\\textbf\{)?(\d{1,2}(?:\([a-z]\))?)(?:[ }\\]|\.(?!\d))/);
  const label=ref?'Question '+ref[1]:title;
  for(const [raw,type,a,b] of src.matchAll(/\\sim\s*(Po|B|N)\(\s*(\d+(?:\.\d+)?)\s*(?:,\s*(\d+(?:\.\d+)?(?:\^2)?|\\[td]?frac\d\d))?\s*\)/g)){
   const v=Number(a);
@@ -407,7 +407,7 @@ function available(d){
  const numbered=math.map(text=>text.trim().match(/^Question\s+(\d+[a-z]?)$/i)?.[1]).filter(Boolean);
  const parent=numbered.length===1?'Question '+numbered[0]:title;
  const out=math.flatMap(text=>{
-  const ref=text.match(/^\s*(?:\\textbf\{|Question\s+)(\d{1,2}(?:\s*\([a-z]\))?)(?:[.}\\]|\s|$)/i);
+  const ref=text.match(/^\s*(?:\\textbf\{|Question\s+)(\d{1,2}(?:\s*\([a-z]\))?)(?:[}\\]|\.(?!\d)|\s|$)/i);
   const label=ref?'Question '+ref[1]:parent;
   const exact=[...graphs(text,parent,undefined,'Slide text',true),...extraModels(text,parent),...supplied(text,label)];
   if(exact.length||!ref||!unit||slide.titlePage)return exact;
