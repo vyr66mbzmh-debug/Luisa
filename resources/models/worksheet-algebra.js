@@ -125,7 +125,7 @@ export function arithmetic(src){
  const tree=parse(clean);
  if(!tree||tree.variables.length||!tree.numbers.length)return;
  const env={},params=[];
- 
+
  for(const [j,n]of tree.numbers.entries()){
   if(j===6)break;
   const step=+('1e-'+(String(n).split('.')[1]||'').length);
@@ -285,5 +285,5 @@ export function worksheetAlgebra(id,idx,src){
   return m;
  }
  if(id==='7.3.22'&&idx<6)return graph(src);
- 
+
 }
