@@ -110,7 +110,7 @@ function symbolic(t){
   'Move the starting point of the second arrow. Does it have to lie on the first line?',[['Offset from line','Distance(C,l)']],['l=Line(A,B)']);
 }
 export function linkedVectors(code,source,label){
- const handler={'11-41':t=>numerical(t)||symbolic(t),'11-59':divider,'11-9':mast,'10-9':compass,'fm-11-17':systems,'fm-11-38':rotation}[code];
+ const handler={'11-41':t=>numerical(t)||symbolic(t),'11-59':divider,'11-9':t=>mast(t)||waypoint(t),'9-33':bearings,'10-9':t=>compass(t)||bearings(t),'fm-11-18':unitVectors,'fm-11-17':systems,'fm-11-38':rotation}[code];
  if(!handler)return [];
  const t=source.replace(/<svg\b[\s\S]*?<\/svg>/g,'').replace(/[\s$]/g,'');
  const result=handler(t);
@@ -186,4 +186,45 @@ function rotation(t){
   ['O=(0,0)','A=(1,0)','c=Circle(O,1)','B=Rotate(A,@0°,O)','u=Vector(O,B)'],[-1.4,1.4,-1.4,1.4],
   'Follow the endpoint as it turns anticlockwise. Compare the final position with the position one full revolution earlier.',
   [['Horizontal','x(B)'],['Vertical','y(B)']],['s=Segment(B,(x(B),0))']);
+}
+
+function bearings(t){
+ if(t.includes('AandBare6km'))return model('Two sightings',[integer('Baseline (km)',6,2,10),integer('From A (°)',45,10,80),integer('From B (°)',315,280,350)],
+  ['A=(0,0)','B=(@0,0)','u=Ray(A,(sin(@1°),cos(@1°)))','v=Ray(B,(@0+sin(@2°),cos(@2°)))','s=Segment(A,B)',
+   'l=Ray(A,(0,1))','r=Ray(B,(@0,1))'],[-2,12,-2,9],
+  'Both stations face north. Try locating P with each separate sighting before combining them.',
+  [['East of A (km)','x(P)'],['North of A (km)','y(P)']],['P=Intersect(u,v)']);
+ if(t.includes('equallyfarfromnorth')||t.includes('40°eitherside')||t.includes('044°')){
+  const pair=model('Either side of north',
+  [integer('Angle from north (°)',t.includes('044°')?44:40,1,89)],
+  ['A=(0,0)','N=(0,6)','B=Rotate(N,-@0°,A)','C=Rotate(N,@0°,A)','u=Ray(A,B)','v=Ray(A,C)','s=Ray(A,N)'],
+  [-8,8,-1,9],'Compare the clockwise turns from north. Which ray is east of north?',
+  [['Clockwise to B (°)','@0'],['Clockwise to C (°)','360-@0']]);
+  if(t.includes('044°'))pair.commands=pair.commands.map(s=>s.replace(/\bA\b/g,'X'));
+  return pair;
+ }
+ if(t.includes('57°west')||t.includes('20°eastofsouth')){
+  const west=t.includes('57°west');
+  return model('Measure from north',[integer(west?'West of north (°)':'East of south (°)',west?57:20,1,89)],
+   ['A=(0,0)','N=(0,5)','S=(0,-5)','B=Rotate('+(west?'N':'S')+',@0°,A)','u=Vector(A,B)','l=Line(N,S)'],
+   [-6,6,-6,6],'Start at north and turn clockwise to AB. Compare with the stated angle.',[['Bearing (°)',west?'360-@0':'180-@0']]);
+ }
+ if(t.includes('195°')||t.includes('FacealongHP'))return model('Return bearing',[integer('Outward (°)',t.includes('195°')?195:30,0,359)],
+  ['A=(0,0)','B=(5*sin(@0°),5*cos(@0°))','u=Vector(A,B)','l=Ray(A,(0,1))','v=Ray(B,(x(B),y(B)+1))'],
+  [-7,7,-7,7],'Reverse the route. Keep the clockwise turn in the interval from 000° up to 359°.',
+  [['Return (°)','@0+180-360*floor((@0+180)/360)']],['w=Vector(B,A)']);
+}
+function waypoint(t){
+ if(!t.includes('headsdueeast'))return;
+ return model('Turn due east',[integer('Incoming bearing (°)',30,0,359)],
+  ['B=(0,0)','A=(-4*sin(@0°),-4*cos(@0°))','C=(4,0)','s=Ray(B,(0,1))','u=Vector(A,B)','v=Vector(B,C)'],
+  [-6,6,-6,6],'Use the return direction BA at B. Measure the smaller angle between BA and the eastward route BC.',
+  [['Return (°)','@0+180-360*floor((@0+180)/360)'],['Angle ABC (°)','180*acos(x(A)/4)/pi']],['w=Vector(B,A)']);
+}
+function unitVectors(t){
+ if(!t.includes('unitvector')||!t.includes('(2,3)'))return;
+ return model('Quarter turn anticlockwise',[...pair('Point',2,3)],
+  ['O=(0,0)','A=(1,0)','B=(0,1)','P=(@0,@1)','u=Vector(O,A)','v=Vector(O,B)','s=Vector(O,P)'],
+  [-6,6,-6,6],'Predict the images of both unit vectors before combining them to rotate P.',
+  [['Rotated horizontal','x(Q)'],['Rotated vertical','y(Q)']],['C=Rotate(A,90°,O)','D=Rotate(B,90°,O)','Q=Rotate(P,90°,O)','w=Vector(O,Q)']);
 }
