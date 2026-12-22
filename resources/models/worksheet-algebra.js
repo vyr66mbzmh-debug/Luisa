@@ -2,7 +2,7 @@
 // Text, function names, commands and unexpected punctuation reject the row.
 // Walk the same tree for viewport sampling and the GeoGebra expression.
 function parse(src){
- if(!src||src.length>180||/[^\dA-Za-z.√+\-×÷*/^() ]|[A-Za-z]{4}|\d +\d|\) +\d|\d +\./.test(src))return;
+ if(!src||src.length>180||/[^\dA-Za-z.π√+\-×÷*/^() ]|[A-Za-z]{4}|\d +\d|\) +\d|\d +\./.test(src))return;
  const tokens=src.replaceAll('×','*').replaceAll('÷','/').match(/\d+\.\d+|\d+|[^ ]/g)||[];
  const variables=new Set(),numbers=[];
  let i=0;
@@ -18,6 +18,7 @@ function parse(src){
    if(tokens[i++]!==')')throw Error();
    return v;
   }
+  if(t==='π')return {expr:()=> 'pi',at:()=>Math.PI};
   if(t==='√'){
    const v=atom();
    return {expr:e=>'sqrt('+v.expr(e)+')',at:e=>Math.sqrt(v.at(e))};
@@ -146,7 +147,7 @@ export function arithmetic(src){
   readouts.push(['Printed target',String(target)]);
  }
  const r=Math.max(scale,Math.abs(+(desired?.[1]||0)));
- return {kind:'construction',axes:true,desc:'Explore the calculation',params,commands,readouts,bounds:[-r*.3,r*1.3,-r*1.2,r*1.2],
+ return {kind:'construction',axes:true,independentAxes:true,desc:'Explore the calculation',params,commands,readouts,bounds:[-Math.max(1,x)*.25,Math.max(x*1.75,2),-r*1.2,r*1.2],
   note:'The horizontal input replaces the first number in '+src.split(' = ')[0]+'. The graph tracks the result.'+(desired?' Compare it with the target line.':'')};
 }
 

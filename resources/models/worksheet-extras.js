@@ -107,6 +107,11 @@ function terms(src){
 export function worksheetExtras(id,idx,src){
  if(id.startsWith('2.10.'))return line(id,idx,src);
  if(id==='2.8.01')return machine(idx);
+ if(id==='1.12.01'&&idx===7)return recurring('0.5̇7̇');
+ if(id==='2.1.41'&&[2,4,5].includes(idx)){
+  const m=recurring(({2:'0.7̇5̇',4:'0.31̇',5:'0.42̇7̇'})[idx]),target=({2:'25/33',4:'14/45',5:'47/110'})[idx];
+  m.commands.push('s: x='+target);m.readouts.push(['Given fraction',target]);return m;
+ }
  if(id==='2.7.03')return terms(src);
  if(['1.2.12','1.2.14','1.2.16'].includes(id))return recurring(src);
  if(id==='1.10.01'&&/^-?\d+(?:(?: or |, )-?\d+)+$/.test(src)){
