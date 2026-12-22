@@ -29,14 +29,14 @@ export function chapter(slide){
 }
 function topic(title){
  const rules=[
-  [/rounding|bounds|accuracy|error interval|estimat|truncat/i,'bounds'],[/surds|rationalis|square root/i,'root'],
+  [/venn|set notation|set language|universal set/i,'sets'],[/histogram/i,'histogram'],[/sequence|nth term/i,'sequence'],[/rounding|bounds|error interval|truncat/i,'bounds'],[/surds|rationalis|square root/i,'root'],
   [/polygon|quadrilateral/i,'polygon'],[/right.angled|pythagoras|trig ratio/i,'right'],
-  [/similar|scale drawing/i,'scale'],[/^decimal|mixed number|negative number|operations with|order of operation/i,'fraction'],
+  [/similar|scale drawing/i,'scale'],[/negatives?|order of operation/i,'arithmetic'],[/^decimal|mixed number|operations with/i,'fraction'],
   [/^linear |straight line|solving.*step/i,'line'],[/^area and perimeter|area of.*(?:rectangle|parallelogram)|perimeter of 2d/i,'rectangle'],
   [/distance.time|speed.time|velocity.time/i,'motion'],[/currency/i,'direct'],[/translations?/i,'vectors'],
   [/volume of a cylinder|area of a cylinder/i,'cylinder'],[/surface area|volume|3d shapes/i,'solid'],[/prime factor|multiples|HCF|LCM/i,'factors'],[/gradient of.*curve|differentiat|calculus/i,'tangent'],[/integrat/i,'integral'],
   [/vectors?/i,'vectors'],[/circle theorem|circle propert|cyclic quadrilateral/i,'circle'],[/sector|arc length|perimeter|mensuration/i,'sector'],
-  [/bearings?/i,'bearing'],[/pythagoras|right.angled/i,'right'],[/cosine rule|sine rule|area of a triangle/i,'triangle'],[/trigonomet|sine|cosine/i,'wave'],
+  [/bearings?/i,'bearing'],[/pythagoras|right.angled/i,'right'],[/cosine rule|sine rule|area of a triangle/i,'triangle'],[/trig graphs|trigonomet|sine|cosine/i,'wave'],
   [/similar|scale factor/i,'scale'],[/matri|transformations?$/i,'matrix'],[/histogram/i,'histogram'],[/scatter|regression/i,'regression'],
   [/probability|independent event/i,'events'],[/venn|set notation|set language|construction/i,'sets'],[/averag|statisti|data|mean|median/i,'data'],
   [/sequence|arithmetic series|nth term/i,'sequence'],[/indices|powers|standard form/i,'powers'],[/percentage|profit/i,'percent'],[/ratio\b/i,'ratio'],
@@ -66,7 +66,17 @@ function illustration(type){
  }
 }
 export function example(label,context,base,idx){
- const type=topic(context)||subjects[base]||subjects[base?.replace(/^fm-/,'')]||base;
+ // A short slide title can use a term in a different sense, for example
+ // estimating a histogram frequency or choosing a trigonometric ratio.
+ const lesson=base?.replace(/^fm-/,'');
+ const priorities={
+  '9-13':'right','10-9':/bearing/i.test(context)?'bearing':'right',
+  '10-26':'histogram','10-28':'sets','11-23':'tangent','11-28':'circle',
+  '11-30':'motion','11-41':'vectors','fm-11-38':'wave','fm-11-44':'wave',
+  '10-62':/tree|replacement/i.test(context)?'bag':'sets','fm-10-62':'circle',
+  '11-9':/bearing/i.test(context)?'bearing':'triangle'
+ };
+ const type=priorities[base]||priorities[lesson]||topic(context)||subjects[base]||subjects[lesson]||base;
  if(!type||type==='-'||/^\D*\d+-\d+$/.test(type))return [];
  return [{label,idx,...illustration(type),route:'Teaching example'}]
 }
@@ -76,12 +86,18 @@ export function supplied(text,label,idx){
  const add=(type,v,desc)=>result.push({...study(type,v),label,idx,desc});
  for(const [,x,y] of src.matchAll(/\\begin\{(?:p|b)matrix\}\s*(-?\d+(?:\.\d+)?)\s*\\\\\s*(-?\d+(?:\.\d+)?)\s*\\end\{(?:p|b)matrix\}/g))
   add('vectors',[+x,+y],'Vector ('+x+', '+y+')');
- const pts=Array.from(src.matchAll(/\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g),m=>[+m[1],+m[2]]).flat();
- if(pts.length&&pts.length<=16&&/point|verti|coordinate|through|line|triangle|rectangle|square|[A-Z]\s*\(/i.test(src)&&!/(?:sim|operatorname|probability|distribution)/i.test(src))add('points',pts,'Given coordinates');
+ // Restrict extraction to named mathematical pairs. TeX drawing commands
+ // contain positions, offsets and node sizes unrelated to the exercise.
+ const pairs=[...src.matchAll(/(?:^|[^\w\\])([A-Z])\s*=?\s*\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g)];
+ const names=pairs.map(m=>m[1]).join('');
+ if(names&&names.length<=8&&new Set(names).size===names.length&&!/tikz|\\(?:draw|node|path|coordinate|begin|end|sim|operatorname)|probability|distribution|[+]\s*\(/i.test(src)){
+  add('points',pairs.flatMap(m=>[+m[2],+m[3]]),'Given coordinates');
+  result.at(-1).labels=names;
+ }
  const pct=src.match(/(\d+(?:\.\d+)?)\\?%\s*\$?\s*of\s*\$?£?(\d+(?:\.\d+)?)(?![\d,])/i);
  if(pct&&+pct[2]>0)add('percent',[+pct[1],+pct[2]],'Percentage of a quantity');
  const seq=src.replace(/\\q+uad/g,',').match(/(?:^|[^\d.])(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)(?![\d.])/);
- if(seq&&seq[2]-seq[1]===seq[3]-seq[2]&&seq[3]-seq[2]===seq[4]-seq[3])add('sequence',[+seq[1],seq[2]-seq[1],4],'Arithmetic sequence');
+ if(seq&&/(?:sequence|terms?|progression|\\ldots|\\dots|…|\.{3})/i.test(src)&&!/(?:\\[{}]|\\in\b|\\cup|\\cap|universal set|venn)/i.test(src)&&seq[2]-seq[1]===seq[3]-seq[2]&&seq[3]-seq[2]===seq[4]-seq[3])add('sequence',[+seq[1],seq[2]-seq[1],4],'Arithmetic sequence');
  for(const item of result)if(item.type==='sequence')item.concealed=true;
  return result;
 }

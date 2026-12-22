@@ -363,6 +363,45 @@ class CourseEntrance(unittest.TestCase):
         }""")
         self.assertEqual(out, [[['axis','x',2],['axis','y',-2.5],[0,1,0],[0,-1,0]],['Question 15'] * 3, -1, [-1,0,5], 16, ['Question 2(a)'], None, None, 4/3])
 
+    def test_source_model_regressions(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.route('https://www.geogebra.org/**', lambda r: r.abort())
+        page.goto(self.base + 'resources/models/index.html')
+        result = page.evaluate(r"""async () => {
+            const {models}=await import('./catalogue.js');
+            const {plotStudy}=await import('./studies.js');
+            const get=(id,topic='',maths=[])=>models({revision:{id,topic,number:1,maths}})[0];
+            const targets=Array.from({length:27},(_,idx)=>({idx,label:String(idx)}));
+            const rows=models({ig:{code:'9-9',s:{original:true,p:{sheet:'1.6.21-1.svg'}},targets}});
+            const solutions=rows.map(m=>{
+              let x;
+              plotStudy(m,{api:{setCoordSystem(){}},obj(){},pt(){},fmt:n=>n,show:true,stats:r=>x=r[1][1]});
+              return x;
+            });
+            const names=['24','27','28'].map(id=>get('B08-2-'+id).labels);
+            const offsets=get('B01-4-12','Angles',['line','(Q)+(2.7,0.28)']);
+            const set=get('B11-2-02','Venn diagrams',['\\{1,2,3,4,5\\}']);
+            const ig=(code,s)=>models({ig:{code,s,targets:[]}})[0];
+            const tan=ig('fm-11-38',{p:{ref:'E15.7',qs:[['7. Write down three angles']] ,start:6},ids:[0]});
+            const party=ig('10-26',{p:{},d:{interactive:true,title:'Pablo’s party'}});
+            const solid=get('B11-1-25');
+            window.postMessage({luisaModel:{result:{out:[solid]},i:0,d:{title:'Thickness'}}},location.origin);
+            return [solutions,names,get('B08-2-28').values,offsets.type,set.type,tan.wave,tan.label,tan.angle,party.bins,solid.dims[1]];
+        }""")
+        expected = [6,6,-3,-2,5,4,.5,.25,1/3,-.5,-1/3,-1,1,3,2,-3,-3,2,1.5,2/3,-1.5,1.5,-1.5,-4/3,.5,7/3,-3.5]
+        self.assertEqual(len(result[0]), len(expected))
+        for x, target in zip(result[0], expected):
+            self.assertAlmostEqual(x, target)
+        self.assertEqual(result[1:3], [['OA','ABD','ABC'],[-2,10,-5.4,4,4,-5]])
+        self.assertNotEqual(result[3], 'points')
+        self.assertNotEqual(result[4], 'sequence')
+        self.assertEqual(result[5:9], ['tan','Question 7',132,[[15,20,15],[20,50,15]]])
+        field = page.locator('#controls input[aria-label^="Thickness"]')
+        field.wait_for(state='attached',timeout=5000)
+        self.assertFalse(field.is_visible())
+        self.assertAlmostEqual(field.evaluate('e=>{e.stepUp();e.stepDown();return +e.value}'),result[9])
+
     def test_model_answers_wait_for_explicit_reveal(self):
         page = self.browser.new_page(service_workers='block')
         self.addCleanup(page.close)

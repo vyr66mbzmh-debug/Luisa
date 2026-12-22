@@ -23,6 +23,9 @@ const studies={
  projectile:['Projectile motion','Vary the launch angle at fixed speed. Ignore air resistance.',['Speed (m/s)',20,1,60,.5],['Angle (°)',35,1,89,1]],
  forces:['Resolving a force','Compare each component with the original force.',['Magnitude (N)',10,1,100,1],['Direction (°)',35,0,360,1]],
  data:['Mean and range','Change one value. Which measures change?',['First value',4],['Second value',6],['Third value',8],['Fourth value',10]],
+ arithmetic:['Signed numbers','Move the first number, then add the second number. Which way does a negative step move you?',['Start',3,-10,10,1],['Change',-5,-10,10,1]],
+ bag:['Two draws','Move the replacement switch between 0 (keep the first counter out) and 1 (put it back). Read each path from left to right.',['Red',4,1,25,1],['Green',2,1,25,1],['Replacement',0,0,1,1]],
+ index:['Equating powers','Write both sides as powers of the same base. Move x until the exponents match.',['x',0,-6,7,1/12]],
  powers:['Powers','Compare successive powers. What does a negative index do?',['Base',2,1,5,.1],['Index',3,-4,5,1]],
  scale:['Similar triangles','How do side lengths and areas change together?',['Scale factor',2,.1,5,.1],['Base',4,1,10,1],['Height',3,1,10,1]],
  direct:['Direct proportion','Which ratio stays fixed along the line?',['Constant',2,.1,10,.1],['Input',3,.1,10,.1]],
@@ -42,8 +45,9 @@ export function study(type,values,more={}){
 export function initStudy(demo,control,controls){
  const specs=studies[demo.type].slice(2);
  demo.values.forEach((v,i)=>{
-  const [title,,lo=-15,hi=15,step=.5]=specs[i]||['ABCDEFGH'[i>>1]+' · '+(i%2?'y':'x')];
-  control(title,v,Math.min(v,lo),Math.max(v,hi),step,n=>demo.values[i]=n);
+  const [title,,lo=-15,hi=15,step=.5]=specs[i]||[(demo.labels||'ABCDEFGH')[i>>1]+' · '+(i%2?'y':'x')];
+  const scale=demo.type==='direct'&&v>0&&(v<lo||v>hi);
+  control(demo.controls?.[i]||title,v,scale?v/20:Math.min(v,lo),scale?v*2:Math.max(v,hi),scale?v/20:step,n=>demo.values[i]=n);
   if(demo.concealed){controls.lastElementChild.dataset.derived='';controls.lastElementChild.hidden=true}
  });
 }
@@ -78,7 +82,7 @@ export function plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show}){
   box(Math.max(5,...v.map(Math.abs))+2);
   const rows=[];
   for(let i=0;i<v.length;i+=2){
-   const n='ABCDEFGH'[i/2];pt(n,[v[i],v[i+1]],sea);rows.push([n,'('+v[i]+', '+v[i+1]+')'])
+   const n=(demo.labels||'ABCDEFGH')[i/2];pt(n,[v[i],v[i+1]],sea);rows.push([n,'('+v[i]+', '+v[i+1]+')'])
   }
   panel(rows);
  }else if(t==='vectors'||t==='complex'||t==='bearing'||t==='forces'){
@@ -134,6 +138,44 @@ export function plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show}){
   api.setCoordSystem(-range*.1,range*1.1,-height*.15,height*1.25);
   obj('flight','Function('+(y/x)+' x - '+(4.9/(x*x))+' x^2,0,'+range+')',sea);
   panel([['Range (m)',range],['Greatest height (m)',height]]);
+ }else if(t==='arithmetic'){
+  api.setCoordSystem(-22,22,-4,4);
+  pt('A',[a,0],navy);
+  if(b){obj('stepvec','Vector(('+a+',0),('+(a+b)+',0))',sea);pt('B',[a+b,0],berry)}
+  panel([['Sum',a+b],['Product',a*b]]);
+ }else if(t==='bag'){
+  const n=a+b,k=n-1+c;
+  api.setCoordSystem(-1,11,-5,5);
+  const rows=[];
+  const [first,second]=demo.outcomes||'RG';
+  for(const [j,x,y,u,w,colour,count,total] of [
+   [1,0,0,4,2,'R',a,n],[2,0,0,4,-2,'G',b,n],
+   [3,5,2,9,3.5,'R',a-1+c,k],[4,5,2,9,.5,'G',b,k],
+   [5,5,-2,9,-.5,'R',a,k],[6,5,-2,9,-3.5,'G',b-1+c,k]
+  ]){
+   const outcome=colour==='R'?first:second;
+   const col=colour==='R'?berry:sea;
+   line('stem'+j,x,y,u,w,col);
+   obj('end'+j,'Text("'+outcome+'",('+(u+.2)+','+(w-.17)+'))',col);
+   if(show)obj('prob'+j,'Text("'+count+'/'+total+'",('+((x+u)/2-.32)+','+((y+w)/2+(w>y?.38:-.83))+'))',navy);
+   if(j>2)rows.push([(j<=4?first:second)+outcome,(j<=4?a:b)*count/(n*k)]);
+  }
+  panel(rows);
+ }else if(t==='index'){
+  const {base,target,factor,offset,reciprocal,negative}=demo;
+  // Compare indices instead of asking the engine to evaluate a negative
+  // base at arbitrary real powers. Check the real root after solving.
+  const goal=Math.log(Math.abs(target))/Math.log(Math.abs(base));
+  const answer=reciprocal?factor/(goal-offset):(goal-offset)/factor;
+  const fun=reciprocal?factor+'/x':factor+'*x';
+  box(8,Math.max(6,Math.abs(goal)+2));
+  obj('leftIndex',fun+'+('+offset+')',sea);
+  if(!reciprocal||Math.abs(a)>1e-8)pt('P',[a,(reciprocal?factor/a:factor*a)+offset],sea);
+  if(show){
+   obj('rightIndex','Line((0,'+goal+'),(1,'+goal+'))',berry);
+   pt('Q',[answer,goal],gold);
+   panel([['Required index',goal],['x',answer],...(negative?[['Check',base===-8?'∛(−8) = −2':'(−2)⁵ = −32']]:[])]);
+  }
  }else if(t==='powers'){
   api.setCoordSystem(-5,6,-.5,Math.max(3,a**b*1.3));obj('f',a+'^x',sea);pt('P',[b,a**b],berry);panel([['Value',a**b]]);
  }else if(t==='polar'||t==='parametric'){
@@ -149,6 +191,6 @@ export function plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show}){
   box(5,10);obj('f',b+' exp('+a+' x)',sea);panel([['At x = 1',b*Math.exp(a)]]);
  }else{
   const y=t==='inverse'?a/b:a*b;
-  box(Math.max(b,y,3)*1.4);obj('f',a+(t==='inverse'?'/':'*')+'x',sea);pt('P',[b,y],berry);panel([['Output',y]]);
+  box(Math.max(b,.001)*1.4,Math.max(y,.000001)*1.4);obj('f',a+(t==='inverse'?'/':'*')+'x',sea);pt('P',[b,y],berry);panel([['Output',y]]);
  }
 }

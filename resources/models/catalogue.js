@@ -1,4 +1,4 @@
-import {inputs} from './inputs.js';
+import {inputs,indices} from './inputs.js';
 import {chapter,example,supplied} from './topics.js';
 import {study} from './studies.js';
 import {revisionSolids} from './revision-solids.js';
@@ -255,10 +255,22 @@ function graphs(text,label,idx,route='Slide text',numbered=false){
 function transcribed(row,label,idx){
  if(!row)return [];
  const [kind,...values]=row;
+ if(kind==='points'&&typeof values[0]==='string'){
+  const labels=values.shift();
+  return [{...study(kind,values,{labels}),label,idx}];
+ }
  if(kind==='graph')return graphs(values[0],label,idx);
  return [{...study(kind,values),label,idx,concealed:kind==='sequence'}];
 }
 function fromWorksheet(t,sheet){
+ if(sheet==='1.6.21-1.svg'){
+  const [base,target,factor=1,offset=0,reciprocal=false]=indices[t.idx];
+  const negative=base<0;
+  const exponent=reciprocal?'−1/x':(factor===1?'':factor===-1?'−':factor)+'x'+(offset?' + '+offset:'');
+  const desc='Compare exponents · base '+(base===2/3?'2/3':base===4/9?'4/9':base);
+  return [{...study('index',[reciprocal?1:0],{base,target,factor,offset,reciprocal,negative,desc}),label:tag(t),idx:t.idx,
+   note:'The teal graph shows the exponent '+exponent+'. Rewrite the other side using the same base, then reveal its index and compare.'}];
+ }
  const source=transcribed(inputs[sheet]?.[t.idx],tag(t),t.idx);
  if(source.length)return source;
  const label=tag(t),work=(t.work||[]).filter(x=>typeof x==='string'&&!x.includes('<svg'));
@@ -282,6 +294,19 @@ function fromWorksheet(t,sheet){
 function classroom(ig){
  const {s,targets,code}=ig,p=s.p;
  function options(text,label,idx){
+  if(code==='10-62'){
+   if(text.includes('7 reds and 3 greens'))return [{label,...study('bag',[7,3,0])}];
+   if(text.includes('4 girls are left-handed'))return [{label,...study('bag',[4,19,0],{outcomes:'LR',controls:['Left-handed','Right-handed']})}];
+   if(text.includes('two red and one blue'))return [{label,...study('bag',[2,1,0],{outcomes:'RB',controls:['Red','Blue']})}];
+   if(text.includes('four red and two green'))return [{label,...study('bag',[4,2,0])}];
+  }
+  if(code==='fm-11-38'&&p.ref==='E15.7')return [{kind:'wave',label,idx,wave:'tan',degrees:true,angle:132,desc:'tan 132°'}];
+  if(code==='fm-11-38'){
+   const prompt=String(text).split('<svg')[0];
+   const angle=prompt.match(/(-?\d+)(?:°|\^\\circ)/);
+   const waves=['sin','cos','tan'].filter(w=>prompt.includes(w));
+   if(waves.length)return waves.map(wave=>({kind:'wave',label,idx,wave,degrees:true,angle:angle?+angle[1]:30,desc:'y = '+wave+' x'}));
+  }
   const models=[...graphs(text,label,idx),...supplied(text,label,idx)];
   return models.length?models:example(label,p.title,code,idx);
  }
@@ -291,6 +316,8 @@ function classroom(ig){
  });
  if(s.d){
   const d=s.d;
+  if(code==='10-26'&&d.interactive)return [{label:d.title,kind:'histogram',bins:[[15,20,15],[20,50,15]],desc:'Guests by age'}];
+  if(code==='10-62'&&d.interactive)return [{label:d.title,...study('bag',[4,2,d.part===0?1:0])}];
   if(code==='fm-11-38'&&d.interactive)return ['sin','cos','tan'].map(wave=>({label:'y = '+wave+' x',kind:'wave',wave,degrees:true}));
   return options([d.lead,d.ask,...(d.headers||[])].join('$'),d.title);
  }
@@ -341,7 +368,8 @@ function available(d){
   const label='Question '+revision.number;
   const rows=inputs[revision.id];
   if(rows)return rows.flatMap((row,i)=>transcribed(row,label+(rows.length>1?' · '+(i+1):'')));
-  const exact=supplied(revision.maths.join(' '),label);
+  const exact=supplied(revision.maths.filter(text=>!/tikz|\\(?:draw|node|path|begin|end|coordinate)/.test(text)).join(' '),label)
+   .filter(m=>m.type!=='sequence'||/sequence|series|nth term/i.test(revision.topic+' '+(revision.skills||[]).join(' ')));
   return exact.length?exact:example(label,revision.topic+' '+(revision.skills||[]).join(' '));
  }
  if(ig){

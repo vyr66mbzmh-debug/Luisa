@@ -139,7 +139,9 @@ function slider(label,value,lo,hi,step,act){
  row.innerHTML='<div class="slideVal"><span></span><output></output></div><input type="range">';
  const input=row.querySelector('input'),val=row.querySelector('output');
  row.querySelector('span').textContent=label;
- Object.assign(input,{min:lo,max:hi,step,value});input.setAttribute('aria-label',label);
+ // Anchor the steps to the exact initial value, including derived measures.
+ const min=lo+Math.max(0,(value-lo)-Math.floor((value-lo)/step+1e-9)*step);
+ Object.assign(input,{min,max:hi,step,value});input.setAttribute('aria-label',label);
  val.textContent=fmt(value,3);
  input.oninput=()=>{val.textContent=fmt(+input.value,3);act(+input.value)};
  controls.append(row)
@@ -218,7 +220,7 @@ function initSolid(){
  switcher(['Perspective','End view','Side view'],0,i=>{demo.view=i;rotateView()});
  const unit=' ('+units+')';
  const bind=(label,i,m=1)=>{
-  const orig=d[i]*m,inc=orig<3?.05:orig<10?.1:.5;
+  const orig=d[i]*m,inc=orig<.25?orig/20:orig<3?.05:orig<10?.1:.5;
   slider(label+unit,orig,inc,name==='Prism with a cube'?6:Math.ceil(orig*2.2/inc)*inc,inc,v=>{d[i]=v/m;drawSoon()});
   if(demo.unknown?.includes(i)){
    const row=controls.lastElementChild;
@@ -555,9 +557,9 @@ function initConstruction(){
   control('Window',6,2,24,1,x=>demo.extent=x);
   note.textContent='Move the point along the curve. Predict its height before showing the coordinates.';
  }else if(q.kind==='wave'){
-  demo.angle=30;
+  demo.angle=q.angle??30;
   switcher(['Degrees','Radians'],demo.degrees?0:1,i=>{demo.degrees=!i;drawSoon()});
-  control('Angle (°)',30,-360,720,1,x=>demo.angle=x);
+  control('Angle (°)',demo.angle,Math.min(-360,demo.angle-90),Math.max(720,demo.angle+90),1,x=>demo.angle=x);
   note.textContent='Move the point along the curve. How far apart are matching points?';
  }else if(q.kind==='triangle'){
   demo.sides.forEach((v,i)=>control(['Side AB','Side AC','Angle BAC (°)'][i],v,i===2?1:0.1,i===2?179:Math.max(v*2,10),i===2?1:.1,x=>demo.sides[i]=x));
@@ -591,7 +593,7 @@ function drawConstruction(){
   if(show)stats([['x',fmt(x)],['y',Number.isFinite(y)?fmt(y):'Undefined']]);
  }else if(q.kind==='wave'){
   const period=demo.degrees?360:2*Math.PI,x=demo.angle/360*period;
-  api.setCoordSystem(-period*1.05,period*2.05,-3.2,3.2);
+  api.setCoordSystem(Math.min(-period*1.05,x-period/4),Math.max(period*2.05,x+period/4),-3.2,3.2);
   obj('f',demo.wave+'(x'+(demo.degrees?'*pi/180':'')+')',sea);
   const y=Math[demo.wave](demo.angle*Math.PI/180),pole=demo.wave==='tan'&&Math.abs(demo.angle%180)===90;
   if(!pole)pt('P',[x,y],berry);
