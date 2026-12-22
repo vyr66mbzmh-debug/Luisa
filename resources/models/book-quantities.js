@@ -1,3 +1,4 @@
+import {compareSolids,measureShape} from './book-scale.js';
 import {model} from './book-geometry.js';
 // A horizontal track records each input relative to its printed value.
 // A dependent track responds to the entire relationship. Its numerical
@@ -86,6 +87,9 @@ function percentage(n){
   54:['Mugs','Mugs#|Cost|Medium (%)|Small|Medium|Large',[150,1140,32,8.5,11.2,14.2],'100*(@0*(@3*2/5+@4*@2/100+@5*(3/5-@2/100))/@1-1)','Profit (%)'],
   55:['Rectangle','Length increase (%)|Width decrease (%)',[20,35],'100*(1-(1+@0/100)*(1-@1/100))','Area reduction (%)']
  };
+ if(n===55)return {...model('Rectangle',[['Length increase (%)',20,0,60,1],['Width decrease (%)',35,0,60,1]],[-2,16,-1,8],
+  ['before=Polygon((0,0),(9,0),(9,6),(0,6))','after=Polygon((0,0),(9*(1+@0/100),0),(9*(1+@0/100),6*(1-@1/100)),(0,6*(1-@1/100)))'],[],
+  'L and W are free. Compare the areas before and after both changes.'),readouts:[['Area reduction (%)',data[55][3]]]};
  const extra={
   1:['Armchair','Normal price|Reduction (%)',[550,12],'@0*(1-@1/100)','Sale price'],
   2:['Lasagne','New price|Increase (%)',[9.45,8],'@0/(1+@1/100)','Original price'],
@@ -131,15 +135,15 @@ function measures(n){
   22:['Speed units','Speed (m/s)',[50],'@0*3600/1000','Speed (km/h)'],
   23:['Speed units','Speed (m/s)',[22],'@0*3600/1000','Speed (km/h)'],
   24:['Metal sphere','Radius (cm)|Mass (g)',[1.5,109.6],'3*@1/(4*pi*@0^3)','Density (g/cm³)'],
-  25:['Box faces','Force (N)|Length (m)|Width (m)|Height (m)',[105,5,4,3],'@0/(@2*@3)-@0/(@1*@2)','Pressure difference'],
+  25:['Box faces','Force (N)|Length (m)|Width (m)|Height (m)',[105,5,4,3],'@0/min(@2*@3,min(@1*@3,@1*@2))-@0/max(@2*@3,max(@1*@3,@1*@2))','Pressure difference'],
   26:['Cube','Force (N)|Pressure (N/cm²)',[56,.14],'(sqrt(@0/@1))^3','Volume (cm³)'],
   27:['Cylinder','Radius (cm)|Volume (cm³)',[8,1208],'@1/(pi*@0^2)','Height (cm)'],
   28:['Iron cylinder','Diameter (cm)|Height (cm)|Mass (kg)',[18,3.5,7.04],'1000*@2/(pi*(@0/2)^2*@1)','Density (g/cm³)'],
   29:['Aluminium cylinder','Radius (cm)|Mass (kg)|Density (kg/cm³)',[10,5.4,.0027],'@1/(@2*pi*@0^2)','Height (cm)'],
   30:['Platinum','Radius (cm)|Length (cm)|Density (g/cm³)|Limit (kg)',[2.5,15,21.5,30],'1000*@3/(pi*@0^2*@1*@2)','Equivalent cylinders'],
  };
- if(n===27)return [track(...data[27]),track('Wood','Volume (cm³)|Density (g/cm³)',[1208,1.25],'@0*@1/1000','Mass (kg)')];
- if(data[n])return track(...data[n]);
+ if(n===27)return [measureShape(27,track(...data[27])),track('Wood','Volume (cm³)|Density (g/cm³)',[1208,1.25],'@0*@1/1000','Mass (kg)')];
+ if(data[n])return measureShape(n,track(...data[n]));
 }
 function similar(n){
  const data={
@@ -158,7 +162,7 @@ function similar(n){
   21:['Vases','Height A|Height B|Area difference',[30,12,178.5],'@2/(1-(@1/@0)^2)','Area A'],
   22:['Statues','Volume reduction (%)',[20],'100*(1-(1-@0/100)^(2/3))','Area reduction (%)']
  };
- if(data[n])return track(...data[n]);
+ if(data[n])return compareSolids(n,track(...data[n]));
 }
 function means(n){
  const sets={5:[15,24,25,18],6:[5,398,6,401],7:[7,42,8,50],8:[5,28,2,26.5],10:[30,26.8,13,25],11:[10,79.2,3,68],12:[4,11800,3,13207],25:[60,72.6,28,75],40:[32,55,28,52],41:[60,72.6,28,75]};

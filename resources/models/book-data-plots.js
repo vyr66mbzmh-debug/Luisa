@@ -61,3 +61,87 @@ export function plotData(id){
  return model(title,params,frame,cmds,features,discrete?'The horizontal labels give the number of mice. Vary the missing frequency.':
   'The labels show upper class limits. Compare the '+(cf?'cumulative counts.':'frequencies, using equal bar widths.'));
 }
+export function statistics(n){
+ const lists={
+  16:[2,3,3,4,5,6,6,8,9,10,11,13,14,15,18],
+  17:[4,0,21,32,51,6,102,69,17,9,42],
+  18:[18,5,7,12,11,18,15,16,17,13,14],
+  19:[18,18,19,20,24,25,25,26,28,28,29,29,29,30,30],
+  20:[45,41,35,44,38,47,47,39,37,43,42],
+  22:[23,20,14,23,17,24,24,18,16,22,21],
+  42:[2,3,4,6,21,26,27,32,34,61,72],
+  44:[1,1,2,4,6,8,8,9,11,12,15]
+ };
+ if(lists[n]){
+  const list=lists[n],rows={},max=Math.max(...list);
+  const commands=[segment('axis',0,0,12,0)];
+  for(let i=0;i<list.length;i++){
+   const y=rows[list[i]]=(rows[list[i]]||0)+1;
+   commands.push('dot'+i+'=Circle(('+12*list[i]/max+','+y+'),0.12)');
+  }
+  commands.push(segment('position','12*@0/'+max,0,'12*@0/'+max,5));
+  return model('Frequency dot plot',[['Reading',0,0,max,.1]],frame,commands,[],
+   'Each circle represents one observation. Move the vertical line to locate the middle and quarter positions.');
+ }
+ const cases={
+  1:['aabc',7,'Mode 7, median 8.5 and mean 9. Keep a < b < c.'],
+  2:['abcde',5,'Total 45, median 8, mode 5 and range 10.'],
+  3:['abcde',7,'Median 7, mode 8 and range 5.'],
+  4:['47xTyy',9,'4, 7, x, 10, y, y. Median 9 and mean 11.'],
+  13:['aabF',30,'a, a, b, 40. Range 14 and median 30.'],
+  14:['xxyQ',12,'x, x, y, 15. Median 12.5 and range 4.'],
+  23:['xTy',10,'x, 10, y. Mean 11 and range 7.'],
+  24:['abcd',15,'Mean 15, sum of the first three 39 and range 10.'],
+  39:['x5yzTW',8,'x, 5, y, z, 10, 12. Range 9, median 8 and mode 10.']
+ };
+ if(cases[n]){
+  const [list,seed,condition]=cases[n];
+  const vars=[...new Set(list.match(/[a-z]/g))],max=seed*2.5+10;
+  const params=vars.map(k=>['Trial '+k,seed,0,Math.ceil(max),1]);
+  const commands=[...list].map((k,i)=>{
+   const h=vars.includes(k)?'@'+vars.indexOf(k):({T:10,F:40,Q:15,W:12})[k]||k;
+   return 'v'+i+'=Segment((0,'+i+'),(12*'+h+'/'+max+','+i+'))';
+  });
+  return model('Test the ordered values',params,frame,commands,[],condition+' Read from bottom to top.');
+ }
+ if(n===15)return model('Compare the two tests',[['Science median',27],['Science IQR',18],['Maths median',24.5],['Maths IQR',11]],
+  [-5,55,-3,29],[segment('science',0,18,'@0',18),segment('spreadS',0,14,'@1',14),
+   segment('maths',0,7,'@2',7),segment('spreadM',0,3,'@3',3)],[],'The top pair represents Science. In each pair compare the median first, then the interquartile range.');
+}
+
+export function sequences(n){
+ // Fit the two given arithmetic-series conditions. Points represent
+ // actual terms or partial sums. Nothing is rounded inside a condition.
+ const U=(n,k)=>'@0+('+n+'-1)*@1-('+k+')';
+ const S=(n,k)=>'('+n+')*(2*@0+('+n+'-1)*@1)/2-('+k+')';
+ const params=[['Trial a',0,-100,120,.1],['Trial d',1,-15,20,.05]];
+ const comparisons={
+  8:['(8*@0+2)-(2*@0+23)','(20*@0-52)-(8*@0+2)'],
+  10:[S('2*@2','4*('+S('@2',0)+')')],
+  11:[S(80,470),U(75,14.5),S('@2',171)],13:[U(6,39),U(19,7.8)],14:[U(1,-6),S(30,2865)],
+  15:[U(3,19),S(10,290)],16:[U(10,66),S(20,1290)],17:[U(25,44.5),S(30,765)],18:[U(4,17),U(10,35)],
+  19:[S(48,'4*('+S(36,0)+')')],23:[U(4,6),S(11,'('+U(6,0)+')^2+18')],24:[U(8,45),S(10,'4*('+S(5,0)+')')],
+  25:[S('@2',39),S('2*@2',320)],26:['20*(2*8+(2*@0-21)*11)/2-10170'],
+  27:['2*@0+1+(@1-1)*3-(14*@0-5)']
+ };
+ if(n===12||n===20){
+  const lo=n===12?1:41,hi=n===12?333:100;
+  return {...model(n===12?'Multiples of 3 below 1000':'Terms 41 to 100',[['Term',lo,lo,hi,1]],frame,
+   ['P=(12*(@0-'+lo+')/'+(hi-lo)+',6*('+(n===12?'3*@0':'1+4*(@0-1)')+')/'+(n===12?1000:397)+')'],[],
+   'Move through the requested interval of terms.'),readouts:[['Term',n===12?'3*@0':'1+4*(@0-1)']]};
+ }
+ const expressions=comparisons[n];
+ if(!expressions)return;
+ if(n===8)params.splice(0,2,['Trial x',0,-6,10,.1]);
+ if([10,11,25].includes(n))params.push([n===25?'Trial m':'Trial n',1,1,100,1]);
+ if(n===26)params.splice(0,2,['Trial k',22,22,120,1]);
+ if(n===27)params.splice(0,2,['Trial t',1,.25,15,.25],['Trial n',1,1,60,1]);
+ if(n===25)params[1]=['Trial d (prime)',2,2,31,1];
+ if(n===23)params[1]=['Trial d',1,0,2,.05];
+ const checks=n===8?['('+expressions[0]+')-('+expressions[1]+')']:expressions;
+ const cmds=[segment('centre',0,0,0,4)];
+ checks.forEach((s,i)=>cmds.push('P_'+i+'=(5*('+s+')/(1+abs('+s+')),'+(i+1)+')'));
+ return {...model('Arithmetic sequence',params,[-7,7,-2,6],cmds,[],
+  'Each point tests one stated condition. Vary the trial values until all points are on the central line. Distances use a compressed scale.'),
+  readouts:checks.map((e,i)=>['Difference '+(i+1),e])};
+}
