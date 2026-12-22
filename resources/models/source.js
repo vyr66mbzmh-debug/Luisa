@@ -1,3 +1,4 @@
+import {discovery} from './discovery.js';
 import {circleQuestions} from './circle-questions.js';
 import {patterns} from './patterns.js';
 import {applications} from './classroom.js';
@@ -69,7 +70,8 @@ function classroom(ig,previous){
   const d=s.d;
   if(!d.lead&&!d.ask)return previous.filter(exact);
   const data=[d.lead,d.ask].filter(Boolean).join('\n');
-  return item(data,d.title);
+  const linked=discovery(code,d.title);
+  return linked.length?assigned(linked,d.title,data):item(data,d.title);
  }
  if(s.set){
   const counts=new Map();
