@@ -1,5 +1,6 @@
 // Match the mathematics within this prompt. Page-local question numbers can
 // repeat, so a label alone cannot identify an equation or its companion parts.
+import {arithmetic} from './worksheet-algebra.js';
 import {integer,model,plot,variable} from './year-two-tools.js';
 
 function compare(f,g,bounds=[-8,8,-10,12],opts={}){
@@ -88,7 +89,8 @@ function calculus(t){
 }
 
 export function linkedAlgebra(code,source,label){
- const handler={'10-41':quadratics,'11-15':simultaneous,'11-23':calculus,'11-36':functions,'11-38':transformations,'11-56':revision}[code];
+ const handler={'10-41':quadratics,'11-15':simultaneous,'11-23':calculus,'11-36':functions,'11-38':transformations,'11-56':revision,
+  '10-48':lines,'10-52':linear,'11-43':proof,'11-47':proof,'11-28':secants,'11-16':other,'10-11':other,'10-33':other,'10-7':other,'11-11':other,'10-21':other}[code];
  if(!handler)return [];
  const t=source.replace(/<svg\b[\s\S]*?<\/svg>/g,'').replace(/[\s$]/g,'');
  const result=handler(t);
@@ -158,4 +160,102 @@ function revision(t){
  for(const [token,f,g,x]of rows)if(t.includes('f(x)='+token))return composite(f,g,x);
  for(const [token,f,b]of [['-x^2+10x-22','-x^2+10*x-22',[-2,12,-27,6]],['4x^2+24x+34','4*x^2+24*x+34',[-8,2,-6,45]],
   ['x^2-4x+7','x^2-4*x+7',[-4,8,-2,16]],['x^2+4x+8','x^2+4*x+8',[-8,4,-2,16]]])if(t.includes(token))return slope(f,0,b);
+}
+
+function lines(t){
+ if(t.includes('plottheline')&&t.includes('frac12x+1'))return model('Complete the table',[integer('Input x',0,-2,4)],
+  ['f(x)=x/2+1','v: x=@0','A=(-1,0.5)','B=(2,2)','C=(4,3)'],[-3,5,-2,4],
+  'Start from the three filled table entries and move to each missing input.',[['y','f(@0)']],['u=Sequence((j,f(j)),j,-2,4)']);
+ if(t.includes('y=2x+4')&&t.includes('2x+6y=12'))return [system('y=2*x+4','y=x/2'),system('2*x+6*y=12','y=3*x-7')];
+ if(t.includes('(-1,6)')&&t.includes('(11,0)'))return model('Perpendicular bisector',
+  [integer('A horizontal',-1,-4,10),integer('A vertical',6,-4,10),integer('B horizontal',11,1,14),integer('B vertical',0,-4,10)],
+  ['A=(@0,@1)','B=(@2,@3)','s=Segment(A,B)'],[-4,15,-4,11],
+  'Locate the midpoint. Check equal distances from the ends and compare the gradients.',
+  [['Length','Distance(A,B)'],['Midpoint x','x(M)'],['Midpoint y','y(M)'],['Gradient','(@3-@1)/(@2-@0)']],
+  ['M=Midpoint(A,B)','u=Line(A,B)','v=PerpendicularBisector(A,B)']);
+ if(t.includes('(-1,5)')&&t.includes('(3,13)'))return model('Line through two points',
+  [variable('Trial gradient',1),variable('Trial intercept',2)],['A=(-1,5)','B=(3,13)','f(x)=@0*x+@1'],[-5,7,-3,18],
+  'Move the trial line through both A and B.',[['Gap at A','f(-1)-5'],['Gap at B','f(3)-13']]);
+ if(t.includes('gradient6')&&t.includes('(2,19)'))return plot('Known gradient','6*x+@1',[-4,6,-8,28],
+  {start:2,params:[variable('Trial intercept',1)],extra:['A=(2,19)']});
+ for(const [token,f,x,y]of [['y=4x-6','4*x-6',2,14],['y=3x-5','3*x-5',2,19],['y=-2x-5','-2*x-5',4,3]]){
+  if(!t.includes(token)||!t.includes('('+x+','+y+')'))continue;
+  return plot('Lines through a given point',f,[-7,12,-10,30],{start:x,extra:['A=('+x+','+y+')','l: y='+f,'g(x)=@1*(x-'+x+')+'+y],
+   params:[variable('Trial gradient',1,-8,8,.05)],features:['p=Line(A,l)',...(y===14?['w=PerpendicularLine(A,l)']:[])],
+   note:'Turn the trial line about A. Compare its slope with the given line and check the requested relationships.'});
+ }
+ if(t.includes('3x+y=6'))return system('y=-3*x','3*x+y=6');
+ if(t.includes('frac14x+5'))return system('y=x/4+5','y=-4*x');
+ if(t.includes('2y=6x-8'))return system('2*y=6*x-8','y=3*x+1');
+}
+function linear(t){
+ if(t.includes('y=3x-4')&&t.includes('x-y=10'))return system('y=3*x-4','x-y=10',[-10,6,-18,4]);
+ if(t.includes('m+d+14=91')){
+  const m=system('x=y+8','x+y+14=91',[0,80,0,80],35,25);
+  m.params[0][0]='Mavis now';m.params[1][0]='Dave now';
+  m.note='Compare the age difference today with the sum of their ages seven years from now.';return m;
+ }
+ if(t.includes('y=3x-12'))return system('y=3*x-12','y=8-2*x',[-5,10,-12,12]);
+ if(t.includes('y=3x+6'))return system('y=3*x+6','y=x+12',[-5,10,-4,24]);
+ if(t.includes('y=x+1')&&t.includes('y=-x+3'))return system('y=x+1','y=-x+3');
+ if(t.includes('y=x')&&t.includes('y=4-x'))return system('y=x','y=4-x');
+ if(t.includes('(2,5)')&&t.includes('y=2x+1'))return system('y=2*x+1','y=8-x',[-9,9,-9,9],2,5);
+}
+function integerTest(f,divisors,bounds){
+ return plot('Test integer inputs',f,bounds,{name:'n',step:1,start:1,
+  extra:['v=Sequence((j,f(j)),j,-10,10)'],readouts:divisors.map(n=>['Remainder modulo '+n,'f(@0)-'+n+'*floor(f(@0)/'+n+')']),
+  note:'Only the integer positions are relevant. Test positive and negative inputs, then explain the pattern algebraically.'});
+}
+function proof(t){
+ if(t.includes('n^2+6n+17'))return integerTest('x^2+6*x+17',[2,4,8],[-10,10,0,130]);
+ if(t.includes('n^3-n'))return integerTest('x^3-x',[6],[-8,8,-150,150]);
+ for(const [token,f,n]of [['(n+12)^2','(x+12)^2-(x+4)^2',8],['(n+7)^2','(x+7)^2-(x+3)^2',4],
+  ['(n+5)^2-(n-4)^2','(x+5)^2-(x-4)^2',9],['(n+5)^2-(n+2)^2','(x+5)^2-(x+2)^2',3]]){
+  if(t.includes(token))return integerTest(f,[n],[-10,10,-180,300]);
+ }
+}
+function other(t){
+ if(t.includes('15}}{\\sqrt5}'))return ['√15/√5','√18','√3*5*√6','3*√2+√18-√2','(√2)^5'].map(arithmetic);
+ if(t.includes('2.666666'))return [
+  model('Recurring decimal',[integer('Decimal places',3,1,10)],['A=(2+Sum(Sequence(6/10^j,j,1,@0)),0)'],[2.58,2.72,-.04,.04],
+   'Add a repeated digit at each step. Compare the number and ten times the number.',
+   [['Value so far','x(A)'],['Ten times the value','10*x(A)'],['Difference','9*x(A)']]),arithmetic('√6')];
+ if(t.includes('4x<x+12'))return plot('Double inequality','4*x',[-6,8,-30,65],{
+  extra:['g(x)=x+12','h(x)=7*x+21'],readouts:[['Middle','g(@0)'],['Right','h(@0)']],
+  note:'Seek inputs where the middle graph lies strictly above the first and at or below the third. Check integer positions.'});
+ if(t.includes('10w-22<33'))return compare('10*x-22','33',[-2,10,-40,80],{name:'w',note:'Check where the line lies below 33. Count positive integer inputs satisfying this condition.'});
+ if(t.includes('1-2x<9x+34'))return [compare('-3*x','18',[-10,6,-20,35],{note:'Compare −3x with 18, including equality.'}),
+  compare('1-2*x','9*x+34',[-8,3,-20,45],{note:'Count negative integer inputs where the first graph lies strictly below the second.'})];
+
+ if(t.includes('481-9z^2'))return [compare('x^2+3*x','10',[-8,5,-5,22],{name:'w'}),
+  compare('(x+5)*(x-3)','-16',[-8,6,-22,25],{name:'w'}),compare('(x+5)*(x-3)','4*x',[-8,8,-25,38],{name:'w'}),
+  compare('(x+3)*(x-3)','481-9*x^2',[-10,10,-35,520],{name:'z'})];
+ if(t.includes('z-w=2g^2'))return [compare('7*x+4','-8',[-5,3,-18,18],{name:'t'}),
+  compare('2*x^2','@1-@2',[-5,5,-4,25],{name:'g',params:[variable('z',4.5),variable('w',-8)]})];
+ if(t.includes('40N')&&t.includes('44Pa'))return plot('Pressure and area','@1/x',[0,5,0,90],{name:'Area (m²)',start:2.5,lo:.01,
+  params:[integer('Force (N)',40,1,100),integer('Target pressure (Pa)',44,1,100)],extra:['v: y=@2'],readouts:[['Area at target (m²)','@1/@2']]});
+ if(t.includes('x+y\\ge0')&&t.includes('2y+4x<5'))return model('Three inequality boundaries',
+  [variable('Trial x',1,-6,6),variable('Trial y',1,-6,6)],
+  ['u: x+y=0','v: y=3*x','w: 2*y+4*x=5','P=(@0,@1)'],[-6,6,-6,6],
+  'Check each inequality at P. Decide which boundary is included before revealing the common region.',
+  [['x + y','@0+@1'],['y − 3x','@1-3*@0'],['2y + 4x','2*@1+4*@0']],['s: (x+y>=0)&&(y<3*x)&&(2*y+4*x<5)']);
+}
+
+function secants(t){
+ if(t.includes('sizeofanglem')&&t.includes('sizeofanglen'))return model('Angles on the same chord',
+  [integer('Given angle (°)',40,10,70),integer('Position of M (°)',200,150,230)],
+  ['O=(0,0)','c=Circle(O,4)','P=(4,0)','T=Rotate(P,2*@0°,O)','M=Rotate(P,@1°,O)','G=Rotate(P,242°,O)',
+   'u=Segment(M,T)','v=Segment(M,P)','w=Segment(G,T)','s=Segment(G,P)','d=Segment(P,T)','l: x=4','a=Angle(P,G,T)'],
+  [-5,6,-5,5],'Compare the angle at M and the angle between PT and the upward tangent at P. Move M along the same segment.',
+  [['m (°)','acos((Distance(M,P)^2+Distance(M,T)^2-Distance(P,T)^2)/(2*Distance(M,P)*Distance(M,T)))*180/pi'],
+   ['n (°)','acos(y(T)/Distance(P,T))*180/pi']],['b=Angle(P,M,T)','h=Angle((4,2),P,T)']);
+ if(t.includes('p^{2}+14p-480=0'))return [
+  model('Two external secants',[variable('Trial p (cm)',12,5,24,.1),integer('Upper chord (cm)',14,5,25),
+   integer('Lower external length (cm)',15,5,25),integer('Lower chord (cm)',17,5,25)],
+   ['P=(0,0)','A=(@0*cos(170°),@0*sin(170°))','B=((@0+@1)*cos(170°),(@0+@1)*sin(170°))',
+    'C=(@2*cos(240°),@2*sin(240°))','D=((@2+@3)*cos(240°),(@2+@3)*sin(240°))',
+    'u=Segment(P,B)','v=Segment(P,D)','O=Intersect(PerpendicularBisector(A,B),PerpendicularBisector(C,D))','c=Circle(O,A)'],
+   [-46,4,-34,10],'The upper pair lies on the circle. Adjust p so both lower marks also lie on it. Compare external length times whole length on the two secants.',
+   [['Upper product','@0*(@0+@1)'],['Lower product','@2*(@2+@3)']]),
+  plot('Quadratic for p','x^2+14*x-480',[-36,24,-610,310],{name:'p (cm)',start:12,note:'Test both intercepts against the fact that p is a length.'})];
 }
