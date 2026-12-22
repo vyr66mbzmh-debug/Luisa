@@ -51,7 +51,17 @@ function poisson(n,source){
   29:[[1.25,2],[.75,2],[2],[10]],30:[[.1*12],[.05*12],[.15*12,3]],31:[[3*4/5,3],[3*2/5,2],[6,5]],
   32:[[.4,1],[.2,1],[.8,1],[1.4,2]],33:[[1.8/2,1],[3.7/2,1],[1.5/2,1],[7*8,50]]
  };
- if(rates[n])return rates[n].map(d=>pois(...d));
+ if(rates[n]){
+  const models=rates[n].map(d=>pois(...d));
+  if([15,20,21].includes(n)){
+   const [trials,mean,upper,k]=n===15?[6,5,3,1]:n===20?[5,6,3,2]:[6,5,2,3];
+   const p=Math.exp(-mean)*Array.from({length:upper+1},(_,j)=>mean**j/[1,1,2,6][j]).reduce((x,y)=>x+y,0);
+   models.push(bin(trials,p,k,'One success means a count of at most '+upper+' under the Poisson model. Compare the number of successes across the independent items.'));
+  }
+  if(n===30)models[2].readouts.push(['Both machines fail at least once','(1-exp(-0.1*12))*(1-exp(-0.05*12))']);
+  if(n===22)models[0].readouts.push(['Gap from 99%','Poisson(@1,@0,true)-0.99']);
+  return models;
+ }
  if([3,4].includes(n))return [bin(n===3?10:20,n===3?.5:.25,8),pois(5,8)];
  if(n===25)return bin(5,10/90,2,'Condition on the five goals. Compare the ten-minute window with the full ninety minutes.');
  if(n===26)return fair(3,2,1);
@@ -91,6 +101,16 @@ function hypothesis(n){
   14:[2*10/5,8],15:[.25*30,11],16:[35/7],17:[3*15/5,13],18:[6,2,'Test integer means and compare both tails at 2 and 15.']
  };
  const chances={19:[.3,6],20:[.0005,90],21:[.25,10],22:[.3,10],24:[1/5],25:[.001],26:[.001]};
+ if(n===8)return [pois(.3*20,5),pois(.3*20,8),pois(.3*30,5,'For the new 30-day period compare the lower tail with 0.05 under the original rate.')];
+ if(n===16||n===18){
+  const p=pois(...rates[n]);
+  p.note=(n===16?'Compare each tail with 0.05.':'Test integer means and compare both tails with 0.025.');
+  if(n===18)p.params[1]=control('Trial mean',6,1,15);
+  p.params.push(control('Lower cutoff',2,0,6),control('Upper cutoff',n===16?9:15,7,22));
+  p.features.push('l: x=@2','m: x=@3');
+  p.readouts.push(['Lower tail','Poisson(@1,@2,true)'],['Upper tail','1-Poisson(@1,@3-1,true)'],['Actual significance','Poisson(@1,@2,true)+1-Poisson(@1,@3-1,true)']);
+  return p;
+ }
  if(rates[n])return pois(...rates[n]);
  if(chances[n])return wait(...chances[n]);
  if(n===23)return [wait(1/6),wait(.25)];

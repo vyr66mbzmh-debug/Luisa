@@ -69,7 +69,11 @@ function applied(n,s){
  case 37:return trial(2.5,.1,2.55,'spread');
  case 38:return trial(24,5,18,'both',30);
  case 39:return trial(17,1,16,'both',18);
- case 47:case 48:case 49:return correction(n===47?6:n===48?5:7);
+ case 47:case 49:return correction(n===47?6:7);
+ case 48:return [5,8].map((k,i)=>chart('Continuity correction',[control('Included boundary integer',k,1,11)],[-1,13,-1,3],
+  ['s=Sequence((j,0),j,0,12)','P=(@0,0)'],[['Continuous boundary',i?'@0+0.5':'@0-0.5']],
+  i?'Shade through the last included integer for X below nine.':'Shade from the first included integer for X at least five.',
+  [i?'a=Polygon((0,0),(@0+0.5,0),(@0+0.5,1),(0,1))':'a=Polygon((@0-0.5,0),(12,0),(12,1),(@0-0.5,1))']));
  case 54:return approximation(...({'2':[150,.45,60],'3':[200,.53,90],'4':[100,.6,58],'5':[70,.5,45],'6':[1200,50/101,600]}[s[0]]));
  case 55:return [bin(20,.45,10),approximation(240,.45,110)];
  case 56:return s.includes('drill')?[bin(30,.52,17),approximation(600,.52,300)]:approximation(100,.56,55);
