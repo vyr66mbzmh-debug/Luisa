@@ -5,21 +5,53 @@
 // A Magic Mouse keeps sending wheel events during momentum. Share the latch
 // between the page and any embedded activity, including after a slide change.
 function pageSwipe(move) {
-  let last=-Infinity, total=0, used=false;
+  let last=-Infinity, total=0, turned=-Infinity, direction=0;
+  let previous=0, low=-Infinity, accelerating=0;
   return event => {
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||
-       document.querySelector('dialog[open],iframe[role="dialog"],#luisa-picker:not([hidden]),.ink-active,.resources[open]')||
+       document.querySelector('dialog[open],iframe[role="dialog"],#luisa-picker:not([hidden]),.ink-active,.resources[open],.luisa-model-menu,.luisa-model-expanded')||
        Math.abs(event.deltaX)<=1.5*Math.abs(event.deltaY))return;
-    const now=performance.now();
-    if(now-last>280){total=0;used=false}
-    last=now;
+    const now=event.timeStamp||performance.now(),gap=now-last;
+    const dx=event.deltaX*(event.deltaMode===1?16:event.deltaMode===2?innerWidth:1);
+    const speed=Math.abs(dx),sign=Math.sign(dx);
     if(event.cancelable)event.preventDefault();
-    if(used)return;
-    total+=event.deltaX*(event.deltaMode===1?16:event.deltaMode===2?innerWidth:1);
-    if(Math.abs(total)>=45){used=true;move(Math.sign(total))}
+    // A decaying Mac gesture may run for over a second. A new finger
+    // contact can cancel that tail with only a single low-speed sample.
+    // Require renewed acceleration, a direction change or a quiet gap.
+    if(gap>180){total=direction=accelerating=0;low=-Infinity}
+    if(direction&&now-turned>165){
+      if(speed<=6){low=now;accelerating=0}
+      if(now-low<130&&speed>previous&&speed>6)accelerating++;
+      if(sign!==direction&&speed>=12 ||
+         now-low<130&&(accelerating>=2||speed>=45) ||
+         gap>=65&&speed>Math.max(35,previous*2.5)){
+        total=direction=accelerating=0;low=-Infinity;
+      }
+    }
+    last=now;previous=speed;
+    if(direction)return;
+    if(total*dx<0)total=0;
+    total+=dx;
+    if(Math.abs(total)>=45){
+      direction=Math.sign(total);turned=now;low=-Infinity;accelerating=0;
+      move(direction);
+    }
   };
 }
 
+ // Make the lesson a keyboard and gesture target immediately. In particular
+ // an embedded viewer can otherwise leave focus on the surrounding page.
+ // Never pull focus out of a menu, text field or another active control.
+ function focusLesson(region){
+   const focus=()=>{
+     if(!region?.isConnected||document.hidden||document.querySelector('dialog[open],.luisa-model-menu'))return;
+     if(!document.activeElement||document.activeElement===document.body)
+       region.focus({preventScroll:true});
+   };
+   focus();
+   window.addEventListener('pageshow',focus);
+   document.addEventListener('visibilitychange',focus);
+ }
  function courseStyle() {
    const sheet=document.createElement('link');
    sheet.rel='stylesheet';
@@ -41,26 +73,15 @@ function pageSwipe(move) {
  }
  if(document.documentElement.dataset.year){
    courseStyle();
+   const menu=document.createElement('script');
+   menu.src=new URL('resources/models/menu.js',base);
+   document.head.append(menu);
    document.addEventListener('DOMContentLoaded',()=>{
      const tabs=document.querySelector('.slide-toolbar :is(#years,.year-links)');
      if(!tabs)return;
      tabs.closest('header').classList.add('course-header');
      tabs.setAttribute('aria-label','Courses');
-     if(!tabs.querySelector('a[href$="teaching-chapters.html"]')){
-       const link=document.createElement('a');
-       link.href=new URL('teaching-chapters.html',base);
-       link.textContent='A Level';
-       tabs.append(link);
-     }
-     // Equation of a line uses its own gesture code. Route horizontal wheel
-     // events through one latch, including over its interactive question cells.
-     if(tabs.classList.contains('year-links')){
-       const swipe=pageSwipe(dir=>document.getElementById(dir>0?'next':'previous').click());
-       document.addEventListener('wheel',event=>{
-         swipe(event);
-         if(event.defaultPrevented)event.stopPropagation();
-       },{capture:true,passive:false});
-     }
+     // Each viewer owns one pageSwipe handler shared with its embedded activities.
    },{once:true});
  }
  let overlay=null,previousFocus=null,oldOverflow='',closing=false,inerted=[];
@@ -82,7 +103,7 @@ function pageSwipe(move) {
   const host=document.querySelector('dialog:modal')||document.fullscreenElement||document.body;
   inerted=[...host.children].map(node=>[node,node.inert]);for(const [node] of inerted)node.inert=true;host.append(overlay);document.body.style.overflow='hidden';window.history.pushState({...window.history.state,luisaDocument:true},'',location.href);overlay.focus();return true;
  }
- window.LUISA_NAVIGATION={openDocument,openHandout,pageSwipe};
+ window.LUISA_NAVIGATION={openDocument,openHandout,pageSwipe,focusLesson};
  addEventListener('popstate',()=>{remove();closing=false;});
  addEventListener('message',e=>{if(e.origin===base.origin&&overlay&&e.source===overlay.contentWindow&&e.data?.type==='luisa-close-document')close();});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay)close();});

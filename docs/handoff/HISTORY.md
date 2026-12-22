@@ -2,6 +2,13 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.49 -->
+## Luisa v1.49 handoff
+
+Open Hundred Further Maths 11-38 on page 1 for the unit circle. Use Remove 10-26 for the party and page 3 Green for the histogram on the original axes. Use Remove 10-62 page 2 to compare replacement rules. In Hundred revision, the number in the heading opens topic search.
+
+The standalone Key ideas panel remains available after the example. Multipart questions reveal the matching sections of the original grid. Check the manual row boundaries against the source before sign-off. See [issue #313](https://github.com/vyr66mbzmh-debug/Luisa/issues/313) for the release checks, outstanding calibration and physical device checks. Token counts unavailable for this release.
+
 <!-- LUISA-REPORT-HANDOFF v1.48 -->
 ## Luisa v1.48 handoff
 

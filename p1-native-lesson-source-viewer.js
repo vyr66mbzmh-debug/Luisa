@@ -52,7 +52,51 @@ function doTrigger(id){if(slide.covers.includes(id)){counts[id]=counts[id]?0:1;p
 function nextInteraction(){const order=[...new Set([...(slide.nextActionOrder||slide.answerOrder||slide.covers),...slide.covers,...Object.keys(slide.animation.triggers)])];return order.find(id=>slide.covers.includes(id)?!counts[id]:(counts[id]||0)<(slide.animation.triggers[id]?.length||0));}
 function updateStatus(){$('next-step').disabled=activity?activity.complete:step>=slide.animation.steps.length&&!slide.covers.some(id=>!counts[id])&&!Object.keys(slide.animation.triggers).some(id=>!slide.covers.includes(id)&&(counts[id]||0)<slide.animation.triggers[id].length);$('previous').disabled=position===0;$('next').disabled=position===refs.length-1;}
 function setupChoices(){if(!slide.quizChoices)return;for(const id of [...slide.quizChoices.correct,...slide.quizChoices.incorrect]){const el=find(id);if(!el)continue;el.setAttribute('role','button');el.tabIndex=0;el.style.cursor='pointer';const choose=()=>{const ok=slide.quizChoices.correct.includes(id);el.style.background=ok?'#dff3e4':'#fce3e3';el.querySelectorAll('.lesson-drawing rect').forEach(r=>r.setAttribute('fill',ok?'#dff3e4':'#fce3e3'));el.dataset.result=ok?'correct':'incorrect';el.setAttribute('aria-label',(ok?'Correct: ':'Try again: ')+el.textContent);};el.onclick=choose;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}};}}
-function reset(){for(const id of timers)clearTimeout(id);timers=[];for(const animation of running)animation.cancel();running=[];step=0;counts={};lastPlayed=null;
+// The original prize stays in the lesson. Play the effect in an isolated layer
+// so closing, resetting or navigating always restores the unaltered slide.
+let screening;
+function closeScreening(){
+ if(!screening)return;
+ screening.close();screening.remove();screening=null;
+}
+window.addEventListener('pagehide',closeScreening);
+window.addEventListener('message',e=>{
+ if(!screening||e.origin!==location.origin||e.source!==screening.firstChild.contentWindow||e.data?.quietJob!=='close')return;
+ closeScreening();
+ if(e.data.move===-1)$('previous').click();
+ if(e.data.move===1)$('next').click();
+});
+function offerQuietJob(){
+ if(Number(deck.chapter)!==2||slide.sourceSlide!==50||params.has('still')||matchMedia('print').matches)return;
+ const region=$('slide-content'),walk=document.createTreeWalker(region,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=walk.nextNode())){
+  const start=node.data.indexOf('US$1 million');
+  if(start<0||!node.parentElement.closest('.lesson-image-prose'))continue;
+  const amount=node.splitText(start);amount.splitText(12);
+  const button=document.createElement('button');
+  button.type='button';button.title='Play Operation Zero · The Quiet Job';
+  button.setAttribute('aria-label','US$1 million. Play Operation Zero');
+  button.style.cssText='font:inherit;background:transparent;color:inherit;padding:0;border:0;text-decoration:underline dotted #b48024;text-underline-offset:.13em;cursor:pointer';
+  amount.replaceWith(button);button.append(amount);
+  button.addEventListener('click',event=>{
+   event.stopPropagation();
+   if(screening)return;
+   screening=document.createElement('dialog');
+   screening.setAttribute('aria-label','Operation Zero');
+   screening.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:none;padding:0;margin:0';
+   const frame=document.createElement('iframe');
+   frame.title='Operation Zero · The Quiet Job';
+   frame.style.cssText='display:block;border:none;width:100%;height:100%';
+   frame.src='resources/quiet-job/index.html';
+   screening.append(frame);document.body.append(screening);
+   screening.addEventListener('cancel',closeScreening);
+   screening.showModal();frame.focus();
+  });
+  return;
+ }
+}
+function reset(){closeScreening();for(const id of timers)clearTimeout(id);timers=[];for(const animation of running)animation.cancel();running=[];step=0;counts={};lastPlayed=null;
  $('slide-region').classList.toggle('flow-mode',!!slide.flowLayout);
  $('slide-region').classList.toggle('title-mode',!!slide.titlePage);
  $('slide-region').classList.toggle('readable-mode',!!(slide.vectorRebuilt||slide.measuredLayout)&&!slide.titlePage);
@@ -65,7 +109,7 @@ function reset(){for(const id of timers)clearTimeout(id);timers=[];for(const ani
  for(const t of slide.animation.initialHidden||[])for(const e of targets(t))e.classList.add('is-hidden');
  for(const answer of $('slide-content').querySelectorAll('[data-answer-for]')){answer.classList.add('answer-concealed');answer.setAttribute('aria-hidden','true');}
  for(const id of new Set([...slide.covers,...Object.keys(slide.animation.triggers)])){const e=find(id);if(!e)continue;e.setAttribute('role','button');e.tabIndex=0;if(!e.hasAttribute('aria-label'))e.setAttribute('aria-label','Play this teaching step');e.addEventListener('click',event=>{event.stopPropagation();doTrigger(id);});e.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();event.stopPropagation();doTrigger(id);}});}
- mountLessonMedia(slide,find);setupChoices();updateStatus();resize();}
+ mountLessonMedia(slide,find);setupChoices();updateStatus();resize();offerQuietJob();}
 async function show(n){position=n;const [c,s]=refs[n];if(!decks.has(c)){const response=await fetch(base+`chapter-${String(c).padStart(2,'0')}.json?build=${buildRevision}`,{cache:'no-store'});if(!response.ok)throw Error('Unable to open lesson');decks.set(c,await response.json());}deck=decks.get(c);slide=deck.slides[s-1];$('slide-select').value=String(n);const url=new URL(location.href);url.searchParams.set('chapter',c);url.searchParams.set('slide',s);history.replaceState(null,'',url);LUISA_CONTROLS.updateToolbar(slide,deck.slides.length,s);document.title=slide.title+' · Luisa';$('book-pdf').href=`resources/pure-year-1/chapters/chapter-${String(c).padStart(2,'0')}.pdf`;LUISA_CONTROLS.setChapterDocuments(base+`booklets/chapter-${String(c).padStart(2,'0')}.pdf`);$('worked-solutions').href=slide.solutionsResource||'';$('worked-solutions').style.display=slide.solutionsResource?'block':'none';$('chapter-select').value=String(c);reset();}
 function resize(){if(!deck)return;if(slide.flowLayout){$('slide-frame').style.width='100%';$('slide-frame').style.height='auto';$('slide-content').style.transform='none';return;}const r=$('slide-region').getBoundingClientRect();const b=activity?{w:1200,h:660}:FMQ_FAITHFUL.bounds(slide,deck);const padding=getComputedStyle($('slide-region'));const availableWidth=r.width-parseFloat(padding.paddingLeft)-parseFloat(padding.paddingRight),availableHeight=r.height-parseFloat(padding.paddingTop)-parseFloat(padding.paddingBottom);const scale=Math.min(availableWidth/b.w,availableHeight/b.h);$('slide-frame').style.width=b.w*scale+'px';$('slide-frame').style.height=b.h*scale+'px';$('slide-content').style.width=b.w+'px';$('slide-content').style.height=b.h+'px';$('slide-content').style.transform=`scale(${scale})`;}
 $('previous').onclick=()=>show(Math.max(0,position-1));$('next').onclick=()=>show(Math.min(refs.length-1,position+1));$('slide-select').onchange=e=>show(Number(e.target.value));$('next-step').onclick=()=>{if(activity){activity.next();return;}if(step<slide.animation.steps.length){play(slide.animation.steps[step++]);updateStatus();}else{const id=nextInteraction();if(id)doTrigger(id);}};$('reset').onclick=reset;$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{document.body.classList.toggle('board-mode');}resize();};window.addEventListener('resize',resize);document.addEventListener('keydown',e=>{if(['SELECT','BUTTON','A'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('previous').click();if(e.code==='Space'){e.preventDefault();$('next-step').click();}});

@@ -1,3 +1,11 @@
+## Luisa v1.50
+
+- In Hundred revision, open the booklet number and search by topic or skill. Choose a printed question number to go straight to that question with its answers hidden.
+- The 13 revision booklets use larger question artwork. Open the pen for annotation tools, or use the calculator and GeoGebra directly from the banner.
+- Select GeoGebra to see the available models for the current page. Try a solid in Remove, drag a point in Circle theorems or compare matrix transformations in Further Maths. The live tools need an internet connection.
+- IGCSE lessons link to Shell, Remove and Hundred. Return home for A Level. Worked examples pair each calculation with a reason, and more worksheet answers appear on the original page.
+- On slide 50 of Pure Mathematics Year 1, Chapter 2, select the million-dollar prize to play The Quiet Job.
+
 ## Luisa v1.49
 
 - In Hundred Further Maths, turn the radius of a unit circle to trace sine, cosine and tangent. Compare two curves or pause at an angle where tangent is undefined.

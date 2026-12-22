@@ -65,7 +65,7 @@ class ReleaseReportTests(unittest.TestCase):
         for name in ('app-navigation.js','courses/course-header.css','courses/style.css','courses/app.js',
                      'courses/access.js','courses/igcse-topics.js','student_server/igcse.py', 'student_server/app.py',
                      'courses/index.html','courses/schemes.js','student_server/randomiser-client.js',
-                     'vendor/fonts/test.woff2',
+                     'vendor/fonts/test.woff2','resources/models/menu.js',
                      'scripts/luisa.py','scripts/owner-wheel.js','slide-ink.js','slide-ink.css',
                      'slide-ink-geometry.js','slide-toolbar.css','courses/studio.js','courses/studio.css',
                      'vendor/katex.min.js','vendor/katex.min.css',item['slides']):
@@ -74,7 +74,7 @@ class ReleaseReportTests(unittest.TestCase):
             path.write_text('fixture')
         digest=report.resource_digest(self.root,item,'slides')
         self.assertTrue(digest)
-        for name in (item['slides'],'courses/studio.js','vendor/fonts/test.woff2','student_server/randomiser-client.js'):
+        for name in (item['slides'],'courses/studio.js','vendor/fonts/test.woff2','resources/models/menu.js','student_server/randomiser-client.js'):
             path=self.root/name
             path.write_text('changed')
             self.assertNotEqual(digest,report.resource_digest(self.root,item,'slides'))

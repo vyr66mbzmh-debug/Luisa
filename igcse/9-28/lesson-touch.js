@@ -11,6 +11,7 @@
   });
   region.style.touchAction = 'pan-y pinch-zoom';
   region.tabIndex = -1;
+  window.LUISA_NAVIGATION.focusLesson(region);
   // Once a slide control fires, Space should continue the teaching sequence.
   // Capture before its listener stops propagation; move focus after that listener.
   const returnFocus = event => {
@@ -26,7 +27,11 @@
   for (const id of ['previous', 'next', 'next-step', 'reset']) {
     document.getElementById(id)?.addEventListener('click', () => region.focus({preventScroll:true}));
   }
-  let wheelDistance = 0, wheelUsed = false, lastWheel = -Infinity;
+  // Keep a single gesture across questions, controls and embedded activities.
+  const pageWheel = window.LUISA_NAVIGATION.pageSwipe(direction => {
+    document.getElementById(direction > 0 ? 'next' : 'previous').click();
+  });
+  document.addEventListener('wheel', pageWheel, {capture:true, passive:false});
   function wireGestures(region, view, extraControls = '') {
     const controls = extraControls + 'td:has([data-slot]), [data-slot], button, a, input, select, textarea, summary, [role="button"], [contenteditable="true"]';
     let start;
@@ -73,25 +78,9 @@
       if (!event.defaultPrevented && !onControl(event) && view.getSelection()?.isCollapsed) document.getElementById('next-step').click();
     });
 
-    // A horizontal wheel gesture can continue delivering momentum after navigation.
-    region.addEventListener('wheel', event => {
-      const now = performance.now();
-      if (now - lastWheel > 250) {
-        wheelDistance = 0;
-        wheelUsed = false;
-      }
-      lastWheel = now;
-      if (blocksSwipe(event) || event.ctrlKey || Math.abs(event.deltaX) <= 1.5 * Math.abs(event.deltaY)) return;
-      if (!event.cancelable) return;
-      event.preventDefault();
-      if (wheelUsed) return;
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? region.clientWidth : 1;
-      wheelDistance += event.deltaX * unit;
-      if (Math.abs(wheelDistance) >= 45) {
-        wheelUsed = true;
-        document.getElementById(wheelDistance > 0 ? 'next' : 'previous').click();
-      }
-    }, { passive: false });
+    if (view !== window) {
+      view.document.addEventListener('wheel', pageWheel, {capture:true, passive:false});
+    }
 
     region.addEventListener('touchstart', event => {
       start = !blocksSwipe(event) && event.touches.length === 1 ? event.changedTouches[0] : null;

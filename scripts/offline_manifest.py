@@ -41,7 +41,7 @@ def generate(root, entries, version):
         practice_files.setdefault(key, set()).add(question['dataPath'])
         practice_counts[key] = practice_counts.get(key, 0) + 1
     shared = {n for n in entries if (len(Path(n).parts)==1 and Path(n).suffix in {'.html','.js','.css','.webmanifest'}) or n in {'exam-catalogue.json','pmt-catalogue.json','madas-catalogue.json','im-catalogue.json','old-spec-catalogue.json','textbook-catalogue.json','practice-catalogue.json','release.json','version-history.json'} or n.startswith('vendor/') or n.startswith('assets/luisa/') or (n.startswith('resources/') and (Path(n).suffix in {'.js','.css'} or Path(n).name=='index.json'))}
-    shared.update(n for n in entries if n.startswith(('courses/', 'igcse/')))
+    shared.update(n for n in entries if n.startswith(('courses/', 'igcse/', 'resources/models/')))
     # This Extensions lesson has no course chapter pack of its own.
     shared.update(n for n in entries if n.startswith('resources/teaching/v003/encryption/'))
     shared.discard('sw.js')
@@ -154,6 +154,8 @@ def generate(root, entries, version):
             if tc.get('slides'):
                 viewer=urlsplit(tc['slides']).path
                 if viewer=='lesson-viewer.html' or viewer=='pure1-native-viewer.html':
+                    if number == 2:
+                        files.update(n for n in entries if n.startswith('resources/quiet-job/'))
                     base='resources/pure-year-1/v11/';assetbase='resources/pure-year-1/native/'
                 elif viewer=='pure2-lesson-viewer.html' or (viewer in {'v025-lesson-viewer.html','v026-lesson-viewer.html','v027-lesson-viewer.html'} and tk=='maths-pure-year-2'):
                     base=assetbase='resources/pure-year-2/v12/'

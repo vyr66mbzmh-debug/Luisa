@@ -1,5 +1,10 @@
 // Prepare source controls for both the teaching slide and its print rendering.
 (function (root) {
+  if (root.document?.currentScript?.src && !document.documentElement.dataset.year) {
+    const menu = document.createElement('script');
+    menu.src = new URL('resources/models/menu.js',document.currentScript.src);
+    document.head.append(menu);
+  }
   function cleanLabel(value) {
     const clean = value.trim().replace(/^\?\s*/, '').replace(/^((?:\d+[a-z]?|[a-z](?:\([ivx]+\))?|\([ivx]+\)))\s*\?$/i, '$1');
     return value.includes('?') && /^[A-Z]$/.test(clean) ? clean.toLowerCase() : clean;
@@ -318,6 +323,7 @@
   }
 
   function updateToolbar(slide, total, number = slide.sourceSlide) {
+    root.LuisaCurrentSlide = () => slide;
     const heading = document.getElementById('lesson-title');
     const extension = slide.extension || /^Extension\b/i.test(slide.title);
     heading.classList.toggle('extension', Boolean(extension));

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -10112,16 +10112,17 @@
     {
       "id": "IGC-313-01",
       "scope": "Luisa v1.49 · Bug in the Extensions banner and other course banners",
-      "requirement": "Keep the four year and course shortcuts in the banner. Preserve the question, resource and paper libraries.",
+      "requirement": "Keep four shortcuts on Extensions and the other course banners. Within IGCSE use the three year links specified in P150-01. Preserve the question, resource and paper libraries.",
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
       "implementation": "implemented",
-      "verification": "partially_checked",
+      "verification": "verified_local",
       "acceptance": [
-        "Keep the four year and course shortcuts in the banner. Preserve the question, resource and paper libraries."
+        "Keep four shortcuts on Extensions and the other course banners. Within IGCSE use the three year links specified in P150-01. Preserve the question, resource and paper libraries."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10131,12 +10132,13 @@
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
       "implementation": "implemented",
-      "verification": "partially_checked",
+      "verification": "verified_local",
       "acceptance": [
         "Display all 13 cover topic lists in order, including 04 and 05, without clipping."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10146,12 +10148,13 @@
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
       "implementation": "implemented",
-      "verification": "partially_checked",
+      "verification": "verified_local",
       "acceptance": [
         "Search by number or topic directly from the heading. Keep every link in sync."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10160,13 +10163,14 @@
       "requirement": "Select printed parts independently. Show original artwork, gold marks, red codes, matching criteria and only revealed original rows. Reset on question change.",
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
-      "implementation": "in_progress",
-      "verification": "partially_checked",
+      "implementation": "implemented",
+      "verification": "verified_local",
       "acceptance": [
         "Select printed parts independently. Show original artwork, gold marks, red codes, matching criteria and only revealed original rows. Reset on question change."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10176,12 +10180,13 @@
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
       "implementation": "implemented",
-      "verification": "partially_checked",
+      "verification": "verified_local",
       "acceptance": [
         "Match the Resources framing, spacing, gold rule and logo with relevant controls on each page."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10196,7 +10201,8 @@
         "One horizontal gesture moves one page. Preserve vertical scroll, touch and keys. Record hardware evidence separately."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10206,13 +10212,14 @@
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
       "implementation": "implemented",
-      "verification": "partially_checked",
+      "verification": "verified_local",
       "acceptance": [
         "Check Bounds and Cosine Rule during focus, hover and selection. No lines over artwork.",
         "Keep hover, keyboard focus and active shading off the original worksheet in every topic. Selecting Cosine Rule (b) must leave (a) and (c) clear and clickable."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10222,12 +10229,13 @@
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
       "implementation": "implemented",
-      "verification": "partially_checked",
+      "verification": "verified_local",
       "acceptance": [
         "Compare readable instructions, maths, answers and working at normal and full sizes."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10237,12 +10245,13 @@
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
       "implementation": "implemented",
-      "verification": "partially_checked",
+      "verification": "verified_local",
       "acceptance": [
         "Start with squares, roots and the side roles. Use short, medium and long. Put the algebraic proof last."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10252,12 +10261,13 @@
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
       "implementation": "implemented",
-      "verification": "partially_checked",
+      "verification": "verified_local",
       "acceptance": [
         "Use 9w − 4 = 20 with adjacent explanations, a check and the matching attempt."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10266,14 +10276,15 @@
       "requirement": "Teach examples before general rules. Keep definitions, predictions and aligned notes. Review the 40 degree triangle. Centre the side names on their corresponding sides in both angle states and the worked booklet.",
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
-      "implementation": "in_progress",
-      "verification": "partially_checked",
+      "implementation": "implemented",
+      "verification": "verified_local",
       "acceptance": [
         "Teach examples before general rules. Keep definitions, predictions and aligned notes. Review the 40 degree triangle.",
         "Centre the side names on their corresponding sides in both angle states and the worked booklet."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10282,13 +10293,14 @@
       "requirement": "Fill the supplied diagrams, cells and working boxes at the step establishing each result. Keep earlier work until reset.",
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
-      "implementation": "in_progress",
-      "verification": "partially_checked",
+      "implementation": "implemented",
+      "verification": "verified_local",
       "acceptance": [
         "Fill the supplied diagrams, cells and working boxes at the step establishing each result. Keep earlier work until reset."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10297,13 +10309,14 @@
       "requirement": "Group compatible colours without cropping. Audit excessive gaps across all templates including Further Maths E15.7.",
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
-      "implementation": "in_progress",
-      "verification": "partially_checked",
+      "implementation": "implemented",
+      "verification": "verified_local",
       "acceptance": [
         "Group compatible colours without cropping. Audit excessive gaps across all templates including Further Maths E15.7."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10313,12 +10326,13 @@
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
       "implementation": "implemented",
-      "verification": "partially_checked",
+      "verification": "verified_local",
       "acceptance": [
         "Use the approved party example with two colours, legends, one-year strips and areas."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10328,12 +10342,13 @@
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
       "implementation": "implemented",
-      "verification": "partially_checked",
+      "verification": "verified_local",
       "acceptance": [
         "Teach both replacement modes. Centre fractions on stems and label endpoints with outcomes."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     },
     {
@@ -10343,12 +10358,118 @@
       "priority": "P1",
       "origin": "Owner classroom review · GitHub #313",
       "implementation": "implemented",
-      "verification": "partially_checked",
+      "verification": "verified_local",
       "acceptance": [
         "Use the approved rotating unit circle and three graphs. Test negative angles, asymptotes, reset and playback."
       ],
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/313",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
+      ]
+    },
+    {
+      "id": "P150-01",
+      "scope": "Luisa v1.50 · Cloudflare only",
+      "requirement": "Keep Shell, Remove and Hundred inside IGCSE. Retain A Level on the homepage.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #315",
+      "implementation": "implemented",
+      "verification": "verified_local",
+      "acceptance": [
+        "Keep Shell, Remove and Hundred inside IGCSE. Retain A Level on the homepage."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
+      ]
+    },
+    {
+      "id": "P150-02",
+      "scope": "Luisa v1.50 · Cloudflare only",
+      "requirement": "Restore larger classroom sizing across all 13 Hundred revision booklets, with the approved two-question reference.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #315",
+      "implementation": "implemented",
+      "verification": "verified_local",
+      "acceptance": [
+        "Restore larger classroom sizing across all 13 Hundred revision booklets, with the approved two-question reference."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
+      ]
+    },
+    {
+      "id": "P150-03",
+      "scope": "Luisa v1.50 · Cloudflare only",
+      "requirement": "Search by booklet, topic, skill, aliases, partial terms and typos. Group by booklet and section. Keyboard and click links to each printed question by stable ID with answers hidden. Verify all destinations.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #315",
+      "implementation": "implemented",
+      "verification": "verified_local",
+      "acceptance": [
+        "Search by booklet, topic, skill, aliases, partial terms and typos. Group by booklet and section. Keyboard and click links to each printed question by stable ID with answers hidden. Verify all destinations."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
+      ]
+    },
+    {
+      "id": "P150-04",
+      "scope": "Luisa v1.50 · Cloudflare only",
+      "requirement": "Add the lesson tools to revision, including pen-only expansion, calculator and GeoGebra. Verify navigation, annotations and role handling.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #315",
+      "implementation": "implemented",
+      "verification": "verified_local",
+      "acceptance": [
+        "Add the lesson tools to revision, including pen-only expansion, calculator and GeoGebra. Verify navigation, annotations and role handling."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
+      ]
+    },
+    {
+      "id": "P150-05",
+      "scope": "Luisa v1.50 · Cloudflare only",
+      "requirement": "Offer on-demand mathematical constructions by visible question from one GeoGebra logo across IGCSE, Further Maths, revision and A Level. Preserve embedded work. Blank last. Inventory source correspondence, model behaviour, offline dependencies and gaps.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #315",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Offer on-demand mathematical constructions by visible question from one GeoGebra logo across IGCSE, Further Maths, revision and A Level. Preserve embedded work. Blank last. Inventory source correspondence, model behaviour, offline dependencies and gaps."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
+      ]
+    },
+    {
+      "id": "P150-06",
+      "scope": "Luisa v1.50 · Cloudflare only",
+      "requirement": "Integrate the approved 23-second Quiet Job with Peel on Pure 1 chapter 2 slide 50. Confirm cue, ending, reset, replay, mute and navigation.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #315",
+      "implementation": "implemented",
+      "verification": "verified_local",
+      "acceptance": [
+        "Integrate the approved 23-second Quiet Job with Peel on Pure 1 chapter 2 slide 50. Confirm cue, ending, reset, replay, mute and navigation."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
+      ]
+    },
+    {
+      "id": "P150-07",
+      "scope": "Luisa v1.50 · Cloudflare only",
+      "requirement": "Reconcile all 16 items from #313, including full revision maths and visual checks, topic theory and pupil notes, worksheet answers and drawings at every step, and normal and Full layouts. Provide per-resource evidence and report all gaps before publication. No silent deferrals. Track hosts independently.",
+      "priority": "P1",
+      "origin": "Owner classroom review · GitHub #315",
+      "implementation": "implemented",
+      "verification": "partially_checked",
+      "acceptance": [
+        "Reconcile all 16 items from #313, including full revision maths and visual checks, topic theory and pupil notes, worksheet answers and drawings at every step, and normal and Full layouts. Provide per-resource evidence and report all gaps before publication. No silent deferrals. Track hosts independently."
+      ],
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/315"
       ]
     }
   ]

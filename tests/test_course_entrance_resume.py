@@ -197,6 +197,32 @@ class CourseEntrance(unittest.TestCase):
         page.click('#pupil')
         self.assertEqual(page.locator('#slide-select option:checked').inner_text(), title)
 
+    def test_metric_speed_table_respects_printed_givens(self):
+        page = self.browser.new_page()
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/10-11/?practice=3.10.20')
+        page.wait_for_selector('.pick[data-q="1"]')
+        values = page.locator('.data-crop .drawn .in-answer')
+        first = page.locator('.pick[data-q="1"]')
+        for expected in ([], ['1500 m'], ['1500 m', '25 m']):
+            first.click()
+            self.assertEqual(values.all_text_contents(), expected)
+        page.click('#all')
+        self.assertEqual(values.count(), 11)
+        self.assertEqual(values.all_text_contents().count('1 hour'), 1)
+        if page.locator('#view').inner_text() == 'Full':
+            page.click('#view')
+        page.click('#all')
+        self.assertEqual(values.count(), 22)
+        self.assertEqual(values.all_text_contents(), [
+            '1500 m', '25 m', '45000 m', '750 m', '12.5 m',
+            '126000 m', '1 hour', '2100 m', '1 minute', '35 m', '1 second',
+            '9000 m', '9 km', '1800 m', '108000 m', '108 km',
+            '450 m', '1 minute', '27000 m', '1 hour', '27 km', '1 hour',
+        ])
+        page.click('#clear')
+        self.assertEqual(values.count(), 0)
+
     def test_frequency_tables_reveal_only_the_blank_cells(self):
         page = self.browser.new_page()
         self.addCleanup(page.close)
@@ -287,17 +313,220 @@ class CourseEntrance(unittest.TestCase):
                 page.click('#clear')
                 self.assertEqual(page.locator('.counter').inner_text(), f'0 / {steps}')
 
+    def test_question_models_and_blank_option(self):
+        page = self.browser.new_page(service_workers='block', has_touch=True)
+        self.addCleanup(page.close)
+        page.route('https://www.geogebra.org/**', lambda route: route.abort())
+        page.goto(self.base + 'igcse/11-9/?anchor=3:band0')
+        page.wait_for_selector('.pick[data-q="1"]')
+        page.locator('.pick[data-q="1"]').click()
+        before = page.locator('main').inner_text()
+        trigger = page.locator('a[href*="geogebra.org/classic"]').first
+        trigger.press('ArrowDown')
+        panel = page.locator('.luisa-model-menu')
+        panel.locator('button').first.wait_for()
+        self.assertIn('(b)', panel.locator('button.selected').inner_text())
+        self.assertIn('Open blank GeoGebra', panel.get_by_role('menuitem').last.inner_text())
+        self.assertEqual(panel.locator('a').get_attribute('target'), '_blank')
+        page.keyboard.press('Enter')
+        frame = page.frame_locator('dialog.luisa-construction iframe')
+        frame.locator('#controls input').first.wait_for()
+        self.assertEqual(frame.locator('#controls input').evaluate_all('a=>a.map(e=>e.valueAsNumber)'), [15,11,32])
+        frame.locator('#close').tap()
+        self.assertEqual(page.locator('main').inner_text(), before)
+        trigger.tap()
+        panel.locator('button').first.wait_for()
+        page.keyboard.press('Escape')
+        self.assertEqual(panel.count(), 0)
+        page.context.route('https://www.geogebra.org/classic*', lambda route: route.fulfill(body='Classic'))
+        trigger.tap()
+        with page.expect_popup(timeout=5000) as popup:
+            panel.locator('a').tap()
+        self.assertIn('www.geogebra.org/classic', popup.value.url)
+        popup.value.close()
+        self.assertEqual(panel.count(), 0)
+        self.assertEqual(page.locator('main').inner_text(), before)
+        page.goto(self.base + 'igcse/9-13/')
+        out = page.evaluate(r"""async () => {
+            const {models}=await import('/resources/models/catalogue.js');
+            const {curve}=await import('/resources/models/functions.js');
+            const revision={number:'15',maths:['y=-\\frac2x','y=5-x^2','y=-2x^3']};
+            const items=models({revision});
+            const source={slide:{title:'Graphs',shapes:[
+                {transcription:{tex:'\\textbf{2(a)}\\quad \\[y=x^3+1\\]'}},
+                {answerFor:'a',transcription:{tex:'y=x+2'}}
+            ]}};
+            const lines=models({line:[['x',2],['y',-2.5],['m',1],['m',-1]].map((axis,i)=>({task:{axis},label:String(i+1)}))});
+            return [lines.map(m=>m.abc||[m.kind,m.dir,m.value]),items.map(m=>m.label),curve(items[0].source).at(2),items[1].abc,
+                curve(items[2].source).at(-2),models(source).map(q=>q.label),
+                curve('x+Delete(A)'),curve('x+y'),curve('\\frac{x^2}{x+1}').at(2)];
+        }""")
+        self.assertEqual(out, [[['axis','x',2],['axis','y',-2.5],[0,1,0],[0,-1,0]],['Question 15'] * 3, -1, [-1,0,5], 16, ['Question 2(a)'], None, None, 4/3])
+
+    def test_contained_green_crop_keeps_its_bookmark(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/11-50/?anchor=6:band4')
+        page.wait_for_function('window.LuisaModelPage?.().s.page===6')
+        self.assertEqual(page.locator('#colours button').all_text_contents(), ['Red','Amber','Green','Purple'])
+        self.assertEqual(page.evaluate('LuisaModelPage().targets.map(t=>t.label)'), ['(h)','(i)','(j)'])
+        page.locator('#all').click()
+        self.assertIn('2.7', page.locator('main').inner_text())
+
+    def test_decimal_is_not_a_question_number(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/10-16/')
+        data = page.evaluate("""async () => {
+            const {models}=await import('/resources/models/catalogue.js');
+            const targets=['0.06x=1.5','1.0035x=291015','6.5-5x=2.5x-4'].map((text,idx)=>
+              ({idx,label:'(d)',colour:'red',work:['$'+text+'$']}));
+            return models({ig:{code:'10-16',s:{original:true,p:{}},targets}}).map(q=>[q.label,q.abc]);
+        }""")
+        self.assertEqual(data,[['Red  (d)',[0,.06,-1.5]],['Red  (d)',[0,1.0035,-291015]],['Red  (d)',[0,-7.5,10.5]]])
+
+    def test_gradient_units_rounding_and_cosine_sources(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.route('https://www.geogebra.org/**', lambda r: r.abort())
+        page.goto(self.base + 'resources/models/index.html')
+        data = page.evaluate(r"""async () => {
+            const {models}=await import('./catalogue.js');
+            const {plotStudy}=await import('./studies.js');
+            function worksheet(sheet,idx,work=[]){
+              return models({ig:{code:'11-9',s:{original:true,p:{sheet}},targets:[{idx,label:'(a)',work}]}})[0];
+            }
+            const answer=(q,show=true)=>{
+              let results=[];
+              plotStudy(q,{api:{setCoordSystem(){}},obj(){},pt(){},show,fmt:n=>n,stats:r=>results=r});
+              return results.map(r=>r[1]);
+            };
+            const topic=(code,title)=>models({ig:{code,s:{d:{title},p:{title}},targets:[]}})[0];
+            if(answer(topic('fm-10-28','Count by stages'))[0]!==12||
+               answer(topic('9-23','Area of a Trapezium'))[0]!==20||
+               topic('9-23','Angles and parallel lines').type!=='angles'||
+               topic('10-11','Speed and average speed').type!=='direct'||
+               topic('9-9','Simplifying index expressions').type!=='powers'||
+               topic('fm-10-41','Exponential functions').type!=='exponential'||
+               topic('fm-10-41','Completing the square').abc[0]!==1)throw Error('Teaching illustration topic');
+            const angle=worksheet('3.9.06-1.svg',5,['$\\cos m=\\frac{7^2+6^2-8^2}{2\\times 7\\times 6}$']);
+            const line=models({line:[{label:'12',task:{set:17,ask:'$(-5,-2.5)$ and $(5,-6.5)$',steps:['']}}]})[0];
+            const volume=worksheet('3.10.06-1.svg',0);
+            const signed=worksheet('1.10.09-1.svg',0);
+            const motion=models({revision:{number:12,topic:'Calculus',maths:['s=t^3-5t^2-8t+3'],skills:['Velocity']}})[0];
+            if(!motion.time||motion.source!=='y=x^3-5x^2-8x+3')throw Error('Displacement expression');
+            const wait=models({slide:{id:'fs1-03-23',chapter:3,sourceSlide:23,shapes:[]}})[0];
+            window.postMessage({luisaModel:{result:{out:[angle]},i:0,d:{title:'Cosine rule'}}},location.origin);
+            return [angle.sides,angle.angleUnknown,answer(line),answer(volume),answer(signed),
+                    answer(worksheet('1.9.01-1.svg',0)),answer(volume,false),answer(wait)[0],
+                    answer(worksheet('1.9.01-1.svg',27))[2],answer({...wait,values:[.9,1]})[1]];
+        }""")
+        self.assertEqual(data, [[7,6,8],True,[-4,10,-.4],[500],[-10],['9','10','10'],[],12,'1.00','1e-24'])
+        field = page.locator('#controls input')
+        field.wait_for(state='attached')
+        self.assertEqual(field.get_attribute('aria-label'), 'Side BC')
+        self.assertEqual(field.input_value(), '8')
+
+    def test_source_model_regressions(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.route('https://www.geogebra.org/**', lambda r: r.abort())
+        page.goto(self.base + 'resources/models/index.html')
+        result = page.evaluate(r"""async () => {
+            const {models}=await import('./catalogue.js');
+            const {plotStudy}=await import('./studies.js');
+            const get=(id,topic='',maths=[])=>models({revision:{id,topic,number:1,maths}})[0];
+            const targets=Array.from({length:27},(_,idx)=>({idx,label:String(idx)}));
+            const rows=models({ig:{code:'9-9',s:{original:true,p:{sheet:'1.6.21-1.svg'}},targets}});
+            const solutions=rows.map(m=>{
+              let x;
+              plotStudy(m,{api:{setCoordSystem(){}},obj(){},pt(){},fmt:n=>n,show:true,stats:r=>x=r[1][1]});
+              return x;
+            });
+            const names=['24','27','28'].map(id=>get('B08-2-'+id).labels);
+            const offsets=get('B01-4-12','Angles',['line','(Q)+(2.7,0.28)']);
+            const set=get('B11-2-02','Venn diagrams',['\\{1,2,3,4,5\\}']);
+            const ig=(code,s)=>models({ig:{code,s,targets:[]}})[0];
+            const tan=ig('fm-11-38',{p:{ref:'E15.7',qs:[['7. Write down three angles']] ,start:6},ids:[0]});
+            const party=ig('10-26',{p:{},d:{interactive:true,title:'Pablo’s party'}});
+            const solid=get('B11-1-25');
+            window.postMessage({luisaModel:{result:{out:[solid]},i:0,d:{title:'Thickness'}}},location.origin);
+            return [solutions,names,get('B08-2-28').values,offsets.type,set.type,tan.wave,tan.label,tan.angle,party.bins,solid.dims[1]];
+        }""")
+        expected = [6,6,-3,-2,5,4,.5,.25,1/3,-.5,-1/3,-1,1,3,2,-3,-3,2,1.5,2/3,-1.5,1.5,-1.5,-4/3,.5,7/3,-3.5]
+        self.assertEqual(len(result[0]), len(expected))
+        for x, target in zip(result[0], expected):
+            self.assertAlmostEqual(x, target)
+        self.assertEqual(result[1:3], [['OA','ABD','ABC'],[-2,10,-5.4,4,4,-5]])
+        self.assertNotEqual(result[3], 'points')
+        self.assertNotEqual(result[4], 'sequence')
+        self.assertEqual(result[5:9], ['tan','Question 7',132,[[15,20,15],[20,50,15]]])
+        field = page.locator('#controls input[aria-label^="Thickness"]')
+        field.wait_for(state='attached',timeout=5000)
+        self.assertFalse(field.is_visible())
+        self.assertAlmostEqual(field.evaluate('e=>{e.stepUp();e.stepDown();return +e.value}'),result[9])
+
+    def test_model_answers_wait_for_explicit_reveal(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.route('https://www.geogebra.org/**', lambda r: r.abort())
+        page.goto(self.base + 'resources/models/index.html')
+        examples = page.evaluate("""async () => {
+            const {models}=await import('./catalogue.js');
+            const worksheet=(code,page,idx)=>models({ig:{code,s:{page,original:true},targets:[{idx,label:'(a)'}]}})[0];
+            const qs=[['No diagrams have been drawn to scale.\\n1.(a) Find YC.']];
+            const [yc]=models({ig:{code:'11-28',s:{page:13,p:{qs},ids:[0]},targets:[]}});
+            const out=[worksheet('10-14',10,3),worksheet('11-28',6,1),worksheet('fm-11-18',15,0),
+                ...models({revision:{number:'2',topic:'Algebra',maths:['(x+2)(x-5)','5x+2y=10']}})];
+            window.postMessage({luisaModel:{result:{out},i:0,d:{title:'Example'}}},location.origin);
+            return [yc.data,out[3].desc,out[4].rearranged,worksheet('10-14',2,2).printedSide];
+        }""")
+        self.assertEqual(examples, [['tangents',8,17], '(x+2)(x−5)', True, 8.7])
+        page.wait_for_selector('#choices select')
+        for i in range(5):
+            page.select_option('#choices select', str(i))
+            for _ in range(2):
+                self.assertEqual(page.locator('#controls input:visible').count(), 0)
+                self.assertEqual(page.locator('#answer').text_content(), '')
+                page.click('#reveal')
+                self.assertGreater(page.locator('#controls input:visible').count(), 0)
+                if i == 4:
+                    self.assertIn('make y the subject', page.locator('#equation').inner_text())
+                page.click('#reset')
+
+    def test_worked_prediction_steps_before_summary(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/9-9/?slide=0')
+        page.wait_for_selector('#slide-select option', state='attached')
+        position = page.locator('#slide-select option').evaluate_all(
+            "a=>a.findIndex(e=>e.text.includes('Division and brackets')&&e.text.includes('Theory'))")
+        self.assertGreaterEqual(position, 0)
+        page.select_option('#slide-select', index=position)
+        page.click('#clear')
+        rows = page.locator('.paired-step:visible')
+        self.assertEqual(rows.count(), 0)
+        for i in range(1, 4):
+            page.click('#next-step')
+            self.assertEqual(rows.count(), i)
+            self.assertEqual(rows.nth(i-1).locator('div').first.locator('.katex').count(), 1)
+            self.assertEqual(page.locator('.teach-list li:not(.pending)').count(), 0)
+        page.click('#all')
+        self.assertGreater(page.locator('.teach-list li:not(.pending)').count(), 0)
+        page.click('#clear')
+        self.assertEqual(rows.count(), 0)
+
     def test_course_tabs_and_wheel_momentum(self):
         page = self.browser.new_page(service_workers='block')
         self.addCleanup(page.close)
-        links = ['#year9', '#year10', '#year11', 'teaching-chapters.html']
+        links = ['#year9', '#year10', '#year11']
         for topic in ('9-28', '9-13', 'fm-11-38', 'rev-01'):
             with self.subTest(topic=topic):
                 page.goto(self.base + f'igcse/{topic}/index.html')
                 selector = '#question' if topic.startswith('rev-') else '#slide-select'
                 page.wait_for_selector(selector + ' option', state='attached', timeout=10000)
                 tabs = page.locator('header nav[aria-label="Courses"] a')
-                self.assertEqual(tabs.all_text_contents(), ['Shell', 'Remove', 'Hundred', 'A Level'])
+                self.assertEqual(tabs.all_text_contents(), ['Shell', 'Remove', 'Hundred'])
                 self.assertEqual(tabs.evaluate_all('a=>a.map(x=>x.href)'), [self.base + link for link in links])
                 self.assertEqual(page.locator('header nav[aria-label="Courses"] a[aria-current]').count(), 1)
                 for width in (1280, 820, 390, 320):
@@ -319,6 +548,61 @@ class CourseEntrance(unittest.TestCase):
                 swipe(-1, 0)
                 swipe(1, 1)
                 swipe(-1, 0)
+
+    def test_swipe_before_first_click(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        for topic in ('9-13', '11-9/?anchor=3:band0', '9-28', 'rev-08'):
+            with self.subTest(topic=topic):
+                page.goto(self.base+'igcse/'+topic+('' if '?' in topic else '/index.html'))
+                region = {'9-28':'#slide-region','rev-08':'#revision-board'}.get(topic,'#slide-content')
+                selector = '#question' if topic=='rev-08' else '#slide-select'
+                page.wait_for_function('s=>document.activeElement.matches(s)', arg=region, timeout=5000)
+                page.mouse.move(430, 360)
+                for dx, wanted in [(100,1),(-100,0),(-100,-1)]:
+                    if dx==100:
+                        start = page.locator(selector).evaluate('e=>e.selectedIndex')
+                    page.mouse.wheel(dx,0)
+                    page.wait_for_timeout(340)
+                    self.assertEqual(page.locator(selector).evaluate('e=>e.selectedIndex'),max(0,start+wanted))
+
+    def test_new_mouse_contact_during_momentum(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/9-13/')
+        turns = page.evaluate("""()=>{
+          const turns=[],handle=LUISA_NAVIGATION.pageSwipe(d=>turns.push(d));
+          const run=(t,values)=>values.forEach((deltaX,i)=>handle({
+            deltaX,deltaY:0,deltaMode:0,timeStamp:t+i*16,cancelable:false
+          }));
+          run(10,[1,33,74,145,144,190,21,29,58,64,66,66,64,61,69,65,60,54,49,45,41,38,35,32]);
+          run(405,[2,34,98,179,234,160,113,204,210,206,198,189,180,173,164,156,147,139]);
+          run(712,[3,38,113,219,170,129,200,204,200,193,183,175,166,159,150,143,135]);
+          run(1000,[-1,-11,-45,-80,-60,-30,-19,-10,-4,-2,-1]);
+          return turns;
+        }""")
+        self.assertEqual(turns,[1,1,1,-1])
+
+    def test_swipe_over_controls_and_non_cancelable_momentum(self):
+        page = self.browser.new_page(service_workers='block')
+        self.addCleanup(page.close)
+        for topic in ('9-28','9-13','rev-01'):
+            with self.subTest(topic=topic):
+                page.goto(self.base + 'igcse/' + topic + '/index.html')
+                target = '#question' if topic == 'rev-01' else '#slide-select'
+                page.wait_for_selector(target + ' option', state='attached')
+                result = page.evaluate("""selector=>{
+                    const control=document.querySelector(selector);
+                    const start=control.selectedIndex;
+                    const send=(deltaX, cancelable)=>control.dispatchEvent(
+                        new WheelEvent('wheel',{deltaX,cancelable,bubbles:true}));
+                    control.addEventListener('wheel',e=>e.stopPropagation());
+                    const cancelled=!send(12,true);
+                    send(38,false);
+                    send(85,false);
+                    return [cancelled,control.selectedIndex-start];
+                }""",target)
+                self.assertEqual(result,[True,1])
 
     def test_a_level_fallback_respects_account_access(self):
         html = (ROOT / 'courses/index.html').read_text()
@@ -513,3 +797,117 @@ class CourseEntrance(unittest.TestCase):
                         self.assertTrue(choice.locator('.in-answer').is_visible())
                         choice.tap()
                         self.assertIn('protractor reading', pad.inner_text())
+
+    def test_original_grid_builds_one_vector_at_a_time(self):
+        page = self.browser.new_page(viewport={'width': 1366, 'height': 768}, has_touch=True)
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/11-41/?practice=3.13.01')
+        page.click('#clear')
+        page.evaluate('document.fonts.ready')
+        crop = page.locator('.data-crop')
+        source = crop.locator('img').get_attribute('src')
+        first = crop.locator('.hit-area[data-q="0"]')
+        ink = crop.locator('.worksheet-ink[data-target="0"] path')
+        self.assertEqual(ink.count(), 0)
+        first.tap()
+        self.assertEqual(ink.count(), 1)
+        self.assertEqual(ink.first.get_attribute('d'), 'M56 294L251 294')
+        first.tap()
+        self.assertEqual(ink.count(), 2)
+        self.assertEqual(ink.last.get_attribute('d'), 'M251 294L251 177')
+        page.click('#view')
+        page.set_viewport_size({'width': 1120, 'height': 1450})
+        self.assertEqual(ink.count(), 2)
+        first.tap()
+        self.assertEqual(ink.count(), 4)
+        bounds = crop.bounding_box()
+        first.tap()
+        self.assertEqual(crop.bounding_box(), bounds)
+        crop.locator('.hit-area[data-q="1"]').tap()
+        self.assertEqual(ink.count(), 4)
+        page.click('#all')
+        self.assertEqual(crop.locator('.worksheet-ink').count(), 15)
+        page.click('#clear')
+        self.assertEqual(crop.locator('.worksheet-ink').count(), 0)
+        self.assertEqual(crop.locator('img').get_attribute('src'), source)
+
+    def test_further_maths_working_tracks_the_question_on_resize(self):
+        page = self.browser.new_page(viewport={'width': 1120, 'height': 1450})
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/fm-11-13/?page=16')
+        page.evaluate('document.fonts.ready')
+        for width, height in [(1120, 1450), (1366, 768), (1093, 614)]:
+            page.set_viewport_size({'width': width, 'height': height})
+            page.wait_for_function("""() => {
+              const q = document.querySelector('.question svg.source').getBoundingClientRect();
+              const a = document.querySelector('.question svg.record').getBoundingClientRect();
+              return a.top >= q.bottom && a.top - q.bottom <= 20;
+            }""")
+            page.click('#clear')
+            start = page.locator('svg.source').bounding_box()
+            page.keyboard.press('Space')
+            page.click('#all')
+            self.assertEqual(page.locator('svg.source').bounding_box(), start)
+            self.assertTrue(page.locator('main .question,main .work .body').evaluate_all(
+                'xs => xs.every(x => x.scrollHeight <= x.clientHeight + 2)'))
+
+    def test_original_full_follows_selected_colour_and_skips_repeated_groups(self):
+        page = self.browser.new_page(viewport={'width': 1366, 'height': 720}, has_touch=True)
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/9-21/?page=3')
+        page.evaluate('document.fonts.ready')
+        view = page.locator('#view')
+        question = page.locator('.pick[data-q="14"]')
+        selected = page.locator('#slide-select option:checked')
+        self.assertEqual(question.count(), 0)
+        view.tap()
+        self.assertEqual(page.locator('.pick').count(), 16)
+        question.tap()
+        step = page.locator('.scratchpad .step').first
+        answer = step.inner_text()
+        view.tap()
+        self.assertTrue(question.is_visible())
+        self.assertEqual(step.inner_text(), answer)
+        self.assertEqual(page.locator('.pick').count(), 8)
+        view.tap()
+        page.keyboard.press('ArrowLeft')
+        self.assertTrue(selected.inner_text().startswith('p. 2 '))
+        self.assertEqual(view.inner_text(), 'Band')
+        page.evaluate("""()=>{
+          const main=document.querySelector('main');
+          const contact=x=>new Touch({identifier:1,target:main,clientX:x,clientY:180});
+          main.dispatchEvent(new TouchEvent('touchstart',{touches:[contact(350)]}));
+          main.dispatchEvent(new TouchEvent('touchend',{changedTouches:[contact(150)]}));
+        }""")
+        self.assertTrue(selected.inner_text().startswith('p. 3 '))
+        self.assertEqual(page.locator('.pick').count(), 16)
+        self.assertEqual(question.get_attribute('aria-pressed'), 'true')
+        self.assertEqual(step.inner_text(), answer)
+        page.click('#clear')
+        self.assertEqual(page.locator('.scratchpad .step').count(), 0)
+
+    def test_original_scale_designs_keep_the_reference_and_true_aspect(self):
+        page = self.browser.new_page(viewport={'width': 1366, 'height': 768})
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/9-33/?practice=3.12.11')
+        page.evaluate('document.fonts.ready')
+        image = page.locator('.data-crop img')
+        source = image.get_attribute('src')
+        for part, count in [(0, 7), (1, 8)]:
+            pick = page.locator(f'.pick[data-q="{part}"]')
+            plan = page.locator(f'.worksheet-ink[data-target="{part}"]')
+            self.assertEqual(plan.count(), 0)
+            for objects in (0, 0, 4, count, count):
+                pick.click()
+                self.assertEqual(plan.locator('rect,circle').count(), objects)
+                self.assertEqual(image.get_attribute('src'), source)
+            aspect = plan.locator('path').first.evaluate('''path => {
+              const box = path.getBBox(), matrix = path.getScreenCTM();
+              return box.width * matrix.a / (box.height * matrix.d);
+            }''')
+            self.assertAlmostEqual(aspect, 19/16 if part == 0 else 18/25, places=3)
+        page.click('#all')
+        self.assertEqual(page.locator('.worksheet-ink').count(), 2)
+        page.click('#clear')
+        self.assertEqual(page.locator('.worksheet-ink').count(), 0)
+        self.assertEqual(image.get_attribute('src'), source)

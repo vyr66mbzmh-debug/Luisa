@@ -456,8 +456,6 @@ main .ex-lead svg{display:block;width:100%;height:31vh;max-height:none}
 .example .katex{font-size:1em}
 main.compact-source .box{background:white;justify-content:flex-start}
 main.compact-source .question,main.compact-source .work .body{display:flex;flex-direction:column;justify-content:flex-start;gap:.65em;overflow:auto}
-main.compact-source svg.record{margin-top:.5em!important;padding-top:.6em}
-main.compact-source .work svg.line{margin-bottom:.4em!important}
 @media(max-width:780px){main .example{font-size:18px;padding:1em}.ex-line>span:nth-child(4){grid-column:1/-1;margin:0}.ex-lines{grid-template-columns:auto auto 1fr;gap:.2em}}
 main .data-crop svg.worksheet-ink{position:absolute;inset:0;width:100%;height:100%;max-height:none;pointer-events:none;margin:0}
 
@@ -533,3 +531,71 @@ article:has(.investigation+.teaching) .model .fit svg.branch-tree{height:34mm}
 article .derivation svg.tree-working[viewBox$="532"]{max-height:26em}
 article:has(.example+.teaching+.example) .model:first-child .step{padding-left:10em;text-indent:-10em}
 article:has(.example+.teaching+.example) .model:first-child .step>.katex{text-indent:0}
+
+/* A worked line and its explanation are one reveal, in both editions. */
+.teaching .paired-step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7em;align-items:center}
+.teaching .paired-step>div:first-child{color:#086663}
+.teaching .paired-step>div+div{min-width:0;font-size:.9em;line-height:1.24}
+article .teaching .paired-step{border:0;padding:0;line-height:1.16;gap:.45em}
+article .teaching .paired-step>div+div{font-size:1em}
+article .teaching .check-lines{min-height:21mm}
+/* Annotations in the margins are anchored to the printed row, including
+   when switching between a single band and the complete source sheet. */
+.cropArea{position:relative}
+.row-notes{position:absolute;inset-inline:0;pointer-events:none}
+.margin-answer.left{left:0;width:var(--before)}
+.margin-answer.right{right:0;width:var(--after)}
+.margin-answer .in-answer{width:100%;white-space:normal;top:50%;bottom:auto;text-align:center;line-height:1.1;transform-origin:center;background:none}
+.margin-answer .in-answer b{font-size:.7em;color:var(--navy);font-style:normal}
+.margin-answer .katex{white-space:normal}
+main .original.narrow-full{gap:4px}
+main .original.narrow-full .answers:not(:has(.visual)){gap:2px;padding:1px 0}
+main .original.narrow-full .answers:not(:has(.visual)) .pick{font-size:13px;min-width:29px;min-height:26px;padding:0 2px}
+.margin-answer[hidden]{display:none}
+.margin-answer:not(:empty){pointer-events:auto;cursor:pointer}
+main .margin-answer>svg{width:100%;height:100%;max-height:none;margin:0}
+main .dice-tables{display:flex;gap:.85em;justify-content:center;align-items:start;margin:.6em 0;text-align:center}
+main .dice-tables>div{flex:1;min-width:0}
+main .dice-tables .katex{font-size:.9em}
+@media(max-height:670px){
+  main .question.multiple svg{max-height:24cqh}
+  main.wide-table{grid-template-rows:minmax(0,1fr) minmax(114px,26%)}
+}
+.drawn.box-working .dense .step{margin:.02em .04em;line-height:1.08}
+.drawn.box-working .dense .katex .mspace[style*="margin-right:1em"]{margin-right:.35em!important}
+.drawn.box-working .wrap,.drawn.box-working .wrap .katex{white-space:normal}
+
+/* A larger reading copy uses the existing working area. Keep its footprint
+   fixed even when a pupil opens an answer or changes the page. */
+main.has-source .scratch{position:relative;--read-size:clamp(20px,1.7vw,32px)}
+main.has-source .scratch .read-tools{display:flex;align-items:center;gap:8px;height:29px;flex:none;min-width:0}
+.read-tools h2{flex:1}
+.read-tools button,.read-tools output{font:600 14px system-ui;color:var(--navy)}
+.read-tools button{height:29px;border:1px solid #b3c7d6;background:white;border-radius:5px;padding:0 10px}
+.read-tools button:disabled{opacity:.55}
+.read-tools span{white-space:nowrap}
+.read-tools span:not([hidden]){margin-left:auto}
+main.has-source .scratch #read-answers:not([hidden]){position:absolute;inset:calc(clamp(8px,1.5vw,28px) + 49px) clamp(8px,1.5vw,28px) clamp(8px,1.5vw,28px);display:flex;flex-wrap:wrap;align-content:start;align-items:start;gap:6px}
+main.wide-table .scratch #read-answers:not([hidden]){inset:4px 1vw 4px 26%}
+main .read-entry{max-width:100%;min-width:0;font:var(--read-size)/1.27 Lesson,Georgia,serif;padding:3px 7px;gap:.5em;align-items:baseline;border:1px solid var(--line);border-left:5px solid var(--band);border-radius:4px;background:white;color:#ac1935;text-align:left}
+main .read-entry:not([hidden]){display:flex}
+.read-entry b{color:var(--navy);font-size:.76em;white-space:nowrap}
+.read-entry .calculation{color:var(--navy)}
+.read-entry>span{min-width:0;overflow-wrap:anywhere}
+.read-entry .katex{white-space:normal}
+.read-entry:hover,.read-tools button:enabled:hover{background:#f4f7f9}
+main.wide-table .scratch .read-tools{height:auto;flex-wrap:wrap;gap:4px}
+main.wide-table .scratch .read-tools button{white-space:nowrap}
+main.wide-table .scratch .read-tools span:not([hidden]){margin-left:0}
+main .read-entry.long-equality{flex-direction:column;align-items:start;gap:0;padding-inline:3px}
+main .read-entry.long-equality>span{max-width:100%}
+main .read-entry.long-equality .katex-html>.base{white-space:normal;display:inline}
+main .original .answers:has(.pick.visual.captioned:nth-child(5)){gap:3px}
+main .original .answers:has(.pick.visual.captioned:nth-child(5)) .pick.visual.captioned{flex-basis:31%;height:clamp(54px,10vh,124px)}
+@media(max-width:1150px){
+  .read-tools button{font-size:13px;padding:0 7px}
+}
+
+main .original .answers.intervals,main .original .answers.bearings{gap:3px;padding:2px 0}
+main .original .answers.intervals .pick.visual{flex-basis:19%;height:clamp(38px,6.3vh,68px)}
+main .original .answers.bearings .pick.visual{flex-basis:15%;height:clamp(58px,9.5vh,108px)}

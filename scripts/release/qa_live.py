@@ -255,7 +255,7 @@ def check_schemes(page, url, role):
         expect(page.locator('td a[href^="courses/pupils/"]')).to_have_count(expected if teaching else 2 * expected)
         expect(page.locator('td a[href$="/worked.pdf"]')).to_have_count(expected if teaching else 0)
         expect(page.locator('td a[href^="igcse/"][href$="/index.html"]')).to_have_count(expected if teaching else 0)
-        expect(page.locator('header .view-tabs a')).to_have_text(['Shell', 'Remove', 'Hundred', 'A Level'])
+        expect(page.locator('header .view-tabs a')).to_have_text(['Shell', 'Remove', 'Hundred'])
         expect(page.locator('header .view-tabs [aria-current=page]')).to_have_attribute('href', '#year' + str(year))
         expect(page.locator('main select,.teacher-login')).to_have_count(0)
         if teaching:
