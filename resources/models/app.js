@@ -162,7 +162,9 @@ function startScene(item){
 function toggleScene(){
  show=!show;
  if(custom(q.kind)){rev.textContent=show?'Hide features':'Show features';drawSoon()}
- if(q.kind==='solid'){rev.textContent=show?'Hide measures':'Show measures';drawSoon()}
+ if(q.kind==='solid'){
+  for(const row of controls.querySelectorAll('[data-derived]'))row.hidden=!show;
+  rev.textContent=show?'Hide measures':'Show measures';drawSoon()}
  if(q.kind==='matrix'){rev.textContent=show?'Hide working':'Show working';matrixStats()}
  if(q.kind==='power'){rev.textContent=show?'Hide lengths':'Show lengths';drawSoon()}
  if(q.kind==='circle'){rev.textContent=show?'Hide angles':'Show angles';if(api)circleStats()}
@@ -204,13 +206,18 @@ function initSolid(){
  demo.view=0;demo.scale=1;
  let noteText='Drag the solid to rotate it. Use the scroll wheel or pinch to zoom.';
  if(demo.approx)noteText='The diagram is illustrative. Use the printed end area of 50 cm² for the calculation.';
+ if(demo.unknown?.length)noteText='Use Show measures to see the missing dimensions. Reset restores the original solid.';
  if(demo.impossible)noteText='A slant length of 4.2 cm cannot give the printed curved area. This is a comparison cone with a fixed slant length.';
  note.textContent=noteText;
  switcher(['Perspective','End view','Side view'],0,i=>{demo.view=i;rotateView()});
  const unit=' ('+units+')';
  const bind=(label,i,m=1)=>{
   const orig=d[i]*m,inc=orig<3?.05:orig<10?.1:.5;
-  slider(label+unit,orig,inc,Math.ceil(orig*2.2/inc)*inc,inc,v=>{d[i]=v/m;drawSoon()})
+  slider(label+unit,orig,inc,Math.ceil(orig*2.2/inc)*inc,inc,v=>{d[i]=v/m;drawSoon()});
+  if(demo.unknown?.includes(i)){
+   const row=controls.lastElementChild;
+   row.dataset.derived='';row.hidden=true;
+  }
  };
  if(name==='Triangular prism'){bind('Base',0);bind('Perpendicular height',1);bind('Length',2)}
  else if(isPrism)bind('Length',name==='Pentagonal prism'?1:name==='Trapezoidal prism'?3:0);

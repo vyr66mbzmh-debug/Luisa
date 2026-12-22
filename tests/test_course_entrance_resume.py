@@ -312,6 +312,14 @@ class CourseEntrance(unittest.TestCase):
         panel.locator('button').first.wait_for()
         page.keyboard.press('Escape')
         self.assertEqual(panel.count(), 0)
+        page.context.route('https://www.geogebra.org/classic*', lambda route: route.fulfill(body='Classic'))
+        trigger.tap()
+        with page.expect_popup(timeout=5000) as popup:
+            panel.locator('a').tap()
+        self.assertIn('www.geogebra.org/classic', popup.value.url)
+        popup.value.close()
+        self.assertEqual(panel.count(), 0)
+        self.assertEqual(page.locator('main').inner_text(), before)
         page.goto(self.base + 'igcse/9-13/')
         out = page.evaluate(r"""async () => {
             const {models}=await import('/resources/models/catalogue.js');

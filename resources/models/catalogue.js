@@ -12,16 +12,21 @@ function scenes({code,s,targets}){
   const cone=(r,h,u='cm',diam=false)=>['Cone',r,h,u,diam];
   const ball=(r,u='cm',diam=false)=>['Sphere',r,u,diam];
   const sets={
-   2:[prism(10,12,30),prism(8,6,12,true),prism(7,8,20),['Pentagonal prism',6,15],['Trapezoidal prism',10,20,12,30],prism(12,9,8,true),prism(8.5,8.5,10,true)],
+   2:[prism(10,12,30),prism(8,6,12,true),prism(7,8,20),['Pentagonal prism',6,15],['Trapezoidal prism',10,20,12,30,'mm'],prism(12,9,8,true),prism(8.5,8.5,10,true)],
    3:[cyl(4,15),cyl(8,6),cyl(1.1,3.8,'m',true),cyl(7,25,'cm',true),cyl(4.5,12.5),cyl(13,70,'mm',true),cyl(6,2036/(36*Math.PI)),cyl(10,2670/(100*Math.PI),'mm'),cyl(Math.sqrt(763/(12*Math.PI)),12),cyl(2.5,38/(5*Math.PI),'m',true),cyl(452/(32*Math.PI),16)],
    6:[cone(6,8),cone(3.5,8.5),cone(.5,1.2,'m',true),cone(7,24,'mm'),cone(12,16),cone(5,10,'cm',true),cone(9,1103/(27*Math.PI)),cone(2,Math.sqrt(4.2**2-4)),cone(10,24),cone(8.5,3*1059/(Math.PI*8.5**2))],
    7:[ball(9),ball(24,'mm'),ball(2.4,'m',true),ball(12.5,'cm',true),['Hemisphere',7,'cm'],['Hemisphere',21,'mm',true],ball(9),ball(Math.sqrt(4072/(4*Math.PI))),['Hemisphere',Math.cbrt(1725/Math.PI),'cm'],['Cylinder with a hemisphere',26,230000/(676*Math.PI)-52/3]],
    10:[['L-shaped prism',4],['Compound prism',7],['Two cuboids',7],['Prism with a cube',4],['Rectangular opening',6],['Triangular opening',11]]
   };
-  function solid(label,row,t){
+  function solid(label,row,t,unknown=[]){
    if(!row)return;
    const [name,...dims]=row;
-   add(label,'solid',name,{name,dims,impossible:p===6&&t?.idx===7,approx:p===2&&t?.idx===3,band:t?.colour},t?.idx)
+   // Dimensions calculated from a supplied area or volume belong to the reveal.
+   if(t)unknown=({
+    2:{5:[1],6:[0,1]},3:{6:[1],7:[1],8:[0],9:[1],10:[0]},
+    6:{6:[1],8:[0,1],9:[1]},7:{6:[0],7:[0],8:[0],9:[1]}
+   })[p]?.[t.idx]||[];
+   add(label,'solid',name,{name,dims,unknown,impossible:p===6&&t?.idx===7,approx:p===2&&t?.idx===3,band:t?.colour},t?.idx)
   }
   if(s.original)for(const t of targets)solid(tag(t),sets[p]?.[t.idx],t);
   else if(s.d){
@@ -29,8 +34,8 @@ function scenes({code,s,targets}){
    solid(s.d.title,examples[s.d.title]);
   }else if(s.ids){
    const qs={1:prism(4,3,7,true),2:cone(4,Math.sqrt(65)),4:['Cube',Math.sqrt(40/6),'ft'],5:ball(Math.sqrt(10/Math.PI),'ft')};
-   for(const k of s.ids){let n=parseInt(s.p.qs[k][0]);solid('Question '+n,qs[n])}
-  }else ({1:[prism(6,3,10),cyl(.9,3,'m',true)],5:[ball(8),ball(8)],9:[cyl(5,12,'cm',true),cone(5,12)]}[p]||[]).forEach((r,i)=>solid(duo[i],r))
+   for(const k of s.ids){let n=parseInt(s.p.qs[k][0]);solid('Question '+n,qs[n],null,({2:[1],4:[0],5:[0]})[n])}
+  }else ({1:[prism(6,3,10),cyl(.9,3,'m',true)],5:[ball(8),ball(8)],9:[cyl(5,12,'cm',true),cone(5,12)]}[p]||[]).forEach((r,i)=>solid(duo[i],r,null,p===9&&i===1?[1]:[]))
  }
  if(code==='11-28'){
   function circle(label,type,value,desc,idx){add(label,'circle',desc,{type,value},idx)}
@@ -296,7 +301,7 @@ function available(d){
   return all.filter((m,i)=>all.findIndex(q=>q.desc===m.desc)===i);
  }
  if(ig){
-  if(!location.search.includes('practice=')&&['10-41','10-14','11-28','fm-11-18'].includes(ig.code)){
+  if(ig.code==='10-41'||(!location.search.includes('practice=')&&['10-14','11-28','fm-11-18'].includes(ig.code))){
    const {out}=approved(d);if(out.length)return out;
   }
   return classroom(ig);

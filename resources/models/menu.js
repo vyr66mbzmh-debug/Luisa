@@ -3,7 +3,7 @@
  if(window.LuisaModelsInstalled||new URLSearchParams(location.search).has('still'))return;
  window.LuisaModelsInstalled=true;
  const base=new URL('./',document.currentScript.src);
- const selector='a[href*="geogebra.org/classic"]';
+ const selector='a[href*="geogebra.org/classic"]:not([role=menuitem])';
  let trigger,panel,modal,restore,focus,request=0;
  const make=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el};
  function dismiss(returnFocus=false){
