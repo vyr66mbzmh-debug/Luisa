@@ -1,3 +1,4 @@
+import {extra} from './year-one-extra.js';
 import {build,knob,plot,formula} from './year-one-tools.js';
 import {arithmetic} from './worksheet-algebra.js';
 import {expressionModels} from './expressions.js';
@@ -11,6 +12,7 @@ function transform(points,rules){
 const curves=list=>list.map(x=>formula(x));
 const axis=(desc,commands)=>build(desc,[knob('Guide x',0)],commands.concat('l: x=@0'),[-9,9,-6,6],[],[],true);
 export function groupModels(c,n,q,t){
+ const detail=extra(c,n,q,t);if(detail)return detail;
  if(c===1){
   if(n===2)return [formula('4*m^2*n+5*m*n^2-2*m^2*n+m*n^2-3*m*n^2'),formula('3*x^2-5*x+2+3*x^2-7*x-12'),
    ...['2^5*2^3','2^6/2^2','(2^3)^2'].map(arithmetic),...curves(['3*(x+4)','5*(2-3*x)','6*(2*x-5*y)']),
@@ -34,6 +36,9 @@ export function groupModels(c,n,q,t){
    return plot('Pair ('+'abcde'[i]+')',a+'/'+d,[knob('Input',1)],[-8,8,-8,8],['g(x)='+b+'/'+d,'Q=(@0,g(@0))']);
   });
   if(n===33)return [formula('(x^2+1)^10=2*x-x^2-2'),axis('MAT 2013',['c: x^4-y^2=2*y+1']),plot('MAT 2010','(x-1)^2',[knob('x',1),knob('k',1)],[-7,7,-5,10],['g(x)=@1*x'])];
+  if(n===40&&q===7)return transform([[4,-1]],[['f(x−2)',2,0,1,1],['f(x)+3',0,3,1,1]]);
+  if(n===43&&q===7)return transform([[2,-3]],[['f(2x)',0,0,.5,1],['4f(x)',0,0,1,4]]);
+  if(n===43&&q===8)return transform([[-2,8]],[['f(x/2)',0,0,2,1]]);
   if(n===45)return transform([[4,3],[1,0],[6,-4]],[['f(x+1)',-1,0,1,1],['f(2x)',0,0,.5,1],['3f(x)',0,0,1,3],['f(x)−1',0,-1,1,1],['f(x/4)',0,0,4,1],['f(−x)',0,0,-1,1],['−f(x)',0,0,1,-1]]);
   if(n===46)return ['x','(x+3)','(3*x)'].map(v=>plot('Cubic · '+v,v+'^2*(9-2*'+v+')',[knob('x',1)],[-6,7,-9,32]));
   if(n===47)return [build('P to Q',[knob('a',1,.1,4,.1)],['P=(2,1)','Q=(4,1)','M=(2/@0,1)'],[-2,8,-3,3],[],[],true),...transform([[2,1]],[['f(x−4)',4,0,1,1],['3f(x)',0,0,1,3],['½f(x)−4',0,-4,1,.5]])];

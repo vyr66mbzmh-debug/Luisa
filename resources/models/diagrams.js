@@ -83,6 +83,14 @@ export function fromDiagram(code,n,label,text,svg=''){
   if(t.includes('48cm'))return build('Area of a sector',[span('Area (cm²)',48),['Angle (°)',250,1,359,1],span('Trial radius (cm)',5)],
    ['O=(0,0)','A=(@2,0)','B=Rotate(A,@1°,O)','s=CircularSector(O,A,B)'],[['Trial area','pi*@2^2*@1/360'],['Required radius','sqrt(@0*360/(pi*@1))']],[-8,8,-7,7]);
  }
+ if(code==='9-33'&&t.startsWith('Measure the bearing')){
+  const pts=[...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)"/g)];
+  if(pts.length===2){
+   const [[,x1,y1],[,x2,y2]]=pts;
+   const a=(360+Math.round(Math.atan2(x2-x1,y1-y2)*180/Math.PI))%360;
+   return [{label,...study('bearing',[a,1],{desc:'Bearing',concealed:true})}];
+  }
+ }
  if(code==='9-33'&&!t.includes('333°')){
   const values=[...t.matchAll(/(\d{3})°/g)].map(m=>+m[1]);
   if(!values.length&&words.includes('270°'))values.push(x.at(-1));

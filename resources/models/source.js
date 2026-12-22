@@ -1,3 +1,6 @@
+import {linkedAlgebra} from './linked-algebra.js';
+import {questionFigure} from './question-figures.js';
+import {linkedContext} from './linked-context.js';
 import {moreModels} from './year-one-more.js';
 import {groupModels} from './year-one-groups.js';
 import {bookFurther} from './book-further.js';
@@ -59,12 +62,16 @@ function classroom(ig,previous){
  if(s.d?.interactive)return previous.filter(exact);
  function item(text,label,extra={}){
   if(!text)return [];
-  const picture=String(text).match(/<svg\b[\s\S]*?<\/svg>/)?.[0];
+  const picture=questionFigure(text);
   const scanned=String(text).startsWith('<svg');
   const source=scanned&&exercises[code+'/'+p.ref]||String(text);
-  const group=scanned?bookFurther(p.ref,label,source,code):[];
+  const group=scanned||code==="fm-10-41"||code==="fm-10-55"?bookFurther(p.ref,label,source,code):[];
   const further=group.length?group:scanned?furtherExercises(p.ref,label,source):[];
   if(further.length)return assigned(further,label,source,{...extra,diagram:picture});
+  const equations=linkedAlgebra(code,source,label);
+  if(equations?.length)return assigned(equations,label,source,{...extra,diagram:picture});
+  const special=linkedContext(code,source);
+  if(special)return assigned([special],label,source,{...extra,...picture?{diagram:picture}:{}});
   const table=tableModel(extra.table,source,label);
   const change=code==='10-16'?percentages(source,label):[];
   const sequence=sequences(source,label,code);
