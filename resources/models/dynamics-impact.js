@@ -81,8 +81,24 @@ function momentumCases(n,s,label){
   ['f(x)=@0*x/3.6','g(x)=@1*x/3.6','x=30','x=100','x=50'],[],'Compare momentum against speed in kilometres per hour at 30, 50 and 100.');
  case 3:return momentum(19*14*.45359237,100/10.7);
  case 4:{
-  const rows=[[6,5],[1200,.8],[5,13],[523,0],[3,4,7],[.6,10],[2,3,9],[20,7,7]];
-  const row=rows[Number(label.match(/^Row (\d+)$/)?.[1])-1];
+  const i=Number(label.match(/^Row (\d+)$/)?.[1])-1;
+  if(i===2||i===6){
+   const [x,y,p,q]=i===2?[13,0,65,0]:[3,9,6,18];
+   return model('Find the mass',[knob('Trial mass (kg)',1,8,.1,.1)],sym(85),
+    ['P=('+p+','+q+')','T=(@0*'+x+',@0*'+y+')',vec('u',x,y)],
+    [['Momentum gap','Distance(P,T)'],['Mass in kg','sqrt(('+p+'^2+'+q+'^2)/('+x+'^2+'+y+'^2))']],
+    'Change the trial mass until the trial momentum T meets the given momentum P.',
+    ['s=Segment(T,P)'],true);
+  }
+  if(i===3||i===7){
+   const [mass,p,q]=i===3?[523,0,0]:[20,140,140];
+   return model('Find the velocity',[knob('Trial velocity i',1,10,-10,.1),knob('Trial velocity j',2,10,-10,.1)],sym(mass*11),
+    ['P=('+p+','+q+')','T=('+mass+'*@0,'+mass+'*@1)'],
+    [['Momentum gap','Distance(P,T)'],['Velocity i',p+'/'+mass],['Velocity j',q+'/'+mass]],
+    'Use the given mass to match the trial momentum T with P.',
+    ['s=Segment(T,P)'],true);
+  }
+  const row=[[6,5],[1200,.8],null,null,[3,4,7],[.6,10]][i];
   if(row)return momentum(...row);
   return;
  }

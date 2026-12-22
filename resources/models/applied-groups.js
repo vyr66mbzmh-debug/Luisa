@@ -1,5 +1,5 @@
-// Keep every row with its givens. The final column of each Quickfire table
-// contains worked results, even when imported as plain visible slide text.
+// Keep every row with its givens. The covered column in the momentum table
+// varies by row. Cells are imported as plain text, including worked results.
 export function appliedGroups(slide,fields){
  const {id,sourceSlide:n,title}=slide;
  if(!/^(?:fm1|stats-y[12]|fs1|core-pure-[12]|mech-y[12])-/.test(id))return null;
@@ -10,7 +10,9 @@ export function appliedGroups(slide,fields){
   const start=cells.indexOf('Mass')+3,task=cells.find(t=>t.startsWith('Fill in the gaps'));
   return Array.from({length:momentum?8:4},(_,i)=>{
    const j=start+3*i;
-   return {label:'Row '+(i+1),parts:[task,cells[j],cells[j+1]]};
+   const blank=momentum?[2,2,0,1,2,2,0,1][i]:2;
+   const given=cells.slice(j,j+3).filter((_,column)=>column!==blank);
+   return {label:'Row '+(i+1),parts:[task,...given]};
   });
  }
  if(id==='stats-y1-c02-full-s022')return one(cells[0],...cells.slice(2,8));
@@ -22,6 +24,9 @@ export function appliedGroups(slide,fields){
  }
  // Keep the supplied class counts, without the completed cumulative column.
  const classes=(j,count)=>[cells[j],cells[j+1],...Array.from({length:count},(_,i)=>cells.slice(j+3+3*i,j+5+3*i)).flat()];
+ if(id==='stats-y1-c04-full-s002')return one(...cells.slice(1));
+ if(id==='stats-y1-c06-full-s023')return one(cells[0],...cells.slice(2,5),...cells.slice(6));
+ if(id==='stats-y1-c07-full-s009')return one(cells[1],cells[3]);
  if(id.startsWith('stats-y1-c02-'))switch(n){
  case 19:return one(...cells.slice(1,12));
  case 29:case 30:case 31:{
@@ -47,6 +52,7 @@ export function appliedGroups(slide,fields){
  case '1-12':return one(cells[7],...cells.slice(1,7),...cells.slice(8,26));
  case '3-6':return one(cells[1]);
  case '3-42':return one(cells[0]);
+ case '5-12':case '5-41':return one(cells[1]);
  case '5-33':return one(...cells.slice(0,5));
  }
  if(id==='core-pure-2-c01-full-s050')return one(cells[0]);
