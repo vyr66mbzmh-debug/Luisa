@@ -1,3 +1,4 @@
+import {extra} from './core-extra.js';
 // Match the precise slide and, on shared pages, the individual task. Never
 // interpolate source text into executable geometry.
 import {complex} from './core-complex.js';
@@ -14,6 +15,6 @@ export function coreModels(slide,label,source){
   a1:complex,a2:complex,a3:sequences,a4:sequences,a5:calculus,a6:matrices,a7:geometry,a8:sequences,a9:geometry,
   b1:complex,b2:sequences,b3:calculus,b4:calculus,b5:calculus,b6:calculus
  }[group];
- const result=handler?.(group,n,label,source,suffix)||[];
+ const result=extra(group,n,label,source,suffix)||handler?.(group,n,label,source,suffix)||[];
  return [result].flat().map((entry,i,list)=>({...entry,label:list.length===1?label:label+' · '+(i+1)}));
 }
