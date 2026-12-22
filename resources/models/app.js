@@ -1,3 +1,4 @@
+import {plotProgression} from './progressions.js';
 import {question,trace} from './source-panel.js';
 let media={},image,ticket=0;
 import {setup,construct} from './construction.js';
@@ -117,7 +118,7 @@ $('#reset').onclick=()=>choose(active);
 $('#close').onclick=closeGraph;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGraph()});
 
-const custom=kind=>['construction','study','histogram','triangle','wave','curve','axis','distribution','energy','impulse'].includes(kind);
+const custom=kind=>['progression','construction','study','histogram','triangle','wave','curve','axis','distribution','energy','impulse'].includes(kind);
 const navy='#183c59',sea='#008784',berry='#b03358',gold='#b77418';
 let demo,watch,initialView;
 const controls=$('#controls'),ans=$('#answer'),eq=$('#equation'),note=$('#note'),rev=$('#reveal');
@@ -160,7 +161,7 @@ function stats(rows){
 function startScene(item){
  demo=structuredClone(item);
  controls.replaceChildren();ans.replaceChildren();eq.replaceChildren();note.textContent='';
- $('#badge').textContent=(q.route==='Teaching example'?'Illustration':({space:'Space coordinates',source:'Drawing tools',construction:'Construction',study:'Explore',solid:'3D',circle:'Circle theorems',power:'Hundred · Circle theorems',matrix:'Matrices',distribution:'Distribution',energy:'Illustration',impulse:'Impulse',triangle:'Cosine rule',histogram:'Histogram',wave:'Trigonometry',curve:'Explore the graph',axis:'Straight lines'})[q.kind])+' · '+q.label;
+ $('#badge').textContent=(q.route==='Teaching example'?'Illustration':({progression:'Sequences',space:'Space coordinates',source:'Drawing tools',construction:'Construction',study:'Explore',solid:'3D',circle:'Circle theorems',power:'Hundred · Circle theorems',matrix:'Matrices',distribution:'Distribution',energy:'Illustration',impulse:'Impulse',triangle:'Cosine rule',histogram:'Histogram',wave:'Trigonometry',curve:'Explore the graph',axis:'Straight lines'})[q.kind])+' · '+q.label;
  $('details').hidden=true;$('#fallback').textContent='Opening GeoGebra…';
  $('#connection').textContent=offline?'Reconnect for GeoGebra':'';
  if(item.kind==='source'){
@@ -567,6 +568,11 @@ function powerPlot(){
 function initConstruction(){
  rev.textContent='Show features';
  const control=(label,v,lo,hi,step,apply)=>slider(label,v,lo,hi,step,x=>{apply(x);drawSoon()});
+ if(q.kind==='progression'){
+  note.textContent='Each dot is one term. Show features to compare the terms with their running totals.';
+  eq.textContent=q.desc;
+  return setup({...demo,params:demo.params.filter(p=>p[2]!==p[3])},control);
+ }
  if(q.kind==='construction'){
   note.textContent=q.note||'';eq.textContent=q.desc;
   return setup(demo,control);
@@ -611,6 +617,7 @@ function initConstruction(){
 }
 function drawConstruction(){
  ans.replaceChildren();
+ if(q.kind==='progression')return plotProgression(demo,{api,obj,pt,stats,show,fmt,sea,gold,berry});
  if(q.kind==='construction')return construct(demo,{api,colour,show,stats,fmt,sea,navy,berry,gold});
  if(demo.type==='geometric')eq.textContent=demo.values[1]===1?'Geometric distribution':'Negative binomial distribution';
  if(q.kind==='study')return plotStudy(demo,{api,obj,pt,stats,fmt,sea,berry,navy,gold,show});

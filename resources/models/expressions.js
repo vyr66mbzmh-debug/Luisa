@@ -19,7 +19,7 @@ export function plain(raw){
  return s;
 }
 function standard(s){
- const pattern=/(-?\d+(?:\.\d+)?)\*10\^\((-?\d+)\)/g;
+ const pattern=/(-?\d+(?:\.\d+)?)\*10\^\(?(-?\d+)\)?/g;
  const terms=[...s.matchAll(pattern)];
  const solo=/^-?\d+(?:\.\d+)?$/.test(s);
  if(!terms.length&&!solo)return;

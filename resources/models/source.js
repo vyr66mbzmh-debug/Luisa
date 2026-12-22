@@ -1,3 +1,6 @@
+import {loci} from './loci.js';
+import {sequences} from './progressions.js';
+import {percentages,tableModel} from './comparisons.js';
 import {vectors,polar} from './vectors.js';
 import {shapes} from './shape-text.js';
 import {statModels} from './stat-source.js';
@@ -37,7 +40,11 @@ function classroom(ig,previous){
   const picture=String(text).match(/<svg\b[\s\S]*?<\/svg>/)?.[0];
   const scanned=String(text).startsWith('<svg');
   const source=scanned&&exercises[code+'/'+p.ref]||String(text);
-  const context=wordProblem(source,label);
+  const table=tableModel(extra.table,source,label);
+  const change=code==='10-16'?percentages(source,label):[];
+  const sequence=sequences(source,label,code);
+  const compass=code==='11-32'?loci(source,label):[];
+  const context=compass.length?compass:sequence.length?sequence:table.length?table:change.length?change:wordProblem(source,label);
   const given=context.length?context:namedGivens(ig,label,source);
   const old=previous.filter(m=>m.label===label);
   const trig=trigonometry(source,label,true);
@@ -58,10 +65,10 @@ function classroom(ig,previous){
   return p.items.flatMap(q=>{
    const index=(counts.get(q.band)||0)+1;counts.set(q.band,index);
    if(!s.full&&!(s.only!=null?q.band===s.only:Number(q.band>=p.cut)===s.half))return [];
-   return item([p.bands[q.band].intro,q.prompt].filter(Boolean).join("\n"),tag({label:q.label||'Item '+index,colour:p.bands[q.band].colour}));
+   return item([p.bands[q.band].intro,q.prompt].filter(Boolean).join("\n"),tag({label:q.label||'Item '+index,colour:p.bands[q.band].colour}),{table:p.bands[q.band].table});
   });
  }
- if(s.ids)return s.ids.flatMap(i=>item(p.qs[i][0],'Question '+((p.start||0)+i+1)));
+ if(s.ids)return s.ids.flatMap(i=>item(p.qs[i][0],'Question '+(String(p.qs[i][0]).match(/(?:^|\.\s+)(\d{1,2})\.(?!\d)/)?.[1]||((p.start||0)+i+1))));
  if(p.theory)return ['i','we'].flatMap(k=>item(p[k]?.[0],k==='i'?'I do':'We do'));
  return previous.filter(exact);
 }
@@ -101,7 +108,8 @@ function advanced(d,previous,extract){
   const vector=vectors(source,label);
   const radius=/^core-pure-2-c05/.test(slide.id)?polar(source,label):[];
   const motion=mechanics(slide,label,source);const family=relations(source,label);
-  const out=stats.length?stats:motion.length?motion:radius.length?radius:vector.length?vector:shape.length?shape:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
+  const sequence=sequences(source,label,slide.id);
+  const out=stats.length?stats:sequence.length?sequence:motion.length?motion:radius.length?radius:vector.length?vector:shape.length?shape:integrals.length?integrals:trig.length?trig:linked.length?linked:family.length?family:parsed.length?parsed:expressionModels(source,label);
   return assigned(out.filter((m,i)=>out.findIndex(n=>n.desc===m.desc&&n.label===m.label)===i),label,source,{figures});
  });
 }

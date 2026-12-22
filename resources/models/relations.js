@@ -2,7 +2,7 @@ import {study} from './studies.js';
 import {plain} from './expressions.js';
 const param=(s,n,step=.1)=>[s,n,Math.min(-10,2*n),Math.max(10,2*n),step];
 function polygon(text){
- const n=text.match(/(\d+)[ -]*(?:sides|sided)/i);
+ const n=text.replace(/fifteen sides/i,"15 sides").match(/(\d+)[ -]*(?:sides|sided)/i);
  const names=['triangle','quadrilateral','pentagon','hexagon','heptagon','octagon','nonagon','decagon','hendecagon','dodecagon'];
  const byName=names.findIndex(k=>new RegExp('\\b'+k+'\\b','i').test(text));
  if(!n&&!/polygon|regular/i.test(text)&&byName<2)return;
@@ -19,7 +19,7 @@ function polygon(text){
 function coordinates(t){
  const pts=[...t.matchAll(/(?:\b([A-Z])\s*)?\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)(?:\s*,\s*(-?\d+(?:\.\d+)?))?\s*\)/g)];
  if(!pts.length||pts.length>9||/distribution|interval|domain|range |probabilit|matrix|\b(?:N|B|Po)\(/i.test(t)||pts.some(p=>p[4])&&!pts.every(p=>p[4]))return;
- if(!/co-?ordinate|point|line|vertices|vertex|vector|triangle|centre|gradient|passing|passes|circle|plane/.test(t.toLowerCase())&&!pts.some(p=>p[1]))return;
+ if(!/co-?ordinate|point|apart|distance|walk from|segment|line|vertices|vertex|vector|triangle|centre|gradient|passing|passes|circle|plane/.test(t.toLowerCase())&&!pts.some(p=>p[1]))return;
  const v=pts.flatMap(p=>p.slice(2).filter(x=>x!=null).map(Number));
  const labels=pts.map((p,i)=>p[1]||'ABCDEFGHI'[i]).join('');
  if(new Set(labels).size!==pts.length||v.some(a=>Math.abs(a)>10000))return;

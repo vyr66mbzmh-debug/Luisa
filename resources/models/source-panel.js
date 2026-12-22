@@ -20,6 +20,14 @@ export function question(q,media){
  let image=null;
  if(q.prompt&&!q.sheet&&!q.book&&!q.diagram)textBlock(host,q.prompt);
 
+ if(q.table){
+  const table=el('table');
+  for(const row of q.table){
+   const tr=table.insertRow();
+   for(const entry of row)textBlock(tr.insertCell(),entry);
+  }
+  host.append(table);
+ }
  if(url?.startsWith('data:image/')){
   image=el('img');image.src=url;image.alt=q.label;
   const viewport=el('div');viewport.className='source-image';viewport.append(image);host.append(viewport);
