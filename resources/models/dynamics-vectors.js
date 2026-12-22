@@ -27,6 +27,10 @@ function scalar(label,law,t,lo,hi,measures,params=[],extras=[],note=''){
 export function vectors(group,n,source){
  if(group!=='b8')return;
  switch(n){
+ case 2:return [
+  moving([1,-2],[-3,3],3,[-7,4,-5,9],[],[],'Velocity components as a function of time. The arrow from P represents the acceleration.',true),
+  vectors(group,24,source)[1],vectors(group,31,source)
+ ];
  case 3:return moving([3,4],[1,2],3,[-1,21,-2,11]);
  case 4:return moving([3,2],[7,-1],8,[-1,23,-4,11]);
  case 5:return moving([0,-3,1],[0,1,1.5],3,[-7,11,-3,28]);

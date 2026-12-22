@@ -53,7 +53,8 @@ function wallCases(n){
  const u='Take u as the speed unit. ';
  const inclined='Use the downhill direction as the horizontal axis and the outward normal as the vertical axis.';
  switch(n){
- case 2:case 4:case 11:case 33:case 58:return variableAngle();
+ case 2:case 3:case 4:case 11:case 33:case 58:return variableAngle();
+ case 16:return corner(1,45,90,null,null,1,'Try successive impacts between perpendicular walls at unit incoming speed. Vary the two restitution coefficients.');
  case 5:return [wall(3,-3,1/3),wall(7,-6,.5),wall(1,-1,1),wall(5,-3,0)];
  case 6:return above(1,60,.25,1,u+'Compare the angles at the wall.');
  case 7:case 18:return corner(1,60,120,.5,undefined,1,u+'The walls enclose an angle of 120°.');

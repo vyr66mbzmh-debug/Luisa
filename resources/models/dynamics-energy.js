@@ -39,7 +39,14 @@ function demand(m,r,v,sine){
   ['f(x)=(@1+'+m+'*9.8*'+sine+')*x','P=(@0,f(@0))'],[['Required watts','f(@0)']],'The force balances the component of weight and the resistance.');
 }
 export function energyModels(group,n,s){
+ if(group==='f3'&&n===31)return graph('Elastic and kinetic energy',[knob('Total energy',12,20,.5),knob('Stiffness',10,20,1),knob('Extension',.5,2)],
+  [0,2.1,-2,22],['f(x)=@1*x^2/2','g(x)=@0-f(x)','x=@2'],[['Elastic potential','f(@2)'],['Kinetic energy available','g(@2)']],
+  'Test conservation with no external work or height change. Stiffness is modulus divided by natural length. Negative kinetic energy would be inaccessible.');
  if(group!=='f2')return;
+ if(n===17)return graph('Net work and mechanical energy',[knob('Initial energy',15,30),knob('Driving force',3,6),knob('Resistance',2,6),knob('Distance',4,10)],
+  [-1,11,-10,60],['f(x)=@0+(@1-@2)*x','P=(@3,f(@3))'],
+  [['Work supplied','@1*@3'],['Work against resistance','@2*@3'],['Final mechanical energy','f(@3)']],
+  'Choose trial forces parallel and opposite to the displacement. The gradient gives the net force.');
  switch(n){
  case 2:return graph('Work by a horizontal force',[knob('Force',8,16),knob('Distance',5,10)],[-1,11,-1,17],['y=@0','x=@1'],
   [['Work','@0*@1']],'Work equals area under the force–distance graph.',['area=Polygon((0,0),(@1,0),(@1,@0),(0,@0))']);
