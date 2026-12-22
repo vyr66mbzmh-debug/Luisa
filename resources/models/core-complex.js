@@ -69,7 +69,7 @@ function first(n,label,source){
  if(n===20)return [quotient(5,2,2,-1),argand('Equation with conjugate',trial(),sym(11),
   ['Z=(@0,@1)','A=(3*@0-3*@1,@0-3*@1)','B=(9,-1)'],
   [['Real residual','x(A)-9'],['Imaginary residual','y(A)+1']],'A is the left side and B is the target.',['C=(@0,-@1)','s=Segment(A,B)'])];
- if(n===37)return [roots(37),roots(39)];
+ if(n===37)return roots(label==='Question 7'?39:37);
  if(n>=31&&n<=41&&n!==39)return roots(n);
 }
 function circle(x,y,r,a=0,b=0){
