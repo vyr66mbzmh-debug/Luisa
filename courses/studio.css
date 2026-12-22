@@ -595,3 +595,7 @@ main .original .answers:has(.pick.visual.captioned:nth-child(5)) .pick.visual.ca
 @media(max-width:1150px){
   .read-tools button{font-size:13px;padding:0 7px}
 }
+
+main .original .answers.intervals,main .original .answers.bearings{gap:3px;padding:2px 0}
+main .original .answers.intervals .pick.visual{flex-basis:19%;height:clamp(38px,6.3vh,68px)}
+main .original .answers.bearings .pick.visual{flex-basis:15%;height:clamp(58px,9.5vh,108px)}

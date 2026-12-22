@@ -2616,6 +2616,10 @@
     main.innerHTML='<section class="original'+(s.full&&p.layout.width/p.layout.height<.5?' narrow-full':'')+'"><div class="cropArea">'+top+cuts+notes+'</div>'+(table?'':rail)+'</section><section class="scratch"><h2>Working'+label+'</h2><div class="scratchpad fit'+(current?' used':'')+'">'+detail+'</div></section>';
     const answers=main.querySelector('.answers');
     if(answers){
+      // Keep the two rows of number-line thumbnails and the shared
+      // bearings pairs visible together, including in Full view.
+      if(['2.3.28','2.3.29'].includes(p.id))answers.classList.add('intervals');
+      if(p.id==='3.12.12')answers.classList.add('bearings');
       answers.scrollTop=previous;
       const active=answers.querySelector('[aria-pressed=true]');
       if(active){
