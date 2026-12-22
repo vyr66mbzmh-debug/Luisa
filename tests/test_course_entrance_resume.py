@@ -197,6 +197,21 @@ class CourseEntrance(unittest.TestCase):
         page.click('#pupil')
         self.assertEqual(page.locator('#slide-select option:checked').inner_text(), title)
 
+    def test_metric_speed_table_respects_printed_givens(self):
+        page = self.browser.new_page()
+        self.addCleanup(page.close)
+        page.goto(self.base + 'igcse/10-11/?practice=3.10.20')
+        page.wait_for_selector('.pick[data-q="1"]')
+        values = page.locator('.data-crop .drawn .in-answer')
+        first = page.locator('.pick[data-q="1"]')
+        for expected in ([], ['1500 m'], ['1500 m', '25 m']):
+            first.click()
+            self.assertEqual(values.all_text_contents(), expected)
+        page.click('#all')
+        self.assertEqual(values.count(), 12)
+        page.click('#clear')
+        self.assertEqual(values.count(), 0)
+
     def test_frequency_tables_reveal_only_the_blank_cells(self):
         page = self.browser.new_page()
         self.addCleanup(page.close)

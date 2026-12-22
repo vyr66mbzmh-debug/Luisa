@@ -1490,8 +1490,6 @@
     "2.9.09-1.svg":[[43,3,19,79],[43,3,19,81],[43,3,19,87],[1,27,92,69],[1,27,91,69],[1,27,92,69],[1,27,95,69]],
     "3.1.26-1.svg":[null,null,null,null,null,null,null,null,[66,47,32,51]],
     "3.1.30-1.svg":[null,null,null,null,null,null,null,null,null,[2,85,43,13],null,null,null,null],
-    "3.10.20-1.svg":[[86,85,12,13],[89,85,9,13],[91,17,7,13],[89,85,9,13],[85,85,13,13],[2,85,96,13],[2,85,96,13],[2,85,96,13],null,null],
-    "3.10.21-1.svg":[[92,45,6,13],[80,85,18,13],[38,67,60,13]],
     "3.12.04-1.svg":[[2,45,96,53],[2,47,96,51],null,null,null,null],
     "3.12.05-1.svg":[[46,73,52,25],[46,73,52,25],[37,29,61,37],[45,29,53,27],[47,73,51,25],[2,73,53,25],[2,13,58,35],[2,25,58,25],[2,59,49,19]],
     "3.12.12-1.svg":[[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65],[2,33,96,65]],
@@ -1529,7 +1527,6 @@
     "3.6.17-1.svg":[null,[70,85,28,13],[77,73,21,25],[2,79,37,19],[76,23,22,13],null,null,[66,85,32,13],[70,83,28,15],[2,85,39,13],[61,79,37,19],[71,83,27,15]],
     "3.8.15-1.svg":[[40,21,58,17],null,null,null,null,null,null,null],
     "4.2.18-1.svg":[[86,69,12,13],[85,55,13,13],[2,85,96,13]],
-    "4.2.24-1.svg":[[38,69,60,13],[83,69,15,13],[86,69,12,13]],
     "4.2.25-1.svg":[[64,27,34,53],[73,41,25,39],[72,57,26,41],[68,37,30,47]],
     "5.1.16-1.svg":[[2,79,96,19],[1,85,48,13],[2,85,47,13]],
     "5.2.11-1.svg":[[84,75,14,23],[81,71,17,27],[81,71,17,27],[82,57,16,27]],
@@ -1544,6 +1541,38 @@
     const field=(step,x,y,w,h,answer)=>{
       (t.plot??=[]).push({x:t.x+t.w*x/100,y:t.y+t.h*y/100,w:t.w*w/100,h:t.h*h/100,step,answer});
     };
+    if(key==='3.10.20'&&i<8){
+      // (a) and (e) are worked in print. The first distance in the
+      // second row of (b) and (f) is already supplied too.
+      t.space=null;
+      if(i%4===0){t.printed=true;return}
+      const times=i<4?['1 hour','1 minute','1 second']:['1 second','1 minute','1 hour'];
+      const values=[null,[90000,1500,25],[45000,750,12.5],[126000,2100,35],
+        null,[150,9000,9],[1800,108000,108],[450,27000,27]][i];
+      const left=[0,524,i===2?882:893,1262][i%4];
+      const top=i<4?244:595;
+      function entry(step,col,j,answer){
+        (t.plot??=[]).push({step,answer,x:(left+col*136+2)/16.84,y:(top+j*46.4+2)/11.91,w:132/16.84,h:42/11.91});
+      }
+      if(i%4===3)entry(1,1,0,times[0]);
+      values.forEach((v,j)=>{
+        if(j||i%4!==1)entry(j+1,0,j+1,v+(i>=4&&j===2?' km':' m'));
+        if(i%4===3)entry(j+1,1,j+1,times[j]);
+      });
+    }
+    if(key==='3.10.21'){
+      const rows=[
+        [[1,53,'1.5 hours'],[2,66,'40 km/h'],[3,78.2,'1 hour'],[4,91,'30 km/h']],
+        [[1,58,'30 minutes'],[3,75,'12 km'],[4,88,'50 minutes'],[5,94,'7.2 km/h']],
+        [[1,55,'15 km/h'],[3,67,'18 km/h'],[4,71.7,'20 min stop'],[5,76.5,'24 km/h'],[6,91,'48 minutes']]
+      ][i];
+      for(const [step,y,answer] of rows)field(step,3,y,94,i===2&&step>=3&&step<=5?4.7:6,answer);
+    }
+    if(key==='4.2.24'){
+      const [step,first,last]=[[3,'74 leaves','19 leaves'],[4,'$11/40$','30 seconds'],[3,'30 people','45 years']][i];
+      field(step,3,74,94,8,first);
+      field(t.work.length,3,89,94,10,last);
+    }
     if(key==='3.12.11'){
       // The printed bedroom and park are reference sketches. Register a
       // second, uniformly scaled plan *inside* each outline. In particular
@@ -1790,8 +1819,13 @@
       };
       if(i<3)t.space=null;
     }
+    if(key==='3.13.05'&&i<4){
+      t.space=null;
+      const [x,y,w]=[[55,42,43],[55,42,43],[3,41,58],[3,53,59]][i];
+      field(t.work.length,x,y,w,21,['$\\sqrt{13}\\approx 3.6$','$2\\sqrt{5}$','$\\sqrt{26}\\approx 5.1$','$\\sqrt{41}$'][i]);
+    }
     if(key==='3.13.05'&&(i===2||i===3)){
-      t.ink=()=>i===2?arrow(502,302,732,256):arrow(738,302,554,72);
+      t.ink=n=>n<2?'':i===2?arrow(502,302,732,256):arrow(738,302,554,72);
     }
     if(key==='5.1.08'){
       if(i<3){
@@ -2389,7 +2423,7 @@
       }
       const result=t.work.at(-1);
       const rect=t.space;
-      if(['3.7.04','3.7.06','2.6.07'].includes(s.p.id)&&t.idx===0){
+      if(t.printed||(['3.7.04','3.7.06','2.6.07'].includes(s.p.id)&&t.idx===0)){
         mount(t,t,null); // Already worked in print.
         continue;
       }
@@ -2439,7 +2473,7 @@
       const caption=(illustrated&&t.strip||!beside&&(t.strip||value.length>=95))&&!value.includes('<svg');
       const art=ready?t.work[diagram]:'';
       const drawing=ready?'<span class="drawing-result">'+fmt(art.slice(art.indexOf('<svg'),art.lastIndexOf('</svg>')+6))+'</span>':'';
-      const unplaced=s.p.layout.cells?.length&&!beside&&!t.fills?.length&&!t.gridTest&&!t.plot?.length&&!illustrated;
+      const unplaced=!t.printed&&s.p.layout.cells?.length&&!beside&&!t.fills?.length&&!t.gridTest&&!t.plot?.length&&!illustrated;
       const answer=done(t)&&(caption||unplaced)?'<span class="in-answer">'+fmt(value)+'</span>':'';
       // Reserve both spaces before the first click, including on a completed bearing.
       const show=drawing+(illustrated&&caption?'<span class="diagram-caption">'+answer+'</span>':answer);
