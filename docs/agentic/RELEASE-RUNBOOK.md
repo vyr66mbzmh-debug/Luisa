@@ -118,3 +118,11 @@ On a usage limit, stop. Write the exact resume point to `<state>/v<vv>/PROGRESS.
 
 ## Required for every release from v1.42
 Follow [the compatibility checklist](COMPATIBILITY.md) during B, E and F. Run the browser comparison against the preview and the published site. Include the results and physical coverage gaps in the GitHub release issue. Never substitute WebKit or viewport emulation for a claim of physical Safari or iiyama testing.
+
+**Signed-in GeoGebra frame (P151-02).** When the isolated viewer changes, run
+`python3 scripts/release/model_frame.py <new-private-directory>` from the merged checkout after checking all editions.
+Publish only that directory to Cloudflare Pages project `luisa-geometry-lab` on main, from outside
+the repository so no unrelated Functions are included. Verify the published bytes and frame restrictions
+before switching ADA. This separate origin receives lesson data by a parent-window message. Never
+publish the pupil or staff build or point the school frame at the owner site. The normal live QA
+exercises the applet in each permitted role. Generated constructions require a network connection.

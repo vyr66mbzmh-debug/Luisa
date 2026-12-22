@@ -3,6 +3,7 @@
  if(window.LuisaModelsInstalled||new URLSearchParams(location.search).has('still'))return;
  window.LuisaModelsInstalled=true;
  const base=new URL('./',document.currentScript.src);
+ let viewer;
  const selector='a[href*="geogebra.org/classic"]:not([role=menuitem])';
  let trigger,panel,modal,restore,focus,request=0;
  const make=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el};
@@ -43,9 +44,17 @@
     try{canvas.getContext('2d').drawImage(img,left,top,width,height,0,0,canvas.width,canvas.height);media.byId[id]=canvas.toDataURL()}catch{}
    }
   }
+  // The school page retains its own script policy. Only the public model
+  // document loads the external runtime, isolated from the signed-in page.
+  const school=!!document.querySelector('.luisa-signout');
+  viewer=school?new URL('https://luisa-geometry-lab.pages.dev/resources/models/'):new URL('index.html',base);
   const frame=make('iframe');frame.title='GeoGebra · '+out[i].label;
-  frame.addEventListener('load',()=>frame.contentWindow.postMessage({luisaModel:{result:{out,media},i,d:{title}}},location.origin),{once:true});
-  frame.src=new URL('index.html',base);
+  if(school){
+   frame.referrerPolicy='no-referrer';
+   frame.sandbox='allow-scripts allow-same-origin';
+  }
+  frame.addEventListener('load',()=>frame.contentWindow.postMessage({luisaModel:{result:{out,media},i,d:{title}}},viewer.origin),{once:true});
+  frame.src=viewer.href;
   modal.append(frame);document.body.append(modal);
   modal.addEventListener('cancel',close);modal.showModal();frame.focus();
  }
@@ -142,7 +151,7 @@
     e.preventDefault();all[e.key==='Home'?0:e.key==='End'?all.length-1:(i+(e.key==='ArrowUp'||e.shiftKey?-1:1)+all.length)%all.length].focus();
    }
   },true);
-  window.addEventListener('message',e=>{if(modal&&e.origin===location.origin&&e.source===modal.firstChild.contentWindow&&e.data==='luisa-model-close')close()});
+  window.addEventListener('message',e=>{if(modal&&viewer&&e.origin===viewer.origin&&e.source===modal.firstChild.contentWindow&&e.data==='luisa-model-close')close()});
   for(const type of ['luisa-slide','luisa-changed','revisionchange','pagehide'])window.addEventListener(type,()=>{dismiss();close()},true);
   window.addEventListener('resize',()=>dismiss());
  }

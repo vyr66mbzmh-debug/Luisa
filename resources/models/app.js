@@ -8,11 +8,14 @@ import {fmt,round,expression,ink,polynomial} from './parser.js';
 import {geometry,plot,preview,clearPlot} from './plot.js';
 const $=s=>document.querySelector(s),lab=$('#lab'),gg=$('#gg'),dock=$('#plot');
 let api,loading=false,offline=false,latest,choice,q,abc,N,show,active,raf;
+let lessonOrigin=location.origin;
 function closeGraph(){
- clearScene();lab.hidden=true;parent.postMessage('luisa-model-close',location.origin);
+ clearScene();lab.hidden=true;parent.postMessage('luisa-model-close',lessonOrigin);
 }
 window.addEventListener('message',e=>{
- if(e.origin!==location.origin||e.source!==parent||!e.data?.luisaModel)return;
+ const school=location.origin==='https://luisa-geometry-lab.pages.dev'&&e.origin===document.documentElement.dataset.lessonOrigin;
+ if((e.origin!==location.origin&&!school)||e.source!==parent||!e.data?.luisaModel)return;
+ lessonOrigin=e.origin;
  const {result,i,d}=e.data.luisaModel;
  choice=result.out;media=result.media||{};
  $('#topic').textContent=d.title;
@@ -22,7 +25,7 @@ window.addEventListener('message',e=>{
   choice.forEach((item,j)=>pick.add(new Option(item.label+(item.desc?' · '+item.desc:''),j)));
   pick.value=i;pick.onchange=()=>choose(+pick.value);box.append(pick);
  }
- lab.hidden=false;$('#close').focus();lab.scrollTop=0;
+ lab.hidden=false;if(!school)$('#close').focus();lab.scrollTop=0;
  $('details').open=false;choose(i);load();
 } );
 function load(){

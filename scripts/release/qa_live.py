@@ -958,7 +958,44 @@ def check_banner(page, role, parent):
         assert signout.evaluate('(b) => Math.abs(window.innerWidth-b.getBoundingClientRect().right)<65')
 
 
+def check_question_model(page, url, role):
+    """Accept the rendered applet, not a working menu or the offline placeholder."""
+    tasks = [('pure1-native-viewer.html?chapter=2&slide=39', 'x²+3x+4=0', 'Live')]
+    if role in ('staff', 'owner'):
+        tasks.append(('igcse/10-14/index.html?anchor=2:band0', 'Triangular prism', '3D'))
+    for route, description, mode in tasks:
+        page.goto(url + route, wait_until='domcontentloaded')
+        expect(page.locator('#slide-select option').first).to_be_attached()
+        tool = page.locator('a[href*="geogebra.org/classic"]').first
+        expect(tool).to_have_attribute('aria-expanded', 'false')
+        tool.press('ArrowDown')
+        choice = page.locator('.luisa-model-menu button').first
+        expect(choice).to_contain_text(description)
+        before = page.locator('#slide-select').input_value()
+        choice.click()
+        panel = page.locator('dialog.luisa-construction iframe')
+        if role != 'owner':
+            expect(panel).to_have_attribute('src', 'https://luisa-geometry-lab.pages.dev/resources/models/')
+            expect(panel).to_have_attribute('referrerpolicy', 'no-referrer')
+        model = panel.content_frame
+        expect(model.locator('#connection')).to_have_text('GeoGebra · ' + mode, timeout=35000)
+        expect(model.locator('#gg')).to_be_visible()
+        expect(model.locator('.luisa-session')).to_have_count(0)
+        model.locator('#reveal').click()
+        expect(model.locator('#answer strong').first).to_be_visible()
+        if mode == '3D':
+            expect(model.locator('#answer')).to_contain_text('1800 cm³')
+            expect(model.locator('#answer')).to_contain_text('1200 cm²')
+        model.locator('#reset').click()
+        expect(model.locator('#answer')).to_be_empty()
+        model.locator('#close').click()
+        expect(panel).to_have_count(0)
+        expect(page.locator('#slide-select')).to_have_value(before)
+        ok(role + ' GeoGebra question model, reveal, reset and return passed for ' + description)
+
+
 def check_classroom_updates(page, url, role):
+    check_question_model(page, url, role)
     catalogue = json.loads((ROOT / 'teaching-catalogue.js').read_text().split('=', 1)[1].strip().rstrip(';'))
     for book, number in [('maths-pure-year-1', 14), ('maths-applied-year-2', 6), ('further-core-pure-2', 1)]:
         chapter = next(c for c in catalogue[book]['chapters'] if c['number'] == number)

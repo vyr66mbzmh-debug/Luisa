@@ -490,7 +490,9 @@ class StudentAuthAcceptance(unittest.TestCase):
         with self.client.get('/teaching-lesson-viewer.html', base_url=host) as teaching:
             self.assertEqual(teaching.status_code, 200)
             frames = set(teaching.headers['Content-Security-Policy'].split(';')[0].split())
-            expected = {'frame-src', "'self'", 'https://www.youtube-nocookie.com/embed/6dTyOl1fmDo',
+            model_frame = 'https://luisa-geometry-lab.pages.dev/resources/models/'
+            self.assertIn("script-src 'self' 'unsafe-inline';", teaching.headers['Content-Security-Policy'])
+            expected = {'frame-src', "'self'", model_frame, 'https://www.youtube-nocookie.com/embed/6dTyOl1fmDo',
                         'https://www.youtube-nocookie.com/embed/5XNSXbFH4xY'}
             materials = {
                 'njaxwn74', 'cttvd57m', 'gfhubxxv', 'gzaf7wub', 'ntaberre',
@@ -515,13 +517,16 @@ class StudentAuthAcceptance(unittest.TestCase):
                 ids = reviewed_models(route)
                 if route.startswith('v027'):
                     ids.add('njaxwn74')
-                allowed = {'frame-src', "'self'"} | {
+                allowed = {'frame-src', "'self'", model_frame} | {
                     'https://www.geogebra.org/material/iframe/id/' + key + '/' for key in ids
                 }
                 self.assertEqual(set(lesson.headers['Content-Security-Policy'].split(';')[0].split()), allowed)
         with self.client.get('/' + base + student_pdf, base_url=host) as handout:
             self.assertNotIn('youtube-nocookie.com', handout.headers['Content-Security-Policy'])
             self.assertNotIn('geogebra.org', handout.headers['Content-Security-Policy'])
+            self.assertNotIn(model_frame, handout.headers['Content-Security-Policy'])
+        for path in ('/', '/login'):
+            self.assertNotIn(model_frame, self.client.get(path, base_url=host).headers['Content-Security-Policy'])
         viewer = self.client.get('/' + base + student_pdf + '?page=12', base_url=host,
                                  headers={'Sec-Fetch-Dest': 'document'})
         self.assertIn((base + student_pdf + '?inline=1#page=12').encode(), viewer.data)
