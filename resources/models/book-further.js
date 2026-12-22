@@ -84,7 +84,83 @@ const refs={
 export function bookFurther(ref,label,text,code){
  if(!text?.startsWith('\\item')||!ref)return [];
  const n=Number(ref.split('.')[1]);
- const result=refs[code]?.includes(ref)?algebra(ref):code==='fm-10-33'?surds(n):null;
+ const result=refs[code]?.includes(ref)?algebra(ref):({'fm-10-33':surds,'fm-10-48':coordinates,'fm-10-62':circles})[code]?.(n);
  if(!result)return [];
  return [result].flat().map((entry,i,list)=>({...entry,label:list.length===1?label:label+' · '+(i+1)}));
+}
+
+const position=(x,y,r=15)=>[vary('x',x,r),vary('y',y,r)];
+function coordinates(n){
+ switch(n){
+ case 2:return plane('Division of PQ',[integer('First part',1,8),integer('Second part',3,8)],[-6,5,-3,10],
+  ['P=(2,-1)','Q=(-4,8)','s=Segment(P,Q)','R=P+@0/(@0+@1)*(Q-P)'],[['Point x','x(R)'],['Point y','y(R)'],['Distance ratio','Distance(P,R)/Distance(R,Q)']],
+  'Try the internal ratios 1 to 3 and 7 to 3. Equal parts give the midpoint.',['M=Midpoint(P,Q)']);
+ case 4:return plane('Triangle PQR',position(10,2),[-1,13,-1,12],
+  ['P=(2,1)','Q=(6,9)','R=(@0,@1)','t=Polygon(P,Q,R)'],[['PQ','Distance(P,Q)'],['PR','Distance(P,R)'],['QR','Distance(Q,R)'],['Area','Area(t)']]);
+ case 5:return plane('Compare opposite sides',position(4,1),[-2,7,-3,7],['E=(2,-1)','F=(1,3)','G=(3,5)','H=(@0,@1)','p=Polygon(E,F,G,H)'],
+  [['EF','Distance(E,F)'],['GH','Distance(G,H)'],['FG','Distance(F,G)'],['HE','Distance(H,E)'],['Diagonal midpoint separation','Distance(M,N)']],
+  'Compare the two diagonal midpoints as H moves.',['a=Segment(E,G)','b=Segment(F,H)','M=Midpoint(E,G)','N=Midpoint(F,H)']);
+ case 6:return [['4*x-1',2,3,false],['2*x+7',1,2,true],['(10-x)/3',4,-1,false],['(12-3*x)/4',-3,0,true],['(-8-x)/5',-1,-6,false]].map(([f,x,y,perp])=>
+  plane(perp?'Construct the perpendicular':'Construct the parallel',position(x,y),sym(10),
+   ['A=(@0,@1)','l=Line((0,'+f.replaceAll('x','0')+'),(1,'+f.replaceAll('x','1')+'))'],
+   [['Gradient','y(T)-y(S)'],['Intercept','y(S)']],'Reveal the line through A and compare its gradient with the original.',
+   ['m='+(perp?'PerpendicularLine':'Line')+'(A,l)','S=Intersect(m,yAxis)','T=Intersect(m,Line((1,0),(1,1)))']));
+ case 8:return plane('Three medians',position(4,1),[-5,7,-5,8],
+  ['E=(2,5)','F=(@0,@1)','G=(-2,-3)','t=Polygon(E,F,G)','P=(4/3,1)'],
+  ['a','b','c'].map((l,i)=>['Distance to median '+(i+1),'Distance(P,'+l+')']),
+  'Reveal the medians and test whether P lies on all three.',['A=Midpoint(E,F)','B=Midpoint(F,G)','C=Midpoint(G,E)','a=Line(G,A)','b=Line(E,B)','c=Line(F,C)']);
+ case 9:return plane('Complete the parallelogram',[vary('A, x',3),vary('C, x',7)],[-2,11,0,23],
+  ['l: y=4*x-3','m: y=2*x+1','A=(@0,4*@0-3)','C=(@1,2*@1+1)'],
+  [['B, x','x(B)'],['B, y','y(B)'],['D, x','x(D)'],['D, y','y(D)']],'Reveal the two parallels through A and C.',
+  ['B=Intersect(l,m)','p=Line(A,m)','q=Line(C,l)','D=Intersect(p,q)','shape=Polygon(A,B,C,D)']);
+ }
+}
+const centre=(c,p)=>[['Centre x','x('+c+')'],['Centre y','y('+c+')'],['Radius squared','Distance('+c+','+p+')^2']];
+function circleData(x,y,r,fromEquation){
+ const size=Math.max(Math.abs(x)+r,Math.abs(y)+r)*1.24;
+ return plane(fromEquation?'Recover the centre and radius':'Circle from centre and radius',[knob('Position on circle',40,360,0,1)],sym(size),
+  ['c=Circle(('+x+','+y+'),'+r+')','P=('+x+'+'+r+'*cos(@0°),'+y+'+'+r+'*sin(@0°))'],
+  [...centre('C','P'),['Radius','Distance(C,P)']],'The radius is constant as P moves around the circle.',['C=('+x+','+y+')','s=Segment(C,P)']);
+}
+function circles(n){
+ switch(n){
+ case 1:return [[0,0,6],[3,1,5],[-2,5,1],[0,-4,3]].map(([x,y,r])=>circleData(x,y,r,false));
+ case 2:return [[0,0,10],[2,7,4],[-3,4,2],[-4,-5,Math.sqrt(20)]].map(([x,y,r])=>circleData(x,y,r,true));
+ case 3:return [[0,0,2,5,-2],[-1,3,4,0,0]].map(([x,y,r,a,b])=>plane('Translate one circle onto the other',position(0,0),sym(9),
+  ['A=('+x+','+y+')','B=('+a+','+b+')','C=(x(A)+@0,y(A)+@1)','c=Circle(C,'+r+')','d=Circle(B,'+r+')'],
+  [['Remaining separation','Distance(B,C)']],'Adjust the translation vector until the centres coincide.',['v=Vector(A,C)']));
+ case 4:return plane('Radius CA',position(6,3),[-4,12,-9,6],['C=(4,-2)','A=(@0,@1)','s=Segment(C,A)','c=Circle(C,A)'],centre('C','A'));
+ case 5:return plane('Circle on diameter AB',position(6,4),[-2,10,-4,8],['A=(2,0)','B=(@0,@1)','s=Segment(A,B)'],
+  centre('M','A'),'',['M=Midpoint(A,B)','c=Circle(M,A)']);
+ case 6:return plane('Two circles through Q and R',[vary('Centre x',1,10)],[-14,14,-3,15],
+  ['Q=(0,3)','R=(0,9)','m=PerpendicularBisector(Q,R)','M=(@0,6)','c=Circle(M,Q)'],
+  [...centre('M','Q'),['Distance to axis minus radius','6-Distance(M,Q)']],
+  'Move the centre on both sides of the y-axis. The gap must vanish at tangency.',['s=Segment(M,(@0,0))']);
+ case 7:return [[-1,4,8],[.75,-25/4,25]].map(([m,b,r])=>plane('Line and circle tangency',[vary('Intercept',b)],sym(9),
+  ['O=(0,0)','c=Circle(O,sqrt('+r+'))','l: y='+m+'*x+@0'],
+  [['Squared distance to line','Distance(O,l)^2'],['Squared radius',String(r)]],'Compare the length of the perpendicular with the radius.',
+  ['p=PerpendicularLine(O,l)','T=Intersect(l,p)','s=Segment(O,T)']));
+ case 8:return plane('Length of chord PQ',[vary('Right-hand side',10,17)],sym(10),
+  ['c=Circle((0,0),sqrt(65))','l: 2*y+x=@0'],[['Chord length','Distance(P,Q)']],'',['P=Intersect(c,l,1)','Q=Intersect(c,l,2)','s=Segment(P,Q)']);
+ case 9:return plane('Right angle at R',position(5,7),[-6,10,-4,11],
+  ['P=(-2,6)','Q=(6,0)','R=(@0,@1)','t=Polygon(P,Q,R)'],
+  [['RP dot RQ','(-2-@0)*(6-@0)+(6-@1)*(-@1)'],...centre('M','P'),['MR','Distance(M,R)']],
+  'Compare R with the circle on diameter PQ.',['M=Midpoint(P,Q)','c=Circle(M,P)']);
+ case 10:return plane('Translate the centre along OC',[vary('Centre x',1,6)],sym(11),
+  ['O=(0,0)','C=(2,2)','c=Circle(C,4)','l=Line(O,C)','M=(@0,@0)','d=Circle(M,4)'],
+  [['Distance to x-axis','abs(@0)'],['Radius','4']],'Look for tangency above and below the x-axis.');
+ case 11:return plane('Diameter AB and line AC',[vary('B, x',12,16)],[-1,16,-4,11],
+  ['A=(2,3)','B=(@0,3)','M=Midpoint(A,B)','c=Circle(M,A)','l: 2*y-x=4','s=Segment(A,B)'],
+  [['C, x','x(C)'],['C, y','y(C)']],'Use the right angle at C.',['m=PerpendicularLine(B,l)','C=Intersect(m,l)','t=Polygon(A,B,C)']);
+ case 12:return plane('Perpendicular bisector of OA',[vary('Centre x',2,6)],sym(7),
+  ['O=(0,0)','A=(3,1)','l: y=2','M=(@0,2)','c=Circle(M,O)'],[['MO','Distance(M,O)'],['MA','Distance(M,A)']],
+  'Move M along the supplied line until the circle contains A.',['p=PerpendicularBisector(O,A)','C=Intersect(l,p)']);
+ case 13:return plane('Meet the two tangents',[knob('Rotate B (degrees)',0,60,-60,1)],[-4,11,-4,10],
+  ['C=(4,1)','c=Circle(C,sqrt(10))','A=(1,0)','B=Rotate((5,4),@0°,C)','s=Segment(C,A)','t=Segment(C,B)'],
+  [['Intersection x','x(P)'],['Intersection y','y(P)'],['Gradient at A','(x(C)-x(A))/(y(A)-y(C))'],['Gradient at B','(x(C)-x(B))/(y(B)-y(C))']],
+  'Use perpendiculars to the two radii.',['a=PerpendicularLine(A,Line(A,C))','b=PerpendicularLine(B,Line(B,C))','P=Intersect(a,b)']);
+ case 14:return plane('Circle through three points',position(0,-4),sym(9),['A=(-2,2)','B=(6,2)','D=(@0,@1)','s=Segment(A,B)','t=Segment(B,D)'],
+  centre('M','A'),'Find the centre at the intersection of the two perpendicular bisectors.',
+  ['l=PerpendicularBisector(A,B)','m=PerpendicularBisector(B,D)','M=Intersect(l,m)','c=Circle(M,A)']);
+ }
 }
