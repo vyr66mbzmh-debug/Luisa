@@ -2,7 +2,9 @@
 const distinct=values=>[...new Set(values)];
 function reference(text){
  if(typeof text!=='string'||/^\d+ [xy]$/.test(text))return null;
- const m=text.trim().match(/^(?:(?:question|solution|part)\s+)?(\d{1,3})?\s*\.?\s*(\([a-z]\)|\([ivx]{2,5}\)|[a-z]|[ivx]{2,5})?\s*(\([a-z]+\))?(?:\s*:\s*(?:graph|sketch|range)|\s+(?:Cofactors|Inverse))?$/i);
+ const nested=text.trim().match(/^(\d+)([a-h])\s*(i{1,3}|iv)$/);
+ if(nested)return {n:nested[1],part:nested[2]+'('+nested[3]+')'};
+ const m=text.trim().match(/^(?:(?:question|solution|part|example)\s+)?(\d{1,3})?\s*\.?\s*(\([a-z]\)|\([ivx]{2,5}\)|[a-z]|[ivx]{2,5})?\s*(\([a-z]+\))?(?:\s*:\s*(?:graph|sketch|range)|\s+(?:Cofactors|Inverse))?$/i);
  if(!m||!m[1]&&!m[2])return null;
  return {n:m[1]||'',part:(m[2]||'').replace(/[()]/g,'')+(m[3]||'')};
 }
@@ -47,7 +49,7 @@ function apply(group,n,parts){
   if(parts.length===group.length)m.label=caption(n,[parts[i]]);
   else {
    // A single construction can illustrate several steps of one question.
-   const name=m.label.split(' · ')[1]?.replace(/^Question \d+$/,'');
+   const name=group.length>1?m.label.split(' · ')[1]?.replace(/^Question \d+$/,''):'';
    m.label=caption(n,parts)+(name?' · '+name:'');
   }
  }
@@ -79,8 +81,46 @@ export function questionParts(d,models){
  const items=models.map(m=>({...m}));
  if(d.revision){booklet(d.revision,items);return items}
  const refs=covers(d.slide?.shapes||[]);
+ const heading=d.slide?.title?.match(/\bQ(?:uestion\s*)?(\d{1,3})\b/i)?.[1];
+ const exam=items[0]?.prompt?.match(/\bQ(\d{1,2})\}/)?.[1];
+ if(heading&&refs.every(r=>!r.n))for(const ref of refs)ref.n=heading;
+ if(d.slide?.id==='pure-y2-c09-full-s079'&&exam){
+  apply(items,exam,['a','b']);
+  return items;
+ }
  // These slides mix unnumbered challenges or shared introductions with numbered models.
+ // Values follow the actual construction list, not the number of answer covers.
+ // Several models may serve one part, or a single model may serve several parts.
  const exceptions={
+  'p1-c01-s019':['1','1','2'],
+  'p1-c03-s024':['1a, 1c','1b, 1c','2a','2b'],
+  'p1-c03-s032':['3a','3a','3b','3b','3c','3c'],
+  'p1-c04-s031':['10a','10a','10b','10c'],
+  'p1-c06-s032':['2a, 2b','2c'],
+  'p1-c06-s033':['3i','3ii, 3iii'],
+  'p1-c07-s013':['17a(i)','17a(ii)'],
+  'p1-c14-s020':['6a, 6b, 6c, 6d'],
+  'p1-c14-s034':['6','Challenge'],
+  'p1-c14-s053':['5a, 5b, 5c, 5d'],
+  'p1-c06-s031':['1','2a, 2b','2c','3i','3ii, 3iii'],
+  'p1-c07-s019':['1a','1b, 1c','2'],
+  'p1-c09-s002':['3a, 3b, 3c, 3d'],
+  'p1-c11-s013':['6','7a, 7b, 7c'],
+  'p1-c12-s060':['2','3','4i, 4ii, 4iii'],
+  'p1-c13-s038':['1','2i','2ii',...Array(5).fill('2iii')],
+  'p1-c14-s007':['6, 7a, 7b'],
+  'p1-c14-s015':['7a, 7b, 7c','7a','7b','7c'],
+  'p1-c14-s025':['6a, 6b'],
+  'p1-c14-s039':['3a','4a','4b'],
+  'pure-y2-c01-full-s030':['7a, 7b','7a','7b'],
+  'pure-y2-c03-full-s045':['1','2','3','4','1','2','3','4'],
+  'pure-y2-c03-full-s061':['1a, 1b','1c','2','3'],
+  'stats-y1-c06-full-s018':['1a, 1b'],
+  'stats-y2-c02-full-s032':['Part a, b, c','10a, 10b, 10c, 10d'],
+  'mech-y1-c10-full-s005':['1'],
+  'core-pure-1-c04-full-s008':['1a, 1b'],
+  'core-pure-1-c09-full-s039':['2a(i), 2a(ii), 2a(iii), 2b'],
+  'core-pure-2-c06-full-s025':['1','2a','2a','2b'],
   'p1-c01-s021':['4a','4b','5a','5b','Challenge · MAT 2007 1A'],
   'p1-c01-s030':['1a','1b','1c','1d','1e','2','3','4','5','6'],
   'p1-c03-s008':['5a','5a','5b','5a'],
@@ -110,11 +150,11 @@ export function questionParts(d,models){
  }
  const groups=groupBy([...numbered.keys()],m=>numbered.get(m).n);
  const byNumber=[...groupBy(refs,r=>r.n)];
- if(refs.length&&refs.every(r=>r.n)&&refs.some(r=>r.part)&&byNumber.length===items.length&&
+ if(refs.length&&refs.every(r=>r.n)&&(refs.some(r=>r.part)||/Questions? \d/.test(d.slide.title))&&byNumber.length===items.length&&
     byNumber.every(([n],i)=>!numbered.has(items[i])||numbered.get(items[i]).n===n)){
   byNumber.forEach(([n,labels],i)=>{
    const parts=distinct(labels.map(r=>r.part).filter(Boolean));
-   if(parts.length&&!numbered.get(items[i])?.part)apply([items[i]],n,parts);
+   if(!numbered.get(items[i])?.part)items[i].label=caption(n,parts.length?parts:['']);
   });
   return items;
  }
@@ -137,6 +177,7 @@ export function questionParts(d,models){
    }
   }
  }
+ if(heading&&!numbered.size&&!refs.length&&items.length===1)items[0].label=caption(heading,['']);
  if(!numbered.size&&refs.length&&refs.every(r=>r.part)&&distinct(refs.map(r=>r.n)).length===1){
   const parts=distinct(refs.map(r=>r.part));
   for(const m of items){

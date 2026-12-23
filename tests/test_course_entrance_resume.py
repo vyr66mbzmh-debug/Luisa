@@ -344,6 +344,21 @@ class CourseEntrance(unittest.TestCase):
                                   ['Question 7a(i)', 'Question 7a(ii)', 'Question 7b'],
                                   ['Question 7a', 'Question 7b'], ['Question 7']])
 
+        mixed = page.evaluate('''async ()=>{
+            const {models}=await import('/resources/models/catalogue.js');
+            const check=async (c,id)=>{
+                const deck=await (await fetch('/resources/pure-year-1/v11/chapter-'+c+'.json')).json();
+                const slide=deck.slides.find(s=>s.id==='p1-c'+c+'-s'+id);
+                return models({slide,n:slide.sourceSlide,title:slide.title}).map(m=>m.label);
+            };
+            return Promise.all([check('06','031'),check('07','019'),check('14','015'),check('14','025')]);
+        }''')
+        self.assertEqual(mixed, [
+            ['Question 1', 'Question 2a, 2b', 'Question 2c', 'Question 3i', 'Question 3ii, 3iii'],
+            ['Question 1a', 'Question 1b, 1c', 'Question 2'],
+            ['Question 7a, 7b, 7c', 'Question 7a', 'Question 7b', 'Question 7c'],
+            ['Question 6a, 6b']])
+
     def test_question_models_and_blank_option(self):
         page = self.browser.new_page(service_workers='block', has_touch=True)
         self.addCleanup(page.close)
