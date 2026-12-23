@@ -1,3 +1,10 @@
+## Luisa v1.52
+
+- The lesson banner now includes the signed-in name and one sign-out button. The slide picker shows the page count.
+- On Pure Mathematics Year 1, Chapter 2, slide 50, tap the underlined US$1 million to start The Quiet Job. Tap or press Space to pause and resume. Hold for one second or press Escape to return to the lesson. Tap once after the ending to restore the slide.
+- GeoGebra menus show printed question parts together with the question number. On slide 8, Question 3i comes before Question 3h. Shared constructions can list several parts.
+- The embedded Pearson activities were checked with mouse and simulated touch. These activities need an internet connection.
+
 ## Luisa v1.51
 
 - Open GeoGebra on a lesson or revision page and choose a question. The constructions use the supplied values, equations, tables and figures. Trial controls let you explore unknown quantities.

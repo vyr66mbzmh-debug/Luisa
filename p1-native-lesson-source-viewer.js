@@ -52,20 +52,75 @@ function doTrigger(id){if(slide.covers.includes(id)){counts[id]=counts[id]?0:1;p
 function nextInteraction(){const order=[...new Set([...(slide.nextActionOrder||slide.answerOrder||slide.covers),...slide.covers,...Object.keys(slide.animation.triggers)])];return order.find(id=>slide.covers.includes(id)?!counts[id]:(counts[id]||0)<(slide.animation.triggers[id]?.length||0));}
 function updateStatus(){$('next-step').disabled=activity?activity.complete:step>=slide.animation.steps.length&&!slide.covers.some(id=>!counts[id])&&!Object.keys(slide.animation.triggers).some(id=>!slide.covers.includes(id)&&(counts[id]||0)<slide.animation.triggers[id].length);$('previous').disabled=position===0;$('next').disabled=position===refs.length-1;}
 function setupChoices(){if(!slide.quizChoices)return;for(const id of [...slide.quizChoices.correct,...slide.quizChoices.incorrect]){const el=find(id);if(!el)continue;el.setAttribute('role','button');el.tabIndex=0;el.style.cursor='pointer';const choose=()=>{const ok=slide.quizChoices.correct.includes(id);el.style.background=ok?'#dff3e4':'#fce3e3';el.querySelectorAll('.lesson-drawing rect').forEach(r=>r.setAttribute('fill',ok?'#dff3e4':'#fce3e3'));el.dataset.result=ok?'correct':'incorrect';el.setAttribute('aria-label',(ok?'Correct: ':'Try again: ')+el.textContent);};el.onclick=choose;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}};}}
-// The original prize stays in the lesson. Play the effect in an isolated layer
-// so closing, resetting or navigating always restores the unaltered slide.
+// Create the audio context in the prize gesture, even if the artwork is
+// still loading. Each screening owns one clock and all of its listeners.
 let screening;
 function closeScreening(){
- if(!screening)return;
- screening.close();screening.remove();screening=null;
+ screening?.abort();
+ screening=null;
 }
 window.addEventListener('pagehide',closeScreening);
-window.addEventListener('message',e=>{
- if(!screening||e.origin!==location.origin||e.source!==screening.firstChild.contentWindow||e.data?.quietJob!=='close')return;
- closeScreening();
- if(e.data.move===-1)$('previous').click();
- if(e.data.move===1)$('next').click();
-});
+function playQuietJob(prize,show){
+ if(screening)return;
+ const ac=new AudioContext();
+ ac.resume();
+ screening=new AbortController();
+ const {signal}=screening;
+ const stage=document.createElement('dialog');
+ stage.id='quiet-job';
+ stage.setAttribute('aria-label','Operation Zero · The Quiet Job. Tap or press Space to pause or resume. Hold for one second or press Escape to return.');
+ stage.dataset.state='playing';
+ document.body.append(stage);
+ stage.showModal();
+ function toggle(){
+  if(stage.dataset.state==='finished')return closeScreening();
+  const pause=stage.dataset.state==='playing';
+  stage.dataset.state=pause?'paused':'playing';
+  if(pause)ac.suspend();else ac.resume();
+  stage.dispatchEvent(new Event('playbackchange'));
+ }
+ let hold;
+ function cancelHold(){clearTimeout(hold)}
+ stage.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  stage.setPointerCapture(e.pointerId);
+  hold=setTimeout(()=>{
+   // The dialog disappears under the pointer. Discard only a synthetic
+   // release click, never the next deliberate tap or keyboard action.
+   const release=new AbortController();
+   const options={capture:true,signal:release.signal};
+   for(const event of ['pointerdown','keydown'])window.addEventListener(event,()=>release.abort(),options);
+   window.addEventListener('click',click=>{
+    if(click.detail){click.preventDefault();click.stopImmediatePropagation()}
+    release.abort();
+   },options);
+   closeScreening();
+  },1000);
+ },{signal});
+ for(const event of ['pointerup','pointercancel','lostpointercapture']){
+  stage.addEventListener(event,e=>{if(e.isPrimary)cancelHold()},{signal});
+ }
+ window.addEventListener('blur',cancelHold,{signal});
+ stage.addEventListener('contextmenu',e=>e.preventDefault(),{signal});
+ stage.addEventListener('click',toggle,{signal});
+ stage.addEventListener('cancel',closeScreening,{signal});
+ window.addEventListener('keydown',e=>{
+  if(!['Space','Escape','ArrowLeft','ArrowRight'].includes(e.code))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(e.repeat)return;
+  if(e.code==='Space')return toggle();
+  closeScreening();
+  if(e.code==='ArrowLeft')$('previous').click();
+  if(e.code==='ArrowRight')$('next').click();
+ },{capture:true,signal});
+ signal.addEventListener('abort',()=>{
+  cancelHold();ac.close();stage.close();stage.remove();
+  $('slide-region').focus({preventScroll:true});
+ },{once:true});
+ show.then(module=>module.start({stage,prize,ac,signal})).catch(error=>{
+  if(!signal.aborted){closeScreening();console.error('Unable to play The Quiet Job',error)}
+ });
+}
 function offerQuietJob(){
  if(Number(deck.chapter)!==2||slide.sourceSlide!==50||params.has('still')||matchMedia('print').matches)return;
  const region=$('slide-content'),walk=document.createTreeWalker(region,NodeFilter.SHOW_TEXT);
@@ -77,21 +132,16 @@ function offerQuietJob(){
   const button=document.createElement('button');
   button.type='button';button.title='Play Operation Zero · The Quiet Job';
   button.setAttribute('aria-label','US$1 million. Play Operation Zero');
-  button.style.cssText='font:inherit;background:transparent;color:inherit;padding:0;border:0;text-decoration:underline dotted #b48024;text-underline-offset:.13em;cursor:pointer';
+  button.className='quiet-job-prize';
   amount.replaceWith(button);button.append(amount);
+  const show=import('./resources/quiet-job/show.js');
+  show.catch(error=>{
+   if(button.isConnected)button.replaceWith(amount);
+   console.warn('The Quiet Job is unavailable',error);
+  });
   button.addEventListener('click',event=>{
    event.stopPropagation();
-   if(screening)return;
-   screening=document.createElement('dialog');
-   screening.setAttribute('aria-label','Operation Zero');
-   screening.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:none;padding:0;margin:0';
-   const frame=document.createElement('iframe');
-   frame.title='Operation Zero · The Quiet Job';
-   frame.style.cssText='display:block;border:none;width:100%;height:100%';
-   frame.src='resources/quiet-job/index.html';
-   screening.append(frame);document.body.append(screening);
-   screening.addEventListener('cancel',closeScreening);
-   screening.showModal();frame.focus();
+   playQuietJob(button,show);
   });
   return;
  }

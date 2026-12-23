@@ -241,9 +241,12 @@ TEACHING_VIEWERS = {
 
 def standalone_account_menu(name):
     # Embedded lesson demonstrations use the toolbar on their containing teaching page.
-    return (name != 'resources/teaching/v003/encryption/lesson.html'
-            and name != 'resources/teaching/v003/core-pure-2/assets/cardioid.html'
-            and not name.startswith('resources/teaching/v003/core-pure-1/animations/'))
+    return name not in {
+        'resources/quiet-job/index.html',
+        'resources/models/index.html',
+        'resources/teaching/v003/encryption/lesson.html',
+        'resources/teaching/v003/core-pure-2/assets/cardioid.html',
+    } and not name.startswith('resources/teaching/v003/core-pure-1/animations/')
 
 
 def student_content(name, content, restricted_urls, restricted_hashes, root, *, staff=False):
@@ -373,7 +376,7 @@ def student_content(name, content, restricted_urls, restricted_hashes, root, *, 
             if standalone_account_menu(name):
                 logout = 'logout' if name == 'courses/index.html' else '../' * (len(path.parts) - 1) + 'logout'
                 teacher_toolbar = staff and name in LIBRARY_PAGES | EXTENSIONS
-                account_link = banner.account_link(logout, teacher_toolbar, name not in TEACHING_VIEWERS)
+                account_link = banner.account_link(logout, teacher_toolbar)
                 if name in LIBRARY_PAGES | EXTENSIONS:
                     # Keep sign-out outside the horizontally scrollable library actions.
                     text = text.replace('</header>', account_link + '</header>', 1)
@@ -760,7 +763,8 @@ def check_artifact(directory, profile, root=ROOT):
     for name in TEACHING_VIEWERS:
         page = (directory / name).read_text()
         if ('id="library" href="teaching-chapters.html"' not in page or
-                page.count('class="luisa-signout"') != int(profile != 'owner') or 'class="luisa-account"' in page or
+                page.count('class="luisa-signout"') != int(profile != 'owner') or
+                page.count('class="luisa-account"') != int(profile != 'owner') or
                 ('id="slide-calculator"' in page) != (profile != 'student')):
             raise ValueError('Incorrect teaching slide toolbar for ' + profile + ': ' + name)
     library = json.loads((directory / 'data.js').read_text().split('=', 1)[1].strip().rstrip(';'))

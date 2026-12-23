@@ -1,5 +1,6 @@
 'use strict';
-const $=s=>document.querySelector(s), canvas=$('canvas'), c=canvas.getContext('2d'), ink='#142238', gold='#ffca50', paper='#fff9e6', pink='#ff4472', mint='#39dfc7';
+const canvas=document.createElement('canvas'), c=canvas.getContext('2d');
+const ink='#142238', gold='#ffca50', paper='#fff9e6', pink='#ff4472', mint='#39dfc7';
 const {sin,cos,PI,max,min,abs}=Math, clamp=x=>max(0,min(1,x)), mix=(a,b,p)=>a+(b-a)*p, progress=(t,a,b)=>clamp((t-a)/(b-a)), smooth=x=>x*x*(3-2*x), ease=(t,a,b)=>smooth(progress(t,a,b)), spring=x=>1-Math.pow(1-x,3)*cos(x*7);
 function begin(x=0,y=0,r=0,s=1,h=s){c.save();c.translate(x,y);c.rotate(r);c.scale(s,h)}
 function end(){c.restore()}
@@ -304,19 +305,17 @@ function spotlight(t){
 }
 function crew(t){
  const punch=sin(t*9),attack=ease(t,4.25,4.9)*(1-ease(t,7.85,8.14));
- const actors=[[245,497,.98,-390,-200],[718,120,.73,720,-370],[1190,490,1,1820,-200]];
- actors.forEach(([x,y,s,x0,y0],i)=>{
- let d=i===2?-1:1,u=progress(t,1.65+i*.49,3.35+i*.43),v=spring(u),drop=ease(t,8.38,9.79);
- if(!u||t>=12.53)return;
- let xx=mix(x0,x,v), yy=mix(y0,y,v);
- if(t<4.6){line([x0,y0,xx,yy-12],ink,9);line([x0,y0,xx,yy-12],gold,4)}
+ const actors=[[245,497,.98],[718,120,.73],[1190,490,1]];
+ actors.forEach(([x,y,s],i)=>{
+ if(t<2.27||t>=12.53)return;
+ let d=i===2?-1:1,drop=ease(t,8.38,9.79);
+ let xx=x,yy=y;
  let a=attack*(i===2?1:.5+.5*punch);
  if(i===1){xx+=mix(0,-124,ease(t,4.22,5));yy+=a*15}
  xx=mix(xx,[414,1210,957][i],drop);yy=mix(yy,546+i*26,drop)+sin(drop*PI)*(i===1?-170:42);
  let exit=1700*ease(t,10.28,12.53);
  if(t>9.76&&i!==0&&exit<1450)line([764+1700*ease(t,10.28,12.53),559,xx+exit-45,yy+15],gold,8);
- let rot=i===1?PI*(1-ease(t,3.43,4.4)):(1-u)*(-.7)*d;
- agent(i,xx+exit,yy,s,rot+d*.12*a+.06*sin(t*7+i),t,t<8.6?i:-1,a,drop,drop>.5?1:d)
+ agent(i,xx+exit,yy,s,d*.12*a+.06*sin(t*7+i),t,t<8.6?i:-1,a,drop,drop>.5?1:d)
  });
  if(attack>.52){glitter(1041,458,t,16,.65);if(punch>.6){glitter(420,445,t,11,.48);glitter(744,184,t,12,.42)}}
  if(t>3.28&&t<4.51)burst(1090,168,'SHHH!',.13,gold,spring(progress(t,3.28,3.6))*.84);
@@ -329,3 +328,44 @@ function crew(t){
  bag(x,y,.9+.38*p,.1*sin(t*13)*p);
  }
 }
+
+// Draw the same three actors continuously, in front of the transition to the safe.
+function approach(t,targetX,targetY,w,bottom){
+ const open=ease(t,1.14,1.96);
+ const landing=ease(t,1.92,2.27);
+ for(const i of [0,2,1]){
+  const side=i-1, dir=i===2?-1:1;
+  const start=[.04,0,.085][i];
+  const rise=progress(t,start,.53+start);
+  const dash=ease(t,.32+start,1.18+start);
+  const stride=(1-landing)*ease(t,start,.28);
+  // Rise from completely out of frame, then converge just under the moving amount.
+  const floor=bottom+165-336*(1-(1-rise)**2);
+  const nearX=targetX+side*(w*.5+(i===2?196:157));
+  const nearY=targetY+(side?94:185);
+  let x=mix(720+side*490,nearX,dash);
+  let y=mix(floor,nearY,dash);
+  let s=mix(.87,side?.76:.71,dash);
+  let tilt=dir*(.16+.08*sin(13*t+i))*(1-open);
+  if(side){
+   // Flank the expanding door and spring into position on either side.
+   const flank=ease(t,i===0?1.04:1.14,i===0?1.61:1.96);
+   x=mix(x,i===0?245:1190,flank)+side*42*sin(PI*flank);
+   y=mix(y,i===0?497:490,open)-64*sin(PI*open)+19*sin(PI*landing);
+   s=mix(s,i===0?.98:1,open);
+   tilt+=side*.37*sin(PI*open);
+  }else{
+   // Vault around the left edge of the lettering and land above the safe.
+   const leap=ease(t,1.06,1.94);
+   x=mix(x,718,leap)-204*sin(PI*leap);
+   y=mix(y,120,leap)-103*sin(PI*leap)+17*sin(PI*landing);
+   tilt-=2*PI*leap;
+   s=mix(s,.73,leap)
+  }
+  agent(i,x,y,s,tilt+.06*sin(t*7+i),t,i,0,stride,dir);
+ }
+}
+
+export {canvas,c,begin,end,box,label,safe,crew,approach,concrete,spotlight,tag,signature,
+        agent,burst,oval,line,path,glove,star,texture,randomPaint,fleck,progress,ease,mix,
+        ink,gold,paper,mint,black,crimson,outline};

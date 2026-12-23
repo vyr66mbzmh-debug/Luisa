@@ -201,7 +201,13 @@ function advanced(d,previous,extract){
   if(sub){
    const heading=groups.find(g=>g.label==='Question '+sub[1]);
    groups.push({label:'Question '+sub[1]+'('+sub[2]+')',parts:[...(heading?.parts||[]),text]});
-   if(heading)heading.instruction=true;
+   if(heading){
+    // On this slide the repeated 3(f) follows both equations. Keep 3(e) in order.
+    if(slide.id==='p1-c02-s009'&&sub[1]==='3'&&sub[2]==='f'){
+     heading.parts=[heading.parts[0].split('\\qquad')[0]];
+     heading.label='Question 3e';
+    }else heading.instruction=true;
+   }
    continue;
   }
   const ref=text.match(/^(?:Question\s+(\d+[a-z]?)\b|(?:\\textbf\{)?(\d{1,2})(?=[}.](?!\d)|\s+[A-Z]))/i);
