@@ -5,9 +5,10 @@
  const base=new URL('./',document.currentScript.src);
  let viewer;
  const selector='a[href*="geogebra.org/classic"]:not([role=menuitem])';
- let trigger,panel,modal,restore,focus,request=0;
+ let trigger,panel,modal,restore,focus,waitingForSlide=false,request=0;
  const make=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el};
  function dismiss(returnFocus=false){
+  waitingForSlide=false;
   request++;panel?.remove();panel=null;
   trigger?.setAttribute('aria-expanded','false');
   if(returnFocus)trigger?.focus({preventScroll:true});
@@ -93,6 +94,12 @@
   const page=read();
   return {...page,out:models(page)};
  }
+ function positionMenu(){
+  if(!panel)return;
+  const rect=trigger.getBoundingClientRect();
+  panel.style.top=rect.bottom+5+'px';panel.style.right=Math.max(5,innerWidth-rect.right-8)+'px';
+  panel.style.maxHeight=Math.max(92,innerHeight-rect.bottom-12)+'px';
+ }
  async function open(button){
   if(panel){dismiss(true);return}
   trigger=button;trigger.setAttribute('aria-expanded','true');
@@ -103,13 +110,17 @@
   blank.setAttribute('role','menuitem');blank.onclick=()=>dismiss(true);
   for(const event of ['click','pointerdown','pointerup','touchstart','touchend'])panel.addEventListener(event,e=>e.stopPropagation());
   panel.append(heading,list,blank);document.body.append(panel);
-  const rect=button.getBoundingClientRect();
-  panel.style.top=rect.bottom+5+'px';panel.style.right=Math.max(5,innerWidth-rect.right-8)+'px';
-  panel.style.maxHeight=Math.max(92,innerHeight-rect.bottom-12)+'px';
+  positionMenu();
   const add=(name,note,action)=>{
    const b=make('button',name);b.type='button';b.setAttribute('role','menuitem');
    if(note)b.append(make('span',note));b.onclick=action;list.append(b);return b;
   };
+  // The toolbar can be interactive while the first chapter is still downloading.
+  if(window.LUISA_CONTROLS&&!window.LuisaCurrentSlide){
+   waitingForSlide=true;
+   heading.textContent='Loading lesson…';
+   return;
+  }
   const frames=document.querySelectorAll('iframe[src*="geogebra.org/"][src*="material"],iframe[data-luisa-material]');
   for(const f of frames)add(f.title||'Embedded model','Open in place',()=>embedded(f));
   let selected;
@@ -152,8 +163,20 @@
    }
   },true);
   window.addEventListener('message',e=>{if(modal&&viewer&&e.origin===viewer.origin&&e.source===modal.firstChild.contentWindow&&e.data==='luisa-model-close')close()});
-  for(const type of ['luisa-slide','luisa-changed','revisionchange','pagehide'])window.addEventListener(type,()=>{dismiss();close()},true);
-  window.addEventListener('resize',()=>dismiss());
+  window.addEventListener('luisa-slide',()=>{
+   const pending=waitingForSlide&&trigger;
+   if(!pending){dismiss();close();return}
+   // updateToolbar signals the new slide before its embedded frames are rendered.
+   waitingForSlide=false;
+   const token=request;
+   requestAnimationFrame(()=>{
+    if(token!==request)return;
+    dismiss();
+    if(pending.isConnected)open(pending);
+   });
+  },true);
+  for(const type of ['luisa-changed','revisionchange','pagehide'])window.addEventListener(type,()=>{dismiss();close()},true);
+  window.addEventListener('resize',positionMenu);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();
