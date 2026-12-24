@@ -190,11 +190,11 @@ async function saved(gen,url){
  const key=new URL(url);key.search='';key.hash='';
  const path=decodeURI(key.pathname.slice(prefix.length))||'index.html';
  if(gen.buckets&&!gen.files[path])return null;
-  const result=await lookup(locationFor(gen,path),new URL(path,scope));
-  if(!personal && gen.files[path] && !await verified(result?.clone(),path,gen.files[path],gen.htmlTransform,gen.files[path]).catch(()=>false)){
-    invalid.add(path);return null;
-  }
-  return result;
+ const result=await lookup(locationFor(gen,path),new URL(path,scope));
+ if(!personal && gen.files[path] && !await verified(result?.clone(),path,gen.files[path],gen.htmlTransform,gen.files[path]).catch(()=>false)){
+   invalid.add(path);return null;
+ }
+ return result;
 }
 async function pins(meta){
  const live=new Set((await self.clients.matchAll()).map(client=>client.id)),names=new Set();
@@ -280,9 +280,15 @@ async function update(queue=true) {
     if(!personal){
       const c=pack.control;
       if(c?.state==='checking'){
-        // No other updater is running in this worker. A previous process
-        // exited without committing its result. Fail closed on the server.
-        return await stopBoard(c,'Previous check interrupted. Ask an administrator to confirm removal.');
+        // Only a recorded network interruption can release the server latch.
+        // A dead process or failed metadata write requires manual review.
+        const paused=await lookup(metadata,new URL('room-paused',scope)).catch(()=>null);
+        if(paused && await paused.text()===c.attempt){
+          await boardResult(c,'pause');
+          admitted();updateRequested=true;requestedEpoch=admissionEpoch;
+          return;
+        }
+        return await inform('Online only · Check interrupted. Administration → Rooms to review this installation.',false,false);
       }
       if(c?.state==='unassigned'){
         revoked=true;cachedState=null;
@@ -406,6 +412,11 @@ async function update(queue=true) {
       }
       operation=null;
       let asset=await fetch(url,{cache:'no-store',redirect:'error',signal:boardFetch?.signal,headers:{'X-Luisa-Offline-Pack':'1'}});
+      if(!personal && [401,403].includes(asset.status)){
+        await clear();
+        await inform('Online only · Check classroom approval.',false,false);
+        return;
+      }
       if(!asset.ok){
         if(!personal && asset.status<500 && ![401,403,408,429].includes(asset.status))operation='downloading a file (HTTP '+asset.status+')';
         throw Error('download');
@@ -495,7 +506,15 @@ async function update(queue=true) {
           error.message==='Insufficient site headroom'?error.message:error.name;
         await stopBoard(activeBoard,'Stopped while '+operation+' ('+cause+').');
       }else{
-        if(activeBoard)await boardResult(activeBoard,'pause').catch(()=>{});
+        if(activeBoard){
+          // If ADA is also unreachable, store only the attempt reference.
+          // A different attempt or an administrator stop always takes priority.
+          try{await boardResult(activeBoard,'pause');}
+          catch{
+            if(epoch===admissionEpoch)await remember(new URL('room-paused',scope),
+              new Response(activeBoard.attempt)).catch(()=>{});
+          }
+        }
         await inform('Download paused · reconnect to check board status',false,false);
       }
       return;
@@ -591,7 +610,11 @@ self.addEventListener('fetch', event => {
         }
       }
       if (['extensions.html', 'quantitative-finance.html'].some(path => url.pathname === new URL(path, scope).pathname)) return response;
-      if (event.request.mode === 'navigate' && response.ok && selected) {
+      // PDF navigations can return the gateway's HTML wrapper. Only rebind
+      // a recognised lesson document, never a wrapper, image or binary.
+      if (event.request.mode === 'navigate' && response.ok && selected &&
+          (url.pathname===prefix || url.pathname.endsWith('.html')) &&
+          response.headers.get('Content-Type')?.includes('text/html')) {
         const complete = await saved(selected,url);
         if (complete) {
           const oldText = await complete.text();

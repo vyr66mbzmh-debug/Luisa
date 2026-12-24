@@ -46,7 +46,14 @@ class RoomOfflineBrowser(unittest.TestCase):
             pack_entered = threading.Event()
             release_pack = threading.Event()
             original_wsgi = f.app.wsgi_app
+            disconnected = threading.Event()
             def counted(environ, start_response):
+                if disconnected.is_set() and (environ.get('HTTP_X_LUISA_OFFLINE_PACK') or
+                        (environ['PATH_INFO']=='/room-offline' and len(transfers)>len(copied))):
+                    start_response('503 Service Unavailable', [('Content-Type','text/plain')])
+                    if environ.get('HTTP_X_LUISA_OFFLINE_PACK'):
+                        transfers.append('interrupted')
+                    return [b'Offline']
                 if environ.get('HTTP_X_LUISA_OFFLINE_PACK'):
                     transfers.append(environ['PATH_INFO'])
                 requests.append(environ.get('PATH_INFO', ''))
@@ -93,6 +100,26 @@ class RoomOfflineBrowser(unittest.TestCase):
                 page.reload()
                 page.wait_for_function("() => document.body.innerText.includes('0 bytes downloaded')", timeout=15000)
                 self.assertEqual(transfers, copied)
+                pdf = context.new_page()
+                self.assertEqual(pdf.goto(origin+'/resources/printouts/sample.pdf').status,200)
+                pdf.close()
+                self.assertTrue(page.evaluate("caches.has('luisa-room-metadata-v1-/')"))
+                # Remove one file and interrupt both the replacement and the
+                # gateway acknowledgement. The next launch must repair only it.
+                page.evaluate('''async()=>{
+                  const meta=await caches.open('luisa-room-metadata-v1-/');
+                  const gen=await (await meta.match('/room-cache-state')).json();
+                  await (await caches.open(gen.name)).delete('/assets/question.png');
+                }''')
+                disconnected.set()
+                page.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
+                page.wait_for_function("() => document.body.innerText.includes('Download paused')", timeout=15000)
+                self.assertTrue(page.evaluate("caches.has('luisa-room-metadata-v1-/')"))
+                disconnected.clear()
+                page.reload()
+                page.wait_for_function("() => document.body.innerText.includes('Ready offline')",timeout=15000)
+                self.assertEqual(transfers[len(copied):],['interrupted','/assets/question.png'])
+                copied=list(transfers)
                 # Corrupt the saved index at the post-download boundary.
                 # Delivery must stop across both tabs, keeping unrelated data.
                 other = context.new_page()
@@ -138,6 +165,10 @@ class RoomOfflineBrowser(unittest.TestCase):
                 page.reload()
                 self.assertEqual(page.locator('h1').inner_text(), 'Room test')
                 self.assertEqual(page.evaluate('window.verifiedQuestion'), 'first')
+                slide=context.new_page()
+                self.assertEqual(slide.goto(origin+'/igcse/9-28/index.html').status,503)
+                self.assertIn('teaching slides need a connection',slide.locator('body').inner_text())
+                slide.close()
                 # Change exactly one question file. Record network fetches during the update.
                 # Simulate metadata from the earlier gateway, which did not
                 # fingerprint its HTML decoration. Only HTML must be refreshed.

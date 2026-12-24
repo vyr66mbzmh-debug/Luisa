@@ -47,6 +47,53 @@ class AccountGroups(unittest.TestCase):
             prior=original.replace('</head>','<meta name="room-session" data-csrf="csrf" data-scope="scope" data-ticket="ticket"></head>').replace('</head>','<meta name="personal-offline" content="AL"><link rel="manifest" href="/room.webmanifest"><link rel="apple-touch-icon" href="/room-app-icon/192.png"><script defer src="/room-client.js?mode=teacher"></script></head>')
             self.assertEqual(decorate_room(original,'csrf','scope','ticket',personal=True),prior)
 
+    def test_offline_registration_is_exclusive_and_a_failure_survives_rebinding(self):
+        from contextlib import closing
+        import sqlite3
+        f = self.f
+        host = 'https://ada.test'
+        for first, second in [('Chrome', 'Browser'), ('Browser', 'Chrome')]:
+            code = 'Z' + first[0]
+            user = 'Room_' + code
+            self.post('/admin/groups/rooms/add', {'identifier':code})
+            self.post('/admin/groups/rooms/action',dict(identifier=user, action='password', password='sample room'))
+            def bind(name):
+                client = f.app.test_client()
+                client.environ_base['HTTP_USER_AGENT'] = name
+                login = f.post_form(client, '/login', dict(email=code,password='sample room'))
+                self.assertEqual(login.status_code,302)
+                with closing(sqlite3.connect(f.db_path)) as conn:
+                    return client, conn.execute('SELECT token_hash FROM room_bindings WHERE username=?',(user,)).fetchone()[0]
+            def pack(client):
+                return client.get('/room-pack',base_url=host,headers={'X-Luisa-Board':'1'}).json
+            def result(client, info, action):
+                return client.post('/room-offline',base_url=host,data=dict(_csrf=info['csrf'],attempt=info['attempt'],action=action))
+            board, device = bind(first)
+            admin = f.admin.get('/admin?role=rooms', base_url=host)
+            self.assertIn('Authorise this browser',admin.text)
+            start = dict(action='start',board=code,device=device,attempt='',confirmed='yes')
+            self.assertEqual(self.post('/admin/board-offline',dict(start,confirmed='')).status_code,400)
+            self.assertEqual(self.post('/admin/board-offline',start).status_code,302)
+            admission = pack(board)
+            self.assertIn('files',admission)
+            self.assertEqual(result(board,admission['control'],'begin').status_code,200)
+            self.assertEqual(result(board,admission['control'],'begin').status_code,409)
+            checking = pack(board)
+            self.assertNotIn('files',checking)
+            self.assertEqual(result(board,checking['control'],'failed').status_code,200)
+            stopped = pack(board)
+            self.assertEqual(stopped['control']['state'],'blocked')
+            self.assertNotIn('files',stopped)
+            self.assertEqual(result(board,checking['control'],'complete').status_code,409)
+            self.post('/admin/room-device',dict(device=device,action='revoke'))
+            replacement, new_device = bind(second)
+            self.assertNotIn('files',pack(replacement))
+            self.assertEqual(self.post('/admin/board-offline',dict(start,device=new_device)).status_code,409)
+            self.assertEqual(self.post('/admin/board-offline',dict(start,device=new_device,
+                attempt=stopped['control']['attempt'])).status_code,302)
+            self.assertIn('files',pack(replacement))
+            self.assertEqual(board.get('/room-pack',base_url=host).status_code,401)
+
     def test_room_password_binds_first_board_and_can_be_revoked(self):
         f = self.f
         self.assertEqual(self.post('/admin/groups/rooms/add', {'identifier': 'ZZ', 'name': 'Test room'}).status_code, 200)
