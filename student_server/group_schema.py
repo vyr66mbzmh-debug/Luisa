@@ -56,3 +56,9 @@ def migrate(conn):
             (SELECT username FROM staff_accounts WHERE category='rooms')
             AND (staff_username NOT IN (SELECT username FROM room_bindings)
             OR rowid NOT IN (SELECT max(rowid) FROM sessions GROUP BY staff_username))''')
+    # Retain ownership through sign-out, password changes and device revocation.
+    # A new binding must never silently inherit a different browser's pack.
+    conn.execute('''CREATE TABLE IF NOT EXISTS board_offline (
+        board TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL,
+        installation TEXT UNIQUE NOT NULL, state TEXT NOT NULL,
+        attempt TEXT NOT NULL, detail TEXT NOT NULL)''')

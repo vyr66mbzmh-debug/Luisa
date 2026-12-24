@@ -66,7 +66,11 @@ class AccountGroups(unittest.TestCase):
         with closing(sqlite3.connect(f.db_path)) as c:
             device = c.execute('SELECT token_hash FROM room_devices').fetchone()[0]
         self.assertEqual(login(board).location, '/')
-        self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 200)
+        self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 409)
+        result = board.get('/room-pack', base_url='https://ada.test', headers={'X-Luisa-Board':'1'})
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(result.json['control']['state'], 'unassigned')
+        self.assertNotIn('files', result.json)
         self.assertEqual(board.get('/admin', base_url='https://ada.test').status_code, 403)
         other = f.app.test_client()
         self.assertEqual(login(other).status_code, 409)
@@ -75,7 +79,11 @@ class AccountGroups(unittest.TestCase):
         other.set_cookie('__Secure-LuisaSession', board.get_cookie('__Secure-LuisaSession', domain='ada.test').value, domain='ada.test',secure=True)
         self.assertEqual(other.get('/room-pack', base_url='https://ada.test').status_code, 401)
         board.delete_cookie('__Secure-LuisaSession', domain='ada.test')
-        self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 200)
+        self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 409)
+        result = board.get('/room-pack', base_url='https://ada.test', headers={'X-Luisa-Board':'1'})
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(result.json['control']['state'], 'unassigned')
+        self.assertNotIn('files', result.json)
         with closing(sqlite3.connect(f.db_path)) as c:
             self.assertEqual(c.execute('SELECT COUNT(*) FROM sessions WHERE staff_username=?', ('Room_ZZ',)).fetchone()[0], 1)
         self.assertEqual(change('replacement').status_code, 200)
@@ -108,7 +116,11 @@ class AccountGroups(unittest.TestCase):
         self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 401)
         self.assertEqual(self.f.post_form(board, '/login', credentials).location, '/')
         self.assertNotEqual(board.get_cookie('luisa_room_device', domain='ada.test').value, 'pending')
-        self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 200)
+        self.assertEqual(board.get('/room-pack', base_url='https://ada.test').status_code, 409)
+        result = board.get('/room-pack', base_url='https://ada.test', headers={'X-Luisa-Board':'1'})
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(result.json['control']['state'], 'unassigned')
+        self.assertNotIn('files', result.json)
 
     def test_new_room_uses_private_default_and_preserves_admin_changes(self):
         import sqlite3

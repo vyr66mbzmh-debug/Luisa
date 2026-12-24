@@ -1,8 +1,51 @@
 /* Public owner edition only; AL uses the separately authenticated teacher worker. */
-(()=>{
+(async()=>{
  'use strict';
  if(window!==window.top||!('serviceWorker'in navigator)||location.protocol==='file:')return;
  const root=new URL('.',document.currentScript.src),preference='luisa-automatic-offline-v1';
+ // Board registration is site-specific. Never infer physical identity
+ // from a room login, orientation or the number of pixels on a desktop.
+ const policy='luisa-board-online-'+encodeURIComponent(root.pathname);
+ const model=/iiyama|iiware|TE[0-9]{4}MIS/i;
+ async function onBoard(){
+  if(model.test(navigator.userAgent))return true;
+
+  if(/Android/i.test(navigator.userAgent)){
+   try{if(model.test((await navigator.userAgentData?.getHighEntropyValues(['model']))?.model))return true;}catch{}
+   if(Math.max(screen.width,screen.height)>=1800 && navigator.maxTouchPoints>0)return true;
+  }
+  try{return localStorage.getItem(policy)==='yes' || await caches.has(policy);}catch{return true;}
+ }
+ async function useBoard(){
+  enabled=false;clearTimeout(retry);
+  try{
+   try{localStorage.setItem(policy,'yes');localStorage.removeItem(preference);}catch{}
+   await caches.open(policy);
+   const reg=await navigator.serviceWorker.register(new URL('sw.js',root),{scope:root.pathname});
+   if(reg.waiting || reg.installing)await navigator.serviceWorker.ready;
+   text('Classroom · online only. Use ADA for downloads.');
+   if(/\/offline(?:\.html)?$/.test(location.pathname)){
+    const main=document.querySelector('main');
+    if(!main)return;
+    const title=document.createElement('h1');title.textContent='Classroom board · online only';
+    const info=document.createElement('p');
+    info.textContent='Use ADA for offline lessons. Check each browser and profile separately.';
+    const remove=document.createElement('button');remove.textContent='Remove Luisa downloads from this site';
+    remove.onclick=async()=>{
+     remove.disabled=true;
+     try{
+      if(reg.waiting)throw Error();
+      const worker=(await navigator.serviceWorker.ready).active;
+      const result=await request(worker,'board-clear');
+      if(result.type!=='board-cleared')throw Error();
+      info.textContent='Luisa downloads cleared for this site in this browser. Check other browsers separately.';
+     }catch{info.textContent='Removal unconfirmed. Close all Luisa windows, reopen this page and try again.';remove.disabled=false;}
+    };
+    for(const child of main.children)child.hidden=true;
+    main.prepend(title,info,remove);
+   }
+  }catch{text('Online only · board storage settings unavailable. Check this site manually.');}
+ }
  const box=document.createElement('aside');box.id='automatic-offline-status';box.setAttribute('role','status');
  box.style.cssText='position:fixed;bottom:8px;right:12px;z-index:9999;background:#fff;color:#183957;border:1px solid #bd9450;border-radius:5px;padding:4px 9px;font:12px system-ui;max-width:calc(100% - 24px);pointer-events:none';
  document.body.append(box);let busy=false,pending=false,enabled=false,retry=null;
@@ -31,7 +74,7 @@
  const registration=()=>navigator.serviceWorker.register(new URL('sw.js',root),{scope:root.pathname});
  function request(worker,type,args={},progress){return new Promise((resolve,reject)=>{const channel=new MessageChannel();let timer;const reset=()=>{clearTimeout(timer);timer=setTimeout(()=>{channel.port1.close();reject(Error('Download paused'));},120000);};reset();channel.port1.onmessage=e=>{reset();if(e.data.type==='progress'){progress?.(e.data);return;}clearTimeout(timer);channel.port1.close();e.data.type==='error'?reject(Object.assign(Error(e.data.message),{quota:e.data.quota})):resolve(e.data);};worker.postMessage({type,...args},[channel.port2]);});}
  async function update(){
-  if(!enabled)return;if(busy){pending=true;return;}busy=true;clearTimeout(retry);schedulePlacement();
+  if(!enabled||await onBoard())return;if(busy){pending=true;return;}busy=true;clearTimeout(retry);schedulePlacement();
   try{
    if(!navigator.onLine){text('Offline · using downloaded resources');return;}
    if(!box.textContent.includes('Downloading updates'))text('Checking offline updates…');
@@ -48,9 +91,16 @@
   }catch(error){text(error.quota||error.name==='QuotaExceededError'?'Offline update needs more storage · free space and reopen Luisa':'Offline update paused · will retry while open');retry=setTimeout(update,60000);}
   finally{busy=false;if(pending){pending=false;update();}}
  }
+ if(await onBoard()){await useBoard();return;}
+ if(/\/offline(?:\.html)?$/.test(location.pathname)){
+  const action=document.createElement('button');
+  action.textContent='Use this browser as a classroom board';
+  action.onclick=()=>{if(confirm('Keep this site online only and use ADA for classroom downloads?'))useBoard();};
+  document.querySelector('main')?.append(action);
+ }
  if(enabled)update();else prompt();
  window.addEventListener('online',update);window.addEventListener('offline',()=>{if(enabled)text('Offline · using downloaded resources');});
- window.addEventListener('storage',e=>{if(e.key===preference&&e.newValue==='enabled'){enabled=true;update();}});
+ window.addEventListener('storage',e=>{if(e.key===policy&&e.newValue==='yes'){useBoard();return;}if(e.key===preference&&e.newValue==='enabled'){enabled=true;update();}});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')update();});
  setInterval(update,15*60*1000);
  window.addEventListener('beforeprint',()=>box.hidden=true);window.addEventListener('afterprint',()=>box.hidden=false);

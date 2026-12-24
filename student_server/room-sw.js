@@ -11,7 +11,19 @@ let admissionEpoch = 0, requestedEpoch = 0;
 // Quota can also block tiny pin and progress writes. Keep them available
 // to open pages while this worker is alive, even when persistence fails.
 const livePins = new Map();
-let liveProgress;
+let liveProgress, activeBoard, boardFetch, removing;
+const belongs = name => (name.startsWith('luisa-room-')||name.startsWith('luisa-teacher-')) && name.endsWith('-' + prefix);
+const invalid = new Set();
+let cachedState,blockedMessage;
+// Track all metadata opens outside the update loop. A late open after a
+// storage reset would otherwise recreate an empty metadata cache.
+const writes = new Set();
+async function remember(key, response) {
+  if (revoked) return;
+  const work = caches.open(metadata).then(cache => {if(!revoked)return cache.put(key,response);});
+  writes.add(work);
+  try { await work; } finally { writes.delete(work); }
+}
 const pinUrl = id => new URL('room-pin/' + id, self.registration.scope).href;
 // A read must never recreate a cache deleted by a concurrent sign-out.
 // CacheStorage.match is read-only even if the named bucket no longer exists.
@@ -26,7 +38,7 @@ async function pin(id, name) {
   if (!id || revoked) return;
   livePins.set(id,name);
   try {
-    await (await caches.open(metadata)).put(pinUrl(id),new Response(name));
+    await remember(pinUrl(id),new Response(name));
     if(livePins.get(id)===name)livePins.delete(id);
   }
   catch { /* Keep the in-memory pin. */ }
@@ -43,18 +55,55 @@ async function inform(text,retryable=false,persist=true) {
   const progress={text,retryable};
   if(!revoked){
     liveProgress=progress;
-    try { if(persist)await(await caches.open(metadata)).put(progressKey,Response.json(progress)); }
+    try { if(persist)await remember(progressKey,Response.json(progress)); }
     catch { /* Report the original failure even when metadata cannot be opened. */ }
   }
   for (const client of await self.clients.matchAll()) client.postMessage({type:'room-status',...progress});
 }
-async function state() {
+async function state(fresh=false) {
+  if (!personal && revoked) return null;
+  if (!personal && !fresh && cachedState) return cachedState;
   const response = await lookup(metadata, marker);
-  return response ? response.json() : null;
+  const result=response ? await response.json() : null;
+  if(!personal && !revoked && !fresh)cachedState=result;
+  return revoked && !personal ? null : result;
 }
 async function clear() {
-  admissionEpoch++;revoked=true;livePins.clear();liveProgress=null;
-  for (const name of await caches.keys()) if ((name.startsWith('luisa-room-')||name.startsWith('luisa-teacher-')) && name.endsWith('-' + prefix)) await caches.delete(name);
+  admissionEpoch++;revoked=true;updateRequested=false;livePins.clear();liveProgress=null;
+  cachedState=null;invalid.clear();boardFetch?.abort();
+  if(removing)return removing;
+  removing=(async()=>{
+    await Promise.allSettled([...writes]);
+    for(const name of await caches.keys())if(belongs(name))await caches.delete(name);
+    if((await caches.keys()).some(belongs))throw Error('Removal incomplete');
+  })();
+  try { await removing; } finally { removing=null; }
+}
+async function boardResult(control,action){
+  const r=await fetch(new URL('room-offline',scope),{method:'POST',cache:'no-store',redirect:'error',
+    body:new URLSearchParams({_csrf:control.csrf,action,attempt:control.attempt})});
+  if(!r.ok)throw Error('Board registration changed');
+  control.attempt=(await r.json()).attempt;
+}
+async function stopBoard(control,reason){
+  let removed=false;
+  try{await clear();removed=true;}catch{/* Keep the admission closed. */}
+  if(control?.state==='checking' && activeBoard){
+    try{await boardResult(control,'failed');control.state='blocked';}catch{/* Server remains locked. */}
+  }
+  if(removed && control?.state==='blocked'){
+    try{await boardResult(control,'cleared');control.state='cleared';}catch{/* Repeat acknowledgement when online. */}
+  }
+  const detail=removed?'This browser cleared.':'Removal incomplete in this browser.';
+  const text='Online only · '+reason+' '+detail+' Check other browsers and Cloudflare separately. Administration → Rooms to restart.';
+  blockedMessage=text;liveProgress={text,retryable:false};
+  await inform(text,false,false);
+}
+async function capacity(bytes){
+  const {quota,usage}=await navigator.storage.estimate();
+  // Leave room for metadata, response overhead and normal browser use.
+  if(!Number.isFinite(quota-usage))throw Error('Storage estimate unavailable');
+  if(quota-usage < bytes*1.12+128*1024*1024)throw Error('Insufficient site headroom');
 }
 async function lockPersonal() {
   admissionEpoch++;
@@ -75,12 +124,20 @@ self.addEventListener('activate', event => event.waitUntil((async()=>{
 })()));
 self.addEventListener('message', event => {
   if (event.data?.type === 'room-status') event.waitUntil((async()=>{
+    if(!personal && blockedMessage){event.source?.postMessage({type:'room-status',text:blockedMessage});return;}
     const progress=await savedProgress().catch(()=>null),current=await state().catch(()=>null);
     event.source?.postMessage({type:'room-status',retryable:!current?.locked&&progress?.retryable,text:current?.locked?'Sign in to unlock saved resources':progress?.text||(current?'Ready offline · saved resources':'Preparing offline resources…')});
   })());
+  if (!personal && event.data?.type === 'room-stop') event.waitUntil((async()=>{
+    if(working){
+      await clear().catch(()=>{});
+      if(working){updateRequested=true;requestedEpoch=admissionEpoch;return;}
+    }
+    await update(false);
+  })());
   if (event.data?.type === 'room-revoke') event.waitUntil(clear());
   if (event.data?.type === 'room-update') event.waitUntil((async () => {
-    const current = await state().catch(()=>null);
+    const current = personal ? await state().catch(()=>null) : null;
     if (event.source?.id && current && !await readPin(event.source.id).catch(()=>null)) await pin(event.source.id, current.name);
     await update(event.data.automatic!==true);
   })());
@@ -133,7 +190,11 @@ async function saved(gen,url){
  const key=new URL(url);key.search='';key.hash='';
  const path=decodeURI(key.pathname.slice(prefix.length))||'index.html';
  if(gen.buckets&&!gen.files[path])return null;
- return lookup(locationFor(gen,path),new URL(path,scope));
+  const result=await lookup(locationFor(gen,path),new URL(path,scope));
+  if(!personal && gen.files[path] && !await verified(result?.clone(),path,gen.files[path],gen.htmlTransform,gen.files[path]).catch(()=>false)){
+    invalid.add(path);return null;
+  }
+  return result;
 }
 async function pins(meta){
  const live=new Set((await self.clients.matchAll()).map(client=>client.id)),names=new Set();
@@ -198,12 +259,14 @@ async function verified(response,path,info,transform,legacy,body){
 }
 async function update(queue=true) {
   if (working) { if(queue){updateRequested=true;requestedEpoch=admissionEpoch;}return; }
+  if(removing)await removing.catch(()=>{});
+  if(working)return;
   working = true;
   const epoch = admissionEpoch;
   let operation,failedFile,verifiedCount=0,packCount=0;
   const admitted=()=>{if(epoch!==admissionEpoch)throw Error('admission changed');};
   try {
-    const response = await fetch(new URL(personal?'teacher-pack':'room-pack',scope),{cache:'no-store',redirect:'error'});
+    const response = await fetch(new URL(personal?'teacher-pack':'room-pack',scope),{cache:'no-store',redirect:'error',headers:personal?{}:{'X-Luisa-Board':'1'}});
     admitted();
     if ([401,403].includes(response.status)) {
       if(personal&&response.status===401)await lockPersonal();else await clear();
@@ -213,17 +276,40 @@ async function update(queue=true) {
     }
     if (!response.ok) throw Error('manifest');
     const pack=await response.json();
-    admitted();revoked=false;
+    admitted();
+    if(!personal){
+      const c=pack.control;
+      if(c?.state==='checking'){
+        // No other updater is running in this worker. A previous process
+        // exited without committing its result. Fail closed on the server.
+        return await stopBoard(c,'Previous check interrupted. Ask an administrator to confirm removal.');
+      }
+      if(c?.state==='unassigned'){
+        revoked=true;cachedState=null;
+        const legacy=(await caches.keys().catch(()=>[])).some(belongs);
+        if(legacy)return await stopBoard(c,'No offline assignment.');
+        await inform('Online only · Assign this board in Administration → Rooms. Check previous downloads in each browser.',false,false);
+        return;
+      }
+      if(c?.state!=='enabled')return await stopBoard(c,'Downloads stopped.');
+      blockedMessage=null;
+      await boardResult(c,'begin');
+      activeBoard=c;c.state='checking';boardFetch=new AbortController();
+      admitted();
+    }
+    revoked=false;
     const device=family+pack.device+'-',transform=pack.htmlTransform||'legacy';
     operation='checking saved files';
-    const current=await state();
+    const current=await state(true);
     admitted();
     if(current&&!current.name.startsWith(device)){
       // Do not let a new room/device inherit any earlier admission.
+      if(!personal)throw Error('Different installation');
       await clear();updateRequested=true;requestedEpoch=admissionEpoch;return;
     }
     const meta=await caches.open(metadata),pinned=await pins(meta);
     const entries=Object.entries(pack.files).filter(([path])=>!forbidden(new URL(path,scope)));
+    if(!personal && (!pack.files['index.html'] || !entries.every(([,f])=>Number.isSafeInteger(f.bytes)&&f.bytes>=0&&/^[a-f0-9]{64}$/.test(f.sha256))))throw Error('invalid inventory');
     packCount=entries.length;
     const same=current?.revision===pack.revision&&current.htmlTransform===pack.htmlTransform&&
       entries.length===Object.keys(current.files).length&&entries.every(([p,i])=>i.sha256===current.files[p]?.sha256);
@@ -249,6 +335,11 @@ async function update(queue=true) {
     }
     const sources=new Map(),missing=[];
     let examined=0,transferred=0,unchanged=same&&!!current.buckets;
+    // Complete generations already passed read-back verification. Inventory
+    // keys and rotate a bounded byte audit. Always validate partial entries,
+    // changed files and actual resource reads before trusting them.
+    const cursor=current?.cursor||0;
+    let budget=8*1024*1024, audited=0;
     await inform('Checking saved files…');
     for(const [path,info] of entries){
       admitted();
@@ -258,10 +349,18 @@ async function update(queue=true) {
       for(const candidate of candidates){
         const old=active===candidate&&current.htmlTransform===pack.htmlTransform&&previous.sha256===info.sha256?previous:null;
         if(path.endsWith('.html')&&candidate===active&&!old)continue;
+        if(!personal && old && current.buckets && !invalid.has(path)){
+          if(examined!==cursor+audited || audited>=24 || (audited && info.bytes>budget)){
+            sources.set(path,candidate);
+            if(old.digest)info.digest=old.digest;
+            break;
+          }
+          budget-=info.bytes;audited++;
+        }
         const asset=await stores.get(candidate).match(url);
         if(await verified(asset,path,info,transform,old)){
           sources.set(path,candidate);
-          if(candidate===name&&candidate!==active)transferred++;
+          if(personal&&candidate===name&&candidate!==active)transferred++;
           if(old?.digest)info.digest=old.digest;
           break;
         }
@@ -269,27 +368,52 @@ async function update(queue=true) {
       if(!sources.has(path))missing.push([path,info]);
       else verifiedCount++;
       if(!active||sources.get(path)!==active)unchanged=false;
-      if(++examined%100===0)await inform('Checking saved files…');
+      if(++examined%500===0)await inform('Checking saved files · '+examined+'/'+packCount,false,false);
     }
     admitted();
     // Reclaim obsolete entries before a write can fail. Only do this
     // after inventory and verification have identified all partial progress.
+    const nextCursor=(cursor+audited)%Math.max(entries.length,1);
+    if(!personal && unchanged && locations.get(scope)?.includes(name)){
+      operation='recording the file check';
+      if(stores.size>current.buckets.length || stores.size>1){
+        operation='removing obsolete files';
+        await cleanup(meta,current,sources,name,admitted);
+        admitted();
+      }
+      cachedState={...current,cursor:nextCursor};
+      await meta.put(marker,Response.json(cachedState));
+      admitted();
+      operation=null;
+      await boardResult(activeBoard,'complete');activeBoard=null;
+      return await inform('Ready offline · '+packCount+' files checked · 0 bytes downloaded');
+    }
     operation='clearing obsolete files';
     await cleanup(meta,current,sources,name,admitted);
     admitted();
     operation='opening the download cache';
     const staged=await caches.open(name);
+    let remaining=missing.reduce((sum,[,file])=>sum+file.bytes,0),received=0;
     const total=transferred+missing.length;
     if(missing.length)await inform('Downloading updates · '+transferred+'/'+total+' files');
     for(const [path,info] of missing){
       admitted();
       const url=new URL(path,scope);
+      if(!personal && (transferred%20===0 || info.bytes>1048576)){
+        operation='checking available storage';
+        await capacity(remaining);
+        admitted();
+      }
       operation=null;
-      let asset=await fetch(url,{cache:'no-store',redirect:'error',headers:{'X-Luisa-Offline-Pack':'1'}});
-      if(!asset.ok)throw Error('download');
+      let asset=await fetch(url,{cache:'no-store',redirect:'error',signal:boardFetch?.signal,headers:{'X-Luisa-Offline-Pack':'1'}});
+      if(!asset.ok){
+        if(!personal && asset.status<500 && ![401,403,408,429].includes(asset.status))operation='downloading a file (HTTP '+asset.status+')';
+        throw Error('download');
+      }
       // Require the gateway's source, transformer and delivered-byte digest.
       // A proxy can return a successful HTTP status with an error page.
       const bytes=await asset.clone().arrayBuffer();
+      if(!personal)operation='verifying the transfer';
       if(!await verified(asset,path,info,transform,null,bytes))throw Error('integrity');
       admitted();
       operation='saving file '+(transferred+1)+' of '+total;
@@ -299,12 +423,14 @@ async function update(queue=true) {
       operation='checking the downloaded file';
       const valid=await verified(await staged.match(url),path,info,transform);
       operation=null;
-      if(!valid)throw Error('integrity');
+      if(!valid){if(!personal)operation='verifying the saved file';throw Error('integrity');}
+      invalid.delete(path);remaining-=info.bytes;received+=bytes.byteLength;
       sources.set(path,name);
       admitted();
       verifiedCount++;transferred++;
       // Keep every visible tick, but avoid one additional disk write per asset.
-      await inform('Downloading updates · '+transferred+'/'+total+' files',false,transferred%100===0||transferred===total);
+      if(personal||transferred%10===0||transferred===total)
+        await inform('Downloading updates · '+transferred+'/'+total+' files'+(personal?'':' · '+(received/1048576).toFixed(1)+' MiB verified'),false,transferred%100===0||transferred===total);
     }
     // Retain the installed app's start alias for older clients.
     operation='saving the start page';
@@ -316,7 +442,7 @@ async function update(queue=true) {
     }
     admitted();
     operation='unlocking saved files';
-    if(unchanged){
+    if(personal&&unchanged){
       if(current.locked)await meta.put(marker,Response.json({...current,locked:false}));
       await inform('Ready offline · up to date');
       return;
@@ -326,6 +452,7 @@ async function update(queue=true) {
     const buckets=[...new Set(sources.values())],indexes=new Map(buckets.map((bucket,i)=>[bucket,i]));
     for(const [path,info] of entries)info.bucket=indexes.get(sources.get(path));
     const next={name,revision:pack.revision,buckets,files:Object.fromEntries(entries),htmlTransform:pack.htmlTransform};
+    if(!personal)next.cursor=nextCursor;
     operation='preserving the previous version';
     if(current&&current.name!==name)await meta.put(manifestKey(current.name),Response.json(current));
     admitted();
@@ -350,8 +477,29 @@ async function update(queue=true) {
       }
     }
     admitted();
-    await inform('Ready offline · latest version downloaded');
+    if(!personal){
+      operation='verifying the saved index';
+      const confirmed=await state(true);
+      if(confirmed?.name!==name || Object.keys(confirmed.files).length!==packCount)throw Error('incomplete');
+      admitted();cachedState=confirmed;
+      operation=null;
+      await boardResult(activeBoard,'complete');activeBoard=null;
+    }
+    admitted();
+    await inform(personal?'Ready offline · latest version downloaded':'Ready offline · '+verifiedCount+' files verified · '+transferred+' downloaded');
   } catch(error) {
+    if(!personal){
+      if(epoch!==admissionEpoch)return;
+      if(activeBoard && operation){
+        const cause=quotaRefusal(error)?'Site quota reached':error.message==='integrity'?'File mismatch':
+          error.message==='Insufficient site headroom'?error.message:error.name;
+        await stopBoard(activeBoard,'Stopped while '+operation+' ('+cause+').');
+      }else{
+        if(activeBoard)await boardResult(activeBoard,'pause').catch(()=>{});
+        await inform('Download paused · reconnect to check board status',false,false);
+      }
+      return;
+    }
     if(epoch!==admissionEpoch)return;
     const current=await state().catch(()=>null);
     if(operation){
@@ -360,6 +508,12 @@ async function update(queue=true) {
     }
     else if(epoch===admissionEpoch)await inform(current&&!current.locked?'Ready offline · update will retry':'Download incomplete · reconnect to finish',false,Boolean(current));
   } finally {
+    activeBoard=null;boardFetch=null;
+    if(!personal && revoked && !liveProgress && epoch!==admissionEpoch){
+      const checkStop=updateRequested && requestedEpoch===admissionEpoch;
+      await clear().catch(()=>{});
+      if(checkStop){updateRequested=true;requestedEpoch=admissionEpoch;}
+    }
     working = false;
     if (updateRequested) { const retry=requestedEpoch===admissionEpoch;updateRequested = false;if(retry)await update(); }
   }
@@ -397,9 +551,14 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
+  if(event.request.mode==='navigate' && /^igcse\//.test(url.pathname.slice(prefix.length))){
+    event.respondWith(fetch(event.request).catch(()=>new Response('IGCSE teaching slides need a connection. Reconnect and try again.',
+      {status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})));
+    return;
+  }
   if (event.request.method !== 'GET' || (forbidden(url) && !url.pathname.endsWith('/room-client.js'))) return;
   event.respondWith((async () => {
-    let selected = await state();
+    let selected = await state().catch(()=>null);
     if(selected?.locked)selected=null;
     if (event.request.mode === 'navigate' && selected) {
       if (event.resultingClientId) await pin(event.resultingClientId, selected.name);
@@ -413,7 +572,7 @@ self.addEventListener('fetch', event => {
       // Network failure falls through to the pinned copy below.
       if (cached) {
         if (url.pathname !== new URL('room-client.js',scope).pathname ||
-            (await cached.clone().text()).startsWith('/* luisa-recovery-v1.')) return cached;
+            (await cached.clone().text()).startsWith('/* luisa-recovery-v1.53')) return cached;
       }
     }
     try {
@@ -439,6 +598,7 @@ self.addEventListener('fetch', event => {
           const freshText = await response.clone().text();
           const pattern = /<meta name="room-session" data-csrf="([A-Za-z0-9_-]+)" data-scope="([a-f0-9]+)" data-ticket="([a-f0-9]+)">/;
           const previous = oldText.match(pattern), fresh = freshText.match(pattern);
+          if(!personal && (!fresh || freshText.includes('name="personal-offline"'))){await clear();return response;}
           if (!previous || !fresh) return response;
           let rebound = oldText;
           for (let i=1; i<=3; i++) rebound = rebound.split(previous[i]).join(fresh[i]);

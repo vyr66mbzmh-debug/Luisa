@@ -3,6 +3,11 @@
 // Offline generations are immutable. One metadata write commits a complete download.
 const SCOPE=self.registration.scope;
 const PREFIX='luisa-offline-v1-'+encodeURIComponent(new URL(SCOPE).pathname)+'-';
+const boardPolicy='luisa-board-online-'+encodeURIComponent(new URL(SCOPE).pathname);
+async function boardMode(){
+ if(/iiyama|iiware|TE[0-9]{4}MIS/i.test(self.navigator?.userAgent))return true;
+ return caches.has ? caches.has(boardPolicy) : false;
+}
 const META=PREFIX+'meta';
 const key=name=>new URL('__offline/'+name,SCOPE).href;
 let mutating=false, activeDownload=null, activeSelection=null, liveProgress=null;
@@ -111,6 +116,7 @@ async function download(ids,send,all=false){
  let done=0,filesDone=resumed;
  if(missing.length)await send({type:'progress',done,total,filesDone,filesTotal});
  for(const path of missing){
+  if(await boardMode())throw Error('Classroom board · online only.');
   const url=safePath(path),r=await network(path),bytes=await r.arrayBuffer(),info=d.files[path];
   if(bytes.byteLength!==info.bytes||await hash(bytes)!==info.sha256)throw Error('The release changed or a file was incomplete. Retry when online. Previous downloads are unchanged.');
   const headers=new Headers(r.headers);
@@ -185,6 +191,15 @@ self.addEventListener('message',e=>{
  const port=e.ports[0];if(!port||!e.source?.url||!owned(e.source.url))return;
  const send=x=>port.postMessage(e.data.summary&&x.type==='complete'?{type:'complete'}:x);const mutation=['download','remove','cleanup'].includes(e.data?.type);
  const task=async()=>{
+  if(await boardMode()){
+   if(e.data?.type==='board-clear' && !mutating && !activeDownload){
+    try{
+     for(const name of await caches.keys())if(name.startsWith(PREFIX))await caches.delete(name);
+     if(!(await caches.keys()).some(name=>name.startsWith(PREFIX))){send({type:'board-cleared'});return;}
+    }catch{/* Report pending removal. */}
+   }
+   send({type:'error',message:'Classroom board · use ADA for downloads. Close other windows before removal.'});return;
+  }
   if(e.data?.type==='download'&&activeDownload){
    const equivalent=activeSelection?.all===true||(e.data.all!==true&&JSON.stringify([...(e.data.ids||[])].sort())===activeSelection?.ids);
    if(!equivalent){send({type:'error',message:'A different download is in progress. Your full selection will retry after it finishes.'});return;}
@@ -236,6 +251,7 @@ async function bootstrapAutomatic(request,response,path){
  return new Response(text.replace('</head>','<script defer src="'+new URL('automatic-downloads.js',SCOPE).href+'"></script></head>'),{status:response.status,headers});
 }
 async function respond(e){
+ if(await boardMode())return fetch(e.request);
  const u=new URL(e.request.url),active=await read('active');let gen=active;
  if(e.request.mode==='navigate'&&canonical(u.href)===safePath('offline.html')&&u.searchParams.get('repair')==='1'){
   try{gen=await recovery();if(e.resultingClientId)await write('client/'+e.resultingClientId,gen.id);return(await caches.open(gen.shell)).match(safePath('offline.html'));}

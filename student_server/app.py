@@ -497,7 +497,7 @@ def create_app(overrides: dict | None = None) -> Flask:
                     g.room_restored = token
         public = {'login', 'admin_login', 'service_worker', 'health'}
         endpoint = request.endpoint
-        if endpoint in {'room_pack', 'room_status', 'teacher_pack', 'teacher_status'} and g.luisa_session is None:
+        if endpoint in {'room_pack', 'room_status', 'board_result', 'teacher_pack', 'teacher_status'} and g.luisa_session is None:
             abort(401)
         if endpoint not in public and g.luisa_session is None:
             if request.path.startswith('/admin'):
@@ -808,6 +808,8 @@ def create_app(overrides: dict | None = None) -> Flask:
         token = request.cookies.get(session_cookie(), '')
         db().execute('BEGIN IMMEDIATE')
         if account_groups.is_room(db, g.luisa_session):
+            db().execute("""UPDATE board_offline SET state='blocked', attempt=hex(randomblob(16)),
+                detail='Signed out. Confirm removal before reassignment.' WHERE installation=?""", (room_access.device_hash(),))
             db().execute('DELETE FROM room_bindings WHERE username=? AND token_hash=?',
                          (g.luisa_session['staff_username'], room_access.device_hash()))
         if token:
