@@ -9,7 +9,7 @@ import click
 
 from flask import abort, g, redirect, render_template_string, request, send_file, url_for
 from .admin_view import ADMIN_PAGE, directory_counts
-from . import further_mechanics, room_access
+from . import further_mechanics, room_access, board_offline
 
 
 from .group_schema import migrate
@@ -23,6 +23,8 @@ def is_room(db, session):
 
 def automatic_teacher(db, session):
     """Owner-authorised personal offline admission; never infer from teacher access alone."""
+    if room_access.device_hash() or re.search(r'iiyama|iiware|TE[0-9]{4}MIS', request.user_agent.string, re.I):
+        return False
     return bool(session and session.get('role') == 'staff' and not session.get('must_change') and
         db().execute("SELECT 1 FROM staff_accounts WHERE username=? COLLATE NOCASE AND username='AL' COLLATE NOCASE AND category='teachers' AND active=1 AND force_change=0",
                      (session.get('staff_username'),)).fetchone())
@@ -97,6 +99,8 @@ PAGE = '''<!doctype html><html lang=en><meta charset=utf-8>
 {% else %}<tr><td colspan="7">No {{ category }} yet.</td></tr>{% endfor %}</tbody></table></section></main></html>'''
 
 
+PAGE = PAGE.replace('{% if rooms %}<form', '{% if rooms %}' + board_offline.CONTROLS + '<form')
+
 # Keep the established admin branding, password and sign-out controls in every directory.
 PAGE = PAGE.replace(PAGE[PAGE.index('<style>'):PAGE.index('</style>')+8], ADMIN_PAGE[ADMIN_PAGE.index('<style>'):ADMIN_PAGE.index('</style>')+8])
 PAGE = PAGE.replace(PAGE[PAGE.index('<header>'):PAGE.index('</header>')+9+6], ADMIN_PAGE[ADMIN_PAGE.index('{% macro token()'):ADMIN_PAGE.index('</nav>')+6])
@@ -106,6 +110,7 @@ PAGE = PAGE.replace('<!--directory-filters-->', ADMIN_PAGE[ADMIN_PAGE.index('<di
 def register(app, *, db, admin_only, require_csrf, base_context, new_session, establish,
              render_login, render_admin, staff_dir, digest_session, signin_summary,
              utc_text, password_hasher, temporary_password, teaching_script, login_page):
+    board_offline.register(app, db, admin_only, require_csrf)
     cookie = 'luisa_room_device'
 
     @app.cli.command('provision-groups')
@@ -158,7 +163,8 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         sessions = {r['session_hash']: r for r in db().execute('SELECT * FROM sessions')}
         rows = [dict(row, session_detail=signin_summary.describe(row, sessions.get(row['latest_session']), app.config['SESSION_ABSOLUTE_SECONDS'], datetime.now(timezone.utc)), display_signin=(row['last_sign_in_utc'][8:10]+'/'+row['last_sign_in_utc'][5:7]+'/'+row['last_sign_in_utc'][2:4]+' '+row['last_sign_in_utc'][11:16]) if row['last_sign_in_utc'] else 'Never signed in') for row in rows]
         return render_template_string(PAGE, title=category.title(), category=category, role=category, directory_counts=directory_counts(db()),
-            rooms=category == 'rooms', rows=rows, devices=db().execute('SELECT * FROM room_devices').fetchall(),
+            rooms=category == 'rooms', rows=rows, boards={r['username']:r for r in db().execute('SELECT * FROM board_offline')},
+            devices=db().execute('SELECT d.*,b.username AS bound FROM room_devices d LEFT JOIN room_bindings b USING(token_hash,username)').fetchall(),
             csrf=base_context(), notice=notice, password=password, release_version=json.loads((staff_dir / 'build-manifest.json').read_text()).get('version', ''))
 
     @app.before_request
@@ -362,7 +368,14 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         d = device()
         if not is_room(db, g.luisa_session) or not d or d['username'] != g.luisa_session['staff_username'] or not room_access.binding(db()):
             abort(403)
-        return offline_pack(d['token_hash'][:16])
+        # Older workers must never bypass assignment or resume on their own.
+        if request.headers.get('X-Luisa-Board') != '1':
+            abort(409)
+        control = board_offline.assignment(db(), d['token_hash'])
+        control['csrf'] = base_context()
+        if control['state'] != 'enabled':
+            return dict(control=control)
+        return dict(offline_pack(d['token_hash'][:16]), control=control)
 
     @app.get('/teacher-pack')
     def teacher_pack():
@@ -380,7 +393,8 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
     def room_status():
         if not is_room(db, g.luisa_session) or not room_access.binding(db()):
             abort(403)
-        return '', 204
+        control = board_offline.assignment(db(), room_access.device_hash())
+        return '', 204, {'X-Luisa-Board': control['state'], 'X-Luisa-Attempt': control['attempt']}
 
     @app.get('/room.webmanifest')
     def room_manifest():

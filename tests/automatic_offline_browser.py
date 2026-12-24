@@ -17,6 +17,44 @@ from tests import test_student_auth as fixtures
 
 ROOT=Path(__file__).resolve().parents[1]
 class AutomaticOfflineBrowser(unittest.TestCase):
+ def test_board_keeps_public_site_online_and_removes_only_its_own_downloads(self):
+  with tempfile.TemporaryDirectory() as folder:
+   root=Path(folder)
+   for name in ['sw.js','automatic-downloads.js']:shutil.copy(ROOT/name,root/name)
+   (root/'offline.html').write_text('<!doctype html><head><script defer src="automatic-downloads.js"></script></head><body><main></main></body>')
+   server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(SimpleHTTPRequestHandler,directory=folder))
+   thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+   try:
+    with sync_playwright() as w:
+     browser=w.chromium.launch(channel=os.environ.get('LUISA_BROWSER_CHANNEL','chrome'))
+     for agent in ['Android iiyama','Chrome Android TE7514MIS','Desktop']:
+      page=browser.new_page(user_agent=agent)
+      page.on('dialog',lambda dialog:dialog.accept())
+      page.goto('http://127.0.0.1:%d/offline.html'%server.server_port)
+      if agent=='Desktop':
+       page.get_by_text('Use this browser as a classroom board').click()
+      page.get_by_text('Remove Luisa downloads from this site').wait_for()
+      page.evaluate("""async()=>{
+        localStorage.setItem('luisa-automatic-offline-v1','enabled');
+        await caches.open('luisa-offline-v1-%2F-old');
+        await caches.open('unrelated');
+      }""")
+      page.reload()
+      page.get_by_text('Remove Luisa downloads from this site').click()
+      page.get_by_text('Luisa downloads cleared',exact=False).wait_for(timeout=5000)
+      self.assertFalse(page.evaluate("caches.has('luisa-offline-v1-%2F-old')"))
+      self.assertTrue(page.evaluate("caches.has('unrelated')"))
+      result=page.evaluate("""async()=>{
+        const c=new MessageChannel(),w=(await navigator.serviceWorker.ready).active;
+        const r=new Promise(resolve=>c.port1.onmessage=e=>resolve(e.data));
+        w.postMessage({type:'download',all:true},[c.port2]);return r;
+      }""")
+      self.assertIn('use ADA',result['message'])
+      page.close()
+     browser.close()
+   finally:
+    server.shutdown();server.server_close();thread.join()
+
  def test_public_updates_transfer_only_changed_missing_and_corrupt_files(self):
   with tempfile.TemporaryDirectory() as folder:
    root=Path(folder);requests=[];fail=set()

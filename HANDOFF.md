@@ -5,12 +5,14 @@
 [Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
 
 
-<!-- LUISA-REPORT-HANDOFF v1.52 -->
-## Luisa v1.52 handoff
+<!-- LUISA-REPORT-HANDOFF v1.53 -->
+## Luisa v1.53 handoff
 
-In Pure Mathematics Year 1, Chapter 2, try the GeoGebra menu on slide 8 and the dotted prize on slide 50. Hold the animation for one second to restore the lesson, even when paused. The signed-in name and sign-out action share the lesson toolbar.
+Use ADA at school. Pupils, rooms and teachers open IGCSE slides online. Choose Student booklet separately. The Pirate Game fits the available window. Photograph Display diagnostics in Administration to compare board settings.
 
-[Issue #320](https://github.com/vyr66mbzmh-debug/Luisa/issues/320) records the catalogue, embedded activity and browser checks and the Cloudflare and ADA results. Pearson activities require a connection. Physical board acceptance and the deferred Magic Mouse first click remain separate. No login migration is included. Token counts unavailable. See issue #320 for usage evidence.
+For offline use sign in to the room on the chosen browser. In Administration open Rooms, then Manage. Confirm other copies are cleared, assign the physical board code and authorise that browser. Use the same code for a replacement. A failed check stops downloads. Verify each browser and site before restarting. On Cloudflare use Offline downloads to select classroom mode and remove old copies. A closed browser needs separate attention.
+
+[Issue #323](https://github.com/vyr66mbzmh-debug/Luisa/issues/323) records the browser and live checks. Physical installation, storage, zoom and pen checks remain separate. Track actual board transfers under #228. Token counts unavailable. Usage estimates are recorded separately.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291

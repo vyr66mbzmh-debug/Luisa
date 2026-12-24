@@ -4,6 +4,10 @@ GitHub tracking: [roadmap issue #2](https://github.com/vyr66mbzmh-debug/Luisa/is
 
 Product chapter backlog is derived from current catalogue availability, not old chat claims. Authoring source/visual/interaction/print acceptance remains separate from availability. No unrequested chapter development is authorised by this setup task.
 
+## Classroom boards v1.53
+
+[Issue #323](https://github.com/vyr66mbzmh-debug/Luisa/issues/323) tracks classroom access, offline recovery, the Pirate Game and display diagnostics. Record physical board measurements separately under #228.
+
 ## Classroom controls and question parts v1.52
 
 [Issue #320](https://github.com/vyr66mbzmh-debug/Luisa/issues/320) tracks the single lesson banner, The Quiet Job, GeoGebra labels and Pearson checks.

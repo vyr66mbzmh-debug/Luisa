@@ -1,3 +1,11 @@
+## Luisa v1.53
+
+- Shell, Remove and Hundred open teaching slides for pupils, classroom accounts and teachers. Student booklet remains a separate choice. ADA slides need a connection.
+- In Administration, open Rooms and choose Manage. Assign one physical board code and one browser after checking existing copies. Other installations stay online only. Use ADA at school.
+- Classroom downloads distinguish saved files from new transfers. A failed storage or verification check stops downloads and requests removal. Check each separate browser and site before authorising a restart.
+- The Pirate Game adapts to the available window and keeps called squares and undo history when you turn the screen or enter full screen.
+- Display diagnostics in Administration shows the usable window, toolbar height, touch support and display mode. Physical classroom checks remain open.
+
 ## Luisa v1.52
 
 - The lesson banner now includes the signed-in name and one sign-out button. The slide picker shows the page count.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-24",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -9869,7 +9869,7 @@
       "requirement": "Cloudflare has AL teaching access without sign-in. Topic links open teaching slides for Cloudflare and ADA teachers.",
       "acceptance": [
         "Provide Teaching slides, Student booklet and Solutions for every main topic. Do not redirect Cloudflare users to ADA.",
-        "Keep ADA pupil links limited to Student booklet. Preserve direct and cached role protections, account isolation and anonymous Cloudflare use without secrets or personal records."
+        "BOARD-01 supersedes the historical restriction “Keep ADA pupil links limited to Student booklet.” Preserve direct and cached role protections for separate restricted resources, account isolation and anonymous Cloudflare use without secrets or personal records."
       ]
     },
     {
@@ -10561,6 +10561,96 @@
       ],
       "evidence": [
         "https://github.com/vyr66mbzmh-debug/Luisa/issues/320"
+      ]
+    },
+    {
+      "id": "BOARD-01",
+      "scope": "IGCSE access for pupils, classroom accounts and teachers • Shell, Remove and Hundred",
+      "requirement": "Open the teaching slides by default when pupils, classroom users or teachers select an IGCSE topic. Keep Student booklet available separately. This supersedes the booklet-only pupil restriction in IGC-145A.",
+      "acceptance": [
+        "Check pupil, approved classroom and personal teacher accounts across all three years, including Further Maths and revision entries where teaching slides exist. Include a physical board, the installed app and browser launches.",
+        "Verify pupils can open and navigate the slides from a topic and by direct link. Check the separate booklet option. Keep access to separate teacher solution files, class records and staff tools unchanged.",
+        "If slides need a connection, say so explicitly when offline and do not silently substitute a PDF. Record any offline slide access decision separately."
+      ],
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner classroom feedback and pupil access clarification, 24 December 2026 · GitHub #323",
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/323"
+      ]
+    },
+    {
+      "id": "BOARD-02",
+      "scope": "All classroom boards • failed offline downloads and storage recovery",
+      "requirement": "On a terminal download or verification failure like the reported saved-file error, stop transfers and remove every Luisa offline pack on the affected board across installations. Keep that board online-only until an authorised manual restart. This overrides earlier pack retention and automatic retry rules for this failure.",
+      "acceptance": [
+        "Reproduce the end-of-download warning. Separate file transfer from verification and distinguish a confirmed failure from a temporary network interruption. Report the failing stage and cause where known. Never assume low storage or RAM from the warning alone.",
+        "Cancel active and queued writes across tabs and installed windows. Erase all Luisa-managed offline resources on that board, including complete, previous, partial and temporary packs and their indexes. Verify removal and prevent late writes. Never erase other boards, credentials, user work or unrelated browser data.",
+        "For isolated browsers and profiles, request cleanup in each registered installation when reachable. Show outstanding or failed cleanup explicitly. Provide site-specific manual or managed clearance for unreachable or legacy copies. Never claim device-wide removal without confirmation.",
+        "Retain the download block across relaunch, reboot, reconnect, visibility changes and timed checks, even when storage writes fail. After confirmed clearance and capacity checks allow a deliberate restart. Verify a successful pack offline after relaunch before acceptance."
+      ],
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner classroom feedback and single-copy storage clarification, 24 December 2026 · GitHub #323",
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/323"
+      ]
+    },
+    {
+      "id": "BOARD-03",
+      "scope": "All classroom boards • single offline copy, relaunch and updates • #228",
+      "requirement": "Allow only one offline copy of Luisa per physical smartboard, whether installed from Chrome or the built-in browser. Prevent duplicate downloads, repeated full scans and retry loops. Other installations remain online-only.",
+      "acceptance": [
+        "Use ADA as the normal school address and sole offline source on classroom boards. If Cloudflare is opened there, keep it online-only without starting a separate offline download. Test the usual single-browser setup and the two-browser case with existing data for both sites. Keep non-school use unchanged.",
+        "Use explicit board registration to assign one offline installation. A room login alone does not identify all browser stores on a physical board. Prevent concurrent downloads across tabs, browsers, installed apps and profiles. Do not start a second copy on a change of browser, account or site until the previous copy is confirmed removed.",
+        "Test Chrome and the board browser in both installation orders, including existing duplicate copies, a closed or offline former browser, simultaneous launches and an interrupted transfer. Shared storage must reuse the same pack. Isolated storage requires the BOARD-02 clearance procedure before transfer. Preserve account isolation, sign-out and revocation.",
+        "Check storage headroom before and during transfers, limit peak memory and disk use, and stop safely before exhaustion. Avoid repeatedly reading the entire library on launch, focus or timer events. Verify responsiveness and track peak RAM, disk use and actual network traffic on physical boards.",
+        "With a valid session and intact pack, reopen, reboot and reconnect. Unchanged assets require zero downloads. Check for changes cheaply, fetch only new, changed, missing or invalid assets, separate checks from transferred bytes and show Ready offline only for a verified pack. Test a changed release and renewed session. Record physical results under #228."
+      ],
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner classroom feedback and single-copy storage clarification, 24 December 2026 · GitHub #323",
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/323"
+      ]
+    },
+    {
+      "id": "BOARD-04",
+      "scope": "Pirate Game • classroom boards, tablets, PCs and Macs",
+      "requirement": "Automatically maximise the 7 × 7 playing grid within the available screen on launch, rotation, resize and full-screen changes.",
+      "acceptance": [
+        "Replace the fixed 93% sizing in GAME-215 while preserving its aim of keeping row seven visible. Use the available window dimensions, including the actual banner and system bars.",
+        "Show all 49 cells, A–G and 1–7 labels, the last call and essential actions without scrolling or overlaps. Scale numbers with cells, keep touch controls usable and give spare space to the grid. Keep rules accessible.",
+        "Verify on a physical iiyama board at the improved resolution, tablets in both orientations, a Windows PC, a Mac desktop and MacBook. Resizing must preserve called squares, next number and undo history.",
+        "Compare 67% and 100% browser zoom in browser and installed modes where supported. Record the actual usable dimensions and any site-specific override. No manual board adjustments should be needed for normal use."
+      ],
+      "priority": "P2",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner classroom board feedback, 24 December 2026 · GitHub #323",
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/323"
+      ]
+    },
+    {
+      "id": "BOARD-05",
+      "scope": "Luisa v1.53 • Display diagnostics in Administration",
+      "requirement": "Provide a discreet, read-only Display diagnostics view in Administration so one photograph can show how much space Luisa can use on the current device.",
+      "acceptance": [
+        "Show the browser-reported screen size and usable page width and height in CSS pixels, orientation, pixel ratio and any observable viewport scaling. Distinguish measured values from unavailable settings. Never infer exact browser zoom, Android font settings or native panel resolution from pixel ratio.",
+        "Identify browser or installed mode, full-screen state, touch capability and space occupied by the Luisa toolbar where measurable. Make clear which view the figures describe. Update readings on resize, rotation and full-screen changes.",
+        "Keep the essential readings legible in one photograph without scrolling on the classroom board. Exclude personal details, network addresses, device identifiers and credentials. Preserve administration access controls and keep ordinary teaching screens clear.",
+        "Check the same board in browser and installed modes at 67% and 100% zoom where supported. Compare readings with the visible space available for teaching and the Pirate Game. Check a tablet and a desktop too."
+      ],
+      "priority": "P2",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner request for v1.53 · GitHub #323",
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/323"
       ]
     }
   ]

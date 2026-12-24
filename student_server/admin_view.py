@@ -19,6 +19,7 @@ th a{display:inline-flex;gap:4px;align-items:baseline;color:inherit;text-decorat
 h1,h2,p{margin:0}h1{font:normal clamp(2.2rem,5vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:36px 0 22px}
 nav{gap:6px;margin-bottom:22px}nav a{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:7px;color:var(--ink);text-decoration:none;font-weight:650}
 nav a[aria-current=page]{background:var(--ink);color:white}.count{font-size:.8rem;border:1px solid currentColor;border-radius:18px;padding:0 7px}
+.display-link{margin:0 0 18px}.display-link a{color:var(--green)}
 .card,.notice,.password-box{border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:0 3px 14px #15344808}
 .utilities{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px;margin:16px 0}
 .utilities details{padding:13px 18px}.utilities summary{font-weight:650}.utilities form,.controls form{margin-top:14px;display:grid;gap:10px}
@@ -73,7 +74,9 @@ nav[aria-label] a:hover:not([aria-current]){background:#f1eee6}.count{opacity:.8
 <a class="library-tool" aria-label="Open CG100 calculator" title="Open CG100 calculator" href="https://classpad.net/note/#/tools/math" target="_blank" rel="noopener" onclick="window.open(this.href,'_blank','popup,noopener,width='+Math.round(screen.availWidth/4)+',height='+screen.availHeight);return false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ url_for('admin_tool_asset', name='slide-controls.svg') }}#calculator"/></svg></a>
 <a href="{{ url_for('admin_progress') }}" target="_blank" rel="noopener">v{{ release_version }}</a>
 <form method="post" action="{{ url_for('admin_home') }}/logout">{{ token() }}<button type="submit" class="luisa-signout" aria-label="Sign out" title="Sign out"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5m-1-8h12m-4-4 4 4-4 4"/></svg></button></form></div></div></header>
-<main><div class="title-tools"><h1>Account management</h1><a class="password-key" href="{{ url_for('teacher_password') }}" aria-label="Change admin password" title="Change admin password"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.6 3a5.7 5.7 0 0 0-5.2 8L3 17.4V21h3.6v-2.6h2.6v-2.5l2.6-2.6A5.7 5.7 0 1 0 14.6 3Z"/><circle cx="16.5" cy="7.5" r="1"/></svg></a></div><nav aria-label="Account directories">
+<main><div class="title-tools"><h1>Account management</h1><a class="password-key" href="{{ url_for('teacher_password') }}" aria-label="Change admin password" title="Change admin password"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.6 3a5.7 5.7 0 0 0-5.2 8L3 17.4V21h3.6v-2.6h2.6v-2.5l2.6-2.6A5.7 5.7 0 1 0 14.6 3Z"/><circle cx="16.5" cy="7.5" r="1"/></svg></a></div>
+<p class="display-link"><a href="{{ url_for('admin_display') }}">Display diagnostics</a></p>
+<nav aria-label="Account directories">
 {% for key, count in directory_counts.items() %}
 <a href="{{ url_for('admin_home', role=key) }}"{% if role==key %} aria-current="page"{% endif %}>{{ key|title }} <span class="count">{{ count }}</span></a>{% endfor %}</nav>
 {% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
@@ -168,3 +171,91 @@ def directory_counts(connection):
         if category in ('teachers','rooms','external'):
             counts[category] = count
     return counts
+
+
+# Keep this response free of directory rows, session details and forms. The
+# measurements stay in this document and are never persisted or sent to ADA.
+DISPLAY_PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Display diagnostics · Luisa administration</title>
+<link rel="stylesheet" href="{{ url_for('admin_tool_asset', name='banner.css') }}">
+<script defer src="{{ url_for('admin_tool_asset', name='banner.js') }}"></script>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#153448; background:#f8f6f1; font:clamp(16px,2.3vmin,32px)/1.35 system-ui,sans-serif }
+header { background:#102b43; border-bottom:3px solid #bd9450; padding:5px 3vw; display:flex }
+header a { color:white }
+header img { width:84px; height:42px; object-fit:contain }
+header span { margin-left:8px; font-size:16px }
+main { width:min(96%,80em); margin:2vmin auto }
+h1 { font:normal 1.9em/1.15 Georgia,serif; margin:0 }
+p { margin:.45em 0; color:#455d68 }
+dl { margin:2vmin 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; border:1px solid #d5dfe3; background:#d5dfe3 }
+dl div { padding:1.3vmin 2vmin; background:white }
+dt { color:#455d68 }
+dd { margin:0; font-size:1.38em; font-weight:650; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+@media(max-width:760px) { dl { grid-template-columns:repeat(2,minmax(0,1fr)) } dd { font-size:1.15em } }
+@media(max-height:520px) { dl div { padding-block:2px } dd { font-size:1.1em } h1 { font-size:1.3em } }
+</style></head><body>
+<header><a class="home-logo" href="{{ url_for('admin_home') }}" aria-label="Back to Administration">
+<img class="luisa-logo" src="{{ url_for('admin_logo') }}" alt="Luisa"><span>Administration</span></a></header>
+<main><h1>Display diagnostics</h1>
+<p>Current Administration view · Width × height in CSS pixels. Lesson and Pirate Game toolbars can differ.</p>
+<dl>
+<div><dt>Screen reported by browser</dt><dd id="screen-size"></dd></div>
+<div><dt>Page layout</dt><dd id="page-size"></dd></div>
+<div><dt>Visible page</dt><dd id="visible-size"></dd></div>
+<div><dt>Luisa toolbar height</dt><dd id="toolbar"></dd></div>
+<div><dt>Visible below toolbar</dt><dd id="usable"></dd></div>
+<div><dt>Page orientation</dt><dd id="orientation"></dd></div>
+<div><dt>Pixel ratio</dt><dd id="ratio"></dd></div>
+<div><dt>Visual viewport scale</dt><dd id="scale"></dd></div>
+<div><dt>Touch capability</dt><dd id="touch"></dd></div>
+<div><dt>Launch mode</dt><dd id="mode"></dd></div>
+<div><dt>Full screen</dt><dd id="fullscreen"></dd></div>
+<div><dt>Browser zoom</dt><dd>Unavailable</dd></div>
+</dl>
+<p>Viewport scale and pixel ratio cannot tell us the browser zoom, system font settings or native panel resolution.</p>
+</main>
+<script>
+(() => {
+  const bar=document.querySelector('header');
+  const viewport=window.visualViewport;
+  const matches=mode=>matchMedia('(display-mode: '+mode+')').matches;
+  const unavailable='Unavailable';
+  const launchMode=navigator.standalone || ['standalone','minimal-ui','window-controls-overlay'].some(matches)
+    ? 'Installed app' : matches('browser') ? 'Browser' : unavailable;
+  const dimension=(width,height)=>Math.round(width)+' × '+Math.round(height);
+  const number=n=>Number.isFinite(n) ? Math.round(n*1000)/1000 : unavailable;
+  function measure(){
+    const root=document.documentElement;
+    const rect=bar.getBoundingClientRect();
+    const full=!!(document.fullscreenElement || document.webkitFullscreenElement || matches('fullscreen'));
+    const values={
+      'screen-size':screen.width && screen.height ? dimension(screen.width,screen.height) : unavailable,
+      'page-size':dimension(root.clientWidth,root.clientHeight),
+      'visible-size':viewport ? dimension(viewport.width,viewport.height) : unavailable,
+      toolbar:Math.round(rect.height)+' px',
+      usable:viewport ? dimension(viewport.width,
+        Math.max(0,viewport.height-Math.max(0,rect.bottom-viewport.offsetTop))) : unavailable,
+      orientation:root.clientWidth>root.clientHeight ? 'Landscape' : root.clientWidth<root.clientHeight ? 'Portrait' : 'Square',
+      ratio:number(window.devicePixelRatio),
+      scale:viewport ? number(viewport.scale)+'×' : unavailable,
+      touch:navigator.maxTouchPoints==null ? unavailable : navigator.maxTouchPoints>0 ? 'Yes' : 'None reported',
+      mode:launchMode,
+      fullscreen:full ? 'Yes' : 'No'
+    };
+    for(const [id,value] of Object.entries(values)){
+      const node=document.getElementById(id);
+      if(node.textContent!==String(value))node.textContent=value;
+    }
+  }
+  for(const type of ['resize','orientationchange','pageshow','scroll'])window.addEventListener(type,measure);
+  for(const type of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(type,measure);
+  viewport?.addEventListener('resize',measure);
+  viewport?.addEventListener('scroll',measure);
+  matchMedia('(display-mode: fullscreen)').addEventListener?.('change',measure);
+  if(window.ResizeObserver)new ResizeObserver(measure).observe(bar);
+  measure();
+})();
+</script></body></html>"""

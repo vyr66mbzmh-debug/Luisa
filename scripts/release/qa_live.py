@@ -209,16 +209,13 @@ def check_worksheet(page):
     assert page.url == before and page.locator('main').inner_html() == state
 
 
-def check_revision_and_level_two(page, url, teaching):
+def check_revision_and_level_two(page, url, solutions):
     """Exercise both new resource types through the scheme, including reader return."""
     page.goto(url + '#year11')
     page.locator('#further').check()
     for key in ('fm-11-13', 'rev-01'):
         entry = page.locator(f'[data-start="{key}"]')
-        if not teaching:
-            expect(entry).to_have_attribute('href', f'courses/pupils/{key}.pdf')
-            scheme_reader(page, entry)
-            continue
+        expect(entry).to_have_attribute('href', f'igcse/{key}/index.html')
         entry.click()
         if key.startswith('rev-'):
             expect(page.locator('#toggle')).to_have_text('Reveal all')
@@ -235,14 +232,18 @@ def check_revision_and_level_two(page, url, teaching):
             page.locator('#next-step').click()
             assert page.locator('main').inner_html() != before
         scheme_reader(page, page.locator('#pupil'))
-        scheme_reader(page, page.locator('#worked'))
+        if solutions:
+            scheme_reader(page, page.locator('#worked'))
+        else:
+            expect(page.locator('a#worked, a[href*="worked.pdf"]')).to_have_count(0)
+            assert live_get(page, url + f'igcse/{key}/worked.pdf').status == 404
         page.locator('#home' if key.startswith('rev-') else '#library').click()
         expect(entry).to_be_visible()
     page.locator('#further').uncheck()
 
 
 def check_schemes(page, url, role):
-    teaching = role in ('staff','owner')
+    solutions = role in ('staff','owner')
     catalogue = page.evaluate("Object.keys(window.IGCSE_TOPICS)")
     assert len(catalogue) == len(set(catalogue)) == 98
     for year, expected in ((9, 22), (10, 20), (11, 32)):
@@ -252,15 +253,17 @@ def check_schemes(page, url, role):
             initial = toggle.is_checked()
             toggle.uncheck()
         expect(page.locator('.scheme [data-start]')).to_have_count(expected)
-        expect(page.locator('td a[href^="courses/pupils/"]')).to_have_count(expected if teaching else 2 * expected)
-        expect(page.locator('td a[href$="/worked.pdf"]')).to_have_count(expected if teaching else 0)
-        expect(page.locator('td a[href^="igcse/"][href$="/index.html"]')).to_have_count(expected if teaching else 0)
+        expect(page.locator('td a[href^="courses/pupils/"]')).to_have_count(expected)
+        expect(page.locator('td a[href$="/worked.pdf"]')).to_have_count(expected if solutions else 0)
+        expect(page.locator('td a[href^="igcse/"][href$="/index.html"]')).to_have_count(expected)
         expect(page.locator('header .view-tabs a')).to_have_text(['Shell', 'Remove', 'Hundred'])
         expect(page.locator('header .view-tabs [aria-current=page]')).to_have_attribute('href', '#year' + str(year))
         expect(page.locator('main select,.teacher-login')).to_have_count(0)
-        if teaching:
+        expect(page.locator('th').filter(has_text='Teaching slides').first).to_be_visible()
+        if solutions:
             expect(page.locator('header #luisa-picker-toggle')).to_be_visible()
-            expect(page.locator('th').filter(has_text='Teaching slides').first).to_be_visible()
+        elif role == 'room':
+            expect(page.locator('#luisa-picker-toggle')).to_be_hidden()
         else:
             expect(page.locator('#luisa-picker-toggle')).to_have_count(0)
         if role == 'owner':
@@ -270,7 +273,8 @@ def check_schemes(page, url, role):
             toggle.check()
             count = 9 if year == 10 else 15
             expect(page.locator('td.further [data-start]')).to_have_count(count)
-            expect(page.locator('td.further a[href$="/worked.pdf"]')).to_have_count(count if teaching else 0)
+            expect(page.locator('td.further a[href$="/index.html"]')).to_have_count(count)
+            expect(page.locator('td.further a[href$="/worked.pdf"]')).to_have_count(count if solutions else 0)
             expect(page.locator('td.further .fm-links a[href^="courses/pupils/"]')).to_have_count(count)
             toggle.uncheck()
             expect(page.locator('td.further')).to_have_count(0)
@@ -285,25 +289,30 @@ def check_schemes(page, url, role):
         key = {9:'9-28',10:'10-7',11:'11-9'}[year]
         topic = page.locator(f'[data-start="{key}"]')
         books = topic.locator('xpath=ancestor::tr').locator('td.booklet a')
-        expect(books).to_have_text(['Student booklet','Solutions'] if teaching else ['Student booklet'])
+        expect(books).to_have_text(['Student booklet','Solutions'] if solutions else ['Student booklet'])
         scheme_reader(page, books.first)
         response = live_get(page, url + f'courses/pupils/{key}.pdf')
         assert response.status == 200 and response.body().startswith(b'%PDF-')
         lesson = url + 'igcse/' + key + '/'
         response = live_get(page, lesson+'worked.pdf?download=1')
-        if not teaching:
+        if not solutions:
             assert response.status == 404
-            assert live_get(page, lesson+'index.html').status == 404
-            continue
-        assert response.status == 200 and response.body().startswith(b'%PDF-')
-        if role == 'staff':
+            response = live_get(page, lesson+'index.html')
+            assert response.status == 200 and b'href="worked.pdf"' not in response.body()
             assert 'no-store' in response.headers['cache-control']
-        scheme_reader(page, books.last)
+        else:
+            assert response.status == 200 and response.body().startswith(b'%PDF-')
+            if role == 'staff':
+                assert 'no-store' in response.headers['cache-control']
+            scheme_reader(page, books.last)
         topic.click()
         expect(page.locator('#slide-select option').first).to_be_attached()
-        expect(page.locator('header #luisa-picker-toggle')).to_be_visible()
+        if solutions:
+            expect(page.locator('header #luisa-picker-toggle')).to_be_visible()
+        else:
+            expect(page.locator('a#worked, a[href*="worked.pdf"], #luisa-picker-toggle')).to_have_count(0)
         expect(page.locator('header')).to_have_count(1)
-        if year == 10:
+        if year == 10 and solutions:
             wheel = page.locator('#luisa-picker-toggle')
             wheel.click()
             expect(page.locator('#luisa-picker')).to_be_visible()
@@ -322,7 +331,9 @@ def check_schemes(page, url, role):
         assert revealed != old
         if year == 9:
             page.locator('details.resources summary').click()
-        scheme_reader(page,page.locator('#worked'))
+            expect(page.locator('button#plan')).to_have_count(1 if solutions else 0)
+        student_link = '#booklet' if year == 9 else '#pupil'
+        scheme_reader(page, page.locator('#worked' if solutions else student_link))
         assert page.locator('main').inner_html() == revealed
         if year == 10:
             check_worksheet(page)
@@ -332,7 +343,7 @@ def check_schemes(page, url, role):
         page.locator('#previous').click()
         page.locator('#library').click()
         expect(page.locator('.scheme')).to_be_visible()
-    check_revision_and_level_two(page, url, teaching)
+    check_revision_and_level_two(page, url, solutions)
     if initial:
         page.locator('#further').check()
     ok(role + ' IGCSE topics, reader return, roles, wheel eligibility, progress and Further Maths visibility passed')

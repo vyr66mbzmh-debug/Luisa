@@ -1,4 +1,4 @@
-/* luisa-recovery-v1. Automatic classroom downloads; the worker owns resumable verified packs. */
+/* luisa-recovery-v1.53 Assigned classroom downloads; the worker owns resumable verified packs. */
 (() => {
   if (!('serviceWorker' in navigator) || window !== window.top) return;
   const root = new URL('.', document.currentScript.src);
@@ -13,13 +13,20 @@
   button.textContent='Retry download';
   button.style.cssText='pointer-events:auto;cursor:pointer;margin-left:6px;background:#183957;color:white;border:0;border-radius:4px;padding:6px 9px;font:inherit';
   button.addEventListener('click',()=>update(false));
-  let retry;
+  let retry, previous, stopped=false;
+  const boardScreen=/iiyama|iiware|TE[0-9]{4}MIS/i.test(navigator.userAgent) ||
+    (/Android/i.test(navigator.userAgent) && Math.max(screen.width,screen.height)>=1800 && navigator.maxTouchPoints>0);
+  if(personal && boardScreen){
+    status.textContent='Online only · Use a registered room account for board downloads.';
+    return;
+  }
   navigator.serviceWorker.addEventListener('message', event => {
     if (event.data?.type !== 'room-status') return;
     status.textContent = event.data.text;
+    if(!personal)stopped=event.data.text.startsWith('Online only');
     clearTimeout(retry);
     if(event.data.retryable)status.append(button);
-    else if(/retry|incomplete/.test(event.data.text)&&navigator.onLine)retry=setTimeout(update,60000);
+    else if(personal && /retry|incomplete/.test(event.data.text)&&navigator.onLine)retry=setTimeout(update,60000);
   });
   async function update(automatic=true) {
     // Event handlers pass the event itself. Only the button queues a manual retry.
@@ -29,20 +36,28 @@
       const registration = await navigator.serviceWorker.register(new URL('room-sw.js' + (personal ? '?mode=teacher' : ''), root), {scope: root.pathname});
       const ready = await navigator.serviceWorker.ready;
       const worker=ready.active || registration.active || registration.waiting;
-      if(automatic)worker?.postMessage({type:'room-status'});
-      if(navigator.onLine)worker?.postMessage({type:'room-update',automatic});
-      else status.textContent='Offline · reconnect to resume downloads';
+      if(automatic && (personal || !navigator.onLine))worker?.postMessage({type:'room-status'});
+      if(navigator.onLine && (!stopped || !automatic))worker?.postMessage({type:'room-update',automatic});
+      else if(!navigator.onLine && !stopped)status.textContent='Offline · reconnect to check downloads';
     } catch { status.textContent = 'Offline setup needs attention'; }
   }
   navigator.serviceWorker.addEventListener('controllerchange',update);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')update();});
   window.addEventListener('online', update);
-  window.addEventListener('offline', () => { status.textContent = 'Offline · using downloaded resources'; });
+  window.addEventListener('offline', () => { if(!stopped)status.textContent = 'Offline · check downloaded resources'; });
   update();
   setInterval(update, 15 * 60 * 1000);
   async function permission() {
     try {
       const result = await fetch(new URL(personal ? 'teacher-status' : 'room-status', root), {cache: 'no-store', redirect: 'error'});
+      if(!personal && result.ok){
+        const state=result.headers.get('X-Luisa-Board');
+        if(state==='blocked' && previous!=='blocked')navigator.serviceWorker.controller?.postMessage({type:'room-stop'});
+        if(state==='enabled' && (stopped || previous==='blocked' || previous==='unassigned' || previous==='cleared')){
+          stopped=false;update();
+        }
+        previous=state;
+      }
       if ([401,403].includes(result.status)) {
         if(!personal||result.status===403)navigator.serviceWorker.controller?.postMessage({type:'room-revoke'});
         location.replace(new URL(personal ? 'login' : 'room', root));
