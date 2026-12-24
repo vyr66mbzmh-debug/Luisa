@@ -2,6 +2,13 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.52 -->
+## Luisa v1.52 handoff
+
+In Pure Mathematics Year 1, Chapter 2, try the GeoGebra menu on slide 8 and the dotted prize on slide 50. Hold the animation for one second to restore the lesson, even when paused. The signed-in name and sign-out action share the lesson toolbar.
+
+[Issue #320](https://github.com/vyr66mbzmh-debug/Luisa/issues/320) records the catalogue, embedded activity and browser checks and the Cloudflare and ADA results. Pearson activities require a connection. Physical board acceptance and the deferred Magic Mouse first click remain separate. No login migration is included. Token counts unavailable. See issue #320 for usage evidence.
+
 <!-- LUISA-REPORT-HANDOFF v1.51 -->
 ## Luisa v1.51 handoff
 
