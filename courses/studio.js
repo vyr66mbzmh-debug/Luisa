@@ -2882,7 +2882,14 @@
     $('#previous').disabled=adjacent(-1)<0;
     $('#next').disabled=adjacent(1)>=slides.length;
     $('#pupil').href='../../courses/pupils/'+topic.key+'.pdf#page='+s.page;
-    $('#worked').href='worked.pdf#page='+s.page;
+    // Reader pages have no Solutions link. The original practice sheet is
+    // available to everyone and uses this same toolbar position.
+    if(chosen && $('template#worked')){
+      const printSheet=document.createElement('a');
+      printSheet.id='worked';
+      $('#worked').replaceWith(printSheet);
+    }
+    if(!chosen && $('a#worked')) $('#worked').href='worked.pdf#page='+s.page;
     if(chosen){
       $('#worked').textContent='Print sheet';
       $('#worked').href='#print-sheet';
@@ -3040,6 +3047,7 @@
   window.LUISA_NAVIGATION.focusLesson(main);
   document.fonts.ready.then(()=>{fitStable();resizeSet()});
   window.printBook=async worked=>{
+    if(worked && document.querySelector('meta[name="igcse-access"][content="reader"]'))return;
     document.body.className='printing'+(['11-32','11-9'].includes(topic.key) || (worked && ['11-28','11-38'].includes(topic.key))?' construction':'');
     document.body.innerHTML=topic.pages.map((p,i)=>{
       // A completed printed table is one continuous calculation. Keep the
@@ -3071,7 +3079,7 @@
       while(size>11&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)){size-=.25;el.style.fontSize=size+'px'}
     });
   };
-  if(classCode(year)&&!chosen&& !new URLSearchParams(location.search).has('generic')) {
+  if(window.IGCSE_ACCESS.teacher&&classCode(year)&&!chosen&& !new URLSearchParams(location.search).has('generic')) {
     const link = document.createElement('a');
     link.href='?print=1';
     link.target='_blank';

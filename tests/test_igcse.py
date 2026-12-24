@@ -11,11 +11,13 @@ class Scheme(unittest.TestCase):
     login = fixtures.FinanceAccess.login
     room_login = fixtures.FinanceAccess.room_login
 
-    def test_personal_teacher_only(self):
+    def test_slides_and_personal_teacher_solutions(self):
         root = self.root / 'igcse' / '10-7'
         root.mkdir(parents=True)
         (root / 'worked.pdf').write_bytes(b'private-text')
-        (root / 'index.html').write_text('<head></head><header></header>')
+        (root / 'index.html').write_text('<head></head><header>'
+            '<a id="worked" href="worked.pdf">Solutions</a></header>')
+        (root / 'lesson.js').write_text('slideViewer()')
         (root / 'data.js').symlink_to(root / 'worked.pdf')
         (root / 'other.pdf').write_bytes(b'private-text')
         base = '/igcse/10-7/'
@@ -25,18 +27,24 @@ class Scheme(unittest.TestCase):
                          VALUES('R-Ma-9','R9','["luisa.test.teachers"]')""")
             conn.execute("UPDATE accounts SET class_code='SX1' WHERE school_number='99991'")
         (self.site.build/'index.html').write_text('<head></head><header></header>')
+        scopes = set()
         for client, expected in [(self.teacher, b'content="teacher" data-classes="R9"'),
-                                 (self.pupil,b'content="reader" data-classes="SX1"')]:
+                                 (self.pupil,b'content="reader" data-classes="SX1"'),
+                                 (self.board,b'content="reader" data-classes=""')]:
             data = client.get('/', base_url=self.host).data
             self.assertIn(expected,data)
-            if client == self.teacher:
-                slides = client.get(base+'index.html',base_url=self.host).data
-                self.assertIn(expected, slides)
-                self.assertIn(b'luisa-picker-config', slides)
-                self.assertEqual(re.search(rb'data-scope="(\w+)"',data)[1],
-                                 re.search(rb'data-scope="(\w+)"',slides)[1])
+            slides = client.get(base+'index.html',base_url=self.host).data
+            self.assertIn(expected, slides)
+            self.assertEqual(b'luisa-picker-config' in slides, client == self.teacher)
+            self.assertEqual(b'worked.pdf' in slides, client == self.teacher)
+            self.assertNotIn(b'__LUISA_TEACHER_ACRONYM__', slides)
+            scope = re.search(expected + rb' data-scope="(\w+)"', data)[1]
+            self.assertIn(expected + b' data-scope="' + scope + b'"', slides)
+            scopes.add(scope)
+        self.assertEqual(len(scopes), 3)
+        self.assertIn(b'content="booklet"', external.get('/', base_url=self.host).data)
         for client in [self.pupil,external,self.board,self.site.app.test_client(),self.teacher]:
-            for path in ['worked.pdf','worked.pdf?download=1','index.html','other.pdf','data.js','../10-7/worked.pdf']:
+            for path in ['worked.pdf','worked.pdf?download=1','index.html','lesson.js','other.pdf','data.js','../10-7/worked.pdf']:
                 for method, headers in [('GET',{}),('HEAD',{}),('GET',{'Range':'bytes=0-2'}),('GET',{'X-Luisa-Offline-Pack':'1'})]:
                     with client.open(base+path,method=method,headers=headers,base_url=self.host) as response:
                         policy = response.headers['Content-Security-Policy']
@@ -46,7 +54,9 @@ class Scheme(unittest.TestCase):
                             self.assertIn("script-src 'self' 'unsafe-inline';", policy)
                         else:
                             self.assertNotIn(frame, policy)
-                        if client == self.teacher and path in ('worked.pdf','worked.pdf?download=1','index.html') and 'X-Luisa-Offline-Pack' not in headers:
+                        allowed = (client == self.teacher and path.startswith('worked.pdf')
+                                   or client in (self.pupil,self.board,self.teacher) and path in ('index.html','lesson.js'))
+                        if allowed and 'X-Luisa-Offline-Pack' not in headers:
                             self.assertEqual(response.status_code,200,path)
                             self.assertIn('no-store',response.headers['Cache-Control'])
                         else:
@@ -54,7 +64,25 @@ class Scheme(unittest.TestCase):
                             self.assertNotIn(b'private-text',response.data)
         with closing(sqlite3.connect(self.site.db_path)) as conn, conn:
             conn.execute("UPDATE staff_accounts SET force_change=1 WHERE username='luisa.test.teachers'")
+            conn.execute("UPDATE room_devices SET approved=0")
         self.assertNotIn(b'private-text',self.teacher.get(base+'worked.pdf',base_url=self.host).data)
+        self.assertEqual(self.board.get(base+'index.html',base_url=self.host).status_code, 302)
+
+    def test_direct_lesson_survives_sign_in(self):
+        with closing(sqlite3.connect(self.site.db_path)) as conn, conn:
+            conn.execute("UPDATE staff_accounts SET content_access='student' WHERE category='teachers'")
+        root = self.root / 'igcse' / 'fm-10-7'
+        root.mkdir(parents=True)
+        (root / 'index.html').write_text('<head></head><header></header>')
+        (root / 'worked.pdf').write_bytes(b'private-text')
+        guest = self.site.app.test_client()
+        link = '/igcse/fm-10-7/index.html?slide=2'
+        login = guest.get(link, base_url=self.host).location
+        response = self.site.post_form(guest, login, dict(email='luisa.test.teachers', password=self.password))
+        self.assertEqual(response.location, link)
+        self.assertIn(b'content="reader"', guest.get(link, base_url=self.host).data)
+        self.assertEqual(guest.get('/igcse/fm-10-7/worked.pdf', base_url=self.host).status_code, 404)
+        self.assertEqual(self.site.app.test_client().get('/igcse/fm-10-7/worked.pdf', base_url=self.host).location, '/login')
 
 
     def test_reporting_links_match_the_current_audience(self):
@@ -68,7 +96,8 @@ class Scheme(unittest.TestCase):
             for staff in (False, True):
                 packed = student_content(name, source, set(), set(), root, staff=staff)
                 self.assertEqual(packed.count(b'href="courses/pupils/'), 98)
-                self.assertEqual(packed.count(b'href="igcse/'), 196 if staff else 0)
+                self.assertEqual(packed.count(b'href="igcse/'), 196 if staff else 98)
+                self.assertEqual(packed.count(b'/worked.pdf">'), 98 if staff else 0)
         # Exercise the same report HTML via the authenticated course-page handler.
         (self.site.build / 'index.html').write_bytes(source)
         for client in (self.pupil, self.teacher, self.board, self.login('external')):
@@ -77,8 +106,9 @@ class Scheme(unittest.TestCase):
                 with client.get('/', base_url=self.host, headers=headers) as response:
                     self.assertEqual(response.status_code, 200)
                     self.assertEqual(response.data.count(b'href="courses/pupils/'), 98)
-                    permitted = client == self.teacher and not offline
-                    self.assertEqual(response.data.count(b'href="igcse/'), 196 if permitted else 0)
+                    links = 196 if client == self.teacher else 98 if client in (self.pupil,self.board) else 0
+                    self.assertEqual(response.data.count(b'href="igcse/'), 0 if offline else links)
+                    self.assertEqual(response.data.count(b'/worked.pdf">'), 98 if not offline and links == 196 else 0)
 
     def test_all_teaching_destinations(self):
         """Every report and scheme destination must obey the same role boundary."""
@@ -94,7 +124,7 @@ class Scheme(unittest.TestCase):
                 target.write_bytes(b'<head></head><header></header>private-content')
                 for client in (self.pupil, self.board, self.teacher):
                     with client.get('/'+name, base_url=self.host) as response:
-                        if client == self.teacher:
+                        if client == self.teacher or kind == 'slides':
                             self.assertEqual(response.status_code, 200, name)
                             self.assertIn('no-store', response.headers['Cache-Control'])
                             self.assertIn(b'private-content', response.data)
@@ -165,10 +195,14 @@ class Catalogue(unittest.TestCase):
             item = root / 'igcse' / path
             self.assertEqual(sha256(item.read_bytes()).hexdigest(), digest)
             if path.endswith('/index.html'):
+                from student_server.igcse import reader_lesson
                 page = item.read_text()
                 self.assertEqual(page.count('../../app-navigation.js'), 1)
                 self.assertIn('>Student booklet</a>', page)
                 self.assertIn('>Solutions</a>', page)
+                self.assertNotIn('href="worked.pdf"', reader_lesson(page))
+                self.assertNotIn('<button id="plan">', reader_lesson(page))
+                self.assertIn('>Student booklet</a>', reader_lesson(page))
                 self.assertNotIn('Pupil booklet',page)
         self.assertEqual({str(p.relative_to(root/'igcse')) for p in (root/'igcse').rglob('*') if p.is_file()},set(evidence['files']))
 

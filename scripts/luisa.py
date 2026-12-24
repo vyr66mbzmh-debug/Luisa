@@ -222,7 +222,7 @@ def student_restricted_pdfs(root):
 
 LIBRARY_PAGES = {'index.html', 'textbook-view.html', 'teaching-chapters.html', 'papers.html'}
 # PAP-065C: the exam paper is a teacher-only feature; pupil builds omit its files and controls.
-TEACHER_ONLY_FILES = {'courses/studio.js', 'class-activity.js', 'papers-exam.js', 'papers-exam.css', 'papers-exam-class.js', 'papers-exam-export.js'}
+TEACHER_ONLY_FILES = {'class-activity.js', 'papers-exam.js', 'papers-exam.css', 'papers-exam-class.js', 'papers-exam-export.js'}
 PREFERENCES_META = ('<meta name="luisa-preferences" content="ada" data-csrf="__LUISA_SESSION_CSRF__" '
                     'data-scope="__LUISA_TAB_SCOPE__" data-default-course="__LUISA_DEFAULT_COURSE__" '
                     'data-modules="__LUISA_PREFERENCE_MODULES__" data-state="__LUISA_PREFERENCES__">')
@@ -735,6 +735,8 @@ def check_artifact(directory, profile, root=ROOT):
             raise ValueError('Missing return-to-last-page support: ' + name)
     if has_entrance:
         classroom = json.loads((root / 'docs/evidence/igcse-147.json').read_bytes())['files']
+        if not {'courses/studio.js', 'courses/studio.css', 'courses/access.js'} <= files:
+            raise ValueError('Incomplete IGCSE slide viewer for ' + profile)
         published = {p.removeprefix('igcse/') for p in files if p.startswith('igcse/')}
         if published != (set(classroom) if profile == 'owner' else set()):
             raise ValueError('Incorrect IGCSE delivery for ' + profile)

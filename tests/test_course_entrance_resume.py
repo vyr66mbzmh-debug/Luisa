@@ -800,7 +800,7 @@ class CourseEntrance(unittest.TestCase):
                 html = html.replace('</header>', banner.account_link('logout') + '</header>')
             else:
                 html = html.replace('</head>', '<meta name="igcse-access" content="owner" data-classes="Sx1,R9" data-scope="public"></head>')
-            if role != 'pupil':
+            if role in ('teacher',''):
                 html = html.replace('</head>', '<script id="luisa-picker-config" type="application/json">'
                     '{"root":"./randomiser/"}</script><script defer src="student_server/randomiser-client.js"></script></head>')
             page.goto('about:blank')
@@ -853,8 +853,21 @@ class CourseEntrance(unittest.TestCase):
         visit('teacher', 'alpha', 'R9,R8')
         self.assertEqual(page.locator('h1').inner_text(), 'Remove')
         self.assertFalse(done.is_checked())
-        visit('pupil', 'gamma', 'r9')
+        visit('reader', 'gamma', 'r9')
         self.assertEqual(page.locator('h1').inner_text(), 'Remove R9')
+        self.assertEqual(page.locator('[data-start]').get_attribute('href'), 'igcse/10-7/index.html')
+        self.assertEqual(page.locator('.booklet a').get_attribute('href'), 'courses/pupils/10-7.pdf')
+        self.assertEqual(page.locator('a[href*="worked"], th:has-text("Solutions"), #luisa-picker-toggle').count(), 0)
+        context.set_offline(True)
+        page.locator('[data-start]').click()
+        self.assertIn('need a connection', page.locator('#status').inner_text())
+        self.assertTrue(page.url.endswith('#year10'))
+        self.assertEqual(page.locator('iframe[role=dialog]').count(), 0)
+        page.evaluate("location.hash = '#teach/Core'")
+        page.wait_for_url('**/course-home#year9')
+        self.assertIn('need a connection', page.locator('#status').inner_text())
+        context.set_offline(False)
+        visit('booklet', 'external', '')
         self.assertEqual(page.locator('[data-start]').get_attribute('href'), 'courses/pupils/10-7.pdf')
         self.assertEqual(page.locator('a[href*="worked"], th:has-text("Worked"), .teacher-login').count(), 0)
         visit()

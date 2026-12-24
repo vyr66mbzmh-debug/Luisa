@@ -3,7 +3,7 @@ const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const main = $('#main');
 const names = {9:'Shell',10:'Remove',11:'Hundred'};
-const {teacher, classCode, groupKey} = window.IGCSE_ACCESS;
+const {teacher, bookletOnly, classCode, groupKey} = window.IGCSE_ACCESS;
 const records = new Map();
 function announce(text){$('#status').textContent=text;setTimeout(()=>{if($('#status').textContent===text)$('#status').textContent=''},2300)}
 function group(n) {
@@ -49,8 +49,22 @@ function resource(n, row, col = 'main') {
   return topic || {};
 }
 function destination(topic) {
-  return teacher ? topic.slides : topic.pupil;
+  return bookletOnly ? topic.pupil : topic.slides;
 }
+// ADA keeps its lesson pack online. The Cloudflare edition has its own offline pack.
+function slidesOffline() {
+  return !bookletOnly && !window.IGCSE_ACCESS.owner && !navigator.onLine;
+}
+function showConnectionNotice() {
+  $('#status').textContent = 'IGCSE teaching slides need a connection. Reconnect and try again.';
+}
+main.addEventListener('click', event => {
+  if (event.target.closest('a[data-start]') && slidesOffline()) {
+    event.preventDefault();
+    showConnectionNotice();
+  }
+});
+addEventListener('online', () => { $('#status').textContent = ''; });
 function href(url) {
   // The entrance is served at the deployment root, including /AL/ on ADA.
   return esc(url.replace(/^\/+/, ''));
@@ -62,7 +76,7 @@ function topicCell(n, row, col, topic) {
   const id = row.revision || col + row.row;
   const cls = group(n);
   const url = destination(topic);
-  const slide = teacher && url ? ' title="Teaching slides" aria-label="Teaching slides · '+esc(label)+'"' : '';
+  const slide = !bookletOnly && url ? ' title="Teaching slides" aria-label="Teaching slides · '+esc(label)+'"' : '';
   const action = url
     ? `<a href="${href(url)}" data-start="${route(n,row,col)}"${slide}>${esc(label)}</a>`
     : `<span class="off" aria-disabled="true">${esc(label)}</span>`;
@@ -117,7 +131,7 @@ function yearView(n) {
     <section class="term"><h2 class="term-title">${esc(term.name)}</h2>
       <table aria-label="${esc(term.name)}"><thead><tr>
         <th scope="col" class="week">${term.rows[0]?.revision ? 'No.' : 'Weeks'}</th>
-        <th scope="col">${teacher ? 'Teaching slides' : 'IGCSE Mathematics'}</th>
+        <th scope="col">${bookletOnly ? 'IGCSE Mathematics' : 'Teaching slides'}</th>
         <th scope="col" class="booklet">Student booklet</th>
         ${teacher ? '<th scope="col" class="booklet">Solutions</th>' : ''}
         ${further ? `<th scope="col">AQA Further Maths <span class="meta">· ${n === 10 ? 'Sets 1–2' : 'Set 1'}</span></th>` : ''}
@@ -172,7 +186,11 @@ function render(){
  if(match){const n=+match[1];main.innerHTML=yearView(n);bindYear(n);return}
  if ((hash === 'graphs' || hash.startsWith('teach/')) && window.IGCSE_TOPICS?.['9-28']) {
    const url = destination(window.IGCSE_TOPICS['9-28']);
-   if (!teacher && url && window.LUISA_NAVIGATION) {
+   if (slidesOffline()) {
+     history.replaceState(history.state, '', '#year9');
+     render();
+     showConnectionNotice();
+   } else if (bookletOnly && url && window.LUISA_NAVIGATION) {
      history.replaceState(history.state, '', '#year9');
      render();
      window.LUISA_NAVIGATION.openDocument(url, 'Student booklet');

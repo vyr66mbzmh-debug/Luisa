@@ -420,6 +420,9 @@ def create_app(overrides: dict | None = None) -> Flask:
         path = value[len(root):].split('?', 1)[0]
         if path == '' or path == 'index.html':
             return None if '?' in value else ''
+        if (path.startswith('igcse/') and path.endswith('/index.html')
+                and igcse.FILE.fullmatch(path.removeprefix('igcse/'))):
+            return value
         return value if re.fullmatch(r'[a-z0-9][a-z0-9-]*\.html', path) else None
 
     def signed_in_destination(session_row, next_value='', fragment=''):
@@ -1488,6 +1491,22 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             return 'teacher'
         return None
 
+    def igcse_audience():
+        # load_private_session verifies the approved device and matching room.
+        session = g.luisa_session
+        if session['role'] == 'student':
+            return 'reader'
+        if session['role'] == 'staff':
+            staff = db().execute(
+                "SELECT category,content_access FROM staff_accounts WHERE username=? "
+                "AND active=1 AND force_change=0 AND category IN ('teachers','rooms')",
+                (session['staff_username'],)).fetchone()
+            if staff:
+                if staff['category'] == 'teachers' and staff['content_access'] == 'teacher':
+                    return 'teacher'
+                return 'reader'
+        return None
+
     def course_artifact():
         if teacher_access():
             return staff_dir, staff_paths
@@ -1502,18 +1521,23 @@ else document.getElementById('status').textContent='Open Offline downloads from 
     def course_page(target):
         source = target.read_bytes()
         page = source.decode('utf-8')
-        # Room and external users can share a staff build, but the teaching
-        # links require the same personal, online role as the destination.
-        if 'data-resource="' in page and (challenges_audience() != 'teacher'
-                                         or request.headers.get('X-Luisa-Offline-Pack')):
-            page = igcse.reader_report(page)
-        if (target == course_artifact()[0] / 'index.html' or target.is_relative_to(school_root / 'igcse')) and not request.headers.get('X-Luisa-Offline-Pack'):
-            meta = igcse.access_meta(db(), g.luisa_session, challenges_audience() == 'teacher',
-                                     app.extensions['picker_metadata'])
+        lesson = target.is_relative_to(school_root / 'igcse')
+        entrance = target == course_artifact()[0] / 'index.html'
+        report = 'data-resource="' in page
+        offline = bool(request.headers.get('X-Luisa-Offline-Pack'))
+        audience = igcse_audience() if not offline and (lesson or entrance or report) else None
+        if report and audience != 'teacher':
+            page = igcse.reader_report(page, slides=bool(audience))
+        if (entrance or lesson) and not offline:
+            meta = igcse.access_meta(db(), g.luisa_session, audience == 'teacher',
+                                     app.extensions['picker_metadata'], slides=bool(audience))
             page = page.replace('</head>', meta + '</head>', 1)
-        if target.is_relative_to(school_root / 'igcse'):
+        if lesson:
+            if audience != 'teacher':
+                page = igcse.reader_lesson(page)
             page = banner.add_assets(page, '../../')
-            page = page.replace('</header>', banner.account_link(url_for('logout'), teacher_toolbar=True) + '</header>', 1)
+            account = banner.account_link(url_for('logout'), teacher_toolbar=teacher_access(), show_name=False)
+            page = page.replace('</header>', account + '</header>', 1)
         if target == school_root / finance.BOOK / 'index.html':
             library = (course_artifact()[0] / 'finance-course.html').read_text()
             page = finance.course_header(page, library)
@@ -1555,7 +1579,9 @@ else document.getElementById('status').textContent='Open Offline downloads from 
             page = account_groups.decorate_room(page, base_context(), tab_scope(), offline_logout_ticket(), personal=True)
         else:
             page = account_groups.install_branding(page)
-        page = watch_pupil_session(app.extensions['picker_decorate'](page))
+        if not lesson or audience == 'teacher':
+            page = app.extensions['picker_decorate'](page)
+        page = watch_pupil_session(page)
         if request.headers.get('X-Luisa-Offline-Pack') == '1' and '<meta name="room-session"' in page:
             response = make_response(page)
             response.headers['X-Luisa-Offline-Source'] = sha256(source).hexdigest()
@@ -1584,7 +1610,9 @@ else document.getElementById('status').textContent='Open Offline downloads from 
                 abort(404)
             return redirect(url_for('private_asset', asset=finance.PREFIXES[0] + 'index.html'))
         if asset.startswith('igcse/'):
-            if challenges_audience() != 'teacher' or request.headers.get('X-Luisa-Offline-Pack'):
+            audience = igcse_audience()
+            if (not audience or request.headers.get('X-Luisa-Offline-Pack')
+                    or (asset.endswith('.pdf') and audience != 'teacher')):
                 abort(404)
             directory = school_root / 'igcse'
             asset = asset.removeprefix('igcse/')
