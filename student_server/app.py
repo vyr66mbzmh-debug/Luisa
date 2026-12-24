@@ -20,7 +20,7 @@ from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatc
 from flask import Flask, abort, g, make_response, redirect, render_template_string, request, send_from_directory, url_for
 import pyotp
 
-from .admin_view import ADMIN_PAGE, directory_counts
+from .admin_view import ADMIN_PAGE, DISPLAY_PAGE, directory_counts
 from . import account_groups, room_access, banner
 from . import randomiser, igcse
 
@@ -1064,6 +1064,11 @@ else document.getElementById('status').textContent='Open Offline downloads from 
     @admin_only
     def admin_home():
         return render_admin('Admin password changed.' if request.args.get('password_changed') == '1' else None)
+
+    @app.get('/admin/display')
+    @admin_only
+    def admin_display():
+        return render_template_string(DISPLAY_PAGE)
 
     @app.get('/admin/tools/<name>')
     @admin_only

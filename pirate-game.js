@@ -40,6 +40,11 @@
     event.preventDefault();
     if(!event.repeat&&!action.disabled)action.click();
   });
+  const rules=document.getElementById('rules');
+  document.getElementById('open-rules').addEventListener('click',()=>{
+    rules.showModal();
+    rules.scrollTop=0;
+  });
   reset.addEventListener('click',()=>{document.getElementById('reset-confirm').hidden=false;});
   document.getElementById('cancel-reset').addEventListener('click',()=>{document.getElementById('reset-confirm').hidden=true;});
   document.getElementById('confirm-reset').addEventListener('click',()=>{if(busy)return;history=[];document.getElementById('reset-confirm').hidden=true;render();});
