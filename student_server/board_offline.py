@@ -90,7 +90,9 @@ def register(app, db, admin_only, require_csrf):
                   'cleared': 'Downloads stopped. This copy was cleared.'}[action]
         # A recoverable attempt requires its matching browser journal.
         # Old workers issued plain tokens and had no such journal.
-        attempt = ('v2-' if action == 'begin' and request.form.get('journal') == '1' else '') + secrets.token_hex(16)
+        attempt = secrets.token_hex(16)
+        if action == 'begin' and request.form.get('journal') == '1':
+            attempt = 'v2-' + request.form.get('attempt', '')
         updated = conn.execute("""UPDATE board_offline SET state=?, attempt=?, detail=?
             WHERE installation=? AND state=? AND attempt=?""",
             (state, attempt, detail, device['token_hash'], expected, request.form.get('attempt')))

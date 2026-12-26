@@ -49,11 +49,19 @@ class RoomOfflineBrowser(unittest.TestCase):
             disconnected = threading.Event()
             from io import BytesIO
             drop_failed = threading.Event()
+            drop_begin = threading.Event()
             def counted(environ, start_response):
-                if drop_failed.is_set() and environ['PATH_INFO']=='/room-offline':
+                if (drop_failed.is_set() or drop_begin.is_set()) and environ['PATH_INFO']=='/room-offline':
                     payload = environ['wsgi.input'].read(int(environ.get('CONTENT_LENGTH') or '0'))
                     environ['wsgi.input'] = BytesIO(payload)
-                    if b'action=failed' in payload:
+                    if drop_begin.is_set() and b'action=begin' in payload:
+                        drop_begin.clear()
+                        committed = original_wsgi(environ, lambda *args: None)
+                        list(committed)
+                        committed.close()
+                        start_response('503 Service Unavailable', [('Content-Type','text/plain')])
+                        return [b'Offline']
+                    if drop_failed.is_set() and b'action=failed' in payload:
                         drop_failed.clear()
                         start_response('503 Service Unavailable', [('Content-Type','text/plain')])
                         return [b'Offline']
@@ -103,6 +111,13 @@ class RoomOfflineBrowser(unittest.TestCase):
                     self.assertEqual(conn.execute("SELECT state,detail FROM board_offline").fetchone(),('enabled','Verified.'))
                 conn.close()
                 copied = list(transfers)
+                drop_begin.set()
+                page.reload()
+                page.wait_for_function("() => document.body.innerText.includes('Download paused')", timeout=15000)
+                self.assertFalse(drop_begin.is_set())
+                with sqlite3.connect(f.db_path) as conn:
+                    self.assertEqual(conn.execute("SELECT state FROM board_offline").fetchone()[0], 'checking')
+                conn.close()
                 page.reload()
                 page.wait_for_function("() => document.body.innerText.includes('0 bytes downloaded')", timeout=15000)
                 self.assertEqual(transfers, copied)

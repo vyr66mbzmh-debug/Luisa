@@ -330,12 +330,19 @@ async function runUpdate(queue) {
       }
       if(c?.state!=='enabled')return await stopBoard(c,'Downloads stopped.');
       blockedMessage=null;
+      // Prewrite the next token so a lost begin response or a killed
+      // worker cannot turn an ordinary interruption into a storage failure.
+      let journalFailure;
+      try{await (await caches.open(metadata)).put(journal,new Response('v2-'+c.attempt));}
+      catch(error){journalFailure=error;}
+      admitted();
       await boardResult(c,'begin');
       activeBoard=c;c.state='checking';boardFetch=new AbortController();
       admitted();
-      operation='recording this download';
-      await (await caches.open(metadata)).put(journal,new Response(c.attempt));
-      admitted();
+      if(journalFailure){
+        operation='recording this download';
+        throw journalFailure;
+      }
     }
     revoked=false;
     const device=family+pack.device+'-',transform=pack.htmlTransform||'legacy';
