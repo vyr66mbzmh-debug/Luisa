@@ -44,13 +44,21 @@
 
 /* Fit the game between the actual banner and any download status.
    Resizing only changes tracks, never the called squares or undo history. */
+@media (min-width:960px) and (min-height:540px) {
+  body.pirate-game { --bar-reserve:min(8dvh,var(--android-bars,0px)) }
+}
 body.pirate-game {
   display:grid;
   grid-template-rows:auto minmax(0,1fr);
   grid-template-columns:minmax(0,1fr);
+  --top:max(env(safe-area-inset-top,0px),var(--screen-top,0px));
+  --right:max(env(safe-area-inset-right,0px),var(--screen-right,0px));
+  --bottom:max(env(safe-area-inset-bottom,0px),var(--screen-bottom,0px),var(--bar-reserve,0px) - var(--top));
+  --left:max(env(safe-area-inset-left,0px),var(--screen-left,0px));
   height:100vh;
-  height:100dvh;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  height:min(100dvh,var(--screen-height,100dvh));
+  min-height:0;
+  padding:var(--top) var(--right) var(--bottom) var(--left);
 }
 .pirate-game > aside[role="status"] { position:static!important; justify-self:end }
 .pirate-game > aside[role="status"]:empty { display:none }
@@ -118,7 +126,9 @@ body.pirate-game {
 .pirate-ship img { display:block; width:100%; height:100%; object-fit:contain }
 #rules {
   padding:0 clamp(14px,3vw,40px) 16px;
-  width:min(94vw,1050px);
+  inset:var(--top) var(--right) var(--bottom) var(--left);
+  width:min(calc(100vw - var(--left) - var(--right) - 24px),1050px);
+  max-height:calc(100dvh - var(--top) - var(--bottom) - 24px);
   color:#183957;
   border:1px solid #bd9857;
   border-radius:8px;
