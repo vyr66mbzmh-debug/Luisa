@@ -395,7 +395,7 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         if not is_room(db, g.luisa_session) or not room_access.binding(db()):
             abort(403)
         control = board_offline.assignment(db(), room_access.device_hash())
-        return '', 204, {'X-Luisa-Board': control['state'], 'X-Luisa-Attempt': control['attempt']}
+        return '', 204, {'X-Luisa-Board': control['state'], 'X-Luisa-Attempt': control['attempt'], 'X-Luisa-Recovery': base_context()}
 
     @app.get('/room.webmanifest')
     def room_manifest():

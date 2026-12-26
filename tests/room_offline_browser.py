@@ -47,7 +47,16 @@ class RoomOfflineBrowser(unittest.TestCase):
             release_pack = threading.Event()
             original_wsgi = f.app.wsgi_app
             disconnected = threading.Event()
+            from io import BytesIO
+            drop_failed = threading.Event()
             def counted(environ, start_response):
+                if drop_failed.is_set() and environ['PATH_INFO']=='/room-offline':
+                    payload = environ['wsgi.input'].read(int(environ.get('CONTENT_LENGTH') or '0'))
+                    environ['wsgi.input'] = BytesIO(payload)
+                    if b'action=failed' in payload:
+                        drop_failed.clear()
+                        start_response('503 Service Unavailable', [('Content-Type','text/plain')])
+                        return [b'Offline']
                 if disconnected.is_set() and (environ.get('HTTP_X_LUISA_OFFLINE_PACK') or
                         (environ['PATH_INFO']=='/room-offline' and len(transfers)>len(copied))):
                     start_response('503 Service Unavailable', [('Content-Type','text/plain')])
@@ -122,6 +131,7 @@ class RoomOfflineBrowser(unittest.TestCase):
                 other = context.new_page()
                 other.goto(origin+'/')
                 other.wait_for_function("() => document.body.innerText.includes('0 bytes downloaded')",timeout=15000)
+                drop_failed.set()  # A lost failure report must never trigger another download.
                 page.evaluate('''async()=>{
                   localStorage.setItem('test-work','keep');
                   for(const key of ['luisa-room-partial-/','luisa-teacher-old-/','unrelated'])
@@ -132,6 +142,7 @@ class RoomOfflineBrowser(unittest.TestCase):
                 for tab in (page,other):
                     tab.wait_for_function("() => document.body.innerText.includes('Stopped while checking saved files')",timeout=15000)
                 other.close()
+                self.assertFalse(drop_failed.is_set())
                 page.reload()
                 page.wait_for_function("() => document.body.innerText.includes('Online only')",timeout=15000)
                 self.assertEqual(page.evaluate("caches.keys()"),['unrelated'])
