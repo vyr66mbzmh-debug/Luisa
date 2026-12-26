@@ -4,6 +4,9 @@ const prefix = new URL(self.registration.scope).pathname;
 const personal = new URL(self.location.href).searchParams.get('mode') === 'teacher';
 const family = personal ? 'luisa-teacher-' : 'luisa-room-';
 const metadata = family + 'metadata-v1-' + prefix;
+const journal = new URL('room-active-attempt',self.registration.scope).href;
+const checkpoint = new URL('room-verified-prefix',self.registration.scope).href;
+let terminalAttempt;
 const marker = new URL('room-cache-state', self.registration.scope).href;
 let working = false, revoked = false;
 let updateRequested = false;
@@ -81,21 +84,27 @@ async function clear() {
 }
 async function boardResult(control,action){
   const r=await fetch(new URL('room-offline',scope),{method:'POST',cache:'no-store',redirect:'error',
-    body:new URLSearchParams({_csrf:control.csrf,action,attempt:control.attempt})});
+    body:new URLSearchParams({_csrf:control.csrf,action,attempt:control.attempt,journal:'1'})});
   if(!r.ok)throw Error('Board registration changed');
   control.attempt=(await r.json()).attempt;
 }
 async function stopBoard(control,reason){
+  // Erasing the attempt journal before removal also prevents silent retries
+  // if the failure POST cannot reach ADA and there is no space for a write.
+  if(control?.state==='checking'){
+    terminalAttempt=control.attempt;
+    await (await caches.open(metadata).catch(()=>null))?.delete(journal).catch(()=>{});
+  }
   let removed=false;
   try{await clear();removed=true;}catch{/* Keep the admission closed. */}
-  if(control?.state==='checking' && activeBoard){
+  if(control?.state==='checking'){
     try{await boardResult(control,'failed');control.state='blocked';}catch{/* Server remains locked. */}
   }
   if(removed && control?.state==='blocked'){
     try{await boardResult(control,'cleared');control.state='cleared';}catch{/* Repeat acknowledgement when online. */}
   }
   const detail=removed?'This browser cleared.':'Removal incomplete in this browser.';
-  const text='Online only · '+reason+' '+detail+' Check other browsers and Cloudflare separately. Administration → Rooms to restart.';
+  const text='Online only · '+reason+' '+detail;
   blockedMessage=text;liveProgress={text,retryable:false};
   await inform(text,false,false);
 }
@@ -120,6 +129,17 @@ self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => event.waitUntil((async()=>{
   const other=personal?'luisa-room-':'luisa-teacher-';
   for(const name of await caches.keys())if(name.startsWith(other)&&name.endsWith('-'+prefix))await caches.delete(name);
+  // A v1.53 page may have stopped sending updates altogether. Releasing
+  // its abandoned attempt lets its existing permission poll resume it.
+  if(!personal && (await self.clients.matchAll({includeUncontrolled:true})).some(c=>c.url.startsWith(self.registration.scope))){
+    try{
+      const response=await fetch(new URL('room-status',scope),{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});
+      if(response.headers.get('X-Luisa-Board')==='checking' && !working){
+        await recoverCheck({state:'checking',attempt:response.headers.get('X-Luisa-Attempt'),
+          csrf:response.headers.get('X-Luisa-Recovery')});
+      }
+    }catch{ /* A new room page will also handle recovery. */ }
+  }
   await self.clients.claim();
 })()));
 self.addEventListener('message', event => {
@@ -257,7 +277,27 @@ async function verified(response,path,info,transform,legacy,body){
  info.digest=hash;
  return true;
 }
+async function recoverCheck(c){
+  // If a terminal failure erased its journal, report the failure only.
+  // Never infer permission to transfer from a lost failure acknowledgement.
+  if(c.attempt===terminalAttempt || (c.attempt.startsWith('v2-') &&
+     await (await lookup(metadata,journal))?.text()!==c.attempt)){
+    await stopBoard(c,'The previous download could not be saved.');
+    return false;
+  }
+  await boardResult(c,'pause');
+  return true;
+}
+// The lock belongs to the worker, not a tab. Termination automatically
+// releases it, including when a browser dies before it can record a pause.
 async function update(queue=true) {
+  if(!personal && !working && navigator.locks?.request){
+    return navigator.locks.request('luisa-room-transfer:'+prefix,{ifAvailable:true},
+      lock=>lock ? runUpdate(queue) : undefined);
+  }
+  return runUpdate(queue);
+}
+async function runUpdate(queue) {
   if (working) { if(queue){updateRequested=true;requestedEpoch=admissionEpoch;}return; }
   if(removing)await removing.catch(()=>{});
   if(working)return;
@@ -280,28 +320,29 @@ async function update(queue=true) {
     if(!personal){
       const c=pack.control;
       if(c?.state==='checking'){
-        // Only a recorded network interruption can release the server latch.
-        // A dead process or failed metadata write requires manual review.
-        const paused=await lookup(metadata,new URL('room-paused',scope)).catch(()=>null);
-        if(paused && await paused.text()===c.attempt){
-          await boardResult(c,'pause');
+        // No running update owns this registration. Close only this
+        // attempt, then fetch the current manifest. Stop and revoke win
+        // via the server's binding and attempt checks.
+        if(await recoverCheck(c)){
           admitted();updateRequested=true;requestedEpoch=admissionEpoch;
-          return;
         }
-        return await inform('Online only · Check interrupted. Administration → Rooms to review this installation.',false,false);
-      }
-      if(c?.state==='unassigned'){
-        revoked=true;cachedState=null;
-        const legacy=(await caches.keys().catch(()=>[])).some(belongs);
-        if(legacy)return await stopBoard(c,'No offline assignment.');
-        await inform('Online only · Assign this board in Administration → Rooms. Check previous downloads in each browser.',false,false);
         return;
       }
       if(c?.state!=='enabled')return await stopBoard(c,'Downloads stopped.');
       blockedMessage=null;
+      // Prewrite the next token so a lost begin response or a killed
+      // worker cannot turn an ordinary interruption into a storage failure.
+      let journalFailure;
+      try{await (await caches.open(metadata)).put(journal,new Response('v2-'+c.attempt));}
+      catch(error){journalFailure=error;}
+      admitted();
       await boardResult(c,'begin');
       activeBoard=c;c.state='checking';boardFetch=new AbortController();
       admitted();
+      if(journalFailure){
+        operation='recording this download';
+        throw journalFailure;
+      }
     }
     revoked=false;
     const device=family+pack.device+'-',transform=pack.htmlTransform||'legacy';
@@ -339,6 +380,7 @@ async function update(queue=true) {
         locations.get(url).push(candidate);
       }
     }
+    const positions=new Map(entries.map(([path],index)=>[path,index]));
     const sources=new Map(),missing=[];
     let examined=0,transferred=0,unchanged=same&&!!current.buckets;
     // Complete generations already passed read-back verification. Inventory
@@ -346,6 +388,14 @@ async function update(queue=true) {
     // changed files and actual resource reads before trusting them.
     const cursor=current?.cursor||0;
     let budget=8*1024*1024, audited=0;
+    // A worker can be terminated mid-pack. Inventory still verifies presence,
+    // but do not hash the whole partial download again on every launch.
+    const prior=!personal && !same && await (await meta.match(checkpoint))?.json().catch(()=>null);
+    const resume=prior && prior.name===name && prior.revision===pack.revision &&
+        prior.transform===transform ? prior.through : 0;
+    const saveThrough=through=>meta.put(checkpoint,Response.json({
+      name,revision:pack.revision,transform,through
+    }));
     await inform('Checking saved files…');
     for(const [path,info] of entries){
       admitted();
@@ -363,6 +413,10 @@ async function update(queue=true) {
           }
           budget-=info.bytes;audited++;
         }
+        if(candidate===name && examined<resume && !invalid.has(path)){
+          sources.set(path,candidate);
+          break;
+        }
         const asset=await stores.get(candidate).match(url);
         if(await verified(asset,path,info,transform,old)){
           sources.set(path,candidate);
@@ -373,6 +427,9 @@ async function update(queue=true) {
       }
       if(!sources.has(path))missing.push([path,info]);
       else verifiedCount++;
+      if(!personal && !same && !missing.length && examined>=resume && (examined+1)%256===0){
+        await saveThrough(examined+1);
+      }
       if(!active||sources.get(path)!==active)unchanged=false;
       if(++examined%500===0)await inform('Checking saved files · '+examined+'/'+packCount,false,false);
     }
@@ -439,6 +496,11 @@ async function update(queue=true) {
       sources.set(path,name);
       admitted();
       verifiedCount++;transferred++;
+      if(!personal && !same && transferred%128===0){
+        operation='recording verified files';
+        await saveThrough(positions.get(path)+1);
+        admitted();
+      }
       // Keep every visible tick, but avoid one additional disk write per asset.
       if(personal||transferred%10===0||transferred===total)
         await inform('Downloading updates · '+transferred+'/'+total+' files'+(personal?'':' · '+(received/1048576).toFixed(1)+' MiB verified'),false,transferred%100===0||transferred===total);
@@ -493,6 +555,7 @@ async function update(queue=true) {
       const confirmed=await state(true);
       if(confirmed?.name!==name || Object.keys(confirmed.files).length!==packCount)throw Error('incomplete');
       admitted();cachedState=confirmed;
+      await meta.delete(checkpoint);
       operation=null;
       await boardResult(activeBoard,'complete');activeBoard=null;
     }
@@ -507,15 +570,10 @@ async function update(queue=true) {
         await stopBoard(activeBoard,'Stopped while '+operation+' ('+cause+').');
       }else{
         if(activeBoard){
-          // If ADA is also unreachable, store only the attempt reference.
-          // A different attempt or an administrator stop always takes priority.
           try{await boardResult(activeBoard,'pause');}
-          catch{
-            if(epoch===admissionEpoch)await remember(new URL('room-paused',scope),
-              new Response(activeBoard.attempt)).catch(()=>{});
-          }
+          catch{ /* The next worker can recover this attempt even without storage. */ }
         }
-        await inform('Download paused · reconnect to check board status',false,false);
+        await inform('Download paused · will resume automatically',false,false);
       }
       return;
     }
@@ -534,7 +592,7 @@ async function update(queue=true) {
       if(checkStop){updateRequested=true;requestedEpoch=admissionEpoch;}
     }
     working = false;
-    if (updateRequested) { const retry=requestedEpoch===admissionEpoch;updateRequested = false;if(retry)await update(); }
+    if (updateRequested) { const retry=requestedEpoch===admissionEpoch;updateRequested = false;if(retry)await runUpdate(true); }
   }
 }
 self.addEventListener('fetch', event => {
@@ -587,11 +645,11 @@ self.addEventListener('fetch', event => {
       const pinnedName = await readPin(event.clientId);
       const cached = pinnedName && await saved(await generation(selected,pinnedName),url);
       // An old pack can be unable to finish its own upgrade. Fetch just
-      // the recovery client online if the pinned one predates manual retry.
+      // the recovery client online if the pinned one predates automatic recovery.
       // Network failure falls through to the pinned copy below.
       if (cached) {
         if (url.pathname !== new URL('room-client.js',scope).pathname ||
-            (await cached.clone().text()).startsWith('/* luisa-recovery-v1.53')) return cached;
+            (await cached.clone().text()).startsWith('/* luisa-recovery-v1.54')) return cached;
       }
     }
     try {

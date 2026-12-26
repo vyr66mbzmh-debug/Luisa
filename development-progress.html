@@ -1,10 +1,9 @@
-<!doctype html><meta charset="utf-8"><title>Luisa v1.53 release report</title><style>body{font:16px system-ui;max-width:1500px;margin:32px auto;padding:0 20px;color:#183957}table{border-collapse:collapse;width:100%;margin:24px 0}th,td{border:1px solid #ccd5df;padding:10px;text-align:left}th{background:#183957;color:white}tr:nth-child(even){background:#f1f5f9}td.status-complete,.legend .status-complete{background:#dff2df}td.status-progress,.legend .status-progress{background:#fff0c2}td.status-not-started,.legend .status-not-started{background:#f8dddd}.legend span{display:inline-block;padding:8px 12px;margin:4px;border-radius:4px}p{line-height:1.5}.chapter-links{display:block;margin-top:.25em;font-size:.9em}a{color:#155b91}</style><p><a href="./">Luisa website</a></p><h1>Luisa v1.53 development progress</h1>
-<p>Shell, Remove and Hundred open teaching slides for pupils, classroom accounts and teachers. Student booklet remains a separate choice. ADA slides need a connection.</p>
-<p>In Administration, open Rooms and choose Manage. Assign one physical board code and one browser after checking existing copies. Other installations stay online only. Use ADA at school.</p>
-<p>Classroom downloads distinguish saved files from new transfers. A failed storage or verification check stops downloads and requests removal. Check each separate browser and site before authorising a restart.</p>
-<p>The Pirate Game adapts to the available window and keeps called squares and undo history when you turn the screen or enter full screen.</p>
-<p>Display diagnostics in Administration shows the usable window, toolbar height, touch support and display mode. Physical classroom checks remain open.</p>
-<p>Requirements <strong>BOARD-01</strong>, <strong>BOARD-02</strong>, <strong>BOARD-03</strong>, <strong>BOARD-04</strong>, <strong>BOARD-05</strong>. See <a href="./version-history.html">version history</a> and <a href="https://github.com/vyr66mbzmh-debug/Luisa/issues/323">implementation and release evidence</a>.</p>
+<!doctype html><meta charset="utf-8"><title>Luisa v1.54 release report</title><style>body{font:16px system-ui;max-width:1500px;margin:32px auto;padding:0 20px;color:#183957}table{border-collapse:collapse;width:100%;margin:24px 0}th,td{border:1px solid #ccd5df;padding:10px;text-align:left}th{background:#183957;color:white}tr:nth-child(even){background:#f1f5f9}td.status-complete,.legend .status-complete{background:#dff2df}td.status-progress,.legend .status-progress{background:#fff0c2}td.status-not-started,.legend .status-not-started{background:#f8dddd}.legend span{display:inline-block;padding:8px 12px;margin:4px;border-radius:4px}p{line-height:1.5}.chapter-links{display:block;margin-top:.25em;font-size:.9em}a{color:#155b91}</style><p><a href="./">Luisa website</a></p><h1>Luisa v1.54 development progress</h1>
+<p>Room sign-in starts classroom downloads automatically on ADA. The separate physical board code and approval form have been removed.</p>
+<p>Interrupted checks resume automatically and reuse saved files. A confirmed storage or verification failure still stops repeated transfers. Normal teaching remains available online.</p>
+<p>The Pirate Game fits its grid to the visible window and leaves room for Android controls. Resizing keeps calls and undo history.</p>
+<p>The homepage scales its four course choices, logo and year labels to the available display.</p>
+<p>Requirements <strong>BOARD-03</strong>, <strong>BOARD-04</strong>, <strong>BOARD-06</strong>, <strong>BOARD-07</strong>. See <a href="./version-history.html">version history</a> and <a href="https://github.com/vyr66mbzmh-debug/Luisa/issues/325">implementation and release evidence</a>.</p>
 <h2>IGCSE resources</h2>
 <p>Red · Incomplete &nbsp; Amber · Complete, unchecked &nbsp; Green · Complete and audited</p>
 <h2>Shell · IGCSE</h2><table><thead><tr><th>Resource</th><th>Slides</th><th>Booklet</th><th>Solutions</th></tr></thead><tbody>
@@ -509,21 +508,21 @@
 <td style="background:#ffeab5;color:#142f46;padding:8px"><a href="igcse/rev-13/worked.pdf">Complete, unchecked</a></td>
 </tr>
 </tbody></table>
-<!-- LUISA-FULL-HANDOFF v1.53 --><section id="release-handoff"><h2>Luisa v1.53 handoff</h2><pre style="white-space:pre-wrap"># Current Luisa handoff
+<!-- LUISA-FULL-HANDOFF v1.54 --><section id="release-handoff"><h2>Luisa v1.54 handoff</h2><pre style="white-space:pre-wrap"># Current Luisa handoff
 
 ## Authoring continuity · #297 · 19 December 2026
 
 [Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
 
 
-&lt;!-- LUISA-REPORT-HANDOFF v1.53 --&gt;
-## Luisa v1.53 handoff
+&lt;!-- LUISA-REPORT-HANDOFF v1.54 --&gt;
+## Luisa v1.54 handoff
 
-Use ADA at school. Pupils, rooms and teachers open IGCSE slides online. Choose Student booklet separately. The Pirate Game fits the available window. Photograph Display diagnostics in Administration to compare board settings.
+Open ADA with the usual classroom sign-in. Downloads start automatically. No physical board code is required. An interrupted check can resume without clearing saved files. If the browser reports a storage failure, resolve the storage issue before using Resume downloads in Administration → Rooms.
 
-For offline use sign in to the room on the chosen browser. In Administration open Rooms, then Manage. Confirm other copies are cleared, assign the physical board code and authorise that browser. Use the same code for a replacement. A failed check stops downloads. Verify each browser and site before restarting. On Cloudflare use Offline downloads to select classroom mode and remove old copies. A closed browser needs separate attention.
+The homepage and Pirate Game now use the visible window. The Android layout allows extra room for system bars. Browser tests simulate restricted visible space. Physical board checks remain open, including row seven and relaunch after reboot.
 
-[Issue #323](https://github.com/vyr66mbzmh-debug/Luisa/issues/323) records the browser and live checks. Physical installation, storage, zoom and pen checks remain separate. Track actual board transfers under #228. Token counts unavailable. Usage estimates are recorded separately.
+[Release evidence #325](https://github.com/vyr66mbzmh-debug/Luisa/issues/325) · [Device checks #228](https://github.com/vyr66mbzmh-debug/Luisa/issues/228). Token counts unavailable. Account usage estimates are recorded separately.
 &lt;!-- END LUISA-RELEASE-BLOCK --&gt;
 
 ## Cloudflare companion update · #291

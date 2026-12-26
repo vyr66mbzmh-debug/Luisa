@@ -1,3 +1,10 @@
+## Luisa v1.54
+
+- Room sign-in starts classroom downloads automatically on ADA. The separate physical board code and approval form have been removed.
+- Interrupted checks resume automatically and reuse saved files. A confirmed storage or verification failure still stops repeated transfers. Normal teaching remains available online.
+- The Pirate Game fits its grid to the visible window and leaves room for Android controls. Resizing keeps calls and undo history.
+- The homepage scales its four course choices, logo and year labels to the available display.
+
 ## Luisa v1.53
 
 - Shell, Remove and Hundred open teaching slides for pupils, classroom accounts and teachers. Student booklet remains a separate choice. ADA slides need a connection.

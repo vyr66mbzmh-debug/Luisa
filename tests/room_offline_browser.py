@@ -47,7 +47,24 @@ class RoomOfflineBrowser(unittest.TestCase):
             release_pack = threading.Event()
             original_wsgi = f.app.wsgi_app
             disconnected = threading.Event()
+            from io import BytesIO
+            drop_failed = threading.Event()
+            drop_begin = threading.Event()
             def counted(environ, start_response):
+                if (drop_failed.is_set() or drop_begin.is_set()) and environ['PATH_INFO']=='/room-offline':
+                    payload = environ['wsgi.input'].read(int(environ.get('CONTENT_LENGTH') or '0'))
+                    environ['wsgi.input'] = BytesIO(payload)
+                    if drop_begin.is_set() and b'action=begin' in payload:
+                        drop_begin.clear()
+                        committed = original_wsgi(environ, lambda *args: None)
+                        list(committed)
+                        committed.close()
+                        start_response('503 Service Unavailable', [('Content-Type','text/plain')])
+                        return [b'Offline']
+                    if drop_failed.is_set() and b'action=failed' in payload:
+                        drop_failed.clear()
+                        start_response('503 Service Unavailable', [('Content-Type','text/plain')])
+                        return [b'Offline']
                 if disconnected.is_set() and (environ.get('HTTP_X_LUISA_OFFLINE_PACK') or
                         (environ['PATH_INFO']=='/room-offline' and len(transfers)>len(copied))):
                     start_response('503 Service Unavailable', [('Content-Type','text/plain')])
@@ -76,27 +93,31 @@ class RoomOfflineBrowser(unittest.TestCase):
                 page.locator('[name=password]').fill('synthetic board password')
                 page.get_by_role('button',name='Sign in').click()
                 page.locator('link[rel=manifest]').wait_for(state='attached')
-                def authorise():
-                    page.wait_for_function("() => document.body.innerText.includes('Online only')", timeout=15000)
-                    conn = sqlite3.connect(f.db_path)
+                def ready():
+                    page.wait_for_function("() => document.body.innerText.includes('Ready offline')",timeout=60000)
+                    self.assertNotIn('Assign this board',page.locator('body').inner_text())
+                ready()
+                with sqlite3.connect(f.db_path) as conn:
                     device = conn.execute('SELECT token_hash FROM room_bindings').fetchone()[0]
-                    row = conn.execute('SELECT attempt FROM board_offline').fetchone()
-                    conn.close()
-                    if row:
-                        result = f.post_form(f.admin, '/admin/board-offline', dict(action='stop', board='TEST',attempt=row[0]))
-                        self.assertEqual(result.status_code,302)
-                    conn = sqlite3.connect(f.db_path)
-                    row = conn.execute('SELECT attempt FROM board_offline').fetchone()
-                    conn.close()
-                    result = f.post_form(f.admin, '/admin/board-offline', dict(action='start', board='TEST',
-                        confirmed='yes', device=device, attempt=row[0] if row else ''))
-                    self.assertEqual(result.status_code,302)
-                    page.reload()
-                    return device
-                self.assertFalse(transfers)
-                device = authorise()
-                page.wait_for_function("() => document.body.innerText.includes('Ready offline')", timeout=60000)
+                    self.assertEqual(conn.execute('SELECT installation FROM board_offline').fetchone()[0],device)
+                    # Emulate an abruptly terminated worker with no pause marker.
+                    conn.execute("UPDATE board_offline SET state='checking',attempt='orphaned'")
+                conn.close()
+                initial = list(transfers)
+                page.reload()
+                ready()
+                self.assertEqual(transfers, initial)
+                with sqlite3.connect(f.db_path) as conn:
+                    self.assertEqual(conn.execute("SELECT state,detail FROM board_offline").fetchone(),('enabled','Verified.'))
+                conn.close()
                 copied = list(transfers)
+                drop_begin.set()
+                page.reload()
+                page.wait_for_function("() => document.body.innerText.includes('Download paused')", timeout=15000)
+                self.assertFalse(drop_begin.is_set())
+                with sqlite3.connect(f.db_path) as conn:
+                    self.assertEqual(conn.execute("SELECT state FROM board_offline").fetchone()[0], 'checking')
+                conn.close()
                 page.reload()
                 page.wait_for_function("() => document.body.innerText.includes('0 bytes downloaded')", timeout=15000)
                 self.assertEqual(transfers, copied)
@@ -125,6 +146,7 @@ class RoomOfflineBrowser(unittest.TestCase):
                 other = context.new_page()
                 other.goto(origin+'/')
                 other.wait_for_function("() => document.body.innerText.includes('0 bytes downloaded')",timeout=15000)
+                drop_failed.set()  # A lost failure report must never trigger another download.
                 page.evaluate('''async()=>{
                   localStorage.setItem('test-work','keep');
                   for(const key of ['luisa-room-partial-/','luisa-teacher-old-/','unrelated'])
@@ -135,6 +157,7 @@ class RoomOfflineBrowser(unittest.TestCase):
                 for tab in (page,other):
                     tab.wait_for_function("() => document.body.innerText.includes('Stopped while checking saved files')",timeout=15000)
                 other.close()
+                self.assertFalse(drop_failed.is_set())
                 page.reload()
                 page.wait_for_function("() => document.body.innerText.includes('Online only')",timeout=15000)
                 self.assertEqual(page.evaluate("caches.keys()"),['unrelated'])
@@ -143,8 +166,12 @@ class RoomOfflineBrowser(unittest.TestCase):
                 with sqlite3.connect(f.db_path) as conn:
                     self.assertEqual(conn.execute('SELECT state FROM board_offline').fetchone()[0],'cleared')
                 conn.close()
-                authorise()
-                page.wait_for_function("() => document.body.innerText.includes('Ready offline')", timeout=15000)
+                with sqlite3.connect(f.db_path) as conn:
+                    attempt = conn.execute('SELECT attempt FROM board_offline').fetchone()[0]
+                conn.close()
+                self.assertEqual(f.post_form(f.admin, '/admin/board-offline', dict(action='start',attempt=attempt)).status_code,302)
+                page.reload()
+                ready()
                 # Chrome's installation fetch omits the room session. It must
                 # receive actual metadata/icons, never a sign-in HTML redirect.
                 cdp = context.new_cdp_session(page)
@@ -224,8 +251,7 @@ class RoomOfflineBrowser(unittest.TestCase):
                 page.locator('[name=email]').fill('ZZ')
                 page.locator('[name=password]').fill('synthetic board password')
                 page.get_by_role('button',name='Sign in').click()
-                authorise()
-                page.wait_for_function("() => document.body.innerText.includes('Ready offline')", timeout=60000)
+                ready()
                 f.post_form(f.admin, '/admin/room-device', {'device': device, 'action': 'revoke'})
                 page.evaluate("navigator.serviceWorker.controller.postMessage({type:'room-update'})")
                 for _ in range(200):
@@ -241,8 +267,7 @@ class RoomOfflineBrowser(unittest.TestCase):
                 page.locator('[name=email]').fill('ZZ')
                 page.locator('[name=password]').fill('synthetic board password')
                 page.get_by_role('button',name='Sign in').click()
-                authorise()
-                page.wait_for_function("() => document.body.innerText.includes('Ready offline')", timeout=60000)
+                ready()
                 context.set_offline(True)
                 page.close()
                 page=context.new_page()

@@ -1,4 +1,4 @@
-/* luisa-recovery-v1.53 Assigned classroom downloads; the worker owns resumable verified packs. */
+/* luisa-recovery-v1.54 Automatic classroom downloads; the worker owns resumable verified packs. */
 (() => {
   if (!('serviceWorker' in navigator) || window !== window.top) return;
   const root = new URL('.', document.currentScript.src);
@@ -13,7 +13,7 @@
   button.textContent='Retry download';
   button.style.cssText='pointer-events:auto;cursor:pointer;margin-left:6px;background:#183957;color:white;border:0;border-radius:4px;padding:6px 9px;font:inherit';
   button.addEventListener('click',()=>update(false));
-  let retry, previous, stopped=false;
+  let retry, previous, stopped=false, lastProgress=Date.now(), failures=0;
   const boardScreen=/iiyama|iiware|TE[0-9]{4}MIS/i.test(navigator.userAgent) ||
     (/Android/i.test(navigator.userAgent) && Math.max(screen.width,screen.height)>=1800 && navigator.maxTouchPoints>0);
   if(personal && boardScreen){
@@ -23,9 +23,13 @@
   navigator.serviceWorker.addEventListener('message', event => {
     if (event.data?.type !== 'room-status') return;
     status.textContent = event.data.text;
+    lastProgress=Date.now();
     if(!personal)stopped=event.data.text.startsWith('Online only');
     clearTimeout(retry);
-    if(event.data.retryable)status.append(button);
+    if(!personal && event.data.text.startsWith('Ready offline'))failures=0;
+    if(!personal && event.data.text.startsWith('Download paused')){
+      retry=setTimeout(()=>{if(navigator.onLine&&!stopped)update();},Math.min(300000,15000*2**Math.min(5,failures++)));
+    }else if(event.data.retryable)status.append(button);
     else if(personal && /retry|incomplete/.test(event.data.text)&&navigator.onLine)retry=setTimeout(update,60000);
   });
   async function update(automatic=true) {
@@ -53,6 +57,12 @@
       if(!personal && result.ok){
         const state=result.headers.get('X-Luisa-Board');
         if(state==='blocked' && previous!=='blocked')navigator.serviceWorker.controller?.postMessage({type:'room-stop'});
+        // A killed worker leaves no timer behind. A visible tab can wake
+        // its successor. Active transfers ignore duplicate automatic wakes.
+        if(state==='checking' && Date.now()-lastProgress>45000){
+          lastProgress=Date.now();
+          navigator.serviceWorker.controller?.postMessage({type:'room-update',automatic:true});
+        }
         if(state==='enabled' && (stopped || previous==='blocked' || previous==='unassigned' || previous==='cleared')){
           stopped=false;update();
         }

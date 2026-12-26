@@ -210,3 +210,36 @@ addEventListener('hashchange', () => {
   window.scrollTo(0,0);
 });
 render();
+
+// BOARD-04/06. Keep this measurement in sync on the two standalone pages.
+// Inset the layout viewport, without counting reported system bars twice.
+(() => {
+  const view = window.visualViewport;
+  const android = navigator.userAgentData?.platform === 'Android' ||
+    /Android|iiyama|iiware|TE[0-9]{4}MIS/i.test(navigator.userAgent);
+  function fitScreen() {
+    const {style} = document.body;
+    const top = Math.max(0, view?.offsetTop || 0);
+    const left = Math.max(0, view?.offsetLeft || 0);
+    const right = innerWidth - left - (view?.width || innerWidth);
+    const bottom = innerHeight - top - (view?.height || innerHeight);
+    // Some Android boards report the whole display despite overlaying both
+    // system bars. Allow up to 72 device pixels, limited on smaller windows.
+    if (android && navigator.maxTouchPoints) {
+      style.setProperty('--android-bars', (72 / devicePixelRatio) + 'px');
+    }
+    style.setProperty('--screen-height', innerHeight + 'px');
+    style.setProperty('--screen-top', top + 'px');
+    style.setProperty('--screen-left', left + 'px');
+    style.setProperty('--screen-right', Math.max(0, right) + 'px');
+    style.setProperty('--screen-bottom', Math.max(0, bottom) + 'px');
+  }
+  for (const event of ['resize', 'pageshow', 'focus', 'orientationchange', 'load']) {
+    window.addEventListener(event, fitScreen);
+  }
+  document.addEventListener('visibilitychange', fitScreen);
+  document.addEventListener('fullscreenchange', fitScreen);
+  view?.addEventListener('resize', fitScreen);
+  view?.addEventListener('scroll', fitScreen);
+  fitScreen();
+})();

@@ -1,6 +1,30 @@
 {
-  "current": "1.53",
+  "current": "1.54",
   "releases": [
+    {
+      "version": "1.54",
+      "previous": "1.53",
+      "date": "2026-12-26",
+      "issue": 325,
+      "changes": [
+        "Room sign-in starts classroom downloads automatically on ADA. The separate physical board code and approval form have been removed.",
+        "Interrupted checks resume automatically and reuse saved files. A confirmed storage or verification failure still stops repeated transfers. Normal teaching remains available online.",
+        "The Pirate Game fits its grid to the visible window and leaves room for Android controls. Resizing keeps calls and undo history.",
+        "The homepage scales its four course choices, logo and year labels to the available display."
+      ],
+      "reportIntro": [
+        "Room sign-in starts classroom downloads automatically on ADA. The separate physical board code and approval form have been removed.",
+        "Interrupted checks resume automatically and reuse saved files. A confirmed storage or verification failure still stops repeated transfers. Normal teaching remains available online.",
+        "The Pirate Game fits its grid to the visible window and leaves room for Android controls. Resizing keeps calls and undo history.",
+        "The homepage scales its four course choices, logo and year labels to the available display."
+      ],
+      "requirements": [
+        "BOARD-03",
+        "BOARD-04",
+        "BOARD-06",
+        "BOARD-07"
+      ]
+    },
     {
       "version": "1.53",
       "previous": "1.52",

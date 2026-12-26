@@ -1,4 +1,4 @@
-"""BOARD-04/05. Local Chrome, real default zoom, simulated standalone launch.
+"""BOARD-04/05/06. Local Chrome, real default zoom, simulated standalone launch.
 
 Run python -m unittest tests.board_display_browser. All profiles are disposable.
 Neither the window sizes nor the launch mode are physical device checks.
@@ -20,15 +20,21 @@ BASE = 'https://ada.test/'
 # Window sizes before browser zoom. Rotate the same page, with a game in progress.
 SIZES = [(1920, 1080), (1280, 720), (1440, 900), (1366, 768),
          (1024, 768), (768, 1024), (600, 800), (1024, 500)]
-GEOMETRY = """() => {
+GEOMETRY = """async () => {
+    // Let Chrome deliver its resize and visualViewport events before sampling.
+    await new Promise(resolve => requestAnimationFrame(resolve));
     const issues = [];
-    const elements = [...document.querySelectorAll(
+    const view = visualViewport;
+    const home = !!document.querySelector('.entrance');
+    const elements = [...document.querySelectorAll(home ?
+        '.entrance-banner,.quadrants a,.footer-trace,.entrance-more,aside[role=status]' :
         'header>a,h1,#reset,#undo,.pirate-next,.luisa-session,.axis,.square,.last-call,#random-location,#open-rules,aside[role=status]'
     )];
     const rects = elements.map(e => e.getBoundingClientRect());
     for (const [i,r] of rects.entries()) {
         const el = elements[i];
-        if (r.left<0 || r.top<0 || r.right>innerWidth+1 || r.bottom>innerHeight+1 ||
+        if (r.left<view.offsetLeft-.5 || r.top<view.offsetTop-.5 ||
+            r.right>view.offsetLeft+view.width+1 || r.bottom>view.offsetTop+view.height+1 ||
             !r.width || !r.height || el.scrollHeight>el.clientHeight+1 || el.scrollWidth>el.clientWidth+1)
             issues.push('bounds '+(el.id || el.className));
         for (const s of rects.slice(0,i)) {
@@ -37,11 +43,16 @@ GEOMETRY = """() => {
                 issues.push('overlap '+(el.id || el.className));
         }
     }
+    const root = document.documentElement;
+    if(root.scrollHeight>innerHeight || root.scrollWidth>innerWidth)issues.push('scroll');
+    if(home) {
+        const grid = document.querySelector('.quadrants').getBoundingClientRect();
+        const font = selector => parseFloat(getComputedStyle(document.querySelector(selector)).fontSize);
+        return {issues, width:grid.width, heading:font('.quadrants strong'), year:font('.quadrants span')};
+    }
     const grid = document.getElementById('pirate-grid').getBoundingClientRect();
     const cell = document.querySelector('.square');
     const size = cell.getBoundingClientRect();
-    const root = document.documentElement;
-    if(root.scrollHeight>innerHeight || root.scrollWidth>innerWidth)issues.push('scroll');
     return {issues,grid:[grid.width,grid.height].map(Math.round),
         cell:[size.width,size.height].map(Math.round), font:parseFloat(getComputedStyle(cell).fontSize)};
 }"""
@@ -55,14 +66,20 @@ class BoardDisplay(unittest.TestCase):
         self.diagnostics = auth.admin.get('/admin/display', base_url=BASE).data
         self.game = banner.add_assets((ROOT/'pirate-game.html').read_text()).replace(
             '<!--edition-account-->', banner.account_link('logout')).replace('<!--luisa-account-name-->', 'LUISA TEST')
-        self.game = self.game.replace('</body>', '<aside role="status" style="position:fixed;bottom:8px;right:12px">'
-                                      'Ready offline · latest version downloaded</aside></body>')
+        self.home = banner.add_assets((ROOT/'courses/index.html').read_text()).replace(
+            '</header>', banner.account_link('logout', show_name=False) + '</header>')
+        notice = ('<aside role="status" style="position:fixed;bottom:8px;right:12px">'
+                  'Ready offline · latest version downloaded</aside></body>')
+        self.game = self.game.replace('</body>', notice)
+        self.home = self.home.replace('</body>', notice)
 
     def serve(self, route):
         url = urlsplit(route.request.url)
         if url.hostname != 'ada.test':
             return route.abort()
         path = url.path.lstrip('/')
+        if path == 'course-home':
+            return route.fulfill(content_type='text/html', body=self.home)
         if path in ('pirate-game.html', 'admin/display'):
             return route.fulfill(content_type='text/html', body=self.game if path=='pirate-game.html' else self.diagnostics)
         if path in ('offline-register.js', 'favicon.ico'):
@@ -82,7 +99,10 @@ class BoardDisplay(unittest.TestCase):
     def exercise(self, page, zoom, installed):
         page.route('**/*', self.serve)
         if installed:
-            page.add_init_script("Object.defineProperty(navigator,'standalone',{value:true})")
+            page.add_init_script("""
+                Object.defineProperty(navigator,'standalone',{value:true});
+                Object.defineProperty(navigator,'userAgent',{value:'Android'});
+            """)
         mode = 'Installed app' if installed else 'Browser'
         page.goto(BASE+'admin/display')
         expect(page.locator('#mode')).to_have_text(mode)
@@ -113,6 +133,14 @@ class BoardDisplay(unittest.TestCase):
         page.evaluate('document.exitFullscreen()')
         expect(page.locator('#fullscreen')).to_have_text('No')
 
+        page.goto(BASE+'course-home#home')
+        expect(page.locator('.quadrants a:visible')).to_have_count(4)
+        for w,h in SIZES + [(393,720),(844,390)]:
+            page.set_viewport_size(dict(width=w,height=h))
+            home = self.check_home(page)
+            if (w,h) == SIZES[0]:
+                print('home', home)
+        self.check_insets(page, self.check_home, installed)
         page.goto(BASE+'pirate-game.html')
         page.locator('[data-cell="48"]').tap()
         page.locator('[data-cell="0"]').tap()
@@ -144,8 +172,49 @@ class BoardDisplay(unittest.TestCase):
         page.evaluate('document.querySelectorAll(".square:enabled").forEach(e=>e.click())')
         expect(page.locator('#next-number')).to_have_text('Full')
         self.fit(page)
+        self.check_insets(page, self.fit, installed)
+        expect(page.locator('#next-number')).to_have_text('Full')
+        page.locator('#undo').tap()
+        expect(page.locator('#next-number')).to_have_text('49')
+        page.set_viewport_size(dict(width=SIZES[-1][0],height=SIZES[-1][1]))
         page.locator('aside[role=status]').evaluate('e => e.remove()')
         self.assertGreater(self.fit(page)['grid'][1],geometry['grid'][1])
+
+    def check_home(self, page):
+        result = page.evaluate(GEOMETRY)
+        self.assertEqual(result['issues'], [], result)
+        width = page.evaluate('visualViewport.width')
+        self.assertGreaterEqual(result['width'], width-2)
+        if width >= 1800 and page.evaluate('visualViewport.height') >= 900:
+            self.assertGreater(result['heading'], 90)
+            self.assertGreater(result['year'], 30)
+        return result
+
+    def check_insets(self, page, check, android):
+        page.set_viewport_size(dict(width=1920,height=1080))
+        page.evaluate("""() => {
+            const view = visualViewport;
+            window.setBounds = (left,top,right,bottom,event) => {
+                const dims = {offsetLeft:left, offsetTop:top,
+                    width:innerWidth-left-right, height:innerHeight-top-bottom};
+                for(const [name,value] of Object.entries(dims))
+                    Object.defineProperty(view,name,{configurable:true,value});
+                (event === 'resize' || event === 'scroll' ? view : window).dispatchEvent(new Event(event));
+            };
+            setBounds(24,31,44,138,'resize');
+        }""")
+        check(page)
+        page.evaluate("setBounds(33,50,35,119,'scroll')")
+        check(page)
+        page.evaluate("setBounds(0,0,0,160,'focus')")
+        check(page)
+        page.evaluate("""() => {
+            for(const name of ['offsetLeft','offsetTop','width','height']) delete visualViewport[name];
+            window.dispatchEvent(new Event('pageshow'));
+        }""")
+        check(page)
+        remaining = page.evaluate("innerHeight-document.querySelector('aside[role=status]').getBoundingClientRect().bottom")
+        self.assertAlmostEqual(remaining, 72/page.evaluate('devicePixelRatio') if android else 0, delta=1)
 
     def test_responsive_views(self):
         with sync_playwright() as pw:

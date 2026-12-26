@@ -2,6 +2,15 @@
 
 Release handoff blocks superseded by a newer release, newest first, followed by the historical notes that HANDOFF.md carried before v0.73. They are kept verbatim as provenance; HANDOFF.md is the current handoff. `scripts/release/docs.py` moves each superseded release block here.
 
+<!-- LUISA-REPORT-HANDOFF v1.53 -->
+## Luisa v1.53 handoff
+
+Use ADA at school. Pupils, rooms and teachers open IGCSE slides online. Choose Student booklet separately. The Pirate Game fits the available window. Photograph Display diagnostics in Administration to compare board settings.
+
+For offline use sign in to the room on the chosen browser. In Administration open Rooms, then Manage. Confirm other copies are cleared, assign the physical board code and authorise that browser. Use the same code for a replacement. A failed check stops downloads. Verify each browser and site before restarting. On Cloudflare use Offline downloads to select classroom mode and remove old copies. A closed browser needs separate attention.
+
+[Issue #323](https://github.com/vyr66mbzmh-debug/Luisa/issues/323) records the browser and live checks. Physical installation, storage, zoom and pen checks remain separate. Track actual board transfers under #228. Token counts unavailable. Usage estimates are recorded separately.
+
 <!-- LUISA-REPORT-HANDOFF v1.52 -->
 ## Luisa v1.52 handoff
 
