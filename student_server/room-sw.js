@@ -95,7 +95,7 @@ async function stopBoard(control,reason){
     try{await boardResult(control,'cleared');control.state='cleared';}catch{/* Repeat acknowledgement when online. */}
   }
   const detail=removed?'This browser cleared.':'Removal incomplete in this browser.';
-  const text='Online only · '+reason+' '+detail+' Check other browsers and Cloudflare separately. Administration → Rooms to restart.';
+  const text='Online only · '+reason+' '+detail;
   blockedMessage=text;liveProgress={text,retryable:false};
   await inform(text,false,false);
 }
@@ -257,7 +257,16 @@ async function verified(response,path,info,transform,legacy,body){
  info.digest=hash;
  return true;
 }
+// The lock belongs to the worker, not a tab. Termination automatically
+// releases it, including when a browser dies before it can record a pause.
 async function update(queue=true) {
+  if(!personal && !working && navigator.locks?.request){
+    return navigator.locks.request('luisa-room-transfer:'+prefix,{ifAvailable:true},
+      lock=>lock ? runUpdate(queue) : undefined);
+  }
+  return runUpdate(queue);
+}
+async function runUpdate(queue) {
   if (working) { if(queue){updateRequested=true;requestedEpoch=admissionEpoch;}return; }
   if(removing)await removing.catch(()=>{});
   if(working)return;
@@ -280,21 +289,11 @@ async function update(queue=true) {
     if(!personal){
       const c=pack.control;
       if(c?.state==='checking'){
-        // Only a recorded network interruption can release the server latch.
-        // A dead process or failed metadata write requires manual review.
-        const paused=await lookup(metadata,new URL('room-paused',scope)).catch(()=>null);
-        if(paused && await paused.text()===c.attempt){
-          await boardResult(c,'pause');
-          admitted();updateRequested=true;requestedEpoch=admissionEpoch;
-          return;
-        }
-        return await inform('Online only · Check interrupted. Administration → Rooms to review this installation.',false,false);
-      }
-      if(c?.state==='unassigned'){
-        revoked=true;cachedState=null;
-        const legacy=(await caches.keys().catch(()=>[])).some(belongs);
-        if(legacy)return await stopBoard(c,'No offline assignment.');
-        await inform('Online only · Assign this board in Administration → Rooms. Check previous downloads in each browser.',false,false);
+        // No running update owns this registration. Close only this
+        // attempt, then fetch the current manifest. Stop and revoke win
+        // via the server's binding and attempt checks.
+        await boardResult(c,'pause');
+        admitted();updateRequested=true;requestedEpoch=admissionEpoch;
         return;
       }
       if(c?.state!=='enabled')return await stopBoard(c,'Downloads stopped.');
@@ -507,15 +506,10 @@ async function update(queue=true) {
         await stopBoard(activeBoard,'Stopped while '+operation+' ('+cause+').');
       }else{
         if(activeBoard){
-          // If ADA is also unreachable, store only the attempt reference.
-          // A different attempt or an administrator stop always takes priority.
           try{await boardResult(activeBoard,'pause');}
-          catch{
-            if(epoch===admissionEpoch)await remember(new URL('room-paused',scope),
-              new Response(activeBoard.attempt)).catch(()=>{});
-          }
+          catch{ /* The next worker can recover this attempt even without storage. */ }
         }
-        await inform('Download paused · reconnect to check board status',false,false);
+        await inform('Download paused · will resume automatically',false,false);
       }
       return;
     }
@@ -534,7 +528,7 @@ async function update(queue=true) {
       if(checkStop){updateRequested=true;requestedEpoch=admissionEpoch;}
     }
     working = false;
-    if (updateRequested) { const retry=requestedEpoch===admissionEpoch;updateRequested = false;if(retry)await update(); }
+    if (updateRequested) { const retry=requestedEpoch===admissionEpoch;updateRequested = false;if(retry)await runUpdate(true); }
   }
 }
 self.addEventListener('fetch', event => {
@@ -587,11 +581,11 @@ self.addEventListener('fetch', event => {
       const pinnedName = await readPin(event.clientId);
       const cached = pinnedName && await saved(await generation(selected,pinnedName),url);
       // An old pack can be unable to finish its own upgrade. Fetch just
-      // the recovery client online if the pinned one predates manual retry.
+      // the recovery client online if the pinned one predates automatic recovery.
       // Network failure falls through to the pinned copy below.
       if (cached) {
         if (url.pathname !== new URL('room-client.js',scope).pathname ||
-            (await cached.clone().text()).startsWith('/* luisa-recovery-v1.53')) return cached;
+            (await cached.clone().text()).startsWith('/* luisa-recovery-v1.54')) return cached;
       }
     }
     try {

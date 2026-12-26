@@ -1,5 +1,4 @@
-"""Administrator-confirmed physical boards. No device fingerprinting."""
-import re
+"""One automatic offline installation per signed-in classroom."""
 import secrets
 from flask import abort, g, request, redirect, url_for
 from . import room_access
@@ -7,32 +6,48 @@ from . import room_access
 
 CONTROLS = """
 {% set pack=boards.get(row.username) %}
-<p>Offline storage · {{ pack.board if pack else 'Unassigned' }}
-· {{ pack.state if pack else 'Online only' }}{% if pack %} · {{ pack.detail }}{% endif %}</p>
 {% if pack %}
+<p>Offline storage · {{ pack.detail }}</p>
 <form method=post action="{{ url_for('board_admin') }}">
-<input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=board value="{{ pack.board }}">
+<input type=hidden name=_csrf value="{{ csrf }}">
 <input type=hidden name=attempt value="{{ pack.attempt }}">
+{% if pack.state in ('blocked','cleared') %}
+<button name=action value=start>Resume downloads</button>
+{% else %}
 <button name=action value=stop>Stop downloads and request removal</button>
-</form>
 {% endif %}
-{% if not pack or pack.state in ('blocked','cleared') %}
-{% for device in devices if device.username==row.username and device.bound %}
-<form method=post action="{{ url_for('board_admin') }}">
-<input type=hidden name=_csrf value="{{ csrf }}"><input type=hidden name=device value="{{ device.token_hash }}">
-<input type=hidden name=attempt value="{{ pack.attempt if pack else '' }}">
-<label>Physical board code (use the same code in every browser)
-<input name=board required maxlength=32 value="{{ pack.board if pack else '' }}"></label>
-<p>Check Chrome and Browser, including other profiles. Open ADA online to receive removal requests.
-For unreachable copies clear only Luisa downloads on the relevant site. Check Cloudflare separately.
-Do not clear all browsing data.</p>
-<label><input type=checkbox required name=confirmed value=yes>
-I verified this board, removed all other copies and checked storage.
-After a failure I also confirmed this copy was cleared.</label>
-<button name=action value=start>Authorise this browser and start</button>
 </form>
-{% endfor %}{% endif %}
+{% else %}
+<p>Offline downloads start automatically on the classroom browser.</p>
+{% endif %}
 """
+
+
+def provision(conn, key):
+    """Use the existing exclusive room binding. Never issue or grant a login here."""
+    conn.execute('BEGIN IMMEDIATE')
+    device = room_access.binding(conn)
+    if not device or device['token_hash'] != key or device['username'] != g.luisa_session.get('staff_username'):
+        conn.rollback()
+        abort(403)
+    user = device['username']
+    old = conn.execute('SELECT * FROM board_offline WHERE username=?', (user,)).fetchone()
+    attempt = secrets.token_hex(16)
+    if not old:
+        # Legacy physical codes could be arbitrary. The internal ID is never entered by a teacher.
+        conn.execute("""INSERT INTO board_offline(board,username,installation,state,attempt,detail)
+            VALUES (?,?,?,'enabled',?,'Preparing downloads.')""",
+            ('auto:' + secrets.token_hex(16), user, key, attempt))
+    elif old['installation'] != key:
+        # Only one binding can exist. Invalidate the previous attempt without
+        # giving the new installation any other browser's local files.
+        conn.execute("""UPDATE board_offline SET installation=?,attempt=? WHERE username=?""",
+                     (key, attempt, user))
+    if old and ((old['state'] == 'blocked' and old['detail'].startswith('Signed out.')) or
+                (old['installation'] != key and old['state'] in ('enabled', 'checking'))):
+        conn.execute("""UPDATE board_offline SET state='enabled',attempt=?,detail='Preparing downloads.'
+            WHERE username=?""", (attempt, user))
+    conn.commit()
 
 
 def register(app, db, admin_only, require_csrf):
@@ -40,35 +55,18 @@ def register(app, db, admin_only, require_csrf):
     @admin_only
     def board_admin():
         require_csrf()
-        board = request.form.get('board', '').strip().upper()
-        if not re.fullmatch('[A-Z0-9_-]{1,32}', board):
+        action = request.form.get('action')
+        if action not in ('start', 'stop'):
             abort(400)
         conn = db()
         conn.execute('BEGIN IMMEDIATE')
-        prior = conn.execute('SELECT * FROM board_offline WHERE board=?', (board,)).fetchone()
-        if request.form.get('attempt') != (prior['attempt'] if prior else ''):
+        prior = conn.execute('SELECT * FROM board_offline WHERE attempt=?', (request.form.get('attempt'),)).fetchone()
+        if not prior or (action == 'start') != (prior['state'] in ('blocked','cleared')):
             abort(409)
-        attempt = secrets.token_hex(16)
-        if request.form.get('action') == 'stop' and prior:
-            conn.execute("""UPDATE board_offline SET state='blocked',attempt=?,
-                detail='Removal requested. Confirm every browser.' WHERE board=?""", (attempt, board))
-        elif request.form.get('action') == 'start' and request.form.get('confirmed') == 'yes':
-            key = request.form.get('device', '')
-            bound = conn.execute("""SELECT b.username FROM room_bindings b JOIN room_devices d
-                USING(token_hash,username) JOIN staff_accounts a USING(username)
-                WHERE d.approved=1 AND a.active=1 AND a.category='rooms' AND b.token_hash=?""", (key,)).fetchone()
-            if not bound:
-                abort(409)
-            user = bound['username']
-            if conn.execute('SELECT 1 FROM board_offline WHERE (username=? OR installation=?) AND board<>?',
-                            (user, key, board)).fetchone():
-                abort(409)
-            if prior and (prior['state'] in ('checking','enabled') or prior['username'] != user):
-                abort(409)
-            conn.execute('INSERT OR REPLACE INTO board_offline VALUES (?,?,?,?,?,?)',
-                         (board, user, key, 'enabled', attempt, 'Storage checked before transfer.'))
-        else:
-            abort(400)
+        state, detail = (('enabled', 'Preparing downloads.') if action == 'start' else
+                         ('blocked', 'Downloads stopped. Removal requested.'))
+        conn.execute('UPDATE board_offline SET state=?,attempt=?,detail=? WHERE board=?',
+                     (state, secrets.token_hex(16), detail, prior['board']))
         conn.commit()
         return redirect(url_for('admin_home', role='rooms'))
 
@@ -86,10 +84,10 @@ def register(app, db, admin_only, require_csrf):
                            'cleared': ('blocked','cleared')}.get(action, (None, None))
         if not state:
             abort(400)
-        detail = {'begin': 'Check in progress. If interrupted, stop and confirm removal before restart.',
+        detail = {'begin': 'Checking saved files or downloading updates.',
                   'complete': 'Verified.', 'pause': 'Connection interrupted.',
                   'failed': 'Download stopped. Removal pending. Check all browsers.',
-                  'cleared': 'This store cleared. Check all other browsers and sites.'}[action]
+                  'cleared': 'Downloads stopped. This copy was cleared.'}[action]
         attempt = secrets.token_hex(16)
         updated = conn.execute("""UPDATE board_offline SET state=?, attempt=?, detail=?
             WHERE installation=? AND state=? AND attempt=?""",

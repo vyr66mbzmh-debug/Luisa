@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-26",
   "authority": "Current owner instructions override earlier conflicting requirements; retain superseded wording as history.",
   "requirements": [
     {
@@ -10604,8 +10604,8 @@
       "requirement": "Allow only one offline copy of Luisa per physical smartboard, whether installed from Chrome or the built-in browser. Prevent duplicate downloads, repeated full scans and retry loops. Other installations remain online-only.",
       "acceptance": [
         "Use ADA as the normal school address and sole offline source on classroom boards. If Cloudflare is opened there, keep it online-only without starting a separate offline download. Test the usual single-browser setup and the two-browser case with existing data for both sites. Keep non-school use unchanged.",
-        "Use explicit board registration to assign one offline installation. A room login alone does not identify all browser stores on a physical board. Prevent concurrent downloads across tabs, browsers, installed apps and profiles. Do not start a second copy on a change of browser, account or site until the previous copy is confirmed removed.",
-        "Test Chrome and the board browser in both installation orders, including existing duplicate copies, a closed or offline former browser, simultaneous launches and an interrupted transfer. Shared storage must reuse the same pack. Isolated storage requires the BOARD-02 clearance procedure before transfer. Preserve account isolation, sign-out and revocation.",
+        "Use the existing room sign-in for automatic offline preparation under BOARD-07. Only the current browser binding can transfer. Cancel stale attempts, preserve isolation and block concurrent transfers.",
+        "Test Chrome and the board browser in both installation orders, including rebind, simultaneous launches and interruption. Reuse shared storage. A separate closed browser cannot be erased remotely. Keep administrator removal available for legacy copies.",
         "Check storage headroom before and during transfers, limit peak memory and disk use, and stop safely before exhaustion. Avoid repeatedly reading the entire library on launch, focus or timer events. Verify responsiveness and track peak RAM, disk use and actual network traffic on physical boards.",
         "With a valid session and intact pack, reopen, reboot and reconnect. Unchanged assets require zero downloads. Check for changes cheaply, fetch only new, changed, missing or invalid assets, separate checks from transferred bytes and show Ready offline only for a verified pack. Test a changed release and renewed session. Record physical results under #228."
       ],
@@ -10614,7 +10614,9 @@
       "verification": "agent_checked",
       "origin": "Owner classroom feedback and single-copy storage clarification, 24 December 2026 · GitHub #323",
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/323"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/323",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/325 · BOARD-07 supersedes the additional board code step for a trusted installation.",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/325 · v1.54 automated checks. Physical acceptance remains open."
       ]
     },
     {
@@ -10632,7 +10634,9 @@
       "verification": "agent_checked",
       "origin": "Owner classroom board feedback, 24 December 2026 · GitHub #323",
       "evidence": [
-        "https://github.com/vyr66mbzmh-debug/Luisa/issues/323"
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/323",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/325 · Physical board check failed on v1.53. The seventh row was clipped. The earlier simulations did not reproduce it.",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/325 · v1.54 automated checks. Physical acceptance remains open."
       ]
     },
     {
@@ -10651,6 +10655,43 @@
       "origin": "Owner request for v1.53 · GitHub #323",
       "evidence": [
         "https://github.com/vyr66mbzmh-debug/Luisa/issues/323"
+      ]
+    },
+    {
+      "id": "BOARD-06",
+      "scope": "Classroom display across Luisa, including the homepage and Pirate Game",
+      "requirement": "Adapt the layout to the actual visible space on each board. Use the full available area with legible text, easy touch targets and no clipping or forced zoom adjustment.",
+      "acceptance": [
+        "Scale the entrance logo, four course choices, supporting text and footer together. Avoid a fixed desktop width that leaves large unused margins on high-resolution boards.",
+        "Account for status, navigation and application bars without double-counting them. Re-evaluate on opening, resuming, resizing and changing full-screen mode. Include the BOARD-04 fully called game and room notice.",
+        "Compare browser and installed modes on physical boards at differing resolutions and settings, including 67% and 100% where available. Record measured dimensions and actual visibility separately from simulated results."
+      ],
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner classroom feedback, 26 December 2026 · GitHub #325",
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/325",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/325 · v1.54 automated checks. Physical acceptance remains open."
+      ]
+    },
+    {
+      "id": "BOARD-07",
+      "scope": "ADA classroom offline approval",
+      "requirement": "Make classroom use and offline downloads automatic without a separate board authorisation, physical code or manual checks. Teaching must continue during offline preparation.",
+      "acceptance": [
+        "Use the existing room sign-in automatically, including when there is no offline assignment. Keep any existing matching assignment and verified pack through restarts, renewals and releases.",
+        "Keep online teaching available and avoid classroom setup banners. Distinguish an unassigned browser from a failed transfer and from loss of connectivity.",
+        "Handle one-copy, storage and recovery safeguards automatically. An abandoned check must not strand the classroom or prompt the teacher for permission. Test competing browsers, migration, interrupted workers, reboot and reconnect. Keep explicit revocation separate."
+      ],
+      "priority": "P1",
+      "implementation": "implemented",
+      "verification": "agent_checked",
+      "origin": "Owner classroom feedback, 26 December 2026 · GitHub #325",
+      "evidence": [
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/325",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/228",
+        "https://github.com/vyr66mbzmh-debug/Luisa/issues/325 · v1.54 automated checks. Physical acceptance remains open."
       ]
     }
   ]

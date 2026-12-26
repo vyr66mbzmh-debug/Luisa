@@ -5,14 +5,14 @@
 [Start here by task](docs/requirements/START-HERE.md). The register now covers curriculum mapping, the IGCSE teaching sequence, exact questions, the separate four-period line trial, Papers transcription and the deferred Hundred and finance pilots. Next decision for the line trial is owner feedback. Keep private evidence separate. This documentation update changes no release. See #297 for checks and review.
 
 
-<!-- LUISA-REPORT-HANDOFF v1.53 -->
-## Luisa v1.53 handoff
+<!-- LUISA-REPORT-HANDOFF v1.54 -->
+## Luisa v1.54 handoff
 
-Use ADA at school. Pupils, rooms and teachers open IGCSE slides online. Choose Student booklet separately. The Pirate Game fits the available window. Photograph Display diagnostics in Administration to compare board settings.
+Open ADA with the usual classroom sign-in. Downloads start automatically. No physical board code is required. An interrupted check can resume without clearing saved files. If the browser reports a storage failure, resolve the storage issue before using Resume downloads in Administration → Rooms.
 
-For offline use sign in to the room on the chosen browser. In Administration open Rooms, then Manage. Confirm other copies are cleared, assign the physical board code and authorise that browser. Use the same code for a replacement. A failed check stops downloads. Verify each browser and site before restarting. On Cloudflare use Offline downloads to select classroom mode and remove old copies. A closed browser needs separate attention.
+The homepage and Pirate Game now use the visible window. The Android layout allows extra room for system bars. Browser tests simulate restricted visible space. Physical board checks remain open, including row seven and relaunch after reboot.
 
-[Issue #323](https://github.com/vyr66mbzmh-debug/Luisa/issues/323) records the browser and live checks. Physical installation, storage, zoom and pen checks remain separate. Track actual board transfers under #228. Token counts unavailable. Usage estimates are recorded separately.
+[Release evidence #325](https://github.com/vyr66mbzmh-debug/Luisa/issues/325) · [Device checks #228](https://github.com/vyr66mbzmh-debug/Luisa/issues/228). Token counts unavailable. Account usage estimates are recorded separately.
 <!-- END LUISA-RELEASE-BLOCK -->
 
 ## Cloudflare companion update · #291

@@ -812,7 +812,7 @@ def create_app(overrides: dict | None = None) -> Flask:
         db().execute('BEGIN IMMEDIATE')
         if account_groups.is_room(db, g.luisa_session):
             db().execute("""UPDATE board_offline SET state='blocked', attempt=hex(randomblob(16)),
-                detail='Signed out. Confirm removal before reassignment.' WHERE installation=?""", (room_access.device_hash(),))
+                detail='Signed out.' WHERE installation=? AND state IN ('checking','enabled')""", (room_access.device_hash(),))
             db().execute('DELETE FROM room_bindings WHERE username=? AND token_hash=?',
                          (g.luisa_session['staff_username'], room_access.device_hash()))
         if token:

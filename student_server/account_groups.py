@@ -371,6 +371,7 @@ def register(app, *, db, admin_only, require_csrf, base_context, new_session, es
         # Older workers must never bypass assignment or resume on their own.
         if request.headers.get('X-Luisa-Board') != '1':
             abort(409)
+        board_offline.provision(db(), d['token_hash'])
         control = board_offline.assignment(db(), d['token_hash'])
         control['csrf'] = base_context()
         if control['state'] != 'enabled':
